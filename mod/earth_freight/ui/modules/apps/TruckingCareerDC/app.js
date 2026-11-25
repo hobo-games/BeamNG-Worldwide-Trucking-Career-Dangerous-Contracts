@@ -808,6 +808,12 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // GPS on the Nearby list: the route to the middle of that town.
       scope.gpsToContract = function (contract) { if (scope.data.gpsAllowed && plainId(contract)) core("gpsToContract('" + contract + "')") }
       scope.gpsToTown = function (place) { if (scope.data.gpsAllowed && plainId(place)) core("gpsToTown('" + place + "')") }
+      scope.gpsToFreight = function (place, depot) {
+        if (scope.data.gpsAllowed && plainId(place) && (depot == null || plainId(depot))) {
+          core("gpsToFreight('" + place + "'" + (depot == null ? '' : ",'" + depot + "'") + ")")
+        }
+      }
+      scope.gpsToFreightJob = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightJob('" + job + "')") }
       scope.bookShipping = function (destination) {
         if (scope.data.shipping && !scope.data.shipping.booking && plainId(destination)) core("bookShipping('" + destination + "')")
       }

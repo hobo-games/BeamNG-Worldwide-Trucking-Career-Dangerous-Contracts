@@ -253,6 +253,50 @@ function M.new(environment)
   -- Whether Earth can be asked for the places round a point (API 1.4, places).
   function a:canFindStations() return has('places') end
 
+  function a:findFreightDepots(point, done)
+    if not has('places') or not location.valid(point) then return false end
+    local options = { radius = 3000, limit = 30, categories = {
+      'freight_and_cargo_service', 'motor_freight_trucking', 'freight_forwarding_agency',
+      'distribution_service', 'warehouse',
+    } }
+    local ok, request = call('places', point.latitude, point.longitude, options, done)
+    return ok and request ~= nil and request ~= false
+  end
+
+  function a:freightFootprints(point, done)
+    if not has('buildings') then return false end
+    local ok, request = call('buildings', point.latitude, point.longitude, { radius = 150, limit = 100 }, done)
+    return ok and request ~= nil and request ~= false
+  end
+
+  function a:entrancePoint(lat, lon)
+    local ok, x, y = call('toGame', lat, lon)
+    if ok then return x, y end
+  end
+
+  function a:entranceFrame(point)
+    local readyOK, ready = call('ready')
+    local rebaseOK, rebasing = call('rebasing')
+    local poseOK, pose = call('pose')
+    if not (readyOK and ready and rebaseOK and not rebasing and poseOK and pose) then return nil end
+    local x, y = self:entrancePoint(point.latitude, point.longitude)
+    return x, y, pose
+  end
+
+  function a:watchEntranceFrame(reset)
+    local handles = {}
+    local owner = api()
+    if not owner or type(owner.on) ~= 'function' or type(owner.off) ~= 'function' then return nil end
+    for _, event in ipairs({ 'rebased', 'teleported' }) do
+      local ok, handle = pcall(owner.on, event, reset)
+      if ok and handle then handles[#handles + 1] = handle end
+    end
+    if #handles == 0 then return nil end
+    return function()
+      for _, handle in ipairs(handles) do pcall(owner.off, handle) end
+    end
+  end
+
   -- Asks Earth for the car parks within metres of a point, as findStations does for petrol stations:
   -- done(list, finished, failed), each { name, category, lat, lon, ... }, nearest first. Earth's map
   -- data has car parks as points, so multi-storey and underground ones are left out by their kind.

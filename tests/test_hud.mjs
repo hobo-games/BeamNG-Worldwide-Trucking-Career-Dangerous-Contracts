@@ -804,6 +804,18 @@ test('each town job and dangerous contract has a GPS button to see where it goes
   assert.ok(html.includes('ng-click="j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId)"') && html.includes('ng-if="!j.drop" aria-label="Set the GPS'), 'no button on off-road drops')
 })
 
+test('freight GPS can select a named pickup from Nearby or from the board', () => {
+  const a = app()
+  a.state({ state: 'READY', arrived: true, gpsAllowed: true })
+  a.scope.gpsToFreight('gn1', "not a depot id")
+  assert.equal(a.commands.filter(c => c.includes('gpsToFreight')).length, 0)
+  a.scope.gpsToFreight('gn1', 'abc123')
+  a.scope.gpsToFreightJob('depot_abc123_parts_gn2')
+  assert.ok(a.commands.includes(fixed("gpsToFreight('gn1','abc123')")))
+  assert.ok(a.commands.includes(fixed("gpsToFreightJob('depot_abc123_parts_gn2')")))
+  assert.ok(html.includes('Collect at door'))
+})
+
 test('folding sections remember how the player left them, and open by themselves when they need the player', () => {
   const saved = {}
   const storage = { getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v) } }
