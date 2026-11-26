@@ -53,4 +53,29 @@ if accepted then
   T.eq(c.load.business.name, 'Medium Freight', 'the accepted route keeps the pinned delivery business')
   T.near(location.distance(c.load.pickup, nearby), 0, 1, 'distance checks use the real origin business')
 end
+
+local localEarth = F.adapter()
+local freightReply, called = nil, {}
+function localEarth:findFreightDepots(point, done, delivery)
+  if not delivery then freightReply = done end
+  return true
+end
+function localEarth:findCommercialFreight(point, done, radius)
+  called[#called + 1] = radius
+  local rows = {}
+  if radius >= 10000 then
+    rows[1] = { id = nearId, name = 'Himalayan Kailash Hotel', category = 'hotel', lat = nearby.latitude, lon = nearby.longitude }
+  end
+  done({ complete = radius == 3000, places = rows })
+  return true
+end
+local localCareer = F.controller({ adapter = localEarth, freightScene = {} })
+F.advance(localCareer, 3)
+T.eq(#called, 0, 'commercial fallback waits until the freight search finishes')
+freightReply({ complete = true, places = {} })
+T.eq(called[1], 3000, 'try local commercial places first')
+T.eq(called[2], 10000, 'then look farther in the cached map')
+local localRows = localCareer:view().nearbyRows
+T.eq(localRows[1].name, 'Himalayan Kailash Hotel', 'qualifying hotel appears in the mixed distance list')
+T.eq(#called, 2, 'stop widening once a usable business is found')
 T.done('Freight catalog')

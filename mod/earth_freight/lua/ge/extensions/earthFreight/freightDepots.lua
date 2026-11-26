@@ -55,7 +55,7 @@ local freightKinds = { depot = true, warehouse = true }
 function M.new(adapter, scene, report, catalog)
   local d = { towns = {}, deliveries = {} }
   local query, marker, retryAt, release
-  local catalogCache, routeCache, localTown, localDepots = {}, {}, nil, {}
+  local catalogCache, routeCache, localTown, localDepots, commercial = {}, {}, nil, {}, {}
   local routeCount = 0
 
   local function clearDoor()
@@ -68,7 +68,7 @@ function M.new(adapter, scene, report, catalog)
     if release then release(); release = nil end
     query, retryAt = nil, nil
     self.towns, self.deliveries = {}, {}
-    catalogCache, routeCache, localTown, localDepots = {}, {}, nil, {}
+    catalogCache, routeCache, localTown, localDepots, commercial = {}, {}, nil, {}, {}
     routeCount = 0
   end
 
@@ -253,6 +253,52 @@ function M.new(adapter, scene, report, catalog)
     end
   end
 
+  local function remember(ticket, rows, source)
+    query = nil
+    d.towns[ticket.town] = rows
+    report('freight_businesses', ticket.town .. ': ' .. #rows .. (source and (' (' .. source .. ')') or ''))
+  end
+
+  local function pickupRows(result)
+    local seen, rows = {}, {}
+    for _, row in ipairs(type(result.places) == 'table' and result.places or {}) do
+      local depot = clean(row)
+      if depot and not seen[depot.key] then
+        seen[depot.key] = true
+        rows[#rows + 1] = depot
+      end
+      if #rows >= MAX_PER_TOWN then break end
+    end
+    return rows
+  end
+
+  local commercialRadii = { 3000, 10000, 25000 }
+  local function seekCommercial(ticket, town, stage)
+    local radius = commercialRadii[stage]
+    if not radius or not adapter.findCommercialFreight then
+      remember(ticket, {}, 'commercial fallback')
+      return
+    end
+    local sent = adapter:findCommercialFreight(town, function(result)
+      if query ~= ticket or type(result) ~= 'table' or result.pending then return end
+      local rows = not result.error and pickupRows(result) or {}
+      if #rows == 0 then
+        if not result.complete then ticket.incomplete = true end
+        if stage < #commercialRadii then seekCommercial(ticket, town, stage + 1)
+        elseif ticket.incomplete then query = nil
+        else remember(ticket, {}, 'commercial fallback') end
+        return
+      end
+      for _, depot in ipairs(rows) do commercial[depot.key] = depot end
+      remember(ticket, rows, 'commercial fallback')
+    end, radius)
+    if not sent and query == ticket then
+      if stage == 1 then query = nil
+      elseif ticket.incomplete then query = nil
+      else remember(ticket, {}, 'commercial fallback') end
+    end
+  end
+
   function d:update(current, town, clock, hauling)
     if hauling then
       -- Keep the placed pickup door while its surroundings are in use. Earth events clear it
@@ -271,12 +317,20 @@ function M.new(adapter, scene, report, catalog)
     if not adapter.findFreightDepots then return end
     town = town or self:nearestTown(current)
     local rows = self:catalogNearby(current, 'local')
-    if #rows > 0 and not town then
+    local closeCommercial = {}
+    if #rows == 0 then
+      for _, depot in pairs(commercial) do
+        local metres = location.distance(current, depot)
+        if metres and metres <= DOOR_RANGE then closeCommercial[#closeCommercial + 1] = depot end
+      end
+    end
+    if (#rows > 0 or #closeCommercial > 0) and not town then
       local nearest = places.nearest(current, 1)[1]
       town = nearest and nearest.place
     end
     localTown, localDepots = town and town.id, {}
     for _, row in ipairs(rows) do localDepots[#localDepots + 1] = row.depot end
+    for _, depot in ipairs(closeCommercial) do localDepots[#localDepots + 1] = depot end
     if query and (not town or query.town ~= town.id or clock >= query.untilAt) then query = nil end
     if town and location.distance(current, town) <= SEARCH_RADIUS
         and not query and not self.towns[town.id] and (not retryAt or clock >= retryAt) then
@@ -284,19 +338,10 @@ function M.new(adapter, scene, report, catalog)
       query, retryAt = ticket, clock + RETRY_SECONDS
       local sent = adapter:findFreightDepots(town, function(result)
         if query ~= ticket or type(result) ~= 'table' or result.pending then return end
-        query = nil
-        if result.error or result.truncated or not result.complete then return end
-        local seen, rows = {}, {}
-        for _, row in ipairs(result.places or {}) do
-          local depot = clean(row)
-          if depot and not seen[depot.key] then
-            seen[depot.key] = true
-            rows[#rows + 1] = depot
-          end
-          if #rows >= MAX_PER_TOWN then break end
-        end
-        self.towns[ticket.town] = rows
-        report('freight_businesses', ticket.town .. ': ' .. #rows)
+        if result.error or result.truncated or not result.complete then query = nil; return end
+        local rows = pickupRows(result)
+        if #rows > 0 then remember(ticket, rows)
+        else seekCommercial(ticket, town, 1) end
       end)
       if not sent and query == ticket then query = nil end
     end

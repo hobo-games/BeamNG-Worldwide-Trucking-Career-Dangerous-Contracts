@@ -253,6 +253,10 @@ function M.new(environment)
   -- Whether Earth can be asked for the places round a point (API 1.4, places).
   function a:canFindStations() return has('places') end
 
+  local commercialFreight = { 'industrial_facility_or_service', 'manufacturer', 'supplier_or_distributor',
+    'building_supply_store', 'hardware_home_and_garden_store', 'car_parts_and_accessories',
+    'hotel', 'group:lodging', 'group:shop', 'group:food' }
+
   function a:findFreightDepots(point, done, delivery)
     if not has('places') or not location.valid(point) then return false end
     local options = { radius = 3000, limit = 30, categories = {
@@ -260,12 +264,18 @@ function M.new(environment)
       'distribution_service', 'warehouse',
     } }
     if delivery then
-      for _, kind in ipairs({ 'industrial_facility_or_service', 'manufacturer', 'supplier_or_distributor',
-          'building_supply_store', 'hardware_home_and_garden_store', 'car_parts_and_accessories' }) do
+      for _, kind in ipairs(commercialFreight) do
         options.categories[#options.categories + 1] = kind
       end
       options.limit = 100
     end
+    local ok, request = call('places', point.latitude, point.longitude, options, done)
+    return ok and request ~= nil and request ~= false
+  end
+
+  function a:findCommercialFreight(point, done, metres)
+    if not location.valid(point) or not has('places') or (metres > 3000 and not has('cachedPlaces')) then return false end
+    local options = { radius = metres, limit = 30, categories = commercialFreight, cachedOnly = metres > 3000 or nil }
     local ok, request = call('places', point.latitude, point.longitude, options, done)
     return ok and request ~= nil and request ~= false
   end
