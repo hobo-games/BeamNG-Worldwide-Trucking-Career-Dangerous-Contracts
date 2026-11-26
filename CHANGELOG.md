@@ -6,20 +6,11 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
-- **Businesses have their own freight boards.** Take jobs between businesses and towns, or between two businesses in the same area. The boards use the existing parts, bricks, water and fuel economy. Delivery GPS can update the quote using the road between the pickup and drop-off. Your pay is locked when you collect.
+## Build 285 · 26 Nov 2026
 
-- **Find freight businesses before driving there.** Nearby lists bundled business stops alongside towns by distance. You can set GPS before their scenery loads. Hollow dots show when demand information is unavailable.
-
-- **Save and resume business-to-business deliveries.** Active freight jobs keep their pickup, destination, cargo, agreed pay and driving progress when you save and return. Existing town jobs and careers still load.
-
-- **Freight pickups have their own jobs.** The Town board lists offers by pickup distance and uses town-centre pickup when it has no local freight offers. Named stops can offer short runs within the same town. If the stop has no door, press **Open freight jobs** from the truck at the pickup point.
-
-- **Find freight businesses farther away.** Nearby can use the freight catalog to list pickups together with towns, closest first. Short, Medium and Long use the same distance bands as the Town board. Freight businesses offer deliveries to other businesses in the selected range when available.
-- **More stops in places with few freight depots.** If Earth finds no freight business nearby, the mod checks other places that can take deliveries, including shops, hotels, industrial sites and places of worship.
-
-- **Pickup and delivery compass.** Follow the HUD arrow to the closest discovered freight pickup. When the door appears, the arrow points to the door itself. While hauling a job, it points to the exact drop-off in the town or at the business.
-
-- **Freight business jobs in single player.** Park near a freight door and press **Open freight jobs** from the cab or after walking up to it. Pick an offer on the separate job screen. The pickup door stays in place while you are still in the area. Jobs deliver to a nearby freight stop or business when Earth finds one, with the town pickup point as fallback. Nearby lists GPS for discovered freight pickups. Existing saves still work.
+- **Jobs are taken on the big jobs board again.** Stop within 50 m of a town's pickup point and an Open jobs board button shows low in the middle of the screen, where Use computer used to be. Press it to open the big jobs board with the town's jobs, Load sliders and GPS, and press Take job. It only opens when you press the button, and closes when you take a job or drive off.
+- **Fuel runs are loaded on the same jobs board.** Stop at the fuel terminal, or at the town's pickup point where there is no terminal, and press Open jobs board.
+- The Town tab still lists every town's jobs and fuel runs, so you can see what each town has and wants, but it no longer has Take job or Load buttons. Your saves still work.
 
 ## Build 284 · 25 Nov 2026
 
