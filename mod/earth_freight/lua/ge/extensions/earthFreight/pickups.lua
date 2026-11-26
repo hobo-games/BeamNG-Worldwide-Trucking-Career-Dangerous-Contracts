@@ -22,6 +22,18 @@ M.MAX_SNAP_METRES, M.LOCK_METRES = 200, 400
 -- On a job, the HUD counts down the metres and shows the needle once the drop-off point is this close.
 M.COUNTDOWN_METRES = 500
 
+function M.compass(current, spot, heading)
+  local away = location.distance(current, spot)
+  if not away then return nil end
+  local bearing = away > 1 and location.bearing(current, spot) or nil
+  return {
+    distanceMetres = away,
+    direction = bearing and location.compassPoint(bearing) or nil,
+    letters = bearing and location.compassLetters(bearing) or nil,
+    arrow = bearing and location.finite(heading) and (bearing - heading) % 360 or nil,
+  }
+end
+
 -- The point on the road for a town, from the player's place in the world (x, y on Earth's east-north
 -- frame, and their position on Earth) and the game side's nearest road. Returns the point, or false
 -- when there is no road close enough, or nil when the roads can't be read.
@@ -108,21 +120,16 @@ function M.attach(c)
   -- they have no job: how far, which way, and the needle that points to it.
   function c:pickupView(place, current)
     if not place or not current or self.load then return nil end
-    local spot = self:pickupSpot(place)
-    local away = location.distance(current, spot)
-    local bearing = away and away > 1 and location.bearing(current, spot) or nil
     local sample = self.lastSample
     local heading = sample and location.finite(sample.heading) and sample.heading or self.heading
-    return {
-      name = place.name, radiusMetres = M.RADIUS, inZone = away ~= nil and away <= M.RADIUS,
-      distanceMetres = away and math.floor(away + 0.5) or nil,
-      direction = bearing and location.compassPoint(bearing) or nil,
-      letters = bearing and location.compassLetters(bearing) or nil,
-      -- Which way to turn: the point's bearing from the way the player faces, 0 straight ahead.
-      arrow = bearing and heading and (bearing - heading) % 360 or nil,
-      gps = self.gpsPickup == place.id or nil,
-      gpsAllowed = self.adapter.setDestination ~= nil and not self.hire,
-    }
+    local view = M.compass(current, self:pickupSpot(place), heading)
+    if not view then return nil end
+    view.name, view.radiusMetres = place.name, M.RADIUS
+    view.inZone = view.distanceMetres <= M.RADIUS
+    view.distanceMetres = math.floor(view.distanceMetres + 0.5)
+    view.gps = self.gpsPickup == place.id or nil
+    view.gpsAllowed = self.adapter.setDestination ~= nil and not self.hire
+    return view
   end
 
   -- The drop-off point of a job with no business to go to: its town's pickup point, with the same

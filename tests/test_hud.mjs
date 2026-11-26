@@ -836,6 +836,17 @@ test('freight door screen survives a missed proximity update and a HUD rebuild',
   assert.equal(a.scope.freightDesk(), null, 'an accepted load closes the screen')
 })
 
+test('the HUD shows the closest freight pickup compass and routes to it', () => {
+  const a = app()
+  const freightCompass = { town: 'gn2', id: 'abc123', name: 'Local Freight', door: true, distanceMetres: 60, arrow: 220 }
+  a.state({ state: 'READY', arrived: true, gpsAllowed: true, freightCompass, town: { pickup: { distanceMetres: 500 } } })
+  assert.equal(a.scope.pickupStrip(a.scope.data), freightCompass)
+  assert.equal(a.scope.arrowStyle(freightCompass).transform, 'rotate(220deg)')
+  a.scope.gpsToFreight(freightCompass.town, freightCompass.id)
+  assert.ok(a.commands.includes(fixed("gpsToFreight('gn2','abc123')")))
+  assert.match(html, /arrowStyle\(data\.freightCompass\)/)
+})
+
 test('folding sections remember how the player left them, and open by themselves when they need the player', () => {
   const saved = {}
   const storage = { getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v) } }

@@ -23,7 +23,7 @@
       <span ng-if="flashBad(data)" class="ef-line" style="font-weight:bold;color:#eb5757;">{{data.flash.title}}</span>
       <span ng-if="!flashBad(data) && atDestination(data)" class="ef-line" style="font-weight:bold;">{{data.beacon && data.beacon.pickUpAllowed ? 'PICK IT UP' : 'DELIVER HERE'}}<span ng-if="trip(data)"> &middot; ${{trip(data).pay | number:0}}</span></span>
       <span ng-if="!flashBad(data) && !atDestination(data) && trip(data)" class="ef-line"><b ng-style="{color: trip(data).danger ? '#eb5757' : '#f2f6f5'}">&rarr; {{trip(data).to}}</b><span ng-if="trip(data).metres != null" style="color:#c9d6d2;"> {{distance(trip(data).metres)}}<span ng-if="trip(data).letters"> {{trip(data).letters}}</span></span> <b style="color:#6fcf97;">${{trip(data).pay | number:0}}</b></span>
-      <span ng-if="!flashBad(data) && !atDestination(data) && !trip(data) && pickupStrip(data)" class="ef-line" title="The town's pickup point, where jobs are taken"><b style="color:#a7e5c9;">Pickup</b> <span style="color:#c9d6d2;">{{distance(pickupStrip(data).distanceMetres)}}<span ng-if="pickupStrip(data).letters"> {{pickupStrip(data).letters}}</span></span></span>
+      <span ng-if="!flashBad(data) && !atDestination(data) && !trip(data) && pickupStrip(data)" class="ef-line" title="{{data.freightCompass.name || 'The town pickup point'}}"><span ng-if="data.freightCompass.arrow != null" aria-hidden="true" ng-style="arrowStyle(data.freightCompass)" style="display:inline-block;margin-right:3px;color:#a7e5c9;">&#8593;</span><b style="color:#a7e5c9;">{{data.freightCompass ? (data.freightCompass.door ? 'Freight door' : 'Freight pickup') : 'Pickup'}}</b> <span style="color:#c9d6d2;">{{distance(pickupStrip(data).distanceMetres)}}<span ng-if="pickupStrip(data).letters"> {{pickupStrip(data).letters}}</span></span></span>
       <span ng-if="!flashBad(data) && !atDestination(data) && !trip(data) && !pickupStrip(data) && data.fuel" style="flex:none;color:#c9d6d2;" title="Fuel in the tank"><span aria-hidden="true" style="display:inline-block;width:40px;height:7px;border-radius:4px;background:#33423f;vertical-align:middle;overflow:hidden;"><span ng-style="fuelStyle(data.fuel)" style="display:block;height:100%;"></span></span> {{data.fuel.litres | number:0}} L</span>
       <span ng-if="hudAlert(data) && !atDestination(data)" ng-style="{color: hudAlert(data) === 'waiting' ? '#f2c94c' : '#eb5757'}" aria-label="needs attention" style="flex:none;">&#9679;</span>
     </div>
@@ -371,6 +371,14 @@
       <span ng-if="data.streetView.on && !data.sightseeing.on" style="margin-left:auto;white-space:nowrap;"><button type="button" ng-click="setTab('streetview')" title="Street View is following your truck in your web browser. Open the Street View tab." style="padding:1px 8px;font-size:12px;color:#6fcf97;border:1px solid #6fcf97;border-radius:4px;"><span aria-hidden="true">&#9679;</span> Street View on</button></span>
     </div>
     <div ng-if="data.saveFeedback" style="margin-top:2px;color:#c9d6d2;font-size:12px;">{{data.saveFeedback}}</div>
+    <div ng-if="data.freightCompass" style="display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 8px;border:1px solid #568d7a;border-radius:6px;">
+      <div ng-if="data.freightCompass.arrow != null" aria-hidden="true" title="Straight up is the way you're facing" ng-style="arrowStyle(data.freightCompass)" style="flex:none;width:30px;height:30px;color:#a7e5c9;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
+      <div style="flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere;">
+        <b style="color:#a7e5c9;">{{data.freightCompass.door ? 'Freight door' : 'Freight pickup'}}</b> {{distance(data.freightCompass.distanceMetres)}} <span ng-if="data.freightCompass.letters" style="color:#c9d6d2;">{{data.freightCompass.letters}}</span>
+        <div>{{data.freightCompass.name}}</div>
+      </div>
+      <button type="button" ng-click="gpsToFreight(data.freightCompass.town, data.freightCompass.id)" ng-disabled="!data.gpsAllowed" aria-label="Route to {{data.freightCompass.name}}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
+    </div>
     <div ng-if="thiefCard(data)" role="alert" class="ef-mayday" ng-style="robberyGood(data.thief) ? {borderColor:'#6fcf97'} : {}" style="margin:8px 0;">
       <div style="display:flex;align-items:center;gap:8px;">
         <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; {{thiefTitle(data.thief)}}</div>

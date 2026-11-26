@@ -103,9 +103,28 @@ function M.new(adapter, scene, report)
 
   function d:pickupPoint(depot)
     if self:terminal() == depot and adapter.entranceGeo then
-      return adapter:entranceGeo(marker.hit.pos) or depot
+      local point = adapter:entranceGeo(marker.hit.pos)
+      if point then return point, true end
     end
     return depot
+  end
+
+  function d:compass(current, heading)
+    if not current or next(self.towns) == nil then return nil end
+    local best
+    -- Discovery covers 3 km around each town, so any pickup within 3 km is linked to a town within 6 km.
+    for _, town in ipairs(places.within(current, 2 * SEARCH_RADIUS)) do
+      for _, depot in ipairs(self.towns[town.id] or {}) do
+        local point, door = self:pickupPoint(depot)
+        local view = pickups.compass(current, point, heading)
+        if view and view.distanceMetres <= SEARCH_RADIUS and (not best or view.distanceMetres < best.distanceMetres
+            or view.distanceMetres == best.distanceMetres and depot.key < best.id) then
+          view.id, view.town, view.name, view.door = depot.key, town.id, depot.name, door
+          best = view
+        end
+      end
+    end
+    return best
   end
 
   function d:delivery(job)

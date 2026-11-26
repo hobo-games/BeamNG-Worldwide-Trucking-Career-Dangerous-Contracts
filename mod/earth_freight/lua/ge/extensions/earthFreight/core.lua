@@ -3109,6 +3109,10 @@ function M.new(deps)
     local here = current and self:here()
     local place = here or current and self.freight and not self.mp and self.freight:boardTown(current)
     local anchor = place or (current and (places.nearest(current, 1)[1] or {}).place)
+    local sample = self.lastSample
+    local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading)
+    local freightCompass = self.freight and not self.mp and not self.load and not self.hire
+      and self.freight:compass(current, heading or self.heading) or nil
     local nearby, freightNearby = {}, {}
     if current then
       local depots = anchor and self.freight and not self.mp and self.freight.towns[anchor.id]
@@ -3223,7 +3227,8 @@ function M.new(deps)
       -- The region you are in, from the nearest place, and what its roads add to a job's pay.
       region = anchor and { name = anchor.region, boost = jobs.roadBonusFor(places.boost(anchor)) } or nil,
       where = self:whereView(current, place, anchor),
-      nearby = nearby, freightNearby = freightNearby, freightTerminal = freightTerminal, town = town, load = loadView,
+      nearby = nearby, freightNearby = freightNearby, freightTerminal = freightTerminal, freightCompass = freightCompass,
+      town = town, load = loadView,
       bestJob = not self.load and anchor and self:bestJob(anchor) or nil,
       shortages = anchor and self:shortagesNear(anchor, now) or {},
       fuelRuns = self:fuelRunsView(current),
@@ -3339,6 +3344,7 @@ function M.new(deps)
       here = trade.here, region = trade.region, where = trade.where, nearby = trade.nearby, town = trade.town, load = trade.load, bestJob = trade.bestJob,
       freightNearby = trade.freightNearby,
       freightTerminal = trade.freightTerminal,
+      freightCompass = trade.freightCompass,
       -- Whose turf the truck is in, for the line under the town name (the same check as the turf messages).
       turf = self.turf or nil,
       -- The land race on a server: the share of Earth's land the player's corp holds, and who leads.

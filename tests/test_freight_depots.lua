@@ -18,6 +18,9 @@ function a:findFreightDepots(point, done, delivery)
 end
 function a:freightFootprints(point, done) footprints = done; return true end
 function a:entranceFrame(point) return 0, 0, pos end
+function a:entranceGeo()
+  return location.destination(atDepot, 0, 12)
+end
 function a:watchEntranceFrame(callback)
   reset = callback
   return function() detached = detached + 1 end
@@ -46,6 +49,12 @@ F.advance(c, 1)
 local job = freightOffer()
 T.eq(#c.freight.towns[town.id], 1, 'closed and duplicate businesses rejected')
 T.eq(job.depot.name, depot.name, 'named pickup on the town board')
+c.lastSample.heading = 0
+local compass = c:view().freightCompass
+T.eq(compass.name, depot.name, 'compass guides to the closest discovered freight pickup')
+T.near(compass.distanceMetres, 200, 1, 'initial distance is to the business pin')
+T.near(compass.arrow, 90, 1, 'needle points east with the truck facing north')
+T.check(not compass.door, 'the initial compass indicates the business pin')
 T.eq(job.depot.destinationStatus, 'pending', 'terminal previews name the pending search')
 T.check(not c:gpsToFreightDrop(job.id), 'does not route to a town during a pending lookup')
 for id, done in pairs(destinations) do
@@ -99,6 +108,11 @@ F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walker has to approach the door more closely')
 pos.x = 2
 T.check(c:view().freightTerminal.near, 'door proximity exposes the terminal')
+c.lastSample.cameraHeading = 90
+compass = c:view().freightCompass
+T.check(compass.door, 'compass switches to the placed door')
+T.near(compass.distanceMetres, 12, 1, 'door coordinates replace the business pin')
+T.near(compass.arrow, 270, 1, 'on foot the needle follows the camera heading')
 T.check(#c:view().freightTerminal.jobs >= 2, 'terminal lists the business parcel offers')
 local parked = c.footCar
 c.footCar = location.destination(atDepot, 0, 100)
@@ -109,6 +123,7 @@ T.check(c:takeJob(job.id), 'walk up to the door and collect with the truck nearb
 T.eq(#cargo.weights, weights, 'the load is not put on the walking character')
 T.eq(#a.gps, gps, 'delivery GPS waits for the player to reenter')
 T.eq(c.load.from, town.id, 'settlement remains the job origin')
+T.eq(c:view().freightCompass, nil, 'pickup guidance makes way for the active delivery')
 T.eq(c.load.business.name, 'Destination Freight', 'accepted job locks in the business')
 T.eq(c:businessWanted(), nil, 'freight uses Earth discovery independently of browser lookup')
 garage.walking = false

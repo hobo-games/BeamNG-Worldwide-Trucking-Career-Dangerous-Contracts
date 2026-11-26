@@ -518,10 +518,11 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (depot.destinationStatus === 'unavailable') return town + ' pickup point · business search unavailable'
         return town + ' pickup point'
       }
-      // The pickup point of the town the player is in, while they have no job and aren't at it.
+      // Freight guidance takes priority on the strip while the truck is empty.
       scope.pickupStrip = function (d) {
-        var p = d && d.town && d.town.pickup
-        return p && !p.inZone && !d.load && p.distanceMetres != null ? p : null
+        if (!d || d.load) return null
+        var p = d.freightCompass || (d.town && d.town.pickup)
+        return p && !p.inZone && p.distanceMetres != null ? p : null
       }
       scope.gpsToPickup = function () {
         var p = scope.data && scope.data.town && scope.data.town.pickup
