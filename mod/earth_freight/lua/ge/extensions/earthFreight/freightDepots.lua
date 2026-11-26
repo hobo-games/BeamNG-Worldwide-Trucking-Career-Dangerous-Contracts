@@ -116,17 +116,16 @@ function M.new(adapter, scene, report, catalog, townPickup)
     return (not onFoot or hit ~= nil) and metres ~= nil and metres <= radius, metres, hit ~= nil, radius
   end
 
-  function d:terminal(current, origins, onFoot)
-    local best, nearest, stop
+  function d:nearPickup(current, origins, onFoot)
+    local nearest, stop
     local live = onFoot and adapter.entrancePose and adapter:entrancePose()
     for _, depot in ipairs(origins) do
-      local near, metres, door = self:proximity(depot, current, onFoot, live)
-      if near and (not best or metres < nearest or metres == nearest and depot.id < best.id) then
-        best = { id = depot.id, name = depot.name, door = door, near = true }
+      local near, metres = self:proximity(depot, current, onFoot, live)
+      if near and (not stop or metres < nearest or metres == nearest and depot.id < stop.id) then
         nearest, stop = metres, depot
       end
     end
-    return best, stop
+    return stop
   end
 
   function d:pickupPoint(stop)

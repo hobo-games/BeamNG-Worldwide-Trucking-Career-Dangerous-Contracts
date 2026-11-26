@@ -13,12 +13,12 @@
 Choose where you start: open the BeamNG.Earth map, find anywhere on Earth, such as your home town, and teleport there. Then press Start here: your starter car is waiting.
 Fit a radiator first: the starter car needs one. Press Buy parts on the Garage tab, fit one and pay there.
 Then fit cargo boxes: the starter car only has its boot, which takes 2 slots. In Buy parts, put Cargo Load boxes in the rear seat slot to start. More boxes carry bigger loads, and bigger loads pay more.
-Drive to a town's pickup point near its middle: the needle on the Town tab points the way. Stop within {pickupMetres} m of it and press Open jobs board in the middle of the screen. Pick a job and press Take job: it fills your car.
+Drive to a town's pickup point near its middle: the needle on the Town tab points the way. Stop within {pickupMetres} m of it and press Take job beside an offer on the Town tab. It fills your car.
 Follow the GPS to the drop-off, stop there and press Deliver to get paid in full.
 The game saves itself when you stop after a delivery, a purchase, a repair or a relocation. Press Save to keep anything else.
 
 # jobs | Jobs and pay
-Every town's jobs are listed on its Town tab, so you can see what each town has and wants. You take them on the jobs board at its pickup point. Each job shows where it goes, how far and what it pays.
+Every town's jobs are listed on its Town tab, so you can see what each town has and wants. Take an offer from the Town tab or the full jobs board when you reach the pickup point. Each job shows where it goes, how far and what it pays.
 Green pay is better than usual, red is worse. A shortage pays double, and a jackpot pays even more.
 Short jobs are up to 8 km, medium 8 to 13 km and long 13 to 300 km. Pick one with the buttons next to Jobs.
 Every board also has a long haul of parts or bricks to a town {longHaulMinKm} to {longHaulMaxKm} km away, for bigger pay.
@@ -33,7 +33,7 @@ Pay only goes up when a road is measured: a job never pays less than the board s
 Every town has a pickup point near its middle, on the nearest road. Stop your truck within {pickupMetres} m of it and an Open jobs board button shows in the middle of the screen.
 Press it to open the jobs board: the town's jobs, off-road drops and dangerous contracts, with a Load slider and GPS on each. Press Take job and the board closes. It never opens by itself.
 In single player, look for yellow DELIVERIES HERE flags at businesses and town pickup points. Stop within {freightVehicleMetres} m of the business to collect or deliver from the truck. You can also walk up to a freight door and click the prompt. Park the truck within the same business radius if you are collecting or delivering on foot.
-The jobs board is the only place to take a job. The Town tab still lists every town's jobs, so you can see what each one has and wants before you drive there.
+The Town tab lists offers before you drive there. The Take job buttons appear when you reach the pickup point.
 The button goes away when you drive off or take a job. Online it's all on your own screen, like the Town tab.
 In town, a needle on the Town tab points to the pickup point and says how far it is. Press GPS next to it for a route there. The minimised HUD shows the distance too.
 A job with no real business to go to is delivered at its town's pickup point: stop within {pickupMetres} m and press Deliver. The job card counts down the metres and shows a needle when you're close.

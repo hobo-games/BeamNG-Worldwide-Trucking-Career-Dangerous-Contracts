@@ -777,38 +777,45 @@ test('freight GPS can select a named pickup from Nearby or from the board', () =
 })
 
 test('business doors and vehicle pickups open the shared jobs board', () => {
-  const a = app()
+  const boardNode = { tag: 'board', parentNode: null }
+  const holder = { querySelector: selector => selector === '.ef-board' ? boardNode : null }
+  const a = app(undefined, [holder])
   const job = { id: 'depot_abc123_parts_gn2', to: 'Local Freight' }
   const near = { state: 'READY', arrived: true, onFoot: true,
-    town: { id: 'abc123', name: 'Pickup Freight', jobs: [job] },
-    freightTerminal: { id: 'abc123', name: 'Pickup Freight', near: true, door: true } }
+    town: { id: 'abc123', name: 'Pickup Freight', business: true, jobs: [job],
+      pickup: { inZone: true, door: true, distanceMetres: 1 } } }
+  const prompt = () => a.document.body.children.find(c => c.className === 'ef-door-prompt')
   a.state(near)
-  assert.equal(a.scope.board.open, false, 'arriving at the door only shows the button')
+  assert.equal(a.scope.board.open, false, 'arriving at the door only shows the prompt')
   assert.equal(a.scope.freightDoorPrompt(a.scope.data), true)
-  a.scope.openBoard()
+  const open = prompt().children.find(c => c.textContent === 'Open jobs board')
+  assert.equal(open.disabled, false)
+  open.onclick()
   assert.equal(a.scope.board.open, true)
   assert.equal(a.scope.boardName(a.scope.data), 'Pickup Freight')
+  assert.equal(prompt(), undefined, 'the modal replaces the prompt')
   a.remount()
   a.state(near)
   assert.equal(a.scope.board.open, true, 'the board stays open through a HUD rebuild while at the door')
-  a.state({ ...near, freightTerminal: null })
+  const away = { ...near, town: { ...near.town, pickup: { inZone: false, door: true } } }
+  a.state(away)
   assert.equal(a.scope.board.open, false, 'walking away closes the board')
-  a.state({ ...near, onFoot: false, freightTerminal: { ...near.freightTerminal, door: false } })
+  assert.equal(prompt(), undefined)
+  a.state({ ...near, onFoot: false })
   a.scope.openBoard()
-  assert.equal(a.scope.board.open, true, 'vehicle fallback opens the same board')
-  a.state({ ...near, load: {} })
+  assert.equal(a.scope.board.open, true, 'the cab opens the same board')
+  a.state({ ...near, load: { business: { id: 'abc123', delivery: { allowed: true } } } })
   assert.equal(a.scope.board.open, false, 'an accepted load closes the screen')
-  assert.ok(!html.includes('class="ef-freight-terminal"'))
-  const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
+  prompt().children.find(c => c.textContent === 'Complete delivery').onclick()
+  assert.equal(a.commands.at(-1), fixed('deliverJob()'))
   a.scope.openBoard()
   assert.equal(a.scope.board.open, true, 'the same board can be browsed with an active load')
   a.state({ ...near, onFoot: false, load: {} })
   assert.equal(a.scope.freightDoorPrompt(a.scope.data), false, 'reentering removes the on-foot prompt')
-  assert.match(board, /freightDoorPrompt\(data\)/)
-  assert.match(board, /data.load.business.id === data.freightTerminal.id && data.load.business.delivery.allowed/)
-  assert.match(board, /ng-click="deliverJob\(\)"[^>]*>Complete delivery/)
-  assert.equal((html.match(/<button class="ef-gps"[^>]*ng-click="j.network/g) || []).length, 2,
-    'the shared board and Town preview use the same GPS button styling')
+  const town = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'"))
+  assert.match(town, /class="ef-inline-take"[^>]*ng-if="data.town.pickup.inZone"[^>]*ng-click="takeJob\(j\)"[^>]*ng-disabled="!j.allowed"/)
+  assert.match(town, /ng-if="j.depot && !data.town.pickup.inZone"/)
+  assert.equal((html.match(/<button class="ef-gps"[^>]*ng-click="j.network/g) || []).length, 2)
 })
 
 test('Nearby shares the economic columns and routes business GPS by stable ID', () => {
@@ -860,7 +867,8 @@ test('one town job at a time opens to show its details and GPS', () => {
   a.scope.toggleJob('parts_gn1'); assert.equal(a.scope.jobOpen('parts_gn1'), false, 'a second press closes it')
   const town = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'"))
   assert.ok(town.includes('ng-if="jobOpen(j.id)"'), 'a job opens on the Town tab')
-  assert.ok(!town.includes('takeJob(') && !town.includes('type="range"'), 'but is taken on the jobs board, not here')
+  assert.match(town, /<button class="ef-inline-take"(?=[^>]*ng-if="data\.town\.pickup\.inZone")(?=[^>]*ng-click="takeJob\(j\)")(?=[^>]*ng-disabled="!j\.allowed")/)
+  assert.ok(town.includes('type="range"'), 'the inline job has the same load slider as the jobs board')
 })
 test('the minimised strip shows money, the job and where you are', () => {
   const a = app()

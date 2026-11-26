@@ -104,7 +104,7 @@ footprints({ complete = true, buildings = {} })
 T.check(freightOffer().allowed, 'a missing facade falls back to the business pickup')
 local firstSign = signs[depot.id:gsub('-', '')]
 T.check(firstSign, 'signage exists while the facade is unavailable')
-T.check(c:view().freightTerminal.near and not c:view().freightTerminal.door, 'a vehicle pickup opens the same freight screen')
+T.check(c:view().town.pickup.inZone and not c:view().town.pickup.door, 'a vehicle pickup opens the same freight screen')
 garage.walking = true
 F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walking does not unlock the fallback pickup')
@@ -121,13 +121,13 @@ T.check(freightOffer().depot.door, 'resolved door changes the offer interaction'
 T.eq(signs[depot.id:gsub('-', '')], firstSign, 'the existing sign is repositioned when the door appears')
 T.check(signsMoved > 0, 'resolved door updates the sign placement')
 pos.x = 10
-T.check(c:view().freightTerminal.near, 'driver can open the shared jobs board')
+T.check(c:view().town.pickup.inZone, 'driver can open the shared jobs board')
 T.check(freightOffer().allowed, 'the same offer is collectable from the cab with a door present')
 garage.walking = true
 F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walker has to approach the door more closely')
 pos.x = 2
-T.check(c:view().freightTerminal.near, 'door proximity exposes the terminal')
+T.check(c:view().town.pickup.inZone, 'door proximity exposes the terminal')
 c.lastSample.cameraHeading = 90
 compass = c:view().freightCompass
 T.check(compass.door, 'compass switches to the placed door')
@@ -154,7 +154,7 @@ T.check(c:manualSave(), 'ordinary save schema accepts the active business job')
 local saved = c.store:load()
 T.check(saved.load.freight and saved.load.destination.name == 'Destination Freight', 'business delivery survives save and reload')
 F.advance(c, 1)
-T.check(c:view().freightTerminal.near, 'the physical stop remains available for browsing after collection')
+T.check(c:view().town.pickup.inZone, 'the physical stop remains available for browsing after collection')
 T.check(not freightOffer().allowed, 'an active job locks out replacement acceptance')
 T.eq(removed, 0, 'door stays after collection and return to the truck')
 F.drive(c, a, location.destination(freightDestination, 180, 300))
@@ -174,7 +174,7 @@ footprints({ complete = true, buildings = { {} } })
 pos.x = 202
 garage.walking = true
 F.advance(c, 1)
-T.eq(c:view().freightTerminal.id, neighbourId, 'walking targets the nearby door rather than the active delivery')
+T.eq(c:view().town.id, neighbourId, 'walking targets the nearby door rather than the active delivery')
 T.eq(c:view().town.name, 'Nearby Shop', 'the shared board browses the specific business')
 T.eq(c:view().town.problem, nil, 'business boards omit the town-only instruction')
 local another = c:view().town.jobs[1]
@@ -238,7 +238,7 @@ T.eq(view.town.id, town.id, 'town pickup remains usable away from the businesses
 F.drive(c2, a2, hotel)
 view = c2:view()
 T.eq(view.town.name, 'Hotel', 'the board focuses on the pickup the truck has reached')
-T.check(view.freightTerminal.near, 'an unmarked hotel offers the freight screen')
+T.check(view.town.pickup.inZone, 'an unmarked hotel offers the freight screen')
 local localJob
 for _, row in ipairs(view.town.jobs) do if row.to == 'Temple' and row.allowed then localJob = row; break end end
 assert(localJob)

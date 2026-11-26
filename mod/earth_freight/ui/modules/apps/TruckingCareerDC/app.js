@@ -475,8 +475,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (scope.intro.open && urgent(next) && !urgent(previous)) scope.closeIntro()
         if (kept.help.at && urgent(next) && !urgent(previous)) scope.closeHelp()
         // The jobs board closes once the player drives off, takes a job or something urgent comes up.
-        var leftBusiness = previous.freightTerminal && previous.freightTerminal.near &&
-          (!next.freightTerminal || previous.freightTerminal.id !== next.freightTerminal.id)
+        var leftBusiness = previous.town && previous.town.business &&
+          (!next.town || previous.town.id !== next.town.id)
         if (kept.board.open && (!scope.boardButton(next) || leftBusiness || !previous.load && next.load)) kept.board.open = false
         for (var i = 0; i < autoOpen.length; i++) {
           if (autoOpen[i][1](next) && !autoOpen[i][1](previous)) {
@@ -507,17 +507,19 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var p = d.freightCompass || (d.town && d.town.pickup)
         return p && !p.inZone && p.distanceMetres != null ? p : null
       }
-      // The jobs board: Open jobs board shows low in the middle of the screen while the player is at a
-      // town pickup point, business or fuel depot with no job on, and opens a big window like
-      // the start page. It is the only place jobs and fuel runs are taken; the Town tab just lists them.
-      // Both are moved onto the page body the same way.
-      var boardPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-board') : null
-      if (boardPage && typeof document !== 'undefined' && document.body) document.body.appendChild(boardPage)
+      // The full jobs board is shared by pickups and fuel depots. Float it outside the HUD.
+      var boardPage, doorPrompt, doorPromptKey, lastFreightHudStatus
+      var mountBoard = function () {
+        if (!boardPage && element && element[0] && element[0].querySelector) boardPage = element[0].querySelector('.ef-board')
+        if (boardPage && typeof document !== 'undefined' && document.body && boardPage.parentNode !== document.body) {
+          document.body.appendChild(boardPage)
+        }
+      }
+      mountBoard()
       scope.board = kept.board
       scope.boardTown = function (d) {
-        var p = d && d.town && d.town.pickup
-        var f = d && d.freightTerminal
-        return !!(d && d.town && d.town.jobs && (f && f.near && f.id === d.town.id || !d.load && p && p.inZone))
+        var t = d && d.town
+        return !!(t && t.jobs && t.pickup && t.pickup.inZone && (!d.load || t.business))
       }
       scope.boardFuel = function (d) {
         var f = d && d.fuelRuns
@@ -534,15 +536,88 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return f.depot ? f.depot.name + ', ' + f.hub.name : f.hub.name + ' fuel depot'
       }
       scope.freightDoorPrompt = function (d) {
-        return !!(d && d.onFoot && d.freightTerminal && d.freightTerminal.door && scope.boardButton(d))
+        var t = d && d.town
+        return !!(d && d.state === 'READY' && d.onFoot && t && t.business && t.pickup && t.pickup.door && t.pickup.inZone)
+      }
+      var closeDoorPrompt = function () {
+        if (doorPrompt && doorPrompt.parentNode) doorPrompt.parentNode.removeChild(doorPrompt)
+        doorPrompt = null
+        doorPromptKey = null
+      }
+      // Like the upstream parts bill, the walk-up prompt is a contextual element on the page,
+      // independent of the HUD's scroll box and the jobs board's visibility.
+      var syncDoorPrompt = function (d) {
+        if (!scope.freightDoorPrompt(d) || kept.board.open || scope.intro.open ||
+            typeof document === 'undefined' || !document.body) { closeDoorPrompt(); return }
+        var town = d.town
+        var delivery = d.load && d.load.business
+        var localDelivery = delivery && delivery.id === town.id ? delivery.delivery : null
+        var boardAllowed = scope.boardButton(d) && !!boardPage
+        var feedback = localDelivery && localDelivery.problem || town.takeProblem ||
+          (boardAllowed ? '' : 'The jobs board is unavailable right now.')
+        var key = [town.id, boardAllowed, !!(localDelivery && localDelivery.allowed), feedback].join('|')
+        if (doorPrompt && doorPromptKey === key) return
+        closeDoorPrompt()
+        var box = document.createElement('div')
+        box.className = 'ef-door-prompt'
+        box.setAttribute('role', 'region')
+        box.setAttribute('aria-label', 'Freight door')
+        box.style.cssText = 'position:fixed;top:17%;left:50%;transform:translateX(-50%);z-index:2147483646;' +
+          'pointer-events:auto;text-align:center;padding:10px 16px;background:rgba(12,19,24,.96);color:#f2f6f5;' +
+          'border:2px solid #568d7a;border-radius:8px;font:15px/1.45 sans-serif;'
+        line(box, town.name, 'font-weight:bold;margin-bottom:6px;')
+        var button = function (label, allowed, clicked) {
+          var el = document.createElement('button')
+          el.type = 'button'
+          el.textContent = label
+          el.disabled = !allowed
+          el.style.cssText = 'margin:0 3px;padding:5px 10px;background:#eee;color:#0c1318;border:1px solid #568d7a;border-radius:4px;'
+          el.onclick = function () {
+            scope.$evalAsync(function () {
+              var now = scope.data
+              if (!disposed && scope.freightDoorPrompt(now) && now.town.id === town.id) clicked(now)
+            })
+          }
+          box.appendChild(el)
+        }
+        button('Open jobs board', boardAllowed, scope.openBoard)
+        if (localDelivery && localDelivery.allowed) {
+          button('Complete delivery', true, function (now) {
+            if (now.load && now.load.business && now.load.business.id === town.id) scope.deliverJob()
+          })
+        }
+        if (feedback) line(box, feedback, 'margin-top:4px;color:#f2c94c;')
+        document.body.appendChild(box)
+        doorPrompt = box
+        doorPromptKey = key
+      }
+      var reportFreightHud = function (d) {
+        if (!scope.$$postDigest || !d.town || !d.town.business || !plainId(d.town.id)) {
+          lastFreightHudStatus = null
+          return
+        }
+        scope.$$postDigest(function () {
+          if (disposed || scope.data !== d) return
+          var inline = element && element[0] && element[0].querySelector && element[0].querySelector('.ef-inline-take')
+          var status = [d.town.id, d.onFoot ? 'foot' : 'cab',
+            inline ? 'inline_present' : 'inline_absent',
+            doorPrompt && doorPrompt.parentNode ? 'door_rendered' : 'door_absent',
+            boardPage && boardPage.parentNode ? 'board_mounted' : 'board_missing'].join('_')
+          if (lastFreightHudStatus !== status) {
+            lastFreightHudStatus = status
+            core("freightHudStatus('" + status + "')")
+          }
+        })
       }
       scope.openBoard = function () {
+        mountBoard()
         if (!scope.boardButton(scope.data)) return
         kept.board.open = true
-        var freight = scope.data.freightTerminal
-        if (freight && freight.near && plainId(freight.id)) core("freightBoardOpened('" + freight.id + "')")
+        closeDoorPrompt()
+        var town = scope.data.town
+        if (town && town.business && plainId(town.id)) core("freightBoardOpened('" + town.id + "')")
       }
-      scope.closeBoard = function () { kept.board.open = false }
+      scope.closeBoard = function () { kept.board.open = false; syncDoorPrompt(scope.data) }
       scope.boardBackdrop = function (event) { if (event && event.target === event.currentTarget) scope.closeBoard() }
       scope.gpsToPickup = function () {
         var p = scope.data && scope.data.town && scope.data.town.pickup
@@ -597,7 +672,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         'Choose where you start: open the BeamNG.Earth map, find anywhere on Earth, such as your home town, and teleport there. Then press Start here: your starter car is waiting.',
         'Fit a radiator first: the starter car needs one. Press Buy parts on the Garage tab, fit one and pay there.',
         'Then fit cargo boxes: the starter car only has its boot, which takes 2 slots. In Buy parts, put Cargo Load boxes in the rear seat slot to start. More boxes carry bigger loads, and bigger loads pay more.',
-        'Drive to a town\'s pickup point near its middle: the needle on the Town tab points the way. Stop within {pickupMetres} m of it and press Open jobs board in the middle of the screen. Pick a job and press Take job: it fills your car.',
+        'Drive to a town\'s pickup point near its middle: the needle on the Town tab points the way. Stop within {pickupMetres} m of it and press Take job beside an offer on the Town tab. It fills your car.',
         'Follow the GPS to the drop-off, stop there and press Deliver to get paid in full.',
         'The game saves itself when you stop after a delivery, a purchase, a repair or a relocation. Press Save to keep anything else.'
       ]
@@ -1286,6 +1361,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
           syncDistance(data)
           kept.last = data
           scope.data = data
+          mountBoard()
+          syncDoorPrompt(data)
+          reportFreightHud(data)
           if (data.load && data.load.lookup) scope.lookUpBusiness(data.load.lookup)
           if (data.fuelRuns && data.fuelRuns.lookup) scope.lookUpBusiness(data.fuelRuns.lookup)
         })
@@ -1298,6 +1376,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (Date.now() - lastMessage > 6000) {
           scope.$evalAsync(function () {
             if (disposed) return
+            closeDoorPrompt()
             scope.data = {
               state: 'EARTH_UNAVAILABLE', stateLabel: 'WAITING FOR EARTH FREIGHT SIM', saveAllowed: false,
               sessionStatus: 'Worldwide Trucking Career is not responding. Check that the mod is enabled, then reload it.'
@@ -1311,6 +1390,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (startPage && startPage.parentNode) startPage.parentNode.removeChild(startPage)
         if (helpPage && helpPage.parentNode) helpPage.parentNode.removeChild(helpPage)
         if (boardPage && boardPage.parentNode) boardPage.parentNode.removeChild(boardPage)
+        closeDoorPrompt()
         scope.typing(false)
         clearInterval(heartbeat)
         mount(false)

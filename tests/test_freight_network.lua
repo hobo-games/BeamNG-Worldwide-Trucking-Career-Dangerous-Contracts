@@ -69,7 +69,7 @@ for _, filter in ipairs({ 'short', 'medium', 'long' }) do
   c:setJobDistance(filter)
   local ids, destinations, cargo = {}, {}, {}
   local view = c:view()
-  T.eq(view.freightTerminal.id, view.town.id, 'the door opens the board for this origin')
+  T.check(view.town.pickup.inZone and view.town.id == origin.id, 'the pickup opens the board for this origin')
   for _, j in ipairs(view.town.jobs) do
     local band = jobs.FILTERS[filter]
     T.check(j.distanceMetres > band[1] * 1000 and j.distanceMetres <= band[2] * 1000, 'offer is within ' .. filter)

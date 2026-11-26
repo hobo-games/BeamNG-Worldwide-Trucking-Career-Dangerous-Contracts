@@ -117,16 +117,22 @@ function M.attach(c)
     end
   end
 
-  -- The pickup point of the town the player is in, for the Town tab and the minimised strip, while
-  -- they have no job: how far, which way, and the needle that points to it.
+  -- The current board's pickup point, for the Town tab, jobs board and minimised strip.
   function c:pickupView(place, current)
-    if not place or not current or self.load then return nil end
+    local freight = place and place.type == 'business' and not self.mp and self.freight
+    if not place or not current or self.load and not freight then return nil end
     local sample = self.lastSample
-    local heading = sample and location.finite(sample.heading) and sample.heading or self.heading
-    local view = M.compass(current, self:pickupSpot(place), heading)
+    local heading = sample and (freight and self.onFoot and sample.cameraHeading or sample.heading) or self.heading
+    local spot = freight and self.onFoot and freight:pickupPoint(place) or self:pickupSpot(place)
+    local view = M.compass(current, spot, heading)
     if not view then return nil end
     view.name, view.radiusMetres = place.name, M.RADIUS
     view.inZone = view.distanceMetres <= M.RADIUS
+    if freight then
+      local inZone, metres, door, radius = freight:proximity(place, current, self.onFoot)
+      view.inZone, view.door, view.radiusMetres = inZone, door, radius
+      view.distanceMetres = metres or view.distanceMetres
+    end
     view.distanceMetres = math.floor(view.distanceMetres + 0.5)
     view.gps = self.gpsPickup == place.id or nil
     view.gpsAllowed = self.adapter.setDestination ~= nil and not self.hire
@@ -168,15 +174,16 @@ function M.attach(c)
     return view
   end
 
-  -- Sets the GPS to the pickup point of the town the player is in.
+  -- Guide the driver to the active board's access point.
   function c:gpsToPickup()
-    local place = self:here()
+    local place = self:boardOrigin(self:here(), self.lastSample)
     if not place or not self.adapter.setDestination or self.hire then
       self.gpsFeedback = 'The GPS cannot be set right now.'
       return false
     end
     local name = place.name .. ' pickup point'
-    local ok, why = self.adapter:setDestination(self:pickupSpot(place), name)
+    local spot = place.type == 'business' and self.freight:accessPoint(place) or self:pickupSpot(place)
+    local ok, why = self.adapter:setDestination(spot, name)
     self.diag:event('gps', ok and ('pickup:' .. place.id) or tostring(why), ok and 'I' or 'W')
     self.gpsTown, self.gpsContract, self.gpsDepot, self.gpsRun = nil, nil, nil, nil
     self.gpsPickup = ok and place.id or nil

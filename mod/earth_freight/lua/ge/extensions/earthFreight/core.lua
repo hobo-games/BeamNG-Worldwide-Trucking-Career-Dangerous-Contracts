@@ -1887,15 +1887,12 @@ function M.new(deps)
     if not current or not self.freight or self.mp then return here end
     local selected = self.freightOriginSelected and self.freightOrigin
     local origins = self.freight:origins(here and here.id)
-    local terminal, stop
-    if not self.onFoot and selected then
-      terminal, stop = self.freight:terminal(current, { selected }, false)
-    end
-    if not terminal then terminal, stop = self.freight:terminal(current, origins, self.onFoot) end
-    if terminal then
+    local stop = not self.onFoot and selected and self.freight:proximity(selected, current, false) and selected
+      or self.freight:nearPickup(current, origins, self.onFoot)
+    if stop then
       if not self.freightOrigin or self.freightOrigin.id ~= stop.id then self.freightOriginSelected = nil end
       self.freightOrigin = stop
-      return stop, terminal
+      return stop
     end
     if here and not self.freightOriginSelected and self:atPickup(here, current) then
       self.freightOrigin = nil
@@ -3269,7 +3266,8 @@ function M.new(deps)
   function c:tradeView(current)
     local now = self.now()
     local here = current and self:here()
-    local place, terminal = self:boardOrigin(here, current)
+    local place = self:boardOrigin(here, current)
+    local pickup = place and self:pickupView(place, current)
     local anchor = place or (current and (places.nearest(current, 1)[1] or {}).place)
     local sample = self.lastSample
     local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading)
@@ -3283,7 +3281,8 @@ function M.new(deps)
       local pins = {}
       local changed = false
       local currentPins = self.nearbyBusinessPins or {}
-      for _, row in ipairs(places.nearby(current, band, NEARBY_COUNT, terminal and terminal.id or here and here.id, businesses)) do
+      local localPickup = pickup and pickup.inZone and place.type == 'business' and place.id or here and here.id
+      for _, row in ipairs(places.nearby(current, band, NEARBY_COUNT, localPickup, businesses)) do
         local stop = row.place
         local isBusiness = stop.type == 'business'
         local bearing = location.bearing(current, stop)
@@ -3302,7 +3301,7 @@ function M.new(deps)
       if changed then self.previousNearbyBusinessPins = currentPins end
       self.nearbyBusinessPins = pins
     end
-    local town, freightTerminal
+    local town
     if place then
       local problem = self:tradeProblem(place)
       local takeProblem = self:takeProblem(here)
@@ -3323,21 +3322,23 @@ function M.new(deps)
         jobs = board, distance = self.jobDistance or 'any',
         -- Why the jobs can't be taken here, such as not being at the pickup point.
         takeProblem = freightBoard and freightProblem or (not freightBoard and takeProblem or nil),
-        pickup = not freightBoard and self:pickupView(here, current) or nil,
+        pickup = pickup,
         delivery = delivery,
         refuel = refuel and { litres = refuel.litres, cost = refuel.cost, full = refuel.full } or nil,
         refuelAllowed = self:refuelProblem() == nil and self.fuelTank ~= nil and refuel ~= nil and not refuel.full and refuel.litres > 0
           and not self.refuelPending and not self.hire and not self.onFoot,
       }
-      if terminal and not self.hire then freightTerminal = terminal end
-      if freightBoard and current and (terminal or (location.distance(current, place) or math.huge) <= 65) then
+      if freightBoard and pickup and (pickup.inZone or (location.distance(current, place) or math.huge) <= 65) then
         local context = table.concat({ place.id, self.onFoot and 'foot' or 'cab',
-          door and 'door' or 'pin', terminal and 'prompt' or 'preview', freightProblem or 'in range' }, ' | ')
+          door and 'door' or 'pin', pickup.inZone and 'pickup ready' or 'preview',
+          self.odometer:stopped() and 'stopped' or 'moving', freightProblem or 'in range' }, ' | ')
         if self.freightPickupContext ~= context then
           self.freightPickupContext = context
           local eligible = 0
           for _, row in ipairs(board) do if row.allowed then eligible = eligible + 1 end end
-          self.diag:event('freight_pickup_context', string.format('%s | %.1f m | %d/%d eligible', context, metres or -1, eligible, #board))
+          local truckMetres = self.onFoot and location.distance(self.footCar, place)
+          self.diag:event('freight_pickup_context', string.format('%s | %.2f m | truck %.2f m | %d/%d eligible',
+            context, metres or -1, truckMetres or (not self.onFoot and metres) or -1, eligible, #board))
         end
       elseif self.freightPickupContext then
         self.freightPickupContext = nil
@@ -3406,7 +3407,7 @@ function M.new(deps)
       region = anchor and { name = anchor.region, boost = jobs.roadBonusFor(places.boost(anchor)) } or nil,
       where = self:whereView(current, place, anchor),
       nearbyRows = nearbyRows,
-      freightTerminal = freightTerminal, freightCompass = freightCompass,
+      freightCompass = freightCompass,
       town = town, load = loadView,
       bestJob = not self.load and place and self:bestJob(place, town and town.jobs) or nil,
       shortages = anchor and self:shortagesNear(anchor, now) or {},
@@ -3523,7 +3524,6 @@ function M.new(deps)
       here = trade.here, region = trade.region, where = trade.where, town = trade.town, load = trade.load, bestJob = trade.bestJob,
       nearbyRows = trade.nearbyRows,
       jobDistance = trade.nearbyRows and (self.jobDistance or 'any') or nil,
-      freightTerminal = trade.freightTerminal,
       freightCompass = trade.freightCompass,
       -- Whose turf the truck is in, for the line under the town name (the same check as the turf messages).
       turf = self.turf or nil,
@@ -4183,6 +4183,14 @@ function M.teleportToBooking() return safely(function() return ensure():teleport
 function M.takeJob(job, share)
   local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
   return safely(function() return ensure():takeJob(id(job, 112), s) end)
+end
+function M.freightHudStatus(status)
+  local detail = id(status, 96)
+  if not detail then return end
+  return safely(function()
+    local c = ensure()
+    if c.freight and not c.mp then c.diag:event('freight_hud_status', detail) end
+  end)
 end
 function M.freightBoardOpened(key)
   local boardId = id(key, 32)

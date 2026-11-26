@@ -149,7 +149,7 @@ class InstalledHooksTest(unittest.TestCase):
           local function row(id, p, label)
             return string.format('%s\t%.8f\t%.8f\t1\t%s\n', id, p.latitude, p.longitude, label)
           end
-          origin = F.PENRITH
+          origin = loc.destination(F.PENRITH, 90, 21)
           neighbour = loc.destination(origin, 90, 30)
           local destination = loc.destination(origin, 0, 1700)
           originId, neighbourId = string.rep('a', 32), string.rep('b', 32)
@@ -163,7 +163,7 @@ class InstalledHooksTest(unittest.TestCase):
           local scene = require('earthFreight/freightEntrance')
           scene.signSite = nil
           function scene.resolve(_, stop)
-            return { pos = { x = stop.id == originId and 0 or 1.8, y = 0, z = 0 } }
+            return { pos = { x = stop.id == originId and 0 or 2.8, y = 0, z = 0 } }
           end
           function scene.spawn() return { delete = function() end } end
           live = { x = 0, y = 0, z = 0 }
@@ -178,48 +178,70 @@ class InstalledHooksTest(unittest.TestCase):
         self.arrive()
         for _ in range(25):
             self.core.onPreRender(0.1)
+        self.assertTrue(self.core.save())
+        self.core.onExtensionUnloaded()
+        self.core.onExtensionLoaded()
+        self.arrive()
+        for _ in range(25):
+            self.core.onPreRender(0.1)
         if on_foot:
-            self.lua.execute('fakeGarage.walking = true')
+            self.lua.execute('fakeGarage.walking = true; live.x = 1')
             self.core.onPreRender(0.1)
         state = self.core.getState()
         origin = self.lua.globals().originId
-        self.assertEqual(state['freightTerminal']['id'], origin)
+        self.assertEqual(state['town']['id'], origin)
+        self.assertTrue(state['town']['pickup']['inZone'])
+        self.assertEqual(state['town']['pickup']['distanceMetres'], 1 if on_foot else 21)
+        self.assertTrue(any(job['fluid'] and not job['allowed'] for job in state['town']['jobs'].values()))
         self.assertEqual(state['onFoot'], on_foot)
         row = next(job for job in state['town']['jobs'].values() if job['allowed'])
-        payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot', 'freightTerminal')}
-        payload['town'] = {'name': state['town']['name'], 'id': origin, 'jobs': [self.from_lua(row)]}
+        payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot')}
+        payload['town'] = self.from_lua(state['town'])
+        payload['town']['jobs'] = [self.from_lua(job) for job in state['town']['jobs'].values()]
         # The template's actual click bindings run against the real app and produce GE Lua.
         script = r"""
           import { app, html } from './tests/hud_fixture.mjs'
           import { readFileSync } from 'node:fs'
           import vm from 'node:vm'
           const state = JSON.parse(readFileSync(0, 'utf8'))
-          const a = app()
+          const a = app(undefined, [{ querySelector: s => s === '.ef-board' ? { parentNode: null } : null }])
           a.state(state)
           if (state.onFoot !== a.scope.freightDoorPrompt(state)) throw Error('wrong prompt')
-          const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
+          const row = state.town.jobs.find(job => job.allowed)
           const click = (area, pattern, env) => {
             const button = area.match(pattern)?.[0]
             if (!button) throw Error('missing click binding')
-            vm.runInNewContext(button.match(/ng-click="([^"]+)"/)[1], { ...a.scope, ...env })
+            const run = binding => vm.runInNewContext(button.match(binding)[1], { ...a.scope, ...env })
+            if (button.includes('ng-if=') && !run(/ng-if="([^"]+)"/)) throw Error('hidden')
+            if (run(/ng-disabled="([^"]+)"/)) throw Error('disabled')
+            run(/ng-click="([^"]+)"/)
           }
-          const footPrompt = board.indexOf('<div ng-if="freightDoorPrompt(data)')
-          const dialog = board.indexOf('<div ng-if="board.open')
-          click(state.onFoot ? board.slice(footPrompt, dialog) : board.slice(0, footPrompt), /<button[^>]*ng-click="openBoard\(\)"[^>]*>/)
-          if (!a.scope.board.open || a.scope.boardName(state) !== state.town.name) throw Error('wrong board')
-          click(board.slice(dialog), /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: state.town.jobs[0] })
+          if (state.onFoot) {
+            const prompt = a.document.body.children.find(c => c.className === 'ef-door-prompt')
+            const open = prompt?.children.find(c => c.textContent === 'Open jobs board')
+            if (!open || open.disabled) throw Error('no visible door action')
+            open.onclick()
+            if (!a.scope.board.open || a.scope.boardName(state) !== state.town.name) throw Error('wrong board')
+            const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
+            click(board, /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: row })
+          } else {
+            click(html, /<button class="ef-inline-take"[^>]*>/, { data: state, j: row })
+            if (a.scope.board.open) throw Error('inline take opened the board')
+          }
           process.stdout.write(JSON.stringify(a.commands.filter(s => /\.(takeJob|freightBoardOpened)\(/.test(s))))
         """
         run = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
                              input=json.dumps(payload), capture_output=True, text=True, check=True)
-        opened, take = json.loads(run.stdout)
-        self.assertIn(origin, opened)
-        self.lua.execute(opened)
+        *opened, take = json.loads(run.stdout)
+        self.assertEqual(len(opened), int(on_foot))
+        if opened:
+            self.assertIn(origin, opened[0])
+            self.lua.execute(opened[0])
         # The HUD gets a new terminal before the old click reaches Lua. Both stops are in range.
-        self.lua.execute('if walkToAccept then live.x = 1.8 else fakeEarth.pose = neighbour end')
+        self.lua.execute('if walkToAccept then live.x = 2.8 else fakeEarth.pose = neighbour end')
         for _ in range(15):
             self.core.onPreRender(0.1)
-        self.assertEqual(self.core.getState()['freightTerminal']['id'], self.lua.globals().neighbourId)
+        self.assertEqual(self.core.getState()['town']['id'], self.lua.globals().neighbourId)
         self.lua.execute(take)
         self.assertIn('Checking the road distance', self.core.getState()['tradeFeedback'])
         self.lua.execute('measuredRoad = 3900')

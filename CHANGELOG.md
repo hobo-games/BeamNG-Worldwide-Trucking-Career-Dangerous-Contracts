@@ -4,6 +4,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 ## Coming next
 
+- **Take jobs directly from the Town tab.** When you reach a business or town pickup, the row buttons show which offers you can take. At a freight door, the walk-up prompt opens the shared board or completes the delivery.
+
 - **Business freight in single player.** Nearby lists businesses alongside towns. Open the jobs board at a freight door or vehicle pickup point to take offers from that business. Deliveries can go to other businesses or towns.
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
