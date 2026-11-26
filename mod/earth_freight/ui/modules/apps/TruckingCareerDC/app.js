@@ -264,6 +264,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         d = d || scope.data || {}
         return !!(d.town && d.town.delivery && d.town.delivery.allowed) ||
           !!(d.load && d.load.drop && d.load.drop.delivery && d.load.drop.delivery.allowed) ||
+          !!(d.load && d.load.business && d.load.business.delivery && d.load.business.delivery.allowed) ||
           !!(d.beacon && d.beacon.pickUpAllowed)
       }
       // Two short rising notes, made here so the mod needs no sound files. Where the game has no

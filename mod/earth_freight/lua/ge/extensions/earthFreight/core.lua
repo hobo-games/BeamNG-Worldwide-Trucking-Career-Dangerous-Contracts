@@ -3208,15 +3208,14 @@ function M.new(deps)
         distanceMetres = current and places.roadEstimate(current, self.load.business or self:pickupSpot(to)) or nil,
         direction = current and location.compassPoint(location.bearing(current, self.load.business or self:pickupSpot(to))) or nil,
         lookup = self:businessWanted(),
-        -- With no business, its town's drop-off point and the needle to it.
         point = self:dropPointView(current),
       }
       local b = self.load.business
       if b then
-        local away = current and location.distance(current, b)
+        local point = loadView.point or {}
         local problem = self:businessProblem()
-        loadView.business = { name = b.name, kind = business.label(b), distanceMetres = away,
-          near = away ~= nil and away <= business.COUNTDOWN_METRES, inZone = away ~= nil and away <= business.RADIUS,
+        loadView.business = { name = b.name, kind = business.label(b), distanceMetres = point.distanceMetres,
+          near = point.near == true, inZone = point.inZone == true,
           radiusMetres = business.RADIUS, delivery = { allowed = problem == nil, problem = problem } }
       end
     end

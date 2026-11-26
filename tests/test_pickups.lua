@@ -82,6 +82,8 @@ do
   T.check(c:takeJob(id), 'job taken')
   T.eq(c:view().town.pickup, nil, 'no pickup card while on a job')
   T.near(location.distance(a.gps[#a.gps], stClair), 0, 1e-6, 'the GPS goes to St Clair\'s drop-off point')
+  c.lastSample.heading = 0
+  T.check(not c:view().load.point.near and c:view().load.point.arrow ~= nil, 'town needle works before the close-range countdown')
   -- Delivering with no business: at the drop-off point, St Clair's pickup point.
   F.drive(c, a, location.destination(stClair, 180, 200))
   v = c:view()

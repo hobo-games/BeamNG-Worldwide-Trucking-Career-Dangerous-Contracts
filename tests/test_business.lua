@@ -75,6 +75,12 @@ do
   -- 30 m off: still not.
   F.drive(c, a, location.destination(spot, 0, 30))
   T.check(c:view().load.business.near, 'countdown shown'); T.check(not c:view().load.business.inZone, 'outside the circle')
+  c.lastSample.heading = 0
+  local point = c:view().load.point
+  T.eq(point.name, 'Bunnings Warehouse', 'the compass points to the business')
+  T.eq(point.distanceMetres, 30, 'measured to the business instead of the town')
+  T.eq(point.radiusMetres, 25, 'business delivery uses its own stop radius')
+  T.near(point.arrow, 180, 0.5, 'needle points south while truck faces north')
   T.check(not c:deliver(), 'not at 30 m')
   -- 20 m off: delivered.
   F.drive(c, a, location.destination(spot, 0, 20))

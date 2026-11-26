@@ -38,6 +38,7 @@ The pickup point moves onto the nearest road a few seconds after you get close t
 
 # route | On the road
 The GPS is set when you take a job. If it goes missing, copy the drop-off coordinates on the Route tab into the BeamNG.Earth map.
+The job card's compass points straight to the drop-off at the town pickup point or the destination business. As you get close, it shows the exact distance left.
 Nearby on the Route tab lists the closest towns. Their dots show what each one pays well for, and GPS takes you there.
 In single player, the Town board may also show jobs from local freight businesses. Open an offer and press GPS to pickup. Park by the door and press Open freight jobs from the cab or on foot. The load goes on the truck when you get back in. If there is no door, stop at the business pickup point and press Take job from the truck.
 The HUD compass guides you to the closest discovered freight pickup. Once its door appears, the compass points to the door itself.

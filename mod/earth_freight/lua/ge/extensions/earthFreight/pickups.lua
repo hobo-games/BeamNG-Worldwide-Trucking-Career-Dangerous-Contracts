@@ -6,6 +6,7 @@
 -- The pure part is first; the controller's side below. The game calls are pickupWorld's.
 local location = require('earthFreight/location')
 local places = require('earthFreight/places')
+local business = require('earthFreight/business')
 local M = {}
 
 -- One-line settings. Tune these after testing in game.
@@ -132,23 +133,22 @@ function M.attach(c)
     return view
   end
 
-  -- The drop-off point of a job with no business to go to: its town's pickup point, with the same
-  -- needle once the player is within COUNTDOWN_METRES of it.
+  -- Delivery compass to the actual stop. Close to it, show straight-line metres and the delivery radius.
   function c:dropPointView(current)
     local load = self.load
-    if not load or load.drop or load.business or not current then return nil end
+    if not load or load.drop or not current then return nil end
     local town = places.get(load.to)
-    local spot = town and self:pickupSpot(town)
-    local away = spot and location.distance(current, spot)
-    if not away then return nil end
-    local bearing = away > 1 and location.bearing(current, spot) or nil
+    local spot = load.business or self:pickupSpot(town)
     local sample = self.lastSample
-    local heading = sample and location.finite(sample.heading) and sample.heading or self.heading
-    return {
-      distanceMetres = math.floor(away + 0.5), radiusMetres = M.RADIUS,
-      near = away <= M.COUNTDOWN_METRES, inZone = away <= M.RADIUS,
-      arrow = bearing and heading and (bearing - heading) % 360 or nil,
-    }
+    local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading or sample.cameraHeading) or self.heading
+    local view = M.compass(current, spot, heading)
+    if not view then return nil end
+    view.name = load.business and load.business.name or town.name .. ' drop-off point'
+    view.radiusMetres = load.business and business.RADIUS or M.RADIUS
+    view.near = view.distanceMetres <= (load.business and business.COUNTDOWN_METRES or M.COUNTDOWN_METRES)
+    view.inZone = view.distanceMetres <= view.radiusMetres
+    view.distanceMetres = math.floor(view.distanceMetres + 0.5)
+    return view
   end
 
   -- Sets the GPS to the pickup point of the town the player is in.

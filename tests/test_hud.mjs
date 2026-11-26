@@ -1033,7 +1033,7 @@ test('real businesses: the HUD picks one that suits the load, moves it to the ro
 })
 
 test('real businesses: the job card names the business, counts down the last metres and delivers there', () => {
-  assert.ok(html.includes('{{data.load.business.distanceMetres | number:0}} m to {{data.load.business.name}}'), 'countdown')
+  assert.ok(html.includes('{{data.load.point.distanceMetres | number:0}} m to {{data.load.point.name}}'), 'shared countdown to the exact stop')
   const a = app()
   a.state({ state: 'READY', load: { to: 'St Clair', pay: 900, distanceMetres: 5000, business: { name: 'Bunnings', near: true, distanceMetres: 120, inZone: false, delivery: { allowed: false } } } })
   assert.equal(a.scope.trip(a.scope.data).to, 'Bunnings, St Clair')
@@ -1677,6 +1677,10 @@ test('Drop-off point: close to it, the job card and the strip count the exact me
   assert.equal(a.scope.trip(a.scope.data).metres, 4000, 'far off: the road estimate')
   a.state({ state: 'READY', load: { to: 'St Clair', pay: 900, distanceMetres: 400, direction: 'north', point: { near: true, distanceMetres: 310, arrow: 10 } } })
   assert.equal(a.scope.trip(a.scope.data).metres, 310, 'close: straight to the point')
+  const business = { name: 'Freight Depot', near: true, distanceMetres: 21, delivery: { allowed: true } }
+  a.state({ state: 'READY', load: { to: 'St Clair', business, point: { near: true, distanceMetres: 21, arrow: 180 } } })
+  assert.equal(a.scope.trip(a.scope.data).metres, 21, 'business countdown uses the actual stop')
+  assert.equal(a.scope.atDestination(a.scope.data), true, 'business delivery lights the minimised HUD')
 })
 
 test('Relocate: the big map opens only when allowed, and the pop-up pays or goes back only when Lua allows it', () => {
