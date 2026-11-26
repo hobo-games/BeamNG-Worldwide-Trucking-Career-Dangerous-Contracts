@@ -255,7 +255,9 @@ function M.new(environment)
 
   local commercialFreight = { 'industrial_facility_or_service', 'manufacturer', 'supplier_or_distributor',
     'building_supply_store', 'hardware_home_and_garden_store', 'car_parts_and_accessories',
-    'hotel', 'group:lodging', 'group:shop', 'group:food' }
+    'hotel', 'group:lodging', 'group:shop', 'group:food', 'place_of_worship', 'buddhist_place_of_worship',
+    'christian_place_of_worship', 'hindu_place_of_worship', 'jewish_place_of_worship',
+    'muslim_place_of_worship', 'sikh_place_of_worship' }
 
   function a:findFreightDepots(point, done, delivery)
     if not has('places') or not location.valid(point) then return false end

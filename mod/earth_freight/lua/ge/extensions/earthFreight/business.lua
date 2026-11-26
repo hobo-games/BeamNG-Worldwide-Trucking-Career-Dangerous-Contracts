@@ -26,6 +26,7 @@ M.KINDS = {
   supermarket = 'Supermarket', hardware = 'Hardware store', builders = "Builders' merchant",
   car_parts = 'Car parts', garage = 'Garage', warehouse = 'Warehouse', factory = 'Factory',
   fuel = 'Fuel station', farm = 'Farm', garden = 'Garden centre', depot = 'Depot', terminal = 'Fuel terminal', business = 'Business',
+  worship = 'Place of worship',
 }
 
 function M.key(townId, goodId) return tostring(townId) .. ':' .. tostring(goodId) end

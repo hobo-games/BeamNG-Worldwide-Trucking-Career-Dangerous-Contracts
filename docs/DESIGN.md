@@ -476,6 +476,7 @@ Decided by MadMerick on 28 Oct (`beacons.lua`).
 | Q1 | Land-cover source the generator can actually sample | try a coarser set than ESA WorldCover first |
 | Q2 | Where a new game starts | **Decided:** Penrith, NSW |
 | Q3 | Which goods, at which sizes | **Decided:** parts, food, bricks (parcel); grain, gravel/ore (dry bulk); water, fuel (fluid) |
+| Q3a | How should the type of business affect available cargo? | **Future exploration:** Give different pickups and recipients suitable cargo, such as linens for hotels and supplies for community venues and places of worship. Keep general cargo available at freight depots. |
 | Q4 | Can we read career-mode cargo slots in Earth Freeroam? | capacity per vehicle class, set by us |
 | Q5 | Physical or abstract cargo | **Decided:** a number; space from the cargo boxes fitted, weight matters |
 | Q5a | How the load's weight reaches the physics | use the `cargoStorage` weight from the Cargo Load parts, if it works outside career |

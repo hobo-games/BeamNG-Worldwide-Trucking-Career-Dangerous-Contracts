@@ -44,7 +44,7 @@ In single player, the Town board may also show jobs from local freight businesse
 The HUD compass guides you to the closest discovered freight pickup. Once its door appears, the compass points to the door itself.
 Freight jobs show their delivery business before you collect the load. When the search finds no suitable business, the offer shows the destination town's pickup point.
 With the freight catalog, you can set GPS to a business before visiting its area. When you arrive, look for its offer or door.
-Where Earth finds no local freight depot, the mod looks for suitable businesses such as shops, hotels and industrial sites. In remote areas it also checks farther out in the map data Earth already has.
+Where Earth finds no local freight depot, the mod looks for other suitable stops, including shops, hotels, industrial sites and places of worship. In remote areas it also checks farther out in the map data Earth already has.
 Some jobs have no road at the end: follow the arrow on the Route tab and stop close to the spot.
 Abandoning a job costs {abandonFee}. Teleporting with a job on board cancels it for the same fee.
 

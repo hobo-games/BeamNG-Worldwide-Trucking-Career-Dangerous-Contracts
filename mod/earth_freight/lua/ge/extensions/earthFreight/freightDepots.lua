@@ -215,7 +215,8 @@ function M.new(adapter, scene, report, catalog)
     local best, priority
     for _, depot in ipairs(request.rows or {}) do
       if depot.key ~= job.depot.key and location.distance(town, depot) <= SEARCH_RADIUS then
-        local kind = deliveryKinds[depot.category] or 'business'
+        local worship = type(depot.category) == 'string' and depot.category:match('place_of_worship$')
+        local kind = deliveryKinds[depot.category] or (worship and 'worship' or 'business')
         local rank = freightKinds[kind] and 1 or 2
         if not priority or rank < priority then
           local candidate = business.clean({ name = depot.name, kind = kind,
