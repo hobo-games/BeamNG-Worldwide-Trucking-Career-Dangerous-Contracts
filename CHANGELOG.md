@@ -6,7 +6,7 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
-- **Freight business jobs in single player.** Park near a freight door and press **Open freight jobs** from the cab or after walking up to it. Pick an offer on the separate job screen. Jobs deliver to a nearby freight stop or business when Earth finds one, with the town pickup point as fallback. Nearby lists GPS for discovered freight pickups. Existing saves still work.
+- **Freight business jobs in single player.** Park near a freight door and press **Open freight jobs** from the cab or after walking up to it. Pick an offer on the separate job screen. The pickup door stays in place while you are still in the area. Jobs deliver to a nearby freight stop or business when Earth finds one, with the town pickup point as fallback. Nearby lists GPS for discovered freight pickups. Existing saves still work.
 
 ## Build 284 · 25 Nov 2026
 

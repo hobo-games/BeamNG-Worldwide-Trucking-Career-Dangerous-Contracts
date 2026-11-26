@@ -153,7 +153,15 @@ function M.new(adapter, scene, report)
     end
   end
 
-  function d:update(current, town, clock)
+  function d:update(current, town, clock, hauling)
+    if hauling then
+      -- Keep the placed pickup door while its surroundings are in use. Earth events clear it
+      -- immediately when the world frame changes, even if there is no fresh player position yet.
+      query = nil
+      local away = marker and current and location.distance(current, marker.depot)
+      if marker and (not marker.hit or (away and away > DOOR_RANGE)) then clearDoor() end
+      return
+    end
     if not current then
       clearDoor()
       query = nil

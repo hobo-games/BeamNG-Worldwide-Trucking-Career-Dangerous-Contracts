@@ -2852,10 +2852,10 @@ function M.new(deps)
     self:watchStations()
     self:watchPickups()
     if self.freight then
-      local current = not self.mp and self.state == 'READY' and self.arrived and not self.load and not self.hire
+      local current = not self.mp and self.state == 'READY' and self.arrived and not self.hire
         and sample.valid and sample or nil
-      self.freight:update(current, current and self:here(), self.clock)
-      if current and (not self.freightDeliveryCheckAt or self.clock >= self.freightDeliveryCheckAt) then
+      self.freight:update(current, current and not self.load and self:here(), self.clock, self.load ~= nil)
+      if current and not self.load and (not self.freightDeliveryCheckAt or self.clock >= self.freightDeliveryCheckAt) then
         self.freightDeliveryCheckAt = self.clock + 1
         local town = self:here() or self.freight:boardTown(current)
         if town and self.freight.towns[town.id] and #self.freight.towns[town.id] > 0 then
