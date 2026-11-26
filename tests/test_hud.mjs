@@ -801,7 +801,7 @@ test('each town job and dangerous contract has a GPS button to see where it goes
   assert.equal(a.commands.filter(c => c.includes('takeJob')).length, 0, 'without taking the job')
   a.scope.gpsToContract('death_road')
   assert.ok(a.commands.includes(fixed("gpsToContract('death_road')")), 'a dangerous contract sends its road')
-  assert.ok(html.includes('ng-click="j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId)"') && html.includes('ng-if="!j.drop" aria-label="Set the GPS'), 'no button on off-road drops')
+  assert.ok(html.includes('j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))') && html.includes('ng-if="!j.drop" aria-label="Set the GPS'), 'shared routes use exact endpoints and off-road drops have no button')
 })
 
 test('freight GPS can select a named pickup from Nearby or from the board', () => {

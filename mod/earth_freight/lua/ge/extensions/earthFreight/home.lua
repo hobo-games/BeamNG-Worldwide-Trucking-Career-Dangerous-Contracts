@@ -176,7 +176,7 @@ function M.attach(c)
     end
     local load = self.load
     if load then
-      local from, to = load.pickup or places.get(load.from), load.drop or load.business or places.get(load.to)
+      local from, to = load.origin or load.pickup or places.get(load.from), load.drop or load.destination or load.business or places.get(load.to)
       -- Contracts and beacon packages never get the base bonus or pay the toll. The bonus counts at the pickup
       -- (not on an off-road drop) and the drop-off; the toll only at the drop-off, and is what the job took.
       local counts = not load.contract and not load.beacon
@@ -186,7 +186,7 @@ function M.attach(c)
         if t then t.counts = ((t.mine or t.corp) and bonus or (not t.mine and not t.corp and toll)) or nil end
         return { latitude = p.latitude, longitude = p.longitude, name = name, turf = t }
       end
-      local fromTown, toTown = places.get(load.from), places.get(load.to)
+      local fromTown, toTown = load.origin or places.get(load.from), load.destination or places.get(load.to)
       out.job = {
         pickup = pin(from, fromTown and fromTown.name, counts and not load.drop, false),
         dropoff = pin(to, load.drop and 'Off-road drop' or (load.business and load.business.name) or (toTown and toTown.name), counts, counts),

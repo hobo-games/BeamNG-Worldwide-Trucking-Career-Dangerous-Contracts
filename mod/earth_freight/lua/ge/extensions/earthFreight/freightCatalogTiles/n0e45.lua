@@ -1,10 +1,14 @@
 -- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
 return [=[
 109dc5d28dd3476f942b1a6562683588	2.03812	45.34157	5	Galeyr Logistics
+18ea104854ba45f197a154b9594118d3	2.05743	45.35391	9	Hass Petroleum Somalia
+274586b1647342299ac1016b3112dadb	2.03852	45.30268	9	Somtrac
 2a2d89b4f86a4c2583a1ab1ee694dbd0	2.03268	45.31819	5	Osoble logistic Agency
+2a6af56d091e497eb3aa188d0555f9d8	2.01806	45.30355	9	Hass Petroleum Somalia
 2fac075b51e54a00ae9c51ca5fd80e28	2.03812	45.34157	5	Subiye Sourcing Solutions
 32420b8b1f2b4687a17458d68fdbb0cc	2.03852	45.30268	5	Terra Travel And Logistic Company
 3aba858ecf774804a7d8111839d6dd72	2.02229	45.30468	5	Galeyr Logistics
+45569e0764eb40ebb4f2bffe948131bb	2.03047	45.30296	3	Prime Store
 4cc18b608d2c482b919b7b5871a880e0	2.01806	45.30355	5	Bilan International logistics co.
 5440c707f72a41379c755450f41c2a78	2.03852	45.30268	5	HIlaac Cargo Services
 6038e892dd7747208d8ffd7363548dc6	2.05798	45.32799	5	Gadaf Kargo

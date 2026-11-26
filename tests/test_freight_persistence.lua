@@ -97,7 +97,11 @@ for _, onFoot in ipairs({ false, true }) do
   c:setJobDistance('medium')
   F.drive(c, adapter, pickup)
   if onFoot then garage.walking = true; F.advance(c, 0.2) end
-  local offer = c:view().freightTerminal.jobs[1]
+  local offer
+  for _, row in ipairs(c:view().freightTerminal.jobs) do
+    if row.to == 'Remote warehouse' and row.allowed then offer = row; break end
+  end
+  assert(offer)
   T.eq(offer.depot.destination, 'Remote warehouse', 'the direct offer uses the indexed destination')
   T.check(c:takeJob(offer.id, 50), 'accept the direct route')
   if onFoot then
@@ -110,7 +114,7 @@ for _, onFoot in ipairs({ false, true }) do
     T.check(c.load.drivenKm > 0, 'distance driven before Save')
   end
   local accepted = F.copy(c.load)
-  T.check(location.distance(accepted.business, places.get(accepted.to)) > business.MAX_FROM_TOWN,
+  T.check(places.nearest(accepted.destination, 1)[1].metres > business.MAX_FROM_TOWN,
     'the pinned destination lies outside the legacy town lookup radius')
   T.check(c:manualSave(), 'save the direct route: ' .. tostring(c.feedback))
   local saved = assert(c.store:load())
@@ -118,9 +122,9 @@ for _, onFoot in ipairs({ false, true }) do
   T.eq(saved.load.jobId, offer.id, 'the original offer ID is persisted')
 
   for _, mutate in ipairs({
-    function(load) load.business = nil end,
-    function(load) load.business.kind = 'unknown' end,
-    function(load) load.pickup.latitude = 91 end,
+    function(load) load.destination = nil end,
+    function(load) load.destination.type = 'unknown' end,
+    function(load) load.origin.latitude = 91 end,
     function(load) load.to = nil end,
     function(load) load.beacon = true end,
     function(load) load.jobId = 'bad id' end,
@@ -134,10 +138,10 @@ for _, onFoot in ipairs({ false, true }) do
   local latestSlot = io.files[A] and io.files[A].generation == saved.generation and A or B
   local valid = F.copy(io.files[latestSlot])
   local invalid = F.copy(saved)
-  invalid.load.freight = nil
+  invalid.load.origin = nil
   local writes = io.writes
   local result, why = c.store:save(invalid)
-  T.eq(result, nil, 'an ordinary load with a pickup coordinate is still refused')
+  T.eq(result, nil, 'a network load with a missing origin is refused')
   T.eq(why, 'invalid_load', 'the invalid load is diagnosed')
   T.eq(io.writes, writes, 'invalid direct-load shape triggers no disk write')
   io.writeFails = true
@@ -147,13 +151,13 @@ for _, onFoot in ipairs({ false, true }) do
 
   local r, restarted, cargo = restart(io, saved)
   T.check(P.equal(r.load, accepted), 'the route and progress restore without the original discovery provider')
-  samePoint(r.load.pickup, accepted.pickup, 'restart retains the original pickup coordinates')
-  samePoint(r:view().load.destination, accepted.business, 'restart retains the original delivery coordinates')
+  samePoint(r.load.origin, accepted.origin, 'restart retains the original pickup coordinates')
+  samePoint(r:view().load.destination, accepted.destination, 'restart retains the original delivery coordinates')
   local weight = cargo.weights[#cargo.weights]
   T.check(weight and weight.kg > 0, 'the accepted cargo is reapplied after restart')
   T.check(r:gpsToJob(), 'GPS can route to the saved delivery without a catalog')
-  samePoint(restarted.gps[#restarted.gps], accepted.business, 'GPS uses the saved business coordinates')
-  deliver(r, restarted, accepted.business, 'direct business freight')
+  samePoint(restarted.gps[#restarted.gps], accepted.destination, 'GPS uses the saved business coordinates')
+  deliver(r, restarted, accepted.destination, 'direct business freight')
 end
 
 -- Protocol v1 transports an upstream save through a mocked BeamMP session and leaves local SP alone.

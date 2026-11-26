@@ -102,11 +102,11 @@ Every pull request adds a line for players under **Coming next** in [`CHANGELOG.
 The standard package includes the checked-in Overture freight tiles. To refresh them, use the exact release's freight and commercial CSV exports with `id,name,latitude,longitude,category,taxonomy_primary` columns.
 
 ```
-python tools/make_freight_catalog.py path/to/worldwide_freight_depots.csv mod/earth_freight/lua/ge/extensions/earthFreight/freightCatalogTiles --release 2026-10-21.0 --commercial path/to/worldwide_commercial_pickup_locations.csv
+python tools/make_freight_catalog.py path/to/worldwide_freight_depots.csv mod/earth_freight/lua/ge/extensions/earthFreight/freightCatalogTiles --release 2026-10-21.0 --commercial path/to/worldwide_commercial_pickup_locations.csv tools/data/freight-local-overture-2026-10-21.0.csv
 python tools/package.py
 ```
 
-The catalog keeps freight and industrial records plus one suitable commercial fallback in each otherwise uncovered quarter-degree cell. The October exports include building supply stores in that fallback. The game loads tiles as needed and retains up to twelve parsed tiles. See [the catalog notices](mod/earth_freight/freight-catalog/NOTICE.txt) for data attribution.
+The catalog keeps freight and industrial facilities, a sample of up to three manufacturers and three building suppliers per tenth-degree cell, and two verified Overture stops around Gangsha. The game loads tiles as needed and retains up to twelve parsed tiles or 75,000 records. See [the catalog notices](mod/earth_freight/freight-catalog/NOTICE.txt) for data attribution.
 
 ### Credits
 

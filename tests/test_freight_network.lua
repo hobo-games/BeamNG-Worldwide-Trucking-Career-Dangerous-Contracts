@@ -1,0 +1,148 @@
+local T = dofile((arg[0]:match('^(.*)[/\\]') or '.') .. '/testlib.lua')
+local F = require('fixtures')
+local jobs = require('earthFreight/jobs')
+local goods = require('earthFreight/goods')
+local places = require('earthFreight/places')
+local location = require('earthFreight/location')
+local persistence = require('earthFreight/persistence')
+
+local town = places.at(F.PENRITH)
+local pickup = location.destination(town, 90, 220)
+local function pin(i, point, name)
+  return places.business(string.format('%032x', i), name, point.latitude, point.longitude, 'warehouse')
+end
+local origin = pin(100, pickup, 'Pickup Freight')
+local stops = { origin }
+for i, km in ipairs({ 0.45, 0.6, 1, 3, 5, 7, 9, 9.5, 10, 11, 11.5, 12, 18, 20, 25, 32, 50, 90 }) do
+  stops[#stops + 1] = pin(i, location.destination(pickup, 90, km * 1000 / places.ROAD_FACTOR), 'Warehouse ' .. i)
+end
+local tiles = {}
+for _, stop in ipairs(stops) do
+  local key = places.tileKey(stop.latitude, stop.longitude)
+  tiles[key] = (tiles[key] or '') .. string.format('%s\t%.8f\t%.8f\t1\t%s\n',
+    stop.id, stop.latitude, stop.longitude, stop.name)
+end
+local catalog = F.freightCatalog(tiles)
+local a = F.adapter()
+local requests, measuredMetres = {}, nil
+function a:setRoute(points) requests[#requests + 1] = F.copy(points); return true end
+function a:gpsRouteLength(point, start)
+  if start then
+    local pair = requests[#requests]
+    T.near(location.distance(start, pair[1].point), 0, 0.01, 'pricing reads the requested origin leg')
+    T.near(location.distance(point, pair[2].point), 0, 0.01, 'pricing reads the requested delivery leg')
+    return measuredMetres, 'planning'
+  end
+  return nil, 'planning'
+end
+local c, io, _, garage = F.controller({ adapter = a, freightScene = {}, freightCatalog = catalog })
+garage.fitted.box = 'pickup_cargo_load_box_m'
+c.now = function() return 50000 end
+F.advance(c, 3)
+c:setJobDistance('short')
+local function find(list, predicate)
+  for _, j in ipairs(list) do if predicate(j) then return j end end
+end
+T.check(find(c:board(town), function(j) return j.destination and j.destination.type == 'business' end), 'towns can generate direct business deliveries')
+T.check(find(c:board(town), function(j) return j.drop end), 'the town keeps its off-road offer')
+F.drive(c, a, pickup)
+T.eq(c:view().town.id, origin.id, 'approaching selects the business board')
+F.drive(c, a, location.destination(pickup, 0, 80))
+local awayBoard = c:view()
+T.eq(awayBoard.town.id, origin.id, 'the board remains browseable outside pickup range')
+T.check(not awayBoard.town.jobs[1].allowed, 'moving away only disables collection')
+F.drive(c, a, pickup)
+local function count(set)
+  local n = 0; for _ in pairs(set) do n = n + 1 end; return n
+end
+c:setJobDistance('any')
+local any = {}
+for _, j in ipairs(c:view().freightTerminal.jobs) do any[j.id] = j end
+for _, filter in ipairs({ 'short', 'medium', 'long' }) do
+  c:setJobDistance(filter)
+  local ids, destinations, cargo = {}, {}, {}
+  local view = c:view()
+  for i, j in ipairs(view.freightTerminal.jobs) do
+    local band = jobs.FILTERS[filter]
+    T.check(j.distanceMetres > band[1] * 1000 and j.distanceMetres <= band[2] * 1000, 'offer is within ' .. filter)
+    T.check(not ids[j.id], 'no duplicate offer IDs')
+    ids[j.id], destinations[j.toId], cargo[j.goodId] = true, true, true
+    T.eq(view.town.jobs[i].id, j.id, 'both HUDs use the same offer')
+    T.eq(view.town.jobs[i].pay, j.pay, 'both HUDs use the same quote')
+    T.check(any[j.id] and any[j.id].pay == j.pay, 'the same band offers are stable in Any')
+    if j.fluid then T.check(not j.allowed, 'fluid jobs remain listed in a truck without a tank') end
+  end
+  T.eq(count(destinations), 6, 'dense bands supply six distinct destinations')
+  T.eq(count(cargo), 4, 'all four existing cargo types are offered')
+end
+
+c:setJobDistance('short')
+local view = c:view()
+local first = find(view.freightTerminal.jobs, function(j) return j.allowed and j.toId == stops[2].id end)
+local other = find(view.freightTerminal.jobs, function(j) return j.allowed and j.toId == stops[3].id end)
+assert(first and other)
+local theBoard = c:board(c:boardOrigin(c:here(), c.lastSample))
+T.eq(c:board(c:boardOrigin(c:here(), c.lastSample)), theBoard, 'unchanged board refresh reuses its offers')
+T.check(c:gpsToFreightDrop(first.id), 'start road measurement from Delivery GPS')
+T.check(c:gpsToFreightDrop(first.id), 'repeated preview reuses pending request')
+local sameRoute = find(view.freightTerminal.jobs, function(j) return j.toId == first.toId and j.id ~= first.id end)
+T.check(c:gpsToFreightDrop(sameRoute.id), 'another cargo for the same pair shares the route')
+T.eq(#requests, 1, 'the preview submitted one route')
+T.near(location.distance(requests[1][1].point, pickup), 0, 0.1, 'GPS uses the exact business origin')
+T.near(location.distance(requests[1][2].point, stops[2]), 0, 0.1, 'GPS uses the exact business destination')
+measuredMetres = 750
+F.advance(c, 1.2)
+local quoted = find(c:view().freightTerminal.jobs, function(j) return j.id == first.id end)
+T.check(quoted.byRoad and quoted.pay > first.pay, 'longer actual road raises the shared quote')
+T.eq(quoted.distanceMetres, 750, 'the measured distance is displayed')
+
+measuredMetres = nil
+T.check(c:takeJob(other.id), 'acceptance starts road measurement if not previewed')
+T.eq(c.load, nil, 'acceptance waits asynchronously')
+T.check(not c:takeJob(other.id), 'repeat click cannot bypass pending pricing')
+T.eq(#requests, 2, 'acceptance submits once')
+measuredMetres = 1500
+F.advance(c, 1.2)
+local accepted = assert(c.load)
+T.eq(accepted.jobId, other.id, 'measurement preserves the selected offer')
+T.eq(accepted.roadKm, 1.5, 'accepted job costs use the measured route')
+T.check(accepted.pay > other.pay, 'pay is agreed after measurement')
+local pay = accepted.pay
+T.check(not c:repriceLoad(accepted.from, accepted.to, 4), 'a later route cannot reprice the accepted job')
+T.eq(c.load.pay, pay, 'payout remains locked')
+T.check(c:manualSave(), 'save the locked payout')
+local restored = F.controller({ io = io, adapter = F.adapter(F.copy(a.pose)) })
+T.check(persistence.equal(restored.load, accepted), 'reload keeps the complete measured job without discovery')
+T.eq(restored.load.pay, pay, 'reload preserves the locked payout')
+
+local before = jobs.need(accepted.destination, goods.get(accepted.good), c.needs, c.now())
+F.drive(c, a, accepted.destination)
+T.check(c:deliver(), 'delivery uses the saved business point')
+T.check(jobs.need(accepted.destination, goods.get(accepted.good), c.needs, c.now()) < before,
+  'business receives the existing demand saturation and recovery rules')
+
+F.advance(c, 1)
+local fallback = assert(find(c:view().freightTerminal.jobs, function(j) return j.allowed and not j.byRoad end))
+measuredMetres = nil
+T.check(c:takeJob(fallback.id), 'an unmeasured fallback offer starts a route')
+F.advance(c, 10)
+T.eq(c.load.jobId, fallback.id, 'routing timeout still collects the requested job')
+T.eq(c.load.pay, fallback.pay, 'routing failure locks the existing estimated quote')
+
+-- Only one mapped business in a remote non-town origin, with a town available in this synthetic band.
+local townFallback = c.freight:candidates(stops[#stops], jobs.FILTERS.medium)
+for _, row in ipairs(townFallback) do T.check(row.place.id ~= stops[#stops].id, 'fallback excludes the origin') end
+local solo = jobs.board(origin, 0, {}, 1, 'short', function()
+  return { { place = town, km = jobs.roadKm(origin, town) } }
+end)
+T.eq(#solo, 4, 'one eligible fallback can offer the four cargos')
+T.eq(solo[1].destination.id, town.id, 'business-to-town uses the same generator')
+local remote = pin(9999, { latitude = 1, longitude = -140 }, 'Remote pickup')
+local remoteTo = pin(9998, location.destination(remote, 90, 150000), 'Remote warehouse')
+local remoteBoard = jobs.board(remote, 0, {}, 0, 'long', function()
+  return { { place = remoteTo, km = jobs.roadKm(remote, remoteTo) } }
+end)
+T.eq(remoteBoard[1].from, remote.id, 'a remote business generates its own offers without a town')
+T.check(remoteBoard[1].id ~= first.id, 'different origins have different offer identities')
+
+T.done('Unified freight boards and routing')

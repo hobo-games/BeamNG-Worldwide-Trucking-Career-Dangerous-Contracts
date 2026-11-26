@@ -6,6 +6,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Businesses have their own freight boards.** Take jobs between businesses and towns, or between two businesses in the same area. The boards use the existing parts, bricks, water and fuel economy. Delivery GPS can update the quote using the road between the pickup and drop-off. Your pay is locked when you collect.
+
 - **Find freight businesses before driving there.** Nearby lists bundled business stops alongside towns by distance. You can set GPS before their scenery loads. Hollow dots show when demand information is unavailable.
 
 - **Save and resume business-to-business deliveries.** Active freight jobs keep their pickup, destination, cargo, agreed pay and driving progress when you save and return. Existing town jobs and careers still load.

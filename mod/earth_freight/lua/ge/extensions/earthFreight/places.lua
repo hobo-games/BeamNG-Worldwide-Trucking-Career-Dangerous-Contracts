@@ -93,6 +93,17 @@ function M.business(id, name, latitude, longitude, category)
       and name ~= '' and location.valid(place) then return place end
 end
 
+local businessRanks = {
+  freight_and_cargo_service = 1, motor_freight_trucking = 1, freight_forwarding_agency = 1,
+  distribution_service = 1, railroad_freight = 1, b2b_transportation_and_storage_service = 1, warehouse = 1,
+  industrial_facility_or_service = 2, manufacturer = 2,
+}
+
+function M.businessRank(place)
+  local category = place.category or ''
+  return businessRanks[category] or (category:find('place_of_worship$', 1) and 4 or 3)
+end
+
 -- Nearby uses one estimated-road distance and one ordering rule across providers.
 function M.nearby(point, band, limit, except, businesses)
   local out, seen = {}, {}

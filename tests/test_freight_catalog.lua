@@ -73,7 +73,7 @@ T.eq(rows[1].type, 'business', 'shared location model identifies businesses')
 T.eq(rows[1].source, 'overture', 'shared location model retains the source')
 T.eq(rows[1].category, 'warehouse', 'shared location model retains the category')
 T.eq(#rows[1].dots, 4, 'businesses share the four economic columns')
-for _, dot in ipairs(rows[1].dots) do T.eq(dot.level, nil, 'business demand is unavailable') end
+for _, dot in ipairs(rows[1].dots) do T.check(dot.level, 'business demand has a level') end
 local town
 for _, item in ipairs(rows) do if item.type == 'town' then town = item; break end end
 T.check(town and #town.dots == 4 and town.dots[1].level, 'towns retain their four economic values')
@@ -99,8 +99,8 @@ end
 T.check(accepted, 'an indexed pickup offers business-to-business jobs even without the Earth search')
 if accepted then
   T.check(c:takeJob(accepted.id), 'accepts the direct business route')
-  T.eq(c.load.business.name, 'Medium Freight', 'the accepted route keeps the pinned delivery business')
-  T.near(location.distance(c.load.pickup, nearby), 0, 1, 'distance checks use the real origin business')
+  T.eq(c.load.destination.name, 'Medium Freight', 'the accepted route keeps the pinned delivery business')
+  T.near(location.distance(c.load.origin, nearby), 0, 1, 'distance checks use the real origin business')
 end
 
 local localEarth = F.adapter()

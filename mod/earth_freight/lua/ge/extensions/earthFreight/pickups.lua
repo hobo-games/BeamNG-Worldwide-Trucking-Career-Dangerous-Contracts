@@ -106,7 +106,7 @@ function M.attach(c)
               location.distance(place, spot) or 0))
             -- A GPS set to the town follows its point onto the road.
             if self.gpsTown == place.id then
-              if self.load and self.load.to == place.id and not self.load.business then self:gpsToJob()
+              if self.load and self.load.to == place.id and not self.load.business and not self.load.destination then self:gpsToJob()
               else self:gpsToTown(place.id) end
             end
             if self.gpsPickup == place.id then self:gpsToPickup() end
@@ -137,15 +137,15 @@ function M.attach(c)
   function c:dropPointView(current)
     local load = self.load
     if not load or load.drop or not current then return nil end
-    local town = places.get(load.to)
-    local spot = load.business or self:pickupSpot(town)
+    local town = load.destination or places.get(load.to)
+    local spot = load.destination or load.business or self:pickupSpot(town)
     local sample = self.lastSample
     local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading or sample.cameraHeading) or self.heading
     local view = M.compass(current, spot, heading)
     if not view then return nil end
-    view.name = load.business and load.business.name or town.name .. ' drop-off point'
-    view.radiusMetres = load.business and business.RADIUS or M.RADIUS
-    view.near = view.distanceMetres <= (load.business and business.COUNTDOWN_METRES or M.COUNTDOWN_METRES)
+    view.name = load.business and load.business.name or town.name .. (town.type == 'business' and '' or ' drop-off point')
+    view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
+    view.near = view.distanceMetres <= ((load.business or town.type == 'business') and business.COUNTDOWN_METRES or M.COUNTDOWN_METRES)
     view.inZone = view.distanceMetres <= view.radiusMetres
     view.distanceMetres = math.floor(view.distanceMetres + 0.5)
     return view

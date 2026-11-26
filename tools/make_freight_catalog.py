@@ -13,7 +13,7 @@ KINDS = {
     'warehouse', 'distribution_service', 'railroad_freight', 'b2b_transportation_and_storage_service',
 }
 TILE_DEGREES = 5
-INDUSTRIAL = {'industrial_facility_or_service'}
+INDUSTRIAL = {'industrial_facility_or_service', 'manufacturer'}
 FALLBACK = {'building_supply_store', 'hotel', 'place_of_worship', 'buddhist_place_of_worship'}
 CATEGORIES = sorted(KINDS | INDUSTRIAL | FALLBACK)
 CATEGORY_CODES = {kind: i for i, kind in enumerate(CATEGORIES, 1)}
@@ -41,36 +41,42 @@ def tile_key(lat, lon):
 
 
 def local_cell(lat, lon):
-    return math.floor(lat * 4), math.floor(lon * 4) % 1440
+    return math.floor(lat * 10), math.floor(lon * 10) % 3600
 
 
-def build(source: Path, output: Path, release: str, commercial: Path | None = None):
+def build(source: Path, output: Path, release: str, commercial: list[Path] | None = None):
     tiles = defaultdict(list)
     known = set()
-    served, counts = set(), defaultdict(int)
+    counts = defaultdict(int)
 
     def add(record):
         key, lat, lon, kind, name = record
         if key in known:
             return
         known.add(key)
-        served.add(local_cell(lat, lon))
         counts[kind] += 1
         tiles[tile_key(lat, lon)].append(f'{key}\t{lat:.5f}\t{lon:.5f}\t{CATEGORY_CODES[kind]}\t{name}')
 
     for record in records(source, KINDS):
         add(record)
-    if commercial:
-        for record in records(commercial, INDUSTRIAL):
-            add(record)
-        # Keep one fallback per local grid cell with no freight or industrial record.
-        sparse = {}
-        for record in records(commercial, FALLBACK):
-            key, lat, lon, _, _ = record
-            cell = local_cell(lat, lon)
-            if key not in known and cell not in served and (cell not in sparse or record < sparse[cell]):
-                sparse[cell] = record
-        for record in sorted(sparse.values()):
+    samples = defaultdict(list)
+    for csv_file in commercial or []:
+        for record in records(csv_file, INDUSTRIAL | FALLBACK):
+            key, lat, lon, kind, _ = record
+            if key in known:
+                continue
+            if kind in {'industrial_facility_or_service', 'hotel', 'place_of_worship', 'buddhist_place_of_worship'}:
+                add(record)
+                continue
+            # A small, deterministic sample adds choices without importing whole retail/manufacturing categories.
+            bucket = samples[(local_cell(lat, lon), kind)]
+            if len(bucket) < 3 or record < bucket[-1]:
+                if record not in bucket:
+                    bucket.append(record)
+                    bucket.sort()
+                    del bucket[3:]
+    for bucket in samples.values():
+        for record in bucket:
             add(record)
 
     if not tiles:
@@ -101,6 +107,6 @@ if __name__ == '__main__':
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--release', required=True)
-    parser.add_argument('--commercial', type=Path)
+    parser.add_argument('--commercial', type=Path, nargs='+')
     arguments = parser.parse_args()
     build(arguments.source, arguments.output, arguments.release, arguments.commercial)

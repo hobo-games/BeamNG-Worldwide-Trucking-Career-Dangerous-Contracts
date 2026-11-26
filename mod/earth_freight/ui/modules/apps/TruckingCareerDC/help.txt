@@ -43,6 +43,7 @@ Nearby on the Route tab lists towns and freight pickups together, closest first.
 In single player, the Town board shows jobs from local freight businesses in order of pickup distance. When there are no local freight offers, it shows town-centre pickup jobs. Open an offer and press GPS to pickup. At the site, press Open freight jobs beside the door from the cab or on foot. At a vehicle pickup point, stay in your truck and press the same button.
 The HUD compass guides you to the closest discovered freight pickup. Once its door appears, the compass points to the door itself.
 Freight jobs show their delivery business before you collect the load. When the search finds no suitable business, the offer shows the destination town's pickup point.
+Businesses post their own jobs and have their own demand for parts, bricks, water and fuel. Use Delivery GPS to check the road. If routing takes too long, the board's estimate sets the pay when you collect.
 Save from the truck after collecting a freight job. When you resume, the Route tab still points to the delivery address you accepted.
 With the freight catalog, you can set GPS to a business before visiting its area. When you arrive, look for its offer or door.
 Freight jobs use named delivery sites in the selected range when available, including short runs between stops in the same town. Freight depots and warehouses come first, followed by other suitable stops. A town pickup point can take the delivery if the freight board finds no suitable site.

@@ -44,6 +44,7 @@ M.LONG_HAUL = { 20, 60 }
 M.LONG_KM = 300
 M.FILTERS = { short = M.BANDS[1], medium = M.BANDS[2], long = { M.BANDS[3][1], M.LONG_KM } }
 M.DISTANCES = { short = 1, medium = 2, long = 3 }
+M.FREIGHT_TARGET, M.FREIGHT_LIMIT = 5, 6
 -- Town need: a seeded start between NEED_LOW and NEED_HIGH, plus CHARACTER_BONUS for the good the
 -- town is known for, less what deliveries took. Always between MIN_NEED and MAX_NEED. The start
 -- leans a little above the base, so most towns have something worth carrying and red is rare
@@ -130,6 +131,7 @@ end
 -- What a town is known for: cities want parts, and other towns are seeded as building towns
 -- (bricks), farming towns (water) or neither. Returns the kind and the good, or nil.
 function M.character(place)
+  if place.type == 'business' then return nil end
   if place.size == 'city' then return 'city', 'parts' end
   local h = hash01(place.id .. ':character')
   if h < 0.3 then return 'building', 'bricks' end
@@ -211,7 +213,7 @@ end
 -- magnate.lua): that share of each end's multiplier is added on top of the usual capped bonus, and
 -- the quote's baseBonus is how much it added to road.
 function M.quote(job, units, needs, now, shareAt)
-  local good, from, to = goods.get(job.good), places.get(job.from), places.get(job.to)
+  local good, from, to = goods.get(job.good), job.origin or places.get(job.from), job.destination or places.get(job.to)
   if job.contract then
     local base, times = M.basePay(good, units, M.BASE_KM), contracts.get(job.contract).pay
     return { pay = units > 0 and math.max(10, round10(base * times)) or 0, base = round10(base),
@@ -296,7 +298,43 @@ end
 -- least one job is decent: if none pays its base rate, the best one is raised to it. distance is
 -- the Distance filter (see DISTANCES): its band holds every town job, and a job that had to go
 -- outside it, for want of towns that far, is marked outside.
-function M.board(from, seed, needs, now, distance)
+function M.board(from, seed, needs, now, distance, candidates)
+  if candidates then
+    local out, cargo = {}, goods.carried()
+    local bands = M.FILTERS[distance] and { distance } or { 'short', 'medium', 'long' }
+    seed = tostring(seed or 0)
+    for _, name in ipairs(bands) do
+      local band = M.FILTERS[name]
+      local picked, seen = {}, {}
+      for _, d in ipairs(candidates(from, band)) do
+        if d.place.id ~= from.id and not seen[d.place.id] and d.km > band[1] and d.km <= band[2] then
+          seen[d.place.id] = true
+          picked[#picked + 1] = d
+          if #picked == M.FREIGHT_LIMIT then break end
+        end
+      end
+      local offset = math.floor(hash01(from.id .. ':' .. seed .. ':' .. name) * #cargo)
+      local best, factor
+      for i, d in ipairs(picked) do
+        for n = 1, #picked == 1 and #cargo or 2 do
+          local index = #picked == 1 and n or ((offset + i - 1) % 2) + (n - 1) * 2 + 1
+          local good = cargo[index]
+          local offer = job(from, d, good, seed)
+          offer.id = 'route_' .. from.id .. '_' .. offer.id
+          offer.origin, offer.destination = from, d.place
+          out[#out + 1] = offer
+          local f = M.quote(offer, 1, needs, now).factor
+          if not factor or f > factor then best, factor = offer, f end
+        end
+      end
+      if best and factor < 1 then best.decent = true end
+    end
+    if from.type ~= 'business' then
+      out[#out + 1] = M.dropJob(from, seed)
+      if M.CONTRACTS then out[#out + 1] = M.contractJob(from, seed) end
+    end
+    return out
+  end
   local only = M.FILTERS[distance]
   local reach = only and only[2] or (not M.CONTRACTS and M.LONG_HAUL[2]) or M.MAX_KM
   local list = M.destinations(from, math.max(M.MAX_KM, reach))

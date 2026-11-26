@@ -216,13 +216,23 @@ function M.new(environment)
   -- else the distance left on a planned route. Returns metres, or nil and why: 'none' (no GPS
   -- destination, or no API), 'other' (the GPS goes somewhere else now), 'planning' (no road route
   -- yet: still planning, or Earth's app is offline and it only points the way).
-  function a:gpsRouteLength(point)
+  function a:gpsRouteLength(point, origin)
     if not location.valid(point) then return nil, 'none' end
     local ok, g = call('gps')
     if not ok or type(g) ~= 'table' then return nil, 'none' end
     local target = position(tonumber(g.lat), tonumber(g.lon))
     if not target or (location.distance(target, point) or math.huge) > M.GPS_MATCH_METRES then return nil, 'other' end
     if g.planning == true or not location.finite(g.routeVersion) or g.routeVersion <= 0 then return nil, 'planning' end
+    if origin then
+      local waypoint = g.waypoints and g.waypoints[1]
+      if waypoint then
+        local start = position(tonumber(waypoint.lat), tonumber(waypoint.lon))
+        if not start or location.distance(start, origin) > M.GPS_MATCH_METRES then return nil, 'other' end
+      end
+      local leg = type(g.legs) == 'table' and #g.legs == 2 and g.legs[2]
+      if type(leg) == 'table' and location.finite(leg[1]) and leg[1] > 0 then return leg[1] end
+      return nil, 'planning'
+    end
     if has('routeGeometry') then
       local okRoute, r = call('gpsRoute')
       if okRoute and type(r) == 'table' and location.finite(r.dist) and r.dist > 0

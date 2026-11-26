@@ -262,6 +262,18 @@ do
   T.eq(g:gpsRouteLength(town), 19600, 'the planned route\'s whole length')
   route.version = 2
   T.eq(g:gpsRouteLength(town), 18500, 'not an old plan\'s')
+  local pickup = { latitude = -33.71, longitude = 150.8 }
+  status.waypoints = { { lat = pickup.latitude, lon = pickup.longitude } }
+  status.legs = { { 444, 30 }, { 1865, 115 } }
+  T.eq(g:gpsRouteLength(town, pickup), 1865, 'freight pricing uses the pickup-to-delivery leg alone')
+  status.waypoints = {}
+  T.eq(g:gpsRouteLength(town, pickup), 1865, 'the measured leg survives reaching the waypoint')
+  status.waypoints = { { lat = -33.73, lon = 150.8 } }
+  m, why = g:gpsRouteLength(town, pickup)
+  T.check(m == nil and why == 'other', 'an unrelated origin cannot supply the freight distance')
+  status.waypoints, status.legs = {}, { { 1234, 50 } }
+  m, why = g:gpsRouteLength(town, pickup)
+  T.check(m == nil and why == 'planning', 'a one-leg route cannot substitute the player position for the freight origin')
   api.gps = function() error('changed') end
   m, why = g:gpsRouteLength(town)
   T.check(m == nil and why == 'none', 'a changed GPS call is contained')

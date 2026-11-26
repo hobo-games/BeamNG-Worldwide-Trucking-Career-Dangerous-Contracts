@@ -115,6 +115,18 @@ local function km(v)
   if type(v) == 'number' and v == v and v > 0 and v < 100000 then return v end
 end
 
+local function endpoint(value, id)
+  if not location.valid(value) or value.id ~= id or type(value.name) ~= 'string' or not optionalString(value.name) then return nil end
+  local kind = value.type
+  if kind == 'town' then
+    if not id:match('^gn%d+$') then return nil end
+  elseif kind ~= 'business' or #id ~= 32 or not id:match('^[0-9a-f]+$') then
+    return nil
+  end
+  return { id = id, type = kind, name = value.name, latitude = value.latitude, longitude = value.longitude,
+    boost = location.finite(value.boost) and value.boost or nil }
+end
+
 local function load(l)
   if type(l) ~= 'table' or type(l.good) ~= 'string' or not optionalString(l.good) or not integer(l.slots, 1)
       or not amount(l.kg) or type(l.from) ~= 'string' or not optionalString(l.from)
@@ -122,6 +134,12 @@ local function load(l)
   if (l.pay ~= nil and not integer(l.pay, 0)) or (l.paid ~= nil and not integer(l.paid, 0))
       or (l.pay == nil and l.paid == nil) or (l.units ~= nil and not integer(l.units, 1)) then return nil end
   if l.drop ~= nil and not drop(l.drop) then return nil end
+  local origin, destination
+  if l.origin ~= nil or l.destination ~= nil then
+    if not l.to or l.drop or l.beacon or l.fuelRun then return nil end
+    origin, destination = endpoint(l.origin, l.from), endpoint(l.destination, l.to)
+    if not origin or not destination or l.from == l.to then return nil end
+  end
   local pickup = drop(l.pickup)
   if l.pickup ~= nil and not pickup then return nil end
   if l.beacon ~= nil and (l.beacon ~= true or l.pickup == nil) then return nil end
@@ -148,7 +166,7 @@ local function load(l)
   local directFreight = pickup and l.freight == true and shop and l.to ~= nil and not l.fuelRun
   if pickup and l.drop == nil and (not directFreight or not business.clean(shop)) then return nil end
   if l.beacon and not l.drop then return nil end
-  if l.jobId ~= nil and (not directFreight or type(l.jobId) ~= 'string' or #l.jobId > 112
+  if l.jobId ~= nil and (not (origin or directFreight) or type(l.jobId) ~= 'string' or #l.jobId > 112
       or not l.jobId:match('^[a-z0-9_]+$')) then return nil end
   -- A fuel run (fuelruns.lua).
   if l.fuelRun ~= nil and (l.fuelRun ~= true or l.drop ~= nil) then return nil end
@@ -158,7 +176,7 @@ local function load(l)
     toll = { owner = l.toll.owner:sub(1, 32), amount = l.toll.amount }
   end
   return { good = l.good, units = l.units, slots = l.slots, kg = l.kg or 0, pay = l.pay, paid = l.paid,
-    from = l.from, to = l.to, drivenKm = l.drivenKm or 0, drop = drop(l.drop),
+    from = l.from, to = l.to, origin = origin, destination = destination, drivenKm = l.drivenKm or 0, drop = drop(l.drop),
     contract = l.contract, started = l.contract and l.started == true or nil, fee = l.contract and l.fee or nil,
     pickup = pickup, jobId = l.jobId, beacon = l.beacon, trailerUnits = l.trailerUnits, business = shop, ship = container,
     -- JATO rockets were fitted on this job online (rockets.lua): it pays nothing.

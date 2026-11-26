@@ -1,7 +1,7 @@
 -- Overture business tiles use the same naming, size and local grid as GeoNames.
 local location = require('earthFreight/location')
 local places = require('earthFreight/places')
-local M = { CACHE_TILES = 12 }
+local M = { CACHE_TILES = 12, CACHE_RECORDS = 75000 }
 local STEP, CELL = places.TILE_DEGREES, places.CELL_DEGREES
 local COLS = 360 / CELL
 local floor = math.floor
@@ -46,21 +46,22 @@ function M.new(index, read, capacity)
         entry.records = entry.records + 1
       end
     end
-    if count >= capacity then
+    if entry.records > M.CACHE_RECORDS then return entry.cells end
+    while count >= capacity or records + entry.records > M.CACHE_RECORDS do
       local oldest
       for k, value in pairs(cache) do
         if not oldest or value.used < cache[oldest].used then oldest = k end
       end
       records, evictions = records - cache[oldest].records, evictions + 1
       cache[oldest] = nil
-    else
-      count = count + 1
+      count = count - 1
     end
+    count = count + 1
     cache[key], records = entry, records + entry.records
     return entry.cells
   end
 
-  function catalog:within(point, minKm, maxKm, limit, exclude, accepts)
+  function catalog:within(point, minKm, maxKm, limit, exclude, rank)
     local found, touched = {}, {}
     if not location.valid(point) then return found end
     local angular = maxKm / places.ROAD_FACTOR / 6371
@@ -83,9 +84,8 @@ function M.new(index, read, capacity)
             for x = math.max(tileWest, west), math.min(tileWest + STEP / CELL - 1, east) do
               for _, place in ipairs(cells[y * COLS + x % COLS] or {}) do
                 local metres = places.roadEstimate(point, place)
-                if place.id ~= exclude and metres and (minKm == 0 or metres > minKm * 1000) and metres <= maxKm * 1000
-                    and (not accepts or accepts(place)) then
-                  found[#found + 1] = { place = place, metres = metres }
+                if place.id ~= exclude and metres and (minKm == 0 or metres > minKm * 1000) and metres <= maxKm * 1000 then
+                  found[#found + 1] = { place = place, metres = metres, rank = rank and rank(place) }
                 end
               end
             end
@@ -94,6 +94,7 @@ function M.new(index, read, capacity)
       end
     end
     table.sort(found, function(a, b)
+      if a.rank ~= b.rank then return a.rank < b.rank end
       return a.metres == b.metres and a.place.id < b.place.id or a.metres < b.metres
     end)
     local nearest, ids, names = {}, {}, {}
