@@ -269,7 +269,20 @@ function M.resolve(adapter, depot, rows)
   local reason = 'no eligible road-facing wall'
   for _, wall in ipairs(M.frontages(building, graphRoads(building, graph), asset.halfWidth, pose.z)) do
     local hit, rejected = physicalWall(wall, building, neighbours, asset)
-    if hit then return hit end
+    if hit then
+      -- Keep the resolved geometry. Reject a door with no clear walking approach from its road.
+      local road = shift(wall.mid, wall.v, 1)
+      local approach = shift(hit.pos, hit.outward, asset.frontDepth + 0.35)
+      local blocked
+      for _, height in ipairs({ 0.5, 1.3 }) do
+        road.z, approach.z = wall.z + height, hit.pos.z - asset.originLift + height
+        local walk = delta(approach, road)
+        local length = norm(walk)
+        if length > 0 and ray(road, shift(point(0, 0, 0), walk, 1 / length), length) then blocked = true; break end
+      end
+      if not blocked then return hit end
+      rejected = 'walking approach from the road is blocked'
+    end
     reason = rejected or reason
   end
   return nil, reason

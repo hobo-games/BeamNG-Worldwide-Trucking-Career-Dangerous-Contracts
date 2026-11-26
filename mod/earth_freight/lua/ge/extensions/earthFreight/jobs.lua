@@ -44,7 +44,7 @@ M.LONG_HAUL = { 20, 60 }
 M.LONG_KM = 300
 M.FILTERS = { short = M.BANDS[1], medium = M.BANDS[2], long = { M.BANDS[3][1], M.LONG_KM } }
 M.DISTANCES = { short = 1, medium = 2, long = 3 }
-M.FREIGHT_TARGET, M.FREIGHT_LIMIT = 5, 6
+M.FREIGHT_TARGET, M.FREIGHT_LIMIT, M.FREIGHT_MIN_METRES = 5, 6, 250
 -- Town need: a seeded start between NEED_LOW and NEED_HIGH, plus CHARACTER_BONUS for the good the
 -- town is known for, less what deliveries took. Always between MIN_NEED and MAX_NEED. The start
 -- leans a little above the base, so most towns have something worth carrying and red is rare
@@ -298,6 +298,13 @@ end
 -- least one job is decent: if none pays its base rate, the best one is raised to it. distance is
 -- the Distance filter (see DISTANCES): its band holds every town job, and a job that had to go
 -- outside it, for want of towns that far, is marked outside.
+function M.freightDistanceAllowed(from, to, estimatedMetres)
+  if from.type ~= 'business' and to.type ~= 'business' then return true end
+  local metres = estimatedMetres and estimatedMetres / places.ROAD_FACTOR or location.distance(from, to)
+  -- Leave room for the rounding error of a point projected exactly to the threshold.
+  return metres and metres + 1e-6 >= M.FREIGHT_MIN_METRES
+end
+
 function M.board(from, seed, needs, now, distance, candidates)
   if candidates then
     local out, cargo = {}, goods.carried()
@@ -307,7 +314,8 @@ function M.board(from, seed, needs, now, distance, candidates)
       local band = M.FILTERS[name]
       local picked, seen = {}, {}
       for _, d in ipairs(candidates(from, band)) do
-        if d.place.id ~= from.id and not seen[d.place.id] and d.km > band[1] and d.km <= band[2] then
+        if d.place.id ~= from.id and not seen[d.place.id] and d.km > band[1] and d.km <= band[2]
+            and M.freightDistanceAllowed(from, d.place) then
           seen[d.place.id] = true
           picked[#picked + 1] = d
           if #picked == M.FREIGHT_LIMIT then break end

@@ -8,24 +8,30 @@ local depot = { id = 'c1571340-7526-489b-8968-d1243c0af6b7', name = 'Test Freigh
   lat = atDepot.latitude, lon = atDepot.longitude, open = 'open' }
 local a, pos = F.adapter(), { x = 35, y = 0, z = 0 }
 local queried, footprints, reset
-local placed, removed, detached = 0, 0, 0
+local placed, removed, detached, requests = 0, 0, 0, 0
+local footprintStop
 local scene = {}
+local freightDestination = location.destination(atDepot, 0, 900)
+local destinationId = string.rep("c", 32)
 
 function a:findFreightDepots(point, done)
   queried = done
   return true
 end
-function a:freightFootprints(point, done) footprints = done; return true end
+function a:freightFootprints(point, done)
+  requests, footprintStop, footprints = requests + 1, point.id, done
+  return true
+end
 function a:entranceFrame(point) return 0, 0, pos end
-function a:entranceGeo()
-  return location.destination(atDepot, 0, 12)
+function a:entranceGeo(point)
+  return point.x == 100 and location.destination(freightDestination, 0, 8) or location.destination(atDepot, 0, 12)
 end
 function a:watchEntranceFrame(callback)
   reset = callback
   return function() detached = detached + 1 end
 end
 function scene.resolve(adapter, point, rows)
-  return rows[1] and { pos = { x = 0, y = 0, z = 0 } } or nil
+  return rows[1] and { pos = { x = point.id == destinationId and 100 or 0, y = 0, z = 0 } } or nil
 end
 function scene.spawn()
   placed = placed + 1
@@ -43,8 +49,7 @@ queried({ pending = true, places = { depot } })
 T.eq(freightOffer(), nil, 'partial discoveries leave the board alone')
 local closed = F.copy(depot)
 closed.id, closed.open = string.rep('a', 32), 'permanently_closed'
-local freightDestination = location.destination(atDepot, 0, 900)
-local other = { id = string.rep('c', 32), name = 'Destination Freight', category = 'warehouse',
+local other = { id = destinationId, name = 'Destination Freight', category = 'warehouse',
   lat = freightDestination.latitude, lon = freightDestination.longitude }
 queried({ complete = true, places = { depot, depot, closed, other } })
 F.advance(c, 1)
@@ -71,8 +76,10 @@ local stale = footprints
 reset()
 stale({ complete = true, buildings = { {} } })
 T.eq(placed, 0, 'a stale footprint cannot spawn after a rebase')
-F.drive(c, a, atDepot)
-T.check(not c:takeJob(job.id), 'pickup waits while the entrance is being checked')
+F.drive(c, a, location.destination(atDepot, 0, 51))
+T.check(not c:takeJob(job.id), 'vehicle pickup is blocked beyond 50 metres')
+F.drive(c, a, location.destination(atDepot, 0, 49))
+T.check(freightOffer().allowed, 'vehicle pickup within 50 metres is available even while checking for a door')
 footprints({ complete = true, buildings = {} })
 T.check(freightOffer().allowed, 'a missing facade falls back to the business pickup')
 T.check(c:view().freightTerminal.near and not c:view().freightTerminal.door, 'a vehicle pickup opens the same freight screen')
@@ -81,13 +88,18 @@ F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walking does not unlock the fallback pickup')
 garage.walking = false
 F.advance(c, 0.2)
-reset()
-F.advance(c, 1)
+local tried = requests
+F.advance(c, 2)
+T.eq(requests, tried, 'failed placement is throttled')
+F.advance(c, 4)
+T.eq(requests, tried + 1, 'failed placement is retried as scenery loads')
 footprints({ complete = true, buildings = { {} } })
+F.drive(c, a, atDepot)
 T.check(freightOffer().depot.door, 'resolved door changes the offer interaction')
 T.check(not c:takeJob(job.id), 'outside the door radius the job cannot be collected')
 pos.x = 10
-T.check(freightOffer().allowed, 'driver can collect while stopped beside the door')
+T.check(c:view().freightTerminal.near, 'driver can open the shared jobs board')
+T.check(not freightOffer().allowed and not c:takeJob(job.id), 'driver cannot collect beside a usable door')
 garage.walking = true
 F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walker has to approach the door more closely')
@@ -121,8 +133,38 @@ T.check(saved.load.freight and saved.load.destination.name == 'Destination Freig
 F.advance(c, 1)
 T.eq(c:view().freightTerminal, nil, 'the freight terminal closes after collection')
 T.eq(removed, 0, 'door stays after collection and return to the truck')
-F.drive(c, a, location.destination(atDepot, 90, 600))
-T.eq(removed, 1, 'door cleaned up after leaving the pickup area')
+F.drive(c, a, location.destination(freightDestination, 180, 300))
+T.eq(footprintStop, destinationId, 'approaching an active destination requests its door before delivery')
+T.eq(removed, 1, 'the destination replaces the old pickup door')
+pos.x = 125
+footprints({ complete = true, buildings = { {} } })
+F.advance(c, 1)
+T.eq(placed, 2, 'the destination door appeared while the load was active')
+local doorPoint = location.destination(freightDestination, 0, 8)
+T.near(location.distance(a.gps[#a.gps], doorPoint), 0, 0.1, 'active GPS follows the resolved destination door')
+T.near(location.distance(c:view().load.destination, doorPoint), 0, 0.1, 'HUD guidance uses the door coordinates')
+T.near(location.distance(c.load.destination, freightDestination), 0, 0.1, 'the saved endpoint is still the original pin')
+local triedDelivery = requests
+F.drive(c, a, freightDestination)
+pos.x = 102
+T.check(c:view().load.business.door, 'the drop-off shows the door interaction')
+T.check(not c:deliver(), 'the cab cannot bypass a usable destination door')
+garage.walking = true
+pos.x = 104
+F.advance(c, 0.2)
+T.check(not c:deliver(), 'the walk-up interaction keeps the three-metre radius')
+pos.x = 102
+T.check(c:view().load.business.delivery.allowed, 'the drop-off enables delivery on foot by the door')
+T.check(c:deliver(), 'the existing delivery action completes the delivery at the door')
+F.advance(c, 6)
+T.eq(placed, 2, 'a successfully placed destination door is reused after delivery')
+T.eq(removed, 1, 'the destination door stays after unloading')
+T.eq(requests, triedDelivery, 'successful placement stops making requests')
+garage.walking = false
+F.advance(c, 3)
+T.eq(cargo.weights[#cargo.weights].kg, 0, 'reentering clears the delivered cargo weight')
+F.drive(c, a, location.destination(freightDestination, 90, 600))
+T.eq(removed, 2, 'leaving the area clears the destination door')
 c:endMission()
 T.eq(detached, 1, 'Earth listeners detached at mission end')
 
@@ -162,6 +204,9 @@ T.near(localJob.distanceMetres, places.roadEstimate(hotel, temple), 1, 'the esti
 T.check(c2:takeJob(localJob.id), 'a same-town business delivery can be accepted')
 T.eq(c2.load.destination.name, 'Temple', 'the accepted load targets the named stop')
 T.check(not c2:deliver(), 'the pickup cannot complete the delivery')
-F.drive(c2, a2, temple)
-T.check(c2:deliver(), 'the short run can be completed at the other business')
+F.drive(c2, a2, location.destination(temple, 0, 51))
+T.check(not c2:deliver(), 'vehicle delivery is blocked beyond 50 metres')
+F.drive(c2, a2, location.destination(temple, 0, 49))
+T.check(c2:view().load.business.delivery.allowed, 'the HUD offers vehicle delivery within 50 metres')
+T.check(c2:deliver(), 'the short run can be completed from the truck when there is no door')
 T.done('Freight depots')

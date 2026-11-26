@@ -18,9 +18,9 @@ T.eq(directory:within(origin, 8, 13, 3)[1].place.id, midId, 'medium uses the sam
 T.eq(directory:within(origin, 13, 300, 3)[1].place.id, farId, 'long discovers businesses beyond local Earth queries')
 T.eq(#reads, 1, 'warm searches reuse the loaded tile')
 T.eq(directory:within(origin, 0, 300, 3, nearId)[1].place.id, midId, 'a pickup can exclude itself from its deliveries')
-local duplicate = F.freightCatalog({ s35e150 = row(nearId, nearby, 'Short Freight')
-  .. row(midId, location.destination(nearby, 90, 195), 'Short Freight') })
-T.eq(#duplicate:within(origin, 0, 8, 3), 1, 'nearby duplicate pins for the same business appear once')
+local colocated = F.freightCatalog({ s35e150 = row(nearId, nearby, 'Short Freight')
+  .. row(nearId, nearby, 'Short Freight') .. row(midId, nearby, 'Short Freight') })
+T.eq(#colocated:within(origin, 0, 8, 3), 2, 'repeated IDs collapse while distinct co-located businesses remain')
 local dateline, tileReads = F.freightCatalog({
   n0w180 = row(nearId, { latitude = 1, longitude = -179.999 }, 'Across the seam'),
   n0e175 = row(nearId, { latitude = 1, longitude = 179.9999 }, 'Same ID'),

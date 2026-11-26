@@ -133,20 +133,36 @@ function M.attach(c)
     return view
   end
 
+  function c:jobDropSpot()
+    local load = self.load
+    if not load or load.drop then return nil end
+    local stop = load.destination
+    if stop and stop.type == 'business' and self.freight and not self.mp then
+      return self.freight:pickupPoint(stop)
+    end
+    return stop or load.business or self:pickupSpot(places.get(load.to))
+  end
+
   -- Delivery compass to the actual stop. Close to it, show straight-line metres and the delivery radius.
   function c:dropPointView(current)
     local load = self.load
     if not load or load.drop or not current then return nil end
     local town = load.destination or places.get(load.to)
-    local spot = load.destination or load.business or self:pickupSpot(town)
+    local spot = self:jobDropSpot()
     local sample = self.lastSample
     local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading or sample.cameraHeading) or self.heading
     local view = M.compass(current, spot, heading)
     if not view then return nil end
     view.name = load.business and load.business.name or town.name .. (town.type == 'business' and '' or ' drop-off point')
-    view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
+    if town.type == 'business' and self.freight and not self.mp then
+      local inZone, metres, placed, radius = self.freight:proximity(town, current)
+      view.door, view.inZone, view.radiusMetres = placed, inZone, radius
+      view.distanceMetres = metres or view.distanceMetres
+    else
+      view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
+      view.inZone = view.distanceMetres <= view.radiusMetres
+    end
     view.near = view.distanceMetres <= ((load.business or town.type == 'business') and business.COUNTDOWN_METRES or M.COUNTDOWN_METRES)
-    view.inZone = view.distanceMetres <= view.radiusMetres
     view.distanceMetres = math.floor(view.distanceMetres + 0.5)
     return view
   end

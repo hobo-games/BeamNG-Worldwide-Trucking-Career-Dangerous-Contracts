@@ -32,7 +32,7 @@ Pay only goes up when a road is measured: a job never pays less than the board s
 # depot | Pickup points and the jobs board
 Every town has a pickup point near its middle, on the nearest road. Stop your truck within {pickupMetres} m of it and an Open jobs board button shows in the middle of the screen.
 Press it to open the jobs board: the town's jobs, off-road drops and dangerous contracts, with a Load slider and GPS on each. Press Take job and the board closes. It never opens by itself.
-In single player, use Nearby or the freight compass to find businesses. At a freight door, park nearby and walk up to it to open the jobs board. If no door is available, open it while stopped at the business pickup point.
+In single player, use Nearby or the freight compass to find businesses. Park nearby and walk up to the freight door to collect or deliver. You can browse the jobs board from the cab. When no usable door is available, stop within {freightVehicleMetres} m of the business pickup or drop-off point and stay in the truck.
 The jobs board is the only place to take a job. The Town tab still lists every town's jobs, so you can see what each one has and wants before you drive there.
 The button goes away when you drive off or take a job. Online it's all on your own screen, like the Town tab.
 In town, a needle on the Town tab points to the pickup point and says how far it is. Press GPS next to it for a route there. The minimised HUD shows the distance too.
@@ -44,13 +44,13 @@ The pickup point moves onto the nearest road a few seconds after you get close t
 The GPS is set when you take a job. If it goes missing, copy the drop-off coordinates on the Route tab into the BeamNG.Earth map.
 The job card's compass points straight to the drop-off at the town pickup point or the destination business. As you get close, it shows the exact distance left.
 Nearby on the Route tab lists towns and freight pickups together, closest first. Use Short for up to 8 km, Medium for over 8 to 13 km, or Long for over 13 to 300 km. Any shows the closest locations within the search area. The same filter sets delivery ranges on the Town board. Hollow dots mean demand information is unavailable.
-In single player, the Town board shows jobs from local freight businesses in order of pickup distance. When there are no local freight offers, it shows town-centre pickup jobs. Open an offer and press GPS to pickup. At the site, press Open freight jobs beside the door from the cab or on foot. At a vehicle pickup point, stay in your truck and press the same button.
-The HUD compass guides you to the closest discovered freight pickup. Once its door appears, the compass points to the door itself.
+Select a business in Nearby to browse its offers and set GPS. At the business, press Open jobs board to see cargo, prices and routes. With a usable freight door, take the job on foot and return to your truck to load it.
+The HUD compass guides you to the closest discovered freight pickup. The compass points to the door once it appears, including at the destination while you are delivering.
 Freight jobs show their delivery business before you collect the load. When the search finds no suitable business, the offer shows the destination town's pickup point.
 Businesses post their own jobs and have their own demand for parts, bricks, water and fuel. Use Delivery GPS to check the road. If routing takes too long, the board's estimate sets the pay when you collect.
 Save from the truck after collecting a freight job. When you resume, the Route tab still points to the delivery address you accepted.
 With the freight catalog, you can set GPS to a business before visiting its area. When you arrive, look for its offer or door.
-Freight jobs use named delivery sites in the selected range when available, including short runs between stops in the same town. Freight depots and warehouses come first, followed by other suitable stops. A town pickup point can take the delivery if the freight board finds no suitable site.
+Freight jobs use named delivery sites in the selected range when available, including short runs between stops in the same town. New runs involving businesses span at least {freightMinMetres} m in a straight line. Freight depots and warehouses come first, followed by other suitable stops. A town pickup point can take the delivery if the freight board finds no suitable site.
 Where Earth finds no local freight depot, the mod looks for other suitable stops, including shops, hotels, industrial sites and places of worship. In remote areas it also checks farther out in the map data Earth already has.
 Some jobs have no road at the end: follow the arrow on the Route tab and stop close to the spot.
 Abandoning a job costs {abandonFee}. Teleporting with a job on board cancels it for the same fee.

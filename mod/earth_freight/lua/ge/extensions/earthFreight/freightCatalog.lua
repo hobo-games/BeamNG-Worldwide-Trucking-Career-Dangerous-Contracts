@@ -61,7 +61,7 @@ function M.new(index, read, capacity)
     return entry.cells
   end
 
-  function catalog:within(point, minKm, maxKm, limit, exclude, rank)
+  function catalog:within(point, minKm, maxKm, limit, exclude, rank, eligible)
     local found, touched = {}, {}
     if not location.valid(point) then return found end
     local angular = maxKm / places.ROAD_FACTOR / 6371
@@ -84,7 +84,8 @@ function M.new(index, read, capacity)
             for x = math.max(tileWest, west), math.min(tileWest + STEP / CELL - 1, east) do
               for _, place in ipairs(cells[y * COLS + x % COLS] or {}) do
                 local metres = places.roadEstimate(point, place)
-                if place.id ~= exclude and metres and (minKm == 0 or metres > minKm * 1000) and metres <= maxKm * 1000 then
+                if place.id ~= exclude and metres and (minKm == 0 or metres > minKm * 1000) and metres <= maxKm * 1000
+                    and (not eligible or eligible(place, metres)) then
                   found[#found + 1] = { place = place, metres = metres, rank = rank and rank(place) }
                 end
               end
@@ -97,21 +98,13 @@ function M.new(index, read, capacity)
       if a.rank ~= b.rank then return a.rank < b.rank end
       return a.metres == b.metres and a.place.id < b.place.id or a.metres < b.metres
     end)
-    local nearest, ids, names = {}, {}, {}
+    local nearest, ids = {}, {}
     for _, row in ipairs(found) do
-      local place = row.place
-      local name = place.name:lower()
-      local duplicate = ids[place.id]
-      for _, prior in ipairs(names[name] or {}) do
-        if location.distance(prior, place) <= 300 then duplicate = true; break end
-      end
-      if not duplicate then
+      local id = row.place.id
+      if not ids[id] then
         nearest[#nearest + 1] = row
         if #nearest == limit then break end
-        ids[place.id] = true
-        local similar = names[name] or {}
-        names[name] = similar
-        similar[#similar + 1] = place
+        ids[id] = true
       end
     end
     return nearest

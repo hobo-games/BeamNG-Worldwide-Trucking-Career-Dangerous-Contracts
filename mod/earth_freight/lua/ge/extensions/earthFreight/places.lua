@@ -105,12 +105,13 @@ function M.businessRank(place)
 end
 
 -- Nearby uses one estimated-road distance and one ordering rule across providers.
-function M.nearby(point, band, limit, except, businesses)
+function M.nearby(point, band, limit, except, businesses, eligible)
   local out, seen = {}, {}
   local function add(place)
     if place.id == except or seen[place.id] then return end
     local metres = M.roadEstimate(point, place)
-    if metres and (not band or (band[1] == 0 or metres > band[1] * 1000) and metres <= band[2] * 1000) then
+    if metres and (not band or (band[1] == 0 or metres > band[1] * 1000) and metres <= band[2] * 1000)
+        and (not eligible or eligible(place, metres)) then
       seen[place.id] = true
       out[#out + 1] = { place = place, metres = metres }
     end

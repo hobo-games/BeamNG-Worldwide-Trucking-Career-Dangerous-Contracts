@@ -840,6 +840,11 @@ test('business doors and vehicle pickups open the shared jobs board', () => {
   a.state({ ...near, load: {} })
   assert.equal(a.scope.board.open, false, 'an accepted load closes the screen')
   assert.ok(!html.includes('class="ef-freight-terminal"'))
+  const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
+  assert.match(board, /data.onFoot && data.load.business.door && data.load.business.inZone/)
+  assert.match(board, /ng-click="deliverJob\(\)"[^>]*>Deliver at freight door/)
+  assert.equal((html.match(/<button class="ef-gps"[^>]*ng-click="j.network/g) || []).length, 2,
+    'the shared board and Town preview use the same GPS button styling')
 })
 
 test('Nearby shares the economic columns and routes business GPS by stable ID', () => {

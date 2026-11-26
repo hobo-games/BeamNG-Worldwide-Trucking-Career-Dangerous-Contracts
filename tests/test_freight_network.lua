@@ -22,7 +22,14 @@ for _, stop in ipairs(stops) do
   tiles[key] = (tiles[key] or '') .. string.format('%s\t%.8f\t%.8f\t1\t%s\n',
     stop.id, stop.latitude, stop.longitude, stop.name)
 end
+local shortTile = places.tileKey(pickup.latitude, pickup.longitude)
+for i = 1, 7 do
+  local close = location.destination(pickup, 90, i * 10)
+  tiles[shortTile] = tiles[shortTile] .. string.format('%032x\t%.8f\t%.8f\t1\tNearby Business %d\n',
+    200 + i, close.latitude, close.longitude, i)
+end
 local catalog = F.freightCatalog(tiles)
+T.eq(#catalog:within(pickup, 0, 0.14, 12), 8, 'very close businesses are still individually discoverable')
 local a = F.adapter()
 local requests, measuredMetres = {}, nil
 function a:setRoute(points) requests[#requests + 1] = F.copy(points); return true end
@@ -131,11 +138,24 @@ T.eq(c.load.pay, fallback.pay, 'routing failure locks the existing estimated quo
 -- Only one mapped business in a remote non-town origin, with a town available in this synthetic band.
 local townFallback = c.freight:candidates(stops[#stops], jobs.FILTERS.medium)
 for _, row in ipairs(townFallback) do T.check(row.place.id ~= stops[#stops].id, 'fallback excludes the origin') end
-local solo = jobs.board(origin, 0, {}, 1, 'short', function()
-  return { { place = town, km = jobs.roadKm(origin, town) } }
+local townOrigin = pin(1000, location.destination(town, 90, 251), 'Town fallback test')
+local solo = jobs.board(townOrigin, 0, {}, 1, 'short', function()
+  return { { place = town, km = jobs.roadKm(townOrigin, town) } }
 end)
 T.eq(#solo, 4, 'one eligible fallback can offer the four cargos')
 T.eq(solo[1].destination.id, town.id, 'business-to-town uses the same generator')
+local tooClose = pin(1010, location.destination(pickup, 90, 249.9), 'Short of minimum')
+local exact = pin(1011, location.destination(pickup, 90, 250), 'Minimum distance')
+local function candidates(from)
+  return { { place = tooClose, km = jobs.roadKm(from, tooClose) }, { place = exact, km = jobs.roadKm(from, exact) } }
+end
+local minimum = jobs.board(origin, 0, {}, 1, 'short', candidates)
+T.eq(#minimum, 4, 'only the eligible destination gets offers')
+T.eq(minimum[1].to, exact.id, 'exactly 250 geographic metres is allowed')
+local townToBusiness = jobs.board(town, 0, {}, 1, 'short', function()
+  return { { place = origin, km = jobs.roadKm(town, origin) } }
+end)
+T.check(not find(townToBusiness, function(j) return j.to == origin.id end), 'the minimum also applies to town-to-business offers')
 local remote = pin(9999, { latitude = 1, longitude = -140 }, 'Remote pickup')
 local remoteTo = pin(9998, location.destination(remote, 90, 150000), 'Remote warehouse')
 local remoteBoard = jobs.board(remote, 0, {}, 0, 'long', function()

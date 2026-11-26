@@ -8,6 +8,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Collect and deliver at freight doors.** The destination door appears as you approach. Park and walk up to a usable door, or stay in your truck within 50 m of the business pin if no door can be placed. New business jobs cover at least 250 m. Accepted jobs still use their saved destination and payout.
+
 ## Build 285 · 26 Nov 2026
 
 - **Jobs are taken on the big jobs board again.** Stop within 50 m of a town's pickup point and an Open jobs board button shows low in the middle of the screen, where Use computer used to be. Press it to open the big jobs board with the town's jobs, Load sliders and GPS, and press Take job. It only opens when you press the button, and closes when you take a job or drive off.
