@@ -816,6 +816,26 @@ test('freight GPS can select a named pickup from Nearby or from the board', () =
   assert.ok(html.includes('Collect at door'))
 })
 
+test('freight door screen survives a missed proximity update and a HUD rebuild', () => {
+  const a = app()
+  const job = { id: 'depot_abc123_parts_gn2', to: 'Penrith', depot: { destination: 'Local Freight' } }
+  const near = { state: 'READY', arrived: true, freightTerminal: { id: 'abc123', name: 'Pickup Freight', near: true, jobs: [job] } }
+  a.state(near)
+  a.scope.openFreightTerminal()
+  assert.equal(a.scope.freightDesk().name, 'Pickup Freight')
+  assert.equal(a.scope.freightTerminalUsable(), true)
+  a.state({ state: 'READY', arrived: true })
+  assert.equal(a.scope.freightDesk().name, 'Pickup Freight', 'a missing frame leaves the screen open')
+  assert.equal(a.scope.freightTerminalUsable(), false)
+  a.remount()
+  assert.equal(a.scope.freightDesk().name, 'Pickup Freight')
+  a.state(near)
+  assert.equal(a.scope.freightTerminalUsable(), true)
+  assert.equal(a.scope.freightDestination(job.depot, job.to), 'Local Freight, Penrith')
+  a.state({ ...near, load: {} })
+  assert.equal(a.scope.freightDesk(), null, 'an accepted load closes the screen')
+})
+
 test('folding sections remember how the player left them, and open by themselves when they need the player', () => {
   const saved = {}
   const storage = { getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v) } }

@@ -4,7 +4,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
   // closes, so this is kept out here and the new app carries on where the old one was.
   var kept = {
     tab: 'route', introShown: false, intro: { open: false, name: '', steps: false }, shares: {},
-    ship: { coords: '', error: null }, last: null, hud: null,
+    ship: { coords: '', error: null }, last: null, hud: null, freightDesk: null,
     // The multiplayer server's status for Play online: 'checking', 'online', 'offline' or 'unknown' (not reachable).
     server: { status: 'checking', at: null },
     // Towns already looked up for a real business this game, so each is only asked once.
@@ -471,6 +471,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         // A bill, an insurance offer or being stranded needs the HUD, so the start page makes way.
         if (scope.intro.open && urgent(next) && !urgent(previous)) scope.closeIntro()
         if (kept.help.at && urgent(next) && !urgent(previous)) scope.closeHelp()
+        if (next.load) scope.closeFreightTerminal()
+        else if (kept.freightDesk && scope.freightTerminalMatches(next)) kept.freightDesk = next.freightTerminal
         for (var i = 0; i < autoOpen.length; i++) {
           if (autoOpen[i][1](next) && !autoOpen[i][1](previous)) {
             scope.setTab(autoOpen[i][0])
@@ -494,6 +496,28 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // The help page is moved onto the page body the same way, so it can fill the middle of the screen.
       var helpPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-help') : null
       if (helpPage && typeof document !== 'undefined' && document.body) document.body.appendChild(helpPage)
+      var freightPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-freight-terminal') : null
+      if (freightPage && typeof document !== 'undefined' && document.body) document.body.appendChild(freightPage)
+      scope.freightDesk = function () { return kept.freightDesk }
+      scope.freightTerminalMatches = function (data) {
+        var door = (data || scope.data || {}).freightTerminal
+        return !!(door && kept.freightDesk && door.id === kept.freightDesk.id)
+      }
+      scope.freightTerminalUsable = function () {
+        return scope.freightTerminalMatches() && scope.data.freightTerminal.near && !scope.data.load
+      }
+      scope.openFreightTerminal = function () {
+        var door = (scope.data || {}).freightTerminal
+        if (door && door.near && !scope.data.load) kept.freightDesk = door
+      }
+      scope.closeFreightTerminal = function () { kept.freightDesk = null }
+      scope.freightDestination = function (depot, town) {
+        if (!depot) return town
+        if (depot.destination) return depot.destination + ', ' + town
+        if (depot.destinationStatus === 'pending') return 'Finding a business near ' + town + '…'
+        if (depot.destinationStatus === 'unavailable') return town + ' pickup point · business search unavailable'
+        return town + ' pickup point'
+      }
       // The pickup point of the town the player is in, while they have no job and aren't at it.
       scope.pickupStrip = function (d) {
         var p = d && d.town && d.town.pickup
@@ -814,6 +838,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         }
       }
       scope.gpsToFreightJob = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightJob('" + job + "')") }
+      scope.gpsToFreightDrop = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightDrop('" + job + "')") }
       scope.bookShipping = function (destination) {
         if (scope.data.shipping && !scope.data.shipping.booking && plainId(destination)) core("bookShipping('" + destination + "')")
       }
@@ -1261,6 +1286,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         fitBox(false)
         if (startPage && startPage.parentNode) startPage.parentNode.removeChild(startPage)
         if (helpPage && helpPage.parentNode) helpPage.parentNode.removeChild(helpPage)
+        if (freightPage && freightPage.parentNode) freightPage.parentNode.removeChild(freightPage)
         scope.typing(false)
         clearInterval(heartbeat)
         mount(false)

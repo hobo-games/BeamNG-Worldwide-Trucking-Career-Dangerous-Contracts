@@ -8,10 +8,14 @@ local depot = { id = 'c1571340-7526-489b-8968-d1243c0af6b7', name = 'Test Freigh
   lat = atDepot.latitude, lon = atDepot.longitude, open = 'open' }
 local a, pos = F.adapter(), { x = 35, y = 0, z = 0 }
 local queried, footprints, reset
+local destinations = {}
 local placed, removed, detached = 0, 0, 0
 local scene = {}
 
-function a:findFreightDepots(point, done) queried = done; return true end
+function a:findFreightDepots(point, done, delivery)
+  if delivery then destinations[point.id] = done else queried = done end
+  return true
+end
 function a:freightFootprints(point, done) footprints = done; return true end
 function a:entranceFrame(point) return 0, 0, pos end
 function a:watchEntranceFrame(callback)
@@ -42,6 +46,28 @@ F.advance(c, 1)
 local job = freightOffer()
 T.eq(#c.freight.towns[town.id], 1, 'closed and duplicate businesses rejected')
 T.eq(job.depot.name, depot.name, 'named pickup on the town board')
+T.eq(job.depot.destinationStatus, 'pending', 'terminal previews name the pending search')
+T.check(not c:gpsToFreightDrop(job.id), 'does not route to a town during a pending lookup')
+for id, done in pairs(destinations) do
+  local to = places.get(id)
+  if id == job.toId then
+    done({ complete = true, places = {
+      { id = string.rep('b', 32), name = 'Closer Hardware', category = 'building_supply_store', lat = to.latitude, lon = to.longitude },
+      { id = string.rep('c', 32), name = 'Destination Freight', category = 'freight_and_cargo_service',
+        lat = to.latitude + 0.005, lon = to.longitude },
+    } })
+  else
+    done({ complete = true, places = {} })
+  end
+end
+T.eq(freightOffer().depot.destination, 'Destination Freight', 'prefer freight over nearby general businesses')
+T.check(c:gpsToFreightDrop(job.id), 'offer can route to the delivery business')
+T.eq(a.gps[#a.gps].name, 'Destination Freight', 'delivery GPS uses the named business')
+for _, offer in ipairs(c:view().town.jobs) do
+  if offer.depot and offer.toId ~= job.toId then
+    T.eq(offer.depot.destinationStatus, 'town', 'empty business search falls back to the town pickup point')
+  end
+end
 T.eq(c:view().freightNearby[1].name, depot.name, 'discovered pickup appears under Nearby')
 T.check(c:gpsToFreight(town.id, c:view().freightNearby[1].id), 'Nearby GPS routes to the selected business')
 T.check(not c:takeJob(job.id), 'town pickup does not authorize a business job')
@@ -72,6 +98,8 @@ garage.walking = true
 F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walker has to approach the door more closely')
 pos.x = 2
+T.check(c:view().freightTerminal.near, 'door proximity exposes the terminal')
+T.check(#c:view().freightTerminal.jobs >= 2, 'terminal lists the business parcel offers')
 local parked = c.footCar
 c.footCar = location.destination(atDepot, 0, 100)
 T.check(not c:takeJob(job.id), 'truck has to be parked nearby')
@@ -81,11 +109,15 @@ T.check(c:takeJob(job.id), 'walk up to the door and collect with the truck nearb
 T.eq(#cargo.weights, weights, 'the load is not put on the walking character')
 T.eq(#a.gps, gps, 'delivery GPS waits for the player to reenter')
 T.eq(c.load.from, town.id, 'settlement remains the job origin')
+T.eq(c.load.business.name, 'Destination Freight', 'accepted job locks in the business')
+T.eq(c:businessWanted(), nil, 'freight uses Earth discovery independently of browser lookup')
 garage.walking = false
 F.advance(c, 3)
 T.check(#cargo.weights > weights, 'weight applied to the truck after reentry')
 T.check(#a.gps > gps, 'delivery GPS set after reentry')
 T.check(c:manualSave(), 'ordinary save schema accepts the active business job')
+local saved = c.store:load()
+T.check(saved.load.freight and saved.load.business.name == 'Destination Freight', 'business delivery survives save and reload')
 F.advance(c, 1)
 T.eq(removed, 1, 'door cleaned up when the offer is collected')
 c:endMission()

@@ -3,37 +3,50 @@ local location = require('earthFreight/location')
 local places = require('earthFreight/places')
 local goods = require('earthFreight/goods')
 local pickups = require('earthFreight/pickups')
+local business = require('earthFreight/business')
 local M = {}
-local SEARCH_RADIUS, DOOR_RANGE, INTERACT_RADIUS = 3000, 500, 18
+local SEARCH_RADIUS, DOOR_RANGE = 3000, 500
 local RETRY_SECONDS, MAX_PER_TOWN = 20, 3
+M.INTERACT_RADIUS, M.WALK_RADIUS = 18, 3
 
 local function clean(row)
   if type(row) ~= 'table' or type(row.id) ~= 'string' or type(row.name) ~= 'string'
       or row.name == '' or row.open == 'permanently_closed' or row.open == 'temporarily_closed' then return nil end
   local key = row.id:lower():gsub('-', '')
-  local depot = { key = key, name = row.name, latitude = row.lat, longitude = row.lon }
+  local depot = { key = key, name = row.name, latitude = row.lat, longitude = row.lon, category = row.category }
   if #key ~= 32 or not key:match('^[0-9a-f]+$') or not location.valid(depot) then return nil end
   return depot
 end
 
 -- Append offers with a stable id, including the original destination so a stale HUD click cannot take a different job.
 function M.addOffers(board, depots)
-  local parcel
+  local parcels = {}
   for _, job in ipairs(board) do
-    if not job.drop and not job.contract and goods.get(job.good).kind == 'parcel' then parcel = job; break end
+    if not job.drop and not job.contract and not job.long and goods.get(job.good).kind == 'parcel' then
+      parcels[#parcels + 1] = job
+    end
   end
-  if not parcel then return board end
   for _, depot in ipairs(depots) do
-    local offer = {}
-    for k, v in pairs(parcel) do offer[k] = v end
-    offer.id, offer.depot = 'depot_' .. depot.key .. '_' .. parcel.id, depot
-    board[#board + 1] = offer
+    for _, parcel in ipairs(parcels) do
+      local offer = {}
+      for k, v in pairs(parcel) do offer[k] = v end
+      offer.id, offer.depot = 'depot_' .. depot.key .. '_' .. parcel.id, depot
+      board[#board + 1] = offer
+    end
   end
   return board
 end
 
+local deliveryKinds = {
+  freight_and_cargo_service = 'depot', motor_freight_trucking = 'depot', freight_forwarding_agency = 'depot',
+  b2b_transportation_and_storage_service = 'depot', distribution_service = 'depot', warehouse = 'warehouse',
+  manufacturer = 'factory', industrial_facility_or_service = 'factory', building_supply_store = 'builders',
+  hardware_home_and_garden_store = 'hardware', car_parts_and_accessories = 'car_parts',
+}
+local freightKinds = { depot = true, warehouse = true }
+
 function M.new(adapter, scene, report)
-  local d = { towns = {} }
+  local d = { towns = {}, deliveries = {} }
   local query, marker, retryAt, release
 
   local function clearDoor()
@@ -45,7 +58,7 @@ function M.new(adapter, scene, report)
     clearDoor()
     if release then release(); release = nil end
     query, retryAt = nil, nil
-    self.towns = {}
+    self.towns, self.deliveries = {}, {}
   end
 
   function d:nearestTown(current)
@@ -81,7 +94,63 @@ function M.new(adapter, scene, report)
   function d:pickup(depot, current)
     local metres, door = self:distance(depot, current)
     local pending = marker and marker.depot == depot and marker.pending
-    return not pending and metres ~= nil and metres <= (door and INTERACT_RADIUS or pickups.RADIUS), metres, door, pending
+    return not pending and metres ~= nil and metres <= (door and M.INTERACT_RADIUS or pickups.RADIUS), metres, door, pending
+  end
+
+  function d:terminal()
+    return marker and marker.hit and marker.depot or nil
+  end
+
+  function d:pickupPoint(depot)
+    if self:terminal() == depot and adapter.entranceGeo then
+      return adapter:entranceGeo(marker.hit.pos) or depot
+    end
+    return depot
+  end
+
+  function d:delivery(job)
+    local request = self.deliveries[job.to]
+    if not request or request.pending then return nil, 'pending' end
+    local town = places.get(job.to)
+    local best, priority
+    for _, depot in ipairs(request.rows or {}) do
+      if depot.key ~= job.depot.key and location.distance(town, depot) <= SEARCH_RADIUS then
+        local kind = deliveryKinds[depot.category] or 'business'
+        local rank = freightKinds[kind] and 1 or 2
+        if not priority or rank < priority then
+          local candidate = business.clean({ name = depot.name, kind = kind,
+            latitude = depot.latitude, longitude = depot.longitude }, town)
+          if candidate then best, priority = candidate, rank end
+        end
+      end
+    end
+    if best then return best, 'business' end
+    return nil, request.failed and 'unavailable' or 'town'
+  end
+
+  function d:checkDeliveries(board, clock)
+    for _, job in ipairs(board) do
+      if job.depot then
+        local town, request = places.get(job.to), self.deliveries[job.to]
+        if request and request.pending and clock >= request.untilAt then
+          request.pending, request.failed = false, true
+        end
+        if not request then
+          local ticket = { pending = true, untilAt = clock + 130 }
+          self.deliveries[job.to] = ticket
+          local sent = adapter:findFreightDepots(town, function(result)
+            if self.deliveries[town.id] ~= ticket or not ticket.pending or type(result) ~= 'table' or result.pending then return end
+            ticket.pending, ticket.rows = false, {}
+            ticket.failed = result.error or result.truncated or not result.complete
+            for _, row in ipairs(result.places or {}) do
+              local depot = clean(row)
+              if depot then ticket.rows[#ticket.rows + 1] = depot end
+            end
+          end, true)
+          if not sent then ticket.pending, ticket.failed = false, true end
+        end
+      end
+    end
   end
 
   function d:update(current, town, clock)

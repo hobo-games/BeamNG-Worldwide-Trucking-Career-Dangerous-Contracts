@@ -253,12 +253,19 @@ function M.new(environment)
   -- Whether Earth can be asked for the places round a point (API 1.4, places).
   function a:canFindStations() return has('places') end
 
-  function a:findFreightDepots(point, done)
+  function a:findFreightDepots(point, done, delivery)
     if not has('places') or not location.valid(point) then return false end
     local options = { radius = 3000, limit = 30, categories = {
       'freight_and_cargo_service', 'motor_freight_trucking', 'freight_forwarding_agency',
       'distribution_service', 'warehouse',
     } }
+    if delivery then
+      for _, kind in ipairs({ 'industrial_facility_or_service', 'manufacturer', 'supplier_or_distributor',
+          'building_supply_store', 'hardware_home_and_garden_store', 'car_parts_and_accessories' }) do
+        options.categories[#options.categories + 1] = kind
+      end
+      options.limit = 100
+    end
     local ok, request = call('places', point.latitude, point.longitude, options, done)
     return ok and request ~= nil and request ~= false
   end
@@ -272,6 +279,13 @@ function M.new(environment)
   function a:entrancePoint(lat, lon)
     local ok, x, y = call('toGame', lat, lon)
     if ok then return x, y end
+  end
+
+  function a:entranceGeo(point)
+    local ok, rebasing = call('rebasing')
+    if not ok or rebasing then return nil end
+    local converted, lat, lon = call('toGeo', point.x, point.y, point.z)
+    if converted then return position(lat, lon) end
   end
 
   function a:entranceFrame(point)

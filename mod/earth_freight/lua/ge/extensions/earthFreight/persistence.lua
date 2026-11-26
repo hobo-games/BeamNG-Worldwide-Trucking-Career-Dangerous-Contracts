@@ -154,7 +154,7 @@ local function load(l)
     contract = l.contract, started = l.contract and l.started == true or nil, fee = l.contract and l.fee or nil,
     pickup = l.pickup and drop(l.pickup) or nil, beacon = l.beacon, trailerUnits = l.trailerUnits, business = shop, ship = container,
     -- JATO rockets were fitted on this job online (rockets.lua): it pays nothing.
-    toll = toll, fuelRun = l.fuelRun, rockets = l.rockets == true or nil,
+    toll = toll, fuelRun = l.fuelRun, freight = l.freight == true or nil, rockets = l.rockets == true or nil,
     -- A town job's measured road km, or the estimate it was taken at while its road is still to be measured.
     roadKm = km(l.roadKm), estimateKm = not km(l.roadKm) and km(l.estimateKm) or nil }
 end
