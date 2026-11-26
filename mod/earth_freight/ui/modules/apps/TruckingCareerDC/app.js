@@ -775,7 +775,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         core("setJobDistance('" + v + "')")
       }
       var syncDistance = function (data) {
-        var distance = data && data.town && data.town.distance
+        var distance = data && (data.jobDistance || (data.town && data.town.distance))
         if (DISTANCES.indexOf(distance) < 0) return
         if (restoreDistance && distance !== kept.distance) core("setJobDistance('" + kept.distance + "')")
         restoreDistance = false
@@ -838,6 +838,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (scope.data.gpsAllowed && plainId(place) && (depot == null || plainId(depot))) {
           core("gpsToFreight('" + place + "'" + (depot == null ? '' : ",'" + depot + "'") + ")")
         }
+      }
+      scope.gpsToFreightCatalog = function (key) {
+        if (scope.data.gpsAllowed && plainId(key)) core("gpsToFreightCatalog('" + key + "')")
       }
       scope.gpsToFreightJob = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightJob('" + job + "')") }
       scope.gpsToFreightDrop = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightDrop('" + job + "')") }

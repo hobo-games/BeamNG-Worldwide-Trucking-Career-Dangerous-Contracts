@@ -99,6 +99,15 @@ python tools/check_earth_versions.py C:\path\to\BeamNG.Earth   # checks the adap
 
 Every pull request adds a line for players under **Coming next** in [`CHANGELOG.md`](CHANGELOG.md); see [`CLAUDE.md`](CLAUDE.md). The design is in [`docs/DESIGN.md`](docs/DESIGN.md). The mod's Lua is in `mod/earth_freight/lua/ge/extensions/earthFreight/`, with `core.lua` tying it together. `docs/beamng-api/` is the BeamNG 0.39 API dump, searchable with `tools/api_lookup.py`.
 
+For long-range freight business discovery, generate the optional catalog from an Overture Places freight CSV with `id,name,latitude,longitude,category,taxonomy_primary` columns before packaging.
+
+```
+python tools/make_freight_catalog.py path/to/worldwide_freight_depots.csv mod/earth_freight/lua/ge/extensions/earthFreight/freightCatalogData.lua
+python tools/package.py
+```
+
+The generated catalog is a local build input. See [the catalog notices](mod/earth_freight/freight-catalog/NOTICE.txt) for data attribution.
+
 ### Credits
 
 [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth) by TecnaGamer, the real-world map this career runs on. The [Revamped Bell 407](https://www.beamng.com/threads/revamped-bell-407-with-weapons.98195/) by stefan750 (based on DrowsySam's Bell 407), used for heli flights and not included in this mod.

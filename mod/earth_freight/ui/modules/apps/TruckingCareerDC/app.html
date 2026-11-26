@@ -311,6 +311,9 @@
           <button type="button" ng-click="closeFreightTerminal()">Close</button>
         </div>
         <div style="padding:8px 20px 16px;">
+          <div style="display:flex;gap:4px;justify-content:flex-end;" aria-label="Delivery distance">
+            <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" ng-disabled="!freightTerminalUsable()" aria-pressed="{{jobDistance() === o.id}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold'} : {}" style="padding:2px 8px;">{{o.label}}</button>
+          </div>
           <p ng-if="!freightTerminalUsable()" role="status" style="color:#f2c94c;">Move back beside the freight door to collect a job.</p>
           <div ng-repeat="j in freightDesk().jobs track by j.id" style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(86,141,122,.4);">
             <div style="flex:1;min-width:0;">
@@ -377,7 +380,7 @@
         <b style="color:#a7e5c9;">{{data.freightCompass.door ? 'Freight door' : 'Freight pickup'}}</b> {{distance(data.freightCompass.distanceMetres)}} <span ng-if="data.freightCompass.letters" style="color:#c9d6d2;">{{data.freightCompass.letters}}</span>
         <div>{{data.freightCompass.name}}</div>
       </div>
-      <button type="button" ng-click="gpsToFreight(data.freightCompass.town, data.freightCompass.id)" ng-disabled="!data.gpsAllowed" aria-label="Route to {{data.freightCompass.name}}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
+      <button type="button" ng-click="data.freightCompass.catalog ? gpsToFreightCatalog(data.freightCompass.id) : gpsToFreight(data.freightCompass.town, data.freightCompass.id)" ng-disabled="!data.gpsAllowed" aria-label="Route to {{data.freightCompass.name}}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
     </div>
     <div ng-if="thiefCard(data)" role="alert" class="ef-mayday" ng-style="robberyGood(data.thief) ? {borderColor:'#6fcf97'} : {}" style="margin:8px 0;">
       <div style="display:flex;align-items:center;gap:8px;">
@@ -584,24 +587,25 @@
             <div style="margin-top:4px;font-size:12px;color:#c9d6d2;">If the GPS is missing, paste these into the BeamNG.Earth map. <button type="button" class="ef-q" ng-click="help('route')" title="How this works" aria-label="How this works">?</button></div>
           </div>
         </div>
-        <div ng-if="data.nearby.length" class="ef-sec">
-          <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('nearby')" aria-expanded="{{isOpen('nearby')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('nearby') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Nearby</div><span class="ef-sum">{{data.nearby.length}} towns &middot; nearest {{data.nearby[0].name}}, {{km(data.nearby[0].distanceMetres)}} km</span></div></div>
+        <div ng-if="data.nearbyRows" class="ef-sec">
+          <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('nearby')" aria-expanded="{{isOpen('nearby')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('nearby') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Nearby</div><span class="ef-sum" ng-if="data.nearbyRows.length">Nearest {{data.nearbyRows[0].name}}, {{distance(data.nearbyRows[0].distanceMetres)}}</span></div></div>
           <div ng-if="isOpen('nearby')" style="padding-bottom:6px;">
-            <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:2px;">
+            <div ng-if="!data.online" style="display:flex;gap:4px;justify-content:flex-end;margin-bottom:5px;" aria-label="Nearby distance">
+              <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" aria-pressed="{{jobDistance() === o.id}}" title="{{o.id === 'short' ? 'Up to 8 km' : (o.id === 'medium' ? 'Over 8 to 13 km' : (o.id === 'long' ? 'Over 13 to 300 km' : 'Closest locations'))}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold'} : {}" style="padding:1px 7px;">{{o.label}}</button>
+            </div>
+            <div ng-if="!data.nearbyRows.length" style="font-size:12px;color:#c9d6d2;">No towns or freight pickups in this distance range.</div>
+            <div ng-if="data.nearby.length" style="display:flex;align-items:flex-end;gap:6px;margin-bottom:2px;">
               <div style="flex:1;"></div>
               <div ng-repeat="g in data.nearby[0].dots" title="{{g.name}}" style="width:18px;text-align:center;font-size:11px;color:#7d8b88;">{{g.name | limitTo:1}}</div>
               <div style="width:58px;text-align:right;font-size:11px;color:#7d8b88;">km</div>
               <div style="width:40px;"></div>
             </div>
-            <div ng-repeat="p in data.nearby track by p.id" style="display:flex;align-items:center;gap:6px;padding:2px 0;font-size:13px;">
-              <div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="{{p.name}}, {{p.size}}"><span ng-style="{fontWeight: p.destination ? 'bold' : 'normal', color: p.destination ? '#f2c94c' : '#f2f6f5'}">{{p.name}}</span> <button ng-if="p.freight" type="button" class="ef-link" ng-click="gpsToFreight(p.id)" ng-disabled="!data.gpsAllowed" title="Route to {{p.freight}}">Freight GPS</button></div>
+            <div ng-repeat="p in data.nearbyRows track by p.id" style="display:flex;align-items:center;gap:6px;padding:2px 0;font-size:13px;">
+              <div style="flex:1;min-width:0;overflow-wrap:anywhere;" title="{{p.name}}"><span ng-style="{fontWeight: p.destination ? 'bold' : 'normal', color: p.destination ? '#f2c94c' : '#f2f6f5'}">{{p.name}}</span> <span ng-if="p.pickup" style="color:#a7e5c9;font-size:11px;">Freight pickup</span></div>
+              <div ng-if="p.pickup && data.nearby.length" style="width:90px;flex:none;"></div>
               <div ng-repeat="g in p.dots" style="width:18px;text-align:center;"><span title="{{g.name}}: {{g.level === 'sweet' ? 'shortage, pays double' : (g.level === 'high' ? 'wanted, pays well' : (g.level === 'low' ? 'has plenty, pays less' : 'usual pay'))}}" ng-style="{background: dotColor(g.level)}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span></div>
               <div style="width:58px;text-align:right;color:#c9d6d2;white-space:nowrap;" title="About {{km(p.distanceMetres)}} km by road, to the {{p.direction}}">{{km(p.distanceMetres)}} <span ng-if="p.letters" style="font-size:11px;color:#a7e5c9;">{{p.letters}}</span></div>
-              <div style="width:40px;text-align:right;"><button type="button" aria-label="Set the GPS to {{p.name}}" ng-click="gpsToTown(p.id)" ng-disabled="!data.gpsAllowed" ng-style="p.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="padding:1px 5px;font-size:12px;">GPS</button></div>
-            </div>
-            <div ng-repeat="depot in data.freightNearby track by depot.id" style="display:flex;align-items:center;gap:6px;padding:2px 0;font-size:13px;">
-              <div style="flex:1;">{{depot.name}} <span style="color:#7d8b88;">&middot; freight pickup &middot; {{distance(depot.distanceMetres)}}</span></div>
-              <button type="button" ng-click="gpsToFreight(depot.town, depot.id)" ng-disabled="!data.gpsAllowed" aria-label="Set the GPS to {{depot.name}}" style="padding:1px 5px;font-size:12px;">GPS</button>
+              <div style="width:40px;text-align:right;"><button ng-if="!p.pickup" type="button" aria-label="Set the GPS to {{p.name}}" ng-click="gpsToTown(p.id)" ng-disabled="!data.gpsAllowed" ng-style="p.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="padding:1px 5px;font-size:12px;">GPS</button><button ng-if="p.pickup" type="button" aria-label="Set the GPS to {{p.name}}" ng-click="p.catalog ? gpsToFreightCatalog(p.id) : gpsToFreight(p.town, p.id)" ng-disabled="!data.gpsAllowed" style="padding:1px 5px;font-size:12px;">GPS</button></div>
             </div>
             <button type="button" class="ef-link" ng-click="toggle('key')" aria-expanded="{{isOpen('key')}}" style="margin-top:4px;">{{isOpen('key') ? 'Hide the key' : 'What the dots mean'}}</button>
             <div ng-if="isOpen('key')">
@@ -611,7 +615,7 @@
                 <span><span ng-style="{background: dotColor('low')}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span> Has plenty: pays less</span>
                 <span><span ng-style="{background: dotColor('sweet')}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span> Shortage: pays double</span>
               </div>
-              <div style="margin-top:2px;font-size:12px;color:#c9d6d2;">The columns are {{goodNames(data.nearby[0].dots)}}. Distances are straight line &times; 1.3. GPS sets the route to the middle of that town, where it counts as in town.</div>
+              <div style="margin-top:2px;font-size:12px;color:#c9d6d2;">The columns are {{goodNames(data.nearby[0].dots)}}. Distances use a road estimate. GPS routes to the town pickup or the chosen freight business.</div>
             </div>
           </div>
         </div>

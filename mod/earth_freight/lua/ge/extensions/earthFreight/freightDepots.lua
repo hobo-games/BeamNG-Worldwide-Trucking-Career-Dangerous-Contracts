@@ -4,6 +4,7 @@ local places = require('earthFreight/places')
 local goods = require('earthFreight/goods')
 local pickups = require('earthFreight/pickups')
 local business = require('earthFreight/business')
+local jobs = require('earthFreight/jobs')
 local M = {}
 local SEARCH_RADIUS, DOOR_RANGE = 3000, 500
 local RETRY_SECONDS, MAX_PER_TOWN = 20, 3
@@ -19,7 +20,7 @@ local function clean(row)
 end
 
 -- Append offers with a stable id, including the original destination so a stale HUD click cannot take a different job.
-function M.addOffers(board, depots)
+function M.addOffers(board, depots, destination)
   local parcels = {}
   for _, job in ipairs(board) do
     if not job.drop and not job.contract and not job.long and goods.get(job.good).kind == 'parcel' then
@@ -31,6 +32,12 @@ function M.addOffers(board, depots)
       local offer = {}
       for k, v in pairs(parcel) do offer[k] = v end
       offer.id, offer.depot = 'depot_' .. depot.key .. '_' .. parcel.id, depot
+      local route = destination and destination(depot, parcel)
+      if route then
+        offer.to, offer.km, offer.destinationBusiness = route.town, route.km, route.stop
+        offer.id = offer.id .. '_' .. route.id
+        offer.outside = nil
+      end
       board[#board + 1] = offer
     end
   end
@@ -45,9 +52,11 @@ local deliveryKinds = {
 }
 local freightKinds = { depot = true, warehouse = true }
 
-function M.new(adapter, scene, report)
+function M.new(adapter, scene, report, catalog)
   local d = { towns = {}, deliveries = {} }
   local query, marker, retryAt, release
+  local catalogCache, routeCache, localTown, localDepots = {}, {}, nil, {}
+  local routeCount = 0
 
   local function clearDoor()
     if marker and marker.object then pcall(function() marker.object:delete() end) end
@@ -59,6 +68,61 @@ function M.new(adapter, scene, report)
     if release then release(); release = nil end
     query, retryAt = nil, nil
     self.towns, self.deliveries = {}, {}
+    catalogCache, routeCache, localTown, localDepots = {}, {}, nil, {}
+    routeCount = 0
+  end
+
+  function d:catalogNearby(point, distance)
+    if not catalog or not location.valid(point) then return {} end
+    local key = distance or 'any'
+    local band = key == 'local' and { 0, DOOR_RANGE * places.ROAD_FACTOR / 1000 }
+      or key == 'approach' and { 0, SEARCH_RADIUS * places.ROAD_FACTOR / 1000 }
+      or jobs.FILTERS[key] or { 0, jobs.LONG_KM }
+    local cached = catalogCache[key]
+    if cached and location.distance(point, cached.point) < (key == 'local' and 25 or 100) then return cached.rows end
+    local rows = catalog:within(point, band[1], band[2], key == 'local' and 3 or 6)
+    catalogCache[key] = { point = location.copy(point), rows = rows }
+    return rows
+  end
+
+  function d:depots(townId)
+    local found = self.towns[townId]
+    if localTown ~= townId or #localDepots == 0 then return found end
+    if not found or #found == 0 then return localDepots end
+    local out, seen = {}, {}
+    for _, source in ipairs({ found, localDepots }) do
+      for _, depot in ipairs(source) do
+        if not seen[depot.key] then
+          seen[depot.key] = true
+          out[#out + 1] = depot
+        end
+      end
+    end
+    return out
+  end
+
+  function d:destination(depot, parcel, distance)
+    if not catalog then return nil end
+    local key = depot.key .. ':' .. (distance or 'any')
+    local rows = routeCache[key]
+    if not rows then
+      if routeCount >= 64 then routeCache, routeCount = {}, 0 end
+      local band = jobs.FILTERS[distance] or { 0, jobs.LONG_HAUL[2] }
+      rows = catalog:within(depot, band[1], band[2], 2, depot.key)
+      routeCache[key] = rows
+      routeCount = routeCount + 1
+    end
+    local preferred = parcel.good == 'bricks' and 2 or 1
+    local row = rows[preferred] or rows[1]
+    if not row then return nil end
+    if row.route == nil then
+      places.ensure(row.depot)
+      local anchor = places.nearest(row.depot, 1)[1]
+      local stop = business.clean({ name = row.depot.name, kind = 'depot',
+        latitude = row.depot.latitude, longitude = row.depot.longitude })
+      row.route = anchor and stop and { town = anchor.place.id, km = row.metres / 1000, stop = stop, id = row.depot.key } or false
+    end
+    return row.route or nil
   end
 
   function d:nearestTown(current)
@@ -73,6 +137,12 @@ function M.new(adapter, scene, report)
   end
 
   function d:boardTown(current)
+    if localTown then
+      for _, depot in ipairs(localDepots) do
+        local metres = location.distance(current, depot)
+        if metres and metres <= DOOR_RANGE then return places.get(localTown) end
+      end
+    end
     if next(self.towns) == nil then return nil end
     local town = self:nearestTown(current)
     for _, depot in ipairs(town and self.towns[town.id] or {}) do
@@ -81,7 +151,7 @@ function M.new(adapter, scene, report)
   end
 
   function d:distance(depot, current)
-    if marker and marker.depot == depot and marker.hit then
+    if marker and marker.depot.key == depot.key and marker.hit then
       local _, _, pose = adapter:entranceFrame(depot)
       if pose then
         local p = marker.hit.pos
@@ -93,7 +163,7 @@ function M.new(adapter, scene, report)
 
   function d:pickup(depot, current)
     local metres, door = self:distance(depot, current)
-    local pending = marker and marker.depot == depot and marker.pending
+    local pending = marker and marker.depot.key == depot.key and marker.pending
     return not pending and metres ~= nil and metres <= (door and M.INTERACT_RADIUS or pickups.RADIUS), metres, door, pending
   end
 
@@ -102,7 +172,7 @@ function M.new(adapter, scene, report)
   end
 
   function d:pickupPoint(depot)
-    if self:terminal() == depot and adapter.entranceGeo then
+    if marker and marker.hit and marker.depot.key == depot.key and adapter.entranceGeo then
       local point = adapter:entranceGeo(marker.hit.pos)
       if point then return point, true end
     end
@@ -110,11 +180,12 @@ function M.new(adapter, scene, report)
   end
 
   function d:compass(current, heading)
-    if not current or next(self.towns) == nil then return nil end
-    local best
+    if not current or (next(self.towns) == nil and not localTown and not catalog) then return nil end
+    local best, seen = nil, {}
     -- Discovery covers 3 km around each town, so any pickup within 3 km is linked to a town within 6 km.
     for _, town in ipairs(places.within(current, 2 * SEARCH_RADIUS)) do
-      for _, depot in ipairs(self.towns[town.id] or {}) do
+      for _, depot in ipairs(self:depots(town.id) or {}) do
+        seen[depot.key] = true
         local point, door = self:pickupPoint(depot)
         local view = pickups.compass(current, point, heading)
         if view and view.distanceMetres <= SEARCH_RADIUS and (not best or view.distanceMetres < best.distanceMetres
@@ -124,10 +195,20 @@ function M.new(adapter, scene, report)
         end
       end
     end
+    for _, row in ipairs(self:catalogNearby(current, 'approach')) do
+      if not seen[row.depot.key] then
+        local view = pickups.compass(current, row.depot, heading)
+        if view and (not best or view.distanceMetres < best.distanceMetres) then
+          view.id, view.name, view.catalog = row.depot.key, row.depot.name, true
+          best = view
+        end
+      end
+    end
     return best
   end
 
   function d:delivery(job)
+    if job.destinationBusiness then return job.destinationBusiness, 'business' end
     local request = self.deliveries[job.to]
     if not request or request.pending then return nil, 'pending' end
     local town = places.get(job.to)
@@ -149,7 +230,7 @@ function M.new(adapter, scene, report)
 
   function d:checkDeliveries(board, clock)
     for _, job in ipairs(board) do
-      if job.depot then
+      if job.depot and not job.destinationBusiness then
         local town, request = places.get(job.to), self.deliveries[job.to]
         if request and request.pending and clock >= request.untilAt then
           request.pending, request.failed = false, true
@@ -184,12 +265,21 @@ function M.new(adapter, scene, report)
     if not current then
       clearDoor()
       query = nil
+      localTown, localDepots = nil, {}
       return
     end
     if not adapter.findFreightDepots then return end
     town = town or self:nearestTown(current)
+    local rows = self:catalogNearby(current, 'local')
+    if #rows > 0 and not town then
+      local nearest = places.nearest(current, 1)[1]
+      town = nearest and nearest.place
+    end
+    localTown, localDepots = town and town.id, {}
+    for _, row in ipairs(rows) do localDepots[#localDepots + 1] = row.depot end
     if query and (not town or query.town ~= town.id or clock >= query.untilAt) then query = nil end
-    if town and not query and not self.towns[town.id] and (not retryAt or clock >= retryAt) then
+    if town and location.distance(current, town) <= SEARCH_RADIUS
+        and not query and not self.towns[town.id] and (not retryAt or clock >= retryAt) then
       local ticket = { town = town.id, untilAt = clock + 130 }
       query, retryAt = ticket, clock + RETRY_SECONDS
       local sent = adapter:findFreightDepots(town, function(result)
@@ -212,11 +302,11 @@ function M.new(adapter, scene, report)
     end
 
     local target, near = nil, DOOR_RANGE
-    for _, depot in ipairs(town and self.towns[town.id] or {}) do
+    for _, depot in ipairs(town and self:depots(town.id) or {}) do
       local metres = location.distance(current, depot)
       if metres and metres < near then target, near = depot, metres end
     end
-    if marker and (marker.depot ~= target or (not marker.hit and clock >= marker.untilAt)) then clearDoor() end
+    if marker and (not target or marker.depot.key ~= target.key or (not marker.hit and clock >= marker.untilAt)) then clearDoor() end
     if marker or not target or not adapter.freightFootprints or not adapter.watchEntranceFrame
         or not adapter:entranceFrame(target) then return end
     if not release then release = adapter:watchEntranceFrame(clearDoor) end

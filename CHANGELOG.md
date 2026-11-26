@@ -6,6 +6,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Find freight businesses farther away.** Nearby can use the freight catalog to list pickups together with towns, closest first. Short, Medium and Long use the same distance bands as the Town board. Freight businesses offer deliveries to other businesses in the selected range when available.
+
 - **Pickup and delivery compass.** Follow the HUD arrow to the closest discovered freight pickup. When the door appears, the arrow points to the door itself. While hauling a job, it points to the exact drop-off in the town or at the business.
 
 - **Freight business jobs in single player.** Park near a freight door and press **Open freight jobs** from the cab or after walking up to it. Pick an offer on the separate job screen. The pickup door stays in place while you are still in the area. Jobs deliver to a nearby freight stop or business when Earth finds one, with the town pickup point as fallback. Nearby lists GPS for discovered freight pickups. Existing saves still work.
