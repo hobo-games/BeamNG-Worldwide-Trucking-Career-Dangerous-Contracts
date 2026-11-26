@@ -40,10 +40,11 @@ The pickup point moves onto the nearest road a few seconds after you get close t
 The GPS is set when you take a job. If it goes missing, copy the drop-off coordinates on the Route tab into the BeamNG.Earth map.
 The job card's compass points straight to the drop-off at the town pickup point or the destination business. As you get close, it shows the exact distance left.
 Nearby on the Route tab lists towns and freight pickups together, closest first. Use Short for up to 8 km, Medium for over 8 to 13 km, or Long for over 13 to 300 km. Any shows the closest locations. The same filter sets delivery ranges on the Town board.
-In single player, the Town board may also show jobs from local freight businesses. Open an offer and press GPS to pickup. Park by the door and press Open freight jobs from the cab or on foot. The load goes on the truck when you get back in. If there is no door, stop at the business pickup point and press Take job from the truck.
+In single player, the Town board shows jobs from local freight businesses in order of pickup distance. When there are no local freight offers, it shows town-centre pickup jobs. Open an offer and press GPS to pickup. At the site, press Open freight jobs beside the door from the cab or on foot. At a vehicle pickup point, stay in your truck and press the same button.
 The HUD compass guides you to the closest discovered freight pickup. Once its door appears, the compass points to the door itself.
 Freight jobs show their delivery business before you collect the load. When the search finds no suitable business, the offer shows the destination town's pickup point.
 With the freight catalog, you can set GPS to a business before visiting its area. When you arrive, look for its offer or door.
+Freight jobs use named delivery sites in the selected range when available, including short runs between stops in the same town. Freight depots and warehouses come first, followed by other suitable stops. A town pickup point can take the delivery if the freight board finds no suitable site.
 Where Earth finds no local freight depot, the mod looks for other suitable stops, including shops, hotels, industrial sites and places of worship. In remote areas it also checks farther out in the map data Earth already has.
 Some jobs have no road at the end: follow the arrow on the Route tab and stop close to the spot.
 Abandoning a job costs {abandonFee}. Teleporting with a job on board cancels it for the same fee.

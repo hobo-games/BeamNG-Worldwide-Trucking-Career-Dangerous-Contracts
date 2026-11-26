@@ -2927,14 +2927,13 @@ function M.new(deps)
 
   -- A board's jobs as the HUD shows them, with what each pays the player's car.
   function c:boardView(place, allowed)
-    local out, hasFreight = {}, false
+    local out, freight, special = {}, {}, {}
     for _, job in ipairs(self:board(place)) do
       local q, good, to = self:jobQuote(job), goods.get(job.good), places.get(job.to)
       local section = job.contract and contracts.get(job.contract)
       local canTake = allowed
       local depot
       if job.depot then
-        hasFreight = true
         local problem, metres, door = self:freightPickupProblem(place, job.depot)
         local stop, status = self.freight:delivery(job)
         depot = { id = job.depot.key, name = job.depot.name, distanceMetres = metres, door = door, problem = problem,
@@ -2963,13 +2962,18 @@ function M.new(deps)
         basePercent = q.baseBonus and math.floor(q.baseBonus / (q.road - q.baseBonus) * 100 + 0.5) or nil, outside = job.outside, long = job.long,
         tollTo = q.toll and q.toll.owner or nil, tollPercent = q.toll and math.floor(magnate.TOLL * 100 + 0.5) or nil,
         allowed = canTake and q.units > 0 and (not section or self:canAfford(contracts.FEE)) }
+      if depot then freight[#freight + 1] = out[#out] end
+      if job.drop or job.contract then special[#special + 1] = out[#out] end
     end
-    if hasFreight then
-      table.sort(out, function(a, b)
-        local specialA, specialB = a.drop or a.contract, b.drop or b.contract
-        if (not specialA) ~= (not specialB) then return not specialA end
+    if #freight > 0 then
+      table.sort(freight, function(a, b)
+        local fromA = a.depot.distanceMetres or math.huge
+        local fromB = b.depot.distanceMetres or math.huge
+        if fromA ~= fromB then return fromA < fromB end
         return a.distanceMetres == b.distanceMetres and a.id < b.id or a.distanceMetres < b.distanceMetres
       end)
+      for _, offer in ipairs(special) do freight[#freight + 1] = offer end
+      return freight, true
     end
     return out
   end
@@ -2980,7 +2984,8 @@ function M.new(deps)
     for _, j in ipairs(self:boardView(place, true)) do
       if j.units > 0 and not j.contract and (not best or j.pay > best.pay) then best = j end
     end
-    return best and { good = best.good, from = place.name, to = best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
+    return best and { good = best.good, from = best.depot and best.depot.name or place.name,
+      to = best.depot and best.depot.destination or best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
   end
 
   -- Where the car is, by name, for the top of the HUD and the minimised strip. Earth's names come
@@ -3210,29 +3215,36 @@ function M.new(deps)
         delivery = { pay = self.load.pay, problem = why, allowed = problem == nil and why == nil }
       end
       local refuel = self:refuelQuote()
+      local board, freightBoard = self:boardView(place, takeProblem == nil and not self.load)
       town = {
         id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(),
         problem = problem == ON_FOOT and 'Get back in your truck for town pickup and delivery.' or problem,
         region = place.region, boost = jobs.roadBonusFor(places.boost(place)), character = characterText[kind],
-        jobs = self:boardView(place, takeProblem == nil and not self.load), distance = self.jobDistance or 'any',
+        jobs = board, distance = self.jobDistance or 'any',
         -- Why the jobs can't be taken here, such as not being at the pickup point.
-        takeProblem = takeProblem,
-        pickup = self:pickupView(here, current),
+        takeProblem = not freightBoard and takeProblem or nil,
+        pickup = not freightBoard and self:pickupView(here, current) or nil,
         delivery = delivery,
         refuel = refuel and { litres = refuel.litres, cost = refuel.cost, full = refuel.full } or nil,
         refuelAllowed = self:refuelProblem() == nil and self.fuelTank ~= nil and refuel ~= nil and not refuel.full and refuel.litres > 0
           and not self.refuelPending and not self.hire and not self.onFoot,
       }
-      local door = not self.load and self.freight and self.freight:terminal()
-      if door then
-        local metres = self.freight:distance(door, current)
-        local offers = {}
+      local terminal = not self.load and not self.hire and self.freight
+        and self.freight:terminal(current, place.id, self.onFoot)
+      if terminal then
+        local offers, named = {}, {}
         for _, offer in ipairs(town.jobs) do
-          if offer.depot and offer.depot.id == door.key then offers[#offers + 1] = offer end
+          if offer.depot and offer.depot.id == terminal.id then
+            offers[#offers + 1] = offer
+            if offer.depot.destination then named[#named + 1] = offer end
+          end
         end
-        if metres and #offers > 0 then
-          local radius = self.onFoot and freightDepots.WALK_RADIUS or freightDepots.INTERACT_RADIUS
-          freightTerminal = { id = door.key, name = door.name, jobs = offers, near = metres <= radius }
+        if #offers > 0 then
+          terminal.jobs = #named > 0 and named or offers
+          freightTerminal = terminal
+          if terminal.near then
+            town.jobs, town.pickup, town.takeProblem, town.freightPickup = terminal.jobs, nil, nil, terminal.name
+          end
         end
       end
     end

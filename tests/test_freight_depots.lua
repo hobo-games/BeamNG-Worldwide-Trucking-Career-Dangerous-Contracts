@@ -91,6 +91,7 @@ F.drive(c, a, atDepot)
 T.check(not c:takeJob(job.id), 'pickup waits while the entrance is being checked')
 footprints({ complete = true, buildings = {} })
 T.check(freightOffer().allowed, 'a missing facade falls back to the business pickup')
+T.check(c:view().freightTerminal.near and not c:view().freightTerminal.door, 'a vehicle pickup opens the same freight screen')
 garage.walking = true
 F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walking does not unlock the fallback pickup')
@@ -113,7 +114,7 @@ compass = c:view().freightCompass
 T.check(compass.door, 'compass switches to the placed door')
 T.near(compass.distanceMetres, 12, 1, 'door coordinates replace the business pin')
 T.near(compass.arrow, 270, 1, 'on foot the needle follows the camera heading')
-T.check(#c:view().freightTerminal.jobs >= 2, 'terminal lists the business parcel offers')
+T.eq(#c:view().freightTerminal.jobs, 1, 'a named delivery takes precedence over fallback town offers')
 local parked = c.footCar
 c.footCar = location.destination(atDepot, 0, 100)
 T.check(not c:takeJob(job.id), 'truck has to be parked nearby')
@@ -140,4 +141,44 @@ F.drive(c, a, location.destination(atDepot, 90, 600))
 T.eq(removed, 1, 'door cleaned up after leaving the pickup area')
 c:endMission()
 T.eq(detached, 1, 'Earth listeners detached at mission end')
+
+local hotel = location.destination(town, 90, 250)
+local temple = location.destination(town, 90, 650)
+local a2, finishCommercial = F.adapter()
+function a2:findFreightDepots(_, done)
+  done({ complete = true, places = {} })
+  return true
+end
+function a2:findCommercialFreight(_, done)
+  finishCommercial = done
+  return true
+end
+local c2, _, _, garage2 = F.controller({ adapter = a2, freightScene = scene })
+garage2.fitted.box = 'pickup_cargo_load_box_m'
+F.advance(c2, 3)
+local hotelId, templeId = string.rep('d', 32), string.rep('e', 32)
+finishCommercial({ complete = true, places = {
+  { id = templeId, name = 'Temple', category = 'buddhist_place_of_worship', lat = temple.latitude, lon = temple.longitude },
+  { id = hotelId, name = 'Hotel', category = 'hotel', lat = hotel.latitude, lon = hotel.longitude },
+} })
+c2:setJobDistance('short')
+local view = c2:view()
+T.eq(view.nearbyRows[1].id, hotelId, 'the nearest business comes before farther locations in Nearby')
+T.eq(view.town.jobs[1].depot.id, hotelId, 'the jobs list orders pickups by distance even when the lookup returned them in reverse order')
+for _, offer in ipairs(view.town.jobs) do
+  T.check(offer.depot or offer.drop or offer.contract, 'the local freight board replaces ordinary town pickup away from the businesses')
+end
+F.drive(c2, a2, hotel)
+view = c2:view()
+T.eq(view.town.freightPickup, 'Hotel', 'the board focuses on the pickup the truck has reached')
+T.check(view.freightTerminal.near, 'an unmarked hotel offers the freight screen')
+local localJob = view.freightTerminal.jobs[1]
+T.eq(localJob.depot.destination, 'Temple', 'a short freight job can deliver to another named place in the same town')
+T.eq(localJob.toId, town.id, 'both freight stops can use the same town record')
+T.near(localJob.distanceMetres, places.roadEstimate(hotel, temple), 1, 'the estimate runs from business to business')
+T.check(c2:takeJob(localJob.id), 'a same-town business delivery can be accepted')
+T.eq(c2.load.business.name, 'Temple', 'the accepted load targets the named stop')
+T.check(not c2:deliver(), 'the pickup cannot complete the delivery')
+F.drive(c2, a2, temple)
+T.check(c2:deliver(), 'the short run can be completed at the other business')
 T.done('Freight depots')

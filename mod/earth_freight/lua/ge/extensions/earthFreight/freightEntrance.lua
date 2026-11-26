@@ -256,19 +256,23 @@ end
 -- Resolve the facade in Earth's current coordinate frame. The caller owns the resulting door.
 function M.resolve(adapter, depot, rows)
   local x, y, pose = adapter:entranceFrame(depot)
-  if not number(x) or not number(y) or not pose or not number(pose.z) then return nil end
+  if not number(x) or not number(y) or not pose or not number(pose.z) then return nil, 'Earth coordinates unavailable' end
   local p = point(x, y)
-  if norm(delta(p, pose)) > 500 then return nil end
+  if norm(delta(p, pose)) > 500 then return nil, 'pickup is outside the local scene' end
   local function convert(lat, lon)
     return adapter:entrancePoint(lat, lon)
   end
-  local building, _, neighbours = M.associate(p, rows, convert)
+  local building, association, neighbours = M.associate(p, rows, convert)
+  if not building then return nil, association end
   local graph = map and map.getMap()
-  if not building or not (graph and graph.nodes) then return nil end
+  if not (graph and graph.nodes) then return nil, 'local road graph unavailable' end
+  local reason = 'no eligible road-facing wall'
   for _, wall in ipairs(M.frontages(building, graphRoads(building, graph), asset.halfWidth, pose.z)) do
-    local hit = physicalWall(wall, building, neighbours, asset)
+    local hit, rejected = physicalWall(wall, building, neighbours, asset)
     if hit then return hit end
+    reason = rejected or reason
   end
+  return nil, reason
 end
 
 function M.spawn(hit)

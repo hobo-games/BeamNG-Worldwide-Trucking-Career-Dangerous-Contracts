@@ -303,6 +303,7 @@
     <div ng-if="data.freightTerminal.near && !freightDesk() && !intro.open" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;text-align:center;">
       <button type="button" ng-click="openFreightTerminal()" style="padding:10px 20px;font-size:17px;font-weight:bold;color:#0c1318;background:#a7e5c9;border:2px solid #0c1318;border-radius:8px;">Open freight jobs</button>
       <div style="color:#f2f6f5;margin-top:4px;text-shadow:0 0 4px #000;">{{data.freightTerminal.name}}</div>
+      <div ng-if="!data.freightTerminal.door" style="color:#f2f6f5;text-shadow:0 0 4px #000;">{{data.freightTerminal.pending ? 'Looking for a freight door' : 'Vehicle pickup point'}}</div>
     </div>
     <div ng-if="freightDesk()" style="position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(4,8,10,.68);color:#f2f6f5;font:15px/1.45 sans-serif;pointer-events:auto;">
       <div role="dialog" aria-modal="true" aria-label="Freight jobs" style="width:720px;max-width:94vw;max-height:88vh;box-sizing:border-box;background:#0c1318;border:2px solid #568d7a;border-radius:10px;overflow:auto;">
@@ -314,7 +315,7 @@
           <div style="display:flex;gap:4px;justify-content:flex-end;" aria-label="Delivery distance">
             <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" ng-disabled="!freightTerminalUsable()" aria-pressed="{{jobDistance() === o.id}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold'} : {}" style="padding:2px 8px;">{{o.label}}</button>
           </div>
-          <p ng-if="!freightTerminalUsable()" role="status" style="color:#f2c94c;">Move back beside the freight door to collect a job.</p>
+          <p ng-if="!freightTerminalUsable()" role="status" style="color:#f2c94c;">{{freightDesk().door ? 'Move back beside the freight door to collect a job.' : 'Return to the pickup point in your truck to collect a job.'}}</p>
           <div ng-repeat="j in freightDesk().jobs track by j.id" style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(86,141,122,.4);">
             <div style="flex:1;min-width:0;">
               <b>{{j.good}}</b> &rarr; {{freightDestination(j.depot, j.to)}}
@@ -604,7 +605,7 @@
               <div style="flex:1;min-width:0;overflow-wrap:anywhere;" title="{{p.name}}"><span ng-style="{fontWeight: p.destination ? 'bold' : 'normal', color: p.destination ? '#f2c94c' : '#f2f6f5'}">{{p.name}}</span> <span ng-if="p.pickup" style="color:#a7e5c9;font-size:11px;">Freight pickup</span></div>
               <div ng-if="p.pickup && data.nearby.length" style="width:90px;flex:none;"></div>
               <div ng-repeat="g in p.dots" style="width:18px;text-align:center;"><span title="{{g.name}}: {{g.level === 'sweet' ? 'shortage, pays double' : (g.level === 'high' ? 'wanted, pays well' : (g.level === 'low' ? 'has plenty, pays less' : 'usual pay'))}}" ng-style="{background: dotColor(g.level)}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span></div>
-              <div style="width:58px;text-align:right;color:#c9d6d2;white-space:nowrap;" title="About {{km(p.distanceMetres)}} km by road, to the {{p.direction}}">{{km(p.distanceMetres)}} <span ng-if="p.letters" style="font-size:11px;color:#a7e5c9;">{{p.letters}}</span></div>
+              <div style="width:58px;text-align:right;color:#c9d6d2;white-space:nowrap;" title="Estimated distance by road">{{distance(p.distanceMetres)}} <span ng-if="p.letters" style="font-size:11px;color:#a7e5c9;">{{p.letters}}</span></div>
               <div style="width:40px;text-align:right;"><button ng-if="!p.pickup" type="button" aria-label="Set the GPS to {{p.name}}" ng-click="gpsToTown(p.id)" ng-disabled="!data.gpsAllowed" ng-style="p.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="padding:1px 5px;font-size:12px;">GPS</button><button ng-if="p.pickup" type="button" aria-label="Set the GPS to {{p.name}}" ng-click="p.catalog ? gpsToFreightCatalog(p.id) : gpsToFreight(p.town, p.id)" ng-disabled="!data.gpsAllowed" style="padding:1px 5px;font-size:12px;">GPS</button></div>
             </div>
             <button type="button" class="ef-link" ng-click="toggle('key')" aria-expanded="{{isOpen('key')}}" style="margin-top:4px;">{{isOpen('key') ? 'Hide the key' : 'What the dots mean'}}</button>
@@ -675,7 +676,8 @@
               <button type="button" ng-click="gpsToPickup()" ng-disabled="!data.town.pickup.gpsAllowed" aria-label="Set the GPS to the pickup point" title="Route to the pickup point" ng-style="data.town.pickup.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
             </div>
             <div ng-if="data.town.pickup.inZone" style="margin:6px 0;font-size:13px;font-weight:bold;color:#6fcf97;">At the {{data.town.name}} pickup point</div>
-            <div ng-if="hasOutside(data.town.jobs)" style="font-size:12px;color:#f2c94c;">No towns that far from {{data.town.name}}, so the jobs marked "nearest" go to the closest towns instead.</div>
+            <div ng-if="data.town.freightPickup" style="margin:6px 0;font-size:13px;font-weight:bold;color:#6fcf97;">Freight jobs at {{data.town.freightPickup}}</div>
+            <div ng-if="!data.town.freightPickup && hasOutside(data.town.jobs)" style="font-size:12px;color:#f2c94c;">No towns that far from {{data.town.name}}, so the jobs marked "nearest" go to the closest towns instead.</div>
             <div ng-if="data.beacon" style="padding:5px 0;border-bottom:1px solid rgba(86,141,122,.3);font-size:13px;"><span style="color:#eb5757;font-weight:bold;">Don't ask questions</span> &middot; ${{data.beacon.pay | number:0}} <span style="color:#7d8b88;font-size:12px;">beacon {{km(data.beacon.distanceMetres)}} km {{data.beacon.direction}}, quiet in {{clock(data.beacon.secondsLeft)}}. Follow it on the Route tab.</span></div>
             <div ng-repeat="j in data.town.jobs track by $index" ng-style="jobOpen(j.id) ? {background:'rgba(167,229,201,.06)'} : {}" style="padding:4px 0;border-bottom:1px solid rgba(86,141,122,.3);">
              <div style="display:flex;align-items:center;gap:6px;">
@@ -683,7 +685,7 @@
                 <span class="ef-ar" aria-hidden="true">{{jobOpen(j.id) ? '&#9660;' : '&#9654;'}}</span>
                 <div style="flex:1;min-width:0;">
                   <div ng-if="j.contract"><span style="padding:0 4px;border-radius:3px;background:#eb5757;color:#0c1318;font-size:10px;font-weight:bold;">DANGEROUS CONTRACT</span> <b>{{j.good}}</b> over {{j.to}} <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km</span></div>
-                  <div ng-if="!j.drop && !j.contract"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:8px;height:8px;border-radius:4px;"></span> <span ng-if="j.long" style="padding:0 4px;border-radius:3px;background:#56ccf2;color:#0c1318;font-size:10px;font-weight:bold;">LONG HAUL</span> <b>{{j.good}}</b> &rarr; {{j.to}} <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km</span><span ng-if="j.outside" style="color:#f2c94c;font-size:12px;"> &middot; nearest</span></div>
+                  <div ng-if="!j.drop && !j.contract"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:8px;height:8px;border-radius:4px;"></span> <span ng-if="j.long" style="padding:0 4px;border-radius:3px;background:#56ccf2;color:#0c1318;font-size:10px;font-weight:bold;">LONG HAUL</span> <b>{{j.good}}</b> &rarr; {{j.depot && !j.depot.destination ? freightDestination(j.depot, j.to) : (j.depot.destination || j.to)}} <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km</span><span ng-if="j.outside" style="color:#f2c94c;font-size:12px;"> &middot; nearest</span></div>
                   <div ng-if="j.drop"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:8px;height:8px;border-radius:4px;"></span> <b>{{j.good}}</b>, off-road drop <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km {{j.direction}}</span></div>
                   <div ng-if="j.depot" style="font-size:12px;color:#a7e5c9;">Pickup at {{j.depot.name}} <span ng-if="j.depot.distanceMetres != null">&middot; {{distance(j.depot.distanceMetres)}}</span></div>
                   <div ng-if="j.units === 0" style="font-size:12px;color:#eb5757;"><span ng-if="j.fluid">Needs a tank</span><span ng-if="!j.fluid">Needs {{j.unitSlots}} {{j.unitSlots === 1 ? 'slot' : 'slots'}} and {{j.unitKg | number}} kg: fit a cargo box</span></div>

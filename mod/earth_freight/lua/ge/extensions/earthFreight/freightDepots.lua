@@ -52,9 +52,14 @@ local deliveryKinds = {
 }
 local freightKinds = { depot = true, warehouse = true }
 
+local function deliveryKind(depot)
+  local worship = type(depot.category) == 'string' and depot.category:match('place_of_worship$')
+  return deliveryKinds[depot.category] or (worship and 'worship' or 'business')
+end
+
 function M.new(adapter, scene, report, catalog)
   local d = { towns = {}, deliveries = {} }
-  local query, marker, retryAt, release
+  local query, marker, retryAt, release, lastFailure
   local catalogCache, routeCache, localTown, localDepots, commercial = {}, {}, nil, {}, {}
   local routeCount = 0
 
@@ -66,7 +71,7 @@ function M.new(adapter, scene, report, catalog)
   function d:clear()
     clearDoor()
     if release then release(); release = nil end
-    query, retryAt = nil, nil
+    query, retryAt, lastFailure = nil, nil, nil
     self.towns, self.deliveries = {}, {}
     catalogCache, routeCache, localTown, localDepots, commercial = {}, {}, nil, {}, {}
     routeCount = 0
@@ -102,23 +107,43 @@ function M.new(adapter, scene, report, catalog)
   end
 
   function d:destination(depot, parcel, distance)
-    if not catalog then return nil end
     local key = depot.key .. ':' .. (distance or 'any')
-    local rows = routeCache[key]
-    if not rows then
+    local candidates = routeCache[key]
+    if not candidates then
       if routeCount >= 64 then routeCache, routeCount = {}, 0 end
       local band = jobs.FILTERS[distance] or { 0, jobs.LONG_HAUL[2] }
-      rows = catalog:within(depot, band[1], band[2], 2, depot.key)
-      routeCache[key] = rows
+      local rows = catalog and catalog:within(depot, band[1], band[2], 2, depot.key) or {}
+      local seen = { [depot.key] = true }
+      candidates = {}
+      local function add(stop, metres, kind)
+        if seen[stop.key] then return end
+        seen[stop.key] = true
+        candidates[#candidates + 1] = { depot = stop, metres = metres, kind = kind, priority = freightKinds[kind] and 1 or 2 }
+      end
+      for _, row in ipairs(rows) do add(row.depot, row.metres, 'depot') end
+      for _, townRows in pairs(self.towns) do
+        for _, stop in ipairs(townRows) do
+          local metres = places.roadEstimate(depot, stop)
+          if metres > band[1] * 1000 and metres <= band[2] * 1000 then
+            add(stop, metres, deliveryKind(stop))
+          end
+        end
+      end
+      table.sort(candidates, function(a, b)
+        if a.priority ~= b.priority then return a.priority < b.priority end
+        if a.metres ~= b.metres then return a.metres < b.metres end
+        return a.depot.key < b.depot.key
+      end)
+      routeCache[key] = { candidates[1], candidates[2] }
       routeCount = routeCount + 1
     end
-    local preferred = parcel.good == 'bricks' and 2 or 1
-    local row = rows[preferred] or rows[1]
+    local first, second = candidates[1], candidates[2]
+    local row = parcel.good == 'bricks' and second and second.priority == first.priority and second or first
     if not row then return nil end
     if row.route == nil then
       places.ensure(row.depot)
       local anchor = places.nearest(row.depot, 1)[1]
-      local stop = business.clean({ name = row.depot.name, kind = 'depot',
+      local stop = business.clean({ name = row.depot.name, kind = row.kind,
         latitude = row.depot.latitude, longitude = row.depot.longitude })
       row.route = anchor and stop and { town = anchor.place.id, km = row.metres / 1000, stop = stop, id = row.depot.key } or false
     end
@@ -167,8 +192,19 @@ function M.new(adapter, scene, report, catalog)
     return not pending and metres ~= nil and metres <= (door and M.INTERACT_RADIUS or pickups.RADIUS), metres, door, pending
   end
 
-  function d:terminal()
-    return marker and marker.hit and marker.depot or nil
+  function d:terminal(current, townId, onFoot)
+    local best, nearest
+    for _, depot in ipairs(self:depots(townId) or {}) do
+      local _, metres, door, pending = self:pickup(depot, current)
+      local radius = door and (onFoot and M.WALK_RADIUS or M.INTERACT_RADIUS) or pickups.RADIUS
+      local near = metres and metres <= radius
+      if metres and (door or not onFoot) and (not best or near and not best.near
+          or near == best.near and (metres < nearest or metres == nearest and depot.key < best.id)) then
+        best = { id = depot.key, name = depot.name, door = door, pending = pending, near = near }
+        nearest = metres
+      end
+    end
+    return best
   end
 
   function d:pickupPoint(depot)
@@ -215,8 +251,7 @@ function M.new(adapter, scene, report, catalog)
     local best, priority
     for _, depot in ipairs(request.rows or {}) do
       if depot.key ~= job.depot.key and location.distance(town, depot) <= SEARCH_RADIUS then
-        local worship = type(depot.category) == 'string' and depot.category:match('place_of_worship$')
-        local kind = deliveryKinds[depot.category] or (worship and 'worship' or 'business')
+        local kind = deliveryKind(depot)
         local rank = freightKinds[kind] and 1 or 2
         if not priority or rank < priority then
           local candidate = business.clean({ name = depot.name, kind = kind,
@@ -257,6 +292,7 @@ function M.new(adapter, scene, report, catalog)
   local function remember(ticket, rows, source)
     query = nil
     d.towns[ticket.town] = rows
+    if #rows > 0 then routeCache, routeCount = {}, 0 end
     report('freight_businesses', ticket.town .. ': ' .. #rows .. (source and (' (' .. source .. ')') or ''))
   end
 
@@ -359,18 +395,30 @@ function M.new(adapter, scene, report, catalog)
     if not release then return end
     local ticket = { depot = target, untilAt = clock + 130, pending = true }
     marker = ticket
+    local function logFailure(reason)
+      local detail = target.name .. ': ' .. tostring(reason)
+      if detail ~= lastFailure then report('freight_door_unavailable', detail) end
+      lastFailure = detail
+    end
     local sent = adapter:freightFootprints(target, function(result)
       if marker ~= ticket or type(result) ~= 'table' or result.pending then return end
       ticket.untilAt, ticket.pending = clock + RETRY_SECONDS, false
-      if result.error or result.truncated or not result.complete then return end
-      local ok, hit = pcall(scene.resolve, adapter, target, result.buildings or {})
+      if result.error or result.truncated or not result.complete then
+        logFailure(result.error or 'building outlines incomplete')
+        return
+      end
+      local ok, hit, reason = pcall(scene.resolve, adapter, target, result.buildings or {})
       if ok and hit then
         local spawned, object = pcall(scene.spawn, hit)
         if spawned and object then
           ticket.hit, ticket.object = hit, object
+          lastFailure = nil
           report('freight_door', target.name)
+          return
         end
+        reason = 'door prop could not be placed'
       end
+      logFailure(ok and (reason or 'no suitable entrance') or hit)
     end)
     if not sent then ticket.untilAt, ticket.pending = clock + RETRY_SECONDS, false end
   end
