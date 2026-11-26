@@ -320,44 +320,59 @@ function M.spawn(hit)
   return door
 end
 
--- Place the same flag at a door approach or beside the nearest driveable road.
+-- The stock cloth lies in local X-Z, with faces along +/-Y and the pole along +Z.
+-- Aim +X away from the wall or road, then lean the pole 18 degrees around local Y.
+function M.flagBasis(projectOut)
+  local horizontal, y = M.basis(projectOut, '+X')
+  local tilt = math.rad(18)
+  local cos, sin = math.cos(tilt), math.sin(tilt)
+  return point(horizontal.x * cos, horizontal.y * cos, -sin), y,
+    point(horizontal.x * sin, horizontal.y * sin, cos)
+end
+
 function M.signSite(adapter, stop, hit)
   local x, y, pose = adapter:entranceFrame(stop)
   if not (number(x) and number(y) and pose and number(pose.z)) then return nil end
   local pin = point(x, y, pose.z)
-  local aim = hit and shift(hit.pos, hit.outward, 7) or pin
-  local road = roadside:road(aim.x, aim.y, aim.z)
-  local pos, outward, access = aim, hit and hit.outward
-  local z = aim.z
-  if road and road.metres <= 45 then
-    local side = delta(aim, road)
-    local length = norm(side)
-    if length < 0.25 then side, length = point(-road.dy, road.dx), 1 end
-    local normal = point(side.x / length, side.y / length)
-    pos = shift(road, normal, math.max(road.radius + 1.2, hit and road.metres or 0))
-    -- Face the road diagonally so drivers approaching along it can read either face.
-    outward = point((road.dx - normal.x) * 0.7071, (road.dy - normal.y) * 0.7071)
-    local n = norm(outward)
-    outward = n > 0.01 and point(outward.x / n, outward.y / n) or normal
-    z = road.z
-    if norm(delta(pin, road)) < 45 then access = road end
-  elseif not hit then
-    pos = shift(pin, point(1, 0), 2)
+  local road = roadside:road(pin.x, pin.y, pin.z, 65)
+  local access = road and road.metres <= 45 and road or nil
+  if hit then
+    local mount = shift(hit.pos, hit.outward, 0.18)
+    mount.z = hit.pos.z + 2.2
+    return { pos = mount, outward = hit.outward, access = access }
   end
-  local groundZ = ground(pos, z, 2, 24)
+
+  local pos, outward, referenceZ
+  if access then
+    -- Pick the side of the road containing the pin. Face approaching traffic in both directions.
+    outward = point(-road.dy, road.dx)
+    if dot(delta(pin, road), outward) < 0 then outward = point(-outward.x, -outward.y) end
+    pos = shift(road, outward, road.radius + 1.2)
+    referenceZ = road.z
+  else
+    outward = point(1, 0)
+    pos = shift(pin, outward, 2)
+    referenceZ = pin.z
+  end
+  local groundZ = ground(pos, referenceZ, 2, 24)
   if not groundZ then return nil end
   pos.z = groundZ
-  return { pos = pos, outward = outward or point(0, -1), access = access }
+  return { pos = pos, outward = outward, access = access }
+end
+
+local function offset(p, axis, metres)
+  return point(p.x + axis.x * metres, p.y + axis.y * metres, p.z + (axis.z or 0) * metres)
 end
 
 function M.showSign(site, existing)
-  local x, y = M.basis(site.outward, '-Y')
+  local x, y, z = M.flagBasis(site.outward)
   local stock = freightFlagShape.stockShape()
-  local p = stock and shift(site.pos, x, -0.8) or site.pos
+  local poleX = stock and 0 or -0.75
+  local p = offset(site.pos, x, -poleX)
   local transform = MatrixF(true)
-  transform:setColumn(0, vec3(x.x, x.y, 0))
+  transform:setColumn(0, vec3(x.x, x.y, x.z))
   transform:setColumn(1, vec3(y.x, y.y, 0))
-  transform:setColumn(2, vec3(0, 0, 1))
+  transform:setColumn(2, vec3(z.x, z.y, z.z))
   transform:setPosition(vec3(p.x, p.y, p.z))
   if existing then existing:setTransform(transform); return existing end
   local shape = stock or signShape
@@ -366,11 +381,10 @@ function M.showSign(site, existing)
     loadJsonMaterialsFile(signMaterials)
   end
   local function probe(along, height)
-    local from = shift(shift(p, x, along), site.outward, 1)
-    from.z = p.z + height
-    return ray(from, point(-site.outward.x, -site.outward.y, 0), 2)
+    local from = offset(offset(offset(p, x, along), z, height), y, 1)
+    return ray(from, point(-y.x, -y.y, 0), 2)
   end
-  local fabricX, poleX = stock and 0.8 or 0, stock and 0 or -0.75
+  local fabricX = stock and 0.8 or 0
   local fabric, pole = probe(fabricX, 2.25), probe(poleX, 0.45)
   local sign = createObject('TSStatic')
   if not sign then return nil end

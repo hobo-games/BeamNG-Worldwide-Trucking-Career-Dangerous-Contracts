@@ -60,6 +60,8 @@ local function freightOffer()
 end
 F.advance(c, 3)
 T.check(queried, 'discovery starts after career arrival')
+T.check(signs[town.id], 'the legacy pickup point uses the same sign lifecycle')
+T.eq(requests, 0, 'town signage does not ask for a door')
 queried({ pending = true, places = { depot } })
 T.eq(freightOffer(), nil, 'partial discoveries leave the board alone')
 local closed = F.copy(depot)
@@ -253,6 +255,11 @@ T.check(c2:view().load.business.delivery.allowed, 'the HUD offers vehicle delive
 T.check(c2:deliver(), 'the short run can be completed from the truck when there is no door')
 -- Exercise the real TSStatic setup against a world that can report new collision.
 local entrance = require('earthFreight/freightEntrance')
+local axisX, face, poleAxis = entrance.flagBasis({ x = 1, y = 0 })
+T.near(face.y, 1, 0.001, 'the fabric normal is parallel to the street')
+T.near(face.x, 0, 0.001, 'the plane is perpendicular to a facade with outward +X')
+T.check(axisX.x > 0 and poleAxis.x > 0 and poleAxis.z > 0, 'cloth and pole project outwards and stay upright')
+T.near(axisX.x * poleAxis.x + axisX.z * poleAxis.z, 0, 0.001, 'the tilted frame stays orthogonal')
 local mounted, unwantedCollision, deleted
 FS = { fileExists = function() return true end }
 scenetree = { findObject = function() return nil end }
@@ -269,6 +276,26 @@ createObject = function(class)
     delete = function() mounted, deleted = false, true end,
   }
 end
+local adapter = { entranceFrame = function() return 6, 0, { z = 0 } end }
+map = {
+  findClosestRoad = function() return 'south', 'north', 6 end,
+  getMap = function()
+    return { nodes = {
+      south = { pos = vec3(0, -20, 0), radius = 3 },
+      north = { pos = vec3(0, 20, 0), radius = 3 },
+    } }
+  end,
+}
+castRayStatic = function(_, _, _) return 2 end
+local stand = entrance.signSite(adapter, {})
+T.near(stand.pos.x, 4.2, 0.001, 'native road node pair puts the ground pole on the shoulder')
+T.near(stand.outward.x, 1, 0.001, 'ground flag projects away from the road')
+T.near(stand.pos.z, 0, 0.001, 'standalone pole starts at ground height')
+local wall = entrance.signSite(adapter, {}, { pos = vec3(6, 0, 0), outward = { x = -1, y = 0 } })
+T.near(wall.pos.x, 5.82, 0.001, 'mounted flag starts next to the facade')
+T.near(wall.pos.z, 2.2, 0.001, 'mounted pole starts above the door')
+T.near(wall.access.x, 0, 0.001, 'driving GPS keeps the road and ignores the elevated flag')
+castRayStatic = function(_, _, metres) return mounted and unwantedCollision and 0.9 or metres end
 local signSite = { pos = vec3(0, 0, 0), outward = vec3(0, 1, 0) }
 local testedSign = entrance.showSign(signSite)
 T.eq(testedSign.collisionType, 'None', 'the live object reports collision disabled')

@@ -18,7 +18,7 @@ local function clean(row)
   return places.business(key, row.name, row.lat, row.lon, row.category)
 end
 
-function M.new(adapter, scene, report, catalog)
+function M.new(adapter, scene, report, catalog, townPickup)
   local d = { towns = {}, revision = 0 }
   local query, retryAt, release, scanAt, workAt, doorClock
   local markers, request = {}, nil
@@ -176,7 +176,7 @@ function M.new(adapter, scene, report, catalog)
       out[#out + 1], seen[stop.id] = stop, true
     end
     for id, marker in pairs(markers) do
-      if not seen[id] then out[#out + 1] = marker.stop end
+      if not seen[id] and marker.stop.type == 'business' then out[#out + 1] = marker.stop end
     end
     return out
   end
@@ -339,10 +339,21 @@ function M.new(adapter, scene, report, catalog)
       scanAt = clock + SCAN_SECONDS
       self:discover(current, town, clock)
       local function include(stop, radius, priority)
-        if not stop or stop.type ~= 'business' then return end
-        local metres = location.distance(current, stop)
+        if not stop then return end
+        local business = stop.type == 'business'
+        if not business and not townPickup then return end
+        local point = stop
+        if not business then
+          local pickup = townPickup(stop)
+          point = { id = stop.id, name = stop.name, latitude = pickup.latitude, longitude = pickup.longitude }
+        end
+        local metres = location.distance(current, point)
         if metres <= radius then
           local marker = markers[stop.id] or { stop = stop }
+          if marker.point and (marker.point.latitude ~= point.latitude or marker.point.longitude ~= point.longitude) then
+            marker.signMoved, marker.signRetry = true, nil
+          end
+          marker.point = point
           marker.metres, marker.priority, marker.keep = metres, math.min(priority, marker.priority or priority), true
           markers[stop.id] = marker
         end
@@ -352,12 +363,20 @@ function M.new(adapter, scene, report, catalog)
       for _, stops in pairs(self.towns) do
         for _, stop in ipairs(stops) do include(stop, SCENE_RANGE, 3) end
       end
+      if townPickup then
+        -- A town point can be snapped up to 200 m from its geographic pin.
+        for _, stop in ipairs(places.within(current, SCENE_RANGE + pickups.MAX_SNAP_METRES)) do
+          include(stop, SCENE_RANGE, 3)
+        end
+      end
       include(selected, DOOR_RANGE, 2)
-      include(load and load.origin, DOOR_RANGE, 2)
-      include(load and load.destination, DOOR_RANGE, 1)
+      include(load and (load.origin or places.get(load.from)), DOOR_RANGE, 2)
+      if load and not load.drop and not load.business then
+        include(load.destination or places.get(load.to), DOOR_RANGE, 1)
+      end
       for id, marker in pairs(markers) do
         if not marker.keep then
-          marker.metres = location.distance(current, marker.stop)
+          marker.metres = location.distance(current, marker.point)
           marker.priority = 3
           if marker.metres > SCENE_RANGE + SCENE_MARGIN then
             if request and request.marker == marker then request = nil end
@@ -385,18 +404,18 @@ function M.new(adapter, scene, report, catalog)
     for _, marker in pairs(markers) do
       if marker.keep then
         if scene.signSite and clock >= (marker.signRetry or 0)
-            and (not marker.sign or marker.hit and not marker.signAtDoor) and before(marker, sign) then sign = marker end
-        if not request and scene.resolve and scene.spawn and not marker.door
+            and (not marker.sign or marker.signMoved or marker.hit and not marker.signAtDoor) and before(marker, sign) then sign = marker end
+        if not request and marker.stop.type == 'business' and scene.resolve and scene.spawn and not marker.door
             and clock >= (marker.retry or 0) and before(marker, door) then door = marker end
       end
     end
     if sign then
       sign.signRetry = clock + DOOR_RETRY_SECONDS
-      local site = scene.signSite(adapter, sign.stop, sign.hit)
+      local site = scene.signSite(adapter, sign.point, sign.hit)
       if site then
         sign.sign = scene.showSign(site, sign.sign)
         if sign.sign then
-          sign.signAtDoor = sign.hit ~= nil
+          sign.signAtDoor, sign.signMoved = sign.hit ~= nil, nil
           sign.access = site.access and adapter.entranceGeo and adapter:entranceGeo(site.access)
         end
       end

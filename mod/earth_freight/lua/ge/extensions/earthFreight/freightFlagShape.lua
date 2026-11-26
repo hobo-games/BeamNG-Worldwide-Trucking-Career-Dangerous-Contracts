@@ -36,6 +36,14 @@ function M.retexture(source)
     end
     assert(sides[true] and sides[false])
     for i, v in ipairs(coords) do coords[i] = string.format('%.6f', v) end
+    -- The visible pole extends below ground in the stock model. Trim that buried section
+    -- so the same pole ends at the ground or the mounting point, with the fabric untouched.
+    for i = 3, #positions, 3 do
+      if positions[i] < 0 then positions[i] = 0 end
+    end
+    mesh = mesh:gsub('(<float_array id="[^"]+%-positions%-array"[^>]*>).-</float_array>', function(open)
+      return open .. table.concat(positions, ' ') .. '</float_array>'
+    end)
     updated = updated + 1
     return (mesh:gsub('(<float_array id="[^"]+%-map%-0%-array"[^>]*>).-</float_array>', function(open)
       return open .. table.concat(coords, ' ') .. '</float_array>'

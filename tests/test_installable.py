@@ -1,6 +1,7 @@
 """Filesystem/JSON and exported game-hook tests. BeamNG engine APIs are stubs."""
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -139,6 +140,101 @@ class InstalledHooksTest(unittest.TestCase):
         state = self.core.getState()
         self.assertEqual(state['mode'], 'resume')
         self.assertEqual(state['load']['goodId'], job['goodId'])
+
+    def take_business_job_through_hud(self, on_foot):
+        self.lua.globals().walkToAccept = on_foot
+        self.lua.execute(r"""
+          local F = require('fixtures')
+          local loc = require('earthFreight/location')
+          local function row(id, p, label)
+            return string.format('%s\t%.8f\t%.8f\t1\t%s\n', id, p.latitude, p.longitude, label)
+          end
+          origin = F.PENRITH
+          neighbour = loc.destination(origin, 90, 30)
+          local destination = loc.destination(origin, 0, 1700)
+          originId, neighbourId = string.rep('a', 32), string.rep('b', 32)
+          local catalog = F.freightCatalog({ s35e150 = row(originId, origin, 'Click Freight')
+            .. row(neighbourId, neighbour, 'Next Door Freight')
+            .. row(string.rep('c', 32), destination, 'Destination Freight') })
+          require('earthFreight/freightCatalog').new = function() return catalog end
+          fakeGarage = F.garage()
+          fakeGarage.fitted.box = 'pickup_cargo_load_box_m'
+          require('earthFreight/garage').new = function() return fakeGarage end
+          local scene = require('earthFreight/freightEntrance')
+          scene.signSite = nil
+          function scene.resolve(_, stop)
+            return { pos = { x = stop.id == originId and 0 or 1.8, y = 0, z = 0 } }
+          end
+          function scene.spawn() return { delete = function() end } end
+          live = { x = 0, y = 0, z = 0 }
+          function fakeEarth:entrancePose() return live end
+          function fakeEarth:entranceFrame() return 0, 0, live end
+          function fakeEarth:watchEntranceFrame() return function() end end
+          function fakeEarth:freightFootprints(_, done) done({ complete = true, buildings = {{}} }); return true end
+          function fakeEarth:setRoute() return true end
+          function fakeEarth:gpsRouteLength() return measuredRoad, 'planning' end
+        """)
+        self.core.onExtensionLoaded()
+        self.arrive()
+        for _ in range(25):
+            self.core.onPreRender(0.1)
+        if on_foot:
+            self.lua.execute('fakeGarage.walking = true')
+            self.core.onPreRender(0.1)
+        state = self.core.getState()
+        origin = self.lua.globals().originId
+        self.assertEqual(state['freightTerminal']['id'], origin)
+        self.assertEqual(state['onFoot'], on_foot)
+        row = next(job for job in state['town']['jobs'].values() if job['allowed'])
+        payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot', 'freightTerminal')}
+        payload['town'] = {'name': state['town']['name'], 'id': origin, 'jobs': [self.from_lua(row)]}
+        # The template's actual click bindings run against the real app and produce GE Lua.
+        script = r"""
+          import { app, html } from './tests/hud_fixture.mjs'
+          import { readFileSync } from 'node:fs'
+          import vm from 'node:vm'
+          const state = JSON.parse(readFileSync(0, 'utf8'))
+          const a = app()
+          a.state(state)
+          if (state.onFoot !== a.scope.freightDoorPrompt(state)) throw Error('wrong prompt')
+          const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
+          const click = (area, pattern, env) => {
+            const button = area.match(pattern)?.[0]
+            if (!button) throw Error('missing click binding')
+            vm.runInNewContext(button.match(/ng-click="([^"]+)"/)[1], { ...a.scope, ...env })
+          }
+          const footPrompt = board.indexOf('<div ng-if="freightDoorPrompt(data)')
+          const dialog = board.indexOf('<div ng-if="board.open')
+          click(state.onFoot ? board.slice(footPrompt, dialog) : board.slice(0, footPrompt), /<button[^>]*ng-click="openBoard\(\)"[^>]*>/)
+          if (!a.scope.board.open || a.scope.boardName(state) !== state.town.name) throw Error('wrong board')
+          click(board.slice(dialog), /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: state.town.jobs[0] })
+          process.stdout.write(JSON.stringify(a.commands.filter(s => /\.(takeJob|freightBoardOpened)\(/.test(s))))
+        """
+        run = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
+                             input=json.dumps(payload), capture_output=True, text=True, check=True)
+        opened, take = json.loads(run.stdout)
+        self.assertIn(origin, opened)
+        self.lua.execute(opened)
+        # The HUD gets a new terminal before the old click reaches Lua. Both stops are in range.
+        self.lua.execute('if walkToAccept then live.x = 1.8 else fakeEarth.pose = neighbour end')
+        for _ in range(15):
+            self.core.onPreRender(0.1)
+        self.assertEqual(self.core.getState()['freightTerminal']['id'], self.lua.globals().neighbourId)
+        self.lua.execute(take)
+        self.assertIn('Checking the road distance', self.core.getState()['tradeFeedback'])
+        self.lua.execute('measuredRoad = 3900')
+        for _ in range(15):
+            self.core.onPreRender(0.1)
+        state = self.core.getState()
+        self.assertEqual(state['load']['from'], 'Click Freight')
+        self.assertEqual(state['load']['goodId'], row['goodId'])
+        self.assertGreaterEqual(state['load']['pay'], row['pay'])
+
+    def test_hud_accepts_the_clicked_business_from_the_cab(self):
+        self.take_business_job_through_hud(False)
+
+    def test_hud_accepts_the_clicked_business_from_the_door(self):
+        self.take_business_job_through_hud(True)
 
     def test_an_error_pauses_and_logs_where_it_happened(self):
         self.lua.execute('''

@@ -8,6 +8,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Freight jobs stay tied to the business you clicked.** Open its jobs board from the Town tab, the cab prompt or the door. Look above business doors and beside town and business pickup points for yellow delivery flags. Existing saves still work.
+
 - **Look for yellow DELIVERIES HERE flags.** Browse the jobs board from your truck or walk up to a freight door for a prompt. Collect or deliver from either location when your truck is within 50 m of the business. You can browse other businesses while delivering. Finish or abandon that job before taking another.
 
 ## Build 285 · 26 Nov 2026

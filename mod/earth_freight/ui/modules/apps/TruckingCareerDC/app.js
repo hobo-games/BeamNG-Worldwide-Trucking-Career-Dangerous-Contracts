@@ -536,7 +536,12 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.freightDoorPrompt = function (d) {
         return !!(d && d.onFoot && d.freightTerminal && d.freightTerminal.door && scope.boardButton(d))
       }
-      scope.openBoard = function () { if (scope.boardButton(scope.data)) kept.board.open = true }
+      scope.openBoard = function () {
+        if (!scope.boardButton(scope.data)) return
+        kept.board.open = true
+        var freight = scope.data.freightTerminal
+        if (freight && freight.near && plainId(freight.id)) core("freightBoardOpened('" + freight.id + "')")
+      }
       scope.closeBoard = function () { kept.board.open = false }
       scope.boardBackdrop = function (event) { if (event && event.target === event.currentTarget) scope.closeBoard() }
       scope.gpsToPickup = function () {

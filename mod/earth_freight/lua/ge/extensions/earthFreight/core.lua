@@ -212,7 +212,8 @@ function M.new(deps)
   adminRobber.attach(c)
   pickups.attach(c)
   if deps.freightScene then
-    c.freight = freightDepots.new(c.adapter, deps.freightScene, function(event, text) c.diag:event(event, text) end, deps.freightCatalog)
+    c.freight = freightDepots.new(c.adapter, deps.freightScene, function(event, text) c.diag:event(event, text) end,
+      deps.freightCatalog, function(stop) return c:pickupSpot(stop) end)
   end
 
   function c:transition(nextState, reason)
@@ -2010,21 +2011,44 @@ function M.new(deps)
     return quote
   end
 
+  -- Business offer IDs carry their origin, even if a different stop has taken HUD focus.
+  function c:freightOfferOrigin(key, here)
+    if not self.freight or self.mp then return nil end
+    if self.freightOrigin and self.freightOrigin.id == key then return self.freightOrigin end
+    for _, stop in ipairs(self.freight:origins(here and here.id)) do
+      if stop.id == key then return stop end
+    end
+  end
+
   -- Takes a job from the board here: the car is filled with its good, or the share of a full load
   -- picked on the slider (a percentage, 100 when not given), and its pay is locked in.
-  function c:takeJob(jobId, share, measured)
+  function c:takeJob(jobId, share, measured, acceptedOffer)
     if self.pendingFreightTake and not measured then return false end
     share = share or 100
     local here = self:here()
-    local place = self:boardOrigin(here, self.lastSample)
-    local job
-    if place then
-      for _, offer in ipairs(self:board(place)) do if offer.id == jobId then job = offer; break end end
+    local key = jobId and jobId:match('^route_([a-f0-9]+)_')
+    if key and #key ~= 32 then key = nil end
+    local place, job
+    if key then
+      place = acceptedOffer and acceptedOffer.origin or self:freightOfferOrigin(key, here)
+      job = acceptedOffer or self:freightOffer(place, jobId)
+      if not measured then self.diag:event('freight_take_request', (self.onFoot and 'foot ' or 'cab ') .. jobId) end
+    else
+      place = self:boardOrigin(here, self.lastSample)
+      if place then
+        for _, offer in ipairs(self:board(place)) do if offer.id == jobId then job = offer; break end end
+      end
     end
     local problem
     local depot = job and job.origin and job.origin.type == 'business' and job.origin
-    if depot then problem = self:freightInteractionProblem(place, depot)
-    else problem = self:takeProblem(here) end
+    if key then
+      if place then problem = self:freightInteractionProblem(place, place)
+      else problem = 'Return to the business pickup to take this job.' end
+    elseif depot then
+      problem = self:freightInteractionProblem(place, depot)
+    else
+      problem = self:takeProblem(here)
+    end
     if not problem and self.load then problem = 'You already have a job. Deliver it or abandon it first.' end
     if not problem and self.rockets then problem = rockets.TAKE_PROBLEM end
     if not problem and not job then problem = 'That job is no longer on the board.' end
@@ -2041,11 +2065,13 @@ function M.new(deps)
     end
     if problem then
       self.tradeFeedback = problem
+      if key then self.diag:event('freight_take_rejected', jobId .. ': ' .. problem, 'W') end
       return false
     end
     if job.origin and not measured and not quote.roadKm and self.configuration.autoGps and self.adapter.setRoute
         and self:routeFreightOffer(job, true) and self.roadMeasure and self.roadMeasure.jobId == job.id then
-      self.pendingFreightTake = { id = job.id, share = share }
+      self.pendingFreightTake = { id = job.id, share = share, offer = depot and job }
+      if key then self.diag:event('freight_take_route', jobId) end
       self.tradeFeedback = 'Checking the road distance before collecting.'
       return true
     end
@@ -2196,7 +2222,7 @@ function M.new(deps)
     if not m or not m.jobId and self.pendingFreightTake then
       local pending = self.pendingFreightTake
       self.pendingFreightTake = nil
-      if pending then self:takeJob(pending.id, pending.share, true) end
+      if pending then self:takeJob(pending.id, pending.share, true, pending.offer) end
       return
     end
     if self.clock - m.checked < roadLengths.CHECK_SECONDS then return end
@@ -2214,7 +2240,7 @@ function M.new(deps)
       end
       local pending = self.pendingFreightTake
       self.pendingFreightTake = nil
-      if pending and pending.id == m.jobId then self:takeJob(pending.id, pending.share, true) end
+      if pending and pending.id == m.jobId then self:takeJob(pending.id, pending.share, true, pending.offer) end
       return
     end
     if not metres then
@@ -3081,7 +3107,7 @@ function M.new(deps)
         tollTo = q.toll and q.toll.owner or nil, tollPercent = q.toll and math.floor(magnate.TOLL * 100 + 0.5) or nil,
         allowed = canTake and q.units > 0 and (not section or self:canAfford(contracts.FEE)) }
     end
-    return out
+    return out, pickupProblem, pickupMetres, pickupDoor
   end
 
   -- The best-paying job on a board for the player's car, for the Route tab.
@@ -3287,15 +3313,16 @@ function M.new(deps)
         delivery = { pay = self.load.pay, problem = why, allowed = problem == nil and why == nil }
       end
       local refuel = self:refuelQuote()
-      local board = self:boardView(place, takeProblem == nil and not self.load)
+      local board, freightProblem, metres, door = self:boardView(place, takeProblem == nil and not self.load)
       local freightBoard = place.type == 'business'
       town = {
         id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(),
+        business = freightBoard or nil,
         problem = not freightBoard and (problem == ON_FOOT and 'Get back in your truck for town pickup and delivery.' or problem) or nil,
         region = place.region, boost = jobs.roadBonusFor(places.boost(place)), character = characterText[kind],
         jobs = board, distance = self.jobDistance or 'any',
         -- Why the jobs can't be taken here, such as not being at the pickup point.
-        takeProblem = not freightBoard and takeProblem or nil,
+        takeProblem = freightBoard and freightProblem or (not freightBoard and takeProblem or nil),
         pickup = not freightBoard and self:pickupView(here, current) or nil,
         delivery = delivery,
         refuel = refuel and { litres = refuel.litres, cost = refuel.cost, full = refuel.full } or nil,
@@ -3303,6 +3330,19 @@ function M.new(deps)
           and not self.refuelPending and not self.hire and not self.onFoot,
       }
       if terminal and not self.hire then freightTerminal = terminal end
+      if freightBoard and current and (terminal or (location.distance(current, place) or math.huge) <= 65) then
+        local context = table.concat({ place.id, self.onFoot and 'foot' or 'cab',
+          door and 'door' or 'pin', terminal and 'prompt' or 'preview', freightProblem or 'in range' }, ' | ')
+        if self.freightPickupContext ~= context then
+          self.freightPickupContext = context
+          local eligible = 0
+          for _, row in ipairs(board) do if row.allowed then eligible = eligible + 1 end end
+          self.diag:event('freight_pickup_context', string.format('%s | %.1f m | %d/%d eligible', context, metres or -1, eligible, #board))
+        end
+      elseif self.freightPickupContext then
+        self.freightPickupContext = nil
+        self.diag:clear('freight_pickup_context')
+      end
     end
     local loadView
     if self.load and self.load.drop then
@@ -4143,6 +4183,14 @@ function M.teleportToBooking() return safely(function() return ensure():teleport
 function M.takeJob(job, share)
   local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
   return safely(function() return ensure():takeJob(id(job, 112), s) end)
+end
+function M.freightBoardOpened(key)
+  local boardId = id(key, 32)
+  if not boardId then return end
+  return safely(function()
+    local c = ensure()
+    if c.freight and not c.mp then c.diag:event('freight_board_open', (c.onFoot and 'foot ' or 'cab ') .. boardId) end
+  end)
 end
 function M.setJobDistance(distance) return safely(function() return ensure():setJobDistance(distance) end) end
 function M.takeFuelRun(job, share)
