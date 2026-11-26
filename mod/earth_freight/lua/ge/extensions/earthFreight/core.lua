@@ -225,15 +225,24 @@ function M.new(deps)
   -- off-road drop's spot is a real position, and a dangerous contract's section is known. A
   -- contract's finish is taken from its section, so a road moved since the save finishes in its new place.
   local function knownLoad(l)
-    if type(l) ~= 'table' or not l.pay or not goods.get(l.good) or not places.get(l.from) or not places.get(l.to) then return nil end
+    if type(l) ~= 'table' or not l.pay or not goods.get(l.good) then return nil end
     if l.drop ~= nil and not location.valid(l.drop) then return nil end
     if l.contract ~= nil and not contracts.get(l.contract) then return nil end
     if l.pickup ~= nil and not location.valid(l.pickup) then return nil end
+    local directFreight = l.freight and l.pickup and l.business and not l.drop
+    if directFreight then
+      -- Recover the town references for accounting from the saved endpoints, even on a cold start.
+      if not places.get(l.from) then places.nearest(l.pickup, 1) end
+      if not places.get(l.to) then places.nearest(l.business, 1) end
+    end
+    if not places.get(l.from) or not places.get(l.to) then return nil end
     local out = copy(l)
     out.paid = nil
     if l.contract ~= nil then out.drop = location.copy(contracts.get(l.contract).finish) end
-    -- A business that no longer checks out leaves the town's usual drop-off.
-    if l.business ~= nil then out.business = not l.drop and business.clean(l.business, places.get(l.to)) or nil end
+    -- Only a town's optional business lookup is limited to the area around its town pin.
+    if l.business ~= nil and not directFreight then
+      out.business = not l.drop and business.clean(l.business, places.get(l.to)) or nil
+    end
     return out
   end
 
@@ -2037,7 +2046,9 @@ function M.new(deps)
     -- A real business in that town, when one was found before; otherwise the HUD looks for one.
     if job.depot then
       self.load.freight, self.load.business = true, dropBusiness
-      if job.destinationBusiness then self.load.pickup = location.copy(job.depot) end
+      if job.destinationBusiness then
+        self.load.pickup, self.load.jobId = location.copy(job.depot), job.id
+      end
       self.diag:event('freight_dropoff', destination.id .. ':' .. (dropBusiness and dropBusiness.name or deliveryStatus))
     else
       local known = self:businesses()[business.key(destination.id, good.id)]
