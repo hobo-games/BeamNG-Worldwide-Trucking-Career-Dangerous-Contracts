@@ -269,18 +269,12 @@ function M.new(environment)
     'christian_place_of_worship', 'hindu_place_of_worship', 'jewish_place_of_worship',
     'muslim_place_of_worship', 'sikh_place_of_worship' }
 
-  function a:findFreightDepots(point, done, delivery)
+  function a:findFreightDepots(point, done)
     if not has('places') or not location.valid(point) then return false end
     local options = { radius = 3000, limit = 30, categories = {
       'freight_and_cargo_service', 'motor_freight_trucking', 'freight_forwarding_agency',
       'distribution_service', 'warehouse',
     } }
-    if delivery then
-      for _, kind in ipairs(commercialFreight) do
-        options.categories[#options.categories + 1] = kind
-      end
-      options.limit = 100
-    end
     local ok, request = call('places', point.latitude, point.longitude, options, done)
     return ok and request ~= nil and request ~= false
   end

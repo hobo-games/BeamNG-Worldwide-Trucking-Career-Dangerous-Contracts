@@ -32,6 +32,7 @@ Pay only goes up when a road is measured: a job never pays less than the board s
 # depot | Pickup points and the jobs board
 Every town has a pickup point near its middle, on the nearest road. Stop your truck within {pickupMetres} m of it and an Open jobs board button shows in the middle of the screen.
 Press it to open the jobs board: the town's jobs, off-road drops and dangerous contracts, with a Load slider and GPS on each. Press Take job and the board closes. It never opens by itself.
+In single player, use Nearby or the freight compass to find businesses. At a freight door, park nearby and walk up to it to open the jobs board. If no door is available, open it while stopped at the business pickup point.
 The jobs board is the only place to take a job. The Town tab still lists every town's jobs, so you can see what each one has and wants before you drive there.
 The button goes away when you drive off or take a job. Online it's all on your own screen, like the Town tab.
 In town, a needle on the Town tab points to the pickup point and says how far it is. Press GPS next to it for a route there. The minimised HUD shows the distance too.

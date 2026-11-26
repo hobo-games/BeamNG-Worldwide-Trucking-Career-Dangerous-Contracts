@@ -98,11 +98,11 @@ for _, onFoot in ipairs({ false, true }) do
   F.drive(c, adapter, pickup)
   if onFoot then garage.walking = true; F.advance(c, 0.2) end
   local offer
-  for _, row in ipairs(c:view().freightTerminal.jobs) do
+  for _, row in ipairs(c:view().town.jobs) do
     if row.to == 'Remote warehouse' and row.allowed then offer = row; break end
   end
   assert(offer)
-  T.eq(offer.depot.destination, 'Remote warehouse', 'the direct offer uses the indexed destination')
+  T.eq(offer.to, 'Remote warehouse', 'the direct offer uses the indexed destination')
   T.check(c:takeJob(offer.id, 50), 'accept the direct route')
   if onFoot then
     T.check(not c:manualSave(), 'saving still requires re-entering the truck')

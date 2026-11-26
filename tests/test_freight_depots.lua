@@ -58,7 +58,7 @@ T.eq(compass.name, depot.name, 'compass guides to the closest discovered freight
 T.near(compass.distanceMetres, 200, 1, 'initial distance is to the business pin')
 T.near(compass.arrow, 90, 1, 'needle points east with the truck facing north')
 T.check(not compass.door, 'the initial compass indicates the business pin')
-T.eq(job.depot.destinationStatus, 'business', 'preview already includes its business endpoint')
+T.eq(job.toId, other.id, 'preview includes the business endpoint ID')
 T.check(c:gpsToFreightDrop(job.id), 'offer can route to the delivery business')
 T.eq(a.gps[#a.gps].name, 'Destination Freight', 'delivery GPS uses the named business')
 T.eq(c:view().nearbyRows[1].name, depot.name, 'discovered pickup appears under Nearby')
@@ -98,7 +98,7 @@ compass = c:view().freightCompass
 T.check(compass.door, 'compass switches to the placed door')
 T.near(compass.distanceMetres, 12, 1, 'door coordinates replace the business pin')
 T.near(compass.arrow, 270, 1, 'on foot the needle follows the camera heading')
-T.eq(c:view().freightTerminal.jobs[1].to, 'Destination Freight', 'a freight destination precedes fallback towns')
+T.eq(c:view().town.jobs[1].to, 'Destination Freight', 'a freight destination precedes fallback towns')
 local parked = c.footCar
 c.footCar = location.destination(atDepot, 0, 100)
 T.check(not c:takeJob(job.id), 'truck has to be parked nearby')
@@ -151,12 +151,12 @@ T.eq(view.nearbyRows[1].id, hotelId, 'the nearest business comes before farther 
 T.eq(view.town.id, town.id, 'town pickup remains usable away from the businesses')
 F.drive(c2, a2, hotel)
 view = c2:view()
-T.eq(view.town.freightPickup, 'Hotel', 'the board focuses on the pickup the truck has reached')
+T.eq(view.town.name, 'Hotel', 'the board focuses on the pickup the truck has reached')
 T.check(view.freightTerminal.near, 'an unmarked hotel offers the freight screen')
 local localJob
-for _, row in ipairs(view.freightTerminal.jobs) do if row.to == 'Temple' and row.allowed then localJob = row; break end end
+for _, row in ipairs(view.town.jobs) do if row.to == 'Temple' and row.allowed then localJob = row; break end end
 assert(localJob)
-T.eq(localJob.depot.destination, 'Temple', 'a short freight job can deliver to another named place in the same town')
+T.eq(localJob.to, 'Temple', 'a short freight job can deliver to another named place in the same town')
 T.eq(localJob.toId, templeId, 'both freight stops have independent IDs')
 T.near(localJob.distanceMetres, places.roadEstimate(hotel, temple), 1, 'the estimate runs from business to business')
 T.check(c2:takeJob(localJob.id), 'a same-town business delivery can be accepted')

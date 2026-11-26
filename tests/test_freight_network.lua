@@ -57,18 +57,17 @@ local function count(set)
 end
 c:setJobDistance('any')
 local any = {}
-for _, j in ipairs(c:view().freightTerminal.jobs) do any[j.id] = j end
+for _, j in ipairs(c:view().town.jobs) do any[j.id] = j end
 for _, filter in ipairs({ 'short', 'medium', 'long' }) do
   c:setJobDistance(filter)
   local ids, destinations, cargo = {}, {}, {}
   local view = c:view()
-  for i, j in ipairs(view.freightTerminal.jobs) do
+  T.eq(view.freightTerminal.id, view.town.id, 'the door opens the board for this origin')
+  for _, j in ipairs(view.town.jobs) do
     local band = jobs.FILTERS[filter]
     T.check(j.distanceMetres > band[1] * 1000 and j.distanceMetres <= band[2] * 1000, 'offer is within ' .. filter)
     T.check(not ids[j.id], 'no duplicate offer IDs')
     ids[j.id], destinations[j.toId], cargo[j.goodId] = true, true, true
-    T.eq(view.town.jobs[i].id, j.id, 'both HUDs use the same offer')
-    T.eq(view.town.jobs[i].pay, j.pay, 'both HUDs use the same quote')
     T.check(any[j.id] and any[j.id].pay == j.pay, 'the same band offers are stable in Any')
     if j.fluid then T.check(not j.allowed, 'fluid jobs remain listed in a truck without a tank') end
   end
@@ -78,21 +77,21 @@ end
 
 c:setJobDistance('short')
 local view = c:view()
-local first = find(view.freightTerminal.jobs, function(j) return j.allowed and j.toId == stops[2].id end)
-local other = find(view.freightTerminal.jobs, function(j) return j.allowed and j.toId == stops[3].id end)
+local first = find(view.town.jobs, function(j) return j.allowed and j.toId == stops[2].id end)
+local other = find(view.town.jobs, function(j) return j.allowed and j.toId == stops[3].id end)
 assert(first and other)
 local theBoard = c:board(c:boardOrigin(c:here(), c.lastSample))
 T.eq(c:board(c:boardOrigin(c:here(), c.lastSample)), theBoard, 'unchanged board refresh reuses its offers')
 T.check(c:gpsToFreightDrop(first.id), 'start road measurement from Delivery GPS')
 T.check(c:gpsToFreightDrop(first.id), 'repeated preview reuses pending request')
-local sameRoute = find(view.freightTerminal.jobs, function(j) return j.toId == first.toId and j.id ~= first.id end)
+local sameRoute = find(view.town.jobs, function(j) return j.toId == first.toId and j.id ~= first.id end)
 T.check(c:gpsToFreightDrop(sameRoute.id), 'another cargo for the same pair shares the route')
 T.eq(#requests, 1, 'the preview submitted one route')
 T.near(location.distance(requests[1][1].point, pickup), 0, 0.1, 'GPS uses the exact business origin')
 T.near(location.distance(requests[1][2].point, stops[2]), 0, 0.1, 'GPS uses the exact business destination')
 measuredMetres = 750
 F.advance(c, 1.2)
-local quoted = find(c:view().freightTerminal.jobs, function(j) return j.id == first.id end)
+local quoted = find(c:view().town.jobs, function(j) return j.id == first.id end)
 T.check(quoted.byRoad and quoted.pay > first.pay, 'longer actual road raises the shared quote')
 T.eq(quoted.distanceMetres, 750, 'the measured distance is displayed')
 
@@ -122,7 +121,7 @@ T.check(jobs.need(accepted.destination, goods.get(accepted.good), c.needs, c.now
   'business receives the existing demand saturation and recovery rules')
 
 F.advance(c, 1)
-local fallback = assert(find(c:view().freightTerminal.jobs, function(j) return j.allowed and not j.byRoad end))
+local fallback = assert(find(c:view().town.jobs, function(j) return j.allowed and not j.byRoad end))
 measuredMetres = nil
 T.check(c:takeJob(fallback.id), 'an unmeasured fallback offer starts a route')
 F.advance(c, 10)

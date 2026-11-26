@@ -3024,18 +3024,21 @@ function M.new(deps)
   -- A board's jobs as the HUD shows them, with what each pays the player's car.
   function c:boardView(place, allowed)
     local out = {}
+    local pickupProblem, pickupMetres, pickupDoor
+    if place.type == 'business' then
+      pickupProblem, pickupMetres, pickupDoor = self:freightPickupProblem(place, place)
+    end
     for _, job in ipairs(self:board(place)) do
       local q, good, to = self:jobQuote(job), goods.get(job.good), job.destination or places.get(job.to)
       local section = job.contract and contracts.get(job.contract)
       local canTake = allowed
       local depot
       if job.origin and job.origin.type == 'business' then
-        local problem, metres, door = self:freightPickupProblem(place, job.origin)
+        local problem = pickupProblem
         if self.pendingFreightTake and self.pendingFreightTake.id == job.id then
           problem = 'Checking the road distance before collecting.'
         end
-        depot = { id = job.origin.id, name = job.origin.name, distanceMetres = metres, door = door, problem = problem,
-          destination = to.name, destinationStatus = to.type }
+        depot = { name = place.name, distanceMetres = pickupMetres, door = pickupDoor, problem = problem }
         canTake = not self.load and not self.rockets and problem == nil
       end
       if self.pendingFreightTake then canTake = false end
@@ -3072,7 +3075,7 @@ function M.new(deps)
       if j.units > 0 and not j.contract and (not best or j.pay > best.pay) then best = j end
     end
     return best and { good = best.good, from = best.depot and best.depot.name or place.name,
-      to = best.depot and best.depot.destination or best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
+      to = best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
   end
 
   -- Where the car is, by name, for the top of the HUD and the minimised strip. Earth's names come
@@ -3283,11 +3286,7 @@ function M.new(deps)
         refuelAllowed = self:refuelProblem() == nil and self.fuelTank ~= nil and refuel ~= nil and not refuel.full and refuel.litres > 0
           and not self.refuelPending and not self.hire and not self.onFoot,
       }
-      if terminal and not self.load and not self.hire then
-        terminal.jobs = board
-        freightTerminal = terminal
-        town.freightPickup = terminal.name
-      end
+      if terminal and not self.load and not self.hire then freightTerminal = terminal end
     end
     local loadView
     if self.load and self.load.drop then

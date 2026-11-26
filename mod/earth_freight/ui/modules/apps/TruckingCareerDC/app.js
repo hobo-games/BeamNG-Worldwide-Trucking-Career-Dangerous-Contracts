@@ -4,7 +4,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
   // closes, so this is kept out here and the new app carries on where the old one was.
   var kept = {
     tab: 'route', introShown: false, intro: { open: false, name: '', steps: false }, shares: {},
-    ship: { coords: '', error: null }, last: null, hud: null, freightDesk: null,
+    ship: { coords: '', error: null }, last: null, hud: null,
     // The multiplayer server's status for Play online: 'checking', 'online', 'offline' or 'unknown' (not reachable).
     server: { status: 'checking', at: null },
     // Towns already looked up for a real business this game, so each is only asked once.
@@ -475,7 +475,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (scope.intro.open && urgent(next) && !urgent(previous)) scope.closeIntro()
         if (kept.help.at && urgent(next) && !urgent(previous)) scope.closeHelp()
         // The jobs board closes once the player drives off, takes a job or something urgent comes up.
-        if (kept.board.open && (!scope.boardButton(next) || (next.load && !previous.load))) kept.board.open = false
+        var leftBusiness = previous.freightTerminal && previous.freightTerminal.near &&
+          (!next.freightTerminal || previous.freightTerminal.id !== next.freightTerminal.id)
+        if (kept.board.open && (!scope.boardButton(next) || leftBusiness)) kept.board.open = false
         for (var i = 0; i < autoOpen.length; i++) {
           if (autoOpen[i][1](next) && !autoOpen[i][1](previous)) {
             scope.setTab(autoOpen[i][0])
@@ -499,28 +501,6 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // The help page is moved onto the page body the same way, so it can fill the middle of the screen.
       var helpPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-help') : null
       if (helpPage && typeof document !== 'undefined' && document.body) document.body.appendChild(helpPage)
-      var freightPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-freight-terminal') : null
-      if (freightPage && typeof document !== 'undefined' && document.body) document.body.appendChild(freightPage)
-      scope.freightDesk = function () { return kept.freightDesk }
-      scope.freightTerminalMatches = function (data) {
-        var door = (data || scope.data || {}).freightTerminal
-        return !!(door && kept.freightDesk && door.id === kept.freightDesk.id)
-      }
-      scope.freightTerminalUsable = function () {
-        return scope.freightTerminalMatches() && scope.data.freightTerminal.near && !scope.data.load
-      }
-      scope.openFreightTerminal = function () {
-        var door = (scope.data || {}).freightTerminal
-        if (door && door.near && !scope.data.load) kept.freightDesk = door
-      }
-      scope.closeFreightTerminal = function () { kept.freightDesk = null }
-      scope.freightDestination = function (depot, town) {
-        if (!depot) return town
-        if (depot.destination) return depot.destination + ', ' + town
-        if (depot.destinationStatus === 'pending') return 'Finding a business near ' + town + '…'
-        if (depot.destinationStatus === 'unavailable') return town + ' pickup point · business search unavailable'
-        return town + ' pickup point'
-      }
       // Freight guidance takes priority on the strip while the truck is empty.
       scope.pickupStrip = function (d) {
         if (!d || d.load) return null
@@ -528,7 +508,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return p && !p.inZone && p.distanceMetres != null ? p : null
       }
       // The jobs board: Open jobs board shows low in the middle of the screen while the player is at a
-      // town's pickup point or a fuel depot with no job on, and opens a big window in the middle like
+      // town pickup point, business or fuel depot with no job on, and opens a big window like
       // the start page. It is the only place jobs and fuel runs are taken; the Town tab just lists them.
       // Both are moved onto the page body the same way.
       var boardPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-board') : null
@@ -536,7 +516,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.board = kept.board
       scope.boardTown = function (d) {
         var p = d && d.town && d.town.pickup
-        return !!(p && p.inZone && !d.load && d.town.jobs)
+        var f = d && d.freightTerminal
+        return !!(d && d.town && !d.load && d.town.jobs && ((p && p.inZone) || (f && f.near)))
       }
       scope.boardFuel = function (d) {
         var f = d && d.fuelRuns

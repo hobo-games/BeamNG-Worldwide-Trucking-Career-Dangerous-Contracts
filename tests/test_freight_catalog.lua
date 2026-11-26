@@ -94,7 +94,7 @@ F.drive(c, a, nearby)
 F.advance(c, 1.2)
 local accepted
 for _, job in ipairs(c:view().town.jobs) do
-  if job.depot and job.depot.destination == 'Medium Freight' and job.allowed then accepted = job; break end
+  if job.depot and job.to == 'Medium Freight' and job.allowed then accepted = job; break end
 end
 T.check(accepted, 'an indexed pickup offers business-to-business jobs even without the Earth search')
 if accepted then
@@ -105,8 +105,8 @@ end
 
 local localEarth = F.adapter()
 local freightReply, called = nil, {}
-function localEarth:findFreightDepots(point, done, delivery)
-  if not delivery then freightReply = done end
+function localEarth:findFreightDepots(_, done)
+  freightReply = done
   return true
 end
 function localEarth:findCommercialFreight(point, done, radius)

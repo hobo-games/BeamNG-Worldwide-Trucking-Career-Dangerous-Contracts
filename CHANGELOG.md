@@ -4,6 +4,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 ## Coming next
 
+- **Business freight in single player.** Nearby lists businesses alongside towns. Open the jobs board at a freight door or vehicle pickup point to take offers from that business. Deliveries can go to other businesses or towns.
+
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
 ## Build 285 · 26 Nov 2026

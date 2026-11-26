@@ -813,27 +813,33 @@ test('freight GPS can select a named pickup from Nearby or from the board', () =
   a.scope.gpsToFreightJob('depot_abc123_parts_gn2')
   assert.ok(a.commands.includes(fixed("gpsToFreight('gn1','abc123')")))
   assert.ok(a.commands.includes(fixed("gpsToFreightJob('depot_abc123_parts_gn2')")))
-  assert.ok(html.includes('Collect at door'))
+  assert.ok(html.includes('ng-click="gpsToFreightJob(j.id)"'))
+  a.scope.gpsToFreightDrop('depot_abc123_parts_gn2')
+  assert.ok(a.commands.includes(fixed("gpsToFreightDrop('depot_abc123_parts_gn2')")))
 })
 
-test('freight door screen survives a missed proximity update and a HUD rebuild', () => {
+test('business doors and vehicle pickups open the shared jobs board', () => {
   const a = app()
-  const job = { id: 'depot_abc123_parts_gn2', to: 'Penrith', depot: { destination: 'Local Freight' } }
-  const near = { state: 'READY', arrived: true, freightTerminal: { id: 'abc123', name: 'Pickup Freight', near: true, jobs: [job] } }
+  const job = { id: 'depot_abc123_parts_gn2', to: 'Local Freight' }
+  const near = { state: 'READY', arrived: true, onFoot: true,
+    town: { id: 'abc123', name: 'Pickup Freight', jobs: [job] },
+    freightTerminal: { id: 'abc123', name: 'Pickup Freight', near: true, door: true } }
   a.state(near)
-  a.scope.openFreightTerminal()
-  assert.equal(a.scope.freightDesk().name, 'Pickup Freight')
-  assert.equal(a.scope.freightTerminalUsable(), true)
-  a.state({ state: 'READY', arrived: true })
-  assert.equal(a.scope.freightDesk().name, 'Pickup Freight', 'a missing frame leaves the screen open')
-  assert.equal(a.scope.freightTerminalUsable(), false)
+  assert.equal(a.scope.board.open, false, 'arriving at the door only shows the button')
+  a.scope.openBoard()
+  assert.equal(a.scope.board.open, true)
+  assert.equal(a.scope.boardName(a.scope.data), 'Pickup Freight')
   a.remount()
-  assert.equal(a.scope.freightDesk().name, 'Pickup Freight')
   a.state(near)
-  assert.equal(a.scope.freightTerminalUsable(), true)
-  assert.equal(a.scope.freightDestination(job.depot, job.to), 'Local Freight, Penrith')
+  assert.equal(a.scope.board.open, true, 'the board stays open through a HUD rebuild while at the door')
+  a.state({ ...near, freightTerminal: null })
+  assert.equal(a.scope.board.open, false, 'walking away closes the board')
+  a.state({ ...near, onFoot: false, freightTerminal: { ...near.freightTerminal, door: false } })
+  a.scope.openBoard()
+  assert.equal(a.scope.board.open, true, 'vehicle fallback opens the same board')
   a.state({ ...near, load: {} })
-  assert.equal(a.scope.freightDesk(), null, 'an accepted load closes the screen')
+  assert.equal(a.scope.board.open, false, 'an accepted load closes the screen')
+  assert.ok(!html.includes('class="ef-freight-terminal"'))
 })
 
 test('Nearby shares the economic columns and routes business GPS by stable ID', () => {
