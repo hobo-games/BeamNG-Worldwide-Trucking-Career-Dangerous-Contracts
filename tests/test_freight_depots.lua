@@ -10,9 +10,11 @@ local a, pos = F.adapter(), { x = 35, y = 0, z = 0 }
 local queried, footprints, reset
 local placed, removed, detached, requests = 0, 0, 0, 0
 local footprintStop
+local signs, signsMade, signsMoved, signsRemoved = {}, 0, 0, 0
 local scene = {}
 local freightDestination = location.destination(atDepot, 0, 900)
-local destinationId = string.rep("c", 32)
+local destinationId, neighbourId = string.rep("c", 32), string.rep("b", 32)
+local neighbourPoint = location.destination(freightDestination, 90, 100)
 
 function a:findFreightDepots(point, done)
   queried = done
@@ -24,6 +26,8 @@ function a:freightFootprints(point, done)
 end
 function a:entranceFrame(point) return 0, 0, pos end
 function a:entranceGeo(point)
+  if point.x == 200 then return neighbourPoint end
+  if point.x == 101 then return location.destination(freightDestination, 0, 18) end
   return point.x == 100 and location.destination(freightDestination, 0, 8) or location.destination(atDepot, 0, 12)
 end
 function a:watchEntranceFrame(callback)
@@ -31,11 +35,22 @@ function a:watchEntranceFrame(callback)
   return function() detached = detached + 1 end
 end
 function scene.resolve(adapter, point, rows)
-  return rows[1] and { pos = { x = point.id == destinationId and 100 or 0, y = 0, z = 0 } } or nil
+  return rows[1] and { pos = { x = point.id == destinationId and 100 or point.id == neighbourId and 200 or 0, y = 0, z = 0 } } or nil
 end
 function scene.spawn()
   placed = placed + 1
   return { delete = function() removed = removed + 1 end }
+end
+
+function scene.signSite(_, stop, hit)
+  return { id = stop.id, access = { x = stop.id == destinationId and 101 or stop.id == neighbourId and 200 or 1 }, hit = hit }
+end
+function scene.showSign(site, existing)
+  if existing then signsMoved = signsMoved + 1; return existing end
+  signsMade = signsMade + 1
+  local object = { delete = function() signsRemoved = signsRemoved + 1; signs[site.id] = nil end }
+  signs[site.id] = object
+  return object
 end
 
 local c, _, _, garage, cargo = F.controller({ adapter = a, freightScene = scene })
@@ -51,11 +66,13 @@ local closed = F.copy(depot)
 closed.id, closed.open = string.rep('a', 32), 'permanently_closed'
 local other = { id = destinationId, name = 'Destination Freight', category = 'warehouse',
   lat = freightDestination.latitude, lon = freightDestination.longitude }
-queried({ complete = true, places = { depot, depot, closed, other } })
+local neighbour = { id = neighbourId, name = 'Nearby Shop', category = 'hotel',
+  lat = neighbourPoint.latitude, lon = neighbourPoint.longitude }
+queried({ complete = true, places = { depot, depot, closed, other, neighbour } })
 F.advance(c, 1)
 T.check(c:gpsToFreightCatalog(c:view().nearbyRows[1].id), 'Nearby opens an independent board')
 local job = freightOffer()
-T.eq(#c.freight.towns[town.id], 2, 'closed and duplicate businesses rejected')
+T.eq(#c.freight.towns[town.id], 3, 'closed and duplicate businesses rejected')
 T.eq(job.depot.name, depot.name, 'named pickup on the town board')
 c.lastSample.heading = 0
 local compass = c:view().freightCompass
@@ -72,6 +89,7 @@ T.check(not c:takeJob(job.id), 'town pickup does not authorize a business job')
 T.check(c:gpsToFreightJob(job.id), 'offer has GPS to its pickup')
 T.eq(a.gps[#a.gps].name, depot.name, 'GPS uses the business name')
 
+F.advance(c, 1.2)
 local stale = footprints
 reset()
 stale({ complete = true, buildings = { {} } })
@@ -82,6 +100,8 @@ F.drive(c, a, location.destination(atDepot, 0, 49))
 T.check(freightOffer().allowed, 'vehicle pickup within 50 metres is available even while checking for a door')
 footprints({ complete = true, buildings = {} })
 T.check(freightOffer().allowed, 'a missing facade falls back to the business pickup')
+local firstSign = signs[depot.id:gsub('-', '')]
+T.check(firstSign, 'signage exists while the facade is unavailable')
 T.check(c:view().freightTerminal.near and not c:view().freightTerminal.door, 'a vehicle pickup opens the same freight screen')
 garage.walking = true
 F.advance(c, 0.2)
@@ -96,10 +116,11 @@ T.eq(requests, tried + 1, 'failed placement is retried as scenery loads')
 footprints({ complete = true, buildings = { {} } })
 F.drive(c, a, atDepot)
 T.check(freightOffer().depot.door, 'resolved door changes the offer interaction')
-T.check(not c:takeJob(job.id), 'outside the door radius the job cannot be collected')
+T.eq(signs[depot.id:gsub('-', '')], firstSign, 'the existing sign is repositioned when the door appears')
+T.check(signsMoved > 0, 'resolved door updates the sign placement')
 pos.x = 10
 T.check(c:view().freightTerminal.near, 'driver can open the shared jobs board')
-T.check(not freightOffer().allowed and not c:takeJob(job.id), 'driver cannot collect beside a usable door')
+T.check(freightOffer().allowed, 'the same offer is collectable from the cab with a door present')
 garage.walking = true
 F.advance(c, 0.2)
 T.check(not c:takeJob(job.id), 'walker has to approach the door more closely')
@@ -131,40 +152,61 @@ T.check(c:manualSave(), 'ordinary save schema accepts the active business job')
 local saved = c.store:load()
 T.check(saved.load.freight and saved.load.destination.name == 'Destination Freight', 'business delivery survives save and reload')
 F.advance(c, 1)
-T.eq(c:view().freightTerminal, nil, 'the freight terminal closes after collection')
+T.check(c:view().freightTerminal.near, 'the physical stop remains available for browsing after collection')
+T.check(not freightOffer().allowed, 'an active job locks out replacement acceptance')
 T.eq(removed, 0, 'door stays after collection and return to the truck')
 F.drive(c, a, location.destination(freightDestination, 180, 300))
 T.eq(footprintStop, destinationId, 'approaching an active destination requests its door before delivery')
-T.eq(removed, 1, 'the destination replaces the old pickup door')
+T.eq(removed, 1, 'the pickup door is cleaned up after leaving the area')
 pos.x = 125
 footprints({ complete = true, buildings = { {} } })
 F.advance(c, 1)
 T.eq(placed, 2, 'the destination door appeared while the load was active')
-local doorPoint = location.destination(freightDestination, 0, 8)
-T.near(location.distance(a.gps[#a.gps], doorPoint), 0, 0.1, 'active GPS follows the resolved destination door')
-T.near(location.distance(c:view().load.destination, doorPoint), 0, 0.1, 'HUD guidance uses the door coordinates')
+local accessPoint = location.destination(freightDestination, 0, 18)
+T.near(location.distance(a.gps[#a.gps], accessPoint), 0, 0.1, 'active GPS follows the resolved roadside point')
+T.near(location.distance(c:view().load.destination, accessPoint), 0, 0.1, 'driving guidance uses the roadside coordinates')
+F.drive(c, a, neighbourPoint)
+T.eq(footprintStop, neighbourId, 'a nearby business requests a door while carrying a delivery')
+T.check(signs[neighbourId] and signs[destinationId], 'both active and nearby businesses have signs')
+footprints({ complete = true, buildings = { {} } })
+pos.x = 202
+garage.walking = true
+F.advance(c, 1)
+T.eq(c:view().freightTerminal.id, neighbourId, 'walking targets the nearby door rather than the active delivery')
+T.eq(c:view().town.name, 'Nearby Shop', 'the shared board browses the specific business')
+T.eq(c:view().town.problem, nil, 'business boards omit the town-only instruction')
+local another = c:view().town.jobs[1]
+T.check(not another.allowed and not c:takeJob(another.id), 'the active job must be delivered or abandoned first')
+garage.walking = false
+F.advance(c, 1)
 T.near(location.distance(c.load.destination, freightDestination), 0, 0.1, 'the saved endpoint is still the original pin')
 local triedDelivery = requests
 F.drive(c, a, freightDestination)
 pos.x = 102
 T.check(c:view().load.business.door, 'the drop-off shows the door interaction')
-T.check(not c:deliver(), 'the cab cannot bypass a usable destination door')
+T.check(c:view().load.business.delivery.allowed, 'the cab can deliver with a usable destination door')
 garage.walking = true
 pos.x = 104
 F.advance(c, 0.2)
 T.check(not c:deliver(), 'the walk-up interaction keeps the three-metre radius')
 pos.x = 102
 T.check(c:view().load.business.delivery.allowed, 'the drop-off enables delivery on foot by the door')
+local parkedDestination = c.footCar
+c.footCar = location.destination(freightDestination, 90, 51)
+T.check(not c:deliver(), 'walking to the door does not bypass the parked truck radius')
+c.footCar = parkedDestination
 T.check(c:deliver(), 'the existing delivery action completes the delivery at the door')
 F.advance(c, 6)
-T.eq(placed, 2, 'a successfully placed destination door is reused after delivery')
+T.eq(placed, 3, 'successfully placed doors are reused after delivery')
 T.eq(removed, 1, 'the destination door stays after unloading')
 T.eq(requests, triedDelivery, 'successful placement stops making requests')
 garage.walking = false
 F.advance(c, 3)
 T.eq(cargo.weights[#cargo.weights].kg, 0, 'reentering clears the delivered cargo weight')
 F.drive(c, a, location.destination(freightDestination, 90, 600))
-T.eq(removed, 2, 'leaving the area clears the destination door')
+T.eq(removed, 3, 'leaving the area clears both local doors')
+T.eq(next(signs), nil, 'leaving the area clears all local signs')
+T.eq(signsRemoved, signsMade, 'each created sign is removed once')
 c:endMission()
 T.eq(detached, 1, 'Earth listeners detached at mission end')
 
@@ -209,4 +251,31 @@ T.check(not c2:deliver(), 'vehicle delivery is blocked beyond 50 metres')
 F.drive(c2, a2, location.destination(temple, 0, 49))
 T.check(c2:view().load.business.delivery.allowed, 'the HUD offers vehicle delivery within 50 metres')
 T.check(c2:deliver(), 'the short run can be completed from the truck when there is no door')
+-- Exercise the real TSStatic setup against a world that can report new collision.
+local entrance = require('earthFreight/freightEntrance')
+local mounted, unwantedCollision, deleted
+FS = { fileExists = function() return true end }
+scenetree = { findObject = function() return nil end }
+vec3 = function(x, y, z) return { x = x, y = y, z = z } end
+MatrixF = function() return { setColumn = function() end, setPosition = function() end } end
+castRayStatic = function(_, _, metres) return mounted and unwantedCollision and 0.9 or metres end
+createObject = function(class)
+  T.eq(class, 'TSStatic', 'the flag and pole are one static object')
+  return {
+    setField = function(self, field, _, value) self[field] = value end,
+    getField = function(self, field) return self[field] end,
+    setPosition = function() end, setTransform = function() end,
+    registerObject = function() mounted = true; return true end,
+    delete = function() mounted, deleted = false, true end,
+  }
+end
+local signSite = { pos = vec3(0, 0, 0), outward = vec3(0, 1, 0) }
+local testedSign = entrance.showSign(signSite)
+T.eq(testedSign.collisionType, 'None', 'the live object reports collision disabled')
+T.eq(entrance.showSign(signSite, testedSign), testedSign, 'repositioning keeps the same object')
+testedSign:delete()
+unwantedCollision, deleted = true, false
+T.eq(entrance.showSign(signSite), nil, 'a changed world ray rejects a collidable prop')
+T.check(deleted, 'a prop that fails the collision check is removed')
+
 T.done('Freight depots')

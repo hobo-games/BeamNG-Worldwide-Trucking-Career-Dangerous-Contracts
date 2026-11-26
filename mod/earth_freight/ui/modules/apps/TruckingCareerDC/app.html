@@ -259,15 +259,15 @@
     </div>
   </div>
   <div class="ef-board" style="color:#f2f6f5;font:15px/1.45 sans-serif;">
-    <div ng-if="boardButton(data) && !board.open && !intro.open" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;text-align:center;">
+    <div ng-if="boardButton(data) && !freightDoorPrompt(data) && !board.open && !intro.open" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;text-align:center;">
       <button type="button" ng-click="openBoard()" style="padding:10px 22px;font-size:18px;font-weight:bold;background:#a7e5c9;color:#0c1318;border:2px solid #0c1318;border-radius:8px;box-shadow:0 0 18px rgba(0,0,0,.7);">&#128203; Open jobs board</button>
       <div style="margin-top:4px;font-size:13px;text-shadow:0 0 4px #000;">{{boardName(data)}}</div>
-      <div ng-if="data.freightTerminal.near && data.freightTerminal.door && !data.onFoot" style="font-size:13px;text-shadow:0 0 4px #000;">Park nearby and walk up to the freight door to collect.</div>
-      <div ng-if="data.freightTerminal.near && !data.freightTerminal.door" style="font-size:13px;text-shadow:0 0 4px #000;">{{data.freightTerminal.pending ? 'Vehicle pickup available while checking for a door' : 'Vehicle pickup point'}}</div>
     </div>
-    <div ng-if="data.onFoot && data.load.business.door && data.load.business.inZone && !intro.open" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;text-align:center;">
-      <button type="button" ng-click="deliverJob()" ng-disabled="!data.load.business.delivery.allowed" style="padding:10px 22px;font-size:18px;font-weight:bold;background:#a7e5c9;color:#0c1318;border:2px solid #0c1318;border-radius:8px;">Deliver at freight door</button>
-      <div ng-if="data.load.business.delivery.problem" role="status" style="margin-top:4px;text-shadow:0 0 4px #000;">{{data.load.business.delivery.problem}}</div>
+    <div ng-if="freightDoorPrompt(data) && !board.open && !intro.open" class="ef-mayday" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;border-color:#568d7a;text-align:center;">
+      <div style="font-weight:bold;margin-bottom:6px;">{{data.freightTerminal.name}}</div>
+      <button type="button" ng-click="openBoard()">Open jobs board</button>
+      <button type="button" ng-if="data.load.business.id === data.freightTerminal.id && data.load.business.delivery.allowed" ng-click="deliverJob()">Complete delivery</button>
+      <div ng-if="data.load.business.id === data.freightTerminal.id && data.load.business.delivery.problem" role="status" style="margin-top:4px;">{{data.load.business.delivery.problem}}</div>
     </div>
     <div ng-if="board.open && boardButton(data) && !intro.open" ng-click="boardBackdrop($event)" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(4,8,10,.6);pointer-events:auto;">
       <div role="dialog" aria-label="Jobs board" style="width:960px;max-width:94vw;height:640px;max-height:92vh;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(12,19,24,.97);border:3px solid #568d7a;border-radius:12px;box-shadow:0 0 40px rgba(0,0,0,.8);overflow:hidden;">
@@ -284,6 +284,7 @@
               <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" aria-pressed="{{jobDistance() === o.id}}" title="{{o.id === 'short' ? 'Up to 8 km' : (o.id === 'medium' ? '8 to 13 km' : (o.id === 'long' ? '13 to 300 km' : 'Any distance'))}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold',borderColor:'#a7e5c9'} : {}" style="padding:1px 7px;border:1px solid #568d7a;border-radius:4px;">{{o.label}}</button>
             </div>
             <div ng-if="data.town.takeProblem" style="margin-top:4px;color:#f2c94c;">{{data.town.takeProblem}}</div>
+            <div ng-if="data.load" style="margin-top:4px;color:#f2c94c;">Deliver or abandon your current job before taking another.</div>
             <div ng-if="hasOutside(data.town.jobs)" style="margin-top:4px;font-size:13px;color:#f2c94c;">Jobs marked "nearest" go to destinations outside the selected distance range.</div>
             <div ng-repeat="j in data.town.jobs track by $index" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(86,141,122,.3);">
               <div style="flex:1;min-width:0;">
@@ -533,13 +534,13 @@
       <div style="font-size:12px;color:#c9d6d2;"><span ng-if="data.load.beacon" style="color:#eb5757;">A package, no questions</span><span ng-if="!data.load.beacon && !data.load.litres">{{data.load.units}} {{data.load.good | lowercase}}</span><span ng-if="!data.load.beacon && data.load.litres">{{data.load.litres | number:0}} L of {{data.load.good | lowercase}}</span> &middot; {{data.load.kg | number:0}} kg &middot; from {{data.load.from}} &middot; driven {{data.load.drivenKm | number:1}} km</div>
       <div ng-if="data.load.rockets" style="margin-top:2px;font-size:12px;font-weight:bold;color:#eb5757;">JATO rockets were fitted on this job, so it pays nothing.</div>
       <div ng-if="data.load.fuelRun" style="margin-top:2px;font-size:12px;color:#f2994a;">Fuel run from {{data.load.fuelRun.from}}</div>
-      <div ng-if="data.load.business" style="margin-top:2px;font-size:12px;color:#c9d6d2;">{{data.load.business.kind}} &middot; <span ng-if="data.load.business.door">Park nearby and walk up to the freight door.</span><span ng-if="!data.load.business.door">Stop within {{data.load.business.radiusMetres}} m of the spot out front.</span></div>
+      <div ng-if="data.load.business" style="margin-top:2px;font-size:12px;color:#c9d6d2;">{{data.load.business.kind}} &middot; <span ng-if="data.onFoot && data.load.business.door">Walk up to the freight door.</span><span ng-if="!data.onFoot || !data.load.business.door">Stop within {{data.load.business.radiusMetres}} m of the business.</span></div>
       <div ng-if="data.load.business.inZone && data.load.business.delivery.problem" style="margin-top:2px;font-size:12px;color:#c9d6d2;">{{data.load.business.delivery.problem}}</div>
       <div ng-if="data.load.point.near" style="margin-top:4px;display:flex;align-items:center;gap:8px;">
-        <div ng-if="!data.load.point.inZone" role="status" style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#f2c94c;">{{data.load.point.distanceMetres | number:0}} m to {{data.load.point.name}} &middot; {{data.load.point.door ? "walk up to the freight door" : "stop within " + data.load.point.radiusMetres + " m"}}</div>
+        <div ng-if="!data.load.point.inZone" role="status" style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#f2c94c;">{{data.load.point.distanceMetres | number:0}} m to {{data.load.point.name}} &middot; {{data.onFoot && data.load.point.door ? "walk up to the freight door" : "stop within " + data.load.point.radiusMetres + " m"}}</div>
         <div ng-if="data.load.point.inZone" style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#6fcf97;">At {{data.load.point.name}}</div>
       </div>
-      <button ng-if="data.load.business.inZone && !data.load.business.door" type="button" ng-click="deliverJob()" ng-disabled="!data.load.business.delivery.allowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Deliver ${{data.load.pay | number:0}}</button>
+      <button ng-if="data.load.business.inZone && (!data.onFoot || !data.load.business.door)" type="button" ng-click="deliverJob()" ng-disabled="!data.load.business.delivery.allowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Deliver ${{data.load.pay | number:0}}</button>
     </div>
     <div role="tablist" ng-if="!data.sightseeing.on" style="margin-top:10px;padding-bottom:6px;border-bottom:1px solid #568d7a;">
       <div ng-repeat="row in tabRows" style="display:flex;gap:4px;" ng-style="$first ? {} : {marginTop:'4px'}">

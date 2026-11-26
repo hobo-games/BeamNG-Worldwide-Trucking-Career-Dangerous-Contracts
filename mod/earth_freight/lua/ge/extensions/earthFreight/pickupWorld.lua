@@ -44,6 +44,7 @@ function M.new(environment)
       local px, py = ax + rx * u, ay + ry * u
       local radius = ((tonumber(na.radius) or 3) + (tonumber(nb.radius) or 3)) / 2
       return { x = px, y = py, z = na.pos.z + (nb.pos.z - na.pos.z) * u, radius = radius,
+        dx = len2 > 1e-6 and rx / math.sqrt(len2) or 1, dy = len2 > 1e-6 and ry / math.sqrt(len2) or 0,
         metres = math.sqrt((px - x) ^ 2 + (py - y) ^ 2) }
     end)
     return ok and result or nil

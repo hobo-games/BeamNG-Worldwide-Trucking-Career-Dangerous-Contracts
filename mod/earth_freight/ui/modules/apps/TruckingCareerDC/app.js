@@ -477,7 +477,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         // The jobs board closes once the player drives off, takes a job or something urgent comes up.
         var leftBusiness = previous.freightTerminal && previous.freightTerminal.near &&
           (!next.freightTerminal || previous.freightTerminal.id !== next.freightTerminal.id)
-        if (kept.board.open && (!scope.boardButton(next) || leftBusiness)) kept.board.open = false
+        if (kept.board.open && (!scope.boardButton(next) || leftBusiness || !previous.load && next.load)) kept.board.open = false
         for (var i = 0; i < autoOpen.length; i++) {
           if (autoOpen[i][1](next) && !autoOpen[i][1](previous)) {
             scope.setTab(autoOpen[i][0])
@@ -517,7 +517,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.boardTown = function (d) {
         var p = d && d.town && d.town.pickup
         var f = d && d.freightTerminal
-        return !!(d && d.town && !d.load && d.town.jobs && ((p && p.inZone) || (f && f.near)))
+        return !!(d && d.town && d.town.jobs && (f && f.near && f.id === d.town.id || !d.load && p && p.inZone))
       }
       scope.boardFuel = function (d) {
         var f = d && d.fuelRuns
@@ -532,6 +532,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var f = d && d.fuelRuns
         if (!f || !f.hub) return ''
         return f.depot ? f.depot.name + ', ' + f.hub.name : f.hub.name + ' fuel depot'
+      }
+      scope.freightDoorPrompt = function (d) {
+        return !!(d && d.onFoot && d.freightTerminal && d.freightTerminal.door && scope.boardButton(d))
       }
       scope.openBoard = function () { if (scope.boardButton(scope.data)) kept.board.open = true }
       scope.closeBoard = function () { kept.board.open = false }

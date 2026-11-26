@@ -1885,20 +1885,16 @@ function M.new(deps)
   function c:boardOrigin(here, current)
     if not current or not self.freight or self.mp then return here end
     local selected = self.freightOriginSelected and self.freightOrigin
-    local selectedMetres = selected and self.freight:distance(selected, current)
-    local pinMetres = selected and location.distance(current, selected)
-    local atSelected = (selectedMetres or math.huge) <= freightDepots.VEHICLE_RADIUS
-      or (pinMetres or math.huge) <= freightDepots.VEHICLE_RADIUS
-    local origins = atSelected and { selected } or self.freight:origins(here and here.id)
-    local terminal = self.freight:terminal(current, origins, self.onFoot)
-    if terminal and terminal.near then
-      for _, stop in ipairs(origins) do
-        if stop.id == terminal.id then
-          if not self.freightOrigin or self.freightOrigin.id ~= stop.id then self.freightOriginSelected = nil end
-          self.freightOrigin = stop
-          return stop, terminal
-        end
-      end
+    local origins = self.freight:origins(here and here.id)
+    local terminal, stop
+    if not self.onFoot and selected then
+      terminal, stop = self.freight:terminal(current, { selected }, false)
+    end
+    if not terminal then terminal, stop = self.freight:terminal(current, origins, self.onFoot) end
+    if terminal then
+      if not self.freightOrigin or self.freightOrigin.id ~= stop.id then self.freightOriginSelected = nil end
+      self.freightOrigin = stop
+      return stop, terminal
     end
     if here and not self.freightOriginSelected and self:atPickup(here, current) then
       self.freightOrigin = nil
@@ -1908,13 +1904,11 @@ function M.new(deps)
   end
 
   function c:freightInteractionProblem(place, stop, delivering)
-    local close, metres, door, radius = self.freight:proximity(stop, self.lastSample)
+    local close, metres, door, radius = self.freight:proximity(stop, self.lastSample, self.onFoot)
     local problem = self:tradeProblem(place, self.onFoot and door)
-    if not problem and door then
-      if not self.onFoot then
-        problem = 'Park nearby and walk up to the freight door at ' .. stop.name .. '.'
-      elseif not self.ownedParts or (location.distance(self.footCar, self.lastSample) or math.huge) > pickups.RADIUS then
-        problem = 'Park your truck near the freight door first.'
+    if not problem and self.onFoot then
+      if not self.ownedParts or (location.distance(self.footCar, stop) or math.huge) > freightDepots.VEHICLE_RADIUS then
+        problem = 'Park your truck within ' .. freightDepots.VEHICLE_RADIUS .. ' m of the business first.'
       elseif not close then
         problem = 'Walk up to the freight door at ' .. stop.name .. '.'
       end
@@ -1936,7 +1930,7 @@ function M.new(deps)
     if not depots or self.hire or not self.adapter.setDestination then return false end
     for _, depot in ipairs(depots) do
       if not depotKey or depot.id == depotKey then
-        return self.adapter:setDestination(self.freight:pickupPoint(depot), depot.name)
+        return self.adapter:setDestination(self.freight:accessPoint(depot), depot.name)
       end
     end
     return false
@@ -1947,12 +1941,12 @@ function M.new(deps)
     local stop = (self.nearbyBusinessPins or {})[key] or (self.previousNearbyBusinessPins or {})[key]
     if stop then
       self.freightOrigin, self.freightOriginSelected = stop, true
-      return self.adapter:setDestination(self.freight:pickupPoint(stop), stop.name)
+      return self.adapter:setDestination(self.freight:accessPoint(stop), stop.name)
     end
     for _, row in ipairs(self.freight:catalogNearby(self.lastSample, 'approach')) do
       if row.place.id == key then
         self.freightOrigin, self.freightOriginSelected = row.place, true
-        return self.adapter:setDestination(self.freight:pickupPoint(row.place), row.place.name)
+        return self.adapter:setDestination(self.freight:accessPoint(row.place), row.place.name)
       end
     end
     return false
@@ -1962,7 +1956,7 @@ function M.new(deps)
     local place = self:boardOrigin(self:here(), self.lastSample)
     local job = self:freightOffer(place, jobId)
     if not job or self.hire or not self.adapter.setDestination then return false end
-    local point = job.origin.type == 'business' and self.freight:pickupPoint(job.origin) or self:pickupSpot(job.origin)
+    local point = job.origin.type == 'business' and self.freight:accessPoint(job.origin) or self:pickupSpot(job.origin)
     return self.adapter:setDestination(point, job.origin.name)
   end
 
@@ -2113,11 +2107,11 @@ function M.new(deps)
     local load = self.load
     if not load or load.drop or not self.configuration.autoGps or not self.adapter.setDestination then return false end
     local town = load.destination or places.get(load.to)
-    local spot, door = self:jobDropSpot()
+    local spot, access = self:jobDropSpot(true)
     local name = load.business and (load.business.name .. ', ' .. town.name) or town.name
     local ok, why = self.adapter:setDestination(spot, name)
     if ok then
-      self.freightGpsDoor = door
+      self.freightGpsAccess = access
       if load.estimateKm then self:measureRoad(load.from, load.to, spot) end
     end
     self.gpsTown, self.gpsContract, self.gpsFeedback = ok and not load.business and town.id or nil, nil, nil
@@ -2170,6 +2164,7 @@ function M.new(deps)
   function c:routeFreightOffer(job, forAcceptance)
     if self.hire or self.pendingFreightTake or not self.adapter.setDestination then return false end
     local from, to = self:freightRoutePoints(job)
+    local access = job.destination.type == 'business' and self.freight:accessPoint(job.destination) or to
     local key = roadLengths.key(job.from, job.to)
     if self.clock >= (self.freightFailureReset or 0) then
       self.freightRoadFailures, self.freightFailureReset = {}, self.clock + roadLengths.WAIT_SECONDS
@@ -2182,11 +2177,11 @@ function M.new(deps)
     local failedAt = self.freightRoadFailures[key]
     if self:jobRoadKm(job) or failedAt and self.clock - failedAt < roadLengths.WAIT_SECONDS
         or not self.adapter.setRoute or not self.adapter.gpsRouteLength then
-      return not forAcceptance and self.adapter:setDestination(to, job.destination.name)
+      return not forAcceptance and self.adapter:setDestination(access, job.destination.name)
     end
     if not self.adapter:setRoute({ { point = from, name = job.origin.name }, { point = to, name = job.destination.name } }) then
       self.freightRoadFailures[key] = self.clock
-      return not forAcceptance and self.adapter:setDestination(to, job.destination.name)
+      return not forAcceptance and self.adapter:setDestination(access, job.destination.name)
     end
     self.roadMeasure = { from = job.from, to = job.to, point = location.copy(to), start = location.copy(from),
       at = self.clock, checked = -math.huge, jobId = job.id }
@@ -2992,9 +2987,9 @@ function M.new(deps)
         and sample.valid and sample or nil
       self.freight:update(current, current and not self.load and self:here(), self.clock, self.load,
         self.freightOriginSelected and self.freightOrigin)
-      local _, door = self:jobDropSpot()
-      if door ~= self.freightGpsDoor and not self.onFoot and current then
-        self.freightGpsDoor = door
+      local _, access = self:jobDropSpot(true)
+      if access ~= self.freightGpsAccess and not self.onFoot and current then
+        self.freightGpsAccess = access
         if self.load and self.load.destination and self.load.destination.type == 'business' then self:gpsToJob() end
       end
     end
@@ -3296,7 +3291,7 @@ function M.new(deps)
       local freightBoard = place.type == 'business'
       town = {
         id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(),
-        problem = problem == ON_FOOT and 'Get back in your truck for town pickup and delivery.' or problem,
+        problem = not freightBoard and (problem == ON_FOOT and 'Get back in your truck for town pickup and delivery.' or problem) or nil,
         region = place.region, boost = jobs.roadBonusFor(places.boost(place)), character = characterText[kind],
         jobs = board, distance = self.jobDistance or 'any',
         -- Why the jobs can't be taken here, such as not being at the pickup point.
@@ -3307,7 +3302,7 @@ function M.new(deps)
         refuelAllowed = self:refuelProblem() == nil and self.fuelTank ~= nil and refuel ~= nil and not refuel.full and refuel.litres > 0
           and not self.refuelPending and not self.hire and not self.onFoot,
       }
-      if terminal and not self.load and not self.hire then freightTerminal = terminal end
+      if terminal and not self.hire then freightTerminal = terminal end
     end
     local loadView
     if self.load and self.load.drop then
@@ -3359,7 +3354,7 @@ function M.new(deps)
         local problem = self:businessProblem()
         loadView.business = { name = b.name, kind = business.label(b) or (b.type == 'town' and 'Town pickup point' or 'Freight stop'),
           distanceMetres = point.distanceMetres,
-          near = point.near == true, inZone = point.inZone == true, door = point.door,
+          near = point.near == true, inZone = point.inZone == true, door = point.door, id = b.id,
           radiusMetres = point.radiusMetres, delivery = { allowed = problem == nil, problem = problem } }
       end
     end

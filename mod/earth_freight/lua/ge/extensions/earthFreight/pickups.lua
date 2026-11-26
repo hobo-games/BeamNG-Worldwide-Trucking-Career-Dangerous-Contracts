@@ -133,12 +133,13 @@ function M.attach(c)
     return view
   end
 
-  function c:jobDropSpot()
+  function c:jobDropSpot(driving)
     local load = self.load
     if not load or load.drop then return nil end
     local stop = load.destination
     if stop and stop.type == 'business' and self.freight and not self.mp then
-      return self.freight:pickupPoint(stop)
+      if not driving and self.onFoot then return self.freight:pickupPoint(stop) end
+      return self.freight:accessPoint(stop)
     end
     return stop or load.business or self:pickupSpot(places.get(load.to))
   end
@@ -155,9 +156,9 @@ function M.attach(c)
     if not view then return nil end
     view.name = load.business and load.business.name or town.name .. (town.type == 'business' and '' or ' drop-off point')
     if town.type == 'business' and self.freight and not self.mp then
-      local inZone, metres, placed, radius = self.freight:proximity(town, current)
+      local inZone, metres, placed, radius = self.freight:proximity(town, current, self.onFoot)
       view.door, view.inZone, view.radiusMetres = placed, inZone, radius
-      view.distanceMetres = metres or view.distanceMetres
+      if self.onFoot and metres then view.distanceMetres = metres end
     else
       view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
       view.inZone = view.distanceMetres <= view.radiusMetres

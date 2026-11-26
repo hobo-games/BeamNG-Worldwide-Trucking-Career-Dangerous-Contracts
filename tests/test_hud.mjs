@@ -826,6 +826,7 @@ test('business doors and vehicle pickups open the shared jobs board', () => {
     freightTerminal: { id: 'abc123', name: 'Pickup Freight', near: true, door: true } }
   a.state(near)
   assert.equal(a.scope.board.open, false, 'arriving at the door only shows the button')
+  assert.equal(a.scope.freightDoorPrompt(a.scope.data), true)
   a.scope.openBoard()
   assert.equal(a.scope.board.open, true)
   assert.equal(a.scope.boardName(a.scope.data), 'Pickup Freight')
@@ -841,8 +842,13 @@ test('business doors and vehicle pickups open the shared jobs board', () => {
   assert.equal(a.scope.board.open, false, 'an accepted load closes the screen')
   assert.ok(!html.includes('class="ef-freight-terminal"'))
   const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
-  assert.match(board, /data.onFoot && data.load.business.door && data.load.business.inZone/)
-  assert.match(board, /ng-click="deliverJob\(\)"[^>]*>Deliver at freight door/)
+  a.scope.openBoard()
+  assert.equal(a.scope.board.open, true, 'the same board can be browsed with an active load')
+  a.state({ ...near, onFoot: false, load: {} })
+  assert.equal(a.scope.freightDoorPrompt(a.scope.data), false, 'reentering removes the on-foot prompt')
+  assert.match(board, /freightDoorPrompt\(data\)/)
+  assert.match(board, /data.load.business.id === data.freightTerminal.id && data.load.business.delivery.allowed/)
+  assert.match(board, /ng-click="deliverJob\(\)"[^>]*>Complete delivery/)
   assert.equal((html.match(/<button class="ef-gps"[^>]*ng-click="j.network/g) || []).length, 2,
     'the shared board and Town preview use the same GPS button styling')
 })

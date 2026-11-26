@@ -1,5 +1,11 @@
 -- Road-facing freight entrances. Placement geometry adapted from the freight entrance prototype.
+local pickupWorld = require('earthFreight/pickupWorld')
+local freightFlagShape = require('earthFreight/freightFlagShape')
 local M = {}
+local roadside = pickupWorld.new()
+local signShape = '/art/shapes/earthFreight/delivery_flag.dae'
+local signMaterials = '/art/shapes/earthFreight/main.materials.json'
+local stockLogged
 local asset = {
   path = '/art/shapes/common/building_architect_modules/doors/R_HS_B_DR_03_90x220.dae',
   forward = '-Y', halfWidth = 0.52, height = 2.31, frontDepth = 0.11,
@@ -303,7 +309,7 @@ function M.spawn(hit)
     door.canSave = false
     door:setField('collisionType', 0, 'None')
     door:setPosition(vec3(hit.pos.x, hit.pos.y, hit.pos.z))
-    assert(door:registerObject('earthFreightDepotDoor') ~= false)
+    assert(door:registerObject('') ~= false)
     local cleanup = scenetree.findObject('MissionCleanup')
     if cleanup then cleanup:addObject(door) end
     door:setTransform(transform)
@@ -312,6 +318,89 @@ function M.spawn(hit)
   end)
   if not ok then door:delete(); return nil end
   return door
+end
+
+-- Place the same flag at a door approach or beside the nearest driveable road.
+function M.signSite(adapter, stop, hit)
+  local x, y, pose = adapter:entranceFrame(stop)
+  if not (number(x) and number(y) and pose and number(pose.z)) then return nil end
+  local pin = point(x, y, pose.z)
+  local aim = hit and shift(hit.pos, hit.outward, 7) or pin
+  local road = roadside:road(aim.x, aim.y, aim.z)
+  local pos, outward, access = aim, hit and hit.outward
+  local z = aim.z
+  if road and road.metres <= 45 then
+    local side = delta(aim, road)
+    local length = norm(side)
+    if length < 0.25 then side, length = point(-road.dy, road.dx), 1 end
+    local normal = point(side.x / length, side.y / length)
+    pos = shift(road, normal, math.max(road.radius + 1.2, hit and road.metres or 0))
+    -- Face the road diagonally so drivers approaching along it can read either face.
+    outward = point((road.dx - normal.x) * 0.7071, (road.dy - normal.y) * 0.7071)
+    local n = norm(outward)
+    outward = n > 0.01 and point(outward.x / n, outward.y / n) or normal
+    z = road.z
+    if norm(delta(pin, road)) < 45 then access = road end
+  elseif not hit then
+    pos = shift(pin, point(1, 0), 2)
+  end
+  local groundZ = ground(pos, z, 2, 24)
+  if not groundZ then return nil end
+  pos.z = groundZ
+  return { pos = pos, outward = outward or point(0, -1), access = access }
+end
+
+function M.showSign(site, existing)
+  local x, y = M.basis(site.outward, '-Y')
+  local stock = freightFlagShape.stockShape()
+  local p = stock and shift(site.pos, x, -0.8) or site.pos
+  local transform = MatrixF(true)
+  transform:setColumn(0, vec3(x.x, x.y, 0))
+  transform:setColumn(1, vec3(y.x, y.y, 0))
+  transform:setColumn(2, vec3(0, 0, 1))
+  transform:setPosition(vec3(p.x, p.y, p.z))
+  if existing then existing:setTransform(transform); return existing end
+  local shape = stock or signShape
+  if not FS or not FS:fileExists(shape) then return nil end
+  if loadJsonMaterialsFile and not scenetree.findObject('earthFreight_delivery_flag') then
+    loadJsonMaterialsFile(signMaterials)
+  end
+  local function probe(along, height)
+    local from = shift(shift(p, x, along), site.outward, 1)
+    from.z = p.z + height
+    return ray(from, point(-site.outward.x, -site.outward.y, 0), 2)
+  end
+  local fabricX, poleX = stock and 0.8 or 0, stock and 0 or -0.75
+  local fabric, pole = probe(fabricX, 2.25), probe(poleX, 0.45)
+  local sign = createObject('TSStatic')
+  if not sign then return nil end
+  local ok, why = pcall(function()
+    sign.shapeName, sign.canSave = shape, false
+    if stock then sign:setScale(vec3(1.4, 1, 0.6)) end
+    sign:setField('collisionType', 0, 'None')
+    sign:setPosition(vec3(p.x, p.y, p.z))
+    assert(sign:registerObject('') ~= false)
+    local cleanup = scenetree.findObject('MissionCleanup')
+    if cleanup then cleanup:addObject(sign) end
+    sign:setTransform(transform)
+    -- Check the actual object and compare world rays through the fabric and the pole.
+    assert(sign:getField('collisionType', 0) == 'None')
+    if stock and sign.getWorldBox then assert(sign:getWorldBox():getExtents().z > 2.5, 'stock flag shape did not load') end
+    assert(probe(fabricX, 2.25) == fabric and probe(poleX, 0.45) == pole)
+  end)
+  if not ok then
+    sign:delete()
+    if stock then
+      freightFlagShape.stockFailed(why)
+      return M.showSign(site)
+    end
+    return nil
+  end
+  if stock and not stockLogged then
+    stockLogged = true
+    if log then log('I', 'earthFreight', 'freight_flag: Johnson Valley mesh placed with isolated materials and collision disabled') end
+  end
+  return sign
 end
 
 return M

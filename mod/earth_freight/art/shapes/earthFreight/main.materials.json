@@ -1,0 +1,33 @@
+{
+  "earthFreight_delivery_flag": {
+    "name": "earthFreight_delivery_flag",
+    "mapTo": "earthFreight_delivery_flag",
+    "class": "Material",
+    "version": 1.5,
+    "activeLayers": 1,
+    "Stages": [
+      {
+        "baseColorMap": "/art/shapes/earthFreight/delivery_flag.color.png",
+        "roughnessFactor": 0.85
+      }
+    ]
+  },
+  "earthFreight_delivery_flag_pole": {
+    "name": "earthFreight_delivery_flag_pole",
+    "mapTo": "earthFreight_delivery_flag_pole",
+    "class": "Material",
+    "version": 1.5,
+    "activeLayers": 1,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.12,
+          0.12,
+          0.12,
+          1
+        ],
+        "roughnessFactor": 0.65
+      }
+    ]
+  }
+}

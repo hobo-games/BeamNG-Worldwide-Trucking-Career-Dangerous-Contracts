@@ -304,13 +304,21 @@ function M.new(environment)
     if converted then return position(lat, lon) end
   end
 
+  function a:entrancePose()
+    local ok, live = pcall(function()
+      local vehicle = env.vehicle()
+      return vehicle and vehicle:getPosition()
+    end)
+    return ok and live or nil
+  end
+
   function a:entranceFrame(point)
     local readyOK, ready = call('ready')
     local rebaseOK, rebasing = call('rebasing')
     local poseOK, pose = call('pose')
     if not (readyOK and ready and rebaseOK and not rebasing and poseOK and pose) then return nil end
     local x, y = self:entrancePoint(point.latitude, point.longitude)
-    return x, y, pose
+    return x, y, self:entrancePose() or pose
   end
 
   function a:watchEntranceFrame(reset)

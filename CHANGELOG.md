@@ -8,7 +8,7 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
-- **Collect and deliver at freight doors.** The destination door appears as you approach. Park and walk up to a usable door, or stay in your truck within 50 m of the business pin if no door can be placed. New business jobs cover at least 250 m. Accepted jobs still use their saved destination and payout.
+- **Look for yellow DELIVERIES HERE flags.** Browse the jobs board from your truck or walk up to a freight door for a prompt. Collect or deliver from either location when your truck is within 50 m of the business. You can browse other businesses while delivering. Finish or abandon that job before taking another.
 
 ## Build 285 · 26 Nov 2026
 
