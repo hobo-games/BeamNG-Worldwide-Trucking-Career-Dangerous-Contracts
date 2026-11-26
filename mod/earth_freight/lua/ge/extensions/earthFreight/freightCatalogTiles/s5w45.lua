@@ -1,0 +1,104 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00d227f6552d4054a97265b9c3999fea	-4.25574	-43.01451	3	Renove material de construção
+00f6979e608a4730ba5230411471fbbf	-4.24468	-40.64253	3	Material de Construção
+02c1f6e8c5ef4baea63354bf919817fb	-4.21723	-44.79143	3	Marãna Mix Construção
+03cf0a47345749b487662cdfc4948cfd	-3.85411	-40.92077	3	Casas Paulino
+047b9814342544cb8118fcdf0be270f1	-2.91044	-41.74213	3	Santos Construções e Variedades
+0545307c942b4308b25b4dfd9ff5bcca	-4.58762	-42.85841	3	Nonatinho Construções
+08940d0dc80d4744b7e756df2175d59d	-4.98240	-42.84101	3	Casa das Águas
+0b6a7dda143c43378f2fe6f45434657c	-3.39495	-44.35719	3	Casa Material de Construcao Baunilha Center
+0b8c8c23f9264041851bc3818cfd40d7	-2.90016	-40.84492	3	Camocim Tintas
+0bfb1b5d9482409aa68f57f68d0cbe39	-2.51316	-43.25320	3	Agnelo Construções
+0df2d70db52342838d10d3d8be013839	-3.56612	-44.57911	3	Lr ConstruÇÕEs
+0e349c1417f34015aa5c591e840e5bb3	-2.75142	-42.82815	3	Led Eletricidade
+10b15f68a1654243964caa4a76464d63	-4.40725	-40.40265	3	Depósito Carlito
+10f537f3d472452c950f9d843c71765a	-2.89631	-40.44978	3	Oliveira construções
+117db6ef835a4f9d844b1a3c30c27b9b	-4.26991	-41.77370	3	The Place Construções
+12c96c1fc9d840baa67154a88ac49fa3	-4.73143	-44.32648	3	Dimitri Casa e Construção
+1325913b6e2e4aa7966fb694877e6a3c	-4.55558	-41.97200	3	Centrão da Construção
+18c44e20afcb4189b3307ce07abaa05d	-3.04274	-40.68602	3	Aguiar Construções
+18c52ea379444a119a2e31e88aa227ba	-2.48447	-44.24806	5	Joey Lerpas transporte
+18e5b9b76ae54e9a9dfadd82c37f563d	-3.56590	-41.09206	3	Ferroplast
+1b6e88f9397d409f9932592031afaa50	-4.57157	-44.61276	3	Aço Vale Construtora - Centro
+1d7ef01d861043d792863751ed768ec3	-4.54596	-40.72192	3	Madeireira e Construção Lima
+1f14a2f4d1ab4d30a62ea35c07ff3962	-2.56398	-44.24456	5	Satélite Norte
+23f6fe7a60b84584abd3b090aa04423d	-2.52193	-44.26137	5	Seachios Marine Services
+263402debcb64e60811e29dac9b161f2	-4.16315	-40.75102	3	Rn Construções
+2818bc1016a7437db460991831efef05	-2.72105	-42.53642	3	Constrular Materiais de Construcao
+28dfab877521430ab0c19b68d6e6b67f	-2.56052	-44.20559	5	Transbono
+2a2bdd577c7b48d5beebe21aa742889c	-4.33585	-40.15442	3	Anibal Construções
+2ab6b0519b7d421598b365109b3f38ed	-3.32146	-41.89107	3	Depósito Santa Rita
+2d3e73837a344ff4a62232b519a167f9	-3.89071	-42.23337	5	Fard Transporte E Turismo Ltda
+2f3f7210a433476cb12e916cdf4ccd8d	-1.82800	-44.87244	5	Rodoviária de Cururupu
+2f43b8926ba94189b0e580007a4507a9	-2.53538	-44.18648	5	Rodosul Express
+325913b54e6c4ba2adbb4d1d7655f4e0	-3.69066	-40.35957	11	FTL estação operacional - Sobral
+33a61d9242f04040b1cff5f9ae83ab53	-2.57639	-44.21759	5	Rota do Mar Viagens
+36427c81041c4a2ea88e67def93e48da	-3.31446	-40.55899	3	NL Construções
+39d049311355448287b0d3580264b30a	-4.46621	-42.31452	3	Almega Construções
+3baa9f35710447fcb009c918c010c833	-3.46983	-41.54655	3	Marmoraria Royal
+3fe934d3f13d4547a2bec86f4e1b0b67	-4.03954	-44.46854	5	Transmesquita
+44c1fd64f6ef4dbaacbcf1d3da087718	-2.70099	-44.83785	3	Mercês Construções
+4a869bd9021a492b9950ef7678c101dd	-2.64821	-44.27889	5	Transul Transporte
+4d0dfacbd6b64a8ea33bab27b946923a	-3.11830	-40.83688	3	Depósito MF
+4fd02a683a674206a7f48f9622d9dc6d	-4.02428	-42.07515	3	Comercial Almeida
+5175d9e117fd45d3bc9ac51db52a76b8	-4.75649	-40.82924	3	Almeida & Alves Ferragens e Materiais de Construcao
+5606368375744181a45f65139df964d7	-2.56374	-44.23171	5	Exata Cargo
+56a6549476874239ae6182622880e329	-3.72429	-40.99073	3	Construpiso Home Center Loja de Material de Construção em Tiangua
+5966fb53a93b46e8a812b84ebf37972f	-2.91750	-40.17359	3	Depósito Constrular
+5a7e62b57c404ef6aa5404ba27e6b00d	-3.69332	-40.35160	5	Empresa Gontijo de Transportes
+5f95072c79b64de69e0df3b19d41985f	-4.82470	-42.16742	3	MP Construções
+64e83a6ab94247f1be44db3abffb373f	-3.20621	-43.40409	3	Natal Construções_US
+66d4aabbef7b45a995dc0c1b2f347f13	-2.57242	-44.21085	5	Viação Abreu
+688be193391546fea2dc2bcacf506ebc	-4.19663	-40.48159	3	Eledraulicos
+6a82fcda40b446d9bb5a0aa5b905e6e8	-2.50116	-44.28947	6	Fertimport
+6b1fab5cd3aa4f2d96b0a2d03f14b660	-1.82816	-44.87235	5	Terminal Rodoviario
+6b768315b6214ff9929d190a5a8a4de0	-3.74201	-40.69021	3	Abdon Construcoes
+6cb3cab039804735a2c3495531f764e3	-2.56080	-44.27512	5	Vli - Terminal Portuário São Luís
+6dbaaa6f44574dbb90a0b3f36445a1af	-3.46206	-44.77559	5	Terminal Rodoviário de Arari
+747291075e634ceba1b5061f6dc0b83a	-4.44988	-44.37686	3	Lúcia Construções
+74af912bf1df4b0ca15f1437fd2584d0	-2.55355	-44.22790	5	Dmari Logística
+77cb9cfcbb12442aa432f76d7f2fd080	-3.54541	-43.91541	3	Ponto Da Construção
+7e58c560519c45f0aecd4a09c1679402	-4.33347	-40.71883	3	ConstruQuatto
+7f480bc470e84e06aded98fa2d0481f5	-2.52514	-44.22605	12	Kalunga
+8a4ae85735784a1180901b0ff9f6e48d	-3.92920	-41.70480	3	Rm Bombas E Motores Eletricos
+8bdd64aeb24b48728ebfcf01d41b8ac7	-3.13900	-44.32972	3	ConstrucenterJB
+8c22f75fbc3447848e5858c405b2421b	-2.91758	-41.75869	5	Expresso Guanabara
+8e57903908e94d1c8c8c6d5e3a318c66	-4.13044	-41.78264	3	Davi Construções
+8ec779e7a3b04eac82c2c3056a8ee908	-4.76026	-42.57385	3	Madcenter
+8f9a14b7399d44a6bad2c4c4ce6bac84	-3.17476	-41.87065	3	Casas Brito
+91fd4c8aa37e452e919ac0bad8b0c665	-2.84077	-42.11554	3	Andressa Construções
+925fe62df7ee4030ba7683c36e096437	-2.91958	-41.75038	5	Transportadora Delta Do Parnaíba Ltda
+a120d589da8c4e399dde98e0373eea88	-3.65894	-40.38193	5	Bravalog Transportes
+a9934e3f3fdb4317a25677331ceb0116	-4.65444	-40.20041	3	Oliveira Construções
+aa13846cb5544847981084b9589ee539	-2.74913	-42.82842	3	Casa Carvalho
+aac076277219462e979d92329074a798	-4.38527	-41.60124	3	Tenta Construcoes
+ac538e1b1b1040c1a78ad14f93e6bb87	-2.49941	-44.30754	5	G5 Soluções Logística
+af9df876144c4e4bb6b461c29136126b	-2.55426	-44.19326	5	Termaco São Luís
+b0afa38d0f694f5ca7daa7ea11692697	-2.52888	-44.25524	12	Kalunga
+b19e8885fbe34054a7feead31c204eb5	-2.56512	-44.31907	5	City Transportes
+b258eb07a744458c9e8085ab2f9ff9cf	-3.91524	-40.38485	5	Tetico Transportes
+b68234f3134c48aaa1d5af6651dbdd36	-2.64984	-44.30718	5	G2 Transportes, Locações e Logística
+b8c432e41a614ef99a8e3842556e531e	-2.56880	-44.22847	5	MA Transportes e Logística
+c780046a677e4f08aa9e7595b684cd74	-4.91437	-41.73288	3	Carvalho Construções
+cf380a37626c4a7e87f165fea207fdfa	-2.13160	-44.60274	3	DW Construcoes 2
+d15e19c2263b47b296dde5746044aa8d	-3.41361	-42.50394	3	Nova Esperança, São Bernardo, Maranhão
+d1e98b9d1d594c8c933c2e24718c9d95	-2.63286	-44.32137	5	Viaçao Ludovicense
+d4d93a67e2644f5e96cf48ac3ea85413	-2.53553	-44.22848	5	NF Shop
+d935df09b6fd4955992771bb02ff3ef5	-2.51080	-44.29487	5	Brazil Marítima
+da90d8ce245d471c81f330b9f1394a55	-3.86425	-45.00000	3	Bragmar Engenharia
+e274cfc18b7c43c284f7c7fbf3b85695	-4.47732	-43.89144	5	FC Oliveira
+e35efb96cac34ef182fb57e2b17d0275	-4.24238	-42.29191	5	Terminal Rodoviário de Barras
+e3eecf56115c4c65a9f22dcc5ae0634c	-4.88200	-43.34619	5	Rodoviaria de caxias
+e8e2ffd06eca4cfeb055e3738441f275	-4.43449	-41.44624	3	Construcentro
+e8e9f8ad46134efaaca60caa6c98ad31	-3.74366	-43.35840	5	Rodovia'ria De Chapadinha
+ea89e7f30cac4cd3b4d6bcb75a19fcb2	-2.93674	-44.24864	3	Santhiago Home Center
+ec77d81d0c9340c3a5525ae942b72dbb	-3.12089	-40.15449	5	LojaFavorita
+f3fd714cf85b4934b3b4c3cd13f78e52	-3.67942	-42.75197	3	Alana Construçoes
+f55816ca0b3e4a3caa270d2852286617	-2.52774	-44.16010	5	ABD Locação LTDA
+f5d6f698eaae4e8fbc1c2c6108202d01	-4.78447	-43.93433	3	Lajeforte materiais de construção
+f7d53ded11c34e52b27a6cb0688c3e65	-2.56968	-44.21347	5	Luz Transportes
+fd115f664e4b481fae4df70bcf5d920c	-2.53715	-44.22743	5	Expresso Guanabara
+fe0a28766dc2403493fe00f286a8fa56	-4.17020	-42.89582	3	Império da Construção
+ff43cc2b52a0403fa33a60e9eda50d0a	-3.50115	-42.56500	3	Atacadão Do Povo Construções
+]=]

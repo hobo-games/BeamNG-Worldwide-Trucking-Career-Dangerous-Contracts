@@ -1,11 +1,11 @@
-Optional freight catalog data
+Bundled freight catalog data
 
 Source: Overture Maps Foundation, Places release 2026-10-21.0.
 https://docs.overturemaps.org/blog/2026/10/21/release-notes/
 Per-source attribution: https://docs.overturemaps.org/attribution/#places
 
-The catalog retains qualifying freight categories from the Places export,
-keeps the GERS ID, display name and coordinates, rounds coordinates to five
+The catalog retains qualifying freight, industrial and sparse commercial records from the Places exports,
+keeps the GERS ID, display name, category and coordinates, rounds coordinates to five
 decimal places and groups the records into 5-degree tiles. Catalog
 transformation: 2026-11-26.
 

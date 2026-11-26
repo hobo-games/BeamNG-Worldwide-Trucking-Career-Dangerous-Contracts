@@ -1,0 +1,69 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+004d5652d5ff4bc788b81eed8329afa3	-21.17605	149.18172	5	Qantas Freight Domestic Terminal
+01a75d0dc16042bb90d616d4899b6561	-22.58693	148.35660	5	Abuzz Transport and Couriers
+0360984d50084f68aa3e736a0148a079	-21.17399	149.15464	8	McElligott Partners Pty Ltd
+04088d969eb340be9942ebd56d6fcec6	-21.16881	149.15809	5	Aurizon operations
+06cb15736d374ed0a89a5326dda8ae11	-23.53423	148.17479	12	The Reject Shop Emerald
+071f872dff054e0b963705229c0d4cff	-20.28487	148.68348	5	Overland Freight Services - Whitsundays, Sunshine Coast & Townsville
+08ddc7e2bdd3434097f499de39628597	-21.15234	149.15303	5	Blenners Transport
+0dc4064ef3bb466db42d48a7c5876bd8	-20.28515	148.67483	5	Tropic Freight Whitsunday
+0e090e0bfeee4ddf92af93e73283bec9	-21.12527	149.18788	8	Lined Australia
+0f25eabbacbc43d385fe6ac92ca41eb0	-21.13872	149.18180	5	Australian Reef Pilots
+1075dde921ad471bbc9370e996203064	-24.88494	146.24836	5	Johnson Bros Transport
+10d715666beb4349b06c1a18a782e26c	-21.43978	149.23992	11	Aurizon
+156faffcabdb40c880100a67f7b94b91	-20.07467	146.25709	12	Overflow FNQ Charters Towers
+157d969777904be3b45e420a93351c98	-21.18769	149.16159	5	Redline Transport Australia
+174ad7371fea4c61a5277e912c923547	-23.50459	148.15174	5	Centurion Transport
+1da86d9f1a764c3d81d868f23f0f22a6	-21.13110	149.15048	8	Diamond Protective Coating Services Pty Ltd
+1e251ef0a5484380984c44b6a9d98af0	-21.67201	148.70024	5	DG Services
+1ef51bb06d4749c4aaeceb78df4abc17	-21.12923	149.15049	5	JAT Refrigerated Road Services
+237d7c8d5ea741a5a26066aafedada32	-21.15388	149.16671	5	LBH Australia
+25125529c7484300a6650d43f7c58d47	-22.00087	148.04359	12	The Reject Shop
+27d5968e8842447fb1f6ba19f9b02f2b	-21.37932	149.23425	8	Sarina Industrial Painting Solutions
+3427fd2c5abb4acea78568ffb75c9043	-20.20517	148.12139	5	Mahogany Way
+395b3ca09a744e74acbe0524ffd0c051	-21.18125	149.16614	5	Star Track Express
+3e54bede1a1b4b4088ef40b0f9adfcc3	-21.20838	149.16099	5	CCL Specialised
+4a384a5778184142aac38a7829dca829	-22.00164	148.04550	12	Prices Plus Moranbah
+500e1af4ed3e4284ad1e99b428231b1d	-22.59468	148.34765	5	Abuzz Transport and Couriers
+59712d990e8c445b910cac35edca0548	-21.18764	149.17023	5	Centurion Mackay
+62b081f2dac84fd2bf262347cb3227db	-20.01302	148.21392	5	Transtech Bowen
+6ed1658a4dd6423ebcefda94ad39058c	-23.55359	145.29930	5	Western Freight Link
+7505b30054e7439f81e470681c53ad90	-23.52540	148.15673	5	QLD Containers
+763f404ccd1a493e952b645d79c5ad22	-20.07647	146.25999	12	Prices Plus Charters Towers
+7ca046d4cdf64fceb0bd77849046d627	-20.16365	148.12841	5	Mahogany Way
+815ca10c77474a2e88e9d0e7f6fc3fb0	-21.22265	149.18145	5	CQ Rural Services
+834ee800ea894c99bdecd32cf423c870	-23.50233	148.15196	5	Followmont Transport
+84487812848f4d059abd12e16cba5948	-23.50152	148.15103	8	CQ Blast and Paint
+895d541f06ab4b938369441aa8bf6c6d	-23.55482	145.29818	5	Western Freight Link
+8dc9500386cd4272ab2d53f62205816e	-21.16343	149.09987	5	Blenners Transport
+9342cf6ba9a644fdbe34b2ca1047a0a1	-23.57523	148.88911	12	Prices Plus Blackwater
+93e0c64b4b794a63818f52b5668830ce	-21.20707	149.14740	5	Red Hot Couriers Mackay
+93ff2b7b5362433c91eae3c473460aba	-21.17405	149.16090	8	Custom Water Blasters and Repairs
+a39d37c0ed5c475eb46e794369d38796	-20.00183	148.24027	12	Prices Plus Bowen
+a3d279b124ab41a191de8f8304a649f9	-21.06973	149.15568	8	BnB Services and Haulage
+a49369dbbd0b4713903ff885513757e2	-20.40493	148.57466	5	AWR Transport Services
+a5ee0828160d428d8dd2b5ef5046a6c0	-21.37943	149.27741	12	The Reject Shop Sarina
+aa7955272f3c489696c7b3e685450798	-23.48908	148.14663	5	Sterns Bulk Haulage Pty Ltd
+aaf7ddea507543208da256e02dacc92c	-21.18370	148.94298	3	Tandy Concrete
+adebd973f8414222be3fba493ace9667	-21.14366	149.18153	5	PACK & SEND Mackay
+b83d27cb71244426a6866ae234f00292	-21.16526	149.15200	5	Zarb Road Transport
+c0a0e37974554ab9b835912c9c8fa548	-21.17574	149.15611	5	Central Coast Logistics
+c729cc104dd84bda9c15f58d61bf6297	-21.17859	149.17565	5	Deeson Heavylift Pty Ltd
+c8daa262741b47608d389c8cc7ba60d6	-20.40770	148.57833	5	Banks Transport & Earthmoving
+c8fe4ada57184bb493c2c443371aa345	-21.11668	149.17499	5	Urgent Couriers
+cd33811ee0b84fca9ba48926c1fd25bb	-21.10123	149.21507	5	Shipping Container Rentals Pty Ltd
+ce8b814176324e73a7124718f1ad21ad	-21.31139	148.93540	5	Willoughby Livestock Transport
+ceb2d60493ac46ea9667b4be7bceff69	-21.16967	149.16844	8	Quality Coating and Consultants
+ceb3c0bfc462406c84b1d11422c376cc	-21.29631	149.27683	5	Dalrymple Bay Coal Terminal
+cefcea2de5d14fe09b10e89f51da14ee	-23.43853	147.72953	3	Gemfields Building Supplies
+cfcdb5ce59144860bd5f3290e9ec8d77	-24.12834	148.06353	3	KP Concrete
+d430fadf8a644a04a7550160bbce27ca	-21.17308	149.17285	4	Lincoln Sentry
+d4f63dac3a2f42edb40d87f95bb3d54d	-24.88373	146.24870	5	Gerard Johnson Transport
+db2785b1f3a441708a230e3a7c01e676	-21.44897	149.28586	8	VapourTech Qld Coatings
+df17aeb0a2d04e1eb6f292e37641d5b3	-21.98545	148.01454	5	Ams Mining Transport
+e56d1a5f28c74126afa1d52cbf99cfb6	-21.20837	149.16100	8	All Blast And Paint
+e9927de4802c4b00a2f92d538e83e2b0	-21.16971	149.15676	5	Mackay Freight Services
+f71fed2fe7f0467ab2b09ccf2b625387	-21.17613	149.15923	5	Brands Road Transport and Industry Health
+fe6d5383539342578aecfd48d1d69613	-21.12912	149.14987	12	T-mac Packaging & the Coffee Mariner
+]=]

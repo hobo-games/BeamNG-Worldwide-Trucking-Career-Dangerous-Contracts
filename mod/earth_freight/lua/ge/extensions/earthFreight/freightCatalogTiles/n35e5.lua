@@ -1,0 +1,203 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+021f628d780f4fce94d6f14b8ab4141e	39.29064	9.01813	8	Sabbiature e Verniciature Mostallino
+049658c35b594391bc7bda84001bddb7	39.24188	9.08929	12	Deposito Elcom
+0590fdeb24b14749bad8c2c3bc68a25b	39.56961	9.10289	3	Edil Zedda
+06145d32cbec4571b60cd8d9c778b562	39.30677	9.09057	5	Centro Servizi Fcs
+06636cce5d9d44f8ac3683342a772fba	39.94371	9.07549	3	Manca Sandro
+07a98d3dcc194c59868e774acf9a0fe8	39.30677	9.09057	12	Satec Di Sarigu E Fadda Snc
+08fdf7dff30345ddb53c9c25237b6ca9	39.45580	8.74072	9	Leni Trasporti Fratelli Pittau
+09152a631d3a44b197417762172210c2	39.42169	9.57399	3	Edilizia F.lli Mascia
+0aec107d2d174dcd87b94f90a9b22612	39.28528	9.22533	4	Rvd S.r.l.s.
+0aee7504e8df49289ac588ea87719382	36.76258	8.31828	3	Salim Ceram
+0b5e39ef777b4dd883e97eae0be0aa99	39.22198	9.27416	3	Pusceddu Serramenti
+0d563368ac0447088afe4cbddbcf6811	36.12482	6.00347	5	Sarl sacom
+0d57e36068ab4789be88b56d737d5a78	39.26486	9.07445	5	Tnt Global Express SPA
+0d6496c1b1d44fc197732d503ec31d0d	36.78619	7.61794	3	سيراميك هباش
+0ede9f226bea433d86341fca362139e7	36.15073	5.68826	5	EURL Bouhezila Industry Import Export
+0f7d340d73c64d50ae68a059808440aa	35.86604	7.12952	3	Fethi Ceramique
+0fbd17e8f5634541bdafc33229a18d7d	36.11877	7.53466	3	الميثاق لمواد البناء
+1399cbb583e245459e3c1d9f5e5b6777	35.63862	5.91259	3	hamza ceram
+13cd443fed2b4fbfa09196b561f405cc	39.61138	8.82732	4	Fm Distribuzione
+14597b93a7184f5ab47dc538507505ae	39.15877	8.53779	12	Pnp Forniture S.r.l.
+1550d51c130b4649b80aae816017fac3	39.62628	9.35425	3	AGUS Materiali EDILI
+17f3b1fc32cb4bb0a47b12cbe90b3519	39.47818	8.90398	9	Cara Ignazio
+183b930b7d3542b493e0bd004cfbe76b	39.25744	9.13649	4	Sarda Vending
+18cb2bfef55e45cb8026e6ae42015c17	39.34951	9.00414	9	Al Logistica
+1a326b49d79e4604b1f94f4b76789c68	39.21952	9.10688	4	Donne Distribuiscono Defibrillatori
+1c79a8a2be0f4e19b58b415eed6879be	39.74999	8.56940	12	Consorzio Di Bonifica Arborea Strada 10
+2056be15bd3e4b718f7cca31a4fc6905	39.22220	9.12426	5	Punto Posta di Maria Teresa Siddi & SAS
+2198a1e9ccd849e7a20da94f8e4c2017	39.25282	9.10658	5	D&d Trasporti
+24417fd9f7df4f129561b52b69b936c6	39.26683	9.05288	5	La Freccia Trasporti
+2572133a55a34738a7fc4729557b974f	39.21466	9.11831	6	Bacchetta Michele
+258f27aa62674d99b3f118b1d1d62dc6	39.23804	9.20199	12	Paper Center S.a.s. Di Pusceddu S. E C.
+25f80a429c944fa09ceb10008b9a3d89	39.37594	9.17807	5	Juale
+2613416cd2ea4dfa800ecf9f9543ddd1	35.92687	5.29511	5	Eurl melind trad mondial
+28973aecc1d04f13902b5c17ccd10861	39.72416	8.63255	12	Centro Artigianato Sardo Sanna Pabillonis
+29a66f30137b4c6b8a5854349bce6655	36.23801	6.58178	3	Ebricoli
+29dc719ab9e247fab7d727b1bdc5b9f7	39.97220	8.53959	12	Ferramenta Sardopiemontese
+2b7bd85f4a7d4a2c8f66bf9d08f78c56	39.26692	9.05275	4	Unifarm Sardegna S.p.a.
+2fa09e998cb84b08814889dfffad4ae6	39.37256	9.17724	9	Scanu Giulio
+30a38278d6b347e39c351cc0fc5a56da	39.23186	9.19070	9	Autotrasporti Di Murru Luciano
+31d462f51f1a48e5ad6ce9d2824b7349	39.28955	9.22567	6	Spedizioni Via Roma 85
+34da2405910a4fa38c39e7ab19dfc9ba	39.26341	9.17507	8	Paolo Agus
+377bc3f061804b428fc8f459f6009ec2	39.28498	9.00900	5	Vinci & Campagna Spa
+3e3fc1728c35489ea489da18ec36a905	39.28004	9.07628	5	La Freccia Trasporti
+407bfbc8e82a47eaa3ee92b75712d589	39.24143	9.14095	12	Centro Di Recupero Marconioani
+4239ef43a1fc4fa8a543c6e900f80dfb	39.22135	9.12140	5	Wish Local Point
+4350e6afa81c46d19d25af4edea6f724	39.93096	8.57477	9	Melis Trasporti Srl (sede Operativa)
+449ac0cec077476d9bb9c816a2fdd222	36.20679	5.40657	5	EURL Ziani Hocine
+451e8bcda2e74db497c9c5bf42d38516	39.08897	8.73342	12	Metano Sardegna - Santadi
+4836a7db0f884ee08165f70865b37c20	39.17307	8.97936	5	Pala Transport S.r.l.
+4a69e759234c43ffafb7b9b245cdcb3c	39.24075	9.20728	9	Soru Enrico
+4ac9e53577a540718ba8b7599cbf3f9a	36.33105	6.59097	5	SPA SEACO
+4adb9b2decc64f28ba318bc5e065f0c0	39.35787	9.00641	5	Centro Servizi
+4d4572d1cec946f6b96f7acf1b83d222	39.95253	8.66999	9	Autotrasporti Satta Ivo Con Servizio Gru Oristano
+4eaccb5394704a4f889c891004d9d414	39.25899	9.08231	12	Magazzino Mondo Convenienza CAGLIARI
+4ef79a13a32d4dcd834d73ccea3befed	37.27431	9.87381	5	Siren Maritime Agency
+4f499d658fe14a60b01f9f110632b2a6	36.86708	6.89962	3	Imad Building
+4f5ae1512ee0454caab6c525767da03a	36.10349	5.72812	5	Sarl Aich Ceram
+4fca3001584f44f5a6edc460a220cdc5	36.46623	7.47716	3	Verre Pro
+519dfeac882340d4802d7da7d6a2825c	39.20389	8.38619	5	Autotrasporti Dentis Massimo
+56b11a17ca54404587824ef1a511ec17	39.41755	8.93065	5	Trasporti Naitana
+57a9fe59446e45dd839ac566652b69c4	39.46187	9.00119	9	Pilato Mauro
+5a2db3d204294dc38895815fdf9d1e9d	39.28508	9.00813	4	Assemini Shop 24
+5c946349b7794c08a06447890286fad1	36.73888	5.06574	5	Yaiche Medical
+5df776f086614374844de7ec78a0ee99	39.26745	9.07649	9	Speed Sardinia Srl
+5e279866df4a4508ba544bd8949a1bf4	39.24634	8.97226	5	Frigoservis Srl
+5f04a9fe94744eaa9db0af9431e30404	39.24468	9.09653	5	Vinci & Campagna spa
+5f17dd63813e481591e0ed53efde1d9c	39.28498	9.00900	5	A.s. Trasporti Srl
+63b63536761640219809a0269abf0326	39.20626	9.12967	9	Cooperativa Ichnusa Seconda
+679a3c01e4034761b52a55fb45fa3a3d	39.24255	9.09287	12	Max Mondo | Ingrosso | Cagliari
+693c4c32975045b29f9d6a161435ab06	39.31254	8.96623	12	Glarea Uta
+69b1e19d5b0e4a02b5a20a0de8914c02	38.99754	8.63896	3	Manufatti In Cemento Uccheddu Andrea
+69fe56bef01a420493bf7583a3a5a35d	39.88545	8.59180	5	SDA Corriere Espresso
+6a51ad715c6d4452ac638eb70ccb106b	39.26670	9.17841	6	Global Management Srl
+6af6458fc5c441de89ec9f4e5728bc23	39.91252	8.58361	9	Sanna Fabrizio Perito Assicurativo
+6b445f472b624280832c7fb124baf091	39.25148	9.14013	9	Earthy Lines Service S.r.l.
+6c01c8f10bd64df79b20f4e8c27a5541	35.16841	7.10220	3	مواد البناء الوردي
+6c7745ebf3a742309ebb61879fa4c969	39.16051	9.50842	3	Or.Spa Service
+6df913d4f8bc4c7e82e1e3bac519801d	39.71988	8.64076	12	Sgfood Di Marongiu Stefano
+6f6bc6f63c5f45539cbd316ba77878d6	36.20633	5.41506	5	Sarl Albatrosse International Trading
+7062383e30f249d58977c04e9668926a	39.21124	9.11774	5	Efispau Shipping Agency
+711826415b73451aa848d70bd2fb191a	39.68698	9.58028	9	Murru Trasporti
+727633256b10464692e44d1b8c83b785	39.24062	9.11692	8	S.p. S.a S Di Daniele Parente E C. Superfici Protette
+728755d8ed434c598693ad7449b6bc6b	39.20809	9.13614	1	Valdès Trasporti E Traslochi Srl
+74e735191d7e4902bd5a0f5ea82709d7	39.17619	8.51341	6	Poste Private Di Spada Roberto
+750e8a1e15cd4fa3aab56c8a651b8453	38.96760	8.76611	3	Ledda Annunziata
+756dd4e9250b4aba9ca364a6555e8234	36.83868	8.13111	3	شركة خضراوي ميتال Dar El Binaa
+797a62b5d59b4f17bd6ebeae38bed1de	39.26707	9.05271	5	Autotrasporti Nazionali Cuccu Carlo Srl
+799039353c3246fa9d1f712e40e48ae5	39.69256	8.91022	9	Anardu Attilio
+7ad0da436b064b629726a6f0e06b6562	35.38572	5.36842	5	Express Bresta Trans
+7b92ef1d17014204a5999facf4d597fb	35.27509	7.75674	3	سيراميك الرياض الشريعة تبسة. ceramic arreyad cheria tebessa
+7cf0c977654240438e9e16636fb1a4c2	39.93023	9.67500	12	Horeca Top
+7db9f872032347c686feb9a793fe9c7c	39.23141	9.10447	5	Kipoint Cagliari Gaviano Servizi
+7f47cc2ca90e493c9a3f7c70ec204360	36.73330	9.18333	5	SOS du Nord
+811fa895fd6e49969b14896dfcc50e10	35.56003	5.61216	3	الإخوة حكيم وصلاح لبيع السيراميك نقاوس
+83259113a9c04989ac62e7c56b290215	39.23020	9.09727	8	Autospurgo Luca Pirisinu
+835e3d68f13f4ab8862f4f8ca883f6cc	39.93714	9.70715	6	Plaisant E C. Srl
+83a3ef0b161b4f3f8d72adb6fbb8c27d	35.42360	7.15607	3	Imed Ceram
+855b77bff5c3456b8bd23862595acf1a	39.24051	9.14900	9	Autotrasporti Di Putzu Argeo E Figlio Snc
+8595b83da89d4c0cb8ebc0c2f28e1f8f	39.29930	9.09266	9	Snt Messaggerie Srl - Sestu -
+89000cd73773409dad406984ebcd0e2c	36.15453	5.70046	5	Siège SPA Transport Invest
+89529c1d400c470ea8253f4a3971f3c8	39.36110	9.00596	4	Conad Del Tirreno Scrl
+89ff08aff5044254815b8209aef1495f	36.44568	6.25336	3	Quincaillerie Douane
+8a6f32c44d414ab383436a128bb490d5	39.30677	9.09057	5	Deposito Pischedda Lubrificanti Srl
+8abd7947471c45cda72a003447301395	39.30160	9.09964	5	cargo tanks
+8bb0d9da054a4b7bbd5ad433ac825941	39.25392	9.10103	9	Renzo Sinis Srl
+8cc4c3593e084a639230f603d2117373	39.25016	9.26592	3	Arco Edilizia Srl
+8d18c71e1fbb410b974bd7ca22639710	39.26066	8.46478	8	Manca Pietre Naturali
+90428aed53dd4624b04d53244ec2dbe4	39.96909	8.62574	5	Serra Trasporti Logistica
+9137a5fd178740568636534a239f794c	39.21164	9.08287	5	Gruppo Grendi
+92202bf70d4c4e47bf64ff05288287a1	39.25937	9.08097	5	Renzo Sinis SRL
+922fdfc245f14bcb9846e1504286ced8	39.25709	9.16919	9	Autotrasporti Velocci
+93f763df997a419c927bf78a04b46801	35.13745	6.30675	3	محلات الاخوة لعماري
+99f4b4109ee14c4495d11fa1f6616a5d	36.83418	6.63762	3	سيراميك الاطلس تمالوس
+9af4323480f44e738845820ecad61d87	39.17841	8.97059	12	База Нато
+9c76f9f4615c488992b88974de76e00e	39.26893	9.05590	9	P&p Logistica Srl
+9cee69eea275429b81674976d21960e3	39.20953	8.37704	9	Sulcitana Di Dess Antioco E Stefano & C. S.n.c.
+9d583345aa4d449fb79f347755f6d747	39.26143	9.12209	12	Luzzu Elsa Sas Di Selis G.
+9ec9aef25bcd4f80ba60a5ebb7763891	39.20441	8.38597	9	Cap Consorzio Autotrasporti Portoscuso
+a0ca8b4bafb64da19724a10e31a690cf	39.68987	8.90636	12	Legna Da Ardere Concu Eugenio
+a1601ae72439492ca114f31471657342	39.24119	9.20690	12	Upz Di Paolo Putzu E C. S.n.c.
+a25d16a186f441529019c17a2830dfe0	39.99113	8.55649	12	Orrù Nicola Commercio Ingrosso Prodotti Vari
+a2b7eb41635f426897c6c875ec164927	39.24978	9.09499	12	Expohotel Sardegna Srl
+a569278633fc4c6fac5f75ef1ee530f9	39.20840	9.14069	9	Zanda Maurizio
+a6ad0ae863104f3897e0fd2a58074879	39.46044	8.74672	9	Società Agricola Biosanco S.r.l.
+aa2ea3d6b4c84fc3bd1ffd4b96027c14	39.45653	8.74658	9	Autotrasporti Lucio Pinna
+aad2a3eccf7f49e083404f648b491161	39.48841	8.76977	5	Tir trasporti
+ac27db3ffb1c4e079ae23c7e17a341af	39.91096	8.59281	4	Rivendita Bombole Gpl
+ac340aa256a74b81a150fab31ab6c2fb	39.22135	9.12140	5	Worldwide Courier And Postal Services Tracking - Assistenza Globale Per Tutti I Corrieri E Servizi Postali Del Mondo!
+ae5e1f05a19346ef8e6c0b31be807538	39.21172	9.12855	6	Agenzia Marittima D.d.services
+af2ae09aad28447ea4179c6fbb607c7d	39.27947	9.06386	5	Logistica Nieddu
+af2e3279bc6e45129d378d88de4ff83f	35.25074	6.18759	3	Valpaint teniet el abed
+afa49caa8a274871a820a11c850f3e9e	39.24155	9.19299	9	Denotti Giovanni
+b2116c6713eb456e94266c6d841aea94	39.30555	8.97015	5	MGA autotrasporti
+b300a31042604c26a3eb8fc156372de9	39.74688	8.76828	5	Figus Trasporti
+b3cf139481294a74b06b42305effa1e7	39.23470	9.09663	12	O.c.f. Ingrosso Ricambi Auto Di F. Chessa Srl
+b4842e06843b43d0b05964c6208102d7	35.42641	8.06255	3	Bella ceram tebessa
+b4cb05ad577c4dc18adcbb75b8ece2c2	39.22135	9.12140	5	Personaggi Disney Action Figures & C.
+b86e6b1f00934979a67a798146c8ff59	39.25523	9.07815	5	Brt Filiale 138 Elmas
+b9517d9f4a91416292b3d7780c25684b	39.79562	8.82187	12	Metano Sardegna - Simala
+bb13317a540f4c139331f89ad58dc43d	39.22381	9.02383	12	Turconi Macchiareddu
+bba424c518004f67a413fbb37340b628	39.23789	9.20235	4	Corda Maurizio
+bca229a2cbf64f6a824b010d810cea1b	36.15546	7.14094	3	Le Bon Choix
+be94d587f84b4826a10ae885e4fdbba4	39.21920	9.12921	6	La Fenice Servizi Di Cricchio Claudio Sas
+be9c5eedb9814b398bf49bf7b3010f51	39.90246	8.59455	9	Manni Autotrasporti
+bf5ed4fa856f4b72b685667d668bb279	39.16716	8.52767	6	C.g.f. Srl
+c19591acc6904f10b23349c67df3459f	35.55781	6.14847	5	Scania Batna
+c33a0d3b08584d9ca74f1b1a7c34221a	39.26358	9.07327	4	UNISERVICE POINT CAGLIARI
+c4c19aa808044a34a6d7e7db566374d6	39.29553	9.08933	4	Crai Logistica
+c4cdbd6c73fd41f19f09a19493b22598	35.80279	7.37150	3	Diamant-Sanitaire
+c4edb78b0b7b4f2cbfb46ced8c8aea7a	39.20883	9.12723	5	Bruno Trasporti
+c8301edd92204767aceb86d25d731902	36.20094	5.42700	5	Direct Shipping Company
+c857617e39d74e97bcd25486cb84fce6	39.23446	9.18590	5	Centro Servizi 24 Quartu Sant'elena
+c944fa4f0fdd4bc39cde1f8800ec90f6	39.21458	9.11161	5	Plaisant & C. Ship Agency Srl
+c9594a2d58da4306b8c019d44a54c2e2	39.26665	9.17889	12	Cantiere Operativo Gesenu
+c965d4f03fc04c02a7bc61a359ea2c10	39.22992	9.09833	5	Sardinia Transports
+ce0322b56c0b4dddbc3edecedf696707	39.23575	9.09887	9	Contu Marco
+ce19b16380ac48b19fd210009a34fffa	39.23512	9.09629	5	Dsg1-cagliari
+cef2eca9dd75442f908fa859c150871b	39.06344	9.00739	9	Soccorso Stradale Di Farigu Vincenzo
+d11437497128459e91ca7af8a357b1ea	35.53277	6.16315	5	Eurl Chadha Aridj
+d1476b4dc5b947a5a8872370f3fc0165	35.65497	5.04139	3	Bouafia Ceramique
+d159cd35da2c4d38a9543427fda82754	39.23625	9.20992	9	Distribuzione Logistica Refrigerata S.r.l.
+d35547e016384ca9bafa094f2449c42b	39.24123	9.19871	9	Sanna Claudio
+d82b41cd19ab499d95aab180d988c0c5	39.26517	9.04691	5	Tra.ve.s
+d86140d8694b4ef797de14d955f522be	39.26175	9.07769	5	Im Logistica
+db2215ee94c74ff0afba646094c1c2ea	39.93670	8.57293	9	Fra.des Di Sanna Diego, Nicola & C. S.a.s.
+dd796dd4ab7140ceb382265f21a2d0b0	39.23672	9.11066	4	Botteega - Spesa Online Da Mercati E Botteghe
+de18cb8ae2944866ac89e3b8a135f49f	39.56462	8.89083	9	Autotrasporti Figus Gabriella
+def56daa98084b2e817ec046706a7f16	35.54591	6.17454	5	Batna Pub
+df1a744f6d8849dd81a1db7e025294ef	36.68408	6.71893	3	Guerfi ceramics
+e0a564bfe9b6444ba9a908ea078de0b8	39.21548	9.11657	9	Gf Service Srl
+e1e0265c3ee04cb4ae0017207d9fe086	39.64251	8.84103	9	Mc Trasporti Di Mattia Cau
+e2b2f19381f34c61910c25b50731a556	39.23722	9.18925	9	I Nur Soc. Coop. Arl.
+e4052c2a943540c1ab5fae5d92aa884c	36.12444	6.01105	5	EURL Omega Timber
+e44e500ed24d485eba4a0e6c87196632	39.26740	9.05297	12	Akeda Srl
+e63c6d94e9064972aa235d5cfe529322	39.23203	9.09696	9	Cooperativa Maddalena A R.l.
+e6ed913a27a04bd18db0777e9e02891c	39.05330	8.45756	9	Pili Alessandro
+eaa63388e7f14a08b415677508b52d55	39.22598	9.10353	9	Spiga Nicola
+eb4f425d64ae43bdae79aa9ea9552cb8	39.22467	9.02361	5	A.S. Trasporti SRL
+ebb1d35ac5d94d39bf7fe3fc7495264d	39.32748	8.64697	9	Duilio Murgia Autotrasporti
+ebfd9efd74b14f7ba5092ddc5d59cbb7	39.31477	8.97487	9	Autotrasporti Marongiu S.r.l.
+ec102e16f19c4598a363c549a330e63e	39.69671	9.57930	9	Autotrasporti Boi Egidio
+ec29bd323d664bd982874ec14b1ec7a1	39.91514	8.58720	12	Or Katering Sas Ho.re.ca
+ec45beb558164b0fb7d369a5a1694da1	39.25905	9.17213	12	Cartoplast
+ec73c7355135463ba1c445df9e35c09d	39.25467	9.13332	5	Gruppo Grendi
+ed033e935363460b8ffbf6fdb639521d	39.25883	9.08777	12	Murtas Maurizio Autista Professionista
+ef49706d226340af9277d8500cbd6bb9	39.25721	9.07818	12	Punto Ritiro Ikea
+ef931e78393c49dbb7b932e55788ad85	39.19973	9.14763	5	Logistics Solution Srl
+efb861afe12a4c9689aee4133b20545c	36.81467	5.77222	5	Transit Office
+f051eb3a80ca44d38c196f265fea51bc	39.25721	9.07818	4	Dialmedica S.r.l.
+f42b5b5b97b34ff98617e595da84573a	39.22992	9.09833	9	Logistica Italiana S.r.l.
+f4ecf420873146cab64d6e684c06d9e9	39.31040	9.06423	5	Deposito Pischedda Lubrificanti SRL
+f74e8db098fe4d11b67e0c7f2263e165	39.22687	9.13381	9	Full Gest C.p.
+f7d001ea874443788f58aef4f804b93f	39.26136	9.13720	6	Trasporti Serri Snc
+f87db093d327405f9d17ae1760e6ffc4	39.49674	8.66594	9	Autotrasporti Pani Luciano
+f9774a16f49d45b28c3b228b9663a11b	39.29133	9.00225	12	Ivs Italia Decimomannu
+fa41e87cc38b411b8a781f342514f675	39.95505	9.65755	8	Cooperativa Sarda Marmi
+fc85ed6e3cd14f49802bdd8484cb871b	39.34747	9.18102	12	Simone Fiori - Batik
+fe358e42b9dc466daaf4f34045d4fa72	36.75559	5.05389	3	Ceralux Ouaret
+ffd42d59629247e08061c4b64fce56a7	39.25056	9.15784	5	Cargo Tanks
+ffff1601cb874ee48e7982526ced88fb	39.24182	9.10096	5	Co.tra.s.
+]=]

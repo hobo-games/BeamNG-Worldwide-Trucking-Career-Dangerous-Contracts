@@ -1,0 +1,107 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+004090c9b7d54a0d9e0e3a1817353a0c	-24.62146	25.92359	5	Estamok Freight
+01e2bcade2ea4023a5914c2f4f888fb0	-22.67953	27.31682	3	Morula Complex
+039bde7bfaa84e45a5f014f1da7202ce	-24.62345	25.91155	5	Sprint Couriers - PTY LTD
+05659d232e7c4d13974810c47fe9026e	-24.61420	25.91710	5	DHL
+08510e2b68714f22ab99f38d9ebdff5c	-22.23473	29.98497	5	Cross Border Customs Clearing Agency
+08b70f7c035349598e9857149839aa96	-24.96369	27.26515	3	Tipasyda Bricks
+0cae836a51df4baa94a2866a7a2eb5fb	-24.74794	29.87568	3	BUCO Jane Furse
+0d17b452bd8d443585339bc27547320a	-24.65810	25.91220	5	Bayusuf Transport& Freight Forwarding
+0e5e08d8a61b40a79fec8cb5fa07e0ae	-23.49358	29.72400	3	Cashbuild Botlokwa
+0ea44eb26c6d459086939039d075922d	-23.00126	27.94490	5	Fast Freight Clearing and Forwarding Pty Ltd
+0ef1de7c7f7b4ca38e054f2be3d2859c	-24.69245	25.84555	5	Shìchǎng
+0ff4a374b46a416f962108b5330f3d0c	-24.30050	28.11041	8	Waterberg Powder Coaters
+17bfd309be534e998ab9aaa049574f86	-24.97887	29.28781	3	Pieradel Properties
+186a5d48f4a44ed4bb43dba456791b30	-21.42633	25.57927	3	Supreme Building Supplies
+1ec6751db8654edb883b9fea2becb3e3	-22.23229	29.98388	5	Sonic Logistics Cross Border
+1f2ee23bb11d48e5b349e5a532b62a0c	-23.13311	26.82399	11	Botswana Railways Headquarters
+1f4c3c785f374fbaa8177910ff4e07dd	-22.21792	29.98605	5	Murldray Clearing Agents
+20f514bd3acf4cc4bfc52889ee181177	-24.42035	29.78822	3	Cashbuild
+246648a59d5a4c458a37db9157a9571b	-24.62611	25.93623	5	Third Party Logistics - 3PL
+27f004212d2b44f5b8cd6697fa70a466	-23.06393	29.91298	5	Specialised Oil Extraction
+28a71f985b824cbaa9ffe54a7249ff7a	-23.90561	29.46011	5	Royal Corporations
+2b9ab488f0134449a9c47984c3f9fe19	-24.26891	29.54939	3	Cashbuild
+2d7c8434609c492aba533b222f0247dd	-23.88366	29.44070	12	Castelyn Distributors
+2e5fc005cc2547f2978ba2f30c894d92	-22.21590	29.99211	5	Beitbridge Messina Car Sales and Clearing
+2f2eef3aae08495c92556d437e817615	-23.67057	27.74301	3	Cashbuild Lephalale
+30df43e321844270b98e6ef19a2afcb1	-24.63775	25.83056	5	Zhe
+3259a47c58b04572abb4c90ce872f9fc	-24.67928	25.54200	3	Mak Hardware
+340dd9eecb8a489f966b86c7e7b20255	-24.31057	29.47938	3	P&L Hardware
+373c98e56b704c71b4213927d315e7dc	-24.56164	25.97556	5	Newpark Enterprises PTY LTD
+3a60b5297a2e4a0ab6b4b98d8e7746ff	-20.16614	28.52255	5	WJM Logistics
+40eb2274a74a4cc89ae6a743179bfccd	-24.68006	25.89793	5	SwiftPath Logistics Botswana
+40ec75336b09433283731a128db54d31	-23.89595	29.43982	12	Noordvaal Warehouse
+4182c6edf8ea40758ec62ba4c5a225e7	-23.06383	29.91318	5	Great North Transport Pty. Ltd.
+41fa381d8630473e929d73fb250ead62	-22.20419	29.99076	5	Sly Chako Investments
+48d62b8500f34ed8b0ded98f09fcc40a	-23.91726	29.45220	5	Idaho Logistics
+4c5fb141fa0947409dc1c1d27202cdf0	-24.70193	28.40676	3	Phillips verwe
+4e99f6560c3f473d96f1a44f212a04f5	-20.18043	28.63787	5	City Hub Logistics
+4f77b0ea396a4a57833682878e926244	-23.78835	29.49355	8	Maranata Powder Coating & Sandblasting
+508cf953a94f4e60a3029bbc340f6710	-24.66887	25.88347	5	Ndulamo Billionaires' Group
+5147f8aab77c48aea7d3dbf5abc09bd3	-23.49658	29.92818	3	P&L Hardware
+534022c30c594b96a54bd164d6505e96	-23.92072	29.44862	5	Choshi travel Pty Ltd
+54469cc806aa4c53bf70ee949c5ecac2	-24.61722	25.89570	5	IAEXP Botswana
+572fa1ea1eca4c7e8b17b19b31fb66e0	-23.28565	29.13821	3	Cashbuild Bochum
+58765a551e2243c1b1ba24a2c164e6b2	-24.60488	25.90178	5	Kgotla Transport Services
+5ae0849ee6e14e659b504c26d5133752	-20.16561	28.58319	5	Bin-Law Freight Solutions Pvt Ltd
+5b6072fdd5fa413caa92425808c55fdf	-23.89618	29.48792	5	charmy logistics solutions
+5cbcbbceb25b43eb98fad72b4033f5ed	-24.65810	25.91220	5	Easyshipping
+60dcac849cab4cc48ce461d863a5fc0c	-24.41670	26.14928	3	Aga le Rona Hardware
+637a3a9efc5a4b1487e74ec492a95168	-24.61288	25.91890	1	Transport Holdings Gaborone
+64139d5a2281405a86a7d5c19dd459b5	-22.20096	29.99448	5	Seth Vehicle Merchandisers-SVM Beitbridge
+649f50d8eaab48fa9a4511b76c6a7688	-24.50299	28.72303	5	Buffelshoek Transport Sa
+6923ba62d9aa4d14bde16e0fecc03ad3	-23.88817	29.43578	5	JKJ Express Polokwane
+70fa04a7cb184c62a80025b68124d431	-24.20550	29.00852	5	Makaplan Couriers
+7134a5ca288344fbaf67dccf2d0b5243	-22.20096	29.99448	5	Randclick Freight and Logistics
+71b270181e304100a719a885dee75ae1	-20.15695	28.58445	5	Jamanto Investments T/A Freight Experts
+7681a8348f1b470cb3b09719e7c73d6b	-23.92244	29.44193	5	Solo Thato
+7887cf5af63548aaaa2280222468ef6d	-22.21085	29.98615	5	Kenexa Logistics
+78cae920b41a420baea9812ab30fa1a0	-23.86729	29.47004	5	DSV
+88886907156e44c3931782a8567f3164	-23.36184	29.32493	5	Forgotten Oldies
+8985f1676fde47d5b1d7749d3b8f71fc	-22.20096	29.99448	5	Freilog Investments
+8cb3471a5dd242ebb73fa1ead5e6c6a1	-20.16875	28.58078	5	YSL - Yacht Shipping Logistics
+95cfd9bfa59941c383608c9f39d70e5c	-24.51397	28.71780	9	Buffelshoek Transport SA (Edms) BPK
+980ffd3d42e54293a8f39af7a9fd78a3	-24.58716	25.90809	5	KTU Express
+98c74e7da1c74f998387eb193a09b085	-24.17126	29.00365	8	Tychocure
+9a9fd9fbb91e44a09cc040abaed35120	-23.42919	28.61926	3	ABOO hardware PTY LTD
+9f0db431e05a47c1bdfbf324a84c70f0	-24.66860	25.97110	5	Bonesa Couriers & Logistics
+a05d5c1990164b60ab73bd4b85ee6659	-22.52789	27.09661	3	Ratho Distributers (PTY) LTD
+a53e4396242c409499415e116067d9bd	-24.75792	29.86869	3	BUCO Jane Furse
+a5ca165ada5a41f4ab8b31e8ecfeb290	-24.14077	28.96900	3	Cashbuild Mahwelereng
+a6481f895f834e4e916bd9591d2d16e2	-20.14701	28.58906	5	Lifma freight and logistics
+a96fab60e6a34538a8f7ae9c0657ca7f	-24.62646	25.89430	5	Parmsons Holdings
+aa3dad128d684a6eae579df66572d0d4	-24.80434	26.99280	3	King Hardware and Glass
+aaf29492550243b099d4278534a34fce	-24.64335	25.91314	5	E.G Couriers
+ad84f9dc651845ab83bf310c840c558e	-24.45311	28.75473	3	Anco Liming Pty (Ltd) Manufacturer of Roof Sheeting
+b135a422177641e1acd05851be809d47	-23.83238	29.50005	5	EKS Logistics
+b6170f30385f4670b901659635793ff7	-23.05697	29.90119	5	Dunlet Logistics Pty Ltd
+b65783088e064df2830cbdda7633b782	-23.86571	29.46969	5	Boxer Logistics
+b65d775f6ae449cea5ac454e9c1cd747	-22.18352	29.99948	5	Sammarvo Investments
+bc18b2ade1644f3d8cf1f2afa07d6a68	-22.22132	29.98763	5	Asante Sana Freight Services
+bc198b5a6fe34aeeaf8eb69a48bbb67d	-22.20527	29.99075	5	Xpress Sunshine Logistics
+bef5e99f2f994fa898968f2e0bccdc48	-20.16520	28.57809	5	Transwealth logistics
+bfc9bed7e7204315a2bc24a73dc8addf	-24.66586	25.89975	5	Gabcon
+c099e6ed74cc44caaa5995cf6efedc52	-22.20527	29.99075	5	Beitbridge boarder post cars
+cacc555cc09946dbb274268494536eb5	-22.38330	26.71670	5	Extreme Transport for Hire
+cc791947da794d5889a08eb479f5bbfc	-24.62796	25.91728	5	Talent of Gold (PTY)Ltd
+cc8f954c1d5d4e908393da839788abbb	-23.88638	29.47835	5	Bapulane Logistics
+d29d6ff93c804ce5ae25e76deaf3bfe8	-20.12195	28.60748	5	Meckvin Enterprises
+d43b72779ed04920b9e88318f67e05df	-23.86567	29.46749	5	DSV
+d81cef0e500447398f4d3144ee2a36d3	-23.88449	29.43776	5	Gavic Express
+d82c1ae7dc9a47fa9ee126333396cec1	-24.55074	25.80820	5	City Logistics
+d9313094a76a40cb823c7892c5ebf251	-20.17000	28.58000	5	Triumphal Shipping
+d9f1867f5f23467c9588da322a4973c2	-21.14468	27.52761	5	Enesianasimba
+da567f78e3af481a94f0347613228f67	-23.05795	29.90467	5	The Courier Guy Louis Trichardt
+db211369313d4e6a983a47cba829e15f	-24.66870	25.97056	5	Pelican Moving Company Botswana
+e0cad4989354466e846fb6b397eb93ef	-24.65266	25.89449	5	Obakeng Transport & Logistics
+e0e9761eeac24187a9e0fffeca9a9882	-23.89238	29.45013	5	Cargo & Container Carriers
+e874383e64ca438abec67b273c86235b	-20.15796	28.58883	5	Jamanto Investments T/A Freight Experts
+ec51bedcc04e43aa97d9245e90299f76	-20.17342	28.56239	5	Thembeka Abnormals
+f11dca9f9d644808a445b1fb1069d8f1	-24.86623	28.29012	5	Riekert Transport
+f2b4cafe49d04725892f3c22ba2f763e	-20.16423	28.58227	5	Legend car dealers Pvt Ltd
+f52dd3e396224976a82699534a7e4707	-24.60554	25.91354	5	Drop It Courier Services
+f9fa3e977e9b4a2a9506820bd788a224	-23.57916	28.13207	3	P&L Hardware
+fd957a02358c4150873ceedd2a6437bc	-22.23874	29.98457	5	Cargo Serivces Beitbridge
+ff2f451f286f4b1e8ecd2a67392032a5	-24.68032	25.89400	5	Fast Trucking Botswana
+]=]

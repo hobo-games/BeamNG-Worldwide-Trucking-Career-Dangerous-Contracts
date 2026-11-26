@@ -1,0 +1,69 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0a2325ce62764d1f905bba6ebf7d3870	-3.04194	-60.02498	12	Para Guardar Self Storage
+10efe05533c144cd98feaa131ce5157c	-2.98037	-60.09389	12	Rodrigues Colchões
+16785d3db6054f8c99462e5e3fb9ebf1	-3.10171	-60.06658	5	JP Guincho
+19d1828497ed44f4877fdc099aec7aca	-3.13634	-60.02383	5	Ciex Comércio, Indústria e Exportação
+1f1f203d651d40eea49c6aed831a605c	-3.08358	-60.01017	5	Kardec Despachante
+1f9bf84e163d4d26b7de6ec02390389d	-3.14052	-60.02030	5	Importadora Rodrigues
+1fd7959e08de4ce2a726424f7ac587d1	-3.01213	-60.04009	5	Modern Logistics Manaus
+2339cab821184e37abb4d2cdda3276e6	-3.14398	-60.00179	5	Omni Way Administracao, Logistica e Transportes
+251e818231d648eb99d1a72a3464dc83	-3.13709	-60.02991	5	Porto Frete
+2d37671c60004a19a5fc1d69b168bbad	-3.06563	-60.00514	5	Frete Express Manaus
+2f411130150a461a8d69d1c120f6e118	-3.03212	-60.06855	5	Taruma Transportes
+31186740b86a4cdea7427431f46c7eea	-3.10634	-60.01262	5	Agility do Brasil Logística Internacional
+3a983879ad864533b3baa6c5724b9928	-3.08510	-60.00024	5	Aedespam
+4046eb8691454998b8f05869ef528878	-2.99871	-60.00425	5	Corrêa Transportes
+414eec9b8f84454cbae01e01b35189b3	-3.08959	-60.02639	5	Logística São José
+41c630ca412a42c5861fdd7a4061e571	-3.13718	-60.02899	5	N/M O Rei Davi Transporte de Cargas e Passageiros
+42d2fb8f9ff446409920dc4fdcc0af68	-3.08906	-60.01166	5	Emc Amazônia
+460c7d28c9564b598f89ee3ed846e40e	-3.04622	-60.00952	5	Fretes Manaus JH
+4c3823bf19d0499a80844ef4a4582ba9	-3.29213	-60.62083	3	Alves Materiais De Construção
+4f333934abd64f17a8234338e4496c83	-2.04980	-60.02722	3	Vida Nova Material de Construção
+501569d9b6d442e891452ca3bec9c078	-3.11426	-60.02562	5	RTSLog Mudanças
+501bb4f27a8d43ab8e4d4e3e8c0a37c4	-3.09273	-60.04018	5	Baú Fretes e mudanças.
+505889ae9da94447bbadb211f0806f49	-3.09395	-60.06020	5	Km Cargo
+521c3b2961594febb66709fc9b2894f2	-3.14610	-60.00897	5	Porto Demétrio
+554698d83c544caca70bd2f1b1e54bf1	-3.14030	-60.02431	5	Terminal Ajato
+55873fffc84a4b3cbd2871a0e8f4c77a	-3.14079	-60.02396	5	Porto das Lanchas - Manaus Moderna
+5a3b6607ed694e7881403d29853d2061	-4.08716	-63.14714	3	Parente Materiais De Construc A O
+5b3f6f59e99c415aa81ef0813e1a4360	-3.05517	-60.05942	5	DLOG SEMSA
+5dab71712b8d4e90860a81bc6e7b488a	-2.98252	-60.01391	5	KFVlog
+605df78e3b5f47fdbe463ac96869b6ca	-2.98625	-60.00111	5	Exata Cargo
+66c24db4feb94a52afd1c4384033f484	-3.06105	-60.00074	5	Cascais Despachante
+6cc7ffd359eb48028cc7ad9c77e005ee	-3.06201	-60.04543	5	Náutica Transportes
+6e447a4bd415468fad4410d237a706b5	-3.13499	-60.02045	5	Importadora Luana
+6f09aa7e33da4e959583ef65fcfe75eb	-3.11730	-60.02147	5	Importadora Carioca
+7411682278524e8693b80def83c4488e	-3.10430	-60.02150	5	NS Agenciamento e Logística
+76999dac926d4163a63246a52be682d8	-3.07457	-60.02551	5	Aruanã Transporte
+89f1b314296244e4b3e420f6351977af	-3.10618	-60.01263	5	DSV
+8a5e4e89c6864fa8a704f8e2b982408f	-3.12733	-60.04001	5	Gênesis Navegação
+90b930a2b35d417788797286d8a41990	-3.09991	-60.00791	5	Sagrav Transportes
+916c19cde6db49ce8e9cdae8c4ba13e9	-3.10130	-60.02519	5	Amaggi
+aaf0c958ca85449583bd70f917a36041	-3.07253	-60.05263	5	Solimões Transportes
+ad5db2d794fc46a78a6442cb12c04c07	-3.07838	-60.06188	5	Jacanã Tur
+ad96cf2a598a49a6ae773bf2b1f84db9	-3.06993	-60.00514	5	GOLLOG QMA
+b34110dcc7b54834b3e48f36c3884172	-3.10142	-60.02624	5	JM Fretes e Mudanças
+bb220f7f3d7e43019073e33fd5b11426	-3.04294	-60.00358	5	Rio Mar Transportes
+bb9cc29ebf67451897f8ec3ee4c6d284	-3.13887	-60.02311	5	Importadora e Exportadora Chicago
+bc51333d20fc4e25bc29dfa53a1e1c96	-3.13468	-60.02282	5	Importadora Canadá
+bf82b7358df44bd5a0db0ec883e44133	-3.01009	-60.00248	5	Lucas Frete e mudança
+c0156cc1ba224dd68aab2664d6e77388	-3.07331	-60.00663	5	BSS Soluções Integradas
+c18b440814a1485e90eba39b9df477cf	-3.13850	-60.02359	5	MDC Logistics
+c4ffba68e50d4979b7bf3e913b68380f	-3.13654	-60.02593	5	Estação Hidroviária do AM
+cb98798f5e414abe8d8a3160a41c049d	-3.08667	-60.01437	5	Procargo Logística
+d1410e2ed94348878ed639eaa1c97707	-3.08359	-60.02384	5	DHL Global Forwarding
+d454ab4b2f8d43afb60ba0550df187d8	-3.09624	-60.06355	5	Manaus Transporte
+db2cc1b3eb434bcc89abcc8dae1314fe	-3.08668	-60.03846	5	MF Expresso & Transporte
+deebf2472928468d979b807106f7fb3b	-3.05744	-60.04548	5	JT Transportes e Turismo
+e26b0692ba824ebc9e158d1a2d9a2b0d	-3.11983	-60.02941	12	Depósito Salute Distribuidora
+e758da33b0ca47a29089199a5dcc3831	-3.09800	-60.00751	5	DSB LOG
+eb13b14eb04245a9ad9b94bc7c7a9c5b	-3.08515	-60.06847	12	Banco Santander
+ecbffea887874a0db217cc997d5950f7	-3.06926	-60.03096	5	Rio Manaus Comercio de Cereais e Transporte
+ed1a964bc4f647aca1e71a1f8c287191	-3.09244	-60.01365	5	LM Despachante
+ee14d4e93c8b4236bc3ac7cf281584c3	-3.08414	-60.02412	5	Winner Serviços Aduaneiros
+ef840078ec3f4995bca19d3626cf486d	-3.10511	-60.02249	5	Speed Amazon Cargo
+eff3fc9492784d58b613e469b8a59b37	-3.11508	-60.05302	5	Porto CT
+f26da228ee734bb0996880b3a8b47939	-3.42990	-60.45987	3	Ferragens Pantera
+fd50f0b659914c2c9c7bb4fe11e52cbf	-3.13889	-60.02511	5	Porto Frete
+]=]

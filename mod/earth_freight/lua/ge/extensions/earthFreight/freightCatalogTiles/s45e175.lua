@@ -1,0 +1,36 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+037e00268fcb450690077ec5d2f86dd6	-40.33259	175.63720	12	NZ Van Lines - Palmerston North Movers
+09a8e132f02f42e5af29ee476fa40bfe	-41.02094	175.52568	3	Rummages Building Recyclers
+117c1a6bae894d02b1f24105f28bd15b	-40.38000	175.59500	5	PinoyNZPadala
+11e0105ba139418bb63f3aa8df26aba9	-40.35288	175.61605	12	Designgroup Stapleton Elliott
+15d44990b7c84b17a06884aac93a6b34	-40.97035	175.59272	6	Mainfreight Transport - Masteron
+2c363328637040718d4292108bc7c96d	-40.22007	176.09920	8	Blast Industries Limited
+38b14cab32ed44feaa7209c2bd24dc6b	-40.46308	175.28049	3	Hometown ITM Foxton
+3a00c4a620a04d54b938cca62561c9e5	-40.72966	175.20549	3	O'Sullivan Plastering
+3d424c1f44d64aa7b699fb9d54c97028	-40.18092	175.38581	3	Stresscrete
+3e7105da11a94be5a7553e924ea733b6	-40.96005	175.61316	8	PrimeBlast
+519183aed68d4fe8a82d24633a9cddbe	-40.33469	175.65008	12	NZ Van Lines - Palmerston North Movers
+58ec01d0220148cd9aeabf269b736e6b	-41.08721	175.45300	3	Crighton ITM Greytown
+5ce131e784574d269dbb9462a2240f4f	-40.89225	175.03408	8	Kapiti Vapour Blasting
+603e1b6016db41a28937bcb07882574c	-40.34150	175.60520	5	Kahlon Transport
+6256a707558e4fb9ad4174a686dd5900	-40.33666	175.64544	5	Booth's Logistics
+62b015cd499f40c6873063924a9e2386	-40.94681	175.63783	5	Astrolite Motor Bodies
+6e0c0171dafe41978847a53b7eb31462	-40.48048	175.50608	8	Nu Look Blast and Paint
+84d72f6802ce4d3cacde5eaa38ba8d6a	-40.46089	175.84138	3	Lumber Processors
+93271069febb42a284eaac60a59407c3	-40.34689	175.59100	8	Elite Powder Coaters
+a6739b37b11d4cb6af51ff0145cdcb7e	-40.27866	175.64144	8	Keo sandblasting and paint
+a6e8012c194f4f9288dfd0d45549f756	-40.62811	175.28298	12	Supreme Lock-ups
+b8f2cc874214404199d55ff58d117ac5	-40.23436	175.58174	5	Central Concepts Limited
+c5977347cd7f4b63bc7d533a7fbe25a1	-40.34194	175.63236	5	City sprint Couriers
+c6108294da534f9b99238b2200cb966e	-40.89218	175.00285	8	Fresh As Bins Ltd
+c8b962b7cccd42069214ee5d8a0e78c4	-40.33721	175.61372	5	Kiwirail Palmerston North Yard
+d1b616750b42452cb568ad1fec1a55f4	-41.12127	175.06750	5	Lift Shift And Move
+d1f7bb77cfa642f4b552db4491442359	-40.34049	175.60406	6	Mainfreight Palmerston North
+d5d98df458234c82b614bfe3c21e4590	-40.35473	175.60755	5	TCL Urgent Couriers
+da7b5a18af764b7c947085c1ab383c00	-41.12083	175.08752	5	Hammond Transport Ltd
+f08ea21b52814d68895b057f0387e094	-40.95135	175.66114	4	Smiths City Masterton
+fa80498f3ce8455999b89f8773e0eb13	-40.33352	175.62084	5	Instant Logistic Solutions - ILS
+fc220ec31b5043949049842a0392ddd2	-40.31501	175.62882	6	UPS Authorised Service Contractor
+fd6492e122334a0c9193055911e9b29a	-40.96417	175.61248	9	Rosies Furniture Removals Ltd
+]=]

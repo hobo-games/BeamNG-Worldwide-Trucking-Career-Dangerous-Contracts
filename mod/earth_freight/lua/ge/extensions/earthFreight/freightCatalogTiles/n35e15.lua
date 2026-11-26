@@ -1,0 +1,613 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0024d6c7e2054585a768657bb28e5356	39.16129	16.78587	3	Edilcolor Bitonti
+0027feaf9c7643278579061aee328a8a	38.14289	15.20670	9	Group Service S.r.l. Trasporti Internazionali A Temperatura Controllata
+01119e8af1b94ece9bc2ea024394cf67	37.58381	15.09530	9	La Fenice Autotrasporti Srl
+015d096306b443368401c9df4a32de0b	37.49503	15.09013	12	Mediterranea Vetri Srl
+018a1a9a67c54bbf90489288b05e63ab	37.52293	15.09013	12	J&s Smart Solution
+02450c16bb4f43aab3affc8db57427a4	38.72713	16.53990	12	Accasadì Showroom
+024c5502cff442eb96008c5076bb67bf	39.58465	16.81449	3	Lamac Design
+028c70df68cc44fcae87cede8ddff312	38.82070	16.61253	12	Nikom Hi-tech Srl
+029d7099baa04418b1feac6cfbf3ac62	38.15065	15.22062	12	Delicious Di Bambaci Venerina Ingrosso Prodotti Per Pasticceria
+02ed54fc9b3b4027a4fe9f9e1311eb32	37.60601	15.16702	6	La Rocca Traslochi
+039d9c4a71504a9b93fb00445dacbaf9	39.63123	16.50901	5	Autotrasporti Mangano Sergio
+03f43918e47642d1a533ef1718a00695	37.49503	15.09013	4	Or.ma Frutta S.r.l.
+0423a439dbbe487bb11516867dce41eb	39.34010	16.23416	5	La Freccia Traslochi
+04398789cdf449868b2c49173d146144	39.26886	17.05266	9	Autotrasporti Di Bella
+0474a624297e4efd8706489a36357f6a	38.18289	15.55183	9	Mb Trasporti Messina
+0478bd25f2cd4db99649e134fc30d9e5	38.93422	16.85394	3	Ferramenta Arredo Bagno Rivestimenti
+04c0128983844cb68cac7c5018770d41	36.89853	15.07089	9	Castelluccio Carla
+04e19033041546bab2691350f889251d	37.65168	15.10740	12	S.g.r. Cartongesso
+0553bc4ab4094782ba88f6443fcc73d6	37.51890	15.08342	12	Traslochi Sturiale
+056237db726049348d1abcc7124f6217	38.10914	15.64524	4	#mamipiace Self H24 Distributore
+068dbbc615c84a38a3f4c93e3b23547b	37.51691	15.01610	4	Butano Giuseppa
+089bdf84d7b84d3aaa139143a556fbe4	37.59704	15.14342	12	Gianni Group Srl
+08a6e284119e450a8b66dd832d6db19a	38.95232	16.30358	9	Petrone Logistica Srl
+096c2f2e3b25477690d8d5618fdfb40f	37.44473	15.05968	5	Femar Group
+09b9fecc993040bc9c791e4047bd56d8	37.44992	15.04040	5	Chiavetta Containers & Trailers
+09dacba45856406fa85499e7376e9ba1	37.22735	15.22370	6	Medistar Shipping Agency Srl
+0a11bb649d984d22804de08c56984b0e	39.34961	16.23730	9	Autotrasporti Di Vigna Vincenzo Giuseppe
+0a8aa18242914b78b6f82c5098564e32	38.14537	15.21424	5	Catania Logistics S.r.l.
+0ad817533c7140b2a593f7aaa21a534f	39.62250	19.89127	5	Σολαρι
+0ae17140239645cf82daacd0f218030e	37.55091	15.04923	9	Disal Autotrasporti S.r.l.
+0b4a5eb6c7ba4883afefa2b1b7d7c08a	39.59096	16.25194	12	Snam Rete Gas Spa - Tarsia - Dmtars02
+0b610aa7c8274f9b929d621a6b24cdf0	37.52788	15.11189	12	Deposito Rehnus
+0c0f6336f44944ea8e8cc3b1e9c97583	38.21368	15.34713	9	Autotrasporti Longo S.a.s. Di Longo Antonino & C.
+0c5c19c66f8340ea84dd203b320dd33d	37.61200	15.15359	12	Ardizzone Carri
+0cf87f1160ca4542bcfa2150117aec15	37.42975	15.04840	5	Tra.De. Srl
+0d22a1aa1bcb4660b3ecd1011d3e1d74	37.45845	15.04782	5	Di Martino Trasporti Zona Industriale Di Catania
+0d63ba345e25445c8c210eb004d022df	38.11336	15.67318	5	Italian Parcel
+0d94a85bc9904ecda754b4f2690c4704	37.50205	15.09398	6	Spedizioni Doganali D'urso
+0df6460eea6b404892f4f55b3b91850e	38.16104	15.21287	5	Majazen
+0dfc7b588a6347cda12ccb010dfb146c	39.93546	18.35027	9	Marzo Trasporti
+0e6d0284151541e79cda066a9307f90a	38.31487	16.38241	5	Vallelonga Trasporti Srl
+0e7baa3bce624ba0b0de1588fae7519c	39.13249	16.07798	12	Centro Tim
+0fa8cbd48dd345e3b550f1c3b6efd8c9	37.47038	15.07309	5	Sud Trasporti SRL
+0faf0e0cae454a8d91e82869e9110761	39.16515	16.15712	9	Ediltrasportilago Di Posteraro Adriano
+0fe5da78f71c413986d875fe4695ed9d	37.52419	15.08403	9	Coppola Francesco
+100374feb8c946b89948fafead4a4f63	37.52154	15.09602	9	Infortunistica Stradale Di Proto Giovanni Russo Lucrezia E C Sas
+102f767116c14b5c80b999f6d8872a22	39.16228	16.41241	9	Calcestruzzi Veltri
+10de7243209b4bb99f1e157e90a181d2	37.51816	15.07833	5	Piazza Spedizioni
+10dedab566074e5b9600838101ab1522	38.90102	16.74215	5	Spedisciconnoi Sellia Marina
+115cadb2c91048aaadf0e92d1734fd6b	37.51004	15.07074	9	Gio'.nico Autotrasporti Gio.nico. Srl
+11c7543a503c42948c2a58749ac0583b	39.92761	15.77224	5	Cauteruccio Trasporti S.r.l.
+11db79cca9b5400989f962bbedc1f286	37.59347	15.04158	9	Luvara' S.r.l.
+11ef5fbbd43148d9ba10a67978c890ea	39.80770	15.79626	12	C.d.gest Srl Deposito
+12dbe3c8a60f45858ae4188d32afff13	39.30469	16.25214	12	Discarica Autorizzata Sopraelevata 1
+14937694446e4c02a7f04dd2f199c284	37.50906	15.01393	4	Pancavi S.r.l.
+14c8372a944e44f5a3d2a588eb3d585f	38.97232	16.31694	5	Spedizioni Speedy Transport
+14d39835cad04b5088a112e3cf0a7a96	37.24547	15.22100	6	Kipoint - Bp Express
+14f38aa050f645da8d89e6dbb5605e7f	38.84671	16.34596	8	Res Paviment Di Alessio Carchedi
+157359e7597b49198104e35395175e6b	38.93003	16.49691	9	Scerbo S.r.l.
+16550fde745940e790b3a169a936bc2a	39.13676	16.23637	5	Sud Sollevamenti
+1661465c63fe4254b52d7121d2b2a0a1	38.81254	16.60161	5	Corriere Espresso Spedizioni & Logistica
+171f375d1bee4cd690da9ab41d255af5	37.80488	15.21210	5	Siagri Service Srl
+1763ef53df834078b4e0e367b2859173	38.19096	15.55681	6	Spedamar Srl
+17766b9a33594c168fe5fa3fc828e128	38.19157	15.55690	6	Picciotto Carmelo Rimorchiatori (s.r.l.)
+177df5668e264a9faea60808fc644d95	39.33458	16.24394	12	Anas - Deposito Di Quattromiglia
+181f2409ee5944089415dbfa56b71dc7	38.93497	16.35756	5	Logistica Petrolo
+18d6e8cd5abd485385d3bfbc5765e71c	39.41312	16.25133	12	Pm Group Partner Srl - Magazzino Sud
+19bb2a5276c84c3da138b943439745ef	36.86305	15.11338	12	Cantiere Igiene Ambientale Noto
+1a1b8212ab2a484c8435d4e7fed36c29	39.08195	17.13350	12	Punto Di Ritiro Gls
+1a44ee370ce44bf180c2d6d96fbbba9e	37.09123	15.27912	9	Conforto P.i. Massimo
+1a7c0aec74714348a49aeee702e5b9cf	39.93497	18.16785	8	Stop Corr Di Cappilli Marco Lucio
+1b4d6d12287f48858203dc5af9ce4e00	38.85762	16.61065	9	Azienda Per La Mobilita' Della Citta' Di Catanzaro
+1bdd3356519547d2af49b9b0ab999fa9	37.49503	15.09013	9	Mail Point
+1d91489a078a48d2b021e8a330aa0261	37.67534	15.16102	9	Autotrasporti Castorina Marco
+1dd93cec941b42bf85f31b018b013241	39.30910	16.24745	12	Discarica Bocs Art
+1de8cc4766c24b87a491d520c103eed9	37.50392	15.06373	5	Chiavetta Containers & Trailers
+1e004be5650142f29c6dba32f09f1e60	37.56855	15.00231	9	Ld Trasporti S.r.l
+1e1292eba7dc46dfa2d09e2bfef5328d	38.94696	16.47234	12	Tli "eurodifarm"
+1e2a4860c83245218e7138f6992c516a	39.82327	15.78941	5	Maiolino Autotrasporti S.r.l
+1e8ed9b180384c139341f1bcf26ab20c	39.93429	18.16597	5	T.l. Trasporti & Logistica SRL
+1e999e80d7824eed9d85003a6a70d483	39.90346	18.25405	5	Raw Express
+1ea9782b9f2f46a38adc5a9d98546025	39.36646	16.25531	5	DACHSER & FERCAM Cosenza
+1ed7c86295fe46b3a3e61ebb589b1ef4	37.22181	15.21992	6	Sitra Commercio Trasporti Spedizioni E Servizi Ausiliari Marittimi S.r.l.
+1edc2510d7f344e6b64455c99f503643	39.96186	18.08112	8	S.E.C.Sabbiatura Ecologica Corsano
+1fda1f6b7b484868aad5a347ad8d75a7	37.08527	15.15538	4	Fngas
+2032ea7fd58f4482924ab773fbf51e15	39.91712	18.15514	8	Molle Paolo Autospurghi Di Cosimo Paolo Molle
+2108bc44221d4797bc2b187a47051d28	37.51736	15.10376	9	Ferrera Danilo Natale
+217baf33302742cc95f0ef29a69328a5	39.75187	19.74373	3	Αραπατζής Β. Οικοδομικά Υλικά
+21cec165c38a4e228efce76fecc5bf4d	37.81441	15.26280	12	Piano B S.r.l.s.
+2226e0ccd1514efea3473ca23d54ca12	38.15019	15.22398	5	Giordanella Carmelo
+22e7aba0c192480894533ea4dc17efce	38.13346	15.16623	9	Trasporti Recupero S.r.l.
+236a9e9bffb44d1eae6a277202d3df70	38.20804	15.30787	12	Logimac
+2402386dc3864d78886844eb6f27e652	37.53741	15.08174	12	Sede Ass.orn. Etnea
+24058fd5ac214021b14e21a5641ffa55	38.71025	16.07893	5	Prevarin srl
+24ad99d0914d4561a214fd111363f0d1	38.97034	16.14888	12	Propet Ingrosso Pet Product
+24b0edfda380499c9eb50d413a33af2f	37.49503	15.09013	12	Carlini Gomme
+24dfd750d8ba42f09fa172826712caed	37.96688	15.98474	9	Triveri Trasporti Srl
+250371a5d5fe48f18c3a819e6cd74b5f	39.96628	18.10073	9	Autotras Di Franco Errico
+25080f95b45c483394ee01afeed12baa	37.52344	15.11281	9	Torre P.i. Giovanni
+26020b9660504f2ab4b07bdc8e7173cf	37.50079	15.08028	12	M4 Nicolosi Trasporti
+271c96a6d5ba4adcadcb33035543974f	38.68530	16.22304	6	M.g. Logistics Services
+27682659daa24ed688570e2277090380	38.18167	15.55569	9	Armaleo Salvatore
+281760edf352455b9861791322783b10	38.35177	16.07817	9	Autotrasporti Condomitti Sas
+28235a49d06d48b2bfe85370a9c6657d	38.13026	15.21112	9	Autotrasporti La Perla Mediterranea S.r.l.s
+285191fc7c1347e4a9cd46bab45d564b	39.08725	17.10288	5	L.sc Srls Lavaggio Camion e Cisterne
+287cf7d35d424c1fbcd56dd842c618d9	38.58744	16.21967	5	Car Trasporti
+28def826ce3144c28a5f7e4209b6fed2	37.51553	15.04723	9	Giurato Trasporti
+290f6345911e4e72aea85c1fe24418be	38.84840	16.65987	5	Italian Shipping Group Srl
+294e21343bb847e39d9bd19d9cbf2081	37.09084	15.27669	6	Cargo Europe Department
+299bf258539240e0b6e51cab5119ce43	39.80858	15.80390	12	Comail Srl
+2a61325ce3f44097a99da32c748235be	38.96852	16.28274	5	Europostelameziaterme
+2a9cf1d7db564088aad23e277a451dbb	37.07576	15.28566	4	Tecnokimes
+2b341b1aa25e458496b1beae22c426da	38.48397	15.97655	12	La Magnolia 2015 Srl
+2b64e12ae246448eaadf9b24bd9b53b1	38.96379	16.32617	5	Lamezia Poste
+2b6970f5626e4303a9d6cf4bd43772a6	38.87362	16.23589	5	Zona Industriale Ex Sir Lamezia Terme
+2ba4c7b3110a4048a99e034b232f45e4	39.30961	16.24434	12	Discarica Autorizzata Con Mosaico Epoca Romana
+2bc1739d4a234db1a2ad80409aefff31	38.42259	15.89376	9	Cancedda Trasporti Di Cancedda Andrea
+2c972f4600fa4618b191e2d23b496dc8	39.98954	18.06799	4	Mistral S.r.l.
+2d01bf88bebc406d8e705ac3332c81a8	39.64807	16.55023	6	Soluzioni Logistiche Di Ginese Giuseppe S.a.s.
+2d90bb1f70a94cb8b596e48d1cd6a8a5	38.13346	15.16623	9	Consorzio Autotrasportatori Del Tirreno
+2e085bdb21d44c6da7d865452bff6f0b	37.47062	15.07159	9	Dromo Srl
+2e9f4ddc6ff645139ae269ce45fa2a3d	39.96441	18.10544	8	S.e.c. Sabbiatura Ecologica
+2ef94516ba834f008793bb15da4ba47e	39.93773	18.11679	8	Verniciatura A Polvere De Filippis
+2f2e2fe4d34845fa8f986544852a8021	38.15689	15.20962	12	Magazzino - San Francesco Srl
+2fdca285630a49809f239a0df7a65d56	38.17769	15.53899	5	Posta Privata Nazionale Di Bts
+3026ca337009452dbba802a918ed68c3	39.33374	16.24139	9	"impresa Carmine Porco & C." Snc
+30f9489557a34bcfad17b817180bbff7	38.35454	16.08274	12	Ex Mercato Coperto
+3110ea275dd14ffb94fe51879a70ea8e	37.79553	15.19068	12	Patanè Group
+3133bc72e1054759a42df36c3fd915ff	37.07296	15.28283	9	Europe 2000 S.a.s. Di Francesco Macaluso & C.
+32eac1bf06c547c3af3e3a947159c46a	38.71003	16.11678	9	Giuseppe Russo
+32fd8d7c4cea40319c5273536d732eff	38.20535	15.24832	9	Logistica Cannistra' Srl
+334517be40e14ef297fe96d1631ecc65	37.71908	15.19093	9	Ssg Trasporti Di Sorbello Massimiliano & C.
+33832887cc594cf5ac541d128336c6cd	38.15002	15.50520	12	Aviogas Sicilia Srl
+33fd8909749349d7910adbedb6996cd5	37.24556	15.22315	5	Mail Services - Centro Spedizioni
+363f42095b9e47bf83c1421d383ce3b0	39.46419	16.20269	9	Guido Carlo Trasporti
+364bf553b4e54e52820e043e73a15e90	38.89528	16.59120	12	Magazzino Arredomobil
+365209b0de5c4639877ca5a58a0155f8	38.67909	16.52910	8	Edilvono
+3657d0bb62c0495990cae32fa0fa4c61	36.88476	15.07729	5	Centro Spedizioni
+36d71c65cf2748c28ab49b1ffca1797e	39.30831	16.23008	5	Poste Centrali Payment and Shipment
+36db18d11e4d43f5b51d4411c0581ef1	39.38303	16.22551	9	Fratelli Aceto Srl Autotrasporti
+37427666510d46cf9ec6c661f6165f91	38.82474	16.62136	4	Tuai
+3781efcc93174330a26451d1287f1c55	37.49503	15.09013	12	Centro Acciai Inox S.r.l.
+3781f4c4dcb84fff827fea4ac2419848	37.51585	15.00764	12	Vai Sebastiano Caterina
+37f95b8fded44157bb32f191e5214981	37.92465	16.04052	3	Fontana Marmi
+3854b8bd19014515912f13c66449888e	37.53644	15.09341	9	San Nicola Autotrasporti
+3888b5af64474caba63a73da378c1c4a	39.02567	16.74893	3	EureKa srl
+3956427a26da466496fdd404477fa7b3	38.41796	16.06883	5	Pasqualone S.R.L.
+3997e19615e940cf9cac942c12091856	38.36084	16.01361	9	Alessi Multiservice Di Alessi Salvatore
+3a6cd69505be4e2487fd6dbb4de733cf	38.11975	15.65202	6	Marasco Giovanni
+3b56bec16c014917a411f599eff0c427	38.66561	15.88566	12	Giemme Srl - Bartendermania
+3bc9b530b8be492da3389e9f9e923203	38.23098	15.64269	9	Md Service Srl
+3c8318110ea14bafad75504633eab703	39.68215	16.51105	5	Piazzale Dlh Petroli
+3ca389caaa294e498b8ce1c899c3f9ac	39.85831	18.30250	9	D'anna Stefano Autotrasporti E Servizio Gru
+3cc1c342cada4c46ae61efd3846187b6	38.89461	16.60462	6	Spedito&consegnato
+3d2b17d82c534c228d035a6ae936cd02	38.18527	15.54773	5	Posta Privata Nazionale di BTS
+3d353690e3a943b9a1269acdbe274db9	38.82648	16.31537	4	Serratore-group
+3dc1125a418a42468df91f5701e7f19d	37.10154	15.12330	9	Sarnataro Sebastiano
+3eb57fb6801b47d0bf5f8c7efb7c6d4b	38.18679	15.55918	9	Azienda Trasporti Di Messina
+3ef22e014f0e4c9fbbccdb92bb3576dc	38.12060	15.64925	5	Vigamar
+3f501a3f49c4450f9d30219ca3130a35	37.08274	15.29383	9	Gold Servizi - Gestione E Organizzazione Liquidazioni Danni S.r.l.
+3f55c9f8902841ac9bb3a438ca0848ba	38.01792	15.64130	9	Autotrasporti Principato
+40094c46be094098aaaf5c3cd2955ae4	37.79506	15.21204	9	Pafumi Tour Srl
+4092e459f25b4b5191c1fb628d8ceb0d	37.44473	15.05968	9	Stranotir Srl
+414b35387b0d4de8b499aefb1d36e5bf	37.59029	15.07488	9	Ilardo Trasporti Scarrabili
+41b54e2e2ab14d4f99f242da7488284a	39.26267	16.69201	9	Gls Point San Giovanni In Fiore
+41bae044156744adac88b84cb69fae08	38.17624	15.24941	9	Cattafi Transervice Di Cattafi Domenico
+41ca173149b94c38bb0c9afa3acb255d	38.43291	15.89353	12	Terrecalabre Dep Acqua Sabatino
+429123ac09654b89bf943ecd058eddfc	39.70944	16.28830	5	LOGISTICA CANDREVA Trasporti e Distribuzione
+42b05f051f1e4ccbbbedeaeada4ee65c	37.46033	15.06597	5	Cosentino Trasporti
+42d03eae13d44a27b1c62d65e4a0b8d1	38.35368	16.07539	5	Autotrasporti Vincenzo Iamundo
+42d904e17541488db82531cee743d984	37.85579	15.29133	5	Sicilia Poste Taormina
+432a2502f82e4c49bd84c5f439a63a6c	37.97705	15.66218	4	Gas Natural Distribuzione Italia Societa' Per Azioni In Forma Abbrevia
+43a4a33cc6eb46e5b9225be51ed3580d	39.38077	16.22077	4	Maja Distribuzione Di Luca Arturi
+43d3f246f1544c109caeafcfccb4696a	38.67142	16.08669	9	Gbv Srl
+443abe3a72624b70bf9864d86aa7bdda	38.18493	15.54116	5	Smaltimento Uffici, Capannoni, Cantine, Appartamenti Di Vento Francesco
+45717d7598c34b8788178e8554b8a31a	37.61661	15.15650	12	Lp Distribuzione S.a.s Di Lena Antonino & Co.
+45aa8be678a444efaa085ab7699a50c0	39.95382	18.08281	5	2M Trasporti
+467a9d4d16394217b1360462d6ba5652	38.41423	16.45066	9	Fulcox
+469cc2eb0e724a5b9e3ec56a518ad09b	39.42389	16.01245	9	Di Ponzio Trasporti E Traslochi Cosenza
+46d2fbcaffe84d2ea5e02bced27744fa	37.08094	15.27642	12	Dolce Distribuzione, Ingrosso Distribuzione Semilavorati Per Pasticcerie, Gelaterie E Pizzerie.
+46d46536d41b4f0d93337fe1b9387796	39.94384	18.08968	4	Kkerly Group Srl
+475d63adcef44e2490bac0cf51c49af9	38.48397	15.97655	9	Leader Trasporti S.r.l.
+4795b57fd1384f85b537cc3e1ae16ec7	39.78522	16.31835	12	Magna Graecia Food
+480897450db04fe4b01ca0d6ee04d9ed	37.49503	15.09013	12	Wyeth Lederle Srl Non Penicillinico
+49b044dac91a4ba59f48686d28da28a0	37.47613	15.04836	9	Pirronitto Pietro Antonio
+49ea46fb1bc84a199e7617756dbe826a	37.58101	15.12574	12	Salvia Farmaceutici
+4a063ceea63f42afa7db618afe8b53d8	37.57485	15.09614	5	Grasso Trasporti E Logistica
+4ad99eccd7e94b9badd56438c3dda7bc	37.47064	15.07297	5	Etnaparking srl
+4b75109edb8240bf92cd91d171845ae1	38.19678	15.55681	5	Ideal Enterprises
+4ba74ff56d1d4b3f8951681591ec6d37	37.44765	15.06509	5	Company Truck and Service
+4bbdccd36b68483e93a98f30cc9c2325	38.15374	15.53511	5	Autotrasporti Altieri
+4ca4d279fd8d4565a62af768b62552bf	38.86158	16.55781	9	Trasporti Notaro Srl
+4cf52e2fad6744f49117090d565d897f	39.95195	18.07550	5	Trasporti Nazionali Casto Srl
+4e2b74b8d8634596b1dc53b7ea567860	38.94538	16.50818	5	Corriere Espresso Spedizioni E Logistica
+4e4ad6ca668b4463bbe287c52d57794e	39.40473	16.24784	5	Ifg SRL
+4ec4d2e358dc4615af27ae13dfdfef7a	39.96135	18.09174	5	Piccolo Pony Express
+4ecc56d03b5645de8c2efd9576eeb477	37.50078	15.07934	5	Zuccaro Trasporti
+4ed1f491147945a19c2784b998c43a84	39.28694	16.24624	12	Borrelli Sale Puro Di Miniera
+4ed443d1e56447b4b70f8c0504edd4c0	38.01721	15.63751	5	Gold Transport Unipersonale Srl
+510d54e7a0924432a11a82a2a4ba83fc	38.33626	16.30911	5	Alessandro Trasporti
+51b8f44aa339481b8bc832b3cd011494	37.49503	15.09013	9	Trasporti Eccezionali Campanella Autotrasporti
+527c383de73e45d692b91116f974efbb	37.23195	15.22076	5	Tutto Spedizioni
+52b9d01df1ed4d3c8c5fd195656d8b12	39.35575	16.03840	5	Gls Parcel Shop Paola
+52f70fbb0dfc42c8aa6fdbb9c41f8213	39.38077	16.22077	9	Ruffolo Group
+53032505458d491397e736a0f2810833	38.82651	16.60304	4	L'energia Dalle Api
+530f2f007e9b453f863116784390bbd2	37.48966	15.07885	5	Ts Logistic Società Cooperativa
+5368bcaeab064c11b423594f971111d3	39.29880	16.34197	12	Cf Distribuzione
+5383a25a9432461bb8751bc914fd8817	38.13299	15.14619	5	Consorzio Autotrasportatori del Tirreno
+53e67be6f66c40c8b42a06b8b621137e	39.98297	18.25316	12	Grasso Collezione Privata
+545e35672c054a0d9f2d886abdbe3dd4	37.61826	15.07191	12	Sidef S.r.l.
+553955f87efd42b6b87c571f976348b0	39.33235	16.24570	5	Gruppo Carbone
+55f0a6db36434c59b51c421f51d4bbd3	37.52622	15.09338	12	Se.Co.Ri. Srl
+56025fc36d7f47b28d511cd6eef6ec7e	38.66886	16.54749	6	Procopio Rosanna
+56160e68d8d54e4da74cffcd9bc161fe	37.50599	15.05248	12	Sh Club Catania Sede
+56188147f91d4275947b1bf1af6fe3d5	36.86606	15.12053	9	Nuova Europe Sas Di Antonino Macaluso & C.
+565ee4412d0e49a3ade95b04be98ed02	37.45296	15.03886	12	M8 Nicolosi Trasporti
+56eead6a2d2b4007914a9d85bc88e063	37.50198	15.07020	9	Strazzulla Agatino
+572019271548443bb8f53f07a522ebfd	38.33770	16.30563	5	Sergio Mittica Trasporti
+576593edff464126af06c200eec59889	37.44457	15.04735	5	Società degli Interporti Siciliani
+57bd8c1325d646758faf71de71d59a06	37.51307	15.07560	5	Cargo Europe Department
+583a39cf8df543868ef3684d28a4f3d7	38.83443	16.60874	4	Calabro Gas Di Colletta Pietro & C. S.n.c.
+58a70ff0ece545a795898d046d69753c	36.91150	15.12982	4	Consorzio Di Irrigazione "gallina - Petrara - Sanghitello"
+5935e42ae0a144fe8caaf37e98f928bd	36.91638	15.13776	12	Acquedotto Avola
+596ab61449844913af55f3d7e0ee1e42	37.51512	15.00650	12	Trasporti Gianni Luvarà S.r.l
+598477dd41ad45c983ccd979f45c985d	38.84968	16.64746	12	A Z Spa Deposito Congelato
+5a29e414d6774c9d9dabd7e18a169aee	39.07327	17.11140	9	Consorzio 2001 Trasporto Persone E Cose
+5a39928b4b314ec8a51e2c1bdce10e44	37.71746	15.17911	5	Posta Service E Spedizioni
+5a3fff800df742bb809b3f32c7069e5b	38.47455	15.93791	6	Sabatino Trasporti & Logistica di Sabatino Salvatore & Figli S.R.L.
+5a9008310f9f4aa8863f898c46748839	37.73563	15.19861	12	Secom Sicilia S.r.l.s.
+5bbc77d984504a43a6b6142ef6b898a1	38.14531	15.21013	9	Isgro' Santo Autotrasporti
+5bdcce11f80542caaeb1dde18d802442	37.50130	15.09313	6	Spedizioni Doganali Di Michele Diolosa' & C. S.a.s.
+5bef094de10f4ed0bda52e70c93d17a7	38.94005	16.20932	5	T.E.C | Trasporti Espresso Calabria Srl
+5c5ee31f3dbe433995eac2bd1c5233ff	37.43031	15.05054	5	Zuccaro Trasporti
+5c6c544c159e4fddbb62ff45ee321337	39.96245	16.06608	5	San Benedetto Viggianello
+5d09341eb6be470ab5a788a975bac6e8	37.57454	15.02606	5	Trasporti Etnei Soc. Coop.
+5ddcd8a95fea47dea6cc58d8314d6a78	39.00450	16.12759	12	Propet Ingrosso Pet Product
+5e79a95a2d4840a48068a5cdd1822523	38.30715	15.88147	9	Piramide Di Paolo Siclari E C. Sas
+5ecc4191fb2c4745ab27d32197145775	37.59987	15.16688	12	Alfea Deposito
+5ef69f45a9f449d494686814c3be1c37	37.46323	15.04645	5	Cosentino Trasporti
+5fa70630f6a2444b93536fee238b0a36	37.42511	15.05256	5	Nicolosi Trasporti Catania c/Lidl Italia
+60ed1edf645e4b33b8ca39dd58c9bca9	37.23102	15.22061	5	Lift Cargo Transport S.r.l.
+61310cc617c34cb5807d233f7f45d2ac	39.63370	16.57423	12	Ditta Abastante
+61cd97c28a794f0caff753a83c552a3b	39.11249	17.10378	5	D'Alfonso Trasporti
+6225b3702ac94ac18adf62cd5272b051	38.89009	16.68873	9	Autotrasporti Toto Srl
+62a5ede231e344118ab3380b11f725eb	37.49503	15.09013	4	H.network Srl
+630e7baee069459c93805e3e78e7e08b	37.58986	15.04722	5	Ecology Transport srl
+63a25755fdbf4cb2bb53ad7f884202e2	38.97000	16.32093	6	Assitur Srl
+63aa36d0e2ee49a29a7863298ce7ef57	37.45096	15.03714	5	Chiavetta Containers & Trailers
+63ad92115f114ebda5f59d016629cc3c	37.49503	15.09013	5	Amazon Dsi2
+63bd670406fe43b78a857d8fbf8be8ab	36.71652	15.08950	6	Cugno Giuseppina
+64d5663dba4a476987de40ff961a9a3f	38.41989	15.89559	12	Scarico Merci Ipercoop Porto Degli Ulivi
+65162626bc95436282f223e4335713ed	38.23930	16.25863	5	Autotrasporti Careri Antonio
+655f2a3fa72140e199c2a6de6252eb66	38.88303	16.54349	5	Big Services Srl
+660bcea4e3e14d4ba3078c4e0e8f3cbf	38.18504	15.66777	9	Lm Trasporti Srls
+6660012c987149ae93ec5e89dd7cd6c3	38.65761	16.54697	6	Gls Parcel Shop Davoli
+66658f3433824b3794964ed0db055912	39.12118	17.09933	6	Tss Trasporti S.r.l. Unipersonale
+6691f2083b2a4ac1bee918a93413022b	39.07619	17.12540	9	A F Servizi Societa Cooperativa Scrl
+6761df861a424b32a1e3a08a61f5a934	38.89583	16.53388	5	STEF Italia
+6764341fc20d4f7db7782372cd6acbe8	37.51434	15.10225	5	Express Point
+676633fb536442cdae039509c153b057	39.97691	18.09404	4	Gel&gi Distribuzione Srl
+68044f831e724b0a8256c42e006b2101	38.19483	15.25984	9	Traslochi De Luca Marco
+6846002994554996ac9783afab756981	38.17328	15.75914	3	Panges Prefabbricati S.r.l.
+684fd16b6ec94d60b10c52e42c673d15	37.51286	15.09851	5	Effemme Trasporti SRL
+68bd49e0214542e1a2600fe79db02294	38.21364	15.35942	8	La Fauci Cotto Siciliano
+68e74c995e6441e9be3756548bdf2572	38.11163	15.64953	9	Condello Demetrio
+68ece0e40e9b4d5da2d4351169792af1	37.22703	15.21959	6	Caramagno Augusto
+698c0fc28a9c4400a2c63e7e645c3d3c	38.17634	15.55082	12	Import Slr
+699d179eb5984340bcd278cecc6faf2d	37.22971	15.22039	4	One Big 24h
+6a11c7d388234f6396608b00f09a1a79	39.63453	16.22723	12	A.n.a.s.azienda Nazionale Autonome Delle Strade Anas
+6bb596555b48474f9bb12f35fbc0862e	38.33325	15.87227	5	Team Ligato
+6d2e48093eed4df4bd90e7f9e229e20b	39.62127	19.90359	5	Σολαρι
+6d407b54692a43359b6d317fa5538b52	37.51128	15.07337	5	Catania Poste Di Lorena Giuffrida
+6d5e4d493f3244849769a70980e62b0c	39.83499	16.26276	9	Camodeca Giuseppe
+7072256218ca40ef90f39e6cd25aebb3	38.89648	16.59049	6	Fratelli Ranieri Traslochi E Trasporti
+7085575144484bd8be280eeb8a2476b5	38.16662	15.49934	5	Italservice Group S.r.l.s
+70d4311bc0ed4f3199982b309b56398a	37.04180	15.27384	9	Fermata Bus Isola
+711875cccf4d4ec09f15b6c63a7ac283	38.81966	16.61006	5	Sm Trasporti Sas Di Spatafora Ferdinando & C
+71703288785d4135bd81118be813b0b5	37.60765	15.12360	9	Maurizio V.
+71ea19e1c8e64cdc9c87dda63e712e43	39.29205	16.24871	4	Effemme Distribuzione
+71fb329b912849a88fbb716f2d3ec8a7	37.23177	15.22027	4	Self H24 Miami
+73170100ba174cfda5ecc94642c64bed	37.71807	15.19032	4	Wmc S.r.l.
+7354a089b6f64b658118504cd213de40	37.23113	15.21810	5	Capitano S. Romeo E C. Ferreri
+73608c722cc54b4c95dc0253df7b2930	38.68009	16.52416	12	Madricart Di Serafino Garrettino
+738ec238aa43496798cfe8eceedeac2c	37.51298	15.09435	5	Sgombro Tutto Gratis
+73920d64444f4841ac58f993b484e761	38.87210	16.24594	5	Stil.Tra.Com. S.R.L.
+739949742fac47eca93042c6005d0175	39.97292	18.12252	8	Sercolor Srl
+73ce1333136b4d2997e9b5469faee1d8	37.43750	15.03680	5	D.n. Logistica Srl
+750d6dcb9e374e41be5d1e329316b143	38.19663	15.26172	5	T.v.s. Trasporti Vetture Sicilia
+75358dab7a114d728faf585e8647944a	37.51542	15.08208	5	Sicula Trasporti Srl
+7549dee31596491a926e3bc548d2a179	38.95500	16.64085	5	Corriere Italia Estero
+75dcb06b0f23404dbf41258f755f0df3	38.15934	15.21317	12	Supermercati Standa Srl
+7603b6bfc6d34ca68eb3fe815ea84055	39.62977	15.84637	6	Gls Belvedere Marittimo
+77146355e2a24cc68fbb102787738372	37.50455	15.08771	12	Stow Your Bags
+772146d85281474d8769659ea9ffe62c	37.52247	15.08656	4	Eli.mar Srl
+78094328a0b54d6ea9c5d0eb580b71b1	39.84867	15.79511	9	Autotrasporti Sarro Bruno
+78a3a15ae30347fa839d20f24052e0ae	39.06857	17.13003	9	Fantasia Francesco
+7911f827f82442e794a71c16f8ae80bd	38.14196	15.17445	5	Group Service
+799b1f7fb9d64d3fa7d96d90f5b4cd1c	38.14988	15.53175	12	Socevi Srl
+7a6ba1591f984581ad6003e41b35108c	38.25757	15.61007	9	Autotrasporti Currò Salvatore
+7b4fa77c4e3743868611bf5061089db0	37.55223	15.09530	9	Nettuno Logistic Srl
+7baa5731d02d427780242d9d3647949f	37.52300	15.08090	5	Spedix Catania
+7c397a9707094f17822a806ed60f71db	37.84532	15.13573	9	Barone F.lli Fu Giuseppe S.r.l.
+7d7df95fc7ef403185943ab6d3ca7b12	39.30631	16.24494	5	Flash Agency SRL
+7db9dd7f3f6c4d3788d27775758524a4	37.66551	15.13371	12	Mat Srl
+7dfaad2863b44443bd6b329d6d3c7a7a	37.08488	15.28325	6	Corriere Espresso Di G. Leone
+7e1b425e4bcb48c8833531b3f9ea43a3	39.91259	15.76644	12	Vivilo Srls
+7e916aa2c3024b4bbe1163d564f71b69	37.47569	15.04760	12	Ingrosso Cartoleria Grillo
+7fb2cffc329b4b238a476fd02369fb20	37.62316	15.01400	8	P.M. Stone
+81f8b5c9ac0b4feea109f38ce5814f9f	38.86173	16.55701	5	Cedi Az Spa
+8207edc76e1e49b095b09794acc97c73	38.86890	16.60798	5	Mondo Spedizioni
+8223c3d1378e4c84bf880c4e900ecf0e	38.19463	15.55617	12	Sa T
+82a08686098c42f8b84dab4aab2ffc9b	36.88697	15.07272	5	Tallini Spedizioni
+833973ecfe784472bd08fb3ff1330cea	38.40834	15.95733	5	Piazzale Mazzaferro
+83a6a329676a433d927ae4b44fabc67e	37.51368	15.03300	5	Cargo Europe Department
+83a89d5181d8472997e5477eb4a3e811	38.24339	15.45118	12	Giacoppo
+83b585f125a84d73b0d8a4e4d784260c	38.22821	15.42566	8	Agrobiosystem S.c. A.r.l.
+83bfac3577bc492c9ba6def78d1dd05f	37.61039	15.01678	9	T.l.t. Trasporti Logistica Tomasello
+846764f9d9c146908433a7e3d522e98f	38.41736	15.89476	12	Planet Food & Beverage Srld
+8551e3236fb14d73a9aa9c4c3b5282dc	37.79278	15.20588	5	Spedizioni Espresse
+85ece4f9ad59435aab2c660706a15f38	38.35174	16.01216	12	Servizio Monouso Da Corica
+85f1f05d42a24bfc9976c14dea14e272	38.04847	15.46813	5	Sur.gel.p. Srl
+85f8f9bacc7b499889f12570624598b3	37.53136	15.03328	12	A. Erre. Commerce Srls
+85faac390831452ca86491cf02552007	39.97994	18.11629	8	Sercolor Srl
+8621debf163344ae887ff2e3240fa87d	39.74705	15.83757	9	Basuino
+87145eb8c7c44e0aa490a888b3a00d8e	38.91600	16.58623	5	Corriere Spedizioni e Logistica
+892d19ae76ae4202912a3275cb66a06c	38.48371	15.97703	5	Mondo Parquets Group srl
+898d284f2fbe42c5bf6a25e385352975	39.43750	19.97512	3	Tzilios
+89a57d84791d4b48a5a4bce1e9b3d011	37.59700	15.11888	12	Leofrutta Di Di Bella A. & S. Snc
+8a6a27fcbff344a1be0c5ed54d391685	39.36286	16.24428	5	Leone Trasporti
+8ab224ae4e4640719aaa13d9739f0856	37.44621	15.01492	12	Ingrosso Cartoleria Grillo
+8bb11aa0406349b0ab3f0c17678805c2	39.61544	19.91307	5	ΕΛΤΑ Courier Κέρκυρας
+8bdc552579ff435c92a133c4d99e4404	37.49780	15.08609	9	Luvara' Trasporti
+8cd2069a716f4eb4a7dec955a703ac0c	37.09398	15.21191	8	Martino Vernici Sud Srl
+8d0d311976794db6a2afe0cc2ff45641	37.68676	15.13415	5	Eurotrasporti SRL
+8d4be7e2c7e5474298a97e3b8283756b	37.60977	15.02088	5	Barbagallo trasporti
+8dc4d2b92029413eba1024bcfd511be4	39.59555	16.19571	5	Gam S.p.A. zona industriale del Fullone. San Marco Argentano "Cosenza"
+8e0c6b63e71e469497993ceecb48593e	38.18032	15.42372	9	Trasporti Due C
+8e35cc45df9540edafaf1e7199be34bf	38.16648	15.19475	5	Bellinvia Giovanni Autotrasporti
+8e369f0f571e4caabe889a4f302964ab	38.73747	16.16496	12	Grfd Pizzo Calabro
+8ed67f05940549568dbc6bfc057740ba	39.78651	19.78485	3	SIDIROstahl
+8f6543d040ad4048bff9683a87b92c4b	39.97769	18.09201	6	Giuseppe Autotrasporti Srl
+8f71c311cafd4e5cbdb585204484021c	38.40884	15.95772	9	Crea Trasporti & Movimento Terra
+90470ebcab934d70b5d00450312a75d0	38.10640	15.64623	5	Vector Express Srls
+9166b613c5204fcbbee518960706c47c	39.59907	16.20172	9	Sacom Srl A Socio Unico - Sede San Marco Argentano (cs)
+9167f605793d4542bafb75d32c440a48	39.97789	18.11958	12	Altasfera
+91ae3036c1644cb8a66b29033e5da00b	37.54409	15.05421	9	Moving Service S.r.l.
+924e3b70713c4351ba036e212135df58	37.44109	15.03671	5	ADR Trasporti SRL
+927a112e066c4525bf143be4b8b74bd6	37.52773	15.08893	9	Seatec Srl
+929550f1d3444e848a69ccaa84675ccf	38.32193	16.39217	5	Vallelonga Trasporti srl
+931f2ba9ba0f4f779004526c4b07900f	37.49717	15.09031	9	Vi&gi Stivala Autotrasporti
+936366242ad745e7ae9d385fce701448	38.16986	15.66247	9	M.i.p.a. Traslochi
+936e471fdb604a2dae0ab3b4508618a9	38.13882	15.16157	9	Autotrasporti Imbesi Di Imbesi Roberto
+93c0708c04464439a7fd53b0c1b04937	37.52739	15.10387	9	Autotrasporti La Spina
+93cc98c364ec49dea54053cc358a896c	39.07415	17.12772	5	Service Express Crotone
+940593bcf5d64bcd94c039cf060e0702	39.43749	16.24326	5	Costabile Logistica S.r.l.
+940c2d55292144c88c9ac71894efa5a5	39.90305	15.78012	4	Di.p.ar. Dolciaria S.n.c.
+95e61a91d681481d8d6aa94b657c4e73	38.96209	16.28538	5	Spedizioni Speedy Transport
+95fd2df171314dddb80fd3d71ae53001	39.87271	16.53733	5	Fast Point Trebisacce
+961ac2e772b9408bb94a6ce749be2bee	38.57242	16.32591	4	Carbon Sud S.r.l.
+96790731fcc24fc59937fa81c1e2f8ed	39.62645	19.90513	5	ACS Courier
+968f3d5b8c554e6cad80bcd154cbe356	38.88904	16.55836	12	Amelio Antonio Srl Edilizia
+96c4e786e94a4e53ac458a5cd6117cdd	37.44473	15.05968	12	Rf Oleoservice S.r.l.s.
+983cb377b5514a6293b92cd748caf588	38.33472	16.30455	5	Trasporti Spedizioni E Traslochi Sergio Mittica
+9859d6c9a62546d69329aefa51e17447	38.19754	15.52328	5	Vento Francesco - Smaltimento Mobili Capannoni Solai Cantine
+988fe377f8434e6cac0b82b7e0456904	38.17259	15.54326	9	Romeo Saverio
+98a124b1d3a24d84b249661c6a493cb9	38.14867	15.21983	9	Consorzio Conservice
+98faced2fd9842c78b277a95df2dd99f	37.61507	15.07774	9	Salafia Concetto
+9a2523a5d6a842d7b8775bb0aaf60db3	37.45878	15.04675	5	FERCAM Catania
+9a3ff2f5667a410aa2b64b9d127ce5ec	39.72993	15.82623	9	Adduci Trasporti
+9a6b2b842d634e51873941927b4e27f1	39.17463	17.09997	5	Big Services Srl
+9aa6af0ace6d4c1f8e2387674d84f943	38.32265	16.30174	6	Roberto Parrelli Trasporti
+9b153ece9c8645e8a1c78a59937ce7a0	37.63002	15.10637	9	Special Trasporti Srl
+9b1bdf820db24c50ad34d9920229d868	37.52060	15.09040	6	De Meo Sonia
+9b46d1185b6249129cae8f2d8ca62a6c	37.51125	15.02974	12	Snam Rete Gas Spa - Misterbianco - Dmcata03
+9bb4c041f2274b06bdd033ba17972f27	38.08294	15.63624	12	Airox
+9c9d21f60d924c79a25608be42de8f6b	37.51295	15.01527	12	Newbee 蜜蜂公司 Ingrosso Ciabatte & Pantofole
+9cb6fd146b9b49e2aac3ab808d3fea46	38.67187	16.10290	4	Gpl Service (gas Uso Domestico)
+9d1a90b0dfa9435893ebcdbced904be1	39.88257	18.28319	8	Marmi Col. Mar.
+9db1c0de9ed7441987fd2f655c2f12f9	37.15544	15.16578	9	Ekotrans Srl
+9df37fb42fcb4dc9b6af4c0a3fc1e3ac	39.98803	18.25620	5	Raw Express Sas
+9e0fcf6cd2264db3a077aa450459ed1b	39.48405	16.97301	4	Smag Gas
+9e456183116448acbb79de79d975327a	38.41982	15.90217	4	C. B. Gas
+9e56328817764bd7ac807837ae1ff484	38.65270	16.37159	5	Colangelo Trasporti
+9ebffc3fb81246569c378f8c30a4a941	39.99060	15.70786	9	Palombo Luigi
+9f1611a21911403586ab540b86b536ab	37.06544	15.28704	5	Gsh - Property Management & Corporate Housing
+9f5e76be4cec44a58ef17c489edb0e5c	39.18343	16.28777	5	Patate Sila - di Sergio Vizza e figli
+9fdf2c4f7f59417aaca737e85641c95a	38.13592	15.17277	9	Crifo' Trasporti S.r.l.
+a00effa255ad4439bad87f602e4d9382	37.58128	15.03901	5	Ecology Transport Srl
+a03fcc1be9a146cf92ff16f3933f46dd	38.91104	16.41613	5	GALLO Autotrasporti S.r.l.
+a05586b079114d209966786a2dfe220a	38.49554	15.92112	5	Con.Trans. & Services
+a0a43d8e4fbf4f0fad7b1ee1b9f1301e	37.22735	15.22370	6	Mastroviti Luigi & Nicola (s.r.l.)
+a0aba6266c0e4872a5b7d510ccdff4df	38.95626	16.28409	9	Vescio Trasporti S.r.l.
+a0fc28a576154744a1907f71a85a0b27	37.72965	15.19364	5	Tina Spedizioni Di Elena Cardillo
+a1349fc7fdc64bdab2df2c2015bed4ed	39.97277	18.20441	5	D&c Log - Servizi Logistici
+a1a231814c69438a81c9609a3ed8d61f	39.49784	16.38507	9	Palopoli Giuseppe
+a1d05f8f42c9437e8a1bbedd77d5f5bb	37.60407	15.13751	4	Salvatore Costano
+a241d5d8e24d43cc9a5791692ba92535	37.56065	15.06944	5	New Service Td
+a4329c6d65b64ab2ae4128031c715bf5	39.66107	16.30759	5	Logistics & Shipping
+a4b97200719748a2b366e2207e0450db	37.51859	15.08730	4	Acm Group Srl.s.
+a4e542e5f2b0414aa4117c203593aace	37.50884	15.09861	5	Etna Trasporti
+a56ba56782834cf9ba2ea2a166d56534	38.44109	16.10057	9	Movitrans 2001 S.n.c.
+a6c8fd2ff2b343b8996be8e69c54b988	39.54961	16.34545	4	Giannice Santino
+a7e5fc815f694beca592cf6d4d6422a0	38.92435	16.55888	9	Dr Trasporti Di Domenico Russo
+a7ff9f4969f349278788b4de456f64f5	38.18844	15.55474	9	Lui Antonina
+a86c4690b7fc4ebea4abe771033d2ee5	39.36697	16.25165	5	Bartolini - Castrovillari
+a89253cfc22b4e3e8a044ead6afff00c	38.21990	15.24128	5	Paolo Laquidara Srl Sicily "Ship and Yacht" Services since 1898
+a91b89dcc4094d35a5711dc66823990b	37.71245	15.17580	5	AIG Trasporti
+a92fae3e7cb041c8b8af7b5ab2fbdc2a	37.09197	15.28179	8	Espurgo Spurghi Mauceri Di Urso Martina
+a94a97cb3bd5406f9e0627a507322434	37.83241	15.23910	5	Trasporti e Soccorso Stradale BUA
+aaa5fb5ca73948b397eaf67217096439	37.52268	15.11080	5	A.l.m Srl Catania
+ab08fe2df7e84c22b7dffc4487e81450	38.96924	16.31419	5	Kipoint Lamezia Terme
+ab6fcd109494496ca7625ade53fa0275	37.47044	15.07276	5	Lachi logistica
+abc20a58115d4e368762a711fc3caf5a	37.09634	15.20506	9	Gls Sr - Nuova Sede
+abcdfa05834d42f8babc61615740e3d0	37.51772	15.08776	4	Super Self 24 H
+abd5cf9f19e84882861ef67eb679cbe1	37.51003	15.06153	12	Anahita Srl
+ac57469fa2024306b7b1fab449b4180a	39.85277	18.18402	12	Damianodryfruit
+acfa5c9ae72745f18e627aefc7f3bda5	37.42710	15.03410	5	Logistica Sepe Group srl
+acff888542734c5c89c915532dd3208d	38.43053	15.89818	5	Posta & Delivery
+ad28f13aa2294cd1b47e28fbbf11bd75	36.71598	15.09479	4	Paolino Mario
+ad356c9e44db4aa38687cd350a4afa88	38.16979	15.27327	9	Capone Carmelo
+ade00207991248e090b1cf94af396e99	38.65749	16.54693	12	Edilandia Infissi In Pvc
+ae2ab4d686134ceb950c75b6dc259462	37.61722	15.16465	9	Balla P.
+ae388e98b1474a4dab0d72d644cc1cd7	37.85476	15.28895	6	Shipping E Packing Center Taormina
+ae6a2dd587a54a83888c9e05b3dd5b39	38.32196	16.40507	5	Roccella Ionica
+ae88ba148b204013b487d4d493ded9dd	39.37244	17.12635	5	Antares Spedizioni Internazionali
+aeea4299dc044ae4829787ee63117ae3	39.27574	16.68441	4	Design Neopan S.r.l.s - Produttore Di Lastre Termoisolante Stratificate E In Pietra Ricostruita
+af6780d80e004f9ebfda562e64190ca1	38.23002	15.63727	9	Trans-europa-km
+b02ef1bcfb5449c99645b671231bb369	38.14196	15.17445	9	G. S. Tir Trasporti S.r.l. - Trasporti Internazionali A Temperatura Controllata, Casa Di Spedizioni
+b0f857a63ec54339b35d50464ee4151d	38.38007	15.90143	8	Crucitti Group Calcestruzzi
+b10a2cf5fdad4b7cbab2bf4fd1bbf11f	37.44473	15.05968	9	Tim Service Srl
+b16e56ec435d40ebb57b68efc320e0fa	38.14351	15.20110	12	Autosoccorso Coppolino
+b1d5be509df442b9872433e20b10ed52	37.49050	15.07588	5	Crisafulli Express
+b259d41892bb452b90194422b92efbda	38.37221	15.96252	12	I Cavalieri Dell'igiene Di Vincenzo Arena
+b2756cc589b542f7b11f7da1f85536d1	37.24275	15.22011	5	Mail Services
+b325cd5310af4f658fa3cdc11df056d7	37.57136	15.10478	9	C.m.r. Logistica E Depositi
+b37fc6ce2de04d26ba98f4c228ad48f9	37.66317	15.16538	12	Ce.i.l. Attrezzature Autolavaggio Prodotti Pulizie
+b4590201bf33413b92eced9f56ed1883	37.24019	15.22046	4	Snack & Drink Time
+b5599910d2c44dbc97e94176106b5daf	37.22001	15.22016	12	Rg Imballaggi
+b5bec77c09ad46558068ca0b26458181	38.16602	15.53952	5	Freni Group
+b5eced06fb40463dba44e912e65735ef	38.13547	15.16900	12	Magross Food S.r.l.
+b670428606054d289fbb67d24fefc33d	38.10604	15.50665	9	Muscara' F. E C. S.n.c.
+b68b6d13cfb54194947aaf999b0255cf	38.91620	16.58379	9	Campana Antonio Paolo
+b7089da66c704f16b5641a302c92f0d9	36.73517	15.11730	12	Di Rosa Store - Food & Beverage
+b858fa51b79a418fa2ee855dd67a002c	37.51363	15.02583	4	Sifert Srl
+b8cbda079204488d9a28128a7452a2d5	38.16787	15.53393	12	Euroeditoriale Srl
+b8d916660c6b41968ef76a1bc55ee71c	38.58957	16.05542	12	Ingrosso E Dettaglio Bibite Di Angillieri Giuseppe
+b92f61c189dd437f88c034ec149cdfdf	37.61906	15.14727	12	Flli Toscano Snc
+b950d1edcb474ab78f7765de21f7c319	38.81891	16.61172	5	Kipoint Catanzaro
+ba26e556bd40486f9ac2abf4b9ebe38c	39.25818	16.69747	12	Grfd Via Montenero S. Giovanni In F.
+bb41f5e155fe4fc68c28663001048311	37.52653	15.03662	12	Garage Di Simone
+bb9ac42e4f2f4971b2599e9f47f3f6ba	37.59637	15.14491	9	Vasta Antonino
+bc4372491ec646c080318898a72fe5c7	38.19793	15.64566	9	Autotrasporti Giriolo
+bcc97395a40142479e034c531fa4adbf	38.18342	15.55792	4	Acque Cucinotta Placido Enoteca
+bd573649c85f4fd4bb888397c9b5f369	37.70387	15.15207	12	L1 Srl
+bd7bbc40a82d4490a872ac3ae1ba5eaa	39.95738	18.21201	12	Technical Fastner
+bd8edb35ac524254ace37b184e993183	37.23803	15.22151	4	Self One Big H24
+bdb75271ce9340398afaa250809a6571	38.11983	15.65335	5	Gs Spedizioni
+bdeddc1b5d9d447f87f3e0777bd6741b	37.49355	15.04310	12	Bgross - Brands For Family
+be32aac85ca54696bbca516b6d9b5ded	37.83396	15.24498	5	Mail Boxes Etc. Taormina ✈️ -centro Mbe 0807
+bf1691b4c71b4f798e5d6626a13991eb	38.92303	16.58226	12	Ingrossopreservativi.com
+bfaa4af2d753458bbcc67ed4987810a6	38.08804	15.63510	12	Lubripad Srls Unipersonale
+bfe801167c794946925ca592c395b656	37.52150	15.01414	9	S.i.tra.m. S.r.l.
+c066602f2c2b4617b4622d9c4450e193	37.50435	15.09614	6	Nigra Srl
+c07b3306f32c47e39dc80a5d27491e68	38.10948	15.67494	5	Cuzzola Trasporti
+c0c0f5d1fa3843f0954ce1c13ccd150d	37.51776	15.09600	12	Finocchiaro
+c0c70c290a594ca6a4338b0775683bd9	38.86158	16.55781	12	Erg Service
+c18977b6cc5843f9ab90a9851f363a13	36.89064	15.06312	5	Trasporto acqua Battaglia Santo
+c3076262757d4ed58ae4b3a842332d58	38.21759	15.23575	12	Aedularia S.r.l.s
+c34dbd7784274e2aa860966e7dd27fa3	38.28173	16.29915	12	Dieffe Spices
+c3cc9801122c44eb9498402817a464c6	38.14163	15.49921	4	Teoamabile S.r.l
+c44f7316ba1845258f592119c21f6f2e	38.21071	15.66176	9	Autotrasporti Repaci Santo Di Giuseppe Ed Alessandro Repaci Snc
+c45ffb4c7e0243ffa31b3b96c8cfc860	38.19062	15.25350	5	Autotrasporti F.lli Sacca
+c4ba246e357147159fd2466efc43b748	38.04847	15.46813	6	Maganza Trasporti Di Maganza Luigi
+c4d17255bd0e49cd8c124cab2856f18e	38.62474	15.90575	9	Liscio Autotrasporti
+c570d9f1220b46c182bde71d56790b83	38.38878	16.52821	12	Magazzino Agricolo Di Capone Nicola
+c5c537cfc9144a059773c3ee0eaad26e	37.50989	15.05053	12	Gruppo Amara Ingrosso
+c5c605173fa248cd8e55d7bca7741c8d	38.14951	15.51986	9	Autotrasporti Cannata Domenico
+c63c4fa48d074be29c3280e7c82eb30f	38.48885	15.97461	4	24 Ore
+c64e4293778743d789261ac18e0490d6	38.95349	16.28217	9	S.i.a.m. S.a.s. Di Maione Ernesto & C.
+c6862045998f4c26817d9ff0f0b9a187	38.68658	16.22395	5	G Group Autotrasporti
+c698ef569bcc4bc8b624ac59d6fd7d49	38.40807	15.96500	9	Anile Srl
+c844230e532a47dda24e88be295dc538	39.05954	16.45580	5	Mazzei Trasporti E Spedizioni Nazionali
+c961fc9ae01e47d4b641f13047cb1489	39.30981	17.02585	9	Lamanna Transport Snc
+c97157e631a24b039e7499c95011bd9e	37.91716	15.05326	12	Discarica Malvagna
+c9766e1199f34ca0bd8da8b92f9e6a1b	37.71919	15.19120	12	Ste.va. S.r.l.s.
+c9de2751a5464af180357aa8e94ae001	38.18019	15.55500	9	Carrisi Giovanni
+ca6ef95f6f224d6c93692ccce9bc86a9	39.87419	16.53815	5	ELSpedizioni di Elia Leonardo
+cc43e5f8ba334f1db60d01b610e6ae45	39.33710	16.23144	5	La Freccia Traslochi
+ce36b89f510c4e328e1db84eacd7e0e7	38.16493	15.54074	12	Auto Parco Municipale Messina Gazzi
+ce5890bc420b422fbb8289c513a1168e	38.09752	15.50408	9	Autotrasporti Allone Maurizio
+ce73590773d94670919b14b57b16d3f9	37.44473	15.05968	9	Transoil Servizi Catania - Servizio Di Trasporti E Spedizioni Nazionali - Trasporti Adr
+ce8da0ab8dfc46d98c012a297e97d96f	37.44227	15.06045	5	Futura Trasporti
+cead9dad271846f49ee302cc7324ae2f	38.08231	15.68739	12	Trasporti Cdm Di Calabrò Pietro
+cf2ef23984b24c88a358390ff21ff2f9	37.92157	15.98505	5	Parrot Logistics
+cf83b32448d5463a8e6a715204a46ac8	37.56133	15.05891	9	Trasporti Etnei Soc. Coop.
+d07432905dad406dbf6f4c0cce026a5d	36.71698	15.08263	12	Serbatoio Comunale Pachino
+d27d77d3589a4f31a8c3383ae3c40345	39.33631	16.26173	12	Altasfera
+d29d77f05b2049e3a363fa485a1e2e09	38.81889	16.61178	5	Spedizioni Catanzaro
+d2a54cba0a2b4509bd0387fb49a0e170	37.47190	15.07381	9	Trasporti Sollevamenti E Logistica Srl
+d377f4cd493c45b0852b4d8e7d720da1	37.23189	15.21794	5	Boccadifuoco - Shipping & Logistics
+d3b8cf160f9a42779b8cc4eae6de43c2	37.56729	15.10718	6	Speedemu
+d3c03829509843c884bcad34dc8264c7	39.81320	16.20438	9	Tocci Fedele
+d3e865f075964263b40fdd7802d3e1bf	38.70565	16.18784	5	G Group Autotrasporti
+d4a06b831325433ea1e0db250f5b723b	38.56556	16.19362	12	Romano' Nicola Ingrosso Alimentari - Bevande - Detersivi
+d54a7b0201d34904a5b38b0bf3f7587e	38.20918	15.65650	5	Co.Di.M. S.r.l.
+d60a190b626249dcbc119d43fea987de	38.41324	15.90073	9	Lc Multiservice S.r.l.
+d61e626eca654155bd3346b4bd84dd1e	39.93054	15.76815	5	Cauteruccio Trasporti S.R.L.
+d63cbee3afc2422ea1f85967f76d0877	37.15799	15.18772	6	Expeditions Spedizioni & Trasporti Italia - Malta - Europa
+d76f9ca7af8e454f86172d192b8099b6	37.49503	15.09013	12	Est Europea Servizi Terminalistici Magazzino
+d7c56c2acd0543d4899521fb189a4bf3	38.96040	17.09025	12	F.lli Biondi S.a.s.
+d82ce438fa7548bca2567c2edc33fd5a	37.57129	15.10955	9	Ls Trasporti & Logistica S.r.l.
+d87c955fed12499792c12d64ac6057db	38.09050	16.15177	4	Fmb Games Srl
+d89ab3a6f44d40d2b81907458cb6cd1c	38.43572	15.90172	5	Ventre s.a.s
+d8fd39389ce246499fdb4c7c66548c64	37.51655	15.00711	4	Gruppo Pistone
+d9172c84c0874104a3c9f0a475f91623	37.49481	15.09010	12	M9 Nicolosi Trasporti
+d96903299cdc40209e0bbbadaef6f47b	37.56752	15.08746	4	Distribuzione Ortofrutta
+d9830b2af82a4a8594ea30491ff88b90	37.45429	15.04619	4	Effe Carta Srl Polyedra Spa
+d9c573dfdc4841f9859b03a4969546ef	38.26622	16.29556	5	Iesbox
+d9e15719bc51459fb90db141286dedfb	38.18823	15.55006	4	Fomar Srl
+d9fefe5ce9f14c81866b03496b141f4b	37.51845	15.09760	5	Logistica Distributiva S.r.l.
+da1c068975bc45b88058fefdb78a27f1	39.57979	16.42047	9	Agenzia Trasporti Euro
+daa940ad978e4ee9a7bb55fed40b315c	38.20138	15.31141	12	Agribio
+dae2ef6945d6448caabd791595ee8186	39.60555	16.63931	5	Romano Gmd
+dafa3a5856fe45ce9b4ed025d04411bb	38.36092	15.85498	12	Ecopack di Iannelli Rocco
+db656533d0c54c0fb7bdb6b2e7351a3d	38.35847	16.08148	9	Legato Autotrasporti
+db72c56f9d294ba7afdbbabb2c467ca0	37.08403	15.29258	5	Mail Boxes Etc.
+dbac3b8e0618406aaec5383bb37c2261	39.87175	16.53572	9	Ag Services Srls
+dbf36c38e7f4462db3cc7fa54dbf8c68	37.54036	15.11514	9	Porto Trasporti Srls
+dca19b974af1476bbfddd2b480ae7570	38.20832	15.65280	12	Altasfera
+dcce3da19dce4cc29e94c1b539c06612	37.51457	15.03145	12	Euro Cash - Ingrosso Misterbianco
+dd3488d7251c44d5b268a888785cff5f	38.67591	16.09525	9	Autotrasporti De Gaetano Srl
+dd63e62072e64823be30c5453332b3c7	38.16356	15.52975	12	As Commerce Di Smiraglia Andrea
+ddd350093a464051b84f88307986bf0d	38.48260	15.92348	5	Corriere Espresso
+de3bae25b803499dbef5ca6df724d7de	37.07163	15.29063	4	Marino Bevande Dal 1961
+de3fd853e9854329a1229aa0697b18a0	38.88766	16.60271	5	Petrioli Logistica
+dec0975c4163412aabfbc735ffa87e71	39.64807	16.55023	9	Santo Trasporti Srl
+ded1f69bf768499a801ad42432ebe629	38.09268	15.63334	4	Vgf System Srl
+dee3612520c240d38ee563a6688ed83b	37.59627	15.04259	9	T.t.t. Tomasos Transport & Tourism Spa
+dee71ddde0414df6b46b887c49189a96	38.15679	15.52092	5	Curro Logistica
+e06cc5eea97c404fbd60456c8ef01160	38.42605	15.95660	9	Studio Tecnico Di Pino Matteo
+e0d71c8e5d54405a9f9a6f08b9983039	38.89584	16.53432	5	Calabria Distribuzione Logistica Srl
+e111588e98b64f2c994dc583b3c92fe2	39.47695	15.99179	3	Gio.Ma. Porte
+e1512ec4362c4bb799b3aed07e161a12	38.14603	15.21858	5	La Mora Siciliana S.p.a
+e1745e4341c743248b97d8495c357ee5	37.45732	15.04407	5	Italtrade SrL
+e1d18a58b4af4e8198970066d429ff83	38.87241	16.24609	5	Zona Industriale Ex Sir Lamezia Terme
+e21e80cc92a74055ae5ff0b4a82dcc28	39.31462	16.85484	12	Deposito Agricolo La Madre Terra
+e2607986b5364017b0739921e3cc35e5	39.19969	16.31494	9	Logistica Domar Srls
+e28d9cdc43ce4aacad4a3b1fef1e0d4d	38.44572	15.90786	5	Porto di Gioia Tauro
+e2d3f75af2924bfe9fa3e175125cb046	38.20527	15.55950	9	Giordano P.i. Domenico
+e301e60788f94fdaa7067e96a785f19b	39.62792	16.51445	5	Gls Point Corigliano
+e39f4a5383f844f290b619806670a2f3	38.30478	16.30405	5	Autotrasporti Middonti
+e475ee8b6370417cafe214e2854366f9	39.36261	16.25705	9	Bruzia Srl
+e482f36c3bec4d7b968612dd34037b31	38.41555	15.89617	5	Lc Multiservice S.r.l.
+e4e3ef0254424ab991c059ee0e6a236d	38.89857	16.53550	9	Meal S.r.l. Di Luciano Magro
+e512307c19054cd79b1b96bcb76054bb	39.57978	16.26180	5	Zicaro Autotrasporti
+e588f760e2ec429d9ccff4103787952f	39.30775	16.25225	4	Di. Gi Distribuzione Di Di Giacco Pietro
+e5a0b411f4ac44ddabe25637391cae76	38.21625	15.35956	8	Progetta House
+e5a6662643434e3d98854b60ceafb9bb	38.42114	15.90236	12	Spedi.group
+e5ac8d7ab1624f83b171a49c1f587b44	38.15975	15.54248	12	Noleggio Gruppo Elettrogeno
+e5cfc39ccbd7402fa4bb221e817c4260	37.50220	15.09414	6	A.d.m. Services Di Di Marco Antonino
+e5d2eb2b839a4b7198743ed7fd85ef5f	37.51735	15.09421	5	Gls Shop - Corso Martiri Della Libertà 18/20
+e7fba5d282ef4ced91d50fd458e47d33	38.29953	16.32819	5	Italiana Servizi Postali Marina Di Gioiosa Ionica
+e80df130fb504bd8b4c5f7dff7a91902	39.71384	16.28789	5	Monditalia S.R.L.
+e832ab780540408799c1ee6e7d5d5035	38.16698	15.54498	12	Quality Food Srl
+e854007c0a93475ca348418ff1518807	38.32212	16.30666	5	Martino Trasporti S.r.l.
+e8d1fe44ac7d4c2c8b71802dba818830	38.35570	15.84687	5	Mail Express poste private
+e997ae325ee74cf799989a415a5ed803	38.46942	16.07930	9	Fads Pronesti' S.r.l.
+eaef210a94b843a2925d4c8a67d92236	37.91890	15.98966	5	Parrot Logistics
+eb2a40cb2efe46808b5c63233f204191	38.88661	16.48505	8	Mke S.r.l.
+ec5c38dcccfb47ddaebbff9516cb5b5e	38.19677	15.25642	5	T.V.S. Trasporti Vetture Sicilia
+ed137263cd4c4455a11264031088b3d8	38.31993	16.40004	5	Print & Ship 2.0
+ed27bd3d9f994321be6446133711132e	37.56658	15.16311	12	Casa Cantoniera
+ee5058f893894aeab2f368b8dfd7b5ed	37.60605	15.12978	5	Spedizioni Aci Sant'Antonio
+f113352b35ab41989dc2eee8d0c0aaaf	37.94315	15.71177	5	Italiana Servizi Postali - Saline Joniche Reggio Calabria
+f168963ce86b424dbdda076798cc0982	37.56625	15.06469	12	Oceania Di Falsaperna Fausto & Saracino Tiziana S.n.c.
+f19f450bd4af4ee8b01ac7d6f670e37d	37.88576	15.31201	9	Moschella Giuseppe E Francesco &c. S.a.s.
+f1ae4123512944f6b1a9f8dadf691d79	38.18438	15.55636	6	Latino S.r.l.
+f1b61961e00f4bae905e0c8ca1b7f4b1	38.19259	15.25272	9	Dpa Autotrasporti
+f43221c45c434bd7a8b465e07267047d	38.41462	15.91039	6	Desi Shipping Services
+f468986266f54a7ebbbed3ceb4f87eb4	37.48438	15.06975	5	Trasporti T.e.c. S.r.l.
+f4dad2fcfe384d01b8478321e6d3d3f7	37.84480	15.13641	9	Ditta Autotrasporti&movimento Terra
+f5c2157cdca142e599d81023831a3051	37.75595	15.19381	9	Luca Trasporti S.r.l.
+f5e59f85f4d84310b31f5ef711f8122e	38.26765	16.28681	5	Acservice_crupi
+f6054e4ee9394cd291032de856f873d8	37.94017	15.71737	5	Italiana Servizi Postali - Saline Joniche Reggio Calabria
+f60ff9b91e4042508a0ce7983bfaf30e	37.49503	15.09013	12	Scarico F.lli Arena Catania
+f62d9d8a25814cb7b7d300d7b9599a4c	38.14817	15.21692	5	Aeroporto di Barcellona-Milazzo
+f63260098f4c4b4e893050058faefc84	37.50546	15.09514	6	Salvatore Trovato Picardi C. S.r.l.
+f64c42ec506a4aaea69ce74578fd1284	37.45391	15.04295	12	Mg Logistica Filiale Di Catania
+f687ef4796e6417c99edf761c341b732	38.82542	16.62148	9	Moraca Marcellino
+f70429bb1a7d4612866f78360f2c6394	38.08453	15.64013	9	Nucera Trasporti
+f76ace8fa62f4857831d95ecabac9198	37.57485	15.09614	6	G.d.m. Autotrasporti Di Lorenzo Grasso & Figlie
+f7873f8db4ad4a009e7ad9adcdfefa66	37.51642	15.02222	12	Il Vending Di Ivan La Mastra
+f8d740033cef4e57b3d81430ae41a371	37.50130	15.09313	6	Perez Angelo & C.
+f8ea48357772458fa6186776da31c6a8	38.68151	16.11119	6	Rina Spa
+faa3d8f2486340cb8b1aa769014c5d11	37.42823	15.08039	12	Logistica S&g
+fb2ec25cc8f74e0eb60a7239ae15deae	38.49339	15.95203	5	Arpo Distribuzioni
+fb6f99d17eb84c4f92443b910f4f746e	37.23206	15.21783	6	Studio Doganalisti Associati La Pira
+fbd7dfd185624a86bfca12511be0651b	38.18310	15.55846	9	Sano' Maurizio
+fc15e326c6d84d8e823272e8cafa64d0	37.49503	15.09013	12	Est Primosole
+fcc302e6d6354785812132944da07faf	37.16535	15.02997	12	Non Solo Ceramica
+fccd15b9316d454da873ceaf88e7e4ce	37.51623	15.09244	4	Ainatac
+fcffa5a5eb8849509c36646fe0dae463	38.09616	15.63723	9	Maglie Salvatore
+fd29bfc7b4514baba935c6b2ab3f9e3c	38.48251	15.92348	5	Dmg Global Trade
+fd5217bd71634aa5899bcffd4f1c5a24	38.94119	16.37832	12	Metalgi'
+fd52bdbf21d1480b906d0b69aa9fe9dd	38.15198	15.18894	9	Sindoni Autotrasporti Srl
+fd6329e1ff71402f9f62f00aa4fcb0c8	38.58391	16.08632	12	Cofra Distribuzione S.r.l.
+fd8d4eb3b1c7475caeedc41347928ba7	37.72968	15.18361	12	Facile Traslochi
+fd99e5f4641f4cb99b4a7fab0982533c	38.49129	16.29548	9	Fastedo Trasporti
+fdc991b097ea42159a704dcdc3107dae	37.45476	15.06569	9	Ve.di.s. Srl
+ffc6a3dce8c94efeb7de713d464884f6	38.13896	15.21711	5	TFS Trasporti Soc Coop
+]=]

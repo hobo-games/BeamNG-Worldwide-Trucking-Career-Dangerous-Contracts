@@ -1,0 +1,43 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0945aeadd66d4ff4b877e02cd539fa5a	-39.00289	-67.82298	3	Alambrados Patagonia
+0c276304c0f8473191033fc37e6f9f07	-38.83000	-68.12444	5	Fletes Corta Y Larga Distancia
+1a52780f89e34a9385817a5e7e34d049	-38.95725	-68.05535	5	adonai fletes y mudanzas
+30f27ad2f7d34d0fb9109a4020e34e52	-38.96229	-68.08115	5	Fletes
+3610ffda2fcf412485018a24ee310799	-38.92701	-67.99173	5	Encaja
+3de10b7064f344268601703c904f499a	-38.67886	-68.21909	3	Corralón Pitty
+3ebbcfc4d16341c98b1e26a43703a06d	-38.93243	-68.01085	5	Transporte Expreso Rios del Sur
+3ef5b71a79e2426bb8efdb85e4a90ba4	-38.94287	-68.00316	5	Tres Ases
+5150cbe950ec4700b887745f9176266c	-38.93709	-67.97597	5	Transportes Victoria
+580d5fd7967d4c889e54af1a420ef4a2	-38.96083	-68.05484	5	Trans_gruas
+5a1c1c52a5c84b6d93ee0d4a52c40a3a	-39.03289	-67.65593	5	Logística del Comahue
+5a38243ae11f4e21b59f6afa431ad498	-39.02912	-67.58431	5	Servicios Roca
+65db47d561d34de8a0de0e1789e6f832	-39.11008	-67.08301	5	Distribuidora Patagonia Premium
+675341a9765e4bbbb90a726fedf8adad	-39.28440	-65.66502	5	Terminal de Ómnibus de Choele Choel
+73edf896e1de4173b9c9fc316dc7c7ba	-38.94602	-68.09243	5	Servicios Don Tomás
+74f6869cd3ba43b78a6d250139342353	-39.01310	-68.43492	5	Via Cargo
+78c6d43ecb664634af3b345aae007908	-38.63515	-68.29487	3	Corralón Pitty
+7c7449081bda425da8c4823d98527d0d	-38.93165	-69.24269	3	Lacasadelrevestimiento - corralón.
+7cbe0b8cf672484699f83f35a733f296	-39.48551	-65.61023	5	Transporte Molina
+887ffcc0a3d340b39448a678f962a335	-37.39275	-68.93356	5	Logistica LUCHO
+89e13a2e47a14a69b28c3cb18f648647	-38.82404	-68.05151	8	Blaver Arenados
+8a40fe9eec4e455188c9259ac0ff37b5	-38.95946	-68.11876	5	Transportes Vanda
+8c821bfad97043af9a28b7f49b3a7c72	-38.95495	-68.09698	5	Remolque F-G
+909ba4e8d04246f5abc4e5e07118a81e	-38.94130	-67.99627	11	Tren del Valle Cipolletti - Neuquen
+9c5370c0803c40baadf70878d62cb65b	-38.97446	-68.07226	5	Repartos Luis
+a03aa062c6874143bf5f97e0c8c55313	-38.95381	-68.05505	5	Sindicato Peones de Taxi de Neuquén
+a63df4c14b3b49b285c2962933424d60	-38.85044	-68.12090	5	Deposito Fiscal y Aduanero del Neuquen
+adb64ea62ea74836a65e44ac04231496	-38.96401	-68.02735	5	Fletes Maranatha
+af2a7ea58a6448a8bc91c6137bb25b51	-35.48919	-69.59260	8	ESCO Agencia Of. Malargüe
+bdeacaef0e2b4cf5a5510f7853fe8ed4	-38.94519	-68.26613	3	Corralón IPC
+c4461218276242a792295bf86dc4123f	-38.97523	-67.59948	3	Global aridos
+cae0da6dbeec4f9cb8527f5b3aa539f1	-38.34327	-68.78442	3	Corralon Pitty
+e43cef9ba3a0478d8a581fa82a9e16fb	-38.95307	-68.21926	5	YPF GAS Plottier
+e9ed74b6a1c745ca8b801f8289911bff	-38.94728	-68.10027	5	Rio Grande Aridos
+ea2a8dc1d1e6497fba03fc239cc6dd71	-39.02605	-67.58244	5	Patagonia Express
+ede415d5e24c4a3091ecafd3276683c2	-39.05867	-67.54491	5	transporte luna
+f34d71dacd044dc09135782804d8a393	-38.95604	-68.23139	8	Pintureria Patagonia Plottier
+f6ecf651b928476ba33e65e3785fe5d5	-37.87461	-67.78405	5	Catriel express
+feeec69912b640ab8197a806bc308aa2	-36.59789	-67.50000	5	Transporte Panamericana
+ffbdcba6ae95438f80efd86d76fd37b2	-39.10845	-67.08234	5	Transrio S.r.l.
+]=]

@@ -1,0 +1,310 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+004e4df333984d9bb8531aacc7cbbf12	0.35471	-78.11077	5	ServiTrans Suárez
+0249e0486b5749caba8299bfd5ffb715	3.86558	-76.99580	5	Logística & Multimodal el Triunfo
+02f9b5ae6dad417481dab5df6fe7d8b4	4.16801	-76.16830	5	Operadora turistica de transporte multiactiva andaluza
+04cd14e879004a879db968b3e1082edc	3.45593	-76.53622	5	Cologistic SAS
+05ef8dff801c43f9b947a6e8fce0e326	3.45325	-76.53690	5	R&R Logistica Internacional S.A.S
+06021d05c82649d7a015cdc6b11b342e	3.51148	-76.29702	5	Cargo Pacific Freight Forwarder
+07057ee20d04403384a3a0e7b20b9a1b	2.69022	-75.32306	3	Cielo Rasos en PVC J y N
+0768a09f393d45349a89127d9c4c3504	2.50130	-76.57466	3	Prefabricados Metaltec IMCI
+0a12d0a8cb7642f5bc9448ce0a77a4a4	2.92959	-75.29772	5	Taxis Río
+0a656b98d0c345a5b481d60990cc089c	3.88372	-77.05090	5	Almaviva Buenaventura
+0aa7e05391f54761a217c1be662c8a05	3.88931	-77.07635	5	Operador del Pacifico
+0aa9d3e5c3f3473eb0fda1513273b06b	3.89037	-77.07684	5	DSV
+0c7e3cb1082744eeaf600860cb20a574	1.20509	-77.27550	5	Transipiales
+0c88ae5ad3e74969b360e0290d988835	3.45084	-76.54612	5	Envíos CLP
+0ec91e2370e54f3fb5e7eaced671e5c4	2.39052	-75.88996	3	Tejas Del Huila Sede La Plata
+0eff6990b096412184583ed59f049cf6	1.14999	-76.64821	3	Casa Eléctrica y Pintuco
+0f2aa47e3efa4204b5636aca09d04479	3.45957	-76.52967	5	Soluciones Logísticas Eficaces SAS
+0f825eb3725546329243cc25398396b9	1.20183	-77.27575	5	Compañía Distribuidora de Carga. CDC SAS
+0fe8028f350c483e8859c242ffc16c5d	4.74383	-75.91199	5	Cea moderna cartago
+10b9952bf2a342079ccfb924ede8c1e2	0.34192	-78.12154	5	Transportes de carga y mudanzas Ibarra
+1171cac98dba4e289e66ce0d9bb8e10c	3.41610	-76.54799	5	DHL Express ServicePoint
+121f7ffe00e0456992ad46f3e9f344a9	0.49516	-76.50021	3	Construceramicas
+12bb36ab01d448a68b938f3a6eb8cc9b	3.88977	-77.07484	5	Serlinpo
+15eeb577c6e24efa8861f34014c4f5b5	3.44320	-76.52312	5	Diligencia Mensajería y Domicilios
+1602314a162448c8bf8d3e5a86c7f3e5	3.44841	-76.50971	5	Mudanzas.Ya!
+17112c1bac4f463888bc71fe5bdf2f0e	3.24918	-76.54847	5	Transportes de UNA
+1742a9b9d7da40b6922e9182c9c5ed0e	3.46746	-76.52754	5	Premier Cali
+17dde05376534294be6aab680df5eff5	3.01943	-76.48200	3	Distribuciones Ultra
+19066399230048a191c1322e4b3856f7	3.72257	-75.48826	5	Domicilios Apostilla Envios DHL FeDex Mudanzas Encomiendas Chaparral Tolima
+1909a051fcb64953ad2a914c2182a50d	1.20072	-77.27494	5	Transporte en pasto
+1a7e3aaaf3464814acc91c25bb48ef08	0.31704	-78.11613	5	Mudanzas Transporte Ibarra TJR
+1cccc8283c234d6390ab3e8acfbd0e6b	0.81351	-77.70049	5	SytSa Tulcán
+1d69225764904c34971ff913f39a66ed	4.44636	-75.16063	5	Servientrega Ibague CIL El Salado
+1d939071bac44f69a74604830e9e37e3	2.40026	-76.50188	5	Agregados Puracé SAS
+1dd1302c5bb24d7e80a6d152486a5d4d	3.43406	-76.52645	5	Voy Express
+1e7cbe98c38841778376a93088d17a5a	4.08810	-76.19317	5	Inout
+1f16126495a444158f61022c984694d4	3.47450	-76.52820	6	TIBA
+20dc8e1a643b4e13b585d104f4778577	3.41294	-76.51333	5	Disswit
+211e99200e9b4f11aff22f88db6be901	3.85541	-76.37953	5	Grankarga
+22449c5e29c74db3b649d28fc27a14fb	3.43112	-76.53974	5	Globalizate SAS
+229ace1cb1e64145b23f2481fbc8e293	4.43754	-75.20202	5	Ventas y empleos Colombia
+2350dea17e4f420da222d3ca9e3d1530	4.44506	-75.16063	5	Gruas Ebenezer 24/7 Servicio De Gruas En Ibague
+24da9eb8dfc4473f9ac5a68859b8a801	0.94866	-79.65910	5	Rapidísimo S.A.
+27a907334a4d433b9ab571608db9e40c	1.20494	-77.27643	5	Criterium Pasto
+27dad0152346446590303bb5285a8721	2.93418	-75.28183	5	Mudanzas y transporte Peralta's
+290353cb950b4d0d8a10bb4264925ee4	4.83338	-75.68902	5	La Macarena Carrocerias y Furgones
+29320f814b084fc6abac82f846340643	3.43742	-76.53187	5	Mudanzas Teque
+29829ff1b6714153b9b129d3cc663c22	0.34898	-78.12618	5	iGODelivery
+2ab3af0bfc2b4d8b96ad5dee0ef8165d	3.44982	-76.53155	5	Comercializadora Carolina
+2afda46388a542b0b8c5875349ecb66c	3.50143	-76.50443	5	Coltanques Cali Valle Del Cauca Colombia
+2bf6f3294ec8462cb224028365505655	3.53475	-76.31081	5	Estacion Del Ferrocarril Palmira
+2c7fb5a2c9c849a9b7d0469e6477ef22	2.11262	-76.98338	3	Ferretería Obra Blanca El Bordo
+2e345cbee4354e7b9191a506d3dde868	4.81892	-75.67778	5	Vany Belleza
+2ebb15bc1d3b4a9b850e6f2c0a36dfd1	2.91281	-75.28382	5	IIIN TRUCK
+2f09ea9fb7474621a18adec1743d17b9	1.22582	-77.28506	5	Dommi
+2f464eba536f44be8c13bf6e6db34f40	4.43330	-75.23330	5	Parque Carga
+2fe716bca95b464d8acbaf8d06754956	0.32727	-78.21548	5	Servientrega
+308ac75b92064357aa95f84e9589dceb	3.37215	-76.53988	5	DHL Express ServicePoint
+317b590ce5024193876d13f05924f8ad	3.52247	-76.51657	5	Logistica & Transporte. Va1974
+31ca68b52ae74b6ea163ad392df31970	3.88412	-77.04446	5	Tcbuen
+326d38bbbfe048bf881b77db8396a60f	3.88718	-77.07585	5	DHL Express ServicePoint
+32d608ce0baf45d1a67cd6bd3244fce1	3.49239	-76.51744	5	Cointra
+33086ea4164a4bc2bd681a8b80a8eeb4	3.45302	-76.53167	5	BOC International
+3364f3c412af42499a56f249cfc0e6c1	3.46616	-76.52662	5	CL COMEX
+34e0d3642b674e568dac3386e342ac0a	3.37896	-76.52367	5	Red Logistica Car SaS
+351948b486ff4707bc2f6998ee7b4f59	4.44693	-75.23801	5	Deposito Guadua Esterilla Comercializadora Colombia
+36814bc2d4c94fdba96f18d37e0dd1a4	0.22946	-78.26225	5	IG Importadora Global
+36b0e5715fcb4c1d8ce0616bffb5fcca	3.45306	-76.52413	5	Trans Istmicali SAS
+36cc952de18f43d68dc4d3f1ec25ebb6	0.33184	-78.21920	5	Cooperativa de Taxis Atruntaqui No. 10
+37fae6a402574a08b66b135e8a941d0b	0.82569	-77.66229	5	Ola Solutions
+389aab2a55c549268091031059b8c23c	3.41401	-76.50309	5	mudanzas Cali
+394d59cbfc51456781557daa7117c9c4	2.44247	-76.61548	5	Cooperativa TransTimbio
+395cf14348c44209b217d231de756c7f	3.88471	-77.06097	5	Ecofertil Monomeros. Planta 2
+39d15bfa476a44c2b7c077da87730e66	2.96146	-75.28834	12	Centro Comercial UNICO Outlet Neiva
+3aeedd746c774c35a1cb59d754f5a47a	4.07231	-76.19675	5	Grupo de Logística y Control
+3d0a5fc10c354b1cad8d773811040794	0.23939	-79.30068	8	Epoxi Inustrial
+3d65292945ee4f8197b53df7627f295f	1.20409	-77.27358	5	EncoEnvios
+3d794f1238a048c582223ca504d3ff74	2.92471	-75.28974	5	Servientrega Palacio de Justicia
+3e60a7afe0d247069b91641886368164	4.80722	-75.69042	5	DHL Express ServicePoint
+3f27761b4dd9444684c07bfbb68f54a7	1.27705	-78.82278	3	Cerami-Hogar
+3f3e74d9c86146acb707e434ee6f8f99	1.61994	-75.60526	5	Coomotor Florencia ltda
+40a70cf547754f6e8ed85896a3431c4f	0.87172	-79.84246	3	Disensa Max
+40b13bce12a542a28e87c0150d8a52dd	3.88991	-77.06964	5	Sociedad Portuaria de Buenaventura
+413622ac919d4e1f95c35bdcff87a6e2	3.43658	-76.53589	5	Grasas Elaboradas de Colombia
+42a317e5252f4d9ca8df30dbceb849bf	2.95434	-75.30238	5	SusEnvíos
+42ae70d16db840e8bc2660c39bace33b	0.36340	-78.11802	5	Servitrans Oriental Oficina Ibarra, Transporte de Carga, Envío de Encomienda Imbabura
+44310504336e492ca57703d4a33d65eb	0.04099	-78.15293	5	Transcayambe
+4485f1410d1641c1af0c398dd5b2e729	4.43739	-75.23412	5	Flota La Macarena S.A.
+44bb91ebd995483fb455ac0aa65ad09e	0.22638	-78.26203	5	Importa Desde China Nosotros Te Ayudamos
+45409ad751a842e196ff7e8afb76e065	3.40481	-76.54124	5	Sergem Mensajeria Sas
+4636a20ad59f4a4282e7d033b203dc2c	3.52534	-76.50491	5	Transportes Centro Valle S.A
+46a54b74a7b84a978a9c3cbaf42631f9	2.94455	-75.29191	5	Supermandaditos Colombia
+46a9fafee3bd40fdb24c1184177c22a0	0.08444	-79.04368	5	Grupo NoroccidenteYa
+46e987e896ca4f189ccb25fe2b4ea799	4.33331	-75.08351	5	Car Vías Plus
+49999080e60e4803985aac3b91dd3e4c	3.43389	-76.52661	5	Mudanzas transporvenir
+4b6f5a2fef7e4cf28ad9dd2dd27088e3	3.46550	-76.52828	5	DHL Express ServicePoint
+4c7b3113a3274438819f2237d2188aa4	4.41178	-76.15327	3	Ferrovariedades Superior
+4cc946f7c3444e9a9dd8419f742f277c	3.40533	-76.54845	5	Grupo Empresarial Ventura
+4d93748eac0e4571a5b6bd178eb46b9b	1.86407	-76.04465	5	FPADomicilio
+4e28846c95954db895757f9a285b7755	3.50168	-76.47409	5	JKA Montacargas
+4ffd27b5d1e4485b849e6f984e4fdd7c	1.85483	-76.03703	5	Carpas Logística Eventos Sillas Mesas Tarimas Baños Portátiles
+503c7e83471741a3b75749bcc3c285e3	3.94222	-75.01241	3	Estación de Servicio Biomax
+50fb59eae14b4ae2b7db30d6f290acdb	3.45807	-76.53533	5	transportes ospina
+51dc25cf6209475c80257cb23367105a	3.44750	-76.49874	5	intervillacolombiacali
+525746d2fe24432d9ccf5e3d1852e840	4.75309	-75.90451	5	Cootranscart ltda
+537f190310e94f10b5932c4b817803e7	4.24233	-75.24329	5	Encomiendas Los Ocobos
+53a5e532f50e4f45a5f9f66947aa002d	4.42758	-75.19761	5	Transportes CentroLima
+54ca5aaab6c0493d9c84180099a32afa	3.46721	-76.50425	5	Cargo Mudanzas Milenio
+55c5046bf1064965b7df4408b10ebbb6	3.46547	-76.52757	5	Envios Internacionales Colombia y Usa
+55f43e5e66ef467eaf72824d2199e197	3.42544	-76.52147	5	Somos Transprensa
+560ce51a3c754bc9a1d83e43855f2a4d	1.83880	-76.76980	5	RH Magaña
+571fe54dfb8749529763831e69aad6a8	4.53475	-75.67181	5	Line Logistic International Group
+584d154fbdd94eb7884cf34711b48ba0	4.53586	-76.10298	12	HONDA ALMACEN MOTOCAMPO
+58538995a52a4caf9d0ffc9d6118e89d	4.84841	-75.67096	5	Cootraris - Oficina Principal
+595be81044ac4c68b69ae8eb2a30b752	4.81261	-75.69450	5	Navis Logistics Solutions SAS
+59fb21174bf64d7c9bb7853ea473b367	3.52942	-76.31593	5	Master Line Logistics
+5b33d7358b5c4b0a903e82b3231f3a96	2.92585	-75.28604	5	ROA Soluciones Integrales de Transporte S.A.S Neiva
+5b44cd7b278f44d7b62c7fda082a5462	3.43570	-76.50876	5	Torre Grúas
+5d8bd75d8c9947ed8623356365804dc0	0.02941	-78.14712	5	Cooperativa Flor del Valle - Oficial
+5ea39f4900ec409ca91fed4e92863f27	1.21888	-77.28126	5	Parque Industrial y Logistico de Narino
+5f0ae3f52da94a4984d0857dc24fdae9	0.96182	-79.65077	5	Cooperativa "Las Palmas"
+5fcc99cd6b014f8994ff9d525339dc56	1.20825	-77.26039	5	Envíos C&E
+606b4398d1a54d18b17bd4b488d4a9b8	3.81997	-76.52318	3	CerÁMicas En Buga - EcocerÁMicas Del Valle
+6152e48a634043929adede9aa2e8320b	3.41599	-76.51051	8	PintuZapata Sas
+62abf73dc7c8471c946f639431dbb02d	4.36895	-75.11728	5	Bodegas Don Zoilo - Picaleña
+62c2aec4448f4101bd2d85c8f02cf367	3.46575	-76.52139	5	Tax Carga
+667a7500df3940c2842e0accc187ea57	3.46348	-76.51462	5	Interrapidisimo Ciudadela Comfandi
+67ac3bf520444ccbaa4986c2e0c9cc6f	1.85437	-76.04658	5	Taxis verdes
+67ad87d71b354182a4f44e3d2bfd3ce6	4.55565	-75.65716	5	DHL Express ServicePoint
+69eeeafa7e834c7cba1350edbb7e5542	3.42588	-76.52230	5	natural vallecaucana
+6aa2917774874d4da6bbb72c9a887e11	4.73227	-75.90817	5	Carpas omega cartago
+6b8b6834f0b24ca4a885a6c3d0378e7e	3.45907	-76.53144	6	Expeditors
+6bc2a2d6cc124f9896edfcb1e1e60813	4.84519	-75.75924	5	Alquiobra Pereira
+6cc971f508694758b417d940df7c808c	3.40739	-76.51989	5	Importaciones.lqqc
+6db3d5cb71fe4246b5e1f5eb59d3045b	3.38817	-76.55391	5	Mi Mudanza
+6e3eadb51e58496199710e8beda3ebc5	1.02802	-77.40967	5	Transbarbacoas sas
+6eca3bec0e8546d0a3139e9a8c4ad5f9	0.03507	-79.40045	5	Extractora PEXA
+6ef111b945654cc78ca2c64c485c0cd6	2.90857	-75.27205	8	Electro Pintura Neiva
+6fde313ff87c4bf7bea956bd10525e21	1.85873	-76.04104	5	FPADomicilio
+70565d769b164c8fb11cd8eb9bdb43b0	3.45917	-76.51891	5	Latinoamericana
+7186346f5fe94b1e95d0619926d91d96	3.88611	-76.98167	5	Parqueadero El Playon 3
+724ed774785a4c62a272c791a7449b24	2.44924	-76.63022	5	Carrocerias Ebano Popayan
+758aa94dea5b422e98f52760d4894492	0.81868	-77.71057	5	Queuvid S.A.
+781d85a11a7a4db390bba17eca765c4e	3.47408	-76.51172	5	Mudanzas El Confort
+781ee00d41104f3c967730de6396fdd6	3.88964	-77.07442	5	Transportes Konfie Ia LogÍStic
+786913aef3524f1c89db7a6127fbe26f	3.48398	-76.49708	5	Grupo Sulogistica
+78bc957c427043058da09892e31ececc	3.39097	-76.50846	5	Mudanzas y Trasteos M y L
+7983856cbc5f4a36be11d43f59a4ad3c	0.23201	-78.25777	5	Cooperativa de Transportes Otavalo
+7a8a4f0434ad4da8b1b24791d9efaf28	3.98613	-75.46622	5	Transporte Ibagué
+7b0f8d63165e4428bf7b0856e1c5e1a5	0.33944	-76.88310	5	Cootransdorada
+7bdf5117035c42c7b8b8739722dc3fb5	4.43339	-75.22749	5	Cooperativa Tolimense de Transportadores Expreso Ibague Ltda
+7c15ec43b896424eadf8b99934a6d804	0.98850	-79.65382	5	Flota Petrolera Ecuatoriana EP Flopec
+7c99251c73424a7a8923785bc6458d33	3.32057	-76.22776	3	Ferreservicio La Unión
+7ddcb106c5e244cfba83d98bf064865d	4.83056	-75.69927	5	Blu Logistics Pereira
+7dee7f5259584a24ad0ae2e465d88e9f	2.93405	-75.28857	5	Servientrega
+7e6abd6bab784528886e75bf165e366b	4.76089	-76.22071	5	المتميز - Prime Speed
+7ed92c3d19384f80846870079a2f6e19	0.82407	-77.71001	5	N.T.A. Nuevo Transporte De AmÉRica Cia. Ltda.
+826b00dc811f4c9a9b68c9a03848beca	3.88696	-76.97141	5	Logmanzf
+8282981b28994cb0ad40bb74771e29e9	3.53636	-76.50105	5	Planta Corona Yumbo
+82bca3c8b9924335afc2c7a671b305c8	0.67600	-76.87926	5	Transdepet & Carga
+83cebc60bdd444a89c52fd4ced350132	3.45334	-76.54943	5	servicomexsas
+84467d1413e34ea58b5cf873d6c97e59	3.45702	-76.51723	5	Transportes Del Quindio
+8546334de7cd4d8092e5f8d9a58f7448	3.45748	-76.52538	5	Grua 737
+873627851b504eb091884c41eed37e13	0.98986	-79.65965	5	Flota Petrolera Ecuatoriana EP Flopec
+875dc676dda244038a0e2f1e211e26df	1.77030	-77.16234	3	Ladrillera Casa Grande Mercaderes CAUCA
+87fdfc14b2094d899c6b094ce748b669	4.80685	-75.68568	5	DHL Express ServicePoint
+883216f1130940e8a7f86dac492dc0b1	3.49916	-76.52746	5	Grupo Logístico Modelo
+89dfd4eb988e48cd8a3a046e3b53f82d	1.19948	-76.90922	3	Dekor Acabados En Pvc
+8a01e34e71a04d22bb515b4e56cf9f7f	4.80517	-75.68551	5	DSV
+8c586b4369b84bd3ac992c724811252e	3.47418	-76.52382	5	Logisat
+8c6ad648300c4f4ab140dfb73a1480c2	1.68306	-75.28519	3	Electrilleras
+8d659d86fdfe434cb675c5099ac842d8	3.39505	-76.54865	5	Partner Mensajería Cali
+8f1c1c33b67e4d57ae7594c04a74e988	1.33783	-77.59417	5	AbcTecnologia
+917b25ee020848918a328295afc6cd37	3.46202	-76.51742	8	Induzinc Sas
+9192bbc2d28c469e95a404e87ab2a8b6	2.91078	-75.32525	5	FARO Trilladora de Cafe
+91fde42fd17a4d9ead18297b8e0ba28e	3.58128	-76.48669	5	Unico Centro Comercial Amigo
+926ad1f1f1234f8596b6f3a01b20d9bd	4.81457	-75.66474	5	Mudanzas724
+936cf617f2424db9a68896cee5bf8fd2	2.92170	-75.28308	5	Estelar Express S.A.S
+93f918cda5e841c486bfd414f0b5cd09	4.44255	-75.23085	5	Productos De Caucho Y Lona S.A.
+959caf6304264b1fbf113ebcbf31af5a	2.43491	-76.61873	5	Cooperativa TransTimbio
+95d647a20d4b4e86870842af65ad7c94	4.29851	-75.09813	5	Son de Aqui
+95de3845a11149f79798953c863ca4ca	0.08705	-76.89424	5	Delivery "Tranqui Exprés" Lago Agrio
+969f7a3b69b647ae99f9d974db75eab1	3.43957	-76.52462	5	Federación de mutuales del pacífico Colombiano
+96d7c5d0bb6b491ab04be3b6e23c000c	4.34099	-75.09318	5	Aldia Logistica Ibagué
+973014c5b16f493f8b9035892af1028a	0.05116	-77.31074	5	Batallon de Apoyo Logistico
+979edb8eeb764cecbbf1982692b05a84	4.54914	-75.66208	5	Colfecarga
+9806f1bccf044ad3b23dc9a785f04a06	3.44352	-76.50638	5	Transportes America
+988a090b60d34732a671fa6b3635d346	2.91074	-75.27027	5	Servientrega Bellavista
+990445d6cfb44aa49ae673ec949d6cd5	1.23572	-78.79066	3	Ferriacabados Maconse
+99bc3ff6f2c14cd7a2e6923f31bd3aa9	3.45633	-76.51844	5	Transportes Nueva Colombia
+9b371969018c44659e8d6d19bcb6342c	3.50948	-76.50295	5	CargaYa
+9d7b57ad2dce4046845871cd9bc7b215	3.56092	-76.45138	5	Ola Internacional S.A.S.
+a0513218abf54620a6232da0f9c84fcc	3.45883	-76.52933	5	R&R Logistics Custom Freight Solutions
+a0a7cd0fd1a04dce96adce445491595b	4.16941	-76.16751	5	Operadora turistica de transporte multiactiva andaluza
+a11a484bcd914389991bc5da08d388a5	0.04520	-78.14474	5	Cooperativa de Transporte Mixto Ishigto
+a13f55113e654777af3e2cc57d7d10a5	4.48303	-75.70851	5	Transcarter
+a1ac0314357c41b3a2745024327849c5	2.93733	-75.28779	5	Domicilios Neiva
+a20d947e958045e28797d33b05d83eef	0.68853	-76.65417	5	Transdepet & Carga LTDA
+a258cc3ca0794565aa6916f4570bb0ad	4.80500	-75.73825	5	Cooperativa San Fernando Pereira
+a27366982258431faf3e98e12acab329	3.45338	-76.55018	5	Free Zone Service
+a2789fc5187f4ccf9eb5ff8629333e9f	3.52494	-76.50340	5	Ultra Scala
+a4202e3812da42199c8e58fa0630987f	3.48815	-76.52510	5	Logistics Solutions
+a4d9af4063f140ba9a6dc2a87ca1727c	3.46129	-76.48515	5	Frevalle
+a4e183a5797c4b9f852ae41f59ab8981	3.87829	-77.01474	5	MGIM Servicios
+a55d20a8ca294529a6074889e480269e	0.82491	-77.64334	5	Transandes S.A.S
+a5b0fd22ea454e61b1bff595b90ddcce	3.37902	-76.52286	5	Red Logistica Car
+a5dd0aff658b4049be5276c2ae296fae	3.51342	-75.93750	5	Taxitaxi Colombia
+a864b7676f8940449f82b9f6b10bbf84	3.46586	-76.52293	5	Ferrocarril Del Pacifico
+a91e03515b3e4af0b1c3274b0f91caf2	0.33769	-78.13604	5	Villarreal Leiton Cia. Ltda.
+aae8596498774f4680c9a2c9d501fa2d	3.50390	-76.51621	5	Centro de Envío FedEx
+ab3bd2f86b8e498dab1b30cdec432359	0.35309	-78.12056	5	Ing. Santiago Delgado & Pacustoms Cía Ltda
+ac6776da59964da797ca28819a0c109a	2.45753	-76.58759	5	Envientrega Popayan
+aca4ce5f4b9643c3bfc2d910aab1d7e4	3.48036	-76.49802	5	O&M Logistica
+ace1053c51644865ab2f91c7cfa1c4cf	2.92823	-75.28012	5	Mudanzas y transporte Peralta's
+ad0201529f1d4b4eabda4036642c5b2f	2.44545	-76.60684	5	Coomotoristas del Cauca
+b419e7083d994f5184b0454f969d6777	3.92719	-76.29480	5	Almaviva Buga
+b5c9159d664243ab8d46d6f6a4cc1bbc	3.43856	-76.47436	5	Sebastian De Belalcazar
+b661dedc07244f1eb023d1f951ffb419	3.47372	-76.50809	5	DomiExpress
+b6842480afc044e9ba95f2588f1e037b	0.68370	-77.95082	3	Salasfv_ec
+b6cafa44175e4969b9fd6e00391c0527	3.43406	-76.52645	5	Mudanzas EXITO
+b7b0c16044c74f22ae5098578928c749	1.42753	-77.09757	3	Vidrialum
+b7e0de765c044f4797e42ec2a927d739	0.00651	-78.54537	5	Uribe Mudanzas
+b8b718000e004d9da2fc85eca71a5723	0.34386	-76.91455	5	Cootransdorada
+b94384e3f40d4c88b5da6af6bb358fe0	4.83022	-75.68556	5	Zurimoto
+ba2b5221dc8b46c88985f8048cb6e061	3.53621	-76.50042	5	Ransa
+ba2d8fb9b8534da7ba99e217772f6f19	2.93108	-75.28894	5	SusEnvíos
+bad5e91268434209953007187cdeda42	4.79559	-75.73368	5	Acarreos TIMON Carga- Mudanzas
+bbbd3d7f954b4049a0f244c79eedb19e	1.80473	-78.76562	3	Ferreteria
+bc491713207649d7a4e8b1edb6cc7e9e	3.44455	-76.53528	5	Ecoserp
+bdb253c99e294d08b9ee0465f5a2495c	3.46076	-76.53440	5	Valley Group
+be0238f7fb8649cd94f2241ff782ef51	3.46077	-76.51190	5	ColCali SAS
+be436bd5c2d44492b99778418e26a811	2.89465	-75.28090	5	MIGO SETP Neiva
+be85ff5c53274a61b966d4a0d5266535	3.48485	-76.52186	5	Importaciones.lqqc
+bf4a658ff80c4b9fac391f1149e4ffd5	3.46490	-76.50964	5	Maximudanzas
+c1c6878e6b664f8e8a6dddba0e6d1b7e	3.26972	-76.54093	5	De inmediato FG soluciones
+c2726ede6cb04435bf00bb70a45ee525	3.45073	-76.53428	5	Metro Importadores
+c388ec347da84f908c8d5a0562b63b5b	4.80431	-75.68366	12	Try Tiendas
+c4e87631dd474c2983a253b3b1d290dd	0.23206	-78.26266	5	PlanetaCargo Cia. Ltda.
+c58e209f4dc54815bd73f1acb1d647cf	4.81554	-75.67662	5	Acarreos y Mudanzas el Oasis
+c5b6be29174b4059b75d401a509e0536	3.46506	-76.52867	5	Correos del Pacifico aliado Deprisa Cali
+c75a34c2fa424a768078fb1bba078207	4.21332	-76.31878	5	Efecty Servientrega
+c8e18555784c42ad855587a0970af7d1	1.22334	-77.28528	5	Transsandona S.A
+caf36f608fd14f859d08abcce215097c	2.91680	-75.28547	5	SKN Trilladora San Jose
+cbe47fa3e30948ecaaff4e41998139c2	4.52754	-75.67633	5	Transportes Urbanos Ciudad Milagro
+cc445d08c9924eacbab18f6d653050ee	3.88592	-77.06510	5	Patios De Colombia Buenaventura
+cc702e25292543a4b39bb340cd3a8646	2.92628	-75.27921	5	Sotransvega S.A.S
+ccc7429b717f4d21bfad6ab2e385fa27	1.61608	-75.61200	5	CootransCaquetá
+ccec0d0dadb54b25abbece43c031a3be	1.60283	-77.13117	3	Construcerámicas
+cd12b7156e2c4824b7a94fc6ac73c2c5	3.89009	-77.07649	5	Alliance Logistica Integral
+cec7c0a729ca42fb9828ff03f1333dbb	3.48607	-76.51243	5	Vehiculos Productivos del Valle S.A.S
+cf6368b1c5bb40b5a8694b82ddcef5b4	4.84480	-75.65569	5	Mudanzas_Canguro
+d05e3685ea184218b3a421c8dcda41f3	0.21019	-76.96147	5	Mudanzas Rianai del Oriente a todo el pais
+d0e1f7f0bc00410183820d833e589618	1.62450	-75.60391	5	Ruta Amazónica
+d223abb4640545e78c402279ae76cfe1	3.50643	-76.51775	5	Expreso Palmira
+d32380ca8f584a23a97f5e49338b4499	2.47749	-76.55996	5	Gateway Logistics
+d45ed70683f5486da26b67892cacc4f8	4.17253	-76.17257	5	Jeruel Fast Fashion
+d5856d4887c7495c8b75ecd7e7a79aae	3.89028	-77.07722	6	TIBA
+d68830d02bcc4e9487a45885774656c6	0.82577	-77.64948	5	International Logistics MD SAS
+d79a8e01da4949ec8abbb9de9a380cc3	3.55867	-76.38539	5	DSV
+d7c4ad8fa8904df89ff4943124beabb0	2.43155	-76.61394	5	Cachianos Carrocerias
+d849f535376b4e2d9f3999afed3460b9	3.54001	-76.30505	5	Transportes Especiales Enoc Mejía & Cía. S. En C.
+d84d5e1c0fe1454f9e2b77ab30c2084e	3.39860	-76.55057	5	Trust-me
+d88d9a8711474ca2a4d74aa75e31413d	3.57805	-76.49738	5	Coordinador Logística
+d8a30fc219b547a3814e4e5de6e31df5	3.42753	-76.54329	5	Tempo Express
+d9b9837dc382449193defaf781a75a34	4.98282	-75.60518	12	Yamaha Motox S.A.S
+d9de690e985d478f821a00cfad8d2a18	3.88654	-76.99358	5	Grupologisticoeltriunfo
+d9fafd376ad24b90bc935c27c20ab5b1	4.53562	-75.67444	5	Su acarreo ya
+db0a9c45d32d473886eaf1e6ebd103f8	0.34545	-78.12104	5	Serviquito S.A
+dba6ca7ef1dd43759e33e896fe25c2c4	2.19607	-75.62679	5	Servientrega Garzon
+dd1e13251e984c4da9dda7d15310f697	0.80346	-77.72943	5	Expreso Tulcán
+dd35f53508b84589877aeb0376f1eb78	2.66257	-75.51522	5	Grupo Montaña Sas
+de1914ead5bb4c93804fe4212178334b	1.20209	-77.27504	5	Comercializadora Luhomar
+df115ca84afe4b0f8216b13e277ff238	3.45172	-76.55368	5	Service Group - Cadena Logistica Segura
+e529123483674134b156f85fd1e38783	1.20800	-77.27991	5	Trasteos y mudanzas omega oficial
+e5f5cfc137cf4b3087dac7ab29e0abfa	3.45257	-76.53126	5	SuperGiros
+e62aba1b6fe645679dac294ae15b286e	0.80000	-77.71670	5	Conducarchi
+e76bf70c8a7e4d81acc81cccc304df99	3.43304	-76.52629	5	Secom GPS Monitoreo Satelital
+e838f12d157e415d983462c9f636929e	2.44091	-76.60799	5	Servientrega Historico Popayán
+e8551b77df2943c0b3c90d055f93a16a	3.40737	-76.53516	5	D1
+e85e050f95a94f359956e42959bf805c	3.53688	-76.49844	5	Ultra Scala
+e873808fdd2d4ec389bf233b9478a25f	3.88327	-77.06296	5	JGB Operaciones
+e8a09dfc430741119dbd3fba9f8b7acc	3.46116	-76.52602	5	ImporExport Global Services
+eec0a528a0614b868fab0beaf1645974	4.54771	-75.66709	5	Bodega Servientrega Armenia
+efade924c65a472aa0f23c4097e266fa	0.04364	-78.14477	5	Grupo Tramaco Cayambe
+efb206924fee4b27aa57b57a78c74cb1	1.20183	-77.27575	5	CDC SAS Soluciones Logísticas
+f28abf9ae6a040148d4e36937ddd6837	3.41871	-76.48708	5	Viajes ,transporte Javier Villegas 3152076080
+f2f549386c3f48a8aae4c677ce5d38c2	1.60449	-75.59653	5	Transportes Rapientrega S.A.S
+f3b948d340b943e88b2b499d61acf4aa	4.82274	-75.68290	5	Gruas Car
+f3e05fc9a2114e3fa1451c5ccae56071	3.47148	-76.52750	5	DSV
+f49e81ea683e4559ac07588d23e1a4c5	1.86027	-76.05671	5	Arcarreos mudanzas y logística
+f4a45f4b3de84ffabda91dbb6fb266ea	3.45294	-76.53232	5	Martin's Logistic Cargo
+f597bc8717204f00a05fdbff8e19eb5a	1.62151	-75.61140	5	Transmincec S.A.S
+f5f7e8ee90324dbfadcad6a8414499f9	4.38294	-75.12593	5	Bodegas Don Zoilo - Picaleña
+f779bbfecaa4499d9a5bd8f127611d92	3.43585	-76.53219	5	Makitrasteos
+f77b4e0c00f34af2bd9f324f2727ce37	3.49768	-76.51841	5	Transportes Rápido Ochoa SA
+f78fc541d45b4785b7bddc78e18d20b2	3.89199	-77.04420	5	Tcbuen
+f8190e2cbda94bc580403f99f8c199d2	3.46591	-76.52498	5	Correos del Pacifico aliado Deprisa Cali
+f83b3e0f4b16420a8c0efa7347ba3bb4	1.20302	-77.22492	3	Ferretería punto ferretero
+f96cc0b4b6464a55a652bfe67b804a42	1.80636	-75.88983	3	Ilucampo
+f9720813eb5040afb280b01eb0b12d46	3.50884	-76.29903	5	Logientregas DL
+f9bdb0371da64a5494843ae37cae3443	3.48046	-76.49882	5	DHL Express ServicePoint
+fb489ce965b140feab6ecd01fecbab16	0.82320	-77.63561	5	Gsevial SAS
+fbeaf5613a5b4f0b998a980fe7f2dab6	3.52858	-76.29949	5	Servientrega Centro
+fe8f1f7262804c4abd94dbf4f5cc2efa	4.45097	-75.78789	5	Servientrega Efecty
+fec06f3477df43fbb5d36ac0d8fba803	3.43508	-76.53748	5	Linkenvíos
+fed6da6c3bb349aabe19165d052b89a9	2.98418	-75.31059	5	Gruas & Cargadores de Colombia
+ff670c09320947c4acb320eff14de4ab	3.58213	-76.48896	8	pintu estatica
+]=]

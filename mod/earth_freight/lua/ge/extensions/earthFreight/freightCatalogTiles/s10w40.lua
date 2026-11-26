@@ -1,0 +1,315 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0025784f70934acface3bfe4101172f2	-5.83362	-35.24319	5	Guincho Express RN
+00696918b7604f4192abc68d78c2b2a7	-6.96522	-35.79556	3	Varejao da Construcao
+012636b555f24daeb992470573ec4602	-6.28279	-35.20363	3	Caçulinha
+0189f47082904297818d5c3c24acecfd	-6.26129	-36.52179	3	Constrular
+03707b82047f46c2afb3ceb323c58bc6	-8.89129	-36.49596	3	Centro Automotivo Ferreira Costa
+03e93fc1403d4a14949d0ec13ac4aacb	-9.42200	-36.62547	3	Dudão da Construção
+03ec767c15ef426695ab73bee8a502d7	-7.38776	-38.77575	5	Nordeste Transporte e Turismo
+047b1ef1c6d74588ba2ef8a045324b61	-8.23762	-35.74368	3	Mauricio Telhas e Madeiras
+04cc82e4b44c4c749d82142cad5ce00b	-8.27377	-35.97617	5	Rodoviária Logo Caruaruense
+05509c4c77254e6191cc8083a3be7376	-6.22899	-35.04979	3	Construpipa
+056a78bdb63242f780b150fad46c8f95	-7.33179	-35.33264	3	Madekol Madeiras & Portas Ltda
+058c630aa80e40fc8b7c1006bdc7a6ba	-8.35612	-36.69555	3	gonçalves construção
+05aae42feda34d6ba10a6aa2854f7013	-6.37801	-37.34967	3	Gambiarra Construção
+06746aa5169e488eba535d9561ac6ed0	-5.14489	-38.09936	3	Comercial José Dino
+06ba190eb3464c0b80c28d369a8df883	-6.46052	-37.09634	3	P Araújo
+06d2c7f26e1045e7a2b58f5c1e713b75	-7.11902	-38.49991	3	Madsaci
+0762f080959d4d8390f34283bf39314f	-6.53144	-38.06023	5	Viação Santa Cruz PB
+07742080f012462b97e009a5dbf7fcb1	-6.12388	-36.81090	3	3N Material de Construção
+07863f6be59542259b451632d11ae80c	-8.13503	-35.85637	3	JM Madeireira
+078b0eb7f5c743ddbd07d97d1c96102d	-6.20437	-35.80426	3	Ponto da Construção
+08685579b9a64c448bcdff05052e6ab2	-7.78905	-35.59566	3	Comercial RJ
+097640175fd7425d858f87b1b55cf0e2	-6.76036	-38.22883	3	Central do Construtor
+0976857bb73f455ca78c15cb1c800159	-5.45518	-37.51894	3	RC.Construções
+097f0927797f4665848018adbac2b0a6	-9.38813	-38.23226	5	JadLog Paulo Afonso
+0afb319aa837472faca9b9468e800bd9	-9.78261	-36.34801	3	santa clara construçao
+0b804fbd5b19443ca3696b7c8d74c7f7	-5.18150	-39.28827	3	CCF Depósito de Construção
+0c1a996386d940b4b32f1948e575148f	-6.43550	-35.64430	3	Redecon Passa e Fica
+0c46cdc78c9a4453a31b1629afea0974	-7.80421	-37.79322	3	Constrular
+0d5105dcf49f43d0ae1070559a9aa7f2	-9.65844	-35.76374	5	CLSexpress Entregas Rápidas
+0d86503938d64d22a19b66c1bba52c53	-7.40387	-35.10529	3	MJ Construções
+0fedf0d3466c438d9cda7af215cab1dc	-8.26377	-35.98336	5	Lasil Transportes
+1046138c535147db88336e2861398ef2	-6.22842	-36.02129	3	Construlopes
+11347272cbe640898c607ef04b85973c	-7.17786	-38.77862	3	Pereira Agrícola e Construção
+11e55440191a4eaab20f1b0e293d9d6a	-5.72477	-35.24814	3	Casa da Construção
+11ebedd6bc99404f859bd09d389c7080	-9.56707	-35.75989	5	JSL filial maceió
+12be6aef57624a2a9db52beca0925e89	-9.36817	-37.24767	3	Premol Center
+12cab594f1534727b3ab771b33048fd1	-8.11496	-35.30251	3	Clara Construção
+13c1548f6fe9477b81348f471d5a2a34	-7.86944	-38.75794	3	CKF Construções E Comércio
+1442076b5e9f419fa9d6df710102b305	-8.08945	-37.64478	3	Madeireira Lira
+145f85c43a2a4683a24b4a3d897c5709	-5.67100	-39.19147	3	Renovo Matérias de Contrução
+14b80e12bc1c4d32bf2b1c698f8b393c	-5.85208	-35.21035	12	Kalunga
+15175bd8009b4230875b433a5b080782	-7.23883	-35.87085	5	Terminal Rodoviário de Campina Grande
+1535039cf2394e6f8860d1032dfcaa20	-5.11994	-39.72944	3	Jurandir Construções
+159030e13a574302942b30aa5d8a8fbf	-9.55360	-37.38053	3	Esquinão da Construção
+16761ca7e06a4fa9826ee3dc73eafde8	-8.67605	-35.59119	3	E2N Materiais Eletricos
+172f7f0b0037416e94343e4ecffa5fb1	-7.77974	-39.94154	3	Madeiraço
+17b9450de0d14b66ad3336867c5dc8ab	-7.09298	-35.22884	3	Madereira Santa Rita
+187d4f24797e4766b21eccad2a0b3674	-5.89633	-35.76265	3	Aço Potengi e Pré-Moldado
+1a94031af6d540479d666675c47bf0fe	-8.66530	-36.00734	3	J&R Construções
+1adbc092c3c14e889c97f8e9d8de72e4	-7.60040	-37.54135	3	Madeireira Do Trevo
+1b4af7c3416d4359a02619e8d047ba3e	-8.37607	-35.45204	3	Comercial Andrade
+1bfdbe5b471249b7a6166631c4e67cec	-9.74646	-36.66266	3	O Telhão
+1c04316439c44270a53d3d09d7e8293d	-6.45535	-36.20511	3	Constrular
+1d087942acae46f5a4c70b8ed45ffe3e	-9.38069	-37.99969	3	Ayrla Grant
+1d72e41dad3e4886bb4538cbd5dc81d5	-9.65390	-35.70908	5	MDias Trading
+1f3f3649e779484196928406596a2741	-9.56928	-35.76849	5	Termaco Maceió
+1f6d878f363743efb7fbe4945a80d9f8	-5.53733	-35.81698	3	Macena Material de Construção
+1fb6d7370d2a486abef73aa7379f9cd7	-5.80967	-35.20850	5	Universal Cargo Transporte de Cargas
+21212921181f4bb4a42dfbb8f5d1d83a	-7.55408	-35.45107	3	Madeireira Central
+2129afb6ddcd447d875261705cdcca87	-7.02830	-37.27751	3	Sátiro Construção
+226580ed01384ae1a3fc1f86fc5a0444	-6.72887	-38.44848	3	São Cristóvão Construções em São João do Rio do Peixe
+227fd836da5e4cae983c57bc243e0fb2	-8.51111	-35.37569	3	Itamar Construção
+2313f75e3efd4654a3a7e5bb9b0310ba	-9.63909	-35.72718	5	Real Alagoas de Viação Ltda-Terminal Rodoviário
+23512f04191144f8936d6bbb6bc2f9cf	-8.07004	-39.12846	3	Salgueiro Construções
+2396576d7c41494a8c65b9b0ae10d69b	-5.19325	-37.37318	5	Transportadora econômica
+23bdf428356945d7ad827698a4a01d01	-6.41363	-38.01670	3	Construlider
+2485c434157b4c8eae58395903b25127	-5.52155	-36.38682	3	Comercial Costa
+251e3050b6f34066b784289dcc741b06	-5.10906	-36.62950	3	Paraná Ferragens
+262a46a1734945a3ac58ee86509f4503	-5.66265	-36.60112	3	Saci Angicos - Rede A Construtora
+265c00c39d0c49f1ad9190af5764cbd0	-9.05551	-35.24197	3	Construction Azevedo Maragogi
+282c526d284d4f41b32228fce68cbc93	-6.73403	-38.72388	3	Prematon
+28d8acae2693402e9a64cb31259cf8fc	-8.81583	-35.18928	3	Construlyra
+290b5874acc84f129c5f7fce41218da7	-7.88853	-37.11938	3	O Paraibano Casa e Construção
+298a18e7c9234392b6af976884b13665	-7.47886	-37.27357	3	Complexo de Chácaras Manoel Jorge
+2a040f14eb644c038c363c4d39c883d6	-6.07256	-35.33666	3	Deposito Nossa Senhora Das Graças
+2a196cba37b44edfa9eabf19ff789450	-8.46924	-35.73258	3	Ribas construção
+2b422d9e238e443890c656a3fc54d503	-5.85431	-35.20132	5	L'auto Cargo
+2bebaaa21a2b439a91ff63496f988d94	-6.04825	-38.46132	5	Rodoviária de Pereiro
+2bf2fa40b61c48478478854fe86ce195	-6.97498	-35.71358	3	Loja Rapidão materiais de construção
+2d2316ce08fe4dd2abe5e6b83b1765e6	-6.08905	-39.45599	3	Construnorte
+2db616301d7d42788c09a5b577900490	-5.63958	-37.25826	3	VF Construções
+2e6b39ca36cf4ce693497409bf50447a	-7.54647	-35.70622	3	Casa Nova Material de Contrucao
+2e98acc219d24d3b874e17c8b59907be	-7.98740	-38.29337	3	Andrade ConstruÇÕEs
+2eaec2c2d78749de84fc41085898a25f	-8.62466	-37.15681	3	Vidraçaria G Siqueira
+2fab860f2ea94fecac797ec181c68758	-7.12560	-35.42432	3	Nutriforte Material de Construção
+30df11a1b6fe4b459c032bbda6192f5d	-8.71084	-36.41772	3	CPM
+32876bdbea9346bfaaa8555fc414b960	-7.83744	-38.10283	3	Triunfo Construções
+32fe28f6c12c407daa8f6e28114aac7c	-9.14849	-36.01336	3	Comapal Agro Home
+33b5ec43885343dba5d5fd32b522d029	-5.07728	-37.61822	3	Constru Freitas
+33d67629e62346d099e86668fd2e1313	-9.56622	-35.76359	5	Distrito Industrial Maceio
+34cbdfa67d614060835b669c6914d1bb	-7.23068	-39.40797	5	Empresa Gontijo de Transportes
+35b21bb449d241b9afe498e7c3857879	-9.52984	-36.98585	3	Construcenter
+35b6ba9cfca64149bf58b678f34ab6e5	-9.77854	-36.10122	3	Retocar
+35f4a4727c3c4308868d05281acc25b7	-7.83806	-35.75925	3	Armazém França Ltda
+3637d82d3e2e41ff80134d6a8cd3ca66	-7.24445	-35.92628	5	Joselito frete
+3686c034513343c082e1ab4b3af5e571	-5.61599	-38.67188	5	Auto Click -GT-
+36fcca28325742bfa0d29ca58263cf2b	-8.28194	-35.96912	5	FIEPE - Unidade Regional Agreste
+3801f078507f4889a32ebefed22ec2de	-6.11124	-37.95639	3	Marcos Construção
+397733da450140988566539a71c9e4d8	-6.94386	-38.95852	3	Construshop
+39ca717e33da45bda77173df6a0fbb19	-5.10847	-38.37282	3	Líder Max Construções
+3b112416bc07496bba57ae98daaee122	-6.44007	-35.78594	3	Construcenter
+3bd86b13b73b42d89050ca8a05fef6a4	-9.58708	-35.75198	5	Gênesis Transportes
+3bfdaaa0b1c04590b6ae4ba57af6e8e1	-9.58039	-35.77015	5	Hermerson Transportes
+3c2a695b58104244b0279221fb8116d1	-8.34005	-35.01153	5	Tegma Gestão Logística
+3d1b75efe6f34985bedbf83bb3a0887c	-6.87528	-39.87182	3	Canteiro de Obras
+3e20687bf38e468a9ab0b95350ad0489	-8.31844	-36.29175	3	K9 Construcao
+3e36e5324d254f65996a162a2370e84e	-5.61326	-38.76368	3	VR Reforma e construção
+3ece52eb2bf547c6bf96da94c677eb04	-5.98282	-37.82036	3	MB Construções
+3edc67ae2d0f44a9b0646678d8689825	-7.04189	-39.28082	5	Disk Frete Guilherme Borges
+3f982329251c4e5dba274d9b5b10e5cf	-7.09522	-38.17160	3	Mercconstru Freitas
+3fb96243ad2e4bea90fee0322db69c3c	-8.96900	-38.22274	3	Piaba Construções
+4086f30ef76b4ba4bbb3d707e3ef1801	-9.25868	-36.29930	3	Comercial Santo Antonio
+41730b7230a8451dacb4bf9d3694bda8	-6.59334	-35.05728	3	Santa Maria Central da Construção
+425b4b78a83a412da4ab4fb26ac5cf28	-8.30202	-36.00383	5	Dpc Distribuidora Caruaru
+426fe6e6a22242e798b175c2dbc10a6a	-6.40630	-38.32311	3	Construcenter
+42a8dd02186a4dd2a6aebe185d6cf4cc	-6.64253	-36.25418	3	E. M construçoes
+4380b826c5a247209d4bbe69830e6fec	-5.56511	-36.88785	12	Galdino - Areia
+444d67f2acd0435ab68274072362229f	-7.84823	-35.23151	5	Grupo Transrota
+44527830f0954c2faf54eccd15628a2d	-5.80295	-36.88863	3	Varejão RC
+44ade18250274aa696b3eb870e40bcfb	-6.27907	-35.49780	3	Pague Pouco Loja da Construcao
+45c4e7a577d640308bc172977d4c1c4c	-5.92323	-35.24809	5	shv logistics
+4650bdc8d3e5414f95924d2985bd1668	-5.18855	-37.37473	5	Zeagostinho Logistics Transport and Distribution
+46d9c08954714f9ca8205c51dcc30287	-7.30224	-35.88956	5	Campinense Transporte de Cargas
+46f0851830d24243af16770eb6cf305e	-6.88736	-38.55379	5	Rodoviária de Cajazeiras
+49eb7eef070e433c9c7a5a329d071cf5	-6.34109	-37.74698	3	Reunidas Material de Construcao
+4bc4c2a96c314dd9b21a358d6e594a91	-9.32673	-35.56801	3	Camarão construção
+4ccacdd94e564581b7df2d437dca0c07	-7.29002	-35.61053	3	Vidal Construcao
+4d3e4f9730b049d6a8347ead994ea4f5	-6.70210	-35.53850	5	Terminal Rodoviário De Belém
+4dcb3039d4314cb79bfca03ab791a9fa	-8.59917	-38.58054	3	RS Portas
+4dff8bea6cda4ddc98d35da815c52162	-8.88010	-36.50201	3	Dispal Construção
+4e8ee65679944fff9f03ff0ed87000d4	-5.86162	-35.25841	5	Distribuidora De Água E Gás Pai & Filho
+4e96be860a7342429338111103ede28e	-6.78637	-39.29211	3	Depósito e Construtora Pedro Empreendimentos
+4f2eea6171ec48679fffd2aa6c8a7a4c	-5.90602	-35.26231	4	Stamp Distribuidora de Embalagens
+4f6083d240564976900db8e9b02d2712	-8.53902	-36.72046	3	Gibinho Construções
+50bac43b46844f40beb0a8a414450905	-6.85310	-35.49556	5	Ra'pido Figueiredo Transportes
+513274e0b6f242579faf3be9e77c4af0	-9.46590	-37.45393	3	Pré-Moldado MJ
+513c8f6f4f8f4d61ac937fc1895b1b56	-6.24592	-38.91451	3	Deposito Carmesim
+5144861b8aa041f497052a0a6362e621	-5.58598	-39.37088	3	Jacó Construções
+518998b09c9b4447b64303bcdfb70fd1	-9.50047	-35.81138	5	Arise Mudanças e Transporte
+5479b624516d488a98c94408da4bdf91	-7.21669	-35.90629	5	Tabajara Transportes de Cargas
+551bd31977bb4ff993d944e1c7583242	-7.56670	-35.01919	3	Lojão Do PVC - Goiana
+57dcbd8ea6924666b65a296a27571f03	-6.58336	-36.77416	3	Darci Construções
+581fc2d798c347c28e18e9bccab98bea	-8.53667	-37.69060	3	GM Viana Construções
+5900f36e44aa4f5cb8e9b82fe9d034e3	-6.60543	-39.06287	3	Renove Construções
+59b9f389e1ec4c5fba7f2726ba421936	-5.77605	-35.20441	5	Treelog Logística
+5b4dbcbafe2646f0b9213f91a8328a99	-6.53375	-39.49763	3	ConstruFerro
+5b6b6adbf8ee4b3f8233ee559293297c	-6.81487	-35.13988	5	Chagas Reboque
+5b767b5fdae04afd85f2ca66272f006d	-7.30190	-39.30380	5	Empresa Itapemirim Rodovia'ria
+5b9a06d7a5124630a773fb38855e1c2b	-8.65970	-35.15426	3	Multi-Coisas Casa e Construção
+5c96f5c7bfcc41398a9bcbd6494122aa	-5.06297	-36.04930	3	Marcia
+5e4aea8918fc4045a5205ce17eec9c96	-5.18805	-37.34411	5	MG Bezerra Antunes Logística Transporte e Serviços
+607318233bae485bb6fdb2b6c537042c	-5.11078	-35.96639	3	Varejao da Construcao
+61bee78b36d24c869fed7de9f4775229	-5.07491	-37.99034	3	AgroConstruções
+61c51230bd50440483554c7c102a4bbf	-8.61012	-35.95167	3	Loren eletro
+61e647809eb3412a96cd0b2c25dad385	-5.30784	-38.92037	3	Casa da Construcao
+621181b076094bc49e41abbb8df0bf5b	-7.23259	-39.32745	5	Disk Fretes
+62af2d40d6374564a065d486a2620994	-5.70057	-36.24974	3	Comercial Nunes
+62d075077bff450aaac89eb46c8cbd21	-8.51531	-39.31033	3	Cabrobó Construção
+6327cd34b2ce462c9da049d0e23f4160	-8.30138	-35.97973	5	Trans União Recife
+633faaf376cd4fe1b5d8f1d963c77763	-5.46887	-35.55896	3	Depósito Nossa Senhora de Fátima
+63ba850204d5453d9376b6fc32802fa3	-9.02663	-37.05365	3	JC Shopping
+6432c4586616478893b7b0520c38e781	-7.22745	-35.87060	5	Amigos da Torah
+6539cf6048a641e591ea438e9b528f1f	-7.58313	-39.28129	3	Comercial Araujo
+65beb55855a94a6cb55dca3c8265415d	-5.88832	-38.62207	3	Vidal Material de Construção ✅ em Jaguaribe CE | Produtos para Construção Civil, Consultoria de Vendas, Decoração.
+66b74afac94c46dd843c167b9540e000	-9.58603	-35.73286	5	RLuz Logística
+66b815dfe9c345cfb887f50500123f2f	-6.94914	-36.71867	3	Material de Construção Aliança
+66bcb0a123794d15ad7da04821e6a9c1	-9.11964	-37.73328	3	Freitas Materiais de Construção
+66d123f9cc6347eebcc8811679c8e32b	-9.56061	-35.76609	5	Exata cargo Maceió
+66ef0379116348aa9a64aebd2615eacd	-5.75025	-39.63781	3	Freire & Nascimento | Materiais de construção
+67a4bbdf70eb430c931a768e90fedc56	-5.88832	-35.25469	5	L&K Cargas Express
+68b5c0508a244e26ab4e7a47937062db	-5.25199	-38.12501	3	WR Construções em Tabuleiro do Norte CE
+6a7ae800984d4df49d594d6fa06c0367	-8.29243	-35.95107	12	Kalunga
+6b682c72e94b4e1fa85f0a4fbb8742a1	-8.80797	-39.82262	3	Fred Madeireira e Materiais de Construcao
+6dd6dedf795144888558496845f10039	-6.88904	-38.54637	5	MID4U
+6e0958f056224fffb4d6b36d7d3bd867	-9.57623	-35.76811	5	mudanças e fretes
+6ec071106369480da221fff0f86fb5bf	-9.67116	-35.83817	5	TLL Transportes
+6f25c304d9a4400fbc85a98a5a3b388f	-5.18024	-37.36344	12	Kalunga
+700691b286f3419d8d76a0244ad2d5e4	-6.40753	-36.80578	3	Cerâmica União II
+70474294cc6646e3aa57787dce9b6ad4	-6.68829	-36.65788	5	HeR Mineração
+704e4713a4a24334b43ec5de6a0c8c32	-5.23100	-37.32141	5	Top Guindastes Locações e Logística
+71bdc7481c2144de9464907cf64eed8c	-7.19948	-37.92393	3	Rede Fácil Soares Piancó
+71f9792376f14c29947bad2c1ed01c5e	-9.58578	-35.76456	5	Viação Cidade de Maceió
+72de220d72e346238d2e19a0fe3c2fcb	-9.56914	-35.76872	5	FedEx Express - Rapidão Cometa
+72e3fa90c9ba4d1f95bebfe2bdffb3c9	-8.29326	-35.04614	5	Translesto Transportes e Logística
+742769a847aa4a61901875d05283f3ad	-8.17364	-36.19426	3	Ideal Contruções
+74a692267d2c44fbb8e6f8b1319b194e	-6.45164	-38.55019	3	Gomes Material de Construcao
+762dbd9baf194c46865215978f13c3d9	-8.14926	-36.37023	3	Ideal Construções.oficial
+7701756ee76e4725b8fed9adf1e9f972	-6.68333	-39.75796	3	Construcenter
+772177b4712844f1844e8e4fd88f699e	-8.24850	-35.00037	5	JSL Cabo de Santo Agostinho
+77ea2f6e353448a2bb938d7fee79eb80	-8.46774	-36.77412	3	Ezinho Construção
+77ed38fde45a4c0eb3d640844d01c96e	-6.11074	-38.20541	5	Loja São Miguel
+7832e3deae8c483f8b648f80b1709170	-5.77681	-35.20521	5	Hunos Import Export
+79df76fcf24344ec8106c4caff3b4508	-8.27390	-35.96626	12	MBR - Depósito
+7b1883e9428b4ca09ed80d31b0574f8c	-6.59751	-37.62511	3	Lojão Da Construção
+7bd1c66956a64dfd8d09fd17ff540505	-6.88914	-38.55647	5	Marajá Transportes e Logística
+7be72dc620b646918ca53be597a49062	-7.73919	-36.07863	3	Comercial Costa
+7de5c179c571404dab2bce8c322a41cc	-6.40214	-38.85938	3	J.Aércio Construções
+7e2863e3d23043d9872127e460ca0e7a	-5.89170	-35.25323	5	Braspress Transportes Urgentes | Natal - NAT
+809787e76daa4ca2be5905b1ba930b43	-8.75448	-37.33968	3	Fernando construções
+811bc13b126746b68fddb1fee4d4af08	-8.25888	-35.97614	5	Campinense Transportes de Cargas
+82566d8f7f7945cdacabecdd6cbf0246	-5.82056	-35.25694	5	Empresa Alves Garagem
+83cc53ce7a37402aa22acac04f43faf0	-5.81343	-35.22670	5	Transportadora Potyguar
+849dbcd6025149898b83b2037b880fd8	-7.51061	-39.72545	3	Construvip
+86da0957157f47969b89f9a154ca7267	-5.20089	-35.45909	3	Adriano Móveis
+86fcc15141fe449794ea5173f61e3cf0	-9.48128	-35.85313	5	Sátiro Transporte
+872c5daba80646068d4f02019bff98b8	-9.08628	-35.25890	3	Escritório, Santa Luzia Areias
+877f13e53bc047148b47b7cfa657ed99	-5.79615	-35.21830	5	Victor Delivey
+89e069d7f44b4e3bb69160cda7e02f86	-9.10393	-38.07723	3	Paulinelly Construções Caraibeiras
+8a3e716e774b428f8341cd369e12d9ea	-7.53521	-37.81804	3	Santos Construções
+8ab4422a318b47adb8dd56a3d976c74f	-8.42442	-37.06104	5	Reitoria São Miguel
+8bd8ebe41f074e1e91c01e8bb3e00459	-6.77642	-37.80134	3	Agroveter_Construção
+8c655476ffd2448883b5237281629962	-6.92788	-37.09478	3	Sempre Tem Material de Construção
+8c65afc2804f4e50ac2779cd7b6fa5f5	-5.97510	-36.07358	3	Bom Preço Materiais de Construção
+8da98285d5f14e5dbc0f7193f956ab6a	-7.75124	-37.64003	3	Constrular Afogados
+8e3f7a99a9c24ee6b47f0c4b56cd90e1	-5.80401	-39.41682	3	ConstruTop Piquet Carneiro
+8ea41cff383f4d89a27ba043b3312c02	-5.74835	-39.62874	3	Construtop
+8faf834290c3472386f08ee6d3c009f7	-5.90439	-35.25918	5	Avex Logística - Matriz
+92a2f71e60fa448998024dd3178ffb89	-8.25413	-35.00705	5	Armazenna Centro Logístico
+9649e19c9abd4f7481390edf7f44cb5f	-7.07543	-36.06174	3	Armazém Brasil
+971711c222d34fe6866de18a8f2338bc	-9.75207	-36.63655	5	Tal Transporte
+97f9bc35505046e9adf7423dd33acf8b	-7.74238	-35.87904	3	Comercial Brito
+9a8f3c7568b84ee8b422fa1d3c655cfa	-7.47938	-38.98080	5	Rodovia'ria de Brejo Santo CE
+9b0e9c24ed7d4854b9c54e9b0e95de87	-9.50876	-35.81515	5	Arise Mudanças e Transportes
+9c097aa3dd00466b8cb785964edc908d	-9.67052	-35.83937	5	Celog Logística Alagoas
+9c4cb48d2aa14a209f3b24df5bc83bec	-8.28076	-35.96910	5	Azul Cargo Express Caruaru - PE
+9d68de797a6a4b9b88fe90467a43c9aa	-6.87244	-36.92073	3	Rede Fácil Hagamenon
+9ecc150ea9c74376ac3b509d1ad761fe	-5.17137	-37.04075	3	Tulio Construções
+9ed23d1b454345189ed48f8f743d3e3e	-5.81843	-35.22191	5	LogExpress
+9fd68ecc25844c259fa69543d66ec5f6	-9.61058	-35.75084	5	Dg Fretes Mcz
+a1889bbfc8184131bc217aaefe1aa43c	-9.05580	-36.62292	3	Material de Construcao Santa Teresinha
+a23c3f4a737b4d169b371c8ae08a6365	-7.75598	-36.31636	3	Rocha Silva Construção
+a4d4b1f80a094dfd8b115b8d9c88e3cf	-9.67713	-35.76006	5	Vix Logistica S A
+a5c01ff7c11447aa8e2e5248399218bd	-9.56734	-35.73987	5	Alagoas mudanças
+a5f07a3a87c94d69959650c915e00fa0	-5.62601	-36.87207	5	Br 304 - Itaja
+a6edfafbb888400a8903440757416efd	-8.30660	-35.09247	5	Fontanella Transportes
+a898687c81af470ab8e39049d4bf03ef	-5.89413	-35.25866	5	Termaco Natal
+a89bb8ed72274107850b4f410ffaa577	-7.22942	-35.87332	12	Kalunga
+a9c7d8ddd40e4293af07604544958bcb	-8.06989	-37.27318	3	Cordeiro & Caldas Ltda
+a9e1e4d0e9cb4add8de49fdd46866e3b	-9.37360	-36.24316	3	Pala Cimentos E Tijolos
+aa2de1956c72496eba426ac78e3da883	-5.65839	-37.79670	3	Arteflor
+ac5a66fa63e244958ead64c39d5d3f75	-7.55384	-38.50580	3	Shalon Construções
+ac8a3e8fb8014cde8bfcfb51f77928ab	-5.98362	-35.58133	3	Comercial Figueiredo
+adddf1e7f8c148beaa8e9689800e4079	-7.22260	-36.63181	3	JR Material de Construcao
+aefa101750364b798d7410c42407c098	-9.66770	-37.12601	3	Constru Center
+af378f549c6b4ba0be00545335214d49	-8.12231	-35.09682	5	Mudanzas Caucau
+afa074666feb4e5395ea567d3a4266eb	-7.21259	-36.82576	3	Madeireira Pará
+b182e6f590744bda966ae6b8d68a1ab1	-6.88408	-38.55103	5	tnh_novohorizonte
+b1b9d3a45a1742839d2577ddee7ff473	-6.34253	-39.31681	5	Alécio Emplacamentos
+b260993cf3b3498f92220cc571525392	-6.09340	-36.47271	3	Comercial SOLAR - Redecon
+b32d8a10b9114b59bb591813165910ae	-8.18647	-36.70255	3	RoSil - Materiais e Serviços Poção-PE
+b7c30c0219824c079c0fc71ddb5c3753	-5.88516	-35.23004	5	Rio Grande Transportes
+b87e626c2ce94d7ca300995bda1ee63c	-7.27790	-35.89747	5	Viação Itapemirim SA
+b89f26e8927f4751989e9fe099a45e75	-5.74866	-35.26569	5	Cesar Frete
+ba40d5cc34d74c7a8e60187a642872c7	-9.91948	-37.27597	3	O Baratão da Construção
+bb72d2798d9c432388cccaf211a16ba1	-7.53349	-39.11602	3	Depósito São Pedro
+bb8fdfb52a70408682a31a5bf705a0fa	-5.17449	-37.35093	5	Acon Express
+bcfaeba6292e4717aabfe080587d7e74	-9.26722	-35.37371	3	Tavares construções
+bd1f88d0a92a4ef497daf42540823731	-7.38067	-37.18965	3	Constrular Deinho & Ciza
+bd66cec4a1ba46699848e1b572dc03a2	-7.60157	-37.31077	3	Agrotama
+be1233939bb04ff690f2e0a08e38cbe0	-9.38964	-36.75699	3	Marajó Construções
+bf125569f2054a13854a95fbcf2be655	-7.42667	-38.26556	3	Laryssa Construções
+bf69033bb9994ed59c349c3d85610800	-5.90813	-35.26351	5	LDB Transportes de cargas
+c12a5d013ef54b3298c63ebdae34d4c0	-6.63706	-35.79441	3	Kika Construção
+c27de65d27f7411ba1ed45b4b034133a	-5.85177	-35.21395	5	Amara Brasil
+c69fbcb4537d4d6a9390a73a4910b929	-5.34791	-39.51700	3	Têtê Construções
+c73088ae4fd84bd39f6d5bcb8ef0d2da	-9.66709	-37.79640	5	Terminal Rodoviario de Caninde de Sao Francisco
+c938a311f77f4e619d0ed3d4d7b32cd3	-8.22983	-39.37644	3	Terra Nova Materiais Marilia
+ca0a591836f2462783b4c8d5be02daf0	-5.19627	-37.33983	5	Mudanças e Transportes
+ca52950a7c4a4f7bb93db0bb84e41f1a	-7.25092	-39.13623	3	Ruy Arrais Maia Neto ME
+caf4e83a90444b2ca73ed98d31acd211	-7.26098	-35.88724	5	Rapidão Cometa - Filial Campina Grande
+ced5dea560b5424d864f04afe7b7713d	-8.48039	-38.48957	3	RibeirÃO ConstruÇÕEs
+cfdc47c109ae4de585db89be70fc4ce9	-5.59823	-37.69537	3	Construtintas
+d1f80d57698542b5815f638d53551a6e	-5.86837	-35.21105	5	Jpm Transportadora
+d1fb2e078cb14277a8c7f4dee61f5b11	-8.28978	-35.02515	5	Transwinter Transportation & Logistics
+d37c4d8773fc47c8b60213a15add5245	-8.75406	-38.96232	3	Sertão Casa e Construção
+d3b036e4abd84f948b1a89c4a42d22d7	-8.28860	-35.02787	5	Superação Transportes
+d4511a3050eb43dd870533fc4466f9e0	-8.28510	-35.02473	5	São Judas
+d4c166223a324b1cab80b9efb587b0c9	-9.58540	-35.76165	5	Envio Oficial
+d579a63ab6a042069a1ea91626dfed5d	-7.24165	-39.30844	5	Arco Logística S.A
+d6b754862251445eadf5e7c13022db30	-7.23325	-39.34461	5	DANLOG Transportes e Logística
+d6c5443c13c04b6c84eb3e0af8ab46f2	-5.46716	-38.40876	3	Tj Comercial
+d85264dfa87b460c8040f793fb3bfc42	-6.76474	-36.24358	3	Ramos Construções
+d940347163d14dd4ab7ffa2bf9d383da	-7.95579	-36.19955	5	Arantes & Vidal Transportes Ltda - EPP
+d9c3b682d05c4336a4b52897fb95bdb6	-5.83073	-35.23489	5	Te Levo Transportes e Logistica
+dc50c731ec7e4ad195d768a787868262	-6.04162	-37.02473	3	Comercial Lopes Jucurutu
+e005926bd97945cbb18e4c48325dac27	-9.56200	-35.76216	5	UBT
+e135b64d4c174e419292a587cb13aca0	-9.75913	-36.66452	5	Junior Turismo Arapiraca
+e272c7ebbb644795abe1815828af234b	-5.77624	-35.20336	5	Superservice Inspecoes e Operacoes Portuarias
+e369be35ddab422382a02deec5f50f9b	-5.97383	-35.26515	5	Baldessar Randon
+e4493b1cc22b45e39724455267015a3f	-6.14733	-36.71983	3	Beto TT
+e6944a06967a4b20979aa26bcdcc6eeb	-5.85088	-35.21144	5	Transrocha
+e7ab92c698de4891818bd0c0de2ee803	-5.29995	-36.75948	3	Fernando Antonio
+e8b89d06add244bd8923432e70fab43e	-9.62556	-35.71620	5	BBA Comex
+e8e9ab2993364a7588ad88e780923b6f	-7.25615	-35.87972	5	Transportadora Transfe
+ea181307cea14c00b2b839107a64393f	-9.60833	-35.76276	5	Transvans Transporte e Turismo
+eb23d54bd1f342f580cd40add24f6fc9	-5.81296	-35.20475	12	Kalunga
+eb7c61e5097445a4816aa0a662892184	-5.21432	-37.33010	5	L'Auto Cargo
+eda451d042fa413cb602aca69ceaa6ac	-6.44447	-37.92921	3	Lojão da construção
+ee4aed00a8e74259b1e1aaa2911c8d86	-6.25116	-39.20040	3	Quical Construções
+ef3979e7b9034376af7df523138bc97b	-9.63386	-35.70154	12	Kalunga
+efc4bd8201264bf7b4c65acafef06780	-7.85745	-35.26154	5	pai e filho transporte
+f3e9e68a8bd745ca936c9a8d32db1906	-5.13601	-36.38962	5	Bagam
+f3fb281e5c7449c0b6c08aaa5603c847	-7.28403	-39.32313	5	Braspress Transportes Urgentes
+f43b246c8aa54bbba456878ba3e27930	-9.63795	-35.73776	5	Precision Comércio Internacional
+f626500e92a9489da54c93cf33fb0882	-9.83963	-35.89615	3	Material de Construção São José
+f73b9bf296094f8baf2cd9bdbc387b01	-8.10370	-35.02637	5	NDTex Express Transportes de Cargas
+f7f886fd327c47db83471a206ecd71c3	-9.55931	-35.76962	5	Atlas Transportes Filial Maceió
+f8ef7fec3d0749c986529a9d14a73117	-9.59807	-35.95950	12	Dona Gel - Gás e Água
+fa670a771f6e45bb9d0f22fc3adafd3d	-7.48572	-38.98537	5	LD Transportes
+fafc8a17baf44cc799ac34f6e2dac3a3	-6.50079	-37.45518	3	Lojão da construção
+fcf2e2cec04b48d6befab757646ce5d0	-7.62740	-36.60555	3	sira_casa_construcao
+fd7de1af45644ee89c8f7b00a5fc550a	-7.09216	-39.68206	3	J F Construções
+]=]

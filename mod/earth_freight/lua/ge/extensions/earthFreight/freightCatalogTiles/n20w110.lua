@@ -1,0 +1,154 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00e484adb526428d932456c5b703d0ea	24.79825	-107.43319	5	Autobuses TIM - Culiacan
+01be252f92f64d9d99768434b0761e32	24.83179	-107.39184	5	Paquetería Y Mensajería Valquin
+02924d9d81a94b90841cb197585f6e61	20.69856	-105.19872	5	Fletes y mudanzas Hnos. Rodríguez
+033f6f77aab74d81b0a9fb70a02c38aa	24.79748	-107.43273	5	Interbus Sinaloa
+049e66e21a1946c79f7e13c5adb20c88	22.90268	-109.92012	5	Centro de Envío FedEx
+05292d995b72494d84ae4df1cd0e7c0d	23.23059	-106.39596	5	Transportes Oceguera
+057353f34fff42ae9d3cb773902ac666	22.38631	-105.41753	3	Materiales para Construcción Flores
+05f994c2a405404f94c384192a1fc56f	23.91751	-106.87144	3	Bloquera La Roca
+085fded90b5a4aaa903c5b703838c926	23.28187	-106.41216	5	Transportes RAM65
+0cd4227c6ef84d03842f6679453f0d6e	24.79955	-107.39009	5	Alianza de Permisionarios y Concesionarios de Minibuses Blancos A.C.
+0d09007e9e364c659ed486a76a68a451	23.20932	-106.41686	5	PMM Paquetería + Mensajería
+1011b9a38a6a4044b6605503ef4454d3	22.89377	-109.91911	5	Fletes y mudanzas BCS
+10ae05224420451b9652570476dd3197	23.21011	-106.41758	5	Baleros y Retenes de Mazatlan
+10cce4c3d7b043c5bbd6b326c9764c54	24.79274	-107.37421	5	Reclutamiento Castores Culiacán
+111dd217b23d4fbca4714d3ebb344a4c	21.03693	-105.25233	3	Concreto Estampado Sicone La Peñita
+142ab9bcf2d84f418b5a827b6590b273	22.83440	-105.78049	3	Imperquimia de Escuinapa
+148d0ff5e6774cc487694bbeda78d195	23.19845	-106.41447	5	Corporativo Aduanal Osorio
+17124a58424c4647ac37585d62f274a2	23.23298	-106.41515	5	DHL
+17b1e6a77a714445a8d109bc1e0c610c	24.80639	-107.34439	6	Fletes Y Servicios De Sinaloa Sa De Cv
+180dc4ab8199425a8450beb2a8ef57be	23.23157	-106.40377	5	Importaciones Sandrita
+1833741fcf924e29bd56a67ecb3deb61	23.18865	-106.27858	5	Paquetería Tresguerras Mazatlán
+185cdeb95e6b422cbe4068d351717889	24.42159	-107.21795	3	Construgar Quila
+19423e25f4f54bc1a4f98f46f69bcbb2	23.22592	-106.42196	5	Enlaces Terrestres Nacionales
+19cea5f3db314bc6b4da72856d62d0a8	21.74268	-105.23306	3	Pinturas osel
+1baea96b30064fa7b78f907ccf66e3f7	23.19186	-106.21657	3	FERREMATERIALES Y BLOCKERA ARAMBURO DE VILLA UNION
+1f3ceee94e894e8b892c362c0552b282	24.80330	-107.40294	5	XLPack Paquetería y Mensajería
+1f43e2b4b88a4a3aacae7c16c1ef39a4	20.73422	-105.28656	5	Acarreos y Fletes Vicsaay
+2673cd97bc584d23b785515c087a70c4	20.68792	-105.22305	5	Fletes y Mudanzas Mojoneras
+2bc2f29c88df4de799fe6e98f3d08e2e	20.62989	-105.21725	5	BM Fletes & Mudanzas
+2da1c5f77772489d8a6ed42d3dcb3b4c	20.69682	-105.23893	5	DHL Express ServicePoint
+2ecaa282fd6342edafdb46f55351d777	20.68020	-105.24434	5	Puerto Vallarta Customs Broker Agency
+2f4de7a5a2124491926625198478579f	22.90180	-109.93150	5	Cargo Baja
+33ed59ce98744ca088a94fd2f790320c	23.23494	-106.39083	5	Reclutamiento Tiny Pack
+3752ced3428140bdbf2bb68467bcbe92	23.95991	-109.90430	3	Materiales La Curva
+3b2aa35884fc4b6a85945b9946a03a67	24.80237	-107.38094	6	Agencia Aduanal Mayer Y Asociados Sc
+3d6b50b13e864b979dab10a266e38649	24.79954	-107.39407	5	DHL Express ServicePoint
+3e822b9d9a0b469da73bac7595a855ba	20.63182	-105.20796	5	Mudanzas Y Cargadores PV
+3f5ad09de6d7447883e13c223ab72e36	23.16720	-106.26700	6	Fox Rent A Car Mazatlan International Aeropuerto
+4166d4ad1baf456293285aa118bbeb81	23.23204	-106.41197	5	Transportes Jat
+42824ad017344ba28bbb3884d065ee31	22.87918	-109.91885	5	RentaCar Express
+43c1ca1af74b4042a1855b4fad662026	23.20823	-106.36623	5	Planta Cosisa
+4464ab0a4564451697cdcebec977455d	21.17846	-105.13874	3	Pinturas Dupont Axalta
+47a71b8376cd4e9c92ca42e1df1a22f6	20.64882	-105.21667	5	Fletes y Mudanzas Perla
+49e75ec3a6d647efa0f491e5ad62e5a6	24.77235	-107.49546	5	TMS Patio Culiacán
+4a40164faa12438fbc928639666db84d	23.23121	-106.39645	5	Estafeta
+4d51418f7c6b4c1cb2f98a9b51aa6db2	24.79570	-107.43303	5	SiExpress
+4d9f1184e12f4eae9587c39341ef7e60	20.86943	-105.44077	9	Chica Locca Tours
+4f3013817fd74b37abcf41155f55ccc2	24.79747	-107.42892	5	Corporativo Tap Culiacan.sinaloa
+5075aa348e244411afc65051c3f7a976	20.69410	-105.24306	5	Fletes y Mudanzas Del Mar Puerto Vallarta
+50bd1a98c9df407a885167660ce4de54	23.22523	-106.42271	5	Envia Paqueteria Estrella Blanca Mazatlan
+5211d84450f648f999b780f92dc3fbbc	24.77799	-107.43548	4	Avance y Tecnologia en Plasticos - Culiacán
+56fcf12b03b949318be68d694390385f	24.66759	-107.66867	3	Materiales para Construcción FECAMI
+578e70fdfcdd4b36bed65d5e56e8bfa9	23.79592	-106.59973	3	Materiales para construcción Basmed.
+587fb71f0a6b4cf684fa0e9bfe041e93	20.67354	-105.24520	5	Veloz Mandados
+58db530403e94d21988e8c77436b5903	24.78090	-107.36181	5	Fletes y Mudanzas Los Compadres
+598d9e42b650449e8f60e2b2e41ba941	24.77868	-107.41381	5	Transportes vega
+5b7281b85e9d4038bad968c14f610214	23.24319	-106.44965	5	DHL Express ServicePoint
+5c5877e5c4db458b9d50cd7dfbbafb9d	24.76975	-107.36360	5	Fletes Pacífico Monterrey
+5ca5d25617324a57904e4a09e7ffc8fa	23.15945	-109.71403	5	SoluLogis Cabo
+5f3016fe24ae4798a91de1d5245dd75f	20.63864	-105.22150	5	DHL Express ServicePoint
+60e5c7a0beb0483592e73954716497c3	24.78712	-107.42286	5	fletes y mudanzas pcv
+61b48ac4d5a04389b71583cfa6b916f6	23.05290	-109.70245	5	DHL Express
+61e9c5fe08c64824ad97098730b47962	20.62939	-105.20872	5	Olimpo Logistics Solutions
+62ab99daa65f432389dc1ea657028234	24.77448	-107.44606	5	Coba Trucking Solutions
+6304eaf0844e45e1b7ad671d9525b17a	24.81984	-107.40555	5	AR IMPORT
+64c17b0bfa5943dfbae2606b7827d1bd	23.20445	-106.42080	5	Importaciones Sandrita
+65707c2f8c374324ac4aed8f3425b686	20.59351	-105.23848	5	JR Paqueteria
+689a20307a644fc4b93e7886d7beea5f	23.24342	-106.38986	5	Lizarraga Osuna Sara
+6d2ee37793fb4a1ebb4bdecafe3ac93e	24.76715	-107.45274	5	Transportes Esquerra
+6db1b8977fca4d9f98fe22f3665847bb	24.76087	-107.43614	5	ARCA Gestión de Archivos
+6eed3cf728874a1f8239305427c1aa05	20.71854	-105.20240	5	Bicicletas Y Servicios Especializados En Espinnyg Y Hoteleras
+70283c311f6e4837b6ed8e483141c6de	22.90258	-109.92026	5	Estafeta
+7564d1c657dd4cbcaa805c5ee9d380c8	24.73930	-107.42955	5	JR Paqueteria
+7579a4a7bc0247758809d376b96a8a56	24.59367	-107.35259	5	Mudanzas Rapidaz
+758c99611d664172a810f316f7ac732a	24.74240	-107.45132	5	Fedex Culiacán
+75bbc3a25f6a4969bc3e31b1408adfac	21.46315	-105.18844	3	Banco De Extracción de Piedra "La Palma"
+7615bd40d5c54562bb30737438b5af2f	24.81307	-107.38208	5	Estafeta Las Quintas (Concesionario)
+78d34271b97f4ad3a24f71da4a872db8	24.78827	-107.41594	5	Grúas Figueroa
+78db5e3db289453da87d0d2e7e764090	20.74460	-105.29413	5	Transportes Sánchez Jr
+7a0cbfa4906149c09cb381fee79c7c97	21.93979	-105.28918	3	Ladrillera Meléndez
+7bdce6113d4b401aa247edaa9b8a607b	20.75862	-105.34156	5	To Move
+7cbc32b89bcd4fd49471bdc76c8068bd	23.26059	-106.38326	5	Transportes Lizárraga
+7ce28e2a591245ea87ecbd5d9a9e2134	24.81371	-107.37776	12	Felher Inmobiliaria
+7fd048837a324e1b9235ab21ba3c24c3	20.75058	-105.32778	5	JR Paqueteria
+810dae1e5dd148fc9d6b8743ed6ffc63	23.22262	-106.41971	5	DHL Express
+85793fd43d8b431b9ab23fabaa07b8b6	22.89727	-109.94590	5	Grupo PLP Import & Export
+87319730b9e64fd8b579c17853c5ed48	21.54147	-105.28550	3	Ferretería y Materiales Amigon
+88c5d9e9d45148edbf4b13d7943393e0	24.81474	-107.43140	5	EnvioShop Lola Beltan
+894b25e3081c4927817b1e79d7dfd74e	24.77610	-107.43919	5	Sinapack
+8ccf686c814e49bcb9a788f430ac12c0	24.81204	-107.38424	5	Reclutamiento BJPK Sin
+8d3bf79f086d48d0add5ae1edc7db46c	24.76178	-107.40319	5	Jalados
+8d98fdfb8852465b8a3d68bcd0228981	23.06189	-109.69321	5	Mudanzas De la Baja
+90053cadaf2d445ea90a911c6f1cf53a	24.32052	-107.36243	3	Construrama Materiales Izabal
+914e06d04afc46d1bfec49b7cc2153f5	22.91789	-109.92479	5	Empacalo Envialo
+96f8fb1b441a48af80f54c7742db86eb	24.76532	-107.70170	5	Grupo Doble Rr Refrigerados
+97a71d466d9f4ce492abe62d874c0b05	20.62679	-105.22948	5	DHL Express
+9b85b09b9256453a81d7653e4f8676b7	24.79753	-107.43293	5	TUFESA
+9c7232a31a92411ca9e2b5b455bb6bd8	20.63962	-105.22146	5	Fletes Vallarta
+9f178ccd96e64e94bc3b1b827bed5acd	22.98324	-106.16351	5	Maricultura del Pacifico
+9f20d86f32e94003ada06e885fb163df	23.28388	-106.41090	5	Transportes Grupo Calderón
+9f77090bff1e421f809ad4b3fb5c5f96	20.73053	-105.28285	5	Tap Mezcales
+a22e69374f3244c29c24a9b17e4e7a32	23.19532	-106.41712	5	Baja Ferries
+a2f1eb756e03487081d2d95f5e6b032a	20.75496	-105.23949	3	Prefabricados el porvenir
+a429cf18e5ef4f9da36dcff4f60e6d36	23.23907	-106.43989	5	Transportes Aledarma Mazatlán
+a56ac674eac84ec0a3e158fff4b8c087	24.81398	-107.41949	8	Gileme
+a791cdaff2614200a01988c08d2982d1	24.76751	-107.39710	5	Transportes Lucky
+a8c069cb2c574cb9aa1303a114429da6	23.19590	-106.42564	5	Agencia Aduanal Machado
+a9b8f6f3032740aea7e28eb8de8f49f5	24.76359	-107.37171	5	Fletes y mudanzas express
+abc46518aa1e47efad501de303ab6092	20.75453	-105.37774	9	Chica Locca Tours Cruz de Huanacaxtle
+abcdcf7c2c5a47b8aab265548d1acb05	22.73507	-105.84752	3	Materiales Para Construccion Gama
+abeecfa3ecc04884ab47ef373718591a	23.24576	-106.39402	5	Transportes Julian de Obregon
+ad2d46bae699400d839932d079f77548	24.79760	-107.40365	5	Paqueteria y Mensajeria en Movimiento
+b09ae9a91a38407bb4aba67d02477fd7	24.41362	-105.83440	3	Dalileo
+b106e40a874f4b8aac1a6aab47e76461	20.75078	-105.37874	5	US2MEX Shipping
+b21cc7a75f2d474cadfe5781b41d236a	23.23577	-106.38967	5	Paquetería Multienvíos
+b250b7ac2c8f4c5083948b40365b6a8c	24.81568	-107.39986	5	Dieselpak
+bfc0ed9eb12a4255929c31945f5d947d	23.19713	-106.41504	5	MZT Servicios en logistica
+c0a9f17f92e84de7bb5f804b23ad6464	23.26731	-106.40700	5	Fletes y Mudanzas Gonzalez
+c46457076d8444b0a93c3183c824d1db	21.80916	-105.22030	3	Cerámica de Santiago
+c5a1425af691488ba2b65e180d1bf88d	24.77868	-107.43571	5	Paquete Expres Cul 01
+cd520b02100e43268f775ded541895b4	22.90269	-109.88541	12	Mini Storage Of Cabo San Lucas
+cedfe0802b744747807ce5bc3366d0b7	24.58797	-107.42813	5	Maxipista culiacan-mazatlan. Sinaloa
+cf1777b4588c4a5a9aac77d251272aaa	24.80284	-107.40471	5	Multienvios
+cfe72c6e4bb04acdbd7d112eaced46f5	22.90227	-109.92058	5	Empacalo Envialo
+d2ebe55d37d14da19727aee6feb633cd	23.24950	-106.43690	5	Centro de Envío FedEx
+d669bcf7ffe7404192bd155db9e7979a	22.88089	-109.91307	5	Estafeta Mexicana
+d6dd21ae28644e52a2f4512f0fa3f447	23.23323	-106.39005	5	Autotanques Watson
+daf8846bd1ab4baab61985630a540c7b	24.74031	-107.43917	5	Transportes Millan
+dcec9a4118d64f04a04398f61247e5b9	24.81755	-107.42400	5	DHL Express ServicePoint
+e14aca2d4e314930bedaecaac1347b48	24.82350	-107.40946	5	Transportes TCR
+e89c4c27f9d94b3ca4df2a40f6357670	23.26922	-106.41609	5	PMM Paquetería + Mensajería
+e8c93bd2db9146919dc80f23613d421a	24.79863	-107.40461	5	Estafeta
+e9f7acf2c81949a4850861d1e27760e9	24.80450	-107.35788	5	Valquin Paqueteria y Mensajeria
+eb716238a54245bcb965bee6561a7058	20.64259	-105.23691	9	Chica Locca Tours Puerto Mágico
+eb7d627e7cbc4ce2870d1945d6d2d23b	23.25601	-106.39778	5	Logistica Regional Express
+eea0d1d184d5486a948343f44ee6938c	24.81447	-107.37511	5	DHL Express ServicePoint
+f0a7a359dd514b9fb79f80f787015c74	23.19187	-106.41834	5	Agencia Aduanal Vejar
+f2bbfeead83545d59c42792972666fba	23.19494	-106.32793	5	Transportes Fulanos Autotransportes
+f335ffdf51a24dc1b2de51b3dc4da731	23.20901	-106.40965	5	DHL Express ServicePoint
+f3cdc382f95d43aaa6bbb47e13ea77ec	24.82413	-107.40386	4	Accel Logística CEDIS Culiacán
+f6a34f593df04219aa2b1a0c53fb0c02	24.77483	-107.36582	5	Paqueteria Castores de Baja California
+f6e525bdc9fb44b596eb99141d55cdf8	24.74908	-107.43208	5	Last Mile on Time
+f7c2f6ba576444d8bc51a371ebaac7fc	22.95211	-109.91916	8	El Arca
+f8340b0de7b044aebc965d0c97dfe3c9	24.80022	-107.39398	5	UPS Jorge Almada
+f8612557636846f0918d30ac7adbdf89	22.90445	-109.93708	5	Tresguerras
+f98516a044ff49549f1623b381f3b41b	24.77100	-107.35990	5	Transportes Plonsa
+f9f6c6fcc0bf4561925f2232ba9f0c25	24.71269	-107.38206	5	Multienvios Logisticos La Primavera
+fbdba1e212a241d2b760d09a2499acbf	23.27956	-106.41303	5	Transportes Pitic
+fc72e2ff3ae84bae8b14ec776014ead5	24.78635	-107.42075	1	Muebles Y Mudanzas San Carlos
+fc7618395d2844168a079eb2b769d5c1	24.88984	-105.07032	3	Aceros Munis
+fce471d0be7546d0881e0f5ebf8ac9e9	24.76288	-107.36159	5	Autolineas AC
+]=]

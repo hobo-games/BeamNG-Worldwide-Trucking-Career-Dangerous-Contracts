@@ -1,0 +1,13 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0433b24b5b3349748d34171781cf6371	0.06711	109.19795	3	Toko Cahaya Baru
+42f151c374e84b158a4e43a83f0be7fd	1.35354	109.29271	5	J&T Cargo Sambas
+58c55274053344999d2012232ec9570e	0.90675	108.98630	5	Palapa Taxi Ekspedisi
+76e0c6bff6ea42a18498e3ab9049c878	1.17808	108.97894	3	TB KASTIL
+9d3942746fb94d33a86f05707fd5b9c8	0.27912	109.07556	3	Toko Bangunan Cahaya Timur
+b7b169ca35b941d9bdc49817ce0e640c	0.91521	108.98024	5	J&T Cargo Singkawang
+cdaeaf21ad964513b5907d1dd54518e4	0.89933	108.98552	12	Sinar Karya
+cfd69fabc9754c9e82c81aec86134fad	0.83219	109.48650	5	JNE Bengkayang
+d5eb1e1fdd64478c87d4a62134143bef	0.37376	109.56352	3	TB. Putra Talaga - Senakin
+e453eafe02124173b5d565cd6d87a9fb	1.47139	109.21692	5	J&T Express Sekura
+]=]

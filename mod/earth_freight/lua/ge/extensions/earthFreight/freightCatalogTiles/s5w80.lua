@@ -1,0 +1,612 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0106d8bd082d47e08fba016515c34aef	-2.22252	-79.89666	5	DLT Holding SAS
+01572ae6dc974b339f14faa0be951e34	-3.43914	-79.96299	5	Paredes Express - Transporte VIP
+0181768419884b8dbe0ec162a91b491e	-0.09628	-78.42549	5	Cooperativa de Camionetas 9 de Agosto
+029ca66e214746db8ab16de19d672398	-0.27711	-78.53460	5	Trasnepm Transportes Extra Pesado Puerto Maritimo
+047b2689932d4833875b923be9dba6fc	-1.50335	-78.00433	5	GoVoomy
+04bae326970241c29bb5dccd05de5c7f	-0.11468	-78.49557	5	Mudanzas "Loyola"
+04bd12c85ab140f1822f654ba8f8a9a2	-0.24754	-78.53603	5	Servicio Lògistico y Lavandería la Química el Condado
+04e13c10570c4f5390e25c3f6f7afcfe	-0.25496	-78.49534	5	Brisas del Valle "BrissValle S.A"
+05865274298041278b055b938440b499	-0.35033	-78.54529	5	Translogesta SA
+0594f20181cc4b629afaff1ec9e3ed03	-1.00228	-77.81416	5	TMC Agencia Tena
+05e980e840984096a7383ab25dea31ea	-0.16951	-78.48274	5	Paqueciaza Logistica y Transporte
+067469a0febd46edbb37f546fe969918	-0.31184	-78.42811	5	Transasia Pacific S.A.
+069558a0af944960b99381c6cded9412	-2.18981	-79.93846	5	Mamut Andino
+06df5ae80d6840a5b98ff1554eb24848	-0.20392	-78.48864	5	Master Global Logistics
+07074edd3e91417cac399a63778169f0	-4.01141	-79.19945	5	CaribeXpress - Catamayo
+082ae8ae8cf94f9d89648ec4b141a948	-0.19574	-78.50616	5	Mudanzas Express" Ecuador
+08963d5846f34d44999584d0817e3edc	-0.15858	-78.48226	5	Siatibox
+095ad6ab9ce94a948f11e898061a0fd0	-0.40500	-78.54681	5	Trans Esmeraldas Tambillo
+09a77f4dbbf849c18b79cdb7840a997a	-0.19226	-78.52409	6	Expeditors
+0a10a788c62346a1a74e71b64a7a7bf8	-2.18841	-79.89473	5	Agencia Maritima Global Marglobal SA
+0a6c179dffac4b6b9a266ce6593c3aff	-0.24585	-78.50132	5	Xpress Group S.A Transporte y Logistica
+0a701a5b5f174a408b03159a5f13d548	-2.19014	-79.89144	5	Deltrans
+0b1224355597456ab6e9d5235db4b892	-2.88952	-79.03201	5	Fletes y Mudanzas en Cuenca Azuay
+0b8ec94395c74529ab4af25bc6c80521	-0.28408	-79.47208	3	Materiales de Construcción Mayrita
+0bfb418882b144c094933ad54722877a	-3.08626	-79.01128	5	Transervicaushin C.A
+0d68a9a3f60d4ee6aef064516fb5d0ca	-2.14750	-79.89728	5	DBM Gruas
+0dcbf20df780474a88c51306db8fbac6	-2.13619	-79.88575	5	Proimportex
+0dd1244954ec4278ab24c59157e12949	-2.16527	-79.89524	5	World Logistics
+0e5852580f5f47e29fc0710b59fb7751	-1.26811	-78.63988	5	Cooperativa La Bahía
+0ec6e6d017f1455b96ab7e28475dc086	-2.17664	-79.91171	5	Exacto Carga
+10660df9d2054fae87497d939bf94e80	-2.90751	-79.02743	5	Comytrans Transporte Pesado
+10fb3755cf044234aa2c35f3935017fd	-2.67691	-79.61785	5	Cooperativa de Transporte 16 de Junio
+1175c30772fe41a7b05bfea7c7112a54	-0.22007	-78.33839	5	Fayfes Cas A. Laarcourier Pifo
+1180e84c6622448689028bf88e857770	-2.07484	-79.93291	5	AMS del Ecuador
+11e3866616aa42f6aa6c3a7318a66aca	-1.01282	-79.44648	5	Exportadora Pedro Martinetti
+1217ef7ce1b64647a1ac015ba2fa2680	-0.17897	-78.49559	5	Onemex Logistics
+12b459c262ef4c22ac81b3c6b3e40b3a	-2.05077	-79.91248	5	Servientrega La Joya
+12d3d8ea182040389c6726644b3b03f4	-2.89544	-78.98648	5	Trans Buffalo Cia Ltda
+131655cf3c9b4e4d8d73052dc8dc6e9e	-1.63081	-79.25730	3	Mega Akabados Neymar
+1322ae3c9db14787a5c3f7eb18ffd3e5	-2.16658	-79.91875	5	ServiCargo
+134470f7e1514bfc902704e4f7a25ed4	-0.17950	-78.47686	5	Disaromati
+142e8c2166e543f1aa35d5968a15d11d	-2.89685	-79.03255	5	Mudanzas Seguras RG
+144b943ce4a64b4dba75e78d8aaae0b1	-0.10690	-78.49200	5	Moreimpex Agencia de Aduanas
+149a38ab9d6c4ae0b48e189090ce867b	-1.65673	-78.64530	5	Servientrega Bellavista Riobamba
+160eeef73d96432fbe9880b58abb9aa6	-0.27222	-78.54351	5	Transanbar S.A.
+16c6d81ee8084d1ead99c55d13acfcd0	-1.55643	-79.75358	12	Suzuki Comandato Vinces
+16d4d989203a4ffebded22c585b9e824	-0.10506	-78.47276	5	Multicourier
+16dedd321913406abb8c626412afb87b	-2.07195	-79.93232	5	Mudanzas servímudanzas s.a
+1712484846114432bae626af6af00b6f	-2.19028	-79.87948	5	Logunsa
+17b44ba09f18434baa27c73c322fd65d	-0.19918	-78.49409	5	Pimex
+18c6c46fd5f04893b2373485e7811b33	-1.27581	-78.63094	5	Cloker
+1a40a7f2364b4d54b6db7a82059713f9	-0.08280	-78.42614	5	Courier El Pepe
+1aaf0bbe0e52486785e4f104d673d668	-2.14286	-79.90425	5	Mudanzas Mitadeprecio
+1ad1dd08915d449786c50903c26639ef	-0.18268	-78.48833	5	Monsterbox Express
+1b5373950b88434cbe9c6e7852aecb0e	-2.13487	-79.88810	5	Transporte Corporativo
+1b63cbeb916e48a883ed80213e564904	-1.56667	-78.53330	5	Compania De Transportes Trans Penipe S.A.
+1c0339210b9e49dc9e965d24c346f7e9	-2.14880	-79.88557	5	Rol Cargo
+1c40b6b953e04c72a1b1f961607ed2dc	-0.10351	-78.46875	5	Transportes Montenegro
+1c5c6e8184164006b8e3fc97962bf1e0	-1.24333	-78.62751	5	Mandaditos Ya
+1c9c3e07c2ca490a9dc0c1760060feb8	-0.16593	-78.48704	5	Corporaciones Unidas
+1d015f8d20724b089ff3f47e1fe88447	-0.16315	-78.49762	5	Shoppi Box Courier
+1d4471b3e6ef4b40a7e055c22405be2b	-0.20097	-78.48952	5	Geomil Express Ecuador
+1e3e5a8c2fdf4620b38b2858d6fa844e	-2.89580	-79.03971	5	Mudanzas & Fletes 24/7
+1ec576b1e30e4694983fff7ab2e247e0	-0.12079	-78.49364	5	Courier La Prensa
+1f39ed3a71634980966337f138929574	-0.17922	-78.47231	5	Oz Zapatta. Cia. Ltda.
+1f3f224f863c42e695109bd216d33a9a	-2.89433	-79.00431	5	Cuenca Truk's
+1f883e6812d4457586b4b6b194a052e1	-0.24257	-78.51404	5	TAXI FACIL Taxfac S.A
+1fc064a2325b40e9a75066b5cef1f5a1	-2.74012	-78.84546	5	De Punto a Punto
+1fc13cb716244e8e8803cd2bb92bcff4	-0.15272	-78.34956	5	Frioexport
+20d1477a759f4eb893583c3dcaaa6b9a	-2.20137	-79.92231	5	Chasqui Courier
+21775ecbb74c43cba7234c5330b595f2	-2.14402	-79.87841	5	Terminal de Carga y Encomiendas
+21f52351c6384a3dbd560747bf70f365	-1.27748	-78.61033	5	Rodas Pasato Y Mega&Trans
+2206999f948b4b61a6205752849d0d0a	-0.19470	-78.49788	5	Gemes Express
+229fca32a14c4fceb04cf71f5a859d44	-0.20747	-78.50713	5	CT Transportes
+22b7e52225ec4bf7b5b69464ab478bbf	-0.16326	-78.47428	5	Bragal Group
+23cebbb3aea040aea4fd44c8ed932f9a	-0.18652	-78.48232	5	Phoenix Logistics Solutions
+2491f72f0ba44b779438a463098771f5	-0.17977	-78.48130	5	Transportes Noroccidental - Oficinas Quito
+251ecad725fe457b94d5a934a5854776	-1.23210	-78.61728	5	Cita Express Internacional
+254e2c3ee2e14d44bc3e62d0a2a6febc	-2.15861	-79.88722	5	DSV
+2573234f3ea24f51ad0af312db713724	-3.15802	-79.14393	5	Parada Cia.trastratados
+25a5273cca244d4cb095c9370076682e	-0.19189	-78.48566	5	GPLogistics Ecuador
+25d0f5cfa5324a2aa4538373da6ba03d	-2.91604	-79.02316	5	Mudanzas Cuenca - Alquiler De Camiones - transporte para Mudanzas
+2628147b3d764bf3b537acccac0f348d	-0.14140	-78.48357	5	Gintracom Logistics
+263700f89c644964b3b6d1d457f68e1d	-2.16735	-79.91106	5	NexaGo
+2651d33bc96e42be836a3826035e84c0	-2.15970	-79.89578	5	Global Shipping Group
+273f043fde10429084e9aed0989856b5	-0.17606	-78.48741	5	Grupo SYTSA Soluciones Logísticas Integrales
+27ade1a035f04b0f8ca798ba8fa524cd	-0.37329	-78.45166	5	Shop-in.ec
+2842cd8d34e14d92b6406b42bfa57c17	-2.15993	-79.88903	5	Latam Cargo
+285865e6118b4eb193a8f3943ab40330	-2.89329	-79.02913	5	Mudanzas Jorge Espinoza G.
+28b53ac2777b4ad6a7ba8663a2dfd215	-0.13010	-78.47488	5	Intercomex
+28fe42a1a5604d30a0bb1c6cd1dda580	-0.19472	-78.43809	5	Condor Priority
+29ceea2f93b04d2eaf07e291d24019c5	-1.44265	-79.46063	3	Grupo OG Importadora y Distribuidora
+29e9a62393834770906540263e7e397c	-2.89540	-79.03573	5	Alquiler De Camioneta
+2a8f733a77574923b80b7dea8c2c602c	-0.30653	-78.48838	5	LADECbox
+2ac6009dc9da44f7bf0c86abcfd82206	-2.89378	-78.99365	5	Jimmys Express Courier
+2c299998d7d64be585bd3673940c43aa	-2.89990	-79.02459	5	Mudanzas En Cuenca Ecuador
+2c2e75b299d145c3bad30d5a7bb172cb	-0.13258	-78.47398	5	MAGRAP
+2c443e63ede14bf2b91b20064dc3e74a	-3.15946	-79.14824	5	Parada Cia.trastratados
+2c6d59c104dd4c159ef3d7c0d92c0553	-0.21364	-78.38886	5	SmileBox
+2cdf084c5b66463eb3d484691109dc4f	-2.91105	-79.01957	5	Mudanzas Globaltrans
+2d177a9961664088b9683a033761de84	-3.28944	-79.90131	5	MarEcuador Mariscos
+2d786f5fba4d4497a86923216028ec75	-2.17497	-79.89806	5	Neosirys Cargo
+2d83d1e41a0c43c89419b74bae095895	-0.11101	-78.48972	5	Fletes y Mudanzas Alex 24/7
+2e079670324048a18facdfa692a172f1	-0.50906	-78.56981	5	Grupo BSD Machachi
+2e7babda055547429e860147723167f4	-2.15590	-79.88643	5	Fletes Y Mudanzas Seguras Ecuador
+2e875107db474eecaa57130ba06018f1	-0.17666	-78.35707	5	Merxbox
+2eac672b3b804ca7a396c6da72dea72b	-0.19085	-78.49062	5	Allbox
+2f12477585cb4c4a8223bbe05bdaf7d9	-0.23479	-78.47132	5	Camiones Ecuador
+2f2ea729b1b149f8b1dbe90ade66e987	-0.11521	-78.47247	5	Corporación Logística Integral
+2f567c808fe1472b92bbde9378e79faa	-2.90200	-79.04151	5	Dental Fernandez
+2febdc1376ee408899f2b3e9ea1ee081	-0.40369	-78.53616	5	Compañía de Transporte Termic Perdomo
+2ff3eaa1ae554a8da745460bd4939a9b	-0.13786	-78.46681	5	La Utopía de Athenea
+303c462981ab4be381b6329814a88b55	-1.95061	-79.72297	5	Arrocera La Palma
+30462fc0a1c7498c9a34f238ea5cf0d7	-2.36136	-75.56662	3	JEHAN International Medical Institute
+30c800a7be5e4e79acf52abd7be7a785	-3.98283	-79.23552	5	Cooperativa De Transportes Sur Oriente
+30e8dc010ac6464b820f42b1f5364812	-2.19826	-79.91672	5	Kifli.ec
+31a67e4aea324c208b2560fa37d56b23	-1.67065	-78.66015	5	Sultana de los Andes Transporte de Encomiendas y Carga
+3283654225274a3da885ed22adb29d41	-0.17755	-78.48097	5	Grupo Ormeño
+336609268d164d24a8ff05281b388f5c	-2.15556	-79.93062	5	Melbox Courier Sas
+33e46aa0c34e4e1c8069223ec5dc3fb9	-0.21702	-78.50578	5	Transporte de carga pesada TRANS Flores
+346b200c429346ef94b5daefde7a39a5	-0.16806	-78.47169	5	Urbano Ecuador
+34b59165b7b14f0d89707176b8a132b9	-0.12596	-78.48213	5	JUST TIME
+34c70fa5f5a349a59df4c07179a48f67	-1.97546	-79.75318	3	Ferrocenter Tarifa
+3546bec911e44d8f91e927012e05d9f0	-4.02799	-79.20840	5	Cargo Ken
+35f00ab49c7a45f8a81dcb7a7b41ba8c	-0.18998	-78.49426	5	Comercial Electrico Santana
+3615868e57c24a6fac607097dfbc823e	-2.22922	-79.89789	5	San Lorenzo De Jipijapa
+3680bd2c137a46cd9f3d062e8dc10a07	-4.06821	-78.94988	3	Distribuidora Bladex
+36f31bfb44c446e7b1c5f17215d0a183	-2.22476	-79.88971	5	Carapachus Logistic
+378d7093b9214e24ac8d1548c8882217	-0.17306	-78.47967	5	Map Logistics SAS
+38664a3abd6d4abf87155855d114fe83	-0.12244	-78.48974	8	Serpelmec PB
+3877df58440c43f99493490438df0368	-3.24488	-79.95013	3	Metaldiscvi
+387c2473e1aa4d759a0f04c86a20077d	-2.42073	-79.34770	5	Sheimport Ecuador
+38f220e007554d27a5b449fe22365a92	-0.20387	-78.50306	5	Distrilogecuador S.A
+39b47638d77d41e0803e2d33d7af35a8	-2.16276	-79.89753	5	Trans Xpress EC
+3ae9ad1db85a4237815ee72828a6f14c	-1.66120	-78.63953	5	Mi Tierrita Courier Express - Agencia Cajabamba
+3b4da12522794788a018c72d55df9a7c	-2.16546	-79.90995	5	CME Logistics Courier
+3d23622ae199496b9dc961cdefd8bca3	-0.20682	-78.49866	5	VIXAN - Expertos en Comercio Exterior.
+3da3af3b6eca454aabf81526834505d1	-3.40510	-78.58131	5	Taxis Gualaquiza Taxgual S.A.
+3dda8673e6f841449f4903354cffa3c9	-0.11901	-78.49993	5	Servientrega Centro de Soluciones Los Tulipanes
+3e576f7ec4e845c98df625743b0fb69a	-0.25705	-78.51043	5	Anbelogistic
+3e8e548ceff745cf847cd077fba5867f	-0.19070	-78.48406	5	Foxthand Import Solutions
+4055ded7f7c54ccc9ab4dd51ef260576	-2.89489	-78.98074	5	Mudanzas y Fletes REY
+40bc4378b000412f82fa6cfadbda5108	-3.26109	-79.96204	5	Coop. Oro Guayas
+40fba8a89f6a4d46b174c7e736866e9f	-2.06451	-79.94898	5	Telsuprema SA
+417bdb727bee458e814c2c73a9918919	-4.20591	-79.22572	5	Carga & Transporte & Malacatos
+42702e0cf514413f8af76ce8b854d997	-3.26942	-79.95348	5	Logisbur SA
+42a8c2822c5f465388783d433b5b004a	-0.18651	-78.49033	5	VentaMax EC Oficinas
+43ac7802e71848cdaf95c104729ebb5d	-0.23301	-78.34015	5	Jump Envíos Ecuador
+43fca80866214e648f5863bdbd821d87	-0.12058	-78.47170	5	Grupo Entregas
+449f1312bb334458855410cab12f999a	-2.89237	-78.99309	6	Cajero JEP TERMINAL TERRESTRE CUENCA RECICLADOR
+44a3de93db334d3b957f0a45ba0e8297	-0.10160	-78.42067	5	Universo Logistic
+455d9ecbfc0a488496ba53a354eec290	-1.23633	-78.60112	5	Sanderland Store Multibrand
+45e7f2a838d24c8984e888624f8129ba	-0.22306	-78.51285	5	Almacen Duque
+46071f6cf6b042dab490002898147d87	-0.19218	-78.48215	5	Konexion
+4617c0334fa346668bbcc8e06eefdeb2	-2.14252	-79.86374	5	SEIMA Cardenas & Asociados CIA LTDA
+47364071f89e4c5daf700643f7024090	-2.15276	-79.88466	5	Fervacargo S.A.
+476645b94c7840d2981a4d4853c32879	-2.90643	-79.00651	5	Movilizate Cuenca
+47838fa698194c0292adea4775054951	-2.31540	-78.92830	3	Hormiconst
+47b18e26dbc14325a7315ff0b6d097e8	-1.26061	-78.62536	5	CITA Express #31
+47bd21fe70a64bc99eb751f968529f0f	-0.10805	-78.45243	5	Automotive Import Parts Aipsa (Of)
+483f775ba4ec432fa0dabdf075bc657e	-2.19001	-79.88106	5	V&O Cargo
+48b68fe254914ed09adffaf6bf44b264	-2.08577	-79.94488	5	Ricme trucks
+497ed18ec41747c9b9f42d0f69c4ba57	-1.70729	-79.03979	3	Kasas Deko
+498202d3be7b44b6a1b44661449934d5	-0.93066	-78.61874	5	servicio de fletes y mudanzas latacunga
+49b8201852e14182b44a25dcc74afc78	-3.82778	-78.75940	5	Cia.de Transp Y Grua Yanzatza Sh.sa
+49f80d2d9c2a465f8f64274b85bdb66e	-0.14578	-78.46706	8	Ecuapintec - Servicio de Pintura Electroestática
+4a944f08dd0745b4bd7114770cb2c2ad	-0.20428	-78.50587	5	Mudanzas express Quito
+4b701040ee7b4e7bb8ab0645a8c51651	-0.13314	-78.46633	5	ConsultingTrans LLC
+4bd453c9e86a431a8009d86aeb133e91	-2.27097	-79.89422	5	Erazo & Torres Asociados
+4cb4fc94a02a4b7baabbee22904897f9	-0.11702	-78.49411	5	Servientrega Cotocollao
+4cbac812749c4f68a719df83ee9c0845	-1.23613	-78.62188	5	Coop. Carga Liviana Luz de America
+4d1d8009342e421eb0ae8c6076ce49d1	-0.30270	-78.56671	5	Fletes y mudanzas BRAVO
+4d629eb65a2543d6840d98f440f5c5e9	-0.18267	-78.48931	5	ERA Box
+4d70637e5c0b40bd8587f20c25cb0c2c	-2.03404	-79.94975	5	Portrans / Agunsa Logistics
+4d93db4e6b294fa686fd6c3e33daffc1	-0.51281	-78.56319	5	LOPEZ cargo y courier
+4ddc5959da124194aee082864660f920	-1.24111	-78.62997	5	MJ Importadora
+4de43c608f8244b398557e7cdeb3d650	-3.99506	-79.20242	5	Transzuriel Cia. Ltda
+4eeb415393ab4d628045b8ce0778b646	-2.13892	-79.90636	5	T&C Shipping S.A
+4efad64e9b33470cbe146c42b730657f	-0.13161	-78.47114	5	Transporte Cital Loja - Machala
+4f3aafa0fb004a289beec7ac3319554e	-0.10330	-78.49291	5	Padilla Express
+4fc862c9032b4e22915d58d9e29fa882	-0.29589	-78.55673	11	Terminal Metro De Quito Quitumbe
+4fd814676e1f4ad69ed99f1faaf5b5de	-0.11998	-78.48073	5	Transportes Reina del Paramo
+5215977fdaa544b183b5e7a3d20b92f4	-0.20496	-78.49925	5	Comex Solutions
+52baa695de5e4170aa16c4a3da87b8e3	-0.15787	-78.48026	5	Transfer Cargo Quito
+531c3e66ce9e4ff283831120720d9848	-0.16478	-78.48729	5	Trueca
+542329b2cbe94cceb7d33f080ddf4afa	-1.66803	-78.66738	5	Compania Jaime Roldos Aguilera
+54e1debcd2524c13ba827941ac0379e8	-2.88292	-78.98534	5	Transportes Miriumi S.A.
+55af9ff30c0d4ca9a16f5204b53618d0	-2.20873	-79.88637	5	SYS DV
+55c448c55e12488090244ecbee6b7366	-2.88973	-78.97757	5	Lopez Express e Hijos Cia. Ltda.
+55d08bb7751744238ac34e4cf2794e44	-2.08015	-79.94343	5	Transpoint S.A. Transporte Terrestre de Carga Pesada
+5661b2ee98194b0a80e4eb54adf04dcb	-2.13412	-79.91171	5	Pidelox
+5698134555f34ca2bd7ffdb778448f89	-2.13785	-79.86384	5	DHL Express ServicePoint
+56bac72a2c564c62b6392ad4fe3ff179	-1.23702	-78.62287	5	Mega Express Ambato
+56cac708e611426eac321845e3c063a8	-2.89039	-79.02354	5	Revem Box
+58742f7b42e847ee9fb43e2cc6ded921	-1.81168	-79.54598	5	JL Express
+59e6f1bafb8a4721a96b4158ef02af13	-4.00394	-79.20532	5	Macara Express Agencia Loja
+5a54d83516bf45d099bd91e8f0a73089	-2.18985	-79.88311	5	Interocargser S.A
+5ad46253c40945dba449a2337d485ee2	-2.15955	-79.89563	5	Saco
+5b2b5b4b5114453f984c112f27029f91	-0.33270	-78.44460	5	Global Cargo Ecuador
+5b2e64a0112a445cb77818661a3294ea	-1.49412	-78.01306	5	GoVoomy
+5b31ed7931f64fc293936bf08d10ff01	-4.00071	-79.20742	5	Transporte Pesado Ciudad de Loja
+5b377b5046db4ce4b887ede8efd45e90	-0.15400	-78.34957	5	TCC - Tababela Cargo Center
+5c8bc745e99746e0a2a1d5e02dcc7612	-2.17192	-79.90835	5	Global Logistics S.A.
+5cc27c043a1849cfbdef9f72eb9c5090	-0.24143	-78.51407	5	Llamada Fácil S.A
+5d6c819b8ead49dca5b5c4d495581d2c	-1.80215	-79.53937	5	BBHXpress
+5ded90ffc55443b1a2188c9ab3c4bf41	-2.13526	-79.92805	5	Cooperativa de Transporte Los Académicos
+5ed6d07d3ab341acaabb831fc5e3fbe7	-0.23625	-79.17537	5	Bemauexpress S.A (Matriz)
+5ee660f657ed4b4bb74066fadd3c7ca9	-2.07403	-79.93877	5	Transmaxis
+5f092571404b4626b5e536b9d9ae7781	-0.14510	-78.49146	5	Ecudelta Express
+606d83b9a58c4ed8b010ca9a5f0a4688	-2.07135	-79.92492	5	Caiza Cia De Transportes
+60a3e6ea386244c6bf7ab14dd848e951	-2.89558	-78.99071	5	Superentrega Logistica
+61806bd51aa5472fb7759c44672508ac	-3.32555	-79.81188	5	Jolumbo C.A.
+6182b6594b4c4827a33bf174b3d69292	-2.15374	-79.88520	5	Intercarga
+61e125223bdd416aa26f13bd9458b22b	-2.30569	-78.11349	5	xpress delivery
+61eba1175ad0459ca9f5133269b39975	-0.25382	-78.53625	5	ec.home
+61ff946acd3a4da6b965929f5ce0e5e5	-0.24810	-78.52017	5	Business World Logistic S.A.
+6200234d0a2a41088bcea06b1eca8b4e	-0.21105	-78.41482	5	Logiztik Alliance Group (Quito)
+62245028ded84ba4879fbeab10d4f539	-0.19703	-78.44548	5	Logística Maseni
+63723af41ede45d5b91ea4b2e7ca5028	-0.89229	-78.60746	5	Fletes y mudanzas don ro
+63f63e93b9c04c3dbe6d4d1a9baab6af	-0.08460	-78.43344	5	ACE Global Logistics
+64313d7cbc2747e69ee14849cf2b3ce5	-0.23833	-78.48949	5	Distribuidora Guzmán
+64a20578c5af462f9a1692b454079fce	-0.16157	-78.47855	5	DHL Express ServicePoint
+64c6f114975342399a3a4b112d39711c	-3.65619	-79.72250	3	Ceramikasa
+651066f2359c494ca2ceade63d5eea46	-1.90029	-77.78046	5	Courrier Ecuador
+653cd0556fd6472eaeaf70026c569c85	-2.17350	-79.91462	5	Modaltrade S.A.
+65e23dcbd39d48a6a40bed43921c0444	-0.09475	-78.46069	5	Orionlogistics Cia. Ltda.
+6614df025e264de3938bc9b1b32b35e9	-2.16373	-79.89754	5	Lógiga Corp
+672a782979564707b357ac0baa4c378e	-0.12490	-78.49227	5	Frontera Drive - Puerta a Puerta
+676de9cc97954da4bcf8309bc960159a	-0.22573	-78.50940	5	Metro de Quito
+6863b0c98ecc492289d1058ce66288cc	-0.29456	-78.39949	5	Transmilenium Ventas
+68fc89839ed8477f8a012f4af8f2aa14	-4.63333	-79.71670	5	Ferretería Jonathan
+6960f66baaf449a68a7c7a16369f5c42	-2.25291	-79.87592	5	Massline Guasmo Norte
+6983e1844f5d4be69aeab739d508681f	-0.08927	-78.47417	5	Transporte & Mudanzas Ecuamajestic estamos en Quitó Valles Cumbaya
+698ab0daa44f4b6cb008681347a833ff	-0.17638	-78.48653	5	Miami Store
+6992564139fe4c889f9c857279db7ad4	-0.20388	-78.36825	5	Tramaco Express Puembo
+69ca9bb6b58e48b5b0ec2274758c53fb	-3.97857	-79.22601	5	Catamayo Express
+6a145bc3629c416ebcccc88d1e07328c	-1.67298	-78.65650	5	Rent A Car H&L
+6a14665117e54bbd88f2e1cfc4555a67	-0.22320	-78.50807	5	Compañia De Transporte En Taxis "taxprima" S.A.
+6a3e398bdad5497abdbdae4aa46e0f27	-0.11627	-78.46158	8	Electro Pintura
+6aa7078731ff4665b9fc5862f0e2f435	-1.30649	-78.63676	5	Transbonill S.A.
+6b3d46cb8b514fef98661bc2fedf2ccb	-2.10702	-79.94617	5	Comexport
+6b53c505af854a3da2817d84d845cd2c	-0.19249	-78.48084	5	Grupo Eximsa
+6be34595b79d4eb79991dfc8991c5e6e	-2.89166	-78.99194	5	Viajeros Internacional
+6c00398399a343518d4b9f30baf1f733	-2.15893	-79.89042	5	Kamino Express S.A.
+6c68bc63649946c1a00227fc0bf1a216	-0.12202	-78.41988	5	Multilogistic Express
+6ca4d6ae7bcc48f097360830366839b7	-2.15328	-79.88628	5	Expresito Guayaquil EC
+6e2bab9ab2194c308cd0812a9a662714	-0.13142	-78.48212	5	Setlotrans Va Deprisa
+6e80cd6e09f144329118908c75dbd7e3	-0.20957	-78.51366	5	Alibox
+6e81ae782daa498ca859b118f90bdb12	-2.16675	-79.89466	5	Grupo Farletza
+6ee47e0edd9c47c384863d13832baae5	-0.14144	-78.49381	5	Ainad del Ecuador
+6f0ba79eae5c4c3aad603d38e36cd923	-2.15898	-79.89583	5	Translorent S.A.
+6f29edc922fa4391b8ed3e2c4f357680	-0.19430	-78.48383	5	Geotransport S.A Transporte internacional de carga.
+70505e8617c44126abb1643fe7278d74	-0.19592	-78.43469	5	PROVEXCAR Cia Ltda
+705aefe10ee5468cbeb3045130cf6e99	-0.20842	-78.49117	5	Pluslogistics
+70f2a6b9ae42406dbe7444f554169a2c	-3.26784	-79.95705	5	Grúas Carmita machala
+7197265163fe460aae845d2e18bcb1b1	-0.24992	-78.50927	5	Brisas del Valle "BrissValle S.A"
+719956e8333c4d10a2ee91d605fa59b0	-3.25955	-79.93012	5	Empresa De Delivery Guerrero Express
+7217b918263046d5a6535eb8acdf021f	-2.14869	-79.89833	5	Mafexpress
+724f2207ebf54ce0b24ab1932a375059	-2.89626	-78.99445	5	Transportes de Carga Semeria
+72a2483934aa4decb1b783daf783fd68	-2.89622	-79.02170	5	Transportes Mobachs Cuenca Cia.Ltda.
+738087db97944923b3ea9c007ac5a8a4	-0.27965	-78.56282	5	Transportes Urbina S.A
+73d5861080c9430cae505319e932e9e8	-2.14735	-79.89221	5	Monchimport
+742fab18d7874faca4d997a2ae04dbf5	-0.19933	-78.49958	5	Cooperativa Tarqui Transporte de Carga y Mudanza
+74958db9b3da44efb25a9d9a0094ad21	-2.90617	-79.00698	5	Scm Forwarder S.A.S.
+74f4bbcfa03c4dc3911057bac1b250f9	-0.35698	-78.47218	5	Agripac Amaguaña
+7546abdb62354ba7b66635a637f8cab4	-1.24079	-78.62680	5	Comex & Aduanas
+7593357310d346848e00f136243ef865	-0.11241	-78.50436	5	Fast Driver S.A
+75bc75817797478cb6d10e5bc6edceb8	-2.15940	-79.92868	5	Mudanzas Acom
+78c1c96a26db475abe70c167ae162f44	-2.88416	-78.98867	5	Transportes Ortiz S.A.
+792e7d9efed24759829366322f29452e	-2.14768	-79.90614	5	Rym Courier-Enterprise SAS
+7956970f3a094f37add0e522a405cd71	-2.19377	-79.88745	5	A&E Salguero Servicios Aduaneros
+79ad86d950434f5a89b78da01263fb98	-1.48454	-77.99824	5	Tramaco Amazonia
+79d6acb9d6404601b4ace97e96a1cef1	-0.19170	-78.49644	5	Jomad Fletes
+79e81f58f16b459a87bfc2b81f1c6779	-0.19440	-78.50160	5	CreaVip Ambato/Quito
+7a377013077c430ea73a79845b62d494	-0.19139	-78.48083	5	DSV
+7a9f9b72468c49f5b857f8ac8ed182eb	-0.19653	-78.49552	5	Grupo Tramaco Santa Clara
+7be37e11eea944d9a976ad38df060bda	-0.15306	-78.34917	5	DSV
+7bea579ee28a4ee896796ba6d3d85133	-0.13798	-78.44078	5	Import Yanez
+7c58460537ef49529b33133ce0caff1c	-2.18123	-79.94398	5	FastcargoEcuador
+7cc4fd219e6641f5bb95bf2cb319f3e1	-1.01045	-79.44639	5	Reybanpac (CETRA Quevedo)
+7cd2f4d7ca394f88bfbd69d7d09fa749	-0.11904	-78.50019	5	Herms Logistic and Courier
+7cee27a14e2c4ea5a5bd2714dff1d79c	-1.27179	-78.61173	5	Grúas Ecuador Ambato
+7cf94b131f9648c596d3418b8a52dfe2	-0.30088	-78.45815	5	Transportur S.A.
+7dfe363d220446daab973a28e69dc504	-3.27466	-79.31602	3	Disensa
+7e628051910d4cfabbfdba59e04c8b7e	-2.09654	-79.91194	5	Importadora Velasco
+7ec6024e5e4a49e68063252ecb0a15ee	-0.17069	-78.48530	5	One-Logistic Ecuador
+7f8cb1a5c2a54cbaadcbec71c7afb320	-2.89267	-78.99053	5	Compañia De Transporte Pesado Pulla Salinas Cia.ltda
+7fa27d13349c4d3683ea162d4cc6be4d	-1.24823	-78.63203	5	Amba-USA Courier
+8001c5fa5b8e4f35987db58f778fe5e5	-0.30588	-78.45602	5	Trans Esmeraldas
+818fe07381e144b5b76a7d549dcaa2d9	-0.18920	-78.49491	5	Gemes Express
+81ac18ded67d4819929f76ea3cb7d7ba	-0.20957	-78.51366	5	Fletes y Mudanzas Samek 24/7
+81f24fd63e9e42858f125a162a50a8ac	-2.19898	-79.88401	5	Vetanro Logistics S.A.
+8222ac4f2f47487cb0803296a9464456	-0.17278	-78.48053	5	CEET Cámara Ecuatoriana de Empresas de Transportes de Carga y Logística
+82e1c58e9290434e8a3327117b923495	-3.28988	-79.89503	5	Bestbanana
+8364e22c76364294b1d657e597ca217e	-0.09929	-78.47652	5	Proano Representaciones SA
+837d502594d046dab350b93a5693233a	-0.11004	-78.49358	5	Coordinación de Transporte TANN S.A.
+83d68740127e4656be0e9c70cd1e4a64	-0.11358	-78.47383	5	World Courier
+843e4b1178434377ab69eca19373fe31	-0.25267	-78.52205	5	mudanzas quito e.c
+845a46c3c5804fa6b8d1bf68ba52416a	-2.19021	-79.88157	5	Logikcargo
+8469b3bec718436f8126a79d7dd625f9	-2.14840	-79.89045	5	Solcourier
+847b0a0784a9418e84fa524a2ad3bfc8	-1.27986	-78.62375	8	Solpaint
+8488770f5aa940b9bf3d2990d3680637	-2.90051	-79.00472	5	Mastercargo International Cargo Services
+84d966fdf2e24241b01346288571987d	-0.41466	-76.99647	5	Transportes Noroccidental Coca
+84eba6c31d5748c5bf7afb76345f23f9	-0.30010	-78.47124	5	Cia. Azblan S.A.
+851a412f298a4cd08fc810b854f5f8be	-2.23293	-79.94142	5	Gruas scs
+851fa761659340419cef84aed0235642	-2.13490	-79.88589	5	Repfilsa
+85553ed28b5845d497031048702a69b8	-0.11087	-78.47922	5	Valca Importaciones
+87055f703cd24bd593263ceb2bccad25	-0.33078	-78.60152	5	Panatcourier
+879f31a95a0e43229e1ff3206b97d67d	-0.92512	-78.62740	5	Gruas Pesantez
+88466fc446f149de8a2f1ca8fd95e912	-0.12676	-78.47135	5	Compania de Transportes Pesado Ciudad de Loja
+8880ef1596824c219c981ca0ccf964fa	-0.08807	-78.47444	5	Transporte & Mudanzas
+890ff7b2a0c64234b7e7af4b684c1e10	-0.11085	-78.43770	5	Cabletsa
+894d59d812eb4f11ab618bf0652946fb	-0.14473	-78.47343	12	Motortec
+89fe67f6ff9e40ea852dc490160bbd0b	-0.94326	-79.22883	5	Rapiraptor S.A
+8bf0520ab1244f19b51ae6cf366b44b7	-4.27691	-79.54599	3	Gimaga Disensa
+8bf2aac949744c9986feabcd2971cc29	-0.14476	-78.48313	5	Grupo Quevedo
+8c0c757be94f4b70b1846e7fcdd8ac40	-0.21965	-78.50698	5	Ecumov - Fletes y Mudanzas
+8c3f53424bf1474e82f741f89cdbd032	-2.12806	-79.59364	5	JD Express
+8cb6ca038b674941ae552db3037025bc	-0.21580	-78.51030	5	servicio de mudanzas
+8ced2958b3ba4dd0a16a6ce4cf9def7e	-2.15835	-79.89737	5	Starcargo
+8d2803192d184598801f3109ff8dbec6	-0.12033	-78.49976	5	Imexza
+8d3ec3b6333d45d6aca8ec2b5e078bc1	-2.88851	-79.00394	5	ImporAuto
+8d80eaff9ffe473cbc810b444d020d62	-3.61858	-79.22653	3	Metalmecánica & Ferreteria Armijos
+8d9e6a052099410b857e3fb0a553d57d	-0.20364	-78.48505	5	Gavatrade Export e Import
+8db9dccdc3e64a24b1480b40376a5413	-0.14543	-78.48172	5	Cia. De Transporte Pesado Arpiacom S.A
+8e2a81977273458899563186410bcc09	-0.23209	-78.40984	5	Fletes Express C&C
+8ea094daf25f42f2a90feef54a6a6131	-2.20269	-79.88980	5	Transportes El Oro Ticar
+8efd8c0d7ae9468eb7dbe904eac9cad4	-4.10202	-79.95726	3	Comercial Rodríguez Cerámicas y Decorados
+8fe6ae259508433ea073e4fb22cc428c	-2.15943	-79.89153	5	Gacela Delivery
+8fecfaa7ee304d15a14a787e44986b50	-2.88295	-79.03471	5	Rapid Service
+9020f7d23b394d4eafc3e1cf16506c7b	-2.90108	-79.01992	5	Angel Condolo
+917ad347e9d744b7b74b2920bf34c490	-0.12311	-78.47871	5	Tic Express Courier
+91d3176386c446aea4ab7238bfd147d2	-0.10578	-78.47736	5	Omega Transportes
+91f3bc2aff954aa0bcbd782751cbcc34	-0.14614	-78.46944	5	Al Punto Entregas | Mensajería y Envíos Rápidos en Quito
+91fb23f5834b4732b1461daaf479c671	-0.17681	-78.48594	5	iDepot
+91fd0b6951ea47519c580b42b15b9655	-0.10330	-78.46284	5	Autoelevacion Cia. Ltda.
+92b9fb387d074e15827db9298444944b	-2.15307	-79.89163	5	Repuestos HK
+931308fe520c4f638364e634dcc3b9c2	-0.13070	-78.46588	5	Compañía de Transporte Pesado “Ciudad de Loja”
+932c21e911dd45cc8407deb4f8a28bf7	-0.16356	-78.48121	5	Sierac Group
+935ce8cad0fe4a42850a2d9acdfb01ec	-0.23683	-78.58709	5	TransRamirez S.A
+9371a8a6192c45a8a5dafb30aec9a614	-2.18123	-79.94398	5	Transvas Cargo Logistics
+9461900f30ed4326b2d4c557d563e857	-0.23077	-78.50449	5	Audicomer Courier International
+94ce133fcac34c20ba646a762ef979cb	-0.27800	-78.51709	5	Misivo TransCar S.A
+94f3f64f90804e5fa71c3509820f394c	-0.94340	-79.59599	5	Connectboxsa
+9528506df11645c390e75338f046931f	-0.28801	-78.47586	5	Quitomovers mudanzas
+956ce64075394916b496314f0c263a10	-2.13410	-79.90381	5	Rym Courier-Enterprise SAS
+95e230526fad4fa887809ca274d7c7f9	-2.19040	-79.87936	5	Greenandes Ecuador S.A.
+96205ffe10ba4bfd84d97c70ea5a194b	-0.13372	-78.46274	5	TLIExpress S.A
+96380d7d0da8415e8790eb2094ed51b5	-2.89433	-79.00431	5	Camio Flash Fletes y Mudanzas
+96d475f24f7249eca4eca05c51e97196	-0.12958	-78.47513	5	JT Logistics
+96f017d31ad445c9b5bab6a76c531ee6	-3.82694	-78.76096	5	Comprapack
+972ad21e3f2a4fcda16b30539ce74276	-1.67559	-78.66229	5	Transportes Riobamba
+989e7f431a0249649e93649ad3b45494	-1.24055	-78.62634	5	Importadora Monzart
+99c41726b23e4bc8a525bf0112625f32	-2.89747	-79.00190	5	Quizhpi Express Ecuador
+99e9fa05ac4d4ef0bac4aeb2f3340048	-0.20555	-78.50885	5	Entregas Box
+99f2d1f24397407e8b7eb2231c9e973c	-1.26564	-78.62519	5	Compania de transporte pesado jmc chachalo entregas rapidas
+9a16a88e579241b6bcd407f4ede61692	-0.24593	-78.53232	5	Suremovile S.A.
+9a7c7187f6864e1b89fcc1e49f37298f	-2.88533	-78.99538	5	Mudanzas eurocuenca
+9b802fb766754c79af440f1b1bd208cc	-0.32264	-76.86808	5	Orientoil S.A
+9bcf6c5381384b89bbb5e865bea72892	-2.42553	-79.34084	5	Cooperativa de Transportes Interprovincial Rircay
+9c27f04623884bdabd9685c551323e91	-2.56217	-78.94200	5	Cañar Express Agencia Envios - Wilson Express
+9c957d07b5e14728a9271d0fdffaae26	-1.24160	-78.62304	5	Mudanzas Andina - Ambato
+9cb30026da5e4062985fd59fd16543c6	-0.17896	-78.47602	5	Operacion Logistica Galapagos
+9e3491ded2354ef581a5190a3cdebcda	-2.16788	-79.89469	5	Capacimport
+9e48a9abb6354f0889bdd2ce3b4c9875	-2.90017	-79.01583	5	Servientrega
+9ec0643e7e9d431fbbd8d60b5a543a3b	-3.05000	-78.80000	5	Transportes Unidos Sigsig - Cenepa
+9efeb805194a4c1bad037a9b383f4ecf	-0.12112	-78.47182	5	DHL Express Corporate Office
+9f107ee032444a1b9b681d088037489e	-0.10830	-78.44906	5	Compania Diego De Almagro
+9f2ce98822cb4068a7d86c8d420aaade	-2.15919	-79.92846	5	Macob Logistics
+9f66316df33a456ea9ed7918055357e2	-0.17648	-78.35714	5	Taccargo Express Empresa de Transporte
+a003cfedbb8d4c979d64e7f14a82ed47	-1.68842	-78.64372	5	G'Expres Mudanzas
+a043032c18444601a7e61d7a020d4e57	-0.25101	-78.47889	5	Advice Commerce Logistic
+a0885c393bbe49c0a396a5806b125ad5	-2.17072	-79.89210	5	Speedy Logistics Ecuador
+a094e17b249043a9a32d2d896d4a5ab4	-0.25093	-78.51234	5	mudanzas y mas
+a19f5d1c61374e1d9476e400391f0628	-2.26260	-79.84863	5	Los Transportadores
+a1a32a1748b24f3899fcddbd100c3c82	-2.16024	-79.89610	5	Loidimpsa
+a3125b0ff3b14302890eea9723918bea	-2.16658	-79.91875	5	AMG Solutions
+a3973263d79b4ab9a6156aa343a18486	-0.09937	-78.47536	5	TMC Grupo Tramaco
+a3a8f85c3d01453c8beea3f435a60bf0	-0.20557	-78.50887	5	𝑻𝒔𝒂𝒄𝒉𝒊 𝑹𝒖𝒕𝒂𝒔
+a55079694ba244d89b83f0f646acbba1	-2.12620	-79.58961	5	Manabi Y 24 de Mayo
+a56d4b0ee6be49bf8c97f91226d6a958	-2.22647	-79.89851	5	Vialcontainers
+a61f5620fc104d1c84b13d5eeb3829c8	-0.18006	-78.48139	5	Transcontinental Logistics
+a717795292b74995b5e12eb5cc1fea4c	-2.91225	-79.00278	5	Clickbox
+a79f51be932b4945911370b4ecb401e6	-0.18323	-78.50251	5	Dental Implants Ecuador
+a7e2065a4a7844c0ae210661f83a2746	-0.15772	-78.50414	5	Akira Box Ec
+a8075643fef845f38ea63896516a564c	-3.27223	-79.96828	5	PlanetPaq
+a8129f678e7748eca038ae20506ffb81	-2.16658	-79.91875	5	Zeustruck S.A. Transporte Pesado
+a81dfcfebaea40ff9099a00a87a8d77c	-0.17648	-78.35714	5	Corporación de transporte Express Orientales grupo XT Transporiersa S.A
+a98e89717f4c43f49091c91be27a0b31	-2.20723	-79.89726	5	Importadora y Electronica MB
+a9beaa189df641669f797e3811e0f41f	-3.60515	-79.36506	3	Arteblok ZUNIN
+aa0c51c25b8e43158e257dca43d23836	-2.88752	-79.00844	5	Flash Express Mensajería
+aa30d0c7db9e4ca483f0ee866b9752d0	-2.86000	-78.92602	5	Klicya.ec
+aa3b7d80dee5420097cdc192e46eee1c	-2.90642	-79.00126	5	Relocation Services of Ecuador
+aa9f7613c53a421698997f9260965d3f	-2.20505	-79.82863	5	Logist Ferdera s.a
+aaa3ced6cbce4820bfbf2b7898f63872	-0.12454	-78.49404	5	Servcommerce Cargo
+aab15026c7f64eb9b5a605010ad75aff	-3.62829	-78.58979	3	Luxury Tumbados
+abb9433fbf594eb19bec5b8adfc510cf	-0.17297	-78.49228	5	Mensajería Express MOB Solutions
+abe5d47a789c49ed9195a96f577fbb4b	-0.08073	-78.42240	5	Fletes y Mudanzas 24/7. GH
+ac57df1402ba4052833941ae0377e0dc	-0.13009	-78.35872	5	PrimeAir GSSA
+ac58b80efd11412bb26a824348d99452	-2.09998	-79.92709	5	Transporte luis
+adb3273e6bd74c38bcb60c82cb37ed8e	-3.99507	-79.20332	5	Mj Importaciones Y Publicidad
+adb58c01c0da42b69c850fc66fb18c23	-0.20652	-78.51097	5	Comex Logistics Group
+add83b649acf40b789a21f19b12c1a04	-0.13163	-78.46981	5	Transmadrid
+ae29da18f90d445ebd64fa58f7c10d5b	-0.45537	-76.99267	5	Ruta Express
+b00b1abccbda4fe4b45e545d3b58a9c0	-2.91113	-78.99867	5	North Bayou Ecuador
+b021512273d54408bb045adb7f620155	-0.26965	-78.52213	5	M·R DRIVE
+b05a86972575411a9af2abb53d4408cd	-2.17989	-79.89742	5	IMCHRISA
+b0a542957ff24613aa8859795490691c	-2.89069	-78.98156	5	Ipatrans S.A.
+b0b893acfc8c41d9bb15d91a2dc35841	-0.19705	-78.49134	5	Logisticshippingec
+b1077dfe06ea426caf1a70405468e92f	-0.14868	-78.44427	5	Compañia Taxsamiz Zambiza
+b111882126d44b1ba5a5917bd677305c	-0.25000	-78.58330	5	TransRamirez S.A
+b12f4df5acbf4355aae79ca3db78e930	-2.89881	-79.01997	5	Alianza Microbuses & Courier
+b1894ffc8a6c4afdb625d5f790f516a0	-0.11456	-78.47708	5	Trans Lara S.A.
+b195cfeaec204ef8b3aca878f2e6d3b0	-0.91372	-79.97134	5	Baratocourier
+b1accc9246084bce9b95bd4cda4c44b3	-2.19367	-79.88260	5	Multimodal del Pacífico Mudepa
+b21ff519b9304769a6c51274379e3826	-0.21965	-78.50698	5	Fletes y Mudanzas Quito Norte
+b260cbf8e6a1426e971f7d4aba2efd74	-0.08551	-78.42649	5	Multialmacenaje
+b300265cbd9541b4a43742583ae2da82	-0.94374	-78.90368	5	Zumbahua
+b30f123594824b92a76d29a7b9eca00b	-1.23462	-78.61518	5	Pronexpre Encomiendas, paquetes y mudanzas
+b3a043e1167048f28a28eacb2f7004d8	-0.14181	-78.43790	5	Transabordat
+b42111470bc7419fb4045c3899534d69	-0.17089	-78.47892	5	Servicios de Transporte Victor Vaca M S.A.
+b42114fb39084983b8bf1cd1beaf2edd	-0.32020	-78.56506	5	Trans Mudanza
+b54231e947394684a86883457f6f0c87	-4.21494	-79.45312	5	San Cristóbal
+b6321dcd0b8d467ab40db801ab889067	-0.19383	-78.46114	5	Jyc mudanzas
+b682081d00974bbf83c1625707ca499f	-2.10785	-79.90878	5	Asia Round The World S.A.
+b6957a2e619847f5ba0bf8fb860b3b5b	-2.12186	-79.59243	5	Maquinarias M&N
+b6f0505716314397a4bc3cdf8f6b6f18	-2.90914	-79.03445	5	Mudanzas En Cuenca Ecuador
+b7a2ba6be3484beda895e706e8dbd38a	-2.15516	-79.89013	5	Airboxecuador
+b82595db4e61469fbc93143556b22330	-1.66558	-78.63876	5	DEWAN
+b8a30ba6d2f449c8b7b0c4dac97ad4de	-2.19227	-79.87978	5	Andinave Companies
+b8c382307e2c4488ab63f11f53532131	-1.24170	-78.61970	5	Stragos bar & discotec
+b983816d61b8490b916a43f53276b45c	-0.23637	-79.15480	5	Compañia Sultana Colorada
+b9aba3f3accf474f9a989ba647398447	-2.11667	-79.68330	5	Compañia De Transporte Escolar Gupysa
+b9c1eee365ce4e6399c1c050dbb43098	-2.14182	-79.91861	5	Urbano Express
+b9d23d6fdab04a9082873fad0286bf00	-0.27604	-78.52829	5	Friologix Grupo Logistico
+ba1f812cf8bf48bf94c07fca705f17fd	-0.20136	-78.48757	5	Swiss-Lines International Freight Forwarder
+baa629e9c87a471bbd22d9e627c6695d	-2.89792	-79.02845	5	Vera Fletes y Mudanzas
+bb102c4ca5ed4842b4e17db5246a68c5	-2.16658	-79.91875	5	fletes pro
+bb48e0f4b73f4c0caedd98c9a5ae9f8e	-2.11047	-79.90954	5	Rapsecon
+bb67a603220d464c88d2d5476300e753	-0.09182	-78.46966	5	Ivantrasporte
+bb93238d29a64770aebe1bf7a4c949be	-2.14627	-79.90427	5	Interaduana
+bbf006f96e3e428bb16e243eb2cb53e7	-0.14454	-78.49168	5	C&M Import-Export
+bbfebbc86b604c2f8fda818fe11fc6a5	-2.89005	-78.77382	5	SAETA Serviexpres
+bc3d4c568b24475b94d420faca5a7f6d	-2.18608	-79.99548	5	Transvas Cargo Logistics
+bd158da9512344ef8cbc16b560955274	-0.23602	-78.52062	5	Sky Courier UIO
+bd3afb02d9ac44439909a5079337f74e	-0.13299	-78.48710	5	DKB LTD.
+bd853eac0bfa4898b9786abcc444cd03	-2.06296	-79.94420	5	Transutah
+be6debcf0be4487b9073fd54b394ef5c	-2.89792	-79.02845	5	Mudanzas Angelito
+bee7107ca5464801b6d700435832bcb8	-0.13204	-78.47045	5	INSA
+c02ed909a30c4ab383379793099cf4ad	-3.82350	-78.76106	5	Transporte Carga Pesada Yantzorient
+c04cf437c0c14423a06771194d8a3afc	-1.23982	-78.62102	5	Transporte Pesado Los Andes
+c08d7c37b4d4407c90bd4e105b27d2e4	-2.87786	-78.97896	5	Adapaustro
+c1262568d2504d6f89764dc28b228490	-2.14659	-79.86454	5	ImporAhorro
+c17a187f047649f8b81cba4a2b6c3a5d	-3.25590	-79.96718	5	Beubou Export
+c182316fc8ee45108739849c0cc3f216	-2.15400	-79.88565	5	Generlair SA
+c1d62c3b8f7a4b99b4181c3567dde912	-2.89694	-78.97624	5	Mudanzas Cedillo
+c1e9164894f24c398507d8020618decb	-2.18841	-79.89488	5	Coestibas S.A
+c251acf9f55543d5b55ba1f52bddca09	-0.17496	-78.48523	5	Servitrans y Aduana
+c2684c12c59246b495fc1ea0bc5e3acd	-1.50099	-77.96614	5	TRANS Express PUYO EE-Servicio Puerta a Puerta y Viajes Express
+c29bbf6a387e4feab9f79322d4997342	-0.18200	-78.47536	5	TimeNext Logistics
+c3505cd1d7e449a88dbb35cfd5ecc5bc	-0.09216	-78.45188	5	Geomil Group Calderon
+c370a556c7cc4e70ad80d4a92fa6be53	-2.87830	-79.07189	5	Transporte Vip y Turismo Ride & Travel
+c3f70799323b48dc83001b1e4239d6ad	-0.13837	-78.47730	5	Transportes Costa del Pacifico
+c477679dcb944693b27bb7ed4b288e04	-1.23358	-78.62093	5	Tungurahua Transporte VIP
+c4fbdab31c9b4a31b09b3dcfa0765fa8	-0.15078	-78.45595	5	Urbano Express
+c5631b11c62c4f5c9dfc3026247a4b73	-0.29404	-78.55378	5	Auriga International
+c5d61805a5e844c99f5ae79739d6d682	-2.18669	-79.87977	5	Servientrega Box Ec
+c6032ba59b984ccea79839432d9bc74e	-0.34062	-78.46418	5	Transdimab
+c6a58b8b97004e6ca0b69d61510e4180	-2.23876	-79.88585	5	Seporgalsa Operador Portuario de Carga
+c6f0618a195647ffb7dab9b8c2078e42	-3.25288	-79.97944	5	CABAQUI
+c7265a2876d549e2a3cc74b116d39686	-2.11968	-79.91611	5	Arrow Delivery
+c74b2056ce2d4caabec70aaaa938ddb4	-0.18408	-78.48051	5	OC Logistics Ec
+c7cfc5ddc37141c7a5c64852ae3ccdca	-0.18776	-78.49575	5	Sillas EC
+c809484343164ba683b6b29f572b1322	-2.14427	-79.91025	5	Condor Express ecu
+c818551645cf48c4801428fb58140726	-0.16802	-78.48768	5	Sistemas Aereos de Comercio Sadecom Cia Ltda
+c8620a5f1283435383a07ceaf7d8ba58	-0.18338	-78.48957	5	Courier Pi Store
+c87a9783fa3d4576be141e332d40a886	-0.07648	-78.46862	5	Vitrales Artistic Glass
+c87ea4768c5d400e98dff18f14705695	-2.25559	-79.89442	12	ALMACENERA DEL AGRO S.A. ALMAGRO
+c8820d946e244d85bd6a2384ac3319af	-2.17683	-79.89738	6	Expeditors
+c8c545b7c1a440cfaaa9a7ce4c5d0eda	-2.15955	-79.92861	5	TransporteAtlas
+c97a908c429042cb978bcfc9b7c0596e	-0.20005	-78.49597	5	Loquepida - Compras en USA
+c9a1ecc4423a41fab483bdd1964ecac7	-2.16642	-79.89248	5	DHL Express ServicePoint
+cabc79373cec46d88b8190682fd0d9a6	-2.22707	-79.90441	5	Vergara Edit
+cb3a4de5aa9640fc9dc89afc8c1686b1	-2.03262	-79.91627	5	D Napo Montacargas
+cbe6dede752b438bae2f08f7b8a453ee	-0.93050	-78.63001	5	Edreval Logistic
+cc672111ab8e45c6989615f0352128b7	-0.28991	-78.54386	5	Servientrega Quitumbe
+ccbbbfb6aa23474e9977f87ebd175fbf	-0.10528	-78.49333	5	Trans Halcón
+ccfadc60911747b1893aa129123d438c	-0.13232	-78.47380	5	Enetsa Quito Norte
+cd0b91f5df724ebca20773b154e7b33b	-0.19224	-78.48214	5	Blu Logistics
+cd42a4d17fbc4f73bcf98584d261a219	-0.23929	-79.16663	5	Corlodec CIA. LTDA.
+cdc778a14e534f97bbded73b5a3aca94	-0.28778	-78.62492	5	Grupo de logística y mudanzas S&A
+ce29316191924b3fb9bc3ebcdd2b62b2	-0.25283	-78.54096	5	E-Drop
+ce365525ca1c44b187c78e0ac0e52c37	-0.21580	-78.51030	5	Arcohiris sa
+cefa216e18e341848bc3e504ec493849	-0.21965	-78.50698	5	Transcars.tc20
+cf2ce2e823704aed9e4810dd376e2373	-2.19764	-79.88564	5	Servientrega Bahía
+cfb860bda8564f298ffaeee581bad6f6	-2.17328	-79.90695	5	Valcorp S.A. - Comercio Exterior
+cfd50e1b1e30447e80b18c9e8f3ddf23	-2.07869	-79.92677	5	Besttrok
+d09d20ecdf95412c8e508dd9a6fc22b5	-1.79266	-79.28674	3	Comercial Aguiar
+d0b4d218fce14e06a5a9913fd017abe3	-0.24220	-79.17094	5	Ecuachaina Internacional
+d10ebd14a46a4aa6b1fe69b4ea0a7067	-2.25075	-79.88757	5	Divenplan.
+d12be43c61d1480cb74f8d378d5778b5	-0.12020	-78.51654	5	Camioneta De Alquiler. 0986625367
+d1c2fa15bc1a431892f2497fe1a459e4	-2.16658	-79.91875	5	Cómo bajar de peso Ecuador
+d1ce645336e94d588c24d7208eca7669	-1.25213	-78.61650	5	Esfloserv S.A.
+d1d4236eb9b2424a89be50c1937c4d51	-0.10502	-78.47039	5	Transcomerinter
+d220bb417cd54e2486737a5ab5eb6119	-1.24219	-78.62831	5	Urgentitos Delivery Ambato Expréss
+d3314578228348a49e7ad2f4f8196dcf	-0.15906	-78.47023	5	Nazua Box
+d39cfb0244e1459ba2f168295da75a44	-0.96667	-79.55000	5	cooperativa sur limitada
+d3f394f98f514590b0e91c271b5164c2	-0.11954	-78.42027	5	Escolar los Shyris Marcel 1036
+d4f32a2948c44b4882392538748ab546	-0.11863	-78.46575	5	AVexpress
+d58cc14c62254f19bca6ce7ea5f4abc2	-2.16510	-79.89592	5	Mediterranean Shipping Company
+d648c0819000426bba810c4c55def9c5	-2.89895	-79.03227	5	DANNY mudanzas
+d65c1c6bc1a247d4aa7b09024ade85e5	-2.89072	-79.02598	5	Yegati Courier
+d6d0468afb994ddf82b0ee5fc8d6d578	-2.15940	-79.93150	5	Fabrica de Hielo Brener - Informaport S.A".
+d781a9cefce54f78bdfee456e7520c0f	-0.19149	-78.48341	5	Profitcargo Logistics
+d7af4217396b4e82abfd57752f330c7e	-0.15907	-78.48810	5	Liberty Express Quito
+d7b3571e581940b0bbfaefc559d26847	-0.24716	-78.51812	5	Cooperativa de Camiones y Camionetas "El Camal" No 1
+d85e69a210e846b9ab366162e16a2080	-0.10966	-78.46026	5	Compania de Transporte Pesado PYP Logisti
+d87a62d32ad54f28877726bc20bdd6f5	-0.17530	-78.48113	5	Altair Group Ecuador
+d918396432774bff8962475ab4d444c6	-2.16408	-79.89813	5	Mar Shipping Ecuador
+d9f01eefd7924d2b95a3b2ecb49446a5	-0.10580	-78.47737	5	Transdyr Cia .Ltda
+da1277f0ce4a45b28b9e2a196661dd16	-0.17496	-78.48506	5	RCB Logistic
+da1810960395440ba71fbfa1f14ae349	-0.09615	-78.45169	5	Transportes De Carga Pesada Nacional E Internacional Sislogmac S.A."
+da2c7ab11d0a47b8b08767467da3b9bc	-0.23964	-78.48751	5	Transportes Directo S.A
+dbbe1035e84d4ca18f2b55048191dde2	-2.14183	-79.86305	5	Montero Mudanzas
+dc096c56390b4763974ae474e3a86851	-0.32916	-78.44390	5	Tramaco Sangolqui
+dc1bc992de164d03a2738af1a440c34e	-2.88984	-78.77925	5	Cooperativa "29 de Marzo"
+dc7cc6d0f3bd49c89becf36efd842095	-0.89009	-79.48926	5	Yavoybf
+dcafa30da2b74609888377c670d276cd	-0.28102	-78.51677	5	SenatracCargo Logistic
+dd41572ac0c347f497a8053a85d6b19a	-2.10391	-79.92725	5	Transporte luis
+dd4827eb01f6442b859de89aa81ee7a2	-0.24708	-78.52495	5	Enetsa Quito Sur
+de40a41de7fc43218f77bcdc26b0352e	-0.13178	-78.47014	5	Transporte Pesado Ciudad De Loja
+dfced245313149048e524c8df79243f6	-2.15911	-79.88912	5	In Express Courier S.A.
+dfe2ec614d514580bac7d958bd14a3bf	-0.15415	-78.48934	5	G&S Logistics
+e01ea1fcda5545919140cb18bd17d7a1	-2.15141	-79.88649	5	Transsky Courier
+e072ebed309249a28d9253d0e4717c5a	-2.88036	-78.96723	6	Cajero JEP TERMINAL TERRESTRE
+e0cd072c27ea483eb4c8650660826b43	-0.10044	-78.47169	5	Aldia Logística - Transercarga Ecuador S. A.
+e148b080eb3f45d2a16702f824d38123	-2.13295	-79.59523	5	Pídelo Ya
+e163eb1d89d1415fbca5a1d6b4c8097f	-0.25385	-78.54265	8	Big paint pintura elctrostática
+e178499955f14e9ca356502ae4aed154	-0.17973	-78.48124	5	Logística Marítima Integral, SA
+e302fc1b945f45c1957208ff96fae39f	-0.17611	-78.48106	5	Urbacargo
+e3aa113fef80455686192790cbc120d6	-0.17948	-78.48138	5	Transporte de Maquinaria Pesada Transporte de Carga Pesada Ecuador
+e3d37f5c30e44f50812e7ff1d7d1fe1b	-2.90043	-79.02475	5	Importa App
+e44ab14e1bbe48348796c20a2b033d2d	-0.18618	-78.49527	5	Logistics Solutions & Cargo S.A.
+e46c176b5c4e421bbf9cfd5563951aa0	-0.46308	-76.99916	5	Guerrero Express
+e4afa62a9cc74833bd20d1a00f496bb1	-2.20352	-79.90776	5	Rutas del norte
+e5cc6f182e2a48f8ab575b22006f3089	-0.18420	-78.48212	5	GM Global Express
+e66768a6e4ea4b54b33f1e368c900cea	-0.15824	-78.43930	5	Cooperativa de transportes en camionetas "26 de Julio " -Nayon
+e6c45c157e994b369034d6b9003cf177	-0.29781	-78.46062	5	Grupo Tramaco San Rafael
+e76f665e99094119af0f7643ae503884	-0.09893	-78.48790	5	Citysprint Logistica
+e7e16dfe5df74c3ba6e5970fa785f10a	-3.26958	-79.94412	5	Banabay
+e84b01a44a3b463eba1f4547d93d2cff	-0.24881	-78.51309	5	LOGISTECSA
+e8e7f5917324442f98bd83e108c36040	-2.90397	-78.99007	5	Entregas Ya / Delivery , Logística y Distribución
+e91485dd12234e5aa32886b20c2d382b	-0.32863	-78.54478	5	Compañía de Transporte Pesado Western Corporation S.A.
+e996bd2f28294256b308abb80786073f	-0.12517	-78.48488	5	Agencia de Aduanas Gangotena
+e9b4e85d9fef416bbc1119c4f6feddb8	-2.15940	-79.92868	5	RapiExpress.ec
+e9f0211b18e44e67924104451308eda3	-2.16226	-79.90120	5	Transporte de Carga Cornejo & Iglesias Transcorig S.A.
+e9fc363a3bc343b3a2a0c359e325bad7	-0.95340	-78.69631	5	Servientrega Pujilí
+eadc263bfc8949f9b1ec97825114a5f9	-0.26043	-78.54792	5	Gruas y Winchas Cumbajin Tipan
+eb3d1f4e43a94c21a1f0e29defd7f2fe	-0.31980	-78.47337	5	V&V Grúas Asistencia Vial
+eb3e57e6562d4f7e859f5458efe6119d	-2.06667	-79.93330	5	Transpoint S.A. Transporte Terrestre de Carga Pesada
+ec494e5121664bcb9244d5281fdc9c12	-0.21426	-78.50390	5	Kuryogo
+ed265d2abab140c2b6d76a16a24abbd5	-2.93178	-79.04912	5	Courier Del Austro
+ed5f740633c74714b5b1ced0fe2aa494	-2.06667	-79.53330	5	Cooperativa de Taxis "Los Chirijos"
+ed674d1dfc1a4912963ad76e778bedc8	-0.07192	-78.43578	5	Cordiandina S.A.
+edffbd32d6ee47fe92e0563bd064b678	-2.90806	-79.00359	5	DHL Express ServicePoint
+ef0173ab1046413b9cd52351faafea78	-1.59150	-78.99438	5	Agencia Guaranda - Servicio de Pasajes y Encomiendas a Nivel Nacional
+ef15b70b76c24780becc06230160c88d	-0.12407	-78.50404	5	Mudanzas o Fletes y Carga Pesada
+ef6440c7aba341ef943509e3573fe331	-1.66966	-78.65316	5	Rent A Car H&L
+ef85ff447ca4411db941c5829dc09d19	-0.12874	-78.47201	5	Fletes y Mudanzas J&C
+efbf03a26f484775b94b06bd968ce39b	-0.10995	-78.29858	5	Mudanzas Express
+f04f0758bec849588a524745b4acd04e	-2.25299	-79.92644	5	Naportec
+f1579b66bdce4784a710e9ef67c80f61	-0.17089	-78.47892	5	Gruas en Quito
+f160ec611c914c57b446564a1b08dd39	-0.31848	-78.54692	5	Transporte Destino Express Cargo Transdesex
+f16accd0f90b485bb512d777a7ec886f	-0.26984	-78.54754	5	Rengifo Transporte Pesado S.A.
+f18c64dfdaa54cdc8ac1269af316f34f	-2.08259	-79.28645	5	Riviera COCOA
+f1bf8de0b7744235be2baedb95c23f02	-0.33055	-78.43595	5	Fortintransp S.A.
+f25f5afbdd1e4505b522a7ff5a50b53a	-0.25095	-79.16706	5	Cotrapesami S.A.
+f26de9335aad4ec396e162b6aa69c001	-2.90560	-79.02536	5	Comytrans Transporte Pesado
+f30f0ffa8e934f28842f9d0ccf14e24d	-3.97339	-79.23170	5	Cooperativa RadioTaxis Carigan
+f381ebfc343e4b5999f963d9ff5baaac	-2.14495	-79.91882	5	Fullcomex
+f397f8c6af4f4b0b87239299127c7cf9	-0.20146	-78.48846	5	GeoBox Ecuador
+f4101838edc041e2be62b63b573d62c4	-0.10609	-78.40290	5	dobleVIA Transporte Turismo
+f466b4e475cc4ed5bb2a22fb981c8615	-2.17956	-79.89780	5	CazaCargo
+f468aa0a7aa2410583db5214f4d43d6c	-2.88201	-78.98358	5	LaGarcia S.A.
+f4f4d79461d845f2a1b9b29325763f50	-2.16412	-79.89641	5	SPU Courier
+f53c6173317e412682d3fbaaa9a75b91	-2.12224	-79.88667	5	Edicar Servicios
+f561b01e6f224a9cb0c3ee9ac01bdde7	-2.21731	-79.90232	5	Easy Car
+f58847f5a50a459293836a2e2ad5f36a	-2.17953	-79.94471	5	Hispania Logistics
+f659280d07ea4296ab26fe2a7191905f	-0.98556	-77.81287	3	Construck Gypsum
+f68fc6bcb76b40c090ed79bf3eb0532a	-0.43152	-78.35346	5	Gruas y Montacargas
+f6dbaf1e308947228964c8ba7fbc941b	-2.90199	-78.97736	5	Mudanzas Siguenza cuenca
+f785a09267404b3c9aa89214a3e10e3a	-2.73959	-78.84516	5	Redu travel
+f7f6d7b9297b4f979e5c40d816acf357	-0.26054	-78.54948	5	ViviTruck
+f83dccb7c5714dc0b0c0d4ca6b1b0f57	-0.10489	-78.47842	5	Ecutrading S.A.S
+f85b37f932fd422099a12df77f6bacfc	-0.21949	-78.51251	5	Encomiendas Juandiflash
+f92c98bb8b504e0b923c75dc2b8c6882	-0.08037	-78.41288	5	Siscourier
+f9cf591b4c304b038754884c3b32c3c6	-0.37544	-78.43705	8	Multicolor
+fa433f558d354402882fdc5c2e57404e	-0.18833	-78.49328	5	GOY Xpress
+fa9df75e738041ddaa7bc62145cf34bc	-0.29122	-78.48652	5	Wakeup Shop
+fb4672cce5d34d2b99c25574c40ad70f	-0.21038	-78.50082	5	Planet Express VIP
+fbbb53187b254483a73d3984bf46569b	-0.24451	-78.49149	5	Kayros Actual Shoes
+fbecd755f72f41059b80e04ea4393541	-0.13084	-78.49189	5	RamloService
+fc61c0b340a643f981e892484a995a5b	-0.11569	-78.47486	5	LaarCourier Express
+fd30203989684ed9aeaa64fe7453e080	-0.93095	-78.62369	5	Gruas Clavijo
+fd5ac6afd9504c108fcc537000dbca7a	-0.25070	-79.17960	5	Elvis Truck Carga Y Transporte
+fdbb0f9360e94925bba983717141b5cf	-0.08965	-78.52907	5	Fletes Pro Ec
+fdd173efd4c5492fa17473063897c01f	-2.90200	-79.02790	5	Compañía de Transporte Pesado Brysear Cargo
+fe78c2502e104ada8d978065c5cbe38a	-0.22278	-78.51680	11	Metro de Quito - Estación San Francisco
+ffe9f3c578214aecb17115822fe53e44	-0.29279	-78.53665	5	Servientrega Quitumbe
+]=]

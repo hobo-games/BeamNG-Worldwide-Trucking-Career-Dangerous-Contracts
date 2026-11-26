@@ -1,0 +1,72 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+004162a4c56445c48fcb139b6234d8ad	50.76113	-119.33931	3	Inskip Electric Ltd
+0cc613f3b44b4b7383d54b7c3bf0265d	50.01765	-119.38602	5	VF Freight Ltd
+0e5b900b49db4bdfa655b8fe336c576f	50.51595	-116.03667	5	Columbia Valley Freight
+0e80ef7772de4da0a933f3e6e819c2b0	51.00025	-118.22287	5	Sure-Haul Transportation Ltd
+19e4c9da11094a33b77f9f6cd6269aac	54.39612	-116.79252	5	Rival Trucking
+1d2759a8004340fa9219059900cd194b	50.27986	-119.26215	8	Protect All Powder Coating Ltd
+1f8788e66bbc4cf6bbc63d069d1ca947	50.48318	-115.98726	3	Trappeur Homes
+28c678becf10416cbd5fb227dff4fee0	50.24519	-117.80453	3	Arrow Lakes Ready Mix
+2ba214e1f5bd42018d7d2265cdceabf2	50.99306	-118.19622	5	Outdoor Logistics
+2e0b6928cad3432aa58b07f10aa4cf62	50.66711	-119.23098	8	Enecon BC
+2e1066c508d24045b250895c41f893d9	53.41912	-117.55759	5	Canadian Freightways
+2f4a9033b3e844b89a2d19fdad0f4947	53.89005	-119.11039	5	Greyhound Courier Express
+333fbce709c64be7bd4b7914ffda4eb0	50.24866	-118.96724	3	Beyond Walls Painting
+34f55911cb414a94b1f7cf8d8a027400	53.57949	-116.43347	4	ATCO Gas
+3abb55b7765b4201875f15bfe7f5cb6f	50.70196	-119.28093	5	Fedex Authorized Shipcentre
+3f8a95f98c0a4c82a360007b292af870	54.13595	-115.78235	5	Tri-Hi Pressure
+413ffa26cdb94c979881903d238b0055	50.23527	-119.02146	8	Galaxie Powder Coating
+43cfe2e7ce7d4557a15903721ff0f88c	50.75379	-119.22328	3	Bill's Concrete
+44b251d8817e46efac51bc9665e0ccb6	50.26365	-119.27262	5	The UPS Store
+4d84fa35148246de931be104774e6f15	51.02330	-116.52553	5	Valley Gorge Enterprises Ltd
+4e80cddc0eaa4f1dbc1a1396eb615fbd	54.40258	-116.80470	5	Rival Trucking
+5641e5660ab9488fa680330cd56e7b0b	50.45042	-119.18835	5	Reimer Bros Trucking Ltd
+56bb5a0be6934161b143e54da270838e	50.40241	-119.22268	5	Rick Nickell Trucking
+58592a7e4f22446a806f4f1ec9c6319d	50.70196	-119.28093	5	Fedex Authorized Shipcentre
+5922c852834444238ccdef208d8aa807	53.57388	-116.46577	8	BulletProof Coatings Ltd
+604803f0c12e4a5da9349151cf6205a8	50.01832	-119.39146	8	Limitless Powder Coating
+663ccfefeb7e449b8f8dbf92bfee406b	50.27701	-119.27579	4	Vernon's Water Store
+67c2d21444824616b1ee0c4fa306e16c	54.12579	-115.64585	5	Whitecourt Transport Inc
+6b719f0557b84d0e996379fac9f15b91	50.39387	-119.26812	12	SCV Waste Solutions
+75921f1769294ab4aa928b57381a6fed	50.83626	-118.99216	5	Shuswap Marine Freight
+779da521f13d45a998c7e74f2fa8e263	50.24921	-119.25716	5	Clark Freightways
+7a9ade4d1ab24f9d93191ed4849cfab5	50.81912	-119.68800	3	Techno Metal Post Kamloops
+814a00747af74184b0e48928ae592fd5	51.07771	-115.32161	5	Canmore Courier & Transport
+8b46868a3bc2441285694a188039a1c2	51.18126	-115.57710	5	Rocky Mountaineer Banff
+8e2aadce42224e68a05528b782fd65d2	50.02013	-119.39103	12	Trail Tire Supply
+9fc5180e0d1043af9cb5d668b82a33e3	50.70279	-119.27940	5	Purolator Quick Pick-Up
+a2a9d02fbe1c41b4a1b49e04e7ea8317	50.83830	-118.96933	5	Purolator Quick Pick-Up
+a3f4201c30f6404991fb58d068d8f602	50.02155	-119.38608	5	KEF Kelowna Express Freight
+a4199d776ca440478063c20fb6d618cf	50.01787	-119.38595	5	Valleywide Freight
+a5b1b4341ef74fd38376d98d08c684d3	53.59164	-115.02248	3	Woodland Lumber & Building Supplies
+a6002d4d13bc4085b0519d7ad9b253fa	50.66834	-119.23297	8	QC Universal Coatings
+aa375177c0d24351b2d100147fa6f7a4	50.69035	-119.31568	5	Milestones Transport Agents
+aca5dc110f3b4bc280817c46f8bb3205	51.41763	-116.21700	11	Rocky Mountaineer Lake Louise Guest Centre
+ae4372e3983a4534bc95372fc11cd5a1	54.13068	-115.65867	5	Whitecourt Transport Inc., Whitecourt
+b0094d2c7765487db9a2be0fe670ab71	53.63994	-116.48490	8	Carmad Industrial Ltd.
+b82ebe890f7d44afaf1ce6b8bfe5ccdf	50.28844	-118.95113	8	Gritty Sandblasting & Painting
+bcdaf2a4b3b849869de9efb3a9258dad	52.87808	-118.07991	11	Rocky Mountaineer Jasper Guest Center
+c0d8e96c946d49949e6fed8b29077558	50.28368	-119.25754	5	Fortress West Pac
+c2074661ddcf4e6d8e7c9f472eb545a9	51.30463	-116.98248	5	Golden Transfer
+c5b332257adc444dbdf2e127a5921876	51.08596	-115.34582	5	Purolator Shipping Agent
+c5e109ff1d0f4162b166ebc5b9c725c7	50.31199	-119.26618	4	Tim's Kwik Kerb
+c8d56a8de0a24f069027acd1a6aaa135	50.38808	-119.22879	12	SCV Waste Solutions
+ca317d1e957b4a56b01703894efd6fe5	50.27365	-119.24145	4	Pinnacle Water Pump Service
+d2e151e161834d4d8c2be294a8eb8aa7	50.39980	-119.22327	12	Cedarshed Manufacturing
+d2f6ca5d86d64eabaf503e5294ba5de7	53.89014	-119.10927	5	Canadian National Railways
+dbd9294f3e254cc68777cf73994da45c	51.07701	-115.31880	12	Brewster Inc Warehouse
+de8989c919af413d8c0ff614847d9d33	50.54927	-119.14109	4	Moore's Well & Pump Service
+dfa990a9d24141379da41092e67be57f	50.25482	-119.26193	8	Okanagan Custom Coatings
+e0406bd354254ece806d5b801e932003	50.20903	-119.00122	5	J Dwan Trucking
+e26fa35064ad40b9bfaed08da32d4af5	50.66641	-119.22600	5	West Line Trucking Ltd
+e870ab3a3c3a423489f7b0d698fbf1d0	53.56903	-116.47534	5	Titan Specialized Hauling Ltd
+ead8c7f74b234455a6e12529a4d082b5	53.95834	-115.14005	5	Pickle trucking and custom hauling
+eb084664fcb149bfa8654715b8e22f6a	50.26418	-117.80232	3	Arrow Lakes Ready Mix
+ecfed056fb1d48f8a5920bad1d4d5ae6	50.01665	-119.38813	5	Pro- Ex Systems Transport Ltd Yard
+f01a074b90084b29941846fa524032d0	50.69141	-119.29710	4	Elmco Construction
+f59c494aaae24d08ac1c9e8818506907	53.57406	-116.57209	3	BRANCH CORNER SUPPLY
+f7456a10dd3543bb8c9a25999a7f5401	50.00887	-119.38749	5	UPS Customer Center
+fde3225f2f144197b003fc63a92515b5	50.26973	-119.28190	5	Across Town Delivery
+fe03af7de9d3496e8ea7e8da21bd59f2	50.68708	-119.83045	4	Complete Water Services
+]=]

@@ -1,0 +1,35 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00e3b8c5fdb540babd1ae10efb2f886e	-23.30564	30.69179	3	Build it Giyani
+00f871b4d374489f9f4971aece5504ff	-23.67037	30.42519	3	P&L Hardware
+040ebbd0f31f45688826578944e16d5e	-22.97133	30.48960	3	Cashbuild Phangami Mall
+044e75ab3a0443e19c09ba50c83b1ecc	-23.64529	30.22395	3	Build it Modjadji
+0574d03b39164535bdcee88636e6c3be	-23.21140	30.30672	3	Cashbuild Nkuzana
+091d4af2bbbf4f3cb867f24c90727a93	-22.33805	30.04170	5	Beitbridge Border Clearing Agency MESSINA, Limpopo
+1795b8f7577445da9acdff765f458288	-24.35037	30.95687	3	P M E Supplies Hoedspruit
+17fa32c7bd9a414db5284ee326a25204	-24.59777	31.06848	3	P&L Hardware
+1f5a643ee7d4424db7d3aaae88ab5dfd	-24.21219	30.81857	5	J&P Transport
+244c336dbe994fbb836a8b0cdb83e489	-24.98378	31.24671	3	Cashbuild
+28ddbee0cbe745c89a625874627d1044	-23.37240	30.20847	3	Cashbuild
+29274b34bf3b4552b4e3b8205351a57d	-24.93436	30.84086	3	Build it Graskop
+2aee08ed77444a2ca5f03cb4e4f7c683	-24.24708	30.44206	3	Cashbuild
+34c73b566b9c4565a5829c09336e14ff	-24.73333	30.20619	3	Build it Kokobetja
+3b71c1af45424a998337178041452719	-24.75371	30.18255	5	Ngululu Bulk Carriers
+3d730ecc4eeb46b6992d0b2d79ab6e02	-20.08330	30.83330	5	Nyika Logistics
+4756c064a5dc4973b722ea045b999369	-22.83097	30.86019	3	Build it Saselamani
+4f0ca499d50f44eb822048a007a7ecc9	-20.07375	30.83622	5	Sibs Logistics
+5184ff9f7b24498682b9e60a39172103	-23.83168	30.17298	8	Aardwolf Coatings
+5d95abc60e0d4d2b982efba13dc545fa	-23.02648	30.68458	3	P&L Hardware
+5fa2279de218404294d64605b6553e2c	-23.95238	31.14779	5	The Courier Guy Phalaborwa
+65b59a2bcfc54f668b80b1c6197e8689	-23.97756	30.28992	3	Cashbuild Maake
+68b148cdb6ba4bfa9be2135f5f9c6d72	-23.15533	30.05729	3	Build it Elim
+759a475780094f50a608d1538c30caac	-22.88207	30.07655	5	Mabaya and Son
+844f84861a274008accac5664f219fba	-24.66965	30.32720	5	PostNet Burgersfort
+91b0501ec241430ab33c4222f01ac013	-23.83827	30.15464	5	Westfalia Marketing
+939da7da138c467ca1c6538bae386149	-22.35967	30.02511	5	Musina Shipping
+a4d46e8791054184b712034f88d5c326	-22.34278	30.04412	5	Licensed Customs Clearing agent providing import, export freight forwarding and Transit cargo services.
+abd475ca0b094673ac05c1047c6a761b	-23.85455	30.16566	5	Kobus Minnaar Vervoer
+b8c5427da1804188a62761ecb52053a6	-22.32865	30.03847	5	Tshedza Logistics & Transport
+bdc15ad8ddaa4621b35f99e2248ba2a4	-22.34458	30.04077	5	The Courier Guy Musina
+cf2f81633fe74d358ffa44fc55c9f333	-24.32441	30.01761	3	Build it Mangaka
+]=]

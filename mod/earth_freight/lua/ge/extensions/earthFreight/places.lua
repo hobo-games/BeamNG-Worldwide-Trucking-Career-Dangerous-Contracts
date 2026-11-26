@@ -14,10 +14,12 @@ M.ARRIVAL_METRES = { city = 800, town = 500, village = 300 }
 -- The nearby list shows straight-line distance times this, marked as an estimate of the road distance.
 M.ROAD_FACTOR = 1.3
 M.TILE_DEGREES = index.tileDegrees
-local CELL_DEGREES = 0.25
+M.CELL_DEGREES = 0.25
+local CELL_DEGREES = M.CELL_DEGREES
 -- The farthest nearest() looks before giving up, in metres.
 local SEARCH_LIMIT = 3000000
 local SIZES = { c = 'city', t = 'town', v = 'village' }
+local TOWN_LOCATION = { __index = { type = 'town', source = 'geonames' } }
 local floor, max, min, cos, rad = math.floor, math.max, math.min, math.cos, math.rad
 
 -- Reads a tile's module; tests replace it.
@@ -53,8 +55,10 @@ function M.loadTile(key)
   for line in tile.places:gmatch('[^\n]+') do
     local id, name, lat, lon, size, boost, region = line:match('^(%d+)\t([^\t]+)\t([^\t]+)\t([^\t]+)\t(%a)\t(%d+)\t(%d+)$')
     if id and not byId['gn' .. id] then
-      local place = { id = 'gn' .. id, name = name, latitude = tonumber(lat), longitude = tonumber(lon),
-        size = SIZES[size] or 'village', boost = tonumber(boost) / 10, region = tile.regions[tonumber(region)] }
+      local place = setmetatable({ id = 'gn' .. id, name = name, latitude = tonumber(lat), longitude = tonumber(lon),
+        size = SIZES[size] or 'village', boost = tonumber(boost) / 10, region = tile.regions[tonumber(region)],
+      }, TOWN_LOCATION)
+      place.category = place.size
       byId[place.id] = place
       M.list[#M.list + 1] = place
       local row, col = cellOf(place.latitude, place.longitude)
@@ -81,6 +85,45 @@ function M.ensure(point)
 end
 
 function M.get(id) return byId[id] end
+
+function M.business(id, name, latitude, longitude, category)
+  local place = { id = id, name = name, latitude = latitude, longitude = longitude,
+    type = 'business', source = 'overture', category = category }
+  if type(id) == 'string' and #id == 32 and id:match('^[0-9a-f]+$') and type(name) == 'string'
+      and name ~= '' and location.valid(place) then return place end
+end
+
+-- Nearby uses one estimated-road distance and one ordering rule across providers.
+function M.nearby(point, band, limit, except, businesses)
+  local out, seen = {}, {}
+  local function add(place)
+    if place.id == except or seen[place.id] then return end
+    local metres = M.roadEstimate(point, place)
+    if metres and (not band or (band[1] == 0 or metres > band[1] * 1000) and metres <= band[2] * 1000) then
+      seen[place.id] = true
+      out[#out + 1] = { place = place, metres = metres }
+    end
+  end
+  local towns = band and M.within(point, band[2] * 1000 / M.ROAD_FACTOR) or nil
+  if towns then
+    for _, town in ipairs(towns) do add(town) end
+  else
+    for _, row in ipairs(M.nearest(point, limit, except)) do add(row.place) end
+  end
+  for _, place in ipairs(businesses or {}) do add(place) end
+  table.sort(out, function(a, b)
+    return a.metres == b.metres and a.place.id < b.place.id or a.metres < b.metres
+  end)
+  local nearest, counts = {}, { town = 0, business = 0 }
+  for _, row in ipairs(out) do
+    local kind = row.place.type or 'town'
+    if counts[kind] < limit then
+      counts[kind] = counts[kind] + 1
+      nearest[#nearest + 1] = row
+    end
+  end
+  return nearest
+end
 
 -- The loaded places within about this many metres of a point (and some a little farther).
 function M.within(point, metres)

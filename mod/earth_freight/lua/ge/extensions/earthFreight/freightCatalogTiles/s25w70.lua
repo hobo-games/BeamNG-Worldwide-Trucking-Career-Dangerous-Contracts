@@ -1,0 +1,81 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+03e5dcd60057414c8363ed8046496424	-24.79131	-65.48523	5	Traxx SA
+04603751690947aabe750c56140ceb05	-24.83799	-65.37303	5	Don Dante SRL
+08f6980121e84fa7ab6d522010de10ea	-24.80991	-65.41825	5	Trans
+0937b19ed74a4b0c8978deb7f65070cf	-22.43994	-68.89626	5	AFÜEN Arriendo de Grúas
+0efeb48a955b4786b32937ef67ad3de4	-24.20003	-65.27619	5	Fletes y mudanzas del norte
+0fac2faca5cd43c19810c83002cf581b	-24.80027	-65.43999	5	Expreso El Cerrillano
+10bd5aa6dfce4095ad7495e436d5e043	-24.77231	-65.42504	5	Transguazu S.A. -Sucursal Salta
+13f204297a5a4db38c201b29ee7c0e8d	-24.24902	-65.20732	5	Estudio Aduanero Sud Union
+1487d6c4a9d547f38453f66f515971bd	-24.81354	-65.40435	5	transporte vieraites
+1a5518fd37ee4023b9d089180e6668c8	-24.79569	-65.39856	5	Flecha Carga Salta Terminal
+1b03fdc850e0497e9b6809e90085a5ce	-24.80303	-65.40927	5	MAM Importación y Exportación
+1d64850ab1b843948598c7df8a0ea50b	-24.84044	-65.44054	5	Logística Mafine
+238ba5e1467d401eb0ff18f5cdd107ef	-24.18818	-65.29604	5	Transporte Herrera Jujuy
+29e7c6c8d19c4efabf33f03ac2d39a2b	-22.45318	-68.92624	5	Grupo Inka Coya
+2dadad6e56cf42efabe488d2d44656b6	-24.19778	-65.31330	5	Mudanzas Jujeñas
+2f43ced46d3b4cc99e4967176cf8f8f5	-24.38679	-65.11750	5	Auxilio El Mono
+32d8ddfc3edd4940872d7fafb3ce876c	-24.79555	-65.39852	5	Integral Pack Salta
+33066a70aaa945908d648f26b452a374	-24.21350	-65.27562	5	Xibi - Xibi
+367f32df59af4305906069b4166cebc5	-24.21605	-65.27226	5	Xibi - Xibi
+3c01831e733f4c5d9a40f62239ae4533	-24.77694	-65.41139	11	Tren a las Nubes
+3c2f5dc27c764cb1b4126063b54ec721	-22.45697	-68.92796	5	Blue Express
+40c2a0b68d96426da9462d76c56f3fe9	-24.38513	-65.26480	5	Ferreteria y Corralon Virgen de Punta Corral
+4159612582714ac3a50047aca313d0c6	-24.82282	-65.41687	5	Cruz del Sur
+47a437835a8e4790b6f285f4bd9e8434	-24.81103	-65.42368	5	Tradelog
+49982d910fa242e4aac8832fd6f75720	-22.45332	-68.92614	5	Transportes FAR Calama
+4b80001f62734d88a165770c2a5b6430	-24.79570	-65.40588	5	GVH Logística Minera
+5550ea1a036a4ce28d405e6a7a66d182	-22.08521	-65.59906	3	Corralon Tarija
+5568c4d3aa85494390c6298878e459ae	-24.90629	-65.63049	5	Consultrucks
+59fe3b45216b485a901b9d5e663b45cd	-24.76840	-65.39593	5	Royal Logistic
+5e9cccc7e1e94fedaa697ed62713b6a3	-24.80604	-65.43313	5	Helvética Remolques
+5f837c05afe14f479dec300c1a3f2516	-24.82711	-65.37356	5	Hielo Artur
+64919aad01f64e36871f33bbfd26ac11	-22.43402	-68.91211	5	Transportes J. Hurtado
+6954bfd56f4d428ea2e32a0dec6e9963	-24.75629	-65.41122	5	Flete sureste alrrededores salta
+6a26758879094a50907b0b174d69b5c0	-24.20265	-65.30499	5	Fletes y Mudanzas Kaizen
+70a354b3b90c4c79be1bc5a8e6fc5a35	-24.86921	-65.47634	5	Transportes Escolares "La Isa"
+7c77366f0bec486e8812a61726399806	-24.19867	-65.28769	5	Fletes y Mudanzas Libertad Jujuy
+8343b1066c864b228ef432adab00a1ad	-24.78367	-65.40767	6	TIBA
+8e3051df66794085ba5006fcd7b86534	-22.45997	-68.92190	11	Estacion Calama Fcab.
+97fe676a5c7044548c93c665bdf41c93	-22.43937	-68.92423	5	Transportes San Jose
+9d7c4b9a137c443cb9b84f209f783c34	-22.43794	-68.91904	5	Tu mudanza ya
+9db482606d924bffa2f500102c16f022	-24.16736	-65.39175	5	Transporte Lamadrid
+a0599c2481e14f3bb319087cb831b5f1	-22.46775	-68.94285	5	Transportes Calama Vip
+a3cc96437f5a46ae8148f946f64fded6	-24.19909	-65.30144	5	Fletes Ruta 9 Jujuy
+a479e5c3d67644fcb83bc31629d148f9	-24.74559	-65.40672	5	Mudanzas Rumbos Norte
+ac99c675976c4b2aa295131671fa2d08	-24.78837	-65.41905	5	Franco Transporte
+ae12b6e6066c4986ab9c2f886617cbf6	-24.66972	-65.05259	3	Corralon y Pintureria el Obrero
+af4ecdf73fac4187aefca16e85c4d48b	-24.75781	-65.40948	5	M y C Servicios Empresariales
+af66e8d8ae71419c8f0e0d770ad37207	-24.84751	-65.46579	5	Molino Cañuela
+b24ff56ea65647dca592fa89a8cd4357	-24.21175	-65.28407	5	Vía Cargo - Agencia Oficial Jujuy
+b2fe78c0445d493f8c64dfb17d644a95	-24.19836	-65.28831	5	Travil Transporte
+ba8e4572d8644858a0b10379767e94dc	-24.75755	-65.39923	5	Transporte González
+bab7a57c083f43d6a70c82a612d6d97b	-22.47525	-68.93108	5	Transportes FAR Calama
+bb6c8cb455134a7aa4ecbf4c4605554a	-24.82830	-65.41053	5	TFP Transporte y Logistica Internacional
+bedd2a0e4a2243f4b96ac3829d8e8de1	-22.44870	-68.93238	5	Transportes JJO
+bf25fc01c1fd43d183d8e0f15cb0d33b	-22.45551	-68.93987	5	Transportes Cristian Calama
+c30c504821754ec3b2a8e3eef68f36bd	-23.34265	-69.79105	5	Base Transportes Astudillo Baquedano
+c632d833587c427f8a1799519c14b921	-20.46060	-66.82500	5	Morenada "Transporte Pesado-Uyuni"
+d18073814bad434381e6a984008b6622	-22.38732	-68.90105	5	Mina DMH - Codelco, Calama.
+d19b8778a7f34c9b970c86c691d0b71f	-22.45332	-68.92614	5	Transportes Cortes Flores
+d34d9dd423db47d6a82ac01c7535e181	-24.19575	-65.29617	5	Flecha carga jujuy
+d390afa0c4a44af58270a34f79397441	-22.46273	-68.93436	5	Transportes Sumaq Munay
+dca04de0e30d4f018da0e20b7466b918	-24.79591	-65.39863	5	Vía Tac
+e233edad5be64aa2bef29e9267232691	-22.43956	-68.88622	5	Planta Ready Mix Norte Calama
+e7670f54a15c4df0bb28744b525df77a	-24.75763	-65.39925	5	Transporte Logiscar S.A.S
+e7dbbda686ea4c2a99c912c02eaaed7b	-24.19915	-65.30147	5	Transportes Jujuy
+e87b2aeed1cf4d2eae8d24f81eb16f3e	-23.62506	-65.40950	3	Corralón Kallpa
+e8d8bc09d45e459e8e5f468ccfc07521	-24.18818	-65.29604	5	Fercon Fletes y Mudanzas
+ebb2af32e77246d8b7e5358f06250418	-24.87312	-65.55742	5	Corralón y Transporte Red Rutas
+ed3a85b99bfe4a6d910c27cb4583657a	-22.50162	-68.92902	3	RB Rental Calama
+edf708b49fb74aa1a02beb0b534829cd	-20.26301	-69.78657	5	Transportes y servicios Armaes Spa
+f5738af0238e44d89e155ce052b9db83	-24.80751	-65.42192	5	Calico Salta
+f634aa979be54738bf13bb3f6ebcac9e	-23.39161	-68.88665	3	Ejecutiva Comercial Rous CL
+fa852fc4fe28496689c50a874ce172c0	-24.80470	-65.39687	6	Alta Cba Encomiendas - Salta
+fade3156463e4e49aa49e3c7478b9258	-24.43742	-65.17613	5	Trans GOL SRL
+faf17c96b8074d4f82c239002d7a74dd	-21.44044	-65.71556	3	Ferreteria MAGGY
+fbccf3cd8c554eac9d6d21646e86b5b7	-24.76311	-65.41171	5	Transporte San Martin
+fcfb51063ac848a5b5c0e8d159f73a6a	-24.18554	-65.30625	5	Andesmar Cargas
+ff4707ea24f74792a16e8759379b24c6	-24.79127	-65.36414	5	Helvética Remolques
+]=]

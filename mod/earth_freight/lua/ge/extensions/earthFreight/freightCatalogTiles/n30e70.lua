@@ -1,0 +1,572 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+002971db0f6e4b8181897776f29b023b	33.70588	72.81939	8	Technohands - Powder Coating & Fabrication Services
+01048a381672409baea9701b1ca4daa0	30.13958	74.21656	6	Indane - Solanki Gas Service
+016f9d99ab9f4d798538eeae518db2a5	33.65153	73.03817	8	Suntech Engineering Services
+025e157257244f56a1b2adcfe12cf3b1	30.12945	74.15750	12	Trimurti Cold Storage
+027a062f8c1a4292ab0c049eb76cf0d8	33.69425	73.07007	5	Executive Courier Service
+028f81f7cbad4a93bb8d7eca21838dbc	34.07293	74.81330	6	Unimoni Financial Services Limited
+0337c81bc40e44bd99ca75c7a386290a	34.28272	71.92752	3	Waheed's Pipe and Sanitary Store
+03c4643127e240d4a4e617d3839fc75a	32.52120	74.55024	5	Pacewell Cargo & Courier
+0400c069db1e4ca3a4bb55c68e2508be	31.63156	74.84579	5	CTA International Courier & Cargo
+04408c829f754d48b3a1a03f4de2eb11	31.54311	74.29775	5	Daewoo Fastex Samnabad Franchise LHR
+045e022bc7554c04a1bdc2d87cf2a8cc	32.49661	74.52823	5	Ahmed Logistics International
+04897af3d7164e098ca08d4e9406e997	30.76313	72.43378	5	Raafi Traders
+0515059fc1b64581baf36c1319a20f04	30.98546	73.81536	5	New Daim Nursery Farm Pattoki
+058a57bc158b4cc4899793d4d7416e9b	31.54764	74.31575	5	SIZO Logistics
+0618894922e247f3be83b63fd358e5c1	32.50475	74.50372	5	Jumbo Surgical Instruments
+061cdb505b2944a89489fb3deb47e0e3	33.97383	71.47878	5	Bab e Khyber Traders
+063018077b584cfea6e0231807308870	33.58874	73.04549	5	Smartlink Express Pvt Ltd
+0647140e379c4fcdb382e3625f129409	34.40332	72.50334	3	Buner Ceiling Center
+06be3c8c49e443a1b3f3ba5f8a902d71	30.55336	72.12942	3	Al Fateh Sanitary and Building Materials Store
+0740d617a2d14c638d8d577736a295ab	32.50975	74.51770	5	Al-Munir Logistics
+07645f4ecd3c4ec7b705e6dd6f5c7612	32.40821	73.32150	3	Hamza Paint and Sanitary Store
+076487708f5246e4aa221db38cad8a08	30.22677	74.94077	8	Paras Powder Coating Plant
+07b4aad4dc6d4657ae29674ac5f6402d	31.56287	74.31058	5	Newroyal trader
+080ba42284634d3096673461e8c6e72d	32.48749	74.53389	5	Azad Sialkot Goods Forwarding Agency
+0ae06052519248158958415c7f036e6e	31.41240	73.06835	5	Saud Brothers Goods Transport Company
+0b671d96158b471aae0364ce248b25a4	32.51073	74.51884	5	Fast Track & Associates (Import Consultation and Int'l logistics)
+0c40d5dd9eba4a8da98207dbd3404788	32.48582	74.54154	5	Daewoo Fastex Neka Pura Sialkot
+0c88810ae84b4acdacebdb69d10798ca	31.45110	73.70573	3	منیر سنز سینٹری سٹور
+0ce0c4ba71f9461a81c1173b1982e65b	32.78049	73.99413	3	Danish Paint Store Bhaddar
+0db6e100c86844c7b7f8bf686818372d	33.64231	72.92160	5	Asif Goods and Car Carrier Services
+0ded3f81d2234f909307a8f482fd799d	33.68982	73.16670	5	ZNT International
+0e56cae2badf49f29ec062d91a9fd5c4	31.31769	74.38739	5	Rightway Logistics - Head Office
+0ecb3142555d4c2590aec4ecb46343f1	32.08545	74.19427	5	Ruha-K
+0f54994e52684ad4946640614baedb56	30.05081	70.64933	5	New makhtar trans port company
+0f869fe6e277450c8d908478009d13d3	32.50156	74.49845	5	TFT Worldwide Express Courier and Cargo
+0fa2ad5320c44976bbd29cc7b71e3773	31.59150	74.31681	5	Sheikh Brothers
+100756e6db944a939f9f3a9ab4d99a43	31.84106	72.28741	3	Baig Traders Building Materials Store
+1075a4301c6a4fefa843cf6cb6b6e8b4	30.29043	73.04019	3	Al Badar Marbles - Arifwala البدر ماربلز - عارفوالا
+109c6d8b3a494b21826bca6b21997b3a	34.43070	70.49755	5	اریانا کارکو ننګرهار/ Ariana Cargo Nangarhar Branch
+110f5445e2e04abdae34e5cb3240f5cc	32.05891	72.70662	3	Kalyar Sanitary and Iron Store
+115912f0bb304fc7b92c1fa54ae64798	33.58874	73.04549	5	GO LITE
+117a907ae20247dcb39cfd35e5b43552	30.20726	74.48142	3	Sakshi Tiles And Granites
+11907dc34b944d4d816502d2099a5d26	32.63976	73.99467	3	ساسکو کنکریٹ پروڈکشن
+119aec82fe1e417a97ea8be3194fe05e	31.54970	74.34360	5	Lasani Logistics
+11b7f6915d284c26a3c86b79ba671e8b	32.48871	74.51420	5	SFI Concepts
+128d20fd0d284197b35d8db6630f8e26	33.14865	73.73325	5	Ak to UK cargo office
+12d3dd214c444f64a8afe6548160bd05	34.30000	74.46670	5	DSS
+12dc24ebde9348e894476245b2db395e	32.49113	74.52535	5	RAM Courier Services
+13a58953c5184663b9b89d750f3c6058	30.19569	71.48345	5	iConn Imports and Exports (Pvt) Ltd
+144440ae5a4b4918872355bd1202619e	33.63478	74.89076	3	Hella Traders
+146367666d19446687054e5a6eb591cd	31.61845	74.89629	5	dtdc East mohan nagar amritsar
+14bbf82cacd54406a6a9a0a4d845e169	34.09582	74.76083	5	DNS Kashmir
+14e62640253a408ba4cc17576fb9c144	33.70964	73.07545	5	Smart Haul Solutions Pakistan
+155ddbaf0beb4603879a88ca9d12d21b	33.14824	73.75187	5	Best international Cargo&Courier Service
+16bfe744bbb2481099969fe13ec2aaaf	32.43090	74.11741	5	Khokhar ImpeX
+16c31b63df9d4b34b20575c3aadebe38	33.61356	72.99648	5	Kainat Travels Cargo
+174c62e84646469ba7c46f41c01710c3	32.67964	74.89387	5	Asian Roadways Transport Co
+1797a7f13f2648fa829a7c4c10863a3f	30.45000	72.36670	5	Rajput Travels - Rathore Group"
+194cc6cda8354ef6839078b570795b12	30.06139	70.64745	5	TCS Art Council Express Center Dera Ghazi Khan
+195b758e4a24452eb846061e210e66c0	32.11930	74.20036	5	Mir Industries
+19c924a691a1411b9d57ff1ecce653af	31.97599	74.89030	3	Sandhu Enterprises
+1a276e0ef4724a2db2b790f6df3370a0	31.52328	74.34708	5	Reliance Intl Express
+1a8659b9b39c479e8e7ac8672daeff3c	31.51300	74.37195	5	Advance Cargo
+1b649ec9cf4d419b980226f7d619e614	33.69660	73.05133	5	BILTY
+1b966375c0d34c498a77fa7574808a5a	31.65599	74.32188	5	KCS- Faisal Movers Cargo
+1bb98bef404a48c386271d89bb898eae	33.79741	73.03711	5	Multi Trans International
+1cd701b70b4a45a5a9e0966232f36f96	31.50176	74.36412	5	Chachaa
+1d063c00b2ca4fb2a1f20e449596cb52	34.28687	74.46265	5	Safexpress logistics park sopore baramulla
+1d8a7b8a7cd4481195c2ccd886074b56	34.12732	72.47146	5	Khyber Courier Service Pvt Ltd
+1da979cb828b4b5290319cc0a3a2668b	31.54951	74.34213	5	United Cargo Links.Freight Forwarders Cargo Services Agents in Pakistan.
+1e12a2143d7943d28f912c3cd7a660e6	33.47606	73.02678	3	RBS Block Factory, Building Material and Suppliers
+1e7826293b4e46ff84920ca445536835	32.50239	74.53805	5	Courier Link Xpress
+1f55b97d6f784cd28a2f0ab1e9edb88b	31.19166	74.43977	5	Iqbal and Sons
+1fc92f583a604e2889c58ea5131e177c	31.41159	73.06221	5	Dks International
+1fe1f7c0e171416688fff73ea84255b8	31.34561	74.69125	5	Speed International Courier & Packing centre
+1fedd06b050145c68d9494e336682a50	32.75017	74.84134	3	Lucky Building Material and Hardware Store
+20673977d2cf4f6a827a2e54a561096a	31.54218	74.33336	5	Interlink Logistics
+208a3b14e6d54ef6addb9c9577fae043	31.53147	74.35305	5	Beauty and More
+21e5b8e638274fb283203ffe19297cf6	32.48404	74.54423	5	Expo Courier
+222485d947e34673ab7e0ee7f002e137	34.15777	73.26054	3	Jaudun - Building Material Supplier and Online Store
+2251965ddc69408f874beabd248a50ee	30.43306	74.80392	5	Delhi Rajasthan Transport Company
+234c017d38ef4f33846da7419d6f8623	31.54970	74.34360	5	Jam Cargo Private Limited
+239b1aedbf104017b040582eabb996f9	31.40573	73.10074	5	FedEx Express Faisalabad
+246284ac7d6a4bfcbfb719ff205de9c3	34.13816	71.08340	5	Afghan Parcel
+257f3f9e9cc24e279c050249e40accc7	33.41294	73.38227	5	New Shaheen Cargo Services
+26134ad2c4af4e94ada0e3f40e2e7b81	32.73456	74.86674	5	JammuLogistics
+26cf352a36b7426fba159dd864275ae2	31.46796	74.29233	5	Alliance colchem pvt Ltd
+26f75d744b2e4bc0884169dc3b09a647	32.48872	74.55359	5	Adan Freight System
+26fb8237f553481daf01636a0b472625	30.18295	71.46472	5	Haji Gulzar Sons Goods Transport Company
+27ee584f48014008a503df9ebafebcf4	31.55228	74.30295	11	Orange Line-Chauburji Station
+28231144111543d5b133a9c2b93dc60b	31.26206	72.36295	5	Gold Group
+283b85dc394a4064aa56def86ac4f107	30.20983	71.51098	5	Daewoo FastEx Chungi No 14
+28aaf1fe869b415592ee13573e754b92	34.08876	74.54369	5	DTDC Courier Services Pattan
+28de5f61c1c940c9b8f90d9959b2060e	31.53220	74.35227	5	The Sorting Courier- Pakistan
+299298639c8c4d44903ed7c60b5d91ac	32.33796	74.37274	5	Leopards courier services
+29e229918cb0428f93c7bcff979d10eb	31.51593	74.34261	5	Hassan Computer
+2a5a5e8a9bba4ff6802ca6a0fe5aaddd	32.48958	74.54205	5	ACCS Al Khair Courier and Cargo Services
+2c2aeea4f0c447478d145a0fb4b68739	32.48666	74.50405	5	Fast and Fine Cargo
+2c43c70ac4a2468eb981fa842e05db53	34.14501	73.21571	5	Ghazi Enterprises Abbottabad Private Limited
+2c98019264194d4ebc8a4e45fd779176	33.61665	73.05061	5	Broshall Goods Forwarding Agency
+2cff3ffb848a4e13ae5db0ae370f8f3f	31.50157	74.34193	5	Swyft Logistics
+2d145524f053496ebef0e5a80665f702	30.06670	71.20000	5	Javaid Malik Goods
+2d8622a4466e498aa08818252eeae071	31.54553	74.32458	5	PAK Logistics System - PVT. Limited
+2d8dff24401848ed9e1f61986710e185	32.15284	74.18989	5	One Winsome
+2dc0286bc395438b828632300bcf1ea3	31.54970	74.34360	5	Al Atif Goods & Transport Compeny
+2e399c516ed74573b1668bd83f43969e	33.53796	72.86957	5	City Services International
+2f2a3f22f89848eda126db1236c3ded2	31.59325	74.22099	5	M-Javed Enterprises goods Transport company
+2f5a3aca9cbd4eab985f144db677dfaf	31.54978	74.34515	5	Jaza Logistics
+308bbb2486304b6aa2a3b1f282c511c0	31.61923	74.86444	5	WLM Pakistan Pvt Ltd - International Cargo & Courier Lahore
+309f024d1c7f4f0192300ff8208b16fe	30.29860	71.92279	5	TCS Khanewal
+312c9e5fd9e64935b147d32e2cf37ec1	30.64073	74.99927	3	Gobind Cement Store
+32c74fac151a4cdba2f0d8463d3d3cf4	33.64929	73.06861	5	Capital Services
+32ddb7c780684bce92456ef23d0ac94b	31.60131	74.29963	5	Al Syed Brothers Goods Transport Company Regd
+32e3f3516a69487e84f9fe69f2d0da8c	30.19688	71.46606	5	Expert Cargo
+33a987fe2a5d415fa5792f5bd5e8329b	31.62478	74.88471	5	Nadda Transport Company
+33cef1e9d3ad4929aea27a61e246e659	33.03425	73.84428	5	ANX International Cargo&Courier Jatlan Mirpur AJK
+33e20b718b8e4a0d99fc3ed9a196ce99	31.54970	74.34360	5	SB Logistics
+341f4af8283d475e9c0b77d70d5807ec	31.54967	74.34381	5	Raaziq International Private Limited - Official
+346a462a119a4f3db9d62859477f134e	31.54970	74.34360	5	NBCCL
+34d405b2883340bfa8ac2c998a53f5f8	31.32194	73.79580	5	TCS Office More Khunda
+3607de36821b477e85b87a96bbeafe46	30.20524	74.95515	5	Dass Movers Packers
+36ad4e7086174f1c80103ce68ba0d639	33.59613	73.05373	5	M&P Courier
+380056347fdb40349b6621419f4e6539	30.31670	71.17447	5	Shifa hospital
+388234bd521145fe8084965d41147f71	30.80520	73.44308	5	Daewoo fastex Okara city
+38e81350da6543c091a4fba77c7abed5	32.49591	74.52712	5	Swyft Logistics Sialkot
+3b536bd6ef6a454a9a70936468506ea5	31.54520	74.42126	5	CARAM Cargo
+3bfc3e3291c449e3990b123a9110615d	30.92989	74.61988	5	GS Fleet Owner and Transport Contractor
+3c356ca24c9b4d11a6d5ec71c72d858e	30.21138	74.94521	5	Blue Line Express
+3cd642648abf403cb63c8f2a4c886d22	31.41044	73.10758	5	Front Seat (Pvt) Ltd
+3ebd3ed90de24b93a0da2204c40dc4d5	31.49536	74.42204	5	Akks Logistics
+3f46c46faea5433d9f70ee62fdfe1c64	34.53164	74.25119	3	Gallery of Global Granites
+3f704d49eae74f56881c21fa608aa64e	30.17308	71.46835	5	دی لورالاٸی گڈز کارگو سروس غلہ منڈی ملتان رجسڑڈ The Loralai Goods Cargo Ser
+3fd0314d277546198a1e5424feaca857	31.57920	74.31795	5	Ace internationals, China to Pakistan Air Sea door to door Carry/ Cargo
+40de0912ce30403fa80e197315a39ebf	33.56386	73.08090	5	Al-hunain international
+40de43c9dcaf4013824d84eb942ef539	31.55936	74.32970	5	GM Chemicals
+40fc8c0bfde5471c9c69553cca3981ac	33.63161	73.07327	5	PIA SpeedEx
+4133f117ab9340c9bf3827b83232168b	32.35000	74.90000	3	Zahid Building Material Store
+41ef4c50bef7497394df7b53814bbfce	31.63712	74.25496	8	Classic Works and Powder Coating
+42b7381ab748415ebf47832d7d907035	31.54292	74.31976	5	Exotic International Trader
+42f55e6308174cf1b5e2457760219c3c	33.62842	73.02084	5	Sudhozai Logistics & Goods Services
+43240a43200442bdbfea1f9c3782b7e5	33.69663	73.01133	5	K-Logistics
+437b2a13a9a146a9a0c93329411d5a26	30.40388	74.03354	3	Ramdevan builders
+439832c97857457cbcc3cea4d9aac206	31.56400	74.31744	5	AJ Cargo
+43b230d74f0a46619b665a3fac834444	32.06686	73.67211	3	Rasheed Ahmad Building Materials Store
+43bbf510a76e455aab5b07b8a48f1ce9	31.27945	74.18118	8	Genesis Powder Coating Pvt Ltd
+43ff581a9deb464d911eda1478664ada	30.87024	73.28653	5	SNC International Logistics
+44daf9bd9f164128b640a4003553d16e	34.01552	71.58493	5	KTC International
+44efaec6e19345138c6b11e9fbccf764	32.48172	74.54698	5	Harnic International
+45c02649b58f4b3da8f1df87d3893c55	32.50195	74.49918	5	MexWorldwide Sialkot
+46b3c80086c54add98cfada515ba74bd	32.55988	74.08210	5	Gujrat Mushtarka Goods Transport Company
+48e6ad5b869949a380d05cdac0ff37ab	31.62151	71.06899	5	Chaudhary Goods Transport Company
+4904e2c6626948bcb915e4fcfaf06318	33.62885	72.88269	5	Shaheen Cargo And Car Carrier Services
+495e6f4716df4e6185324fe69588a76e	31.41825	73.06891	5	Leopards courier Jinnah Colony Faisalabad
+498746d00acd40439a1a9f672253619f	31.52289	74.27707	5	Parcel Globe
+49af7868c1ee4bfdb0e680179d51feb9	33.01874	74.89124	3	Standard Building Solutions
+49befd1882d7422986048ba62ff3304a	34.07237	74.82222	6	Unimoni Financial Services Limited
+49c906308c484e769ee224c2b9ffc38d	32.62897	74.92418	9	allied International Packers and Movers
+49e8889e95284687b11eeca4890cf4fe	34.77101	72.35815	3	General Hardware, Paint and Tools Store
+4c822f93eaf84cf9b54a48ca2451c9fb	31.57062	74.42690	12	MH SHAH COMPANY (Warehouse, Harbanspura)
+4c993f52f361480ea6052ad79db647cc	32.51922	74.55405	5	RTX Courier & Cargo
+4cc29061f96d43b7bf67ae2df8265cee	30.15238	72.67768	5	Alsyed Bricks Company burewala
+4d489a59f60544d692d9487a9342f603	33.72256	72.70109	3	S A Construction Material
+4d53d0e6d7964a839328933adbec7e94	30.17710	71.50377	5	General Truck Stand Multan
+4ddac5b906714ae1b28e876b1c002f21	34.19781	72.04384	5	Cargo47
+4e3bdff04e8543c69062998eb4517170	31.38191	74.14873	5	Pakistan Logistics Cell - PLC
+4e9d6b16897f446e894f31ffa04288cf	33.87100	72.24261	5	Hazro Digital Franchise Post Office
+4ebab8f5e5464fb5a12221d6001c108b	34.66586	70.21023	5	شيـرزاد کارګو
+4fec9844adb749db85c104b3c664f321	31.51479	74.34380	5	STAC Logistics
+50251931e97248ff841f9db9e3821441	31.51098	74.27305	5	Union-3 Logistics
+50509240e0b747e18ad6823242d88162	31.52447	74.35777	5	CODS Cash On Delivery Services
+50620fa815d94918b3127b59d2cbb365	31.61574	74.25791	5	Fijaz Cargo Service
+50c36015d2bd4832b391ed25692c8de8	33.03491	73.84393	5	Unique cargo service
+50ffcef9c0864095a9b494e90af68338	31.71955	73.99644	3	Askari Furnitures
+510dd7fc22714d5a8b419c200830a2bc	31.49667	74.36964	5	M-Azam Enterprises
+5205084f636346298935c49a7e97e745	33.60750	73.10740	5	Global Speed Cargo
+52b446f79ce844718764090fd53a9ab6	32.13215	74.15718	5	Dewan Goods And Car Carrier Services
+52bc7aeae3fa4d74907c50e0a6661692	31.44421	73.09991	5	An-Nafi Group
+53c43d8da2bf46e9b9acfc0afdd6631b	31.51046	74.33963	5	Ahmar Logistics
+54dcedd84658400db2fb72cce3194452	32.35652	73.98679	5	PAK POST digital franchise Saroki
+56452da8fda740f8932d3a2371ca2682	32.69856	74.91383	5	اریانا کارګو ننګرهار مرکزي څانګه
+57d5db9526be421a8aad286b1bea541e	30.89461	73.59200	3	Kashif Pipe and Sanitary Store
+57e112ab1e7043b0975cf4fe397fc461	32.50312	74.50659	5	Centrex Marine Services Pakistan
+580116c86487473db6c0d52125958a11	31.49384	74.41940	5	Shaheen Cargo Services
+582cd00220544f9b97bac5ffcbab7743	31.38254	73.08966	5	Sky Ocean Cargo & International Courier
+58d44d6bfb144e1cb74f528315a5002e	32.51920	74.55410	5	Delta Logistics Network
+58e2c87ad6544f068576f4ff5a975a08	32.17430	74.18436	5	DH Courier
+596094966512403385f0d5a663553993	33.99325	71.49512	5	M. Abbas & Co
+59b9d9cd649140778e2cda3376ef0c07	33.60906	73.05404	5	Kohistan Gilgit and Baltistan Goods Forwarding Agency
+5a1fc74b28d048d8991a54fd3b467c63	30.14249	71.39692	5	DSV
+5a54ecbdf68345c5b4efde1618434983	33.70000	73.16670	5	Fair Solutions
+5af19cb64db845ce82bb9cf8f1bd5155	31.57735	74.31828	5	SMST - Shabab Mahmood Sons Transport Logistics
+5afa9d70f6d94f118089b34d2d2d4833	31.50280	73.06994	5	DSV
+5c89aca2675645729bd999f3630f9834	32.20868	72.96316	3	Tarar Builders
+5d994f84d4d041bd869fa11030bc9799	31.75580	74.26148	3	Mughal Builders And Construction Company
+5dafb12ad9d44136b175a8b0ccdddb91	33.67703	73.01600	5	Executive Packers & Movers
+5dccf5b7d0314408a48120f946f0b0f5	31.54970	74.34360	5	Expedite Shipping Solutions
+5f22d24bf14c4654a340be6b19f9defe	33.65192	73.03813	5	Unique Logistics Solutions
+5f48c50b3b304c83bbab61258818a58e	30.27572	74.51197	3	K goyal cement agency
+5fb4c52be8324e5ba0a58a94badf972a	33.68250	72.98690	5	Pharma Voice
+5fee229537d947f4af85d9b45aa94dfc	30.09408	72.46073	5	New Sadiqabad Trailer Service Vehari
+60f0ec96106e4e229b497150388e8ac2	32.47220	74.30494	5	Sabzi Mandi Sambrial, Sialkot
+616dbe8484c44bcb9a352629dad99a2a	33.60009	73.15139	5	Daewoo Fastex
+627aea46d6e04dad90473302b3d7ee88	31.59912	74.35520	5	Malik’s Cosa Nostra
+62e1f3923fe74177bfa4d5d6674c90ef	33.66070	72.99509	5	RT logistic Solutions
+634eb33dcf204b46917277d142131a0d	32.48798	74.50730	5	INNZ Cargo Services
+634f88365be54d2ea7bccca02edcf931	31.54905	74.33266	5	Port Link International Services Pvt Ltd
+63779d7d7e35496488fe0a1722927752	31.45079	74.27396	5	Fair Marketing Pakistan
+63f32b5cc20940dab84d56b733761243	31.50726	74.35343	5	Vector Logistics
+644cf3e131d846b7b1a1e4f998e6d815	30.17095	74.51237	3	Mangla Building Material
+646377ad3e5340f4baf79430cede108f	31.47364	74.29894	5	Pak Ex Courier
+648f5244d86d4230a24a48386157dddf	30.17192	71.70493	5	Gulzar traders
+6503a854764e4baaa9ff6710804c0589	34.26789	73.22306	5	Jami Rabbit Farming Company
+6508d098254b43a58bb974007c02e70b	33.66695	73.07460	5	Postman Express and Logistics
+65a5f309c7a24ab4bb38ba31c9c847e8	30.22848	74.93667	6	Indane - Paramveer Gas Service
+661ea8d5fe6843cc9338d611d7331809	33.63917	72.97775	5	Marshall International Packers and Movers
+6736c06c42a84262a1c7ca160aef1537	33.62822	73.11336	5	Chaudhary Logistics
+676f1fe10d9c40558e1e66e7f39b96ae	34.15038	73.20451	5	Parcel King - PK
+67b63013184645e9ad14936bc364bc37	31.61907	74.86998	5	Prince Courier
+683c4e05e297456695aa43af8485581f	31.63622	74.86793	5	Nuwaves Express
+68425615bca34f03889fca4de3463eba	30.66308	73.10050	5	Malik Express Cargo Service
+687b11f5e79a407182041900d1558fea	31.49614	73.26794	3	Ramay Traders
+68d004c1f6a64040acc3647d7dbb3c0e	32.62980	73.71535	5	Tcs Office Dinga
+68dec88cfcea4e8995ab5b2b3ae96c64	31.20000	73.95000	5	M. Muhammad Hussain And Sons-JG
+69603011e506425184c352a7642c6903	32.51920	74.55410	5	Seafreight Advisor
+6abaa4906c7241c9867000feef332ee3	31.50654	74.33228	5	Speedaf Pakistan
+6acd2823891a40a29b365f1b285b3d85	33.85589	73.75653	3	Al-Jabbal Decor
+6b61b214cec64e58a11b50052f2d24c8	30.93272	73.24514	5	Global Express
+6c068261ed5e4794a9e3ae4417483360	31.55702	74.34076	5	The TAQ Organization
+6c78fb2a1026421b8246d69c9537000a	34.00914	71.57650	5	Wazir's Logistics Peshawar
+6cbd015bd9c54600b0c6407f1818fb26	34.08212	73.15938	5	Hazara Auto & Oils Store khokhar Mara Havelian
+6d7462b77ef648e2868b897bd16857e5	30.17944	71.50910	5	رانا جہانزیب ٹرانسپورٹ کمپنی رجسٹر ملتان
+6de89367a996488fb3a64fee6db76aaf	31.44352	74.20736	5	Alam Al Mehboob Goods Forwarding Agency - Regd.
+6e4bda46d00c4300961ec6912ece6269	32.49934	74.49074	5	Al Muqaddus CARGO Movers
+6eb5210dca534543a6d0ac979b36c17c	32.49023	74.52037	5	Sialkot Courier & Cargo
+6eb577e4ca4a4ab695cdd2fc12df3cc4	31.46231	74.22272	5	DSV
+6faae79310a149d1939910dec0133abb	32.48751	74.53424	5	Tarsons International
+706c59e7b13846c39cea529e158c12a3	31.51660	74.34536	5	Bouraq Express and Logistics
+706db42be1034a249af1dc6d794f2547	32.72565	74.85742	5	Express Courier Service's , Domestic and InternationaL
+7131604a0bb944279499f0526c376415	31.53121	74.33827	5	Esskay International Pakistan
+7132efc963be41f8b2911c7bea5ccf43	33.55236	72.84841	5	International Air Cargo Services
+713b91b57d094f9aaf1694e6464a37fd	31.56331	74.33545	5	Cargo Group
+715771fef7ff4936a721fa48c39778f2	31.55928	74.27415	5	Parcel Moves Enterprises Private Limited
+7203ce6050c648fd9487ed8f3d717179	31.54442	74.29380	5	Daewoo Fastex Samanabad Lahore
+7373417937c44a4589a281c3e1112ae5	33.70964	73.07545	5	DD cargos
+73ecfb1513e84c42848a16cbd2b38e4b	31.41931	73.07803	5	Decent Impex
+7424684812c1409fa7841300128689d6	32.69736	74.85764	5	Speed Courier Service
+742798290a16445a8a5f77625b44000f	34.50250	71.89800	3	Aljazerah Paint and Hardware Store
+74d7f901e07e42659c2217168b9f9871	31.49046	74.26258	5	Technotonix
+75e2a7a264874be7a403f099be99437e	31.54095	74.31803	5	Jaan-e-Rehmat Tajir International
+76489b0cdfdc406b8f9925d96bf23c5d	32.19854	74.44013	5	Champion export import
+76ff4183363143bfa0375f0e0d56c1d4	33.74220	70.27690	11	Shakharghar
+7722f4c7824f4c16b3ba3e856e6586d3	32.57035	74.07051	5	Al Syed Transport Company-Ali Coach
+774fba5e760a45b4b12a411dcd317414	31.53814	74.31634	5	Camel Logistic Supply Chain Management
+7775f7e547864905980aeedf7dfda2a3	31.53164	74.35262	5	ATC Cargo Service
+77e428bbf66648c3ad4a86117cb1b468	32.46039	74.50860	5	Pak Tech Leather
+7821384510884dcf83552f3ffc1e4a4f	32.56279	74.07702	5	Ghousia Goods Transport Company
+795018afb96040cf8be7b761ff7bdd54	33.53377	73.11343	5	Rainbow Delivery Express
+79ec1eddc7144f6fa50e050764411a13	30.03899	71.82429	3	Nadeem Tile Showroom
+7a564a4c37a3482885a8453cab18b80a	33.65058	73.06331	5	Al Karam Packers and Movers
+7ab42bb2a7d749d3b870598cf972019d	31.47796	74.29106	6	SILK - Sea Freight Door to Door Cargo Services in Lahore
+7ad3eadc5d4845609f1c65a23aaa7012	30.66314	74.74479	3	Gobind sanitary Store
+7b83787f551046f6bdbaafbb1c47940c	31.56450	74.33153	5	IFD Cargo Pvt. Ltd.
+7b8a763aa1084bb6b5531e2e85022f4e	31.51556	74.32697	5	CargoGiants
+7badafc282fb438fb1c1ac0f074e82a0	33.60898	73.10771	5	Al Rafay Logistics
+7bd49c049a8642438b4027195d83b033	32.49320	74.53730	5	Acta Logistics - Pvt Ltd
+7c2271b7b3e7442bae3d5bc2509bebe1	32.49398	74.52594	5	Banjosa Surgical Industry
+7c2abc62f9fa48b681fe0256f04d10fc	33.66660	72.95197	8	MA Powder Coating Factory
+7c4238976a794da883b0e228b4c9888c	31.49686	74.36661	5	Pak Logistics System - Pak Group
+7ca208c594bf4a15a26c2d64dd3ffce4	32.48733	74.55252	5	Akker Tools
+7cfc1db9938749baabc370d6f4729d7a	31.48344	74.28841	5	Tabarak Traders
+7d0c5ebcceff4f4babfe68438713b9e8	32.50340	74.52143	5	Red Express & Forwarders
+7d183193e5614f7681ed5472139cc150	31.52939	74.33075	5	NBCCL
+7db7a91c888e4845a84f54c208cd889e	32.51058	74.51880	5	Safe Movers International Cargo & Courier
+7e39ffc573364721987da3feaa3e995a	31.30006	72.33305	5	Prime Logistics
+7edfbd34cc4f4b74a7c2c192e455c157	32.50220	74.53833	5	PDL Int'l Courier Network
+7ee7aba6f72d40b3b881f421d8eb7307	33.63855	73.03186	5	Islamabad Shawaiz Awan Goods Transport & Logistics Service
+7eec0f99a1414f23a061be8bcd8a1c1c	33.64549	73.01788	5	IMT Company
+7f607bb6d84147d193779533a5864366	31.55955	74.33970	5	Excel Freight Systems Pvt Ltd
+7fba7922ff4f4609ad327bad9f5d570e	32.48603	74.54160	5	Cargoways logistics
+80ae80313e6f4c228105f25b9b44a3e9	31.50983	74.35087	5	Voyage
+814d52bc70bc4e208b1db422addd556f	32.50253	74.53834	5	IJ Cargo Services
+8179aa630a6c431699e189262fa0f862	30.20123	71.45757	5	ECCS Cargo
+8306dce29f7a45de81196a1e66a9ab07	31.61923	74.86444	5	PAYM FIRST Technology
+83734795ff214df89b16d2678f8d2549	31.96517	74.01922	3	Virk Building Material Store
+84bb0afc19624ab3bb86b7a32c78dbbf	34.08122	74.81471	5	Maxxx logistics
+84d79db00d904421974bc5b21f13e8cd	32.71377	74.88755	5	Langer transport company
+8568c0894f0e4e3797fd8d4d597c9ff0	32.48733	74.53161	5	Rajput Cargo Services
+8647e999465447cd84cad39d4733b97b	30.20173	74.95996	5	Pakistan Bestway Cargo
+865bfec50352401586bcc6176d09e46d	31.63040	74.82493	5	lovmanlogistics
+8668e6a665db46ce81f82f78fd7a6ad2	33.69894	73.03920	5	Fayakun Imports and Shippings
+86a0ddbb4b9a42edadfbb61d1fb50871	30.22734	71.47538	5	Walco International
+86deb95f1cca4258aad49c60d200708b	31.54970	74.34360	5	Sttellership logistics
+87bd754704e342b492ffb579ea4f34aa	32.46395	74.54382	5	Abdullah Masonic International
+8830bacda0044b79acde84497e34e2dd	31.59262	74.42103	8	Cable Tray Manufacturer Quality Powder Coating
+8848e485c3bc4801aa6c26d4a8ac4891	31.56477	74.33125	5	Buraaq Group of Companies
+88615e22cf86405f8d11a28c72b9630e	32.89700	74.73550	3	M/S Sharma Contractors
+88a6b32ddd4340d887e61a1c4a766c8a	31.61924	74.86443	5	Fleetway LLC.
+8ab37afbb37a4473b5357db1921bd8f5	32.49651	74.53277	5	GWG International Courier
+8ae0c16564db4529a21c6473a2df9dd2	31.60037	74.29413	5	Aslam Trading Company
+8af524c544b34ed29fe1e023e85e0f4b	31.54795	74.34296	5	UAE Embassy Attestation BTCS - Service Provider
+8b26a1e8f0054e8abef6c09031d97e06	34.01898	74.72412	5	Shipaxa Courier and Cargo LLP
+8b6d748068194fd0af439484b6d35be4	31.48910	74.37992	5	AA Worldwide Logistics
+8bb67219f99b4a90b3a8110e0931d5ff	31.52808	74.28445	5	Grata International
+8c2d1d79a6ca4024a2f76aab7afeb186	33.57006	73.14814	5	Tasc Logistics & Trade Private Limited
+8c756bae0db74771b185f7db40190a6b	31.37478	74.15748	5	DSV
+8cd99e714410466a86107133ea1f8f97	31.57488	74.31586	5	Pak International Goods Transport Company
+8d3cbbe4846244a1892ac0dd3cc50eb3	31.61592	74.91579	5	Dtdc international & Domestic courier service amritsar
+8f0a5b1b57a444d6b5b9002223e66511	33.70000	73.16670	5	Logistic Partner
+8f19addc0452489b983bde0ca007d589	31.53926	74.35798	5	Hellmann Worldwide Logistics
+8f354aea297c421cb0c2d3eb69e1b4f7	31.37129	74.16855	5	JMS Freight Services Pvt. Ltd.
+8f5df6ba160d458b8b92ab6740446a64	30.71541	74.38941	3	Shriram Sanitary Sales
+8fd9bd03bfef4308b9dc1bd102d395fc	32.50961	74.56687	5	P&S Cargo Services (Pvt) Ltd.
+903a82189b0942ba9120d530afb8bd2f	31.51579	74.34121	5	Export Now Pakistan
+90dae1b7fce84c36adfff5391b56d22f	31.75580	72.91970	5	Global Courier Services
+90edbed140054ae693a2d6fa5230deb7	31.51397	74.34336	5	Freight Zone
+918bcdb6672445e3a61dcfdd87a4eb08	32.48980	74.38046	5	Earo impex sports
+91e5bae7037b4658b2f5f70dbd3004db	30.70000	70.65000	3	Buzdar DG Cement Agency بزدار ڈی جی سیمنٹ ایجنسی
+92385a7c3adc4bcc8629c1e56961a870	31.37332	74.18770	5	Pak Khilji Movers and Packers
+92faed6d2e9b4caaba164d35c1121aa2	33.58593	73.07640	5	Grey Matter Group
+93b9d805a89e40c2b76cfed32c86976f	33.65807	73.04943	5	Trade Raiders & Logistics Private Limited
+93de06f29dac4e388f6699f98d4b6b8b	33.58825	73.04180	5	National Logistics Corporation (NLC)
+94a48c3cf791407798d9bf5cd61e1135	30.21688	74.93283	5	Worldwide Dispatch Courier Services
+94ac83dcb5c44bcf8661aca20fbd87f5	34.84162	72.23126	3	Adnan Block Factory and Steel Cement Dealer
+9541cdd5e1004476a8056a2279efd429	31.62125	74.88681	5	Suvidha Packers And Movers Amritsar
+956c15f9089b4a3eba0395c774f89b6f	32.49720	74.53610	5	Centrex Marine Services Pakistan
+95f18113fe444df4a4eede261dd9926b	30.31670	71.91670	5	Lucky itthad Goods kwl
+965cdfc8693347d0afe9b23f3bddcdf1	34.15719	74.80548	5	Jetline courier SXR
+96bc85ce2b454c498e478aa7dba83017	34.19864	74.34251	5	sheikhtransport_stc_10
+9744cd90c0324261a680c558d58579d8	32.51920	74.55410	5	Centrex Marine Services
+97684df90ecb434b983a2b513240ed54	33.70394	72.98038	5	Boronturk Private Limited
+9774538166e344d697cdd3361d60a99a	31.53317	74.28366	5	Silkline Cargo
+993d3d2f0c3e466593ae3df44ac48310	30.21839	74.95335	5	The Amritsar Transport Company
+994cd863a8444a48ae5590df92578858	32.36323	74.13257	5	Cheema Trading
+9b175057845c46779e401096fd149b82	34.00412	71.56609	5	IBN-Courier INTL.
+9b1efc5e4baa4651ba53c868abf29f5d	33.68219	72.99057	5	Boda Group Of Companies
+9cce22ebcc7340a9a8c4d6ba807630ea	31.55533	74.34023	5	Express Freight Systems
+9de7a1e8eeb241b8aed9cbba84fe0c1d	31.62839	74.88889	5	Indian Highway Carriers
+a0499d31b65b4f118c48fa050ecb9932	33.61371	73.05087	5	Sudnuti Kashmir Punjab Goods Forwarding Egency Rawalpindi
+a065dc605216490ba37fcf5af4154312	31.60879	74.33716	8	MA Powder Coating and Metal Furniture Manufacturing
+a0ad9332b0c04a838161658aa5ea3110	31.47432	74.30181	5	United Motorcycle
+a1143f02aa724f97982c838804ac3997	31.29566	74.06691	5	Karman Wale Goods Forwarding Agency
+a2abc7d5e9034fe387052396bf1b1cb7	30.81757	73.47060	5	Okara Mardan Goods Transport Company
+a379b915a3a4467d9e47ab3474bd0599	31.51071	74.34866	5	International Freight Forwarding
+a37ba2d4625b4f0abe51d951bb04c888	33.74589	72.36600	5	Gct Attock
+a3a0a92675e045e2835716ac1a6c1793	33.64731	72.91885	5	Furor Logistics
+a3a41e32b3be4647a21d726d7b33f9d8	32.50236	74.50255	5	South Asia Shipping & Logistics Private Limited
+a3ffeadc92e3452783099b5152b21e9a	31.49594	74.26355	5	Promaker Embroidery Machines
+a4625b6acd47401cb7508706104eee0c	33.60000	73.03330	5	Global Speed Cargo Smc Pvt Ltd
+a49d75e675754c18a776a068d71b2764	31.56197	74.33676	5	Blue Star International Courier service
+a4f64772ea5d46429e0e2dd8870c028b	31.64846	74.88597	5	Abroad Courier Services
+a50bd536c7b14cdea92cdd0a643dc90c	33.61611	73.05243	5	Fine Crop International
+a59652e926884b188ada3a249353436c	33.68639	72.83933	5	Cipher Engineers
+a5f7e468bd9545808d5295a34df7f6c0	31.64833	74.87400	5	Seven Star Agencies
+a60192c4d265494fb73e8036081e8880	31.53153	74.35265	5	ASL Worldwide
+a662bae0fbc44a07a56fa6715d78c2ae	33.55643	72.85096	5	DSV
+a6cd006fc5414afcbf0b4ab75998d1c4	30.14703	71.48629	5	Bahoo Goods Trailer and Containers Services
+a711217d1b17497d82772476ab7d4a49	33.70964	73.07545	5	Zain International Packers & Movers
+a74968ebf8c347a398d2531a886facb5	31.48440	74.32440	5	International Shipping & Tradeing Company
+a8d97758ca564d1489d4a0554fd2da4b	33.79013	73.25278	3	Modern Block and Precast Factory
+a95c5eecf3524502a07d9019010d5b44	34.00044	71.54534	5	Al Asmat Trading Company
+a95ecea2aa0146bb8bd9c6f9ceace3b0	30.26922	71.49499	5	PND GROUP
+a974c9e2e67e409f88feab100f426ab8	32.54991	74.08378	8	Gulraiz powder coating
+a98bc16ffc1f4b07a9ed13f88c80c3eb	33.02606	73.60901	5	Heaven Tree International Pvt Limited
+a9960b9e6ad241c78e3896d79c498e5e	33.66751	72.99805	5	Zears International
+a99e59eaebec49279921caaae1ad9336	30.14494	74.19379	5	Smartloads Logistics
+a9b9c55835a640bbbccd79e02b136c6e	33.97339	71.56385	3	ZK tile bonds
+aaa645db57ce4299a7231fad70e21ceb	31.51247	74.34230	5	Eezy Logistics
+aaddbeb007f44aebb8d5d5f5b0ca035b	33.70964	73.07545	5	Executive Packers Movers
+aba63eeba169488f80231640c5399a2b	32.57800	74.06609	5	Alif Trade World
+abe0a7c3a8f84809a17655d4595f721b	32.51920	74.55410	5	Pacific Worldwide Shipping
+ac076248eeb04a11b947caf21c3498cd	31.41036	73.10762	5	Asian Express worldwide
+ac767cb0cde94a2f815f77e6f489f953	33.99935	71.42895	5	Soleman blanket Zone
+ada3cfedd1cc470c9c12788844f61c86	31.51117	74.77607	5	Das international courier
+ae2e0d1615d74c8483d49f38b5ac5a56	33.78651	72.72848	5	WAH Courier
+ae328b369cd34223acedc631b4ffdbf8	30.29310	71.93120	5	Super behram Khail goods near naizi Chowk khanewal
+afa24b4eb4dd429984c7251b0d5ca144	30.14404	74.19217	5	ExpressLink International Cargo
+b004be6bb8d84b6d824f8d50d2cef7f1	30.43865	72.35425	5	Rajput Travels - Rathore Group"
+b060c08aa5ba4886b6dee3ecd2c0f717	33.62780	72.97809	5	Chakwal United Good Rawat
+b07222657bf648e69aa6c122be5252b2	31.33047	74.10857	5	PLC
+b09623f3be764bdeb47583e2670d72bb	31.54577	74.30603	5	PostEx Global
+b1b1d58feed649ec95108e0c6b494e8b	31.53186	74.32703	5	Tracon Services
+b2118c99cbc842f59aaac70068c09992	32.48375	74.52119	5	Euro Son Enterprises
+b21ca799fa9440d8b3ce34100fcf5533	31.62464	74.88135	5	Global Goods Carrier
+b22e589b6042484dbae926247cba82bd	31.49693	74.36689	6	Pak Group of Companies
+b25521950e7847e2a382c74f83686f35	32.33539	74.34190	5	World Impex Solutions
+b2d7abe56cb44dad9d247aad8e261d15	31.57003	74.40074	4	Salva Nimko Lahore
+b302e8aa60ad421691a7ac78050a657e	31.32895	72.37759	5	M&G Prime Logistics
+b4c91bbe9230437fa0965eb974db58c9	31.46139	74.30982	5	Postman 96
+b4cabcf5ddd64e5d86461a8a600aeed8	30.50082	74.12277	11	Ladhuka Railway Station
+b4dc8d50fc884f089148704a0fb454e4	30.18937	71.44136	5	DHL Express Multan Cantt
+b54a2b23b048400f8351b237b9648041	33.74022	73.18048	5	Daewoo Fastex Cargo and courier murree road Bhara khu
+b5761ddab751442fa067e7e99b403fa2	31.58585	74.36641	5	Decent Logistics
+b581b86b5b0b4163899d8b6479a53bf9	31.53681	74.32972	5	J&K Worldwide Express
+b611561682f34c7d883eff0609a60f13	31.75625	72.91375	5	Multylinx International Courier Rabwah
+b73a2f7f42144da69450768f94c88ebc	32.67445	74.86615	5	D K Traders
+b8b026dc71854c94a9e4d358f81323d8	32.16412	74.17068	5	Great Way Business
+b950694f1d0340d7bfc5ca03bebecac4	31.06124	72.95949	3	Jamat Ali Hardware Store
+b95ccd0517ed40d8b46bc381842a95d8	31.14635	72.69063	5	Rida Consultant Logistics RCL
+b97629f126914aa1b77f0b8bfca39d3a	30.21018	71.48671	5	D2D Logistics
+ba464747ce994b3a998c87378e1ece99	33.76396	73.23811	5	Saspak Cargo - Pvt. Ltd.
+bb444cdf51d848eb83df8441545042a4	34.07283	74.80854	5	logistic masters
+bb9512a319004c1588f86dd8eb15840b	32.47976	74.56143	5	KATBROS Industry
+bca12f70d02b44b6891d912f1bec21af	30.07202	71.19481	5	Trax Courier office Muzaffargarh
+bcc4370e82dc420391622febef871dc3	32.16619	74.20666	5	Cargo International
+bcef4e406d2644cb9afa9d15a3ed6e93	32.44247	74.31457	5	Bin Aftab International
+bd6a92afbde14793b5f9fde7b0d8b10a	32.49924	74.53459	5	Pfx Logistics
+bda2c3b7d99c49e393aa923368851f50	32.50818	74.53818	5	Web Excels
+be67e8a3ecc84f6a862a520642ddf923	32.17375	74.18610	5	US Engineering Services
+be824f0b6f0d4c7cb352c1754c72a666	32.50134	74.49798	5	Speedy Active Freight
+bea87b0633da412ea1dbd3aee7b4a315	30.04687	72.15520	3	Adda Ghulam Hussain
+bf1c265454c04994ae67e7418c19524f	31.48299	74.28846	5	Hujjar Logistics
+bf5f680b097846e99827e63625f48dad	33.50876	73.18400	5	Farmain International Logistics
+bf801cd950194b0ebbfa5d29188b838a	33.53337	73.11205	5	Shipp It International Couriers
+bf80e02933224adea22d0432b582877c	31.40635	73.10695	5	PK Logistics
+bfe00d36347c4185a543f4880c04bc09	33.61547	73.13865	5	Pak Trans
+c107a93d09914dd592eff020f995d16a	30.14918	72.68293	5	Ali & Shahaan bricks & Tile suppliers
+c186b720f8b94f6cab2339fadcf4aa68	31.45155	74.28674	5	Yellow Express
+c20e9512c39c4fffa38125c4104a47a9	31.50496	74.33210	5	Skynet Post International Couriers
+c20ec23b07704fcb8b6b6e463dd66acc	30.65359	73.13474	5	PGT International
+c28b0f0c2154441f9210e40259a2bcb7	30.87145	74.04371	3	New Master Building Materials
+c2b689a83d484f7cbf67e8eb4a972878	31.15000	72.68330	5	Mahota Transport Company
+c31c4dfc950b429db32d7fb7a2517c80	32.93375	73.71072	5	Lucky Rent A Car Jhelum
+c383bc517dd44569b333c24b99d5647f	31.44633	74.20047	5	DSV
+c42e2e4c3888470ca6b7fb4dd6ce9b95	31.57908	74.37112	4	Naveed Enterprises
+c4bb606873394f13b22daf48f4272264	32.49549	74.50089	5	Black Sea Shipping and Logistics Sialkot Office
+c5c286e662be42ebb6ab189a75e8eec1	31.64439	74.88268	5	AHL Courier - Pvt Ltd
+c61f9c2747d14081a6f1d65b02f868c5	32.49510	74.50123	5	Galaxy parcel services
+c66882b0fe494b1f9b9c2277d656663a	33.70964	73.07545	5	Freeline Movers
+c7484f66147d4b65a750c81c4dc60529	31.41021	73.05131	5	Al Makkah Machinery Godown
+c7db83c9db8e4d5f86e82ca411a4a5f2	33.41421	73.37827	5	IDHS Kallar Syedan
+c82b275bc8ac4d25a9f0afb6045291c7	33.59296	73.12775	5	Rawalpindi International Courier
+c8f814e8c3cd42ed8348adfb31616d94	32.49155	74.50400	5	Linex Freight Services
+c8fd651174994a44bb8826e48cc2d25a	32.97799	74.07479	3	Rose Marble factory and Granite
+c9e233a77cc44e398297d8ab0deb068e	33.70023	73.16849	5	The faisal goods transport
+ca07509467a245a19f0a2bed497a6f77	33.51514	73.17805	5	Chach International Goods Transport Company.
+cb519f5b62d5414cab95309d37000b0d	31.54970	74.34360	5	ZTC Logistics
+cc728f61c4f643e7b683fcea21c2c75d	32.49531	74.54137	5	Fax Logistics
+cc9df6bb407d40f39ea57934d81369fa	34.11052	74.72877	6	Indane - Valley
+cce70cfe77b846ddb87d020c30d172ea	31.48251	74.31136	5	Speedat International Courier
+cd0155b0beab468d9e0e1bde812dff15	31.46849	74.26299	5	Monzsat Services Private Limited
+cd393940e9574da89d50c20d87c4176f	32.50977	74.51823	5	RM International Couriers
+cd685e87d9744829a3eeffc27025a122	31.53275	74.31358	5	Aries Logistics
+cde3f5c0a5e44009aadebf36ec26858f	31.58002	74.32603	5	NMMG-Company
+cdf829c86ac04b61a8c90445766ac8fa	31.53502	74.34644	6	Pakistan Freight System
+cebef127925f41808e08abcbcdfb48ed	31.46431	74.93457	3	Sanan Hardware
+cef947a5941d438a99733825fe7dd928	33.25700	73.30930	5	Salam International
+cefac881377944df98cb908faa114205	32.64819	73.22160	3	Rehman Traders
+cf78705ebcec4a01be2d6962fbfe5d42	31.54949	74.36310	5	Cargo Nexus Pakistan
+d0317b3eecb049dc91d2fbb7edf775a8	32.49478	74.53792	5	Bilal Impex
+d080bcd4996f4da0b5d9f892b9b8ce1d	32.49564	74.50103	5	DSV
+d1426fe889f24ad98ec429ed2499c9f2	30.93272	73.24514	5	IA Logistics Pvt Ltd
+d153a76f20e74650ae6394d9ea2322e9	33.75244	74.84633	5	IQBAL Transport Company Shopian
+d1751601aa3045c3aaba699983f2b12c	31.49309	74.36262	5	Artex Express Courier Services
+d1df748a15194ccbbdbcadfd17861ef4	31.47473	74.30276	5	Speedaf Logistics Pakistan
+d281a54d21d24ac6a4712fd5bbac3707	33.91258	72.47412	3	Pakistan Hardware & Paint Store
+d2874a10f65a4cdbb5875ac0aa82ba56	32.50312	74.53811	5	Global Airseas Company
+d287887d47924360a9adc7bee1aed134	30.14261	74.19318	5	Bansal Transport Corporation
+d33a274a55074418887d5ff4f7ef9cf0	33.60099	73.08658	5	Gujjar Transport Services
+d34e5ef924e84d0aac537b8c71909e39	34.19703	72.03279	5	Horizon Seeds Company (Private) Ltd.
+d36c7dba67aa42d8b336a67fcc533c78	32.17441	74.18405	5	Dhl Express Cargo Service
+d3ee9c16e2e94e429424e4a6264a8f90	31.52114	74.27038	5	M.Khan Goods Transport company
+d3fcf39862ff4105ba3ab993a84005d3	34.01669	71.58328	5	Shinwari Forwarding & Logistic Company
+d41f546c744b41f7b93813d97d69b360	32.57057	74.07127	5	BHL Courier Services
+d4e0ab0dfaaf481e938dd13d318073df	33.53399	73.07227	5	JN International
+d53611288171489183efa22b7b669f41	33.96557	72.88054	5	DSV
+d582ef7a1731447abf7233bfdfdd2ea1	30.44849	74.34252	11	Lakhewali Railway Station
+d5a2635ff7e8459f97e606a6cc403eec	31.41999	73.11804	5	Sky Ocean Cargo
+d5a44ec76e934879b6b0433c82b115a4	34.07776	74.81328	5	DTDC Srinagar
+d6b10a4b37034070839e91006b87ef17	31.51134	74.36030	5	Interlink Movers
+d720293ca0ef41f1bf6ef669f54514fe	34.06800	72.61801	3	Shama Glass Hardware and Plywood Store
+d788770f01c849e5ab7c6f1b46658b02	31.46228	74.27207	5	Hafiz Cargo Service
+d7a9fb824be74f568b17e1a81ce87469	30.22554	74.94195	9	D2D Packers & Movers
+d7aad83717094b9c8267806b6cef4007	31.51489	74.34380	5	Hoovers Courier & Cargo
+d82001134137443ba9cf5e34d619b06a	32.50814	74.39965	5	Apajack International
+d82393a5355d4371926199461a1a4fdc	31.47458	74.44497	5	DSV
+d842b4342a3d47a284a7e8c1b2be2684	31.47386	74.37759	5	Pak Cargo Hub
+d8b947e07858471686e402e61b86ff4c	32.50467	74.53779	5	Pack and Ship Express
+d8bf9fcc481f4ea997efc7881687dd74	31.54970	74.34360	5	National Outsource
+d8bfe34d1f4244349e90f4b3357c0e18	34.06848	74.80582	5	Ss courier service and cargo
+d8dde3eb604747729ad5ce3808c54262	33.26670	73.31670	5	Peace Cargo & Courier Services
+db03728965254892b7297f68b20f3a6d	31.40158	74.40167	5	Pearl Shipping And Aviation - Pvt Ltd
+db7cf8e084464ca39f7588e8233fdf5f	34.41332	74.22743	3	Wani Enterprises
+dbade52dfa624a7a8a9ba833f8314ad8	31.30232	74.07754	5	DSV
+dc4e34a8f95a4a7b86db36ce2c57a6ef	30.53330	72.70000	3	Ittehad Iron Store
+dcd16d9363174adb9f82a13b08d40b77	33.68848	73.03450	5	Daewoo Express I-9 Markaz Islamabad
+dd1edae0cd944b49b225810ced4023a6	30.32205	70.98415	5	Moon Rice and Fruits Export
+dd52199bdac44c1c9688d8365442412c	33.68779	73.06309	5	SILK Logistics & Shipping
+dde5c719a11a45778d972b1f13a6632d	32.16522	74.18493	5	Kaam Trade Impex
+ddef9cf7f6fb49bf8c69d0765be93596	31.61574	74.85653	5	M/s Sukrit Enterprises
+ddffc467654441ed8c9e4f3f75448029	33.57119	73.14503	5	Sky World Cargo Services
+de50f822acdd47368d09758630987b32	31.54899	74.33161	5	Omer Logistics
+deb93db5b50f4ed599c5abb3d82e67ee	33.70171	73.17091	5	Leopards Courier Service Islamabad.
+debe95ead3a847a29bd0ece60c0343c9	31.53620	74.26431	5	Links cargo
+dec42620390646b1a539de1da84ca159	33.98327	74.66959	3	Mir Timber Traders
+df5622dec3c843dd855cfe94ccec0026	31.53487	74.34665	5	Faar Logistics Services (Private) Limited
+df57fc4f76b64aaf873717987bcff576	31.59917	74.25331	5	The Madni Goods Forwarding Agency
+dfedcb36daf84f44aee98a817c72bccf	31.61925	74.87207	5	Supreme Freight Forwarders
+e0637cc2c68946a682e6511f0137c6d7	31.53440	74.34722	5	FLEET Logistics
+e0ad064d6916423c9de4e37ceccbd446	34.08084	74.80129	5	Jetline courier SXR
+e0d507cfdcb64b05968096ff3405c48b	33.59854	72.84360	5	DSV
+e0f2f0b134d04d59b50fbce43dc7e641	31.63423	74.86325	5	Global Worldwide Express
+e1435ce8584d441c9bc4d260947b735e	32.49854	74.53784	5	SmarteX international Couriers's
+e150763e29ab456fb343f7d51fe22d18	33.60669	73.13287	5	Kashmir Cargo Service
+e18e8a0dc022497989e2a45d755f5302	34.72333	72.06068	3	Adenzie Blocks Factory
+e2c05fd2771b492d9dbe5a28a12fb496	31.37986	74.14826	5	DSV
+e2cef2d404f54ac58ef16aa9582e3755	31.17227	72.64329	5	Mahota Transport Company
+e2ffcfdd86a64b8285c45556298e5300	33.14999	73.73455	5	Parcel Page
+e309c8c10d8843be834981525fe96a46	31.43337	73.04692	5	Elite Courier Service
+e3284c40142e499a8916efa2c93feb41	31.60376	74.30496	5	Pakafghan Logistics
+e3b422128df14e919a516a38928b74a3	31.47105	74.35114	5	KSA Engineering
+e499d85cdef04e999b44425ad27d4c26	32.49843	74.49825	5	Pacific Worldwide Shipping
+e4c098e9f1644ac69a07deb6cc6d0887	32.50090	74.53644	5	Quick Arrival
+e4cb84513f494efea1fc993a16575f6f	33.50064	73.19446	5	Daewoo Fastex Rawalpindi RawaT
+e4e05bae92ec45338d3efa65e12f0171	31.61478	74.26051	5	Heteen
+e50a0f8a22bb49499e34a39b190e9623	32.94708	73.71305	5	Leopards Courier
+e5bc8e775460409d9d719be158b47a6f	30.60358	74.24684	5	حيران کارګو شرکت کابل
+e5dce85d532148b2811e26df0a50b6e6	34.83035	71.83671	3	Build Trade Pvt.Ltd
+e6165969b1a84c5d8be3a5343fe10f03	31.61949	74.86423	5	Skiccl 2015
+e627c19608af4f00b81d31c7723c83a9	31.47474	74.30274	5	Speedaf Express Faisal Township
+e6343c1625414619b89908c46b196ad2	32.48584	74.54158	5	Fastway Logistics
+e637ab8dfd7e456cb72795823f43aa0b	31.58488	74.32187	5	نیوکورم پشاورصمدکارگوسروس -رجسٹرڈ
+e66eeb5e03fd429983486211499adb29	30.96937	74.98423	5	On Dot Courier & Express Cargo
+e6ed33811f474898802be9a0a18e5b9e	33.55269	72.84997	5	Islamabad International Freight Forwarders
+e70d64eff9b2426b870368f8764866bb	33.72074	73.07849	5	Tabshir Global Traders
+e7467bae8d0949c79c40686a1dc303e5	34.27127	73.21977	5	Jami Rabbit Farming Company
+e7bf2e660e864e5f9a9f5d04e26593af	33.70121	73.07050	5	China Pak Cargo Services
+e7e348d1cb734151aa6a8aac90b63bb4	31.52640	74.31830	5	Fast Deal Cargo Services
+e875d1d3b3d24611a64cab59cab96cc8	30.20221	71.45700	5	SkyNet Worldwide Express Multan
+e9013b553c934fc28227b61a5df67a74	31.51880	74.34457	5	Supply Chain Logistics
+ea175baf49dd4d94bd5d40cbece39f5a	33.71043	73.05805	5	SM International
+ea737d63389047b483a08efb12a5c2ed	30.59677	73.87375	5	White Pearl Cold Storage
+eadfa49dd0104309937e8f2f209fdc06	31.57301	73.48003	3	Hajvri iron store
+eb787ea8ebdb47de8ac5b32aa02c24aa	33.83470	72.50780	8	Lawrencepur Sand Supply Company
+ec919cc6fb184e25adeaf04f12c6c486	30.22341	74.93741	5	Frank Highway with the World Class
+eca5af2a74484f8f92f93a4288f6eb28	30.38611	70.60028	3	Florencia Tiles
+ecdee1a27d804f3ab942860253f24ea7	31.62467	74.88202	5	Royal Cargo Service
+ece1635967fa499fbafa706f1383b604	34.10162	74.83037	5	Associate courier, cargo and co - loaders
+ed3a6620187040a495042ddb75d3b326	33.65338	72.90879	5	IZ International Impex
+f0f80d268f0d4bc4b46012dc02e79e88	32.49298	74.54852	5	Pakistan Wings Pvt Ltd
+f21248c5bdc6418bb4de414cbcbd8f5d	30.21148	74.95362	5	Gsgumti Enterprises
+f2b8bd8b4dbc455cab8adf1175240c9f	32.50105	74.49815	5	Best Trans Private Limited
+f4a1efa22bc448659b8843ea8ea806d2	33.67258	73.07315	5	Nawasher Abbottabad
+f4f08b7fc6ae45c2935d9c803ed3b02a	34.11691	74.80621	5	Stork Cargo - Kashmir
+f4f491c513744d35830c283b572c40ac	31.32193	74.22095	5	TCS Bahria Orchard
+f568c21551bc472396cd08e6a3778c83	32.48576	74.50742	5	APX International Courier & Cargo Services Wazirabad
+f66a1c83fb424aba96468dedafbebf1c	32.64859	73.73209	5	Tcs Office Dinga
+f70a1d48d7724336ba80cd173f5b858e	33.61026	73.12080	5	APK Courier&Logistics
+f78326aa29cd436fa8302aa4fcdcceeb	31.51048	74.35228	5	United Arab Shipping Agencies (Pakistan) Pvt Ltd
+f7a8649e816a442d95422d9081170f3f	32.01506	73.97369	5	Gondal Goods Transport Company Nowshera Virkan
+f7d3e1fc57b14882b6d785a2745133a8	34.01242	71.87936	3	PALM City Azakhel Nowshera
+f867cc19079240068031ad3282a45696	34.23062	74.68487	5	Delhi Ganderbal Goods Transport Company
+f88802f2b6774370843f711d5e02f0a4	31.72054	72.98240	11	Rail bazar
+f932f3bacfe84a619d78ded3e0bc8a5c	33.88460	74.10506	5	Panther Courier Service PCS
+f939eaf891ce4843870029a856c0c271	33.71225	73.06185	5	Silk Logistics and Cargo Shipping
+f9c3c37c51e54f539787b7df917c044d	32.65744	73.40552	3	Tawakkal Iron and Sanitary Center
+fa0586b137384659b4e79a910ca399f3	32.50418	74.55215	5	Oze Impex
+fa71b9e933744719a3d3418df22d5fe0	33.59893	73.07103	5	Faraz and Brothers
+fadb7a2dcc1949619006ce5aa017b350	33.77886	72.71816	5	State Life Takaful &Aman o Sukoon
+fb05042ec3d749108ed3cd927a49f28f	33.71529	73.06845	5	Silky horizon enterprises Pvt (LTD)
+fb0dceccebcd4954953b76e648537956	33.51144	73.75336	5	Leopards Courier
+fb3583d0d690471680f6e3cb39eced88	31.33950	74.11622	5	DSV
+fb78d25bcd36438d9f83873ccdbd1e19	31.55978	74.37884	5	AAA Logistics
+fc0ffd5a7186414c8c5def39b063b84c	31.47616	74.28078	5	B.S International
+fc2f4377efe64d96ba123c010117de63	30.94249	74.61761	5	Firojpur Panjab
+fc78ec92bb3e495f9dca6bcd1ea022b5	30.96607	70.96727	5	Baloch Transport Services
+fca40d238deb4c40869ac14caf27feb0	30.15275	74.20466	5	Singh Transport Co.
+fd00954b8e4b479a9c816bc547a6844d	31.53944	74.30348	5	Big Ship Courier Services Pvt Limited
+fdbdd4c863914d8593314fe9e899fe0b	33.52160	73.24030	5	DSV
+fdf9eab8ca2d454db701abdaef504a1e	32.50763	74.53945	5	Concord Wear
+]=]

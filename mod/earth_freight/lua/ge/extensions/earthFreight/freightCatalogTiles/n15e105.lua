@@ -1,0 +1,384 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00d73aba1588443bbb4850a24f57ae19	15.85443	108.04955	5	SuperShip
+0106bd640c254736bd0b76ec8894a0c4	19.81949	105.77390	5	Chuyển phát trong nước quốc tế tại Thanh Hóa
+01cbb7ee49034fc6825175530b812322	15.12093	108.78149	11	Khai thác đường sắt Nghĩa Bình
+025b5b6607e24c50a2f3120582611a9d	15.76082	108.32456	5	Cty Sơn Sáu Sang Quảng Nam
+0614c116572040a3b3bc37203e8a54c1	16.47245	107.60077	5	Dịch Vụ Chuyển Phát Nhanh Quốc Tế Tại Huế
+0672f75a07294930910d891163651b1e	18.69555	105.70455	5	Vận tải 37
+067860bdf8654042b1464d4ef7c61b6a	16.06279	108.17876	5	SuperShip Đà Nẵng
+0a3d41d9ae1f4ba5bf426c0208e02030	18.39229	105.83409	5	Công Ty TNHH Thương Mại Vận Tải Bình Nguyên
+0a532c04830e4841b312ed31c5756ab5	16.06163	108.17448	5	Bsk authentic
+0a5b843990cb46fdb0382ca0f2f145fc	19.80737	105.77944	5	Vận tải Hà Phượng
+0a969006694e43f38d3dabd490e83e6d	18.69552	105.49491	5	Giao Hàng Nhanh - Nam Đàn
+0c53204671d648cea4c84c4a58404999	16.05570	108.18115	5	Công Ty Vận Tải Hưng Phước Thịnh
+0d270bfc97e44b00b59080f9d2deff31	15.13534	105.46689	5	ไผ่ชิปปิ้ง
+0ee185c182f346b0a731f0108dd8c00c	16.05942	108.20295	5	Saigon Ground Services - Danang branch
+1004072009714e01af8374d0a1e2d3f6	18.66739	105.69796	5	Xe Ghép Tiện Chuyến - Tâm An
+10303b78d4eb47a7915a95e3c0229c8e	15.23885	108.74515	5	Vận Chuyển Hàng Hóa - Quảng Ngãi - Đà Nẵng
+106d488ebdce4627be8224d719bf1482	15.47702	108.62769	5	Cang Chu Lai
+10c7eb2d45d94ae3b1fb156f9b8adcf9	17.46882	106.59930	6	Shipper Quảng Bình
+115179701dfc4a3f99ed63ab03797983	15.12151	108.80608	5	SuperShip
+11b4ee3342d445d385598add0b187faa	18.96463	105.48210	3	Cửa Thép Vân Gỗ KoffMann Vượng Phát Yên Thành
+11f286f602b34b58b8f98c2b8dd6c578	16.05243	108.17754	5	Thịnh Phát Fulfillment
+126861f1d2ec4f5b801641ec36f806ed	17.47877	106.62181	5	Ngọc Hà Delivery
+126ce3dd98f049a89f50e4edcd4224bb	16.05973	108.18746	5	Order Trung Việt Đà Nẵng
+13735908f04147a48d44e45b6da30ae5	17.21855	106.79083	3	Cua Hang Vat Lieu Xay Dung Thanh Co
+14901a7e4e474dc2a139342f666ffa8b	16.44985	107.58154	5	Vau Express
+149fd7a78ccf4c078a70bdb7249cdc5b	16.45250	107.56181	5	Vận Tải Hàng Hoá Trung Châu
+151a2252fe7e42fa96025724901963a3	16.04345	108.18028	5	Gửi hàng đi Canada giá rẻ
+1560de6cf7e846328f39d4d06dff76e0	16.45639	107.60172	5	Đội xe du lịch TRÂM AN THỊNH
+16bcfe4359c7457aae5e91fba027777e	19.17924	105.65992	5	SuperShip
+17422dee62664ec6965b108ba0aaaa9d	15.39303	108.79915	5	Hào Hưng Quảng Ngãi
+174cdae22e8b46ffabf0d5103916f581	18.67591	105.68916	5	TMT Logistics
+17a8038e6a55425998a48efac64c4abd	16.09641	108.24496	5	Công Ty TNHH Dịch Vụ Vận Tải Container Minh Tiến
+1a8973fc3a374c99aa4e172b759845e8	16.01776	108.21025	5	Hong Tam Logistics
+1b0f92538141467786393b043b918ec7	16.04716	108.20725	5	Vận chuyển Kiến Bạc
+1c69a96eae954e68b26c42a4298fe0fc	16.08031	108.21702	5	Nam Thịnh Express
+1cb834b8d7c849bdaea7d9fe2b14d0e7	18.44773	105.72247	3	Công Ty TNHH TM Và DV VIẾT NAM
+1fb8ddd9d47d474083c4b7d47375c85f	16.07307	108.16490	5	Công Ty Cổ Phần Dịch Vụ Và Thương Mại Logistics 555 VN
+1ff36543cbed4e73ad1491b7e849e5f4	16.03152	108.20957	5	Bee Logistics Da Nang
+2018b4cdaa8a4808a19bb30edfdf29c3	16.08885	108.24782	5	J&T Express ĐÀ NẴNG - 136 Trương Định
+20f2e846126b4798b3bba2b2255199ef	16.06203	108.16969	5	Nhà Xe Ngọc Hà
+2306c99923204fbc9f5be121dfca93da	16.41852	107.66471	11	Ga Hương Thủy
+260ad271bfad4a2aa2cfe42f4b411d10	15.50466	108.29491	5	Tài Trầm Hương - QN
+268450cb32a843c79d846e1a0ab6de9f	19.79957	105.78984	5	Vận Tải Hoàng Long
+26d6550ec255480ab393d814b794494f	16.45888	107.61222	5	Vicentrans Hue branch
+27a2e5a8e3104eb88886f30155bcaa85	15.09059	105.09056	5	บ้านโชคแสงราชสีห์
+2805bdb29231444b93a48bc0be89110a	15.10788	108.81904	5	HTX Vận Tải Thống Nhất Quảng Ngãi
+281956162e24419a802fe4f6932b10a6	16.05106	108.14734	5	Vận Tải Linh Nga
+28eb00e824bb4136994076cf94ff7786	18.33948	105.75622	5	Việt Thái Logistics
+28fa99fc298141aa8a6f9ab63822fbe6	15.56205	108.49888	5	Du lịch Tam Kỳ
+2a0bd59b63be4a1f9472a1d9c5d33ba4	16.06030	108.21669	5	Crane Worldwide Logistics - Da Nang
+2a27278606d4438f96067d88a88cf82b	16.07060	108.14458	5	Flash Green Express
+2a72e78e00c246fa96265f931ac9482d	16.06272	108.19077	5	Đà Nẵng Logistics & Expresss
+2b31214caf2d410f858e8a22bc8ccc74	18.66953	105.62898	5	SuperShip
+2b50ae1b65cd4f3598630df25e842d61	15.98503	105.37473	5	ท่าทรายหทัยแก้ว หจก.หทัยแก้ว อิมปอร์ต เอ็กซ์ปอร์ต อินดัสตรี้ส์
+2c7b3dda67764aafa35f95ef3c052c0d	19.05777	105.26496	5	Nhà Máy Đường Sông Con
+2d9a8de4277e49d2ad677a733d6d1fbc	19.55048	105.09705	3	Xưởng Cán Tôn Phát Lộc
+2e9b0602191c401b86063d42c86f0ccc	16.04723	108.23835	5	Dịch Vụ Chuyển Nhà Thành Hưng Đà Nẵng Hotline 0705559556
+307bc6030f024fd39fa2844b2c321b1f	18.69891	105.67614	5	Nghệ An - Giao Hàng Nhanh
+312e0ce7bdc54e94b75b38e6c56a1649	15.87718	108.34514	5	Viettel Post Bưu Cục Hội An
+31adb27f28b543dda3b4a69824573b4a	16.04408	108.24545	5	Global Moving Agriculture-Tổng kho Nông sản
+326044d0cfe5440e903bbfa963902749	15.98694	105.37548	5	ท่าทราย
+33d17ef8497d4600b72ae25c782ea57c	16.01153	108.17069	5	Mooc Soosan Miền Trung - 0762 537 245
+34f2d69d56f1412c8bc5fade96abad1b	19.81874	105.60344	5	SuperShip
+35f2e14b8d7e4d28b75f412449b2608f	16.00901	108.21665	5	Baga Chở Hàng - Giá Chở Hàng Sau Xe Máy
+372b2baabfaf49e3a4e6a7e09f7f1305	18.71968	105.67286	5	Vận Tải - Logistics - Vilaconic
+37e8cd9d7ad64a4686d85bd2e9253a87	15.44353	106.46086	5	ບໍລິສັດ ມີໄຊ ຂົນສົ່ງ Mixay Express
+390ab1d1a92c444690eaf42baaca4232	16.06577	108.10349	5	Công Ty Vận Tải Thành Danh
+397b8303851d4ee39759c6c14df10351	16.43667	107.71196	5	Xe Ghép Hội an - Đà Nẵng - Huế
+397eefb274544c2a89d4ff6d3ff766d1	16.49011	107.38217	3	Suối Khoáng Nóng Alba Thanh Tân Huế
+3bac8d70df6a4ae79e0660cf3afc83d6	17.58692	106.53390	5	Gửi hàng quốc tế - Nhật Minh Logistics
+3bc2496effce4d09987a1108c8057cfb	15.87287	108.12083	5	Chuyển Phát Nhanh SuperShip
+3c0ce86fbf1543eea676bff3aca5eea7	16.06039	108.20369	5	Vận Chuyển Quốc Tế Đà Nẵng Post
+3caae373d4af4904aee002b28ce0ce37	19.81219	105.76761	11	Ga Thanh Hóa
+3cad68c029f84e1ab8665bd742c6a24f	16.58252	107.51388	3	THIÊN AN -Thị Trấn Sịa
+3df5ca2a68d94f12b38d35155a149f4e	16.04177	108.22123	5	Vận Tải Tự Do 0876681999
+3dfffd7da32a472197ad15e69119fef7	17.48334	106.60946	5	3S Express - Vận Chuyên Quốc Tế Tại Đồng Hới
+3e0816547808420f927445864617cdf7	16.05050	108.17314	5	COEx Việt Nam
+4117ddce4c8144aa899eb02829e4dc04	16.08256	108.23634	5	Voltrans Logistics Vietnam
+411daf435d2f481a80957a0fcc19ff42	15.67426	108.22257	3	NM Tôn Việt Nhật hát
+414476d8d38f4ad9b0b71f215ae9d58c	16.07000	108.20590	5	Baga Chở Hàng - Giá Chở Hàng Sau Xe Máy
+4153d2a8909b44519669a5e82e177851	18.34892	105.88575	5	GOZO EXPRESS Hà Tĩnh
+417d2cb3099843648df6d424781dffa3	16.04434	108.16768	5	Công Ty TNHH MTV Vận Tải Kim Dai Phuc
+42007d2b187a4a8e9d9748b02a1b3226	17.48310	106.60000	5	Vận tải cơ giới Hải Sơn
+421653a9729f4f9bae0f712a4a9275d2	18.70525	105.68240	5	Vận Tải - Logistics - Vilaconic
+428aee497d8044d08ae0b2523ed37be4	16.05657	108.17205	5	Công Ty TNHH Vận Tải Smart Trans
+4359dbe0a972437fb96f8d3b44a8ebc7	18.17844	105.69656	3	Tâm Thảo Hương Khê - Vật Liệu Xây Dựng
+4396a4b7068e4a36ba4d727bf476dd6d	16.44743	107.60198	5	Gửi hàng từ A Lưới đi Trung Quốc
+43b480acea8e48feb78a9f06dda52394	16.01634	108.20327	5	Ngân Hà Shipping
+43c2d63b0df043f1973fd62177f30355	15.87777	108.33382	5	Vận Tải Ngô Phúc - 0935 780 870 -HỘI AN
+459a06e6f00a41ab9ca10ac4a51d7936	17.23754	106.69817	3	Đại Lý Vật Liệu Xây Dựng Đanh Tỷ
+46367a94a51748838760d1a14d4c4406	15.13288	108.80154	5	NPP - Phụ Tùng xe máy Quảng Ngãi
+46532d55362b4ea6ac7187badaf4acd9	19.80154	105.75016	5	Gạch Hamico Bỉm Sơn Thanh Hóa
+46e29f1330f049c9b8cc5f2ebeb44532	16.06994	108.22497	5	Gemadept Central
+478060d4f0aa4ace8b198f68114842f4	15.56595	108.49445	5	Cty TNHH MTV Vận Tải Huy Hân
+47a6f487a8874286bc61d71299b5aff6	16.00794	108.14588	5	Dana Trung Hiếu Logistic
+485f376dd8534cd2929a4ae6e8e8256c	18.67987	105.66486	5	Giao Nhận Nhanh Hải An
+49759ac6a32a4a779baab16a2d83b8fb	18.67257	105.66477	5	Ship đồ ăn vặt Vinh
+4987c64a05ce454086154e0ff9566a75	18.93630	105.53916	5	Kạ tải xóm.4 diễn thắng diễn châu nghệ an
+49a2a4b5a376431ab322c523a8eee617	16.08250	108.23640	5	Pam Cargo International Da Nang
+4a21d40faf7d47b299b26ee0112d8bb9	15.22481	105.28539	5	โกดัง เพชรลอยพาณินย์ บ้านแสนตอ พิบูลมังสาหาร
+4bc2899c40194f30b4999844909640f1	16.06532	108.19307	5	Chuyển phát nhanh nội địa quốc tế tại Đà Nẵng
+4c889dd3773942688d4421392bd76c0b	16.01980	108.21094	5	Gửi hàng đi Nhật Bản, Hàn Quốc giá rẻ tại Đà Nẵng
+4cd3b7e6e8f64e17837cdca1f9794845	19.78494	105.77729	5	Công Ty Cổ Phần TPL Việt Nam
+4d7b1ee12e7242fe94bf54f42ebff563	18.66467	105.68133	5	PNLA Express
+4dfce16b421a4457b3cdf7a48e407e9c	18.79998	105.71200	5	Giao Hàng Nhanh - Cửa Lò
+4e7930be5ca54d68b76c19cc333b1e78	18.67166	105.69850	5	Cục Quản Lý Đường Bộ 2
+4e94217350db48bcbc98b2a7d0ef41d5	17.46473	106.62360	5	Vận chuyển Hàng hóa Quốc tế - Đồng Hới Logistics
+4ea543b8c17940d582221226a45fed30	18.66255	105.67594	5	Shipper 37
+4eac9f948ea34a439fd4acf5f848d300	18.67726	105.67575	5	Công Ty Vosa Bến Thủy
+4ff5d617cc324e868d15ccd05cd993c9	19.66404	105.42927	3	Dien Nuoc Hoang Giang
+502c8cb5a2244d88811f1bd50b148627	18.71610	105.66956	5	Gửi Hàng Đi Hàn Quốc - Sông Lam Express
+5077cc877cfc4d4093ee721fd83f867a	19.79248	105.80041	5	SuperShip
+50ff2b6bd6b24369b62643ace1d61cb6	16.06472	108.15098	5	Tổng kho trứng gia cầm Thành Đạt
+517063975b2e4586a6cff905e9df9dea	15.11940	105.80401	5	ສຸກພະໄຊ ຂົນສົ່ງດ່ວນ ສາຂາ ໂພນໄຊ ນະຄອນປາກເຊ SPX Express- Pakse branch
+52d45cef5b7548c2be065556f4f207b4	16.05830	108.21806	5	SuperShip
+53ac0a94879147bcb06c0176d34f7160	16.05433	108.20981	5	Chuyển Phát Nhanh EMS tại Đà Nẵng
+53f4146ad37e41659c1dc10041f70f4d	19.83389	105.78671	5	Nhà xe Vân Anh
+54d2877f177148c99a65a4f79df9c411	16.47156	107.57436	5	Tuệ Mẫn Express - Vận Chuyển Quốc Tế
+55c8b73cdbc0469fa888157a5da99581	19.81992	105.73152	5	SuperShip
+56c95a85fced413180e1e9e66bfd0a37	19.93190	105.51026	5	SuperShip
+5751a7c04053452393c353ba17deb144	16.05993	108.21300	5	Công Ty Tnhh H.t Logistics
+59144db858af4475a1dd0821479b5147	15.98858	108.25434	5	Vận Tải Hàng Hóa Bắc - Nam Tuyên Trần
+59398b3d5d2e4210b4691fc8b7b8dc65	16.07911	108.21450	5	Văn Quân - Gửi Hàng Đi Nước Ngoài Uy Tín Giá Rẻ
+5974aaffa6364865ab102aff7c3ab343	16.01470	105.28261	3	ร้านกิตติวัสดุ
+59dacfd826844c0086bec3467bb4416c	16.01934	108.21065	5	Gửi hàng đi Nhật Bản, Hàn Quốc giá rẻ tại Đà Nẵng
+59e68e145831498c81dc1a3f3feeae9e	19.73240	105.78211	5	Vận Tải Khánh Trang 36
+5b3abb5f217641e3bd77801c962969ca	16.05727	108.17221	5	Chuyển Nhà - Chuyển Trọ Trọn Gói Đà Nẵng
+5b470d5c922849dd864b5c28ba771eac	17.47288	106.62148	5	Bến xe Hưng Long
+5bdc963c36524687ae63eccac8ec2645	16.03610	108.22225	5	SuperShip
+5cb100c532b9468f809d2a8da9ca882c	16.05098	108.20647	5	Speedlink- Cn Đà Nẵng
+5e7df762a522469290d9faf413ff2a1a	16.07007	108.20130	5	Du Lịch Đà Nẵng Tran Vu Travel
+608238953d5d4476a5e2b09ef9b89c2e	16.38598	107.69517	5	Công Ty Takson Huế
+60b83fa58c5e48859e2f7a5b54c17dfb	19.12887	105.12945	3	VLXD Mai Minh
+61f8232d9d7047fb9e30f79f6721e488	16.47625	107.60294	5	Wipi Corp
+61fdc9b551ab4718a0b6ed85dc18947c	15.23119	108.76465	5	Quang Ngai Export For Cashew Nut Processing Factory
+645a62f8daab4aa48c6477fb0761f07e	19.88813	105.68365	5	SuperShip
+654275d2959f4cbca6369a32056fffd7	16.52848	105.23510	5	ບໍລິສັດ ມີໄຊ ຂົນສົ່ງ ສາຂາສະຄຶນ Mixay Express
+654aedb5881e4d43a5271a9b02ae82a8	15.57840	108.47567	5	Chuyện Ở Quê
+656006495d5945588a5ee584f7334bf1	15.55198	108.51160	5	Taxi Tải Nhẹ Tam Kỳ
+65ee39fedf8d49b0838ffd3e50b194da	19.78857	105.78258	5	Vận Tải Hoàng Long
+66158c850c584efc995a07ab230f695a	19.81650	105.73286	5	ShopHouse Chợ Đầu Mối Đông Sơn - TH
+6620b97da8fb4eaea269d0ed23480760	16.46815	107.59596	5	Nhất Tín Logistics Huế
+69230b602d854dfd93785134f9e2f703	18.69129	105.68171	5	Lái Xe Hộ Nghệ Tĩnh Driver
+694b90287c134a1da305806f1a0a5e57	19.93342	105.51625	5	J&T Thọ Xuân - Thanh Hóa
+69c96f474dee42d4b353b487fb33d2fb	18.72252	105.67591	5	VĂN Minh Group
+6a83bff173244ddf8f7965767fcef965	15.10672	105.83231	5	ຮ້ານບຸນຈະເລີນ
+6afef94b9652401790dcf6dfe5f83b4e	16.05990	108.21255	5	Công ty TNHH Toàn cầu Khải Minh - Chi Nhánh Đà Nẵng
+6b062b29f2e24be4827a955bd3fb5832	15.89221	108.24259	5	Tuyển dụng Nhân Viên Kho SPX
+6b59bfa5f6194ea292bad7328fd38089	16.80438	107.11879	5	Vận tải hàng hoá Tân Quang Dũng
+6bd125604a6a45c8b656b334a78436fe	18.34102	105.88747	5	Công ty cổ phần vận tải Thành Đạt
+6d913e29ff314a18b87291b914aed87c	19.80009	105.77235	5	SuperShip
+6dac283a0a8544a38026c378c2f7d92a	17.48767	106.60035	5	Viettel Post Quảng Trị
+6de2e272dc0442bb8233e839b7b4f0dd	17.60999	106.31243	8	Sơn Tĩnh Điện Hải Dương
+6e1f6a6f76c144acb48c9c8f07519fb8	15.61627	105.02760	5	KEX Express สาขา ตระการพืชผล
+6f0a1a15e46a411f908051e7a306b1de	16.04632	108.21089	5	Mua Bán máy bộ đàm quán sushi đà nẵng
+6f9d684a7b6c4c3491fa8aac484e1810	19.81078	105.77804	5	Công ty CP Vận Tải & Xây Dựng Ngọc Tuân
+700069dd20874588b2f21ee45411b733	16.02346	108.21313	5	43 Logistics - Vận Chuyển Hàng Quốc Tế
+70faf92a10f9424c97785c2eb823e9a9	15.10967	108.81017	5	Chuyển phát nhanh Viettel Quảng Ngãi.
+712bfdaf69c744c999a9b8e25df1b27a	15.58638	108.46560	5	SuperShip Núi Thành
+713858fdc70b4485a17cfc173087f41c	18.68161	105.69311	5	Viettel Post Nghệ An
+7167a854c6314784a356f460644ebdca	15.98445	108.21546	5	Cty CỔ PhẦN NÔNg NghiỆP VẠN PhÚC An Gia
+71aceb24b8494bd9a0d7851c8a1ccdc7	18.67946	105.66476	5	Giao Hàng Nhanh Trường Chinh
+71ccb8ca75d44866b369339312f99cba	19.35411	105.73783	5	Công ty TNHH Thanh Hòa
+740e8431d6294e2aa760cb12201f15e1	16.03500	108.23088	5	Vận Chuyển Hàng Quốc Tế Fast Express
+74326b9074f64df88ebc6d05ab74f0fa	16.16140	107.71673	3	Nhà Máy Tôn Thép Kim Phát
+751a0feb62b74bb69709259c63718565	19.84193	105.79950	5	Công ty Vận Tải Đức Phát
+770d8afa27ee447c9b17d171976c9ab8	18.72146	105.71505	5	Gửi Hàng Quốc Tế tại Nghệ An - ATEX
+7718eff1782f4339bd61a3736e300b4e	15.24038	105.21955	5	คูโปต้าเจริญชัย อ.พิบูลมังสารหาร จ.อุบลราชธานี
+772e9fa0ddb24192b7b576e3b7f735fd	18.61182	105.80630	3	Hải Hương Sắt Hộp Tôn Thanh Lý
+77d3a09e4c5047d597880a757319fa5d	16.02537	108.21068	5	Tín Phát Express Đà Nẵng
+77e3aa127910463287fd9d18c4dec026	16.44752	107.60206	5	Bưu chính Đông Dương Huế
+77ed370468464647a36c8418fa033516	16.51728	107.46914	5	Cty Cpvt Hùng Đạt
+78922124f2704e08b439e4efbdb44117	16.04240	108.20897	5	Công ty TNHH MTV Dược Pha Nam
+7992a856fc2b4e2fae3c3cbfec7c84fa	16.00998	108.22428	5	MNT Logistics JSC
+79bffc1ddb78470196c3988d09108e37	15.58038	108.47298	5	Chuyện Ở Quê
+7a733079b25b48bdb9ea07f24b4cbeba	16.01934	108.21065	5	TỔNG KHO Vận Chuyển Quốc Tế Đà Nẵng
+7a7b3e483a4c4c82b26b5558af0a717f	15.99920	108.06961	5	Công ty TNHH Thương Mại Dịch Vụ Vận Tải Trinh Tâm
+7af32d0ec6f9446cb30b5824783e30b5	16.00897	108.21892	5	Vlxd Phú Xuân
+7af7e1f80a6446478ec3accb5d18426b	16.04685	108.22179	5	Mua Bán máy bộ đàm quán sushi đà nẵng
+7bb6721879dc4e5683a2a06b6d0badc7	16.05891	108.18627	5	Shipper Đà Nẵng
+7bd08f2c32b2429393f8b91858561cce	15.35043	106.73354	5	ZTO Express Xekong ສາຂາເຊກອງ
+7c4063c0e563423fb5df8433bb80b5f7	16.04967	108.24811	5	VIO Shipping
+7c7d0a8358c7452582b2f756f379fc64	16.06977	108.21058	5	Dich Vu Chuyen Phat Nhanh Mai Ha
+7d17b0c19e554088bbb0797196f48c8a	16.06406	108.18267	5	Best Care Logistics
+7d459a9d96ab4b2f8d128207f533f560	18.65929	105.67485	5	Vận Tải Nghệ An
+807579511e604c58a60afca4b144e347	16.03662	108.21023	5	Pam Cargo International Da Nang
+821d705476a54f859c869a55d0b89973	15.20214	108.71486	5	Shipping international In Quang Ngai
+83363d2901b54e2d82dfea9d12f6155e	16.81873	107.09998	5	SuperShip
+840ccfa394504cbca276c15b3cf60d8a	16.05960	108.20385	5	Ha Minh Khang Logistics
+852b4f2a618b45869cf7ed65d78ba7d4	16.46503	107.59122	5	Taxi Điện/Green SM Huế - 0905 68 0905
+86020851b02e4cf593c4690c4740aaa8	16.08026	108.21702	5	Gửi Hàng Đi Mỹ Tại Đà Nẵng
+86c87606801747f58aa662c367a0c16c	18.15973	106.22405	5	Đại Việt Logistics
+8724cdd828114ef5a6a150ced40afa63	16.00989	108.25371	3	Đại Lý Chống Thấm Mapei Đà Nẵng
+8902adb9abea4790b6a26fc031bb45c9	16.06622	108.18786	5	Giao Nhận Vận Tải Việt Hương
+8933760a91434ef085af67fd2f5e976b	15.41744	108.79589	5	Gemadept Dung Quất Logistics
+8a318b2fed494ea6a2261f7e20b459c6	16.08597	108.14999	5	Chuyển Nhà Giá Rẻ - Vận Tải Thuận Hiền
+8a53b399924a417a9ded619eb08d5b25	16.07362	108.17072	5	SuperShip
+8a97ca9df1834048a6b1b235efff61c0	16.69125	107.25258	5	Taxi Grab Hải Lăng | Quang Tri
+8b0ad727f5734218ad6130c1577b036e	16.05654	108.16823	5	Chuyển phát nhanh Viettel Post Đà Nẵng - Bưu cục Hòa Minh
+8b28ac4aeb7e4c99b10372c0d2ac3f23	18.68004	105.66476	5	HẢI AN Logistics
+8c1b32f2a700468d9c8dd65448dea568	16.73311	107.17718	5	Doanh Nghiệp Vận Tải Quân Hoàng Nguyên
+8d445585a86442ecac101623a08d1dd7	19.79816	105.77685	5	Bến Xe Phía Nam
+8de712760e3546a28fb36d00429de503	16.44747	107.60207	5	Hue Logistics
+8dec30819c6f47fbbc73e16682575d88	16.09489	108.08428	5	SHIPWAY
+8f64af81f1d448389d81ae495aacacbe	16.07605	108.16058	5	Nguyên Đăng Logistics
+9006a81a3b2b40b4a0bc20eda93112f9	16.04177	108.22123	5	Vận Tải Tự Do 24/7
+904b8ccf4de940eabd03855ba931a0f4	15.12689	108.78211	5	Vỹ Logistics
+9091bffa6f7246709dbbbf4c4f34cc85	16.05044	108.14734	5	ChanExpress Nhập hàng Trung Quốc
+90dd89cb48a54ddb92f7381ddb3fb5e7	16.34641	106.90009	5	ຊາຍແດນລາວ-ຫວຽດນາມ ລາໄລ ແຂວງ ສາລະວັນ
+9142f3347bad44bd815225cc308595be	16.42995	107.57962	5	Vận tải Đại Lộc Phát
+92456bed90be43d891fc9435902f4eac	19.81353	105.77665	5	Xưởng Gia công Cơ Khí
+9276a54ceeab4294963fe97ea401e385	16.01697	108.20511	5	Chuyển Phát Nhanh Viettelpost CMTT-Đà Nẵng
+92aa9081f0c24b168da4b38002d0f696	15.81007	108.23154	11	Ga Trà Kiệu
+933f4b8b80134b309706f5a837071d7a	19.04092	105.48559	5	Chuyển Phát Nhanh Đô Lương
+93c06814b32548f58398d9b94a487f6a	16.05579	108.20957	5	NPV Logistics - Tổng thầu hậu cần & chuỗi cung ứng
+951ab212ed61473b899234bc0c2eb8c6	18.65914	105.69972	5	Vận Tải Nghệ An
+95e9df6b65cc4c3e8e20be0521fad9d2	16.03268	108.11331	5	Trạm Trung Chuyển Hàng Hóa Hiệp Anh
+9633e1a265d14cea821937163ba5dfc5	16.05682	108.20760	5	Nasco Express Đà Nẵng
+967f00fe23534b26a83c959546e7c70e	16.06319	108.19090	5	Kango Logistics - Chi nhánh Đà Nẵng
+975575cc35674f10b0870812efe85e9e	19.80353	105.80290	5	Bưu chính Văn Minh Thanh Hoá
+98ed210704b34d0eaf6329059b44f4a6	19.81202	105.78296	5	CÔNg Ty HỒNg Gia
+99b60d7f613345499c1f47759da002ac	19.64251	105.66231	5	SuperShip HV Lam Sơn Nông Cống
+9a75bb8985684b7cb611fc041fde5950	15.10733	108.81935	5	CTY Xe Khách Hoàng Huy Quảng Ngãi
+9a9085167c034c469e490673b8efc97b	16.44987	107.59737	5	Vlxd HoÀNg SƠN
+9bcfb599d6fc46d1aac0f9f6f4093a9b	19.02229	105.58533	5	Thu Bé - Chuyên vận chuyển hàng nước ngoài giá rẻ
+9c3afc1223fb4ca58d4761084fa4706d	15.15179	105.26223	5	บ้านนอกรับ-ส่งพัสดุ & เซอร์วิส
+9e11bf451b02456cbaf0c1bcfaa3635e	16.05071	108.20361	5	Da Nang Cargo Terminal
+9f41bde3c0a04177928523c3139dbf87	16.07116	108.23373	5	Daisa Moving House
+a01fdbcef42a4127914823eecd63d54a	16.04557	108.21050	5	Công Ty CP Bưu Vận Nội Địa và Quốc Tế Đông Dương - CN Đà Nẵng
+a1728e541b8a4037ab947cb6e74c5435	18.70909	105.66996	5	Elog Express TP Vinh - Gửi Hàng Đi Quốc Tế Giá Rẻ
+a24a5233ae6c4558ba0b0a8cce278f49	15.12011	108.78539	5	GRAP Quảng Ngãi
+a2980f5a0d1b4c7f80e2ba48d2ec98b1	18.66490	105.69988	5	Taxi giá rẻ Thành Vinh
+a2f175ec3395462db1b0831dcd808897	16.02093	108.19738	5	Công Ty TNHH Thương Mại - Dịch Vụ Song Mã Hưng Phát
+a2f3817d0ee94dd78de6f3e6d1cf2426	18.24800	106.00098	5	ABM Express
+a4164837ef264ff7ad22e86deca032e7	18.32220	105.90709	5	Công Ty TNHH MTV Mai Linh
+a6b3ef531e21470c9d7c5878f2505501	16.45180	107.58947	5	Service de livraison express internationale à Hué
+a6cb6a4b85244ba7a1bb1e98672a40fe	16.10776	108.24587	5	Danalog - Danang Port Logistics JSC
+a7924d8b1961451cb8b5491708ab2829	16.05708	108.17205	5	Du Lịch Đà Nẵng - Hội An - Bà Nà Hill
+aa6a27b2524c445db1461af4595b993f	15.42389	108.66843	5	Nhận hàng Sanh Chu Lai
+aaad91a5895944b7b50e0dc6d2750689	15.97829	105.03104	5	บุ๋มทราสปอร์ต ขนส่งจักรวาล
+ab3086d139744a96bf6b2d351469d645	16.02303	105.22836	3	รักโฮม88
+ab458e4432864e25af9eeff31b91a16d	18.68918	105.68401	5	TD195 Cargo Express - Vận Chuyển Hàng Quốc Tế
+abd01492826c4a68ba549d87445d4db2	16.04726	108.24354	5	Chuyển Nhà Trọn Gói Đà Nẵng
+abd6151c249242d3b63f5ce8baa1fa86	18.67975	105.67428	5	Công Ty Vận Tải An Phú Quý
+ac2c077cbd6b4a4d990ecda64c06e4ee	16.04662	108.16813	5	Giao Nhận Vận Tải Việt Hương
+ad5e95c9f3454f09be806bde0c33793f	18.06134	106.37146	5	Công ty TNHH Tâm Viết Hải
+adba490ffc4e47c7ba1fff26c732ce39	16.03784	108.21077	5	Tín Phát Express - Nhanh, An Toàn, Hiệu Quả
+ae54aab772cd45dcb3f37c87e10d288b	16.07342	108.17149	5	Công ty Vận tải Đức Thủy
+ae994b29acf94e3eb6690703a9a40028	19.82821	105.77812	5	Công ty TNHH giao nhận vận tải và đại lý hải quan Thanh Hóa
+aea8805de1e249f6add9e361d4a262ff	18.33330	105.90000	5	SuperShip
+afd061e29aa2472d81c8397bd4dc41a8	19.35337	105.79054	5	SuperShip
+afe88f56a6854ae7abe4b8e3c9b4676c	18.33005	105.90472	5	Zship 38
+b05470bd48d7465c8888319138be3fc5	17.87343	106.03915	3	Hoa Sen Home - Tuyên Hóa
+b117addd08064bb39b3827bc5d4dd0f9	16.05570	108.18115	5	An Thịnh Express
+b3107254a4bf4b7aba971e14b28f497b	16.43893	107.56218	5	Vận chuyển hàng hóa tại Huế
+b35effd36d7141ae81bd9cba77404f82	16.06617	108.19106	5	Vitraco
+b36f5e35d7064c829ae0b7934cc05697	16.46475	107.59052	5	Nhất Tín Logistics
+b5f040931c3d4048b20b88a8fd917a8e	16.04346	108.20772	5	ShipX - Chi Nhánh Đà Nẵng
+b5f407e22e514a628f0e36d75c6afb6a	16.06706	108.20248	5	NATO shipping company limited
+b64bdcf770ce4eeb99d5c55f9249504d	19.84675	105.91071	5	HT Logistics Global Chi Nhánh Thanh Hóa
+b7e7d1c2a7034150a2a662ef8f92a0d9	16.44755	107.60300	5	Gửi hàng đi New Zealand tại Huế
+b8adf00e4a5b4a9d804867eee26d33e5	16.04903	108.23441	5	Supership
+b927dbc981dc4447b52958f3c142413c	16.28040	107.86037	5	SuperShip
+b995c87279ec4c9c99251496c63dfacc	16.02352	108.24111	5	Hà Phong Thịnh
+ba8ee8a8c66e4e65b28135994f7a6fc0	16.02415	108.18497	5	Bưu Cục Gửi Hàng Quốc Tế - Fami Express Đà Nẵng
+baca45fd78ea44729905a96bd5b83289	17.47208	106.61733	5	1993 Gửi Hàng Quốc Tế
+bae770890daf4ffd826f0b5ca99d907d	18.70874	105.67002	5	Giao Hàng Siêu Việt
+bbc71ba03ad24b899e3733eec3c22cdb	19.64282	105.66238	5	SuperShip HV Lam Sơn Nông Cống
+bc1d0c943e1e440abbcb51bb9e350255	16.07208	108.20723	5	Xí Nghiệp Đầu máy Sài Gòn - Cơ sở Đà Nẵng
+bed75cfa1c334283ae676f22d1649979	18.70000	105.48300	5	SuperShip
+c0258b5e322642e78c2c6d4ab0d917bb	16.06508	108.20082	5	TanPhat Express - Chuyển phát nhanh quốc tế
+c0444062aba34b4fb3f831708a7b6ada	15.06529	105.23679	5	Flash Home บ้านแขมเหนือ
+c06b6b4f59904065870cffd8c7c5e562	16.81057	106.99576	3	Vật Liệu Xây Dựng Thắng Nguyệt Cam Lộ
+c06e1f1e9bb44b9d9f8baf0b390ced1b	16.08439	108.21464	5	BEST Express Đà Nẵng
+c163a4d8f6cf47ce845354458fd72d28	15.29882	105.21394	3	ร้านยันสา วัสดุก่อสร้าง บริษัท วังพอก
+c1bf55a59e33410cbe865e790b6e6016	15.48108	108.34691	5	SuperShip Tiên Phước
+c1d370c4c39c4266a3ca961e97462ad1	18.70541	105.66417	5	Ghép Hàng Đức Tâm Logistics
+c29e0c06d3f54aaea3d86ec7560017a6	19.82739	105.77281	5	Vận Tải Thanh Hoá
+c5eaa07513ea4de498dd4b7162129bb6	16.07047	108.19396	5	Giang Huy Logistics Đà Nẵng - Nhập hàng Trung Quốc
+c63e322c3aa049f2b4b66c13576ebc44	15.50074	105.27540	3	หจก.เม้งพานิชวัสดุ 2019
+c70ee703fa9a4ea1914bcf65b9fe3044	19.78261	105.77628	5	Ngã Tư Voi
+c71c9e885cb24023a5eac1d194faa936	16.05318	108.17675	5	CTY TNHH Bình Hương Thịnh
+c789bbf7541b4a0a8c72cf3416213cd3	18.67626	105.68710	5	SuperShip
+c891808e8a2f43a58750291c6f384aa7	16.01987	108.20711	5	Gửi Hàng Quốc Tế - NNL Express Đà Nẵng
+c991364eb59943b09281cf9c673c64d4	19.78433	105.77658	5	Công ty TNHH Thương Mại và dịch vụ vận tải Thanh Bình
+ca583e10bbd5483dacb8115ee0bf3e81	18.66440	105.67520	5	Tước Việt Tea
+cc20eca3d2974b9395395681a7f5dcf1	15.49204	105.27543	5	Best Express
+ccd3ae74f3ec4d718094924b2a6e3252	16.07103	108.10888	5	Thuê xe chở hàng chuyển nhà ĐÀ NẴNG 0799339439
+cd697cf19a0f4f4dacac8e74c69ffe87	18.32850	105.90445	5	Yomex
+cda47821e9ff41a2aa0d79b083dcb14d	16.05087	108.20673	5	Itl Corporation
+cdcc28cca0b04eee9eab9ec60342c3df	15.99369	108.23542	5	WoExpress - Gửi Hàng Đi Hàn Quốc
+ce1f5ae353e3415299c51a40767667be	16.00928	108.14555	5	Dana Trung Hiếu Logistic
+ceb1c5ebb15c4b7c87ac4bb0d062a3be	18.65199	105.70027	5	Vận Chuyển Nghệ An
+cfef69a66fd5413189c2e00aa91a9087	16.05800	108.17398	5	Công Ty TNHH Thương Mại và Dịch Vụ Vận Tải Thành Thái Uyên
+d02bb8fa685248bca72d1a8de739631d	16.06298	108.21888	5	Chuyển phát nhanh Viettel - Đà Nẵng
+d06aa432344743ddae454cb51d7318b1	18.68481	105.66400	5	Công Ty TNHH Vận Tải và Thương Mại Quốc Bảo Nghệ An
+d2e7cfe445164d6bad6a4c1e250a80d8	16.06615	108.20550	5	Giao hàng nhanh Đà Nẵng
+d34a687b3dfd4b1f8451ab99b3745e7d	16.46976	107.59820	5	Chuyển nhà trọn gói Huế
+d49fdeb7872f4a7483ab8bd9a13cf8e4	15.99259	108.20731	5	Công Ty TNHH MTV Bá Minh Trí
+d50df1f120b4430b887aa7c8c7a9f27a	16.08417	108.22218	5	Cảng vụ Hàng hải Đà Nẵng
+d550f957a306435d85ca9d4a014de4df	18.94794	105.55664	5	Transsonic Cambodia
+d5944cd45a204fc8bdf954b82026815b	16.45198	107.58922	5	Service de livraison express internationale à Hué
+d5e6c57d788946dca64d1a696c05bb52	16.01153	108.17069	5	Tổng kho Shacman Miền Trung - Kim Hoàng Hảo Đà Nẵng
+d5e923bcef5b4c1e80dac688e6415d3d	16.01921	108.23227	5	Dịch vụ chuyển hàng đi Lào Campuchia Thái Lan DNT Logistics
+d67326f9081d4457b87a6a731aa99708	16.60884	106.59264	5	Công Ty TNHH Thương Mại và Dịch Vụ Minh Tuấn DTT
+d767d5be8456467e950158aafc50d39a	18.45280	105.77517	5	ABM Express
+d852b3ee0e9b4cedbcec112840777144	19.91459	105.81332	5	TH Express - Vận chuyển Hàn, Nhật, Đài
+d892a4c99d9f4b49955ba3d3d6ce2caf	16.00177	108.22629	5	Taxi Tải Thuận Thành
+d93314a817714af7999e54528e396032	15.30000	108.76700	5	SuperShip
+da1c277f54b9442ca1dcad90a87042fa	16.13336	108.11971	5	Xe chuyển trọ giá rẻ
+da68ea036c214f44a77bc4b3e9931fe8	16.07932	108.23636	5	SAFI Đà Nẵng
+daf245baded44056a38aab186417bf3b	16.05627	108.21181	5	Chuyển phát nhanh Viettel Đà Nẵng - Bưu cục Lê Đình Lý
+db7a4cf825894c3cb27e100fa250c173	16.05095	108.20615	5	Vận Chuyển Hàng Không - Hàng Không Cargo Vietnam
+dc768a95c6584a45b27a8d0d04070bb6	16.47377	107.57626	5	Vận tải Hoàng Long
+dc7de47c53814263bf183557d80a8b28	16.06607	108.21648	5	Lắp Mạng Wifi FPT 0375473706
+dca0686a0ed148959f2006b76e4a4625	16.07145	108.18688	5	Gửi Hàng Đi Mỹ - Huế - Đà Nẵng
+dcaead5acc94426c8d2d640be328009b	15.56301	108.49781	5	Chuyển phát nhanh Viettel Thành Phố Tam Kỳ
+dcdd62fc9290460ea98a69820c17d806	16.46160	107.59148	5	Viettel Post Huế
+dd26f735f3514c21b4f0e319feacf724	16.04260	108.24224	5	Công Ty TNHH Thương Mại và Dịch Vụ Vận Tải Nhất Trung
+dd9248182a044f38bb31b8150d688660	19.34371	105.48835	5	DC Express - Gửi hàng Quốc Tế Từ Nghệ An
+dded3c4432024177947c3a7d457e76e2	16.11336	108.12802	5	Chuyển Phát Nhanh Viettel Đà Nẵng - ViettelPost - Bưu Cục Hải Vân
+de778ca2e72945e1a43db3f939592b38	16.05520	108.10205	5	Công Ty Vận Tải Thành Danh
+deab7dccc0394b78bf495d5291fd91a4	15.56603	108.49310	5	Chuyển phát nhanh Viettel Thành Phố Tam Kỳ
+e095fb5193094530b45e1b208b950b46	18.64815	105.65894	5	Cty TNHH Dũng Hằng
+e0b5c0c829e0462bb60987753ffde05a	16.06278	108.17059	5	Gửi Hàng Đi Mỹ Úc Tại Đà Nẵng
+e0cf1a5403b144d2addd8a2e57d93009	16.03356	108.21849	5	Taxi Tải Thuận Thành
+e0d02667b7274e7eb4857616f3c99ba5	19.99951	105.43380	5	SuperShip
+e17efbd96e174b4687ae71ea87fbc758	16.03188	108.21271	5	BEST Express - Khu Vực Miền Trung
+e18a1e7bb75f4abeb14118132af5124e	16.06237	108.18472	5	ShipX - Chi Nhánh Đà Nẵng
+e1d2895864cb40f7bc696566fce556cc	17.75425	106.42404	5	Badon Ship
+e25b15aab3e540d3b83d903213e5b204	16.45349	107.59210	5	SuperShip
+e283b09801f542539e2fac72c7d769aa	18.35008	105.89133	5	Viettelpost Hà Tĩnh
+e30547d35aac448798458bf2b6d67b26	15.89726	105.29287	5	ร้านเสถียรพาณิชย์
+e41fc2035f074328b3699b9c59dbde63	16.02718	108.18885	5	Tấm Laminate AICA Đà nẵng
+e542753273df459d948a7ca9fbec12f3	16.04575	108.20961	5	Chuyển Phát Nhanh Quốc Tế Phong Vũ
+e577fc27122c40d98d6ba3c9309e5ca6	16.03291	108.20919	5	Cho Thuê Kho Tại Đà Nẵng
+e644ffddc7574d3aa3a010ab486244fa	16.07591	108.12903	5	Thuê xe chở hàng chuyển nhà ĐÀ NẴNG 0799339439
+e69c4fc3dedf4d0dacaeb0b217fe1b15	17.48318	106.60985	5	Gửi hàng đi Đức, Pháp, Anh Quốc tại Đồng Hới, Quảng Bình
+e73c4ffc554a4d498f15fa2f6fc01fd0	19.96136	105.66301	5	Nhà Xe Khiêm Oanh
+e74f3d75d6734fed91d657227ff65b47	16.00403	108.22509	5	Netpost Đà Nẵng
+e792bf2bf4c841d297170811ac314047	17.48297	106.59739	5	73 SHIPPER
+e821251da1774f7ba6faadf21ce96f43	18.71055	105.67043	5	Chuyển nhà văn phòng trọn gói
+e89eb7815c544c17a0c83c8405cbbaf9	16.04046	108.20883	5	Dịch vụ và thiết bị cẩu vận tải Công ty Cổ phần Anh Hải Tiến
+e8a136d657af4aad89598eb3b960f632	15.55206	108.51198	5	Taxi Tải Nhẹ Tam Kỳ
+e8d9f5d5580a403da9567d24f43c76a5	16.06237	108.18472	5	SG LINK - Chi Nhánh Đà Nẵng
+e90f0a51bbe147d8af450c5ed7b3096f	16.05175	108.17208	5	FAS Express
+e911e404baac4345a7e21819d2cf4426	19.91404	105.88949	5	SuperShip
+e9ac835eac39487cb18d86a1ffd79a5d	16.04642	108.16830	5	Công Ty TNHH Giao Nhận Vận Tải Hikari - Xuất Nhập Khẩu Đà Nẵng - Hikari Logistics
+eaf5fb6af496459ab4131581200ea45f	18.67891	105.67410	5	Công Ty Cổ Phần Bến Xe Nghệ An
+ed29fcad61804dd68d2274403e5aa01a	16.05008	108.21586	5	Dịch vụ chuyển phát nhanh Viettelpost
+edef323288d04831adf88966958513ff	16.10792	108.24606	5	Container HOA LÂM
+ee2e1fdfb4da4088b1155fd91958f223	16.04237	108.16726	5	Gửi hàng đi Mỹ, Úc, Canada tại Đà Nẵng
+ee44a08cc81f41b4afd337eb4a850638	19.80852	105.77380	5	Sky Group Logistics
+ef640977033e4d66bf20acad015989c8	18.52586	105.70152	5	ABM Express - Dịch Vụ Chuyển Phát Nhanh Quốc Tế
+ef6e95d2bf5b4212b1d1eeb9f9743c02	16.06026	108.20433	5	Gửi Hàng Đi Nước Ngoài Giá Rẻ - Tiến Việt Express
+f05b0935c6ae4dc981aaf881a8939703	18.66310	105.66794	5	Nam lộc Logistics nhận vận chuyển hàng hoá đi các nước
+f17e800cf740462d87d6f0568d7088f1	16.45805	107.59685	5	Viettel Post Huế
+f1a418009a2044bba4ae1f11321795e6	16.06210	108.21059	5	Chuyển Phát Nhanh EMS tại Đà Nẵng
+f1f37db30a9e4b13bbe248e491d89413	18.35888	105.87561	5	Vận Tải Bình Kính
+f29d5a0085f14350914070d1f3193083	17.45512	106.61581	5	SuperShip
+f336ab540c8d427eab5113b1dd7c275c	16.06031	108.16955	5	T&T Global Vận chuyển quốc tế - CN Đà Nẵng
+f3b3212f53f6479dae654d208dda305c	16.70053	106.20569	5	Hal Logistics ສາຂາເຊໂປນ ບ້ານວົງວິໄລ ເມືອງເຊໂປນ ແຂວງສະຫວັນນະເຂດ
+f444de14050244b39c2a9d5b048629ed	18.68920	105.67025	5	Haduc Ship Agent
+f49379410b8c43a0a69b5310b54bff66	16.45842	107.59657	5	Bưu Chính viettel huế
+f4a7f8e5e966483e8ca04ee70e4ca57d	16.81497	107.09838	5	Công ty CP PTS Logistics Việt Nam
+f5c4db39c9924ae6bfc4438c269ad55e	17.46515	106.60549	5	Gấu Shipper
+f657b810b56a4b7fb285323a3e5586af	16.28312	108.00247	3	Lux Quartz Vietnam Co. Ltd.
+f6a916f6f5754f0fb89d1017f1c9d568	17.48269	106.61244	5	VẬN ChuyỂN QuỐC TẾ 1991 Ship
+f6de38a27a6a418d989042638f009319	16.62611	106.73332	5	Nhà Xe Trường Liễu
+f72f0435b4754609ad6a4f035291d4b2	16.06573	108.16724	5	CÔNg Ty Tnhh Mtv Sxtm & Dv Kim ĐẠI PhÚC
+f749a3f042ad4c8b86f5bd20547e4885	19.79720	105.77971	5	Taxi Tải Thanh Hoa
+f74dea57d0344788b2f8267bfc4dc102	16.03268	108.11320	5	Vận tải Hiệp Anh
+f790babfeacb4a72aecc30523fa0378f	19.43330	105.78300	5	SuperShip
+f9b57a3701b340c683c6334cfa046c0f	15.16564	105.32812	5	อู่ ส.สมบัติ สาขาอุบลราชธานี
+fa5beb7a854f457a87bc50815848bc75	19.81252	105.77906	5	Ship Thần Tài 36
+fa7fbb6296c947348fdae8eed285d4ce	16.07937	108.22286	5	Phương Trang - FUTA Bus Lines - CN Đà Nẵng
+fbaeb6009c244a75a78ea0a7a1f34c37	18.45159	105.77482	5	Vận chuyển hàng hóa Thái Việt - GOM Express
+fc6408b733244316bf95ac51fb81b985	16.06984	108.22455	5	Pota Shipping and Logistics
+fcc4ad3ec85a4c3db72e7990eed53d38	16.48166	107.55735	5	Chuyển nhà huế
+fde4e8d30120453e9e80d4abd663d942	19.73018	105.78270	5	SuperShip
+ff14cb73e8154384be3b11c5859f125e	19.71363	105.66391	5	SuperShip
+]=]

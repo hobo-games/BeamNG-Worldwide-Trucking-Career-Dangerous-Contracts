@@ -1,0 +1,44 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+05d49b6e27464125ac10cc6a0c7a4d3a	39.20940	45.41000	5	Sürət Kargo Mərkəz Filialı
+0639d37aac5b4e2fa31ffe119622271f	35.54703	45.36673	5	Gulfmar Solutions For Air Cargo & Ground Handling Services Ltd
+068924388e0a4efeac06d378a76edc15	37.48786	45.19658	12	شرکت خوشگوار الموت | CocaCola Headquarter
+095b435a982a40d988a3beb6ae77ada0	35.56216	45.41524	5	cargo iraq
+0ce998cdf6ad4e21aba0e1dd811988fd	38.75629	48.83437	5	Lankaran Kargoflex
+16a7297204c842818fd9f47c938435c1	35.58405	45.43374	5	Modern cargo
+258deac0feed4b438035e93798f53fb2	35.56176	45.41548	5	Aramex
+4744ea31d7a64d9a983c15f22262fc4e	38.23814	48.28038	3	فیکو گالری / Fico Gallery
+50006a36b0664523b45bec4e6d00a7d2	35.58405	45.43374	5	KM Express
+5037c3f8a05243d996a12ed824394a4a	35.56168	45.42854	5	Rabat Company
+587693e96ea54d91be651102b9cd8565	35.55224	45.43156	5	Yaro Company
+5d218a03404f425faea95b1fdae9bec4	35.56173	45.44079	5	Shimall Group
+66405233ca45443ea0b01211e4556ec2	35.15670	47.80420	3	پوکه معدنی قروه فلاح QorvehPokeh.ir
+69a6511f7c4d4eea82b36528870dbb91	38.05543	46.35641	3	Ahrar Paint (Valiasr)
+6f742d9d7fc64b8e8b8441d9a749e06b	39.95316	49.40476	5	Aramex Azerbaijan
+745b857a6a994d50b084b13a9cdee374	35.56126	45.38918	5	کۆمپانیای ڕەهەند :: Rahand Company
+76ad847e3773485585a76d55e858ac6f	35.56173	45.44079	5	Golden Prizma-Slemani
+7852d731d51e42e8a3f8f0e1b2a7ec60	35.56163	45.44065	5	Rebin Group - ڕێبین گرووپ
+7b1e8e9877674840a69dfa6b173a6133	35.54288	45.39936	5	MH Express
+895f57b834be4df381a2383d9e30e21d	39.38283	49.24032	3	Technotrade MMC Technonicol Azerbaijan
+8a69ff15f95f4604b1fb4f2424206159	35.57177	45.39005	5	KM Express
+8b2ad78e5a824b148ed62afb2c86bd37	39.82674	46.75650	5	Onex Stepanakert
+944449969e83447196e629809c499c2f	35.56696	45.41930	5	Future Post Global
+a05f4be98e8d4d37843b3b4cc2b9cca6	38.38967	47.68302	3	Nassiri Security Doors
+aa76e987e80a491386b24fc41107d54e	39.21350	48.54362	3	Ulduz Inşaat
+ab7d3e45151c46ba9d535a33948c91c2	35.60458	45.23194	5	Gulfmar Solutions For Air Cargo & Ground Handling Services Ltd
+b03d395902c043dba95a9f6b8eb80a74	39.90974	47.81250	5	Maxim Azerbaijan
+b2fd4dba1a424b36a2e086a39f349eb7	38.37218	48.85787	5	Arsh Bonyan Trading Company Gilan Branch
+b4761b82791b48b5959a769fff3995d0	35.55409	45.43580	5	Shipment SMT Company
+be98043dd4b545eabe352bbb713d50c9	35.55568	45.44273	5	Brwa Cargo
+bf13cc75d7df42638d8978725227f186	35.56521	45.39968	5	کۆمپانیای پرایم بۆ گەیاندنی خێرا
+bfb8f691e82844d599bea6f97e9fa35c	35.57561	45.39443	5	Red Pack Company کۆمپانیای ڕێدپاک
+bfd051e73d2a421380a93464fb486a67	35.55590	45.44202	5	Samani paiz Company
+c88358f5259a415092599691626509c1	35.55685	45.39004	5	Modern cargo
+cb8e593d19764ba5909ce423cf5d2c42	35.57971	45.41046	5	Red Pack Company کۆمپانیای ڕێدپاک
+d3d0db9b91cd49af98cfca555c4b0025	37.52886	45.05630	3	فروشگاه كاشي تبريز و كرابن سراميك تبريز
+d63532ce41d34153a8c570e370a11fe8	35.56416	45.40102	5	Paramount Logistics and Supply Chain
+dc568e709af34af9a7f002aebfe34361	36.18193	45.12211	5	KWCargo
+df0e48bfc1984754934d8444f765f4e2	35.54688	45.46045	5	Blue Heaven Company for General Trading
+f2f2056bf7eb46828276bc71561650b2	39.87649	48.07691	3	Luxera İnşaat
+fdf1e92fcf1e469299ff592aa7638839	38.14104	46.19819	5	Azerbaycan kargo
+]=]

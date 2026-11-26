@@ -1,0 +1,35 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0016a63e88a843aca93d42b653d596a7	56.24415	-120.86791	1	BigSteelBox
+06d6b606b62a4a01bdd8c39a01cb451e	55.30320	-123.14106	4	Gary Young Agencies
+0a21b98319dc49458e79ea045e2a9bc8	55.76534	-120.24468	5	Van-Kam Freightways Ltd
+0fbd194e8a774d7daa2ed6dfe4941201	56.23963	-120.85128	5	Grimshaw Trucking LP
+12bdb52782a14eb6ac065138b50b0dca	56.30752	-121.00788	5	H.D. Services Ltd.
+1333a6ed67784232b89721956cc747ef	56.14835	-120.67892	4	Hans On Mechanical Service
+161d4e48393842599176402549cca975	56.20793	-120.90419	5	Willy's Trucking Services
+1dd395355ead4972b950953de4175cec	55.70676	-121.61397	5	AIM Trucking
+1e555f2b481d416cbf3945be03196d57	56.24700	-120.90136	5	Ambitious Hotshot and Piloting Ltd
+26e4f2f7e7454116882b33da48940bcb	55.75817	-120.23210	5	Curtis York Trucking Ltd
+38b4931e9a6046ee9d6f39731a467948	58.80237	-122.68694	5	Canadian Freightways
+58495aead7ed40fb84a7e5965e845085	58.80626	-122.70186	5	JEN-TY Contracting
+5ccbc431b3f74ea68ae39739219633e8	55.74534	-120.20223	5	S N Carlson Trucking Ltd
+6ab22e19cc494332973c50f015ae9c34	56.23482	-120.86239	5	Tidy Trucking Ltd.
+6eafa9270b7b44edb0ebc5f909160806	56.25000	-120.83328	5	Van-Kam Freightways
+7f6a691ffa2e40319b893c17c94ef866	55.76506	-120.23772	5	Canadian Freightways Ltd
+80670fdf71e24d5c8af7a40462a4955c	58.80996	-122.68732	5	Bumstead Al Water Services
+824019d0967945be8fd3393a415bea29	55.75857	-120.23235	5	Northern B C Truckers Assn
+9306f44d403243f69da36d8b33accb14	55.76471	-120.24258	12	Vanfax
+a4e0cd2dc4f24fba88a728f04049f867	55.76528	-120.24450	5	Overland West Freight Lines
+b7377598496c4f0da7e06a2df7d16217	56.23365	-120.85894	5	Canadian Freightways Ltd
+c0470b7e07df4f6ca9672baba07ce251	55.12143	-120.98981	5	Avalanche Trucking Ltd
+c44c1314b846449880d6aa812577ec46	55.76534	-120.24468	5	Byers Transportation System Inc
+dc3923ca5a1e4499b3c2937dfacebb6b	56.23677	-120.81843	5	Tommy Gunn Trucking Limited.
+e03bb1bdb604497c8c0084910c5ba394	55.74814	-120.19872	5	Everest Transport Ltd
+e1003878d7974dae892f26f42b742e03	55.76940	-120.25772	5	Trimac Transportation Services l P
+e3a0dbfe83d842378100726cbbe31bd2	56.24667	-120.88846	5	Poor Boy Trucking Ltd
+e66f6d27e1514c52b21a94a77244058b	56.24107	-120.84814	4	Canadian Water Serve & Save
+e9915a92648e40d39f8df722ee4925af	55.29673	-123.16508	5	Canfor, Mackenzie. Bc
+e9f9b28fb9a343b8a1adbc86da3bfbec	55.75296	-120.22249	5	B&C Trucking Inc.
+f7396acef9b44c0fbfc8d8458e1f3b6f	56.24664	-120.77435	5	Rogers Trucking
+ff010fc54e2c48708d179a8242c27d23	55.75880	-120.22992	5	UPS Access Point location
+]=]

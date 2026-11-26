@@ -1,0 +1,2175 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00013a8aeb9c43db923f8191d994cf96	36.53103	-6.19460	5	Mudanzas Y Transportes Andrades
+000caa0d795548c3be73923f7a3367d5	38.89666	-6.62134	6	María Fátima Martínez Herrador
+00342fe6a95f4815876303dede452ed2	37.36384	-5.95989	4	Geytec
+005e14ee5ff5426294544bc19ada418e	38.25826	-5.67102	6	José Manuel Castillo Moruno
+006bfd35d1414e658a9a9086f2fbb7be	38.96007	-8.52448	5	SAVV - Transportes e Exportações
+009b6dd521474b09a35a6c70e1566192	37.38828	-6.60603	6	Manuel Trujillo Palanco
+00db7fc4a7f543869ada915c7253f7fa	36.97105	-5.44080	6	Francisco Rincón Arroyo
+00dccf58d67f4ecc977c12da583fbf23	38.44973	-6.36592	6	Transportes Hnos López De Alcañiz, S.l
+0115f9468b95454cb5765305a1a4d693	37.64861	-5.47154	5	Autocares Milo
+015a88b66d8b4780bc4907ee2b40460e	39.85749	-7.56805	3	Pelican, Limpezas e Manutenções
+01897aec41b34ad09e602766b3ea3e74	36.18195	-5.49024	6	Santiago Rebolo Jiménez
+018ac6dfdb0e49949610c93573420607	37.54064	-6.05042	12	Guillena
+019b48dd9e184103b077d617421e909b	37.38542	-5.72424	12	Toldos El Viso
+01bbbdecb7664bc4b337f84483437ffb	39.47467	-6.36484	9	Transportes Contenedores I Áridos
+01c749b1606541f89d132786a80fdd73	38.57253	-8.99753	12	makro Palmela
+01f71473fa71408ba40ff09490fb7181	36.42838	-5.17003	12	Amazon Oqa9
+022cfe4185a04e0eb21ca5f1ec5aaf92	36.87001	-6.17188	9	Cotrebu
+02329852fedf42cc8b0cd7002baafdd6	36.66115	-6.12844	5	Logemar Sl
+0278050970f941e4aec08e7253a181c6	39.09647	-9.31914	5	Yellow Fleet
+0283c260bfeb4099a8b721f66fa4a331	37.37198	-5.99989	5	Trans-sevilla
+02f1c271151f4167bdc6b172f5847a2a	37.36732	-6.07752	6	Lonjigaviño Sl
+032add5c9f97464bbbba332eda6b893f	39.46555	-5.87678	9	Transportes Y Grúas Los Albertos Trujillo
+033d6cdb80bc44a2ba5b2091e417dbd4	37.27969	-5.92852	6	Antonio Jiménez Rosa
+033f96931cb04fc58d7511ea66d83403	37.35178	-6.67944	9	Logistica Huelfrio Sl
+03409fbd17644261a4ecaddda1b31d73	36.17905	-5.36742	12	Ts Logistica Gibraltar
+03a3aa78d91d4157aad3944ede3e0783	37.32250	-6.68253	5	Aridos Marquez Bonares S.L.
+03bcf7d925434bb4aa1400e968f8468f	37.30527	-5.97179	9	Transportes Moya Sevilla
+03dd6a1b476c4058a6a338ce9742a650	36.72746	-6.09042	5	Eguzkilore Logistic, S.l.
+03e86bce4aeb47d2b00217cac5509db0	37.04469	-7.81647	4	OrthoShop
+03f031ed4f704dcc97e87528b578363f	37.35218	-6.13951	4	Rfka Food Kebab
+0406f0303e3646ff9ea438bfd57a49fc	36.40567	-6.12792	12	Placo. (distribuidor Placo)
+041eb05f29094bc5905fb6841a575029	39.18696	-5.13461	6	José López Muñoz
+0429d90141fb4e9ebd242f61c1f6f201	38.32380	-6.76483	9	Transbalboa S.l.
+04859657320e4ea79c0b110f6cd8b1b2	38.56578	-6.34466	6	Transbaex S Coop
+04ff92c73dd04ecd8ea785b30034de31	36.52046	-6.23120	6	Servicios Y Transportes Mercancias Peligrosas Rueda S.l
+050e04f47cbf4d51bfe774185d2b95a6	37.12683	-8.24279	5	Euro reboques
+0517595c74054604bec658e89828ed2b	37.33111	-5.41500	5	Goline Logística Integral
+0553172a44964a5cae54748bd5a39210	37.54926	-5.86573	12	Placant
+060ffead3f2445e0a80cc033f9ec422c	37.38992	-5.95587	12	Centro Distribución Logistica Cash Sevilla
+062ae17ae67145e5892689328ecfce6f	37.27484	-6.83681	4	Modekons Prefabricados
+063f93a811404559bf39afefe03aa85c	38.79094	-6.37823	6	Domingo Blázquez González
+065364696e104fea96ec399588b81ed0	36.26932	-5.96369	5	Transportes Navarro Gázquez
+065fb76fb3474a9798cfa590e2db5ab1	39.66793	-8.71379	5	Filipe & Reis
+06601ff50da045718095d7b38cb8ed5a	37.27620	-6.94874	12	Costa Pesca Ricomar
+066a88c7187840f6b03891d2e4cfd764	36.27823	-6.08975	12	Piedras Costa Luz, S.l.
+06c9b8ae05eb4ca28c6d3b14193880a5	37.35218	-5.97615	4	SyS DIGITAL
+06eb2fcf388c4835ab5343009c694df5	37.42721	-5.97278	5	Magna Spedition S.l.
+070c211c92de4bf2a1917b15583b1a5e	37.28573	-6.94526	5	Expaonuba
+074734d9ceb846518dd087d5bf316082	37.37037	-5.75711	12	Finca El Prior
+0763e44ae0df46629ebbfaa47416bd12	37.87242	-6.78752	6	Manuel Ventura Mejías
+076b96b240614c51913878b64ab6f8a9	39.61655	-6.76400	3	Materiales De Construcción Julio Acedo Martín
+07992da7e4dd47eea3bf5e3f293b8698	37.37836	-5.92425	5	Tenorio Asistencia
+079edb3525444266a3f83746122c7f65	37.36981	-6.16212	6	Transporte Domingo Ruiz
+07da9505d0884b64b5fa1679149fa009	39.46494	-8.47097	3	Silva Marques e Ferramentas - Silvicélia Máquinas
+07f942da64c747919e3c5c5d768d5b0e	37.35023	-6.04526	4	Manuel Ojeda Vílches
+080f7279a07e40e7bacdda5d08db5c9f	36.66628	-6.13250	9	Transevi, S. A.
+082e530a76a04a9d9b30013194db6bdf	37.53225	-5.12213	9	Transbolance S. L. U.
+08acd00e05774dd68cf364f664ed410d	37.20520	-7.40376	12	Asociación Armadores Ayamonte
+08ad45a41c1648bd81bc23133e053b86	37.28306	-5.93160	6	Baviera Line Sociedad Limitada
+08b51e9a0e1d47bea7276de7b8d6d8c8	36.33006	-6.08705	6	Manuel Fuentes
+08c7f87ffd3a4320a8d38c36163833a6	36.12478	-5.44286	5	Bacomar Algeciras
+08c9407356234742877282032d3d1ce9	36.79414	-6.33546	6	Transportes Grúas Raposo
+08cd5b0c9bf445659370a12afb9bd861	38.68333	-6.41628	4	Hostecodex
+08da1eab56a0493b88373d8c4e9d49a8	36.11537	-5.45043	6	Cristóbal Andrades Cozar
+0906984bc4034ee9ad3ac54c709c0a85	37.26165	-6.95374	5	Isla del Caribe
+090ac573ffc44532a311ed450b38274a	37.27467	-6.83666	5	Genaro Rodriguez e Hijos
+091349b4037148e4aa5a41991bdaeb66	39.41347	-7.24189	6	Consigmar - Consignaciones Maritimas Internacionales, S.a.
+092ee7a289cd4910928e9cb7697c798a	36.41943	-6.14480	4	Molec
+095e721d865944dc9f5630562dab2157	39.52888	-5.62768	9	Transportes Antonio El Gallo
+096019ac3d184e05a24de7dbff67d9b8	37.69301	-6.58839	12	Comercial Akrapiel S.l.
+097dc0dc78f94631a4e65aadd4e6aa09	37.37955	-5.90250	12	Jacobo Lozano, S.l.u.
+09a392981ea9437b98d6f2ec38d4ab64	38.90938	-6.35205	5	Lormatrans Logística Y Distribución
+09a631a536864636847fc347ce31846b	39.97328	-6.04261	9	Tygma Transportes Y Grúas Malpartida
+09af07b398f24caa8feba38d3cbbd948	38.85488	-9.09032	5	Instalbomba
+09b6729cbb6348d8922b8cbe54442cbe	38.29597	-5.24823	6	Tea Penarroya S.l.
+09eb65cd4e144785ba74f0753f80ab6c	37.16140	-5.92786	6	Nieto Elías S. L.
+0a24889f8255485198c97350da0bab97	37.28855	-5.99551	12	Chep Service Center Sevilla
+0a6dcfe693244ff9a9e4f1798770a2d0	36.12682	-5.43416	5	Algeciras Reefer Port Terminal
+0a7905b1463848e4bd2f6159787f3fb5	36.50070	-6.27031	5	Marcel
+0a985f7942be4b3495d78b989202ceab	36.10972	-5.47004	9	Altransa
+0a9d340f40cb44d4bfec8fb3198401af	36.43219	-5.16964	5	Gruas Y Contenedores Lorente
+0b585f128dc6495b86a9dd17d76a3fcf	38.61086	-6.82231	9	Transportes J.a. Nogales
+0b59b444150d4c719a1fa47b350d7d7f	38.72923	-9.12468	5	Rotalis
+0b7e04af9f6d4b61875ab6ddf21e83d9	37.50117	-6.01328	12	Grupo Pr Palets
+0ba580f3205b431a903efedbfea6c585	38.95626	-5.85713	6	Jacinto Chaparro Morcillo
+0ba6ff2f77804ddea71b125db051ff7c	36.17851	-5.44292	4	Suministros Y Distribuciones Fersal
+0bae262f8b9c463cb53f151e98d3185b	37.40753	-5.95606	4	Aquamile Spain S.l.
+0bd086897c004d178d4b9955bc84a12f	38.76953	-9.34732	5	ON4U
+0bd29c2b4f954129bb60d20988e3593b	37.35456	-6.28016	12	Finca Antonio Luna
+0c108775314e484587f16d358ed85098	38.91946	-6.32739	5	Nacex Merida
+0c333593017d4d4fac2c4c7452c4175e	39.94657	-8.48085	5	RSS Transportes
+0c3db965e076403ba78098cf98d2946b	39.64887	-7.49140	9	Transporte Ramallete
+0c73d735fcaf47cdb7ba05c98c99cd89	37.27950	-5.99831	5	Plataforma Logística Stef Ibérica
+0ca77b5e08124443a759344739c8c11d	37.41979	-6.03332	4	Rc Regalos De Empresa
+0cbd3f9011434f969a1cb3b7ff93e081	39.47872	-6.37755	12	Refrigeración Gómez
+0ce3b857a61e4003bb4df166d0cc0523	38.73601	-9.14906	5	Tiba Portugal
+0cec13fa11a346849b393e425fddabf3	38.91682	-9.23008	5	LASO Transportes
+0cf07899dc0d4ea49a587ca06939f118	37.43691	-5.86023	5	CAYCO Aerópolis
+0cf3b37d23fd4553a75bcedbdf732192	39.98480	-6.53219	12	Plásticos Simon
+0d0caf78122f4f38aafbe71364e0b33b	37.70366	-5.27891	6	Santiago López Chica
+0d22730aa57843f89ab5869ccccc6183	37.47472	-5.64833	6	Transportes Manuel Jiménez Pedrera
+0d3bda4bf055456a91fac8632109c9c4	38.18715	-5.01925	5	Transportes Molero Espiel
+0d7f1f76e7854dfbac3c5df4e6d9ba6c	36.63845	-6.22827	12	Antonio Miranda Alonso
+0d89b08fbd6d49f19ec245d51ffd5890	37.38105	-5.88416	12	Logirec
+0d8df99ba36e4291b595a838de42880a	38.83929	-9.15832	5	Manuel Santos Faria
+0dc0a2ebeb90431c8e64f71f89721bd7	38.81706	-9.15712	5	ScalaNauta
+0dc32e1ed49b465fa65d1d32f7a9fd6e	37.25768	-6.93390	5	Yemaya and Shango
+0dca414b5c9f40c5a6c63fe248388caf	37.31744	-5.85838	5	Transguadaira S.L.
+0dd7b03bd13f4c84bd8e7f30c2a5fcfe	37.08509	-7.92626	5	Cargaquatro - Transportes e Logística
+0dd876f4884a45cf88d3a98b30bafbe0	37.39575	-5.96839	9	Transportes Contenedores Maritimos
+0de51f88d11a46a58d052ed7b7fa178d	39.13548	-5.93216	5	Transportes Miajadas, S.C.L.
+0e12a2a98e534d3ab235c8a2731863f0	37.36832	-5.87672	6	Transportes Hermanos Fernandez
+0e244f9c1da5419a9ac57cf1fb7c70d7	37.48361	-5.93318	4	Soldigas Andalucia
+0e30b31e498d437191f4dc138742a105	36.60396	-6.19098	5	Baylog
+0e3389cc752e4d86b3fb69eecfc06149	38.76748	-9.20110	5	Casa Tropical Serviços
+0e3c225f8fce47f9bd97b827aed1d1a9	37.54395	-5.08845	6	Pablo Alé Gómez
+0e40f20b4ae04acbbebe61c070f0df2b	37.46461	-6.05699	12	Grupo Mainsa
+0e75969ccfb34ef0805b5dbc68b87928	37.33522	-6.13692	12	Aceitunas Almensilla
+0e7b9547c44049e5a18562d1f5aba183	39.03732	-8.97486	5	Frissul "Carregado"
+0e904929200541a691a3d5e092d33b53	38.86165	-6.10157	5	O.t. Transrodriguez
+0ea14e221ed243dcab4c3b5d3cb5d0e1	37.46354	-5.34420	6	Glicerio Barcia Flores
+0eaa12c8652c40e5ac2c85b64be797ca	38.74578	-9.21965	5	TGV Express Transportes Urgentes
+0eb222d3674c43318da7456c60881ecf	36.91925	-6.08113	4	Orbis Distribucion Farmaceutica S.l.
+0ecfc0ee25c94d15885d516d2cc06a21	37.38630	-5.99994	6	Transportes Ellauri
+0edeefbbb4434c40b7f10a9c7fc88a51	36.85589	-5.63453	6	Angel Pérez Bernal
+0eea67a9aef84c89b4aa85ba127f4e0f	36.61614	-6.20340	5	Contenedores Pusama
+0f0da7140934415b8fa403e027409373	36.43216	-5.14554	12	Todologo Sl
+0f10d1e311f04c8c9e283ed71aa498ef	37.38639	-6.05396	5	Transportes Pantoja
+0fc18a93361f4b439a49f187078e0ea6	37.53871	-5.09032	6	Jcv Shipping & Solutions
+0fe95bf4df4142f89b9e1f75a648a004	38.67865	-6.41856	12	Servial Productos Alimenticios S.l.
+101863b65261459bb9bc564f2eb9c2d8	36.74707	-5.16816	4	Fire Soain Protección Contra Incendios/mava Fire
+104c5e0ae37143d8bd03e3268ef3d47f	38.88529	-6.38415	6	Miguel Gómez García
+10a203800b0447a4a026aaf16d6a5a22	37.39464	-5.99396	6	Vicente Vázquez Zúñiga
+10b78064d852493a8dc8132b39ee6ab4	36.46519	-6.19680	5	Sebastian Fernandez Lopez
+10cad5d9d4cb4c22aca593b50f79e971	37.77223	-5.23882	9	Tranportes A.moreno
+10edd4435f3b4ff4aa30fe1ddc4b99ac	38.55939	-7.92227	3	Galmat Materiais de Construcao
+10ef27113f3f4774af19d44ad3d90597	38.18286	-8.55554	3	Sérgio Pestana - Materiais De Construção
+10f87dbd91ab4b239436b099884a576f	39.50625	-6.37119	6	Transportes Y Gestión De Residuos
+110de5e3382547849ab8bd07eada3386	37.43390	-6.04548	12	Almacenes Agudo
+11519aaa5be14e3b8964e56b4d2b863a	37.61591	-5.66992	6	Solavance Sa
+115331c2c4674c07a64428143b8c91ea	36.11430	-5.47245	6	Magna Express España
+116d08d129e9433181f9b15f9587cd19	39.41331	-7.24198	6	Roca Monzó S.l.
+1174f864b8e944f394ddb3f9876da223	39.50565	-6.37179	4	Distribuciones Cacereñas Servicios Hosteleros S L
+117c86bd66cf4f6f9e49866c88ad66d7	38.37255	-8.51108	3	Sadocer Sociedade de Construções
+1195ba9c51004b4983caf7f96953b00f	39.97908	-6.04806	6	José Antonio Fernández |martin
+119a0277ab3f4afb9987168505017571	37.37303	-6.03563	5	Eshipping Container
+11c906edbd6145f5be667b2644ec9281	38.23610	-6.01571	12	Agropecuaria Robina
+11cd3d72894a4ca298a4eaaf2fd7577c	36.42398	-6.14144	12	JCG Ingenieros
+11e0dcc4b3d14ea89472d8d130a2d184	37.23433	-5.09839	4	Go Soluciones Técnicas, S.l.
+11ecdefb01e54b53a8fccc1d067221ce	38.91110	-6.34303	6	Julián Barbancho Curado
+1205a7513c9a42719cf1ff3034f620d4	37.16124	-5.91622	6	Manuel Carvajal Castillo
+1207c6b5bfce466f895afa8297b650dc	37.43204	-5.86233	5	Aerospace Engineering Group
+1226c54b852f46f6a3775d83e730ca0a	37.35849	-5.98212	4	Oficinas societaria de Hidralia G.I.A.A.,
+1234ba5ebec44c169ee693393949339d	37.37765	-5.92506	5	Logística Hispanense S L
+12833c0f96aa42f6aba2387e69d184b2	37.33909	-5.84173	6	Mario Márquez Cabeza
+12c1b2541b4f49fc8be420c85455bba0	36.18452	-5.43634	12	Euroalgeciras
+134067d060a043f4ba9d92089a2a0449	37.40454	-5.92547	8	Geislam
+1347a81cb9f04b78b199b1d522683736	37.41426	-6.07835	5	Instituto Andaluz de Logistica
+13919e3dccad49e29214413c6b5f72d2	37.38506	-5.93630	5	CTM Sevilla
+1392fc58b97e4e1685b12fb18c864a41	39.44529	-6.38469	6	Transportes Urgentes De Cáceres
+13ad8d5cd4f64967b3918c3d65d6a1a6	37.32756	-5.82424	6	Distres Sca
+13d3552d955048489055c9e9133e6f4a	36.15919	-5.45450	6	Francisco Jaén Suárez
+140a18fa7ffb4a2eb2d6e1e2a35b7272	36.46263	-6.20375	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+1416b1b597914b7182fccd48f7374764	36.11721	-5.45546	4	Distribuidoras González Gaggero
+142b31ea238c4ad7ac738ad39d177493	38.54839	-6.06610	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+14386f68c01e4e04a3ba44d9569a8c4f	38.90554	-6.34643	12	Primagas Mérida
+144a518c06494e84b8512f8f1dc4fadb	38.89193	-6.97770	9	Cooperativa De Transporte La Serena
+14537e8df5a34b328d8a460b55e77d7a	37.37437	-5.92361	12	González Martín S.l.
+14677f0c8dc945ae883f399ff269eaf3	37.26362	-7.03050	5	Frio Aljaraque
+148023ed3b0f40048462da5ed2275ea0	38.86005	-9.11087	5	Transfrugal, S.A.
+14e859614d4c4b11b3b5ebfe60bf1685	37.25199	-6.95742	6	IBERICA MARITIMA BAHIA HUELVA
+14eb388f9fd045df807710a34d53fd21	36.62626	-6.36070	4	Gascasa Marketing
+1503d3dedf3a42848063199f78a9976d	37.11598	-5.46118	9	Operador Logístico De Transporte Pesado, S.l.u
+159ffbc8d29241328921b900f788220b	36.42988	-5.15266	5	Mail Boxes Etc. - Centro MBE 0299
+15c722ce1793408fa0ff4a85bab10ba5	37.29466	-5.99319	12	Panattoni Park Sevilla Iv
+15cc327accb84aedac26ce6c4a7f05b0	38.74597	-9.10031	5	Awnhill Brindes
+15cf0c0fce1d4b28bb9c49db0f656f80	36.68451	-6.11580	6	Transporte De Cuba Y Grua Martín
+15d798c81b48415d80e7728dc63147d1	37.48399	-5.64907	6	Hocklan Cargo S L
+15dd06c013604af98020a53a1a24d559	37.57911	-5.97155	12	Polígono Industrial "el Estanquillo"
+162d96a89a3841688a29a96faa672dd6	36.41669	-6.13652	6	Nicolás Manzorro Rodríguez
+16449a3ea72f4825a6cc7b98bd0a5d40	37.37000	-5.90056	9	Pipas Reyes
+1656f62e0e2c4b198e5d7403bdb424f8	37.38670	-6.07628	5	Transportes H.D.G. de Sevilla
+167494fb2bfb48b19055034c8104ef22	39.66263	-8.59600	5	Rito - Transporte de Água
+16c815ae63fc4cfa9939a5549dca27a1	37.11880	-8.04320	12	QUINTA STYLE LOGISTICS CENTRE
+16dd212e80044ec3952155cdcc47b959	37.15989	-5.91675	6	Domingo Avecilla Lozano
+16ed876930a5436fab8da880818bc574	36.64940	-6.12840	5	Enviália Jerez P.Oficial.
+16f6d1c6787c4953a76076a8988bc636	39.97265	-6.31594	6	Domínguez Pedro
+1719436f5a07461ba430db1d181140d7	38.27969	-6.92355	12	Grupo Nudisco
+17314bf6db2e4e288da1ffd4c286c4a9	37.70426	-5.09777	6	Juan Rovira Romero
+174c09d5cfa64aff81962c6249d4e077	36.31620	-6.10435	12	Ildefonso Aragon E Hijos S.l.
+175fde01c5de438e86d8067b75f74256	38.55676	-6.33146	6	López Grajera A L
+1764701817ce4ba0ac43565e7948fed2	37.02668	-7.92387	5	Bigordis
+17670f7ae7c94a378fc83f34108ce397	36.69342	-6.14903	6	Juan Barrena Hernández
+17a54ad806264b388ac8bb81dca21eb0	37.27250	-5.93258	6	Guadalquivir Express Sl
+17bc363b78b841b981e3f3eef1f8114f	37.42777	-5.83822	12	Polvero Y Cubas Navarro
+181be3e61606453bad24e0d46f187f4a	37.70680	-5.09994	6	Transfuente Palmera,s.l.
+1826a264c84e4b71b00da95670b76d8c	37.39634	-5.98792	12	Lock & Explore - Consigna De Maletas En Sevilla
+1832706c7223427c9d349c87b4576c2d	36.12843	-5.44502	6	Aduanas Peralg
+188bcdcbeb364d8a81afabac09970929	37.48038	-5.93778	5	Transportes Octavio
+18a5caf3cc714a9db9d27f0347b9f57a	37.70058	-5.28366	6	Juan Antonio Montero Guzmán
+18a9f1334eb5489ba28f19b4019aff6f	37.27182	-6.82918	12	Suministros Agrícolas Gofer. Almacén
+18b95316e70348bcb9a61dc290b9b0ad	37.28501	-5.99644	12	Lidl Canarias
+18c4bfb7e1ca46e98023185cd3d3c6d6	37.36359	-5.96008	5	Prosegur Compañia de Seguridad
+18d02f7675e144d78fb7ab6dc6bc8de4	37.37838	-5.93992	5	Sufje S L
+18eb326d34ff4b3f845a125777f8bc01	37.39514	-5.87057	5	Redur
+1905e774aba746388000864de2ab04b2	37.38828	-6.55353	9	Transporte Laguna Arroyo S.l
+192de3db348f4b32a9859297bfdb896a	36.76705	-6.34701	6	Cristóbal Guerrero Villalar S.l.
+19316cbaf5d24b15bdd9e40f9acdab76	37.51975	-5.84098	4	Vazquez Y Blanco, S.a.
+1931dacd84a943ec94786ca5e739967a	37.36965	-5.87771	6	Grupo Logístico Alfonso
+19512d602ac74ecab6ae5a619f2d627e	37.22563	-5.31027	6	Transportes Milindri
+195c1be630504142bab646f401d12ff3	38.91243	-9.13446	5	Santos e Vale - Bucelas
+196847770d204975b9fa07f29f8069b5	37.37808	-5.87289	12	Tri Sevilla
+1979dca141eb44b1a300ebf3aed98b60	36.41675	-6.13143	6	Bartolomé López Callealta
+19808ba19ce8420fb9682e1b2bfbceec	37.26807	-6.92981	12	Cuna De Platero Arándanos
+1982422479c94588899874b27ea8f77b	37.44415	-5.78358	5	Dhl Express
+19be85557cc149dcbf1530c30b9e3a59	38.87816	-6.97561	4	Servicio de Gas Repsol
+19da79f48d144585990161b462c4b583	37.46170	-6.01695	5	Transportes Miguel Parrilla
+19e4f39e77164b3c83b21e0cb0fb28af	39.04913	-8.92167	6	TIBA
+1a430c63b80b448faa279871e29cc1a6	39.89709	-5.54376	5	Ade Corporacion
+1a551e1690a144bc8e424c15906ba05b	37.27989	-5.93144	5	Salvesen Logística S.A.
+1a654d63297e478f81a9bc9066b8725a	37.39082	-5.94924	12	Rojos Diarios
+1a9256d7b7fa4fcb93c99b34e9f3b2c4	37.18564	-5.79198	6	Cotrau
+1aa7f9dbd4a0428ca6368c6fdc432f90	36.59687	-6.22727	5	Contenedores Pusama
+1aacb6fbef4e4c748a89e34464ff99c8	39.98983	-6.54174	6	Juan José Serrano Guerra
+1abbccafa6734e0c9c6769447c2532c1	37.37685	-5.89474	12	Azonal Sl.
+1aeeb22196924e0fbd3d8eb51d45a85b	39.33075	-8.93854	5	Motorpoint Portugal
+1b15ecee332c4b1b94b1b49aebfe0c4d	37.55510	-6.03702	12	Patatas Los Carrascos
+1b2db39b5dc44a10a48948775734bbde	39.45721	-6.37544	5	Jesus Gonzalez Granado
+1b457c9a4f1d476fb79dcd62311b92db	38.88773	-9.05335	5	Transportes Azkar
+1b8706afab6a48b8ae6d5a5e8cfd9759	37.42556	-5.98635	6	Gregorio Benítez Sánchez
+1b8ce8720e17453591cf9d39e9e2b09b	36.98503	-5.93586	4	Estación de servicio Cepsa
+1bcf9ecfadcc4741a77be6e03c147998	37.26681	-5.99810	6	Hbm S.l.
+1c08940db3bb4044a28fa8e91e52789a	38.44917	-6.38096	6	Angel Corchero Muñiz
+1c1b7f620f5e41c99b6623a16ddb8003	38.89866	-9.03948	5	Tertir - Terminais de Portugal S.A.
+1c3843f2d80d4a2f8e497f072d0f1b75	38.78979	-9.16712	5	SITRA - Sindicato dos Trabalhadores dos Transportes
+1c449b53843e4bf8a7144c9b389221f9	37.15552	-5.92114	12	Avenida Del Horcajo 12
+1c45a169bec94beb9481d426be1a68a3	37.53766	-5.08768	12	Plaza De Los Toros 3 Puerta Blanca
+1c4998bb89a34e7c958285fcad22a3e8	36.71137	-6.11630	12	Supercarmela Gigante
+1c4d3a8d2c304cccb398205e8fb786bb	36.11251	-5.43986	12	Logística Del Sur, Mercancía Seca
+1ccc8dc285c74b489f480c8b188f87e1	37.37173	-5.90106	12	Urucat Sevilla Logistica Y Reparto
+1cdf99dc1f794d0995ec0c6d3d76c801	39.70912	-6.55165	3	Antonio Acedo Martín
+1cf665c790fe4bb09bf0c50576567aa8	36.77385	-6.36275	6	Trans Frigorificos La Algaida
+1d210dc3029f4d4585aa541133dba2c2	38.96055	-5.86605	6	Paja De Andalucía S L
+1d3c409fb4dd4932a37fd43756232f21	38.86599	-6.97608	6	Recados Palacino
+1d69a73977214e219dcd56b538bfcfff	37.35171	-6.68022	9	Juan Manuel Gonzalez Perez
+1d7f9dd29fc24c4dbcb1c97540719123	37.36603	-5.88109	12	Dureblue
+1db78471162c47e0b71fae07b50d4bd6	36.59886	-6.23667	6	Antonio Jesús Gonzáles Morales
+1e142caba37a4bb7b9e89fd5191ea509	37.28862	-5.99556	5	Transpocovi
+1e2f31ccf81540b2905c3678ef1006d2	39.15046	-5.90149	5	Suministros Abecar
+1e37aaec4f004a82bce9d98a2a8b63b7	37.55080	-5.08196	12	Cebollas Osuna
+1e709af79ac94b24aa69144b2fde1c98	37.28867	-6.94397	5	Romero Bus
+1e770d9bff8c4e45b97fac800bf84739	37.48916	-5.01824	3	Temocar Interiores
+1e8e6ce6be1a4132880dfd6c6d887c01	37.42759	-5.97239	5	Transportes Hispaserv S.L.
+1e9a3cfa5ba44df2b6ab572dce0488df	36.59727	-6.23715	6	Félix Salas Natera
+1ee474bc3423413ca65dbc69b9e4d8d1	37.13054	-5.44849	9	Cubas, Transportes Y Grúa Jesús Troya
+1f00566ab1b54d6e8e7f4d474066b24f	37.36789	-6.04174	6	Transportes Cargados
+1f03f40d34a4445f8772c0b26b5bfa4a	35.89249	-5.33730	12	Aguas Oravi
+1f16c8bc5b354c5b8e0f30872c25257b	38.91726	-6.34553	6	Extremadura Express
+1f180b61740c47d9b400ff78ed2e1f69	37.35130	-5.99723	6	GrupaMar Sevilla
+1f365603a8c346afad1305c7ee576114	38.77305	-9.32625	5	Thyman
+1f3ec580dff74a00aac121136d7d27db	37.37707	-5.92853	5	Mensaluz Transporte Urgente
+1f41f2edd6b64b549bf9d04559ac085a	38.32780	-6.76978	4	Ad Distribuidor
+1f627006a9fb43669de699c3ea70c63d	38.16262	-6.64801	6	Pedro Díaz Sardiña
+1f799fc9c74a4495b920cb025102a3d9	37.26687	-6.91900	12	Logista Huelva
+1fad99704dd54ac9b3bb066277b1cef2	36.53028	-6.29139	5	Terminal Polivalente del Puerto de Cadiz
+201754c4f8394891960b77feba6bc493	36.66962	-6.13394	6	Transportes Jufrasur Sl
+2032a80bd6564bf1b6d5824e4b967b4b	39.69662	-8.60802	5	Fireyard by António Capitão.Gás
+2036301c9f8c47168f38c93fdb22eda1	37.32012	-6.66312	5	Jcarrion Parking
+2059166cf1c74527b5cb1bc897270293	37.18217	-5.78225	5	Transportes Valiente
+2080a1c12d1245bb859f2b3f38d5a559	38.93230	-6.35161	9	Cotemar Extremadura , S.l.
+20857e1ee071420da1cc8120e5d50b3a	36.25330	-5.96812	6	Grupo Galindo Motor
+208aee55f37f4ade92dd8e536318b5dd	39.25657	-6.19095	12	Caseta Aldea Del Cano
+20da640c765443b3bd0b0548d07af0d7	37.35799	-6.67100	5	CTB Cisterbona
+20ef2f028d7c4333ba045488b93f380c	39.08432	-9.09650	5	Transportes Alenquer, Lda
+20f34ece93c4498db6685b2c537c233f	38.42252	-6.41314	11	Rubio Bus
+2108e4f833944661afa2bf2b89b7a575	36.86706	-6.17593	6	José Vega Herrera
+2147913a2d8e40a48c723f67c79cfa04	38.92451	-6.38878	5	Transfrigomar
+216b05713a7b446b92d2754991e102d6	36.17563	-5.35136	4	Achedosol Sotogrande
+2177ac60af5547faa8a2788cf3190e1e	38.66143	-9.16151	5	Nande
+21baf075aead4653ba460b96ab433106	37.27448	-6.92745	9	Gruas Carmona Asistencia,s.l.
+21c5cf9894394f7996e26dcf9de9dfd4	38.86767	-9.05365	5	Plataforma Regional de Lisboa - Leroy Merlin
+21d03758a6044e0aa9e30febce3ac34d	36.66110	-6.15009	9	Mateos Perez
+21d3cb37d83b4584bd605e5eb3408537	37.38507	-6.83470	9	Roldan&montiel Logístics S.l
+21ecbbe770414c3f9c310d1ef978a02d	38.81935	-6.21971	5	Distribucion Y Transportes J.a.r
+2235921558704bec9a6e678efcffaa8f	36.59132	-6.23245	4	Servigas Iberica Sl
+224f812088374093b7e0f3a217420425	36.27640	-6.08461	6	Pedro García Ramírez
+2259c67ec597443a911cdae957627539	35.88884	-5.30707	5	Kokolay
+226c11777a6b4376af83983f627bc0c2	36.61329	-6.19233	12	Plataforma Logistica Amazon El Puerto
+229477b220784f3ca0a3a59a5a12604f	36.11026	-5.46778	9	Soulikatrans Espagne
+22a14c1b118744268b3bbf49559d9f1b	36.50691	-6.27715	5	MRW
+22aa872a5af346f7ac2de7e6dbfa16e3	37.56741	-6.75511	5	Cubas Valverde
+22f84decafd740deab9783d056898078	38.59160	-8.81150	5	Transmarintir Lda.
+22ff97a59783464c962e4f9b77213d9e	38.55287	-6.07430	6	Valverde José Francisco
+230f109489a34a13afea19baf1b7e0da	37.46488	-8.78306	5	Sudoberry
+23192f00a2924d0fa51e3c934e0d5ec7	37.38574	-5.72469	5	Cotrayse
+23228831712444b2b4736c1f4d824f81	36.13919	-5.35263	5	Image Graphics
+23396874558545ffa494938db36da214	37.38201	-5.91886	8	Alcantarillados Giralda | Empresa De Desatascos En Sevilla
+23606b2afefd459c948ab7760865bbf6	37.40731	-5.96088	6	Tbp Logística
+2373415f9ce54f09bde9cc80ae5d5b98	37.40261	-5.98318	12	Frutas El Pinar 2
+237e1eaf2d09454a94be3be0bedbe921	39.10327	-5.95766	6	Angel Parejo Moreno
+2390a2038391415986bcf148ca43f39b	36.50469	-6.27462	4	Elegades
+23ab1fac53054fb59b35a942792d5ac6	36.60731	-6.19893	12	Gadesdul (dulcesol)
+23ca375e829c44b694f4d033157542d9	39.05311	-5.21493	4	Agencia Distribuidora de gas butano y propano Repsol
+23cd9aeb8e59428c9d908291277601a8	37.36866	-5.94778	12	Centro Auxiliar Distribucion Farmaceutica Sa (cedifa)
+23fbf964958c4fb4adccb901a69a60a2	36.93522	-5.25654	9	Transportes María Alberca
+24207a4701da403f868c6ab22a9d2cad	37.22332	-6.88553	12	South Western Fruit
+245fa7133e5c41d394a7efe1353846b8	37.36352	-6.00102	4	Servisur Logística S A
+245fc67042a744c88f5652fcfa23a581	38.86442	-6.10585	6	Rabalutrans S.l.
+2470d2876faf4a79ae66fd15c39fa6e1	36.10207	-5.46565	6	Transportes Y Materiales Peal
+2470f7ff8926473eb7d94b4b3905cbaf	37.35854	-6.03431	6	Envíos Alex A República Dominicana
+24d051b34c2d4bbfbf4605072c9b1370	38.23961	-6.01953	6	Miguel Angel Sánchez Muños
+24dcb24824674c56a8c32c0d966032ea	37.46899	-5.35089	12	Instalaciones Cumbre Andalucía
+24fb014015e34c1b995c538052f235a4	36.19430	-5.92205	5	Manuel Relinque e Hijos
+250beb161a2f4e89b3b059e40abe1b82	37.40144	-6.13794	12	Agro Asesoramiento Medina
+253f579a6db94102b3b4e2cc34740306	36.27304	-5.96362	12	Disobi Vejer Slu
+2550aed1dc8143e7ac2370971eac2f12	37.38998	-5.99562	6	Crespo Castro Sierra S.l.
+25619166389e4b0d9404d5611954c349	37.24646	-6.30518	4	CHC Energía Delegación Multiservicios San José,
+2561d8843ed54306ad1fb388e40575a5	39.49114	-6.36372	4	IberCardio Soluciones
+2567d240846e4a8b83d9516cb8642a61	36.67951	-6.14927	5	Tenetres Transportes De Mercancías
+2584ea9a5ab249d39732dfd8d1dc3532	37.30950	-6.86400	12	Oximesa Huelva-nippon Gases
+259150241c7a4129a108e06939fbe539	38.91776	-9.04605	12	DHL Supply Chain
+25b7408dea5a40e4a9308ade4613e810	38.66710	-6.97816	5	Luso Iberica, S.L.
+25b8e95ed4da4dfaa6269b514500b2ab	37.35361	-5.86872	9	Astacio E Hijos
+25dc63a2fbe840a5aeb183cd55457e42	39.41937	-5.76286	12	Silo De Madroñera
+25dde368d19549cfb9a7c246dd71f1f0	36.50474	-6.26679	5	DSV
+25efe47dedc846c7b977cf3c4178d12b	36.12381	-5.44308	6	Lamaignere Algeciras
+268c6e939bde4016916288b2acd9f324	39.14482	-5.92156	6	Santiago Rayego González
+26a83e68bb4844f2b5466165a6a3a5dd	35.88361	-5.50147	5	ميناء طنجة المتوسط port tanger med
+26b705c4e0024ef6950e0c0617932e4a	37.40670	-6.03381	12	Servicio Municipal De Parques Y Jardines
+26c3a118e29441f2af9143144b58215a	36.73671	-6.43038	12	Bebidas Chipiona Cruzcampo
+26d8c438f2844587905033d0f20fa3d7	38.90408	-9.03959	5	Serviço Taxi Ricardo Morais | Alverca
+26d8ca8cd7824d64b52fd8fee867903b	37.38911	-5.92368	6	Víctor Alejandro Gómez Martín
+26dd39ae5d17447ab3092974e0060d8c	39.16494	-5.88357	12	Heliodoro Sánchez Miajadas
+26df7f279d8d4b5582c0617b58bd7cc9	38.86001	-5.62335	6	José María Cozar Moruno
+271bc163a3604407b8682bd5d4417f57	37.36185	-5.75760	6	Emse Logistics
+27235cb93bd64acb969d547668fd28c0	36.17769	-5.43788	12	Navarro Montes Agro. Descargas. Mercancia.
+27293b28f5bb463090fce9d5ae68f411	38.89894	-9.28977	11	Estação De Mafra Gare
+27317af5c7f341a3af724bdf200969fd	36.63178	-6.36368	5	Minian
+276a49c8e1dc48fb9c6bb2a9cb549d23	37.42727	-5.97272	4	Max Movil F&f
+276ebe5c248f48bf9208bd28788cab4c	39.97609	-6.06654	12	AVIA
+27846008e6e14ca6ab2b0b0943eaa14d	37.14235	-6.82148	12	Las Coloraitas De Mazagon. S.l.
+27d560ba84cd4ab09f62d3549aa4c9e4	35.76366	-5.83237	5	Transpages
+27f259d3074740e48098b80115ce5e51	39.99703	-6.11723	9	Iván Y Juan José Servicios De Logistica S.l
+27f5725c03de40eab015b378d6cb5910	37.36940	-6.02718	6	Rafael Ramos González
+280566e26565482abc6abe8a04aa863e	36.68809	-6.12565	6	Transportes Alfonso Ramírez
+282fcf4f40144908b1d2877fd354ecd9	37.38486	-6.55699	12	Maderas Y Tableros La Palma S.l.
+283de051a3564e8bb81d2fcaa58db0ec	36.86055	-5.17680	6	Luis García Ramos
+2850544babee421cb2b8ee8950ae5f47	37.78121	-5.38666	3	Juan Sosa Gutierrez
+2873681156d94524bdbc0c1868513884	37.31151	-6.84335	12	Edar San Juan Del Puerto
+28903e14b6474e2a9005d315b3445723	37.65483	-5.71412	12	Granja Sisallar 3
+28cd7d6f23a1475ab7c023de68977d6a	38.74051	-6.39055	5	Norioil
+292e22cb31ef448d8906d3a24cc78c46	37.06900	-5.90905	6	Cristóbal Navas Cuenca
+2955a72ae3004f92a1769fc0c9225d63	35.89272	-5.33279	4	Fire Soain Protección Contra Incendios/mava Fire
+2967a4ad4414456eb09a3752ed125f2b	37.41201	-5.97942	9	Grúas Y Transportes Armellones
+2976121fe3674df7884b71296321cdc8	37.37052	-5.90008	5	Intersaavedra S.l.
+2994f02ca7cd42e8922cbd2c874a4392	37.38906	-6.54681	5	Hermanos Dominguez Casado
+29d012480cd3433d8c24b9188672df7e	38.74449	-9.20815	5	FORPITRANS
+2a310e9b622e41bbbdcecb84821ab74b	37.27072	-5.91098	8	Desalcan
+2ac8423c3e604ca394e9961946b9aff3	39.92141	-6.30421	6	Transportes Pablo Iglesias Fernández
+2ae26955ee2f4665a25d822fdc6033dd	37.24680	-5.11104	4	El Gringo Growshop Osuna
+2ae48bfb8880495e92da850a9086954b	37.70209	-5.25450	5	Caro Cano E Hijos
+2af9c9e60064458e88371d5216086cc4	39.81892	-5.34962	12	Corral De Papa
+2b7fdd3d66dd4272803ab4e918e0009d	37.28500	-6.05219	4	Vodafone
+2b9f7f900f33460fbc0a19fa2d85ac9c	37.38790	-5.92239	9	Luis Iglesias Vilarchao
+2ba12d5fea454acabfcc24a0502afa9a	37.57891	-5.97133	9	Airmac
+2ba541742521491a84ded15d45ff3c6e	38.60553	-9.06973	12	KUBOO Self-Storage | Seixal
+2c1aee9b59734d668b61962ebe5f5c79	39.80079	-8.10114	3	Caleiras Sertã
+2c49a0b9db0e4d81ac06e50008f87b28	39.91955	-5.18430	6	Hermanos Sobrino Moreno S. L.
+2c538da311b844cc8fc25d4bb0e0bbd1	38.54794	-6.23890	6	Pedro García Exojo
+2c847d67d8044d808d25daee4ee0d50d	37.42766	-5.97222	4	Nono Distribution Brands
+2c8cad5b4f2c447599da5868eace5a2d	35.74574	-5.80865	5	Dynamic Logistic
+2ca67faa253c42dd8e127272e1caefd8	36.12708	-5.35210	5	DHL Express Gibraltar
+2cc4cf17b3a74bf6986749d583124553	39.45228	-6.38136	4	Montajes Eléctricos Exposito
+2cca858b60ba4852b72a0a53c76dbb02	38.52002	-6.44797	12	Calle Los Llanos
+2d03a55535ed4ede83bb768b699facbe	37.65250	-5.52766	5	Sociedad Anonima de Transportes Andaluces
+2d21f90819ee47eeb91923fc3d5f1471	37.27839	-6.83915	5	Transportes Cartes E Hijos
+2d2f63a4b14441e08ad5793d8e7e0940	37.35220	-5.82279	6	Trastango S L
+2d3217fd127d4f2ba90b2558b48f37b4	37.51729	-5.97844	6	Manuel Zambrano Requena
+2d3688499b1d4625994d862802539771	37.37502	-5.89492	5	Justfresh Logistics Sl - Transporte Y Almacenamiento Frigorífico
+2d5515463e2e42e0888f5762c498beb6	38.84956	-6.96680	5	Luso Iberica, S.l.
+2d94ce73bdf84833abf358ebcd447926	37.25470	-6.95033	5	Dhl Express Iberia
+2dc0d9512b784b1b83aea617747b83ac	37.42736	-6.03945	9	Masr Logistica Iberia, S.l.
+2dd67d9ee32d439d88886ca5472a72d5	36.18606	-5.48877	12	Cbd Dospa
+2df21a5ab18f4329ae98df4daf3d7c3b	36.19473	-5.91786	5	Transportes Generales Comes
+2e199a3be19542e48c25ab298498d271	36.11333	-5.82538	8	E.d.a.r "atlanterra"
+2e1aac48c7b04ac993735456af2197bb	39.09179	-5.46279	6	Fernando Hidalgo Donoso
+2e1c8d551e4d44ce8b61734f009f4808	37.40157	-6.47846	12	Distribuciones Antonio Fernández
+2e5bcd6701bc49d4b2e7a76fa824dcd6	37.36278	-5.97603	11	Transit Stop at Sevilla-Virgen Del Rocio
+2e823e303d854ffcbca47f6825585d26	36.67951	-5.44859	6	Pérez Romero M
+2ea6f811ea8845d3afdf01a9ab380820	37.37957	-5.74658	9	Transmarpa
+2ecb78cfc2f946a0bfd73d11e69245a1	38.37426	-7.16722	6	Manuel Infantes López
+2ed1fcbcf2734e92b65d3382caeeb227	36.31417	-6.10396	12	Almacén Mirlo
+2ed403994f224d32aa8edafeeeca599d	39.02905	-8.97240	5	Camionagem Maria Clara
+2edf7dd695994a69a31d87c49b01eda4	38.75993	-9.23140	5	Amisca Global serviços e transportes Unipessoal Ltda.
+2ef26d8b52c440778a3b983300720c68	37.40188	-5.70961	9	Transportes Manuel Huertas Jiménez
+2ef8316d93b849f9b9f9fd29befbdf72	37.36312	-6.00348	12	Almacén Regional Occidental Sas
+2f00482760e5418ca64b56ccaea3cedc	38.92131	-6.38429	12	Plataforma Dia
+2f02dd611e204b46877cdad57387a113	38.96349	-5.94894	4	Distribuidor Comercial de Gasóleos Repsol
+2f1e76e7e8944ea7b40cfcacc6df125c	38.16417	-6.63235	4	Gas butano y propano Repsol
+2f212731b0c84f939ce61b8cafa623d4	37.54099	-5.21772	12	Cerramientos Y Particiones Del Sur S.r
+2f261e4bee8d4052bbc24cdf32b3ea57	37.21752	-7.39561	6	Juan Carrasco Miñana
+2f3e97e5bee94b769217f25bd699b0dd	36.71481	-6.08785	6	Transpanal
+2f4afc1b7a274f1d9b174e8514ce1ce7	39.33716	-5.48732	6	Josefa Muñoz Blázquez
+2f879ddfe1ad40bba8258387352ee17a	37.33139	-5.82665	5	Autoelectro Diagnosis
+2f9d4f10e08841ce8a40569e1a5d0efb	37.35185	-6.13934	12	Pibo Palets
+2fbaff3c65c3412e950092b602650f7c	37.40086	-5.71565	12	Makro Pinturas Y Colores (central)
+300845004b584cbb8d96d6b32b4bcc33	36.42438	-5.14831	6	Contenedores Cubas Y Gruas. Perez Estepona.
+30344b6743d7436e8a01e79f7302bb47	38.79695	-9.15915	5	Multi F Car
+308eebcbbfe04f708f85b37178a7328e	36.46954	-6.18891	6	Miguel Toledo Martínez
+309a91f173864ac1b6a54f24060e461c	37.49057	-5.93916	9	Amuedo Cerrada Manuel
+30c30e6f1abc45219bf0fa1d9e51b037	37.37637	-5.91682	6	Transporte Directo Terrestre
+30eddba1ebc74d35aa8c3cbc35e73555	39.85028	-5.45844	12	Leña Encina Y Forrajes Redondo
+312bf80dd5ec4ee1a7c6bff172f65cf2	38.68358	-7.10062	9	Tuexsa
+318fc505872e450e9a8be66ff88f3687	37.37444	-5.89643	12	Gardenland, S. L.
+3194f9c1caa042b2b7bde342d0f2217f	36.93612	-5.26595	6	Transporte En General Hnos Frutos Zambrano S.l
+31a21de53e1a46329a576bbe7147e1c1	37.37591	-5.87425	4	Gonvasur Negocio De Distribución S.l.
+31ab66959c224558adff0159458f3ec8	37.97106	-6.31785	6	Ventura Escobar Sl
+31adbf0262b54ecfac35477e9e845e01	36.52659	-6.28954	6	Depot Contenedores Transportes Intermodales Andaluces
+31b236c84e9147bab97bb1a1e64be75b	36.75834	-6.03240	9	Transoram
+31bc623d85ad4b83be42821a24334b8e	36.14114	-5.35186	5	Eastgate Freight
+31d5b45f3a204df49eb0a599670604a7	38.50331	-5.15062	6	Flores Ángeles
+31d88527e28c473484716e45f3a38372	37.35790	-6.05170	4	Kubident Importaciones Dentales
+32228f1ae56942d2818b8ff7ebe26bf5	37.90902	-6.22978	12	Alcaraz Industria Automoción
+3236c6c526f84888a472f7d38e5cc11a	39.25471	-6.03160	12	Vaquerizas 777
+325487af352c4edba022531c580b4d7e	39.58160	-8.50599	5	Transportes Vasconcelos
+32619abc185445f0bcaf3becdd715c30	38.87873	-6.96209	4	Punto de recarga eléctrica Repsol
+32764f4d28a64602bad6c477c8f198a5	36.52358	-6.21247	5	Aeroserv Puerto Real S L
+329a3194f7094e8f9a1de7fa7f56bfa3	37.35332	-6.06229	4	Eventia Professional
+32d070d117504d389058177942d9a2f9	36.81758	-5.74584	6	Cristóbal José Ramírez Herráiz
+32dfd255a7504e0ba505790cda00f187	36.91516	-5.55190	4	Distribuidor Comercial de Gasóleos Repsol
+32e8fecdb7e84c78be30cb0e422fdd97	37.37534	-5.99659	6	Alberto Ovelar Fernández
+332bd5ddea584471905097a573f856a4	37.34990	-5.99625	6	Rhenus Air & Ocean
+33379acfda484522942c7708baba94b5	36.27688	-6.08826	4	Gas butano y propano Repsol
+334eda237cee443e8d6808089ae88065	37.15614	-8.61430	5	Rolibérica, Lda.
+336661060a9e4f0799bcee88e0850dae	38.60594	-9.06972	5	Artur & Guerreiro - Higiene, Limpeza e Bem-Estar
+3385c15db7a44459a169cbc60cef70ae	37.38834	-5.95297	12	Dulces Valero S.l.
+3387fdfef6b2481ba1507f765c0927b2	38.97379	-5.79919	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+33c633dea5fd4131a44e3c9a3e096cc8	37.31141	-5.97734	5	Gar & Cia
+33d705f192b9433fbc78f3ee2e699ffe	38.85734	-9.07749	5	Cardebel
+33dc9215d107493d8a7c6310d129caaa	37.25058	-7.20685	12	Circular Packaging Sl
+33f0676939fc48248b8bdfa40d25bada	36.13127	-5.44684	6	I.l. Maroc S.l.
+33fda32fcd924e83a3690239a843aa38	36.61687	-6.20952	12	GM Cash
+340f82e5244f456193e176d68859b79e	38.44956	-9.11924	5	2660Express
+34144e70819d4300ac02aa884ae022c8	37.32053	-6.68417	6	José Vega Domínguez
+34540cc93a19468fb60e70e7effcffe8	37.35802	-6.05434	5	Tradipaq Express Courier
+345dbac61c734bc480b6b2bd6511504b	39.89377	-5.53362	6	Francisco Orozco Sanz
+3470877706274c41999d28d8801f2bdb	37.83833	-5.76428	6	José Antonio López Cataño
+3472a285fe4540cbba6327650cb8f9c4	38.89814	-6.98877	4	Distribuidor Comercial de Gasóleos Repsol
+3473806de4334af8a29f46f7537c7119	37.42144	-6.03092	5	Transporte Moyano
+348496fe7b5b4fa9b47028bb96c00d91	38.87580	-6.96869	9	Transp Frigoríficos Castaño Hnos
+34e4523bab85482aa039916c3497b07c	38.76020	-9.15781	11	Estacao Campo Grande
+34f75404603242d8a22f64150e46c76b	36.86120	-5.61592	12	Almacén 21
+3507d12ee54c4b26a718b09d41f1205b	37.34497	-5.84569	6	GRUPO REALF
+3530f956d1164c9db491028e48c510e2	37.74645	-8.29261	11	Apeadeiro de Panóias
+3550460b51e84d569a197315af010926	38.73607	-9.12839	5	Armazéns Zé
+3567056c96674ff2941883942af37f07	37.52559	-5.25130	6	Manuel Alvarez Castilla
+35753d0e790445ee95fe280dca28fbbb	39.41123	-7.24548	4	AQUANEX - Valencia de Alcántara
+359df76a25eb467a92cc64b676a52e5b	37.38273	-5.99457	4	Cabezadas Para Caballos
+35cadc33da5045688fd122b35e0b5abd	39.48559	-6.41278	9	Transportes Zancada Sl
+35d95a7b53564fa1b84a6c36c391e5bc	36.11161	-5.47350	4	Distribuidora De Vinos Y Bebidas Excelentes S.r.l.
+35f1ad631a6147dfab9d0f6542e5c5f9	38.67851	-6.39646	12	Azúcares Del Suroeste S.l.
+361a31edbd8d42dbaa1a4d7bf0c441d9	38.92835	-6.69129	6	Copitraex
+362846bd803441f5a5b10537dddfc828	37.37120	-5.94341	6	Transfale
+362ad866f53041c686335de7e9d86589	37.13585	-6.16613	6	Manuel Santos Merchán
+364f65a6665843449fac9e2c2503f5c3	38.74580	-9.13582	11	Roma-Areeiro
+3651ecec29c3444f94a1bfd1650a63f1	37.73277	-5.08362	12	Ecoaloe Guadalquivir S.c.
+365bf199b6354e52b303c5a99a9fe6b1	37.12476	-5.44757	4	Juan José Blanco
+366af69e34f54187968fbf3f2ddaa7e6	37.38119	-5.73287	4	Galp
+36930401708140a2b0f2b9ac5c9aba38	37.42464	-5.92803	12	Hermanos González Arrebola
+36bb095ef389411588de156d215771fd	37.28404	-5.92158	9	Iterway Logistic S.l.
+36fb275dc0504297931199ff5cf3abc5	39.88826	-5.53698	6	Eugenio Díaz Santos
+37ac3f64e36a45d3ab4cf12a159f4e1b	37.33587	-5.84179	6	Agustin Alarcon Hornillo Sl
+37b6eb2dd0bf492f9d0a76059da2ac8e	38.66576	-9.17962	11	Fertagus - O Comboio da Ponte
+37c6761a3d694efa90d7de1d11d022f0	36.16856	-5.34124	12	Almacen J.ansio
+37ca09e5dcdc4a32ab4aa47fadcd2c42	37.37232	-5.99762	6	Novodelta Transitario S A
+37ca46f6afc7428caaa52860aacf4273	37.30950	-6.86400	12	Tsb Huelva
+37f97f51453a4a39825c74324ef0a438	37.81241	-5.01778	12	Vivero Todolivo
+37fe15f060984cf2af884fa8be0b07c6	38.99579	-5.72337	6	Manuel Martín Martínez
+380dec1c2c724bf5b4d804ad6741d666	36.50984	-6.27349	12	Muype Mantenimientos Sl
+3834d402f91145218d76aaea9fbd0dda	37.39774	-6.03122	6	José Antonio Ceballos Garduño
+3843077b9b0247c0ac6184e66b291dcb	37.38933	-6.00043	4	Distribuidor Comercial de Gasóleos Repsol
+38543c203d53492985eee4b2c82f8ec6	37.38249	-5.73701	6	Hermanos Marques Sl
+385c04727436498c9cf864e4c4fb4011	37.66025	-5.53274	6	Manuel Fernández López
+385c72a70a8d4df7b807583fed91c73a	37.37180	-5.74978	6	Transporte J C Ponce
+386f342d75764b6f86006ef3f0b507f0	37.35567	-6.14399	9	Grutransur & Asociados, S.l. Oficinas
+387b2f47fabf447b944b6478feb8a861	37.26646	-6.06281	6	Transhor S En C P A
+38c170d8d1a949178c2a69051eeddd94	38.61639	-6.50798	6	Translleralva
+38c9c1495bf84c618cac5b9437842ec1	38.79813	-9.16003	5	Euro Brasil Transportes
+38eae08fa31a4acabee2ed4fab63ea93	38.72285	-9.15186	5	+ Carga, Lda
+38f4a3c63ce3407f82945e1f70b561ca	38.75609	-9.30405	5	Ocean Mail Logistica - Lisboa
+3901280147354cbf96a2449061fa8a8f	37.36642	-5.88769	6	Century Logistica
+3915c29f7b354e9bb8ed9476c046dd90	37.37526	-6.00947	6	Vaijes Andalucía Transportes Logísticas S L
+393a91459637468eaf5ee4e7d915f560	36.67490	-6.12410	11	Ferrocarril Vallesequillo
+39462ec7b654419595074203991f394c	37.37917	-5.92313	5	Sgel Sevilla
+396470253e1c40f6bffc2fb52dd51c41	37.56794	-5.43180	6	Lorasanch Transportes Sl
+3977521b9ae6447495f2a7cee32b7779	39.45169	-6.36453	12	Negocios Varios
+39b3a186c37b4117958e3bcf58110116	37.38179	-6.83424	6	Manuel Romero Gómez
+39e9a385b2cf4d0faef41e4b9253ca74	38.70451	-9.22858	11	Estação Do Fratel
+39f13f4886744e498483deb319f21cd7	36.42771	-5.14548	12	Comerco Cash & Carry
+3a0e919acc0f4a1c8af05633181a627e	39.77118	-8.93062	5	SPF Soares Pinto
+3a2c50c76ae14a5f8f1df186ac6df777	37.36702	-5.97411	4	Suelco Écija
+3a2f93f485ad4fc69be6117e5f0e5428	37.26454	-5.92185	4	Empresa principal - Sistema y soluciones tecnologicas de maquinaria slu
+3a36fbf5ab8944fa91b3d20ed96e45c8	38.57716	-9.00028	5	DSV
+3a790eed4919446fb1ffc5cdfae1ba51	37.35779	-5.87519	12	Makro
+3a7f65a19f3e4faabde9c18dc7dfd03e	39.36229	-7.13558	6	Transportes Cándido Merino
+3ad251ef2fdf4920a2b1e813eff3a029	37.38035	-5.93753	6	Cecotrans Sevilla
+3adc3b0b50ef4ceabe7a69b6e411b324	36.60004	-6.24813	6	Logipro Sl
+3afbef74c1ed431da5c033e7c8ba15e5	37.18563	-6.50459	4	Distribuidor Comercial de Gasóleos Repsol
+3b359341674e4f5d9431bfbcb1ad5f58	39.45191	-6.38782	6	Astex Sistemas De Seguridad, S.l.
+3b4b15faddc5417689ad0ad5f94ae2b4	37.38535	-6.20580	6	Manuel Donaire Morales
+3b5a7e17ca7441cea40b0543b6ffcf2a	36.40527	-6.12944	6	Transportes Chiclana Sociedad Cooperativa Andaluza
+3b7cbbe8d7954168b8ced6e3b661cd97	38.89224	-6.98660	12	Madercentro
+3b92cd0e483d4cb9bf36b53036509db7	37.16839	-5.93925	12	Palets Devoluciones
+3baeecadf6554770939ad650adb257a2	37.19953	-5.79317	12	AVIA
+3bba26a8e2dd49c49e8167e871655c8c	37.38320	-5.92600	9	Transporsur Exprés, S.l.
+3bd3100a378747a1b062ce31390f0cb3	37.33709	-5.84567	6	José Manuel Ordóñez Alonso
+3c079566f9b0493c960279a72702dcf8	36.62937	-6.19806	6	Garrucho Gallardo, J.
+3c0f382c0c1644d6bdfe0f1452a8fca9	38.79203	-6.37653	6	Martín Blázquez Trinidad
+3c14b7e754584d23a51fc0365fc759e9	39.27616	-7.42963	3	Bricomarché Portalegre
+3c615512b62e4bfb9ad745a168bf2ad0	38.71522	-9.32944	5	BNT - Bombas e Novas Tecnologias
+3c64c35a450e4dac9ba1045e5333c361	36.12947	-5.44582	5	Agencia Paublete
+3c7b86ba6cbd402d9f0f7495d30ee018	39.24465	-5.87262	4	Gas Butano Y Propano Repsol
+3c99fa8606df4c6c95a12851fc72e273	37.18998	-5.76603	5	Transportes Willie-trans
+3cc56c551cf94159988aadebd6c11398	37.36625	-5.96062	8	Recuperaciones Barbero E Hijos
+3cc9d20174954f39976f9e76c1de58ef	37.37380	-6.03653	12	Surluz - Almacén De Material Eléctrico
+3cddf37de2bf4058980dd8fdcf0b03c7	38.70228	-9.24890	5	Cruising Trading
+3cfa54329e004bc4b3db1c118818b2e1	38.67865	-6.41856	9	Transitos Suroeste Sl
+3d436936cfbe47f395f094d05c84885e	39.47820	-6.39016	4	Distribuidor Comercial de Gasóleos Repsol
+3d4587cc316d4b2ea31040e7c4ec95e6	38.88317	-6.86129	6	Logistica Extremadura
+3d5330c8da5e4bcc9e8ca3eff5d5af35	38.69037	-7.08667	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+3d69474f9c544e9fb67bb501b6f09640	37.13760	-8.53720	5	Transportes Paulo Silva
+3d899f2bcbbc40b3ab540ce6025b377a	36.11159	-5.47170	6	Sjl Tour Express
+3dcc5ce951844808900b970f627145f5	38.80093	-9.12418	5	Transportes Centrais do Freixinho, lda.
+3de80653c71c45869309b779a060c441	38.98901	-8.95933	5	Rangel | Castanheira do Ribatejo (PLLN)
+3e103bda688d44218861169a4d85f785	37.41020	-5.94979	5	Asc Smart Logistics
+3e5564de69984c60a9d4a2e21f35aeab	37.25658	-6.93421	5	Dantis Transport
+3ef956058b414aaaa11f57c6353ca0d2	38.68083	-7.10626	6	Transportes Jaramillo Rodríguez S.a.l.
+3f1a77a67f8640389406c4dea5db6b58	37.28132	-7.23702	12	Frutas Eusebio
+3f22523dc2b3421db7c1da1df8ce0fed	37.52980	-5.12083	4	Ignifugados Borja
+3f2eb7eff4484f0199d8f1b4532559ed	38.56440	-6.35200	11	Villafranca de los Barros
+3f4b9f695e65429bb8f108a94c4f808e	39.23568	-6.29036	6	Polo Pareja
+3f55b07fa96f456d8d72924a2107594a	39.91295	-5.53007	4	Agencia Distribuidora de gas butano y propano Repsol
+3f5950a3237b46619be34af19c8b9487	39.50336	-6.36812	12	Mecatena
+3f64ec730d774149a913212a5eaa767f	37.19385	-6.97319	12	Airezzip S L
+3f7054506c154de697a39c2c1a449643	37.38742	-6.33709	4	P Y D - Productos De Regalos
+3f79c4f5f5eb423a9b97908a1df2bdcf	36.36694	-5.22672	4	Hidralia
+3f81c7c04a954ba88824dee39b2e8721	38.65059	-6.48528	6	Noriega Grupo Logístico
+3f9002cc5cbd4cca9ac7a9b6b1f3d02b	38.91854	-6.33933	5	Unipost
+3fcaecb6b118494fba3e873dff9eaaa6	39.10417	-6.68544	4	Distribuidor Comercial de Gasóleos Repsol
+3fe19eaa54d24da3b26cb5c0454ea292	37.48598	-5.93648	6	Antonio Mateo Castaño
+3fe9de834d9e4dd1a4da6b72d57f96f6	37.48294	-5.95104	12	Fabrilamp
+3ff16c3781fe4932af6137e199a73735	37.23300	-6.51180	12	AVIA
+4007ffdac35d4471a52b146494fdb6d4	37.26102	-6.93200	4	Fichet Huelva
+40310121a6e64bfbb1e8b5b114a48a2e	38.86825	-9.10669	5	Frigoservice
+403b13fed27c4bca8b3268687099326e	37.34013	-5.85200	6	Gocer Trans S.l.
+403c25317aa847bb818494492789c825	37.38926	-5.97133	6	José González Fernández
+40586e37a6264e2f9913e79ef6159c54	38.87174	-6.97992	4	Canal Extremadura
+405aa9ff67cb480abb9c9b9e56c72d8a	37.36600	-6.33165	5	Autocares Pérez Salinas
+40744cb31cab4a17bbe1e98097d2737b	36.85411	-6.03945	12	Fitesa - Fitosanitarios Y Técnica Sa
+40aca923c3f44f4a8127f1db3816ecc5	36.74068	-6.43483	5	Transportes Y Grúas Narciso Jurado.
+40b07edaf04d4a89aa1e16228faed37e	37.36505	-5.88217	6	Trans Chame
+40cea6e9d2b04716b3043c60ff885ec2	37.39222	-5.99473	5	Ants Delivering
+40d14516d7b6497697af19074ad446dc	36.91508	-5.16433	6	Transportes Petrolíferos Y De Gasóleos Del Centro S L
+40dc1931485a46bfb9200d03d2346337	38.72255	-9.14696	5	Blue Logistics Transportes
+40f2a27e4cb64c4294d129b3f9017379	37.52903	-5.24036	5	Grupo Logistico Surpostal
+40fef708c53a4bbe921219fc845701f2	37.93747	-5.75907	6	Transportes Edu Conejo
+410ee7fb607d48b497d468c485e8e058	38.56456	-6.34832	6	Tomás Carrasco Merín
+411e5064a83c4717b0df4a79db2ecb91	36.67829	-6.14563	9	Agencia De Transportes Rubio-sofia Fuente Urrutia
+411e8715acc145b5b96337aed0f6bd14	39.17858	-6.22693	6	Luciano Sánchez Morales
+4148151cf30d4d7aa0140876a59878a0	38.42045	-6.41137	6	Suministro De Recursos Mineros 09 S L
+41aabd17a72440458b92c1bd4f7dd049	39.05721	-8.89394	5	Staples - Armazém
+41f21c91af7748959ae25c0fc6277842	38.26304	-5.68168	6	Transportes Chicote
+422042adfde14b13964114f1ac9a242e	35.88631	-5.30799	5	Weuta
+42491cc9143b4dd68086455fe8bfff8e	36.53438	-6.17909	12	Depósitos De Agua De Cerro De Ceuta
+42b80b700c63460f9d634fa6a8eb3265	37.75499	-5.13106	6	Tcs Transporte Y Logística "crenes Sánchez"
+42c248e375b74d539dd1ed962982ee03	37.02678	-7.93218	5	Open China
+42c8351200e34ac5bb4ea28ba01a6554	35.77617	-5.80966	5	Africa Morocco Link
+42d358f7cf2549b4b1627de910bb0e3d	37.38671	-5.92032	12	Fumigar Plagas Sevilla
+42eeda536f1941e4a0004ce128aea34b	39.41001	-7.24535	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+42f7f23e0e51466186b3397d1176f714	38.77009	-9.29363	11	Linha de Sintra
+432c565868964ffca42d5e59c97c31f9	37.31343	-6.10346	5	Gescomex Comercio Internacional
+434e65b4522a4f41aa0512885862bbbc	36.75198	-5.15845	12	Comerco Cash & Carry
+43b3ed6e5a7847d8bc49528a90ba59c9	38.91743	-6.34526	5	Solis Tour
+43f631fc6248448591941452d9bc9fa7	37.37445	-6.97244	9	Ttes José Sánchez E Hijos Gibraleon Sl
+43f77c15157c413ea9221de4b4480154	36.12713	-5.44570	4	Butano Levante
+43fb7a04114f4c0383b30c9a81d0d85c	37.38074	-5.90523	9	Transportes Rafael Hoyos Alvarez E Hijos Sl
+4408d60482a047dead97324d7d407d78	37.36756	-5.88207	6	RSG PACK
+44202444f8a744eab19cba974a22dfe4	38.67142	-6.97658	6	Transportes José Miguel Y Juan Manuel
+44310b90c6034e0b95087829693fedca	38.78135	-9.19617	5	Decoluso Lisboa
+4442a871a3864e6c8bdbb19c03d8e90e	39.67731	-8.48164	3	Demobetão - Demolição de Betão
+444ffbdb10004bd39eca52056430757f	37.39928	-5.70931	6	Cristalbus Sl
+44532e6e3432483c9bb8490e3fc6fc8d	37.25837	-7.20086	12	Agricola Samaria Sl
+447ab852909a4544b43a5594d8e5bd1f	36.74609	-5.15927	9	Transportes Y Excavaciones "los Yanquis"
+447def1d8cf24939ba44df823e57e1f7	38.73327	-9.13220	11	Arroios
+4493fd0f77914305927bb4086e51f3b1	36.13919	-5.45188	6	Algetrans
+44a0106ccf8f4db6bca952c64f102c79	36.53308	-6.29414	5	Unipost
+44ca390eaf334d618fa44df1ff5a7c3a	38.21431	-5.82320	6	Hnos. Otero Calero
+44ca4c5a44734016abe30f268f7c60f0	37.48591	-5.94741	4	Soldigas Andalucia Sl
+44f482e7ca0f4c7aa90a345ab0d6c8c9	35.77606	-5.77452	5	Hyginord
+45090bdf610840fe80e13a5c3613d717	37.55502	-6.03668	12	Agrocomercial Ruta Del Agua
+4526fe65c0414f8f9b4e6b070262ad2c	36.18375	-5.34946	12	Lcg Cocinas S.l
+4531959455b04dfaa8b9fbc3dce6e942	37.46944	-5.34442	12	Lora Hermanos
+457b4c5c90534e9487d22e64636ec560	38.66952	-6.98086	5	Frmmaisicetrans
+45a8458230ca4d959d26a5bfa4a6c5e0	38.74062	-9.38986	5	Ship4you
+45b81030b6c040db99a7e0f3394e8ea3	38.55860	-6.34225	6	Juan Manuel Ramírez González
+45bc3b690b234d13b77254f5ddd16555	36.51327	-6.27566	6	Carmelo Rojas García
+45c5cbb7d4aa4c2792b65027721f4cc4	38.96109	-5.87389	4	Distribuidor Comercial de Gasóleos Repsol
+45d752cd54fc4eb9a0b12862ba10a863	37.32092	-6.05974	6	Tuequipaje
+45e31a80498b436abc35e6c1be1c5fe8	36.72338	-5.25034	12	Iberian Meat
+45f8f5822f3d44e6bdf3a3b86d81f32b	36.66679	-6.13327	6	Palmacargo
+46235668d2b14d558b086a470531d801	37.52972	-5.11995	4	Distribuciones Miguel Angel Rodriguez Romero S.l
+464aeb505eda4c3882ee23c1af72cdc2	37.54437	-5.08855	6	Ttes. Núñez Prada S.l.
+468070c045f64456b54a6e054c86dbb1	37.35453	-5.87546	6	Atanet Express
+468b7735c4454042adc2351230fd4032	37.52673	-5.11821	9	Transporte Logística
+469371f8f8524bf490467b50ede134d0	37.36647	-6.07901	12	Maximo Demaria
+46bdd9598f234c8ebb80badd418f3c2c	37.28447	-5.92702	4	Envases Para Alimentación
+46c661acc68a439e9e64f05801511ee4	38.82033	-6.21633	5	Ortega Moreno Juan
+46e209462d544b2683aee361fdadc9b2	38.94931	-5.86275	6	Transportes Juan Carlos Morato
+46f6c3515fbb4f1cad4c017c06437f1b	36.40062	-6.16894	4	Monreman Sl
+470ef1bea39a4c36997df8e462e8f420	38.97227	-5.80456	5	Transportes Francisco Gomez E Hijos
+4757a6f07f8c45d2b5f0f1472be8d94b	37.30950	-6.86400	6	Transloyma Huelva
+47af70b58e414ee685ef857ac441fadc	39.46790	-5.87551	6	Marcos Calle Martín
+47c502ea87eb4a7cbd5d91cad175399d	36.71045	-6.11549	4	Sonepar Jeréz | Avenida De La Ilustración
+47c739c52a8b41c8b0b9550a6d12ea97	37.48569	-5.90747	6	Boreal Logística Y Transportes.l.
+47cb7d41841648e781662ef754027681	39.41439	-7.23059	5	Grupo Palo
+47f8e6242bde44059e39f9dfa99fd537	36.70860	-6.12522	12	Jerez Ctp
+48061edbc37249db9c45d1fbfdfd18b1	37.27693	-6.06130	9	Logística Y Transportes Corcho
+4833443ac738495aa15dc09ea36588da	39.59178	-9.02182	5	TDV Group - Transportes do Valado
+48338ec41052460b8e05173f099b4cd7	39.49968	-8.67115	5	C Mata Export
+48463dba8441408bba75bf3377d8a616	37.67316	-5.98554	6	Francisco Benito Romero Romero
+484b560348b74cf584019989afdc0d3a	38.68060	-6.98218	12	Alteaca
+485459d13f914b4ba22ab9ef378d2ecf	36.86152	-5.61589	12	Local 22/23
+489cd82bf251452fafe7b71aaee44075	37.38387	-5.92561	6	Davinsur, S.l.
+48a320c4ad3342b9b5876a8f0e2ed82a	38.86668	-6.98414	5	Laso Abnormal Loads
+48c906f7b2274ff68ddefe932189586e	36.67731	-6.14536	4	Almacenes Eléctricos Del Sur (alesur)
+48e9ae48722f45c182f4a0ff8326137c	36.18364	-5.43153	12	Erfri
+490afc12ac534d51974a8e579e758991	37.30217	-6.29129	12	Aljóbar
+490e912265e8465aa6266e7af651a4dc	37.41787	-6.07283	6	El Misteri Logística Y Transporte
+4931624ecc5a4eada9dfd3210fef99a2	37.37475	-5.74024	6	José Antonio Pérez Román
+493c3da989a54ad29f16b9c7d9b8b64c	36.14215	-5.44024	5	APM Terminals Algeciras
+494cf0bf8dd846edbcbcd691806931ca	37.27329	-6.91279	5	Gruas Y Ttes. J Infante
+495d60eea1114df6bcbad408e6599ecb	38.13410	-6.87081	3	Hermanos Correa Domínguez
+496db71fb766490e98f69e109aa4f5d2	37.37917	-5.73685	6	Transcool Logistic S L
+497052d0c4034fd9a070da6bfb0a2b07	37.27621	-5.99923	12	Neumastock
+498fe6592f9243f58b390b2859970643	37.32893	-5.83806	5	Cubas alcala
+49a9f295704f4d5eb8059b1536eae537	36.47019	-6.16733	5	Dhl express - cadiz
+49aae638a23a4965b2d37fea04cd4e3a	39.42210	-9.16661	5	Transwhite
+49c51612656d42e69dd84f47ab75a21b	36.52430	-5.04654	12	Seur Cancelada
+4a2cd88369154622a1d10ec8d6f469a4	36.38293	-5.21441	4	Progolfspain
+4a3e1042dcc94aa0a53745aa1896d908	37.36185	-5.88514	4	Plataforma General De Suministros De Limpieza
+4a5175736094407aa6adb6e345759aa6	37.36809	-5.75170	6	Antonio Espinosa Pérez
+4a69edf25be04f76883a172365a52bea	37.37323	-6.00027	4	Centrosur, Sc
+4a6e0e7c93f040d6b738d62c26ea1e77	38.92308	-6.90358	12	Plataforma Covirán Mérida
+4a6fcf9a06cd43e9a1b6bbe737f1f598	38.72555	-9.24327	5	Topcabby
+4a78ab5541f549988ee6fd78b3f8eedc	38.56686	-6.34711	4	Disal Oeste, S.l.
+4aa7837836354946946214fee54b0da3	37.12143	-5.44967	12	Malufa Sevilla
+4b1f5ad1bb0c4aa991e82b6dfb83d2df	37.25265	-6.94502	11	Estación De Renfe De Huelva
+4b3713aab57549be971df932ff23bdbd	38.97844	-5.05129	3	Antonio Rodríguez Pizarroso
+4b6d40e03a534dd997fd1f6fc107f629	37.59176	-5.19927	12	Naves Ayuntamiento Cañada Rosal
+4b7fa1020d56463ca280ce0af5ea7c50	38.64571	-5.74104	9	Autocares Lucarbus
+4ba8be61ffe248f2829096cbe557ed9a	37.79809	-7.18515	9	Frío Escudero
+4bfde6580bc645bfb9e9589ba098f6de	36.71616	-6.08648	6	J.m.j. Sur S.l.
+4c092c34c61b4e72a73540dd06b99175	37.07685	-5.09851	6	Campos Del Saucejo S L
+4c9952b18325430ea00867cd4e8cded5	37.26495	-6.92314	9	Transporte De Vehículos Huelva
+4ceb4fb23a3846628e99165ed5f4723d	37.47354	-5.64792	12	Depósito De Agua El Almendral
+4d1877ecb3e443429d93fb560ad589ff	37.35077	-5.82916	5	TAB, Transporte Alfonso
+4d366087c8e94320aff166dff853c889	36.13919	-5.45188	5	Total Logistic Services
+4d4dd6473b4b4aab882c92ef308b69a1	39.74984	-7.92356	3	Materiais de Construção Estrela de Santo Amaro
+4d4f76e33d8d4dc4a5159aebb2a4d0d8	37.34936	-5.99501	1	Moldtrans
+4d50d8830a024f2e8b4af7c5a538739c	38.95338	-5.85541	6	Sánchez Banda
+4d8535c3a9034725b74191631d69e385	37.32271	-5.42276	6	José Vicente Sánchez Rodríguez
+4d8b00c1825d4b4d93f356abe9f94bc3	37.38994	-5.93708	5	Solocanarias
+4d8e9a7d9adc4bd5a28de7dbea9f2b9f	38.28438	-5.82494	6	José Antonio Torrejón
+4db8821052e245b28bac86ffbf224564	39.03283	-5.71419	12	Manofruex
+4dca2ec6e3074ba5a0087aa92de73474	38.98750	-5.79451	12	Unic Lloguer
+4dd81d36c2734a0f804e96665510c1fc	37.35731	-6.05597	4	Stc Asistencia Técnica S.l.
+4e0fe80e79fe46f5beb6469ca312c844	37.37736	-5.92160	6	Spylu Transportes
+4e65e104dca14e028472908b3f8fd524	36.46729	-5.07309	5	Kaz Home & Transport
+4e78107917794f7b907a8f1e3dade61a	37.50030	-7.27235	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+4ef5e30b41b94ab5ba9d2d275b51ac7e	36.67448	-6.11497	5	Torralva Grupo logístico
+4f4f3dbdc8624e9799b2447591632f10	37.40725	-5.95722	5	Transportes Boyaca
+4f541899d55c406b8801f2fb5617f852	38.89752	-6.99953	5	Ipal Logistica Sl
+4f669bf825844d1bb3eec548606cf020	36.12951	-5.44487	5	Boat Service
+4f81b76a168d4c21a584d781f5ad74ad	38.92447	-6.33178	5	Suministradores Colaboradores Y Tecnicos
+4fa2fb5f1b1e45ac95b721301df68ff7	38.92694	-9.22232	5	Vipfarma
+4fa40653362943f9bf636980557fe178	39.03228	-5.23841	12	Almacén Apícola
+4fc561ede8d44583822174b5a767b7c9	37.39344	-5.98799	5	Avanti Consultoría Logística
+4fee7ab3dc364af489838f8065dc8475	39.14471	-5.92020	12	Disalmi
+5001f1f78f484db2988f8078926b1fcc	35.75347	-5.81993	5	Pioneer Transport Cargo
+500eaec52bf54629b36f7c8aaf0e2211	37.35757	-5.87051	6	Francisco Mijes Gálvez
+506802a0c3bc4baf94441ccea207170c	39.48264	-6.57823	12	Angel Collado Castellón
+5082d668e8a0432fb10911d7c361a3e2	37.33290	-5.83063	6	Marcelo Martínez Márquez
+50a397b5d47a484489b7b4add88a8d49	38.72451	-6.54199	12	Hispalusa Mascotas S.l.
+50b8aaef2abb4eabb555cd7c280557d8	38.51556	-7.28563	3	Almacen Construccion
+50c539a13bc947939a4a51da4fddbdb7	37.20435	-7.32333	9	Cosario Huelva Isla Cristina Juan Diego
+510592962e47420d8fa750068fd7c542	36.10476	-5.44686	5	Yokofrio SL
+5108281ddd244cb0a372822cea3638ed	39.03866	-9.26414	5	Jovilau Transportes de Carga
+513d2105426b43d8b4c401b91426f6ca	37.29427	-5.92414	12	Paco Salas - Productos Congelados
+51415e29e84d402abe804948dd42daa0	39.50632	-6.36982	6	Geslog De La Osa S.l.
+517542effc584e59850d234e00a7c27c	37.27036	-6.83134	12	Marín Giménez Moguer
+51ca06a2939c46fc9b349aa8c2e2083d	39.46484	-6.37956	6	Isidro Rubio Rubio
+51cac6e08787422a9b1330af3e3fbba5	39.45634	-5.32525	4	Estación De Servicio Repsol Jose Calvo Lucia E Hijos,
+51d3d8f2da004688b5dc3c3f6892369a	37.54728	-6.05694	5	Lebasa
+51eea09a3b6b4def9be648bc138231e5	36.18644	-5.49816	6	Juan Caballero
+52bf28c2ff6a490db593cfb747e262f4	38.72372	-9.24330	5	Pedro Bastos Car Consulting
+52c325e5992f4d24a155c43e463a215b	38.87819	-6.45189	5	Pérez Rangel S.L.
+52d2dcbc74fc494792a2f882f6ea834c	37.18549	-6.50502	5	Lanjatrans
+52e5150823544899a62c5e6e0785dd39	36.71031	-6.11627	4	Zuyba ,s.l.
+531dd465747a4ab9a4b7080d3442ef9a	37.28419	-6.05149	6	Tuequipaje
+532f41b2756c4797860f6127c86710c0	37.28370	-6.82994	4	Modekons Prefabricados
+5334f78e0b8e420bbb530e1e6533263b	38.55205	-9.09881	5	Tortuga Veloz
+533f3b140a93492e96495229307f6c5a	37.95599	-8.84842	5	NACEX Sines
+5358abc3d6304590a563100b4ed08b23	37.92681	-6.76619	5	Los Gandullos de la Sierra
+53c4117ddbd94fce92a7cd437a35a817	38.09068	-6.27188	5	Transportes Frío Express
+53dcf1e8ca694f168c1389702add86b7	37.36965	-5.87771	12	Gilcar Woods, S.l.
+53e1fc04fc5246f08a6a5054ba00f86c	37.16278	-5.93901	4	Distribuciones Troya
+5418f6d1b7a24e83a1b1ab1b0fa8667a	37.21438	-7.40986	5	Josefa Rodriguez e Hijos
+5449870d0500417c8bc519d4493d2add	39.47086	-5.89688	12	E.d.a.r Trujillo
+545e46453d1b4c7eafe24d377be291f9	37.25875	-7.01663	6	Rudder Logistics
+5460bbaf1b3d4af9b6adc3f72fa05cf5	36.18124	-5.43681	12	Energy Vision Gorup Evg Electricidade Bv
+54758121352b43fa9ac65d9aff9bdeba	38.69708	-6.80260	4	Ibergasóleos S.l
+54969b5ef4704eefb4e7b9d7b552280d	38.48466	-6.18234	6	Prucks Reyes
+54a8288af72a4172b5fdafdcc6110527	38.97277	-5.80066	6	Basilio Díaz Coronado
+54fd5121e6064919aa6a5dd0fada1fa8	38.09341	-5.82172	6	Antonio Gálvez Cantero
+5508ee57ae074ebdac06cfa7212bfebc	37.38001	-5.88745	12	Lomesur
+5509349a720346a2a99bfce67e81d24f	37.36870	-5.88488	5	Ruiz Linares Grupo Logístico
+55224936e74a4f518e4b8725742c5b2a	39.82847	-7.48970	3	Antonio de Almeida e Filha
+5522cbdaf5324c39b0b62011f210b357	37.37565	-6.04897	6	José De La Rosa Ortega
+552634fa03394469a764d91c29b0db8a	36.68771	-6.12572	4	Narbona Y Valle S.l
+552925206bb145b89d782c6a6c654357	37.47475	-5.65070	6	Manuel Rosendo Barrios
+555549cfb31247579f1bca8ce0b5b5a2	38.56181	-6.35473	5	Savas mensajeria
+55777fb248784514afebb091a858310c	36.47495	-6.17465	12	GM Cash
+5577b691ea9941a28913927026705eb5	38.62033	-9.12531	5	NC Cargas
+55a0c30d8f2f4a4fa49403d9f415c39f	36.11415	-5.43934	5	Agencia Maritima Condeminas Cadiz
+55bc22212595425a8e54a0bd4a9eb4b8	36.49886	-6.27283	5	Tiratrans 2000
+55cd730bd117405f9215909d5e242313	38.91937	-6.94002	6	Copttraba S.coop.
+55d72b6f71c54c24a3830bd1b3d620af	37.40817	-5.94656	6	Cisternas Tresur, S.l.
+55e7f4e037c74015943aabf9bcfe5bc8	38.92227	-6.75607	12	Local En Calle Ancha
+55f900de75064cb18e30ae32582f1496	37.80803	-5.10360	6	O.t. Transgalan, S.l.
+56186a4c1aaa431cbe16e719e0f95fc8	37.70594	-5.10552	12	Climafrio Bolance
+564706fad49a4f5cab545a9d96d604ca	37.39569	-6.46698	4	Distribuidor Comercial de Gasóleos Repsol
+568da76623d343a9916ba1a1363b61b3	36.74646	-6.33766	12	Hermanos Infante
+56c56b57427d4d019adbc3e40c1632ac	37.45269	-5.97474	12	Polígono Industrial Majaravique
+56de8de0fd2740b89ad6b22775a211d2	36.15896	-5.46761	4	D'quatro Distribuciones
+56e07ce7fad64d53b94bfb593b6f3e1e	37.38996	-6.00156	5	AR Mensajería y Recadería
+571c445ca54e4680ab93437000ff9af8	36.49364	-6.26743	4	Distribuidor de Gasóleos Repsol Directo
+5756d21bdeaf41a98ab2acd0d93e8f59	38.87635	-6.98387	6	Luis Pilo Pilo
+5768e7f70418467b86dc2010e3ceac1d	38.70412	-9.17640	5	Sede Grupo Auchan
+57aeea42fd23451b9376d79cec74a333	38.69761	-9.29216	5	Transport company Lagrange Group
+57b937174b8c43d6a2d48c4bb6c465e7	37.37858	-5.95675	9	Onuisla Trucks S.l.
+57c0ffcd9d32496e9d3461b7194112ca	37.30950	-6.86400	12	Amazon Oqa6
+58260a6f91ea4f0d949a00ab68c3e30b	37.31970	-6.68290	5	Transvega e Hijos
+585cc28dc3b84e02a68a013486f4cd46	37.35727	-6.03397	6	Manuel Reina Torres
+585e647cb44b4be2ad1dc011eb367f4d	39.10464	-5.47026	6	Transportes Antonio Carlos Asensio
+586a0f45a713486eb080e915dc03a217	36.51000	-6.27638	6	Juan Antonio Suárez Villar
+586a2287c99742d3b0afef5a2940ebe0	39.72993	-8.76165	5	M-Brites Transportes Lda
+588f57d03c5a4731bc47c16e95ff93ed	38.72185	-5.22115	6	Llego Manolo
+58dc35a813604535b65b9693b04eb51f	38.71191	-9.24841	5	Multispeed
+58f57e09351242dfbc9798588676fab5	36.85537	-5.32394	8	Arenado & Servicios
+5922146c36484d2ebc951b455a50b78a	38.61922	-6.79523	12	𝘑𝘢𝘮𝘰𝘯𝘦𝘴 𝘑𝘰𝘴𝘦𝘭𝘦 𝘦 𝘏𝘪𝘫𝘰𝘴
+593cda88d6ac457fbc7fc32f9a74e23e	38.88056	-6.96147	9	Transportes Murillo
+59469d035fbd484481024f269b57be79	39.36854	-7.12575	5	Delfín Trucks
+59a6069fc2704e7dae96911c7e6f58b3	37.47484	-6.00461	5	Autocares Paulino
+59db872612de44dbb15119c38b1496ed	38.50287	-5.15121	6	Antonia Campos Jarilla
+59de91308e964f51a98b692d9a32536c	37.39467	-5.95252	6	Transportes Sur Cazorla
+59f00c84dc9a4b388cae0de09b4c5206	38.59302	-9.04731	5	Acrilcoina
+5a118e0c187c4faca87b926a243702ae	38.86116	-5.61661	6	Transportes Jacinto Fernández
+5a326cca0f5042f58bb8d65506f69c2e	39.73501	-8.76742	12	Pinto & Cruz - Tubagens e Sistemas
+5a559a69471a4eda9219cbce7e9bd2fb	37.53274	-5.07921	6	Transportes Zafra
+5a82c41ca37c4fcabae2dd687a5eed40	36.68565	-6.07348	6	Algedos S L U
+5a974a9657c24dddb2f224b931a88cb7	36.33708	-5.31252	12	Cnt Trans Logistic S.l.
+5ae55cfd838643388c8a9da291f1b225	36.49643	-6.27151	4	Opercadiz S.l.
+5af3e8e6435b4a8e9ff6a77cbce0515c	38.86623	-6.97640	4	Aceitunas Pepe
+5af8903ed715441283b537c47a759a6b	36.53051	-6.29372	12	Nimo Sl
+5b103aa649f241fb9a4cfe2373f4a038	37.12832	-5.47949	9	Gil García De Moron, Sl.
+5b460eaba33c4d18b4c249f048e17670	37.89581	-6.50534	6	Trans Candela S.l.
+5b6e382481aa4852b8f7fa95c76ffdb4	38.73432	-5.54123	6	Transportes Gallego López
+5b8c337232eb4f2f9aac2367442380de	37.38835	-5.91093	12	Santiponce
+5b8d9627c308433c804edc272b101aa5	37.44415	-7.09893	4	Inversiones Onubenses
+5bc8bd718c914b26918d8aa8a2c4de82	38.97548	-5.80550	6	Antonio González Pino
+5bd94c4e16d94c958e75ccfeea5509c4	37.45049	-5.97786	12	Plantas Fotovoltaico
+5c09692833ee4fc7a400278fd7a9c10b	37.38970	-6.19894	5	Transportes MAHT
+5c2cf5d765c54a21bcf74d94e982d938	39.49724	-6.36807	6	Néstor Mogollón Cerna
+5c4be5a3ca6c4880b4ba7f982f078d29	37.37060	-5.93079	6	Juan De Dios Barberó Gallardo
+5c9d74f00b4b433ea372e5785e66278d	39.84125	-6.34465	5	Levacargo Grimaldi
+5cd71cf599a940069bf38eb4ab24da68	39.55723	-6.41772	6	José Pedro Talavero S L
+5cf851a9d4c4433bb6bfc91dcaefeaaa	38.72813	-5.54726	6	Juan José Rodríguez Blanco
+5d682172d8f947eba045eea2e0e2f0f7	38.70761	-9.24243	5	Trans Movers International
+5dad19116cf949c8a15786f3f9b56739	37.94520	-6.95542	6	Juan Antonio González Delgado
+5dfaebefc5724d3fafea31cba0d1785c	37.28092	-5.99761	12	Factor 5 Alimentación Seca
+5e1a39c83efd488e8b22ca58adb05664	36.77023	-6.34838	6	Manuel Montilla Aragón
+5e1d5d89a22d498a99ebac8db4c39c0f	38.72754	-9.14176	5	Azinor
+5e252bd6937e4ac8b9db95153c731b06	38.89271	-6.99576	5	Serlogic, S.l. - Transporte Y Logística - Badajoz
+5e300c5dd75d458682d3472713e23cb1	37.48599	-5.93820	6	José Mallado Ramírez
+5e45c4638eaf46c9a929d00787a3cfd9	37.24706	-7.20453	12	Centro Comercial El Portil
+5e67d9bb1f554f35bd8fea0bd24dd8af	38.72445	-9.13318	5	Misterios Divertidos Lda
+5e70f49355d7487882a703bf2b98cb32	38.88017	-6.96792	6	Pedro Taborda Muñoz
+5e76d8d196de414e866e77feae45980f	37.27809	-5.99487	12	Cayco, S. A
+5ebf7de0c1e34e1ea791abbf199dfc3a	37.30950	-6.86400	9	Murciana Transportes Huelva
+5ecf09d974ff4a8881bc31be9f2e0dcd	38.84185	-9.36842	5	Impressive World
+5f2c13e876b74cc59439781871865a91	36.52974	-6.29265	5	Trasmediterranea
+5fbfea025f7045649006a814a95daa59	36.42428	-6.13988	4	Antenas Inseol
+5fc4eadb2ff54d85bd82a48fa18880b1	37.30950	-6.86400	5	Logística Ramoneda Rda
+5fd3fef306e346e0b1d887fb68e8d353	37.65743	-5.53275	6	José Zurita Cabrera
+6021bb5f8f824bbcba115ff77c6d0238	37.26828	-6.54794	6	Autógena Castellón S.l.
+602c814e190a4d77b6fb17cfeb33f16d	38.88636	-6.98512	6	Hilario Pardo García
+6086733606064ff398a3bba72aff0059	38.69965	-6.80552	4	Distribuidor Comercial de Gasóleos Repsol
+609c94688e81406ba762a7fd45ee8645	38.71590	-9.44291	11	Rolar o Tempo, Lda.
+60feb57284c14476804d59cb30deee83	36.11413	-5.46902	6	Perezoca S.l.
+61001d01fb4a45b59cc5ff71e16e2b6c	38.76034	-9.18885	5	EM Living
+611171888e094787a8aba9a11d32e55e	36.27867	-6.08559	6	Manuel Calderón Rodríguez
+61381f9c9a9c4b839d56e2c8d52c1c21	36.18833	-5.92483	6	María Rosario Suárez Varó
+613ea78a9d7d4bfbbed468ef9a161ba6	37.28918	-7.15042	5	Báscula Cartaya
+61b3376a2a3549bfbe72bc894fe7aeb2	36.15646	-5.35061	5	Nacex
+61dc666575654d7baf2cf10d0ba63e28	37.39396	-5.94052	6	Transportes Especiales Chicón S.l. (herchisa)
+6205fb7ad8404b899be527d4047fbc8d	37.36552	-6.15868	5	Autocares Hermanos Gutierrez
+620f14e6ef5046049ae694a1afe38680	38.87858	-6.97029	5	Logistica Badajoz
+62397cee58664f72bb2c58a0da9d7bfa	37.37573	-6.04496	4	Indelec Integral De Instalaciones S L
+624ab21858ae4439bc27b8f8b28704bd	37.37329	-5.75265	6	José Carrión Ríos
+62603359679c4fd9b93252ef3db13733	36.49624	-6.27141	5	Trasmediterranea
+626ee6810c474ed19af66e60b31f78e5	38.44908	-6.36654	9	Nanetrans
+62c9dba9fb1d4d7e978386894f246a34	38.72269	-9.24623	5	OralCleanPlus
+62ee56e61ad2494e843f99f9ec5077ad	38.36165	-6.78608	5	Casaex
+632011c6d39a48299c69033d46cdc2ee	39.48825	-6.42253	12	Logista Cáceres
+63287d681e4149dda750708ff7947d71	36.67645	-5.44437	12	Curtidos Modesto Ramos
+6330ba7573b5412db374f39cb7beb443	36.19597	-5.41550	12	Transportes Paublete
+6330eff0bf2e4438876d8821fe0d5468	38.68382	-6.39811	6	Transportes Iaridas Parra De Almendralejo S L
+6353cb9bf61446ce984393e2b7a94b33	37.37165	-5.95679	5	Cubas Quino S.l
+63a250a648314c67901915fbcab38016	38.90007	-6.54116	9	Logística Tot Target Sl
+63cd8ea38aeb4d33a6f9eea61d7ca277	38.97111	-5.78560	4	Gasocex - Suministro De Gasoleo A Domicilio En La Provincia De Badajoz
+63d54a29ac3a47018a6e6505953297d5	39.45395	-5.88037	5	Extremeña De Mensajeria Urgente
+64042b51238c4ddcbd082b9cd9635e38	37.16253	-5.91710	6	José Hidalgo Barea
+6433515e264a4d7cbcf92bf67be1a770	36.59697	-6.23128	4	Gas Butano Y Propano Repsol
+64484540d0614b0aacea6152fdbfd605	37.36385	-6.54492	5	TransRoman
+646c77ab59bd4671949d913745a9e896	38.92486	-6.37498	9	Cat Merida
+64775550ae1a4a4dad2916660947ede9	36.61329	-6.19233	5	Bespoke Delivery Logistics
+64bcd9749ae94f75a08577cd18785071	38.82358	-6.95388	6	Transportes Y Mudanzas Martín-mudanzas En Badajoz.
+64c8632223f546c7885a610e59eaf3bc	38.67826	-9.16723	5	Mek Marine
+64d6ae57607442389914e1c76b18a3eb	37.28074	-7.23419	12	Agrocultivos Del Sur S.l.
+64f08555abf54e81a008b243ab8f99aa	38.97035	-5.79985	9	Transportes Morcillo S L
+6505bd5fbc9e4ab9a7f1d0ce666320d6	36.66599	-6.13101	8	Desguace Puente Del Duque
+652d7286a73a4c84ba8db577152dbc10	38.72305	-9.34013	5	Empresa de Transportes Galamas lda.
+6532a61a3649416a8aed6be7f8cd2ca9	36.14009	-5.35446	5	Trident Freight Services Ltd
+653eed531ec3490796383454df0a80f5	37.34292	-5.84428	5	Autocares Gómez Racero S.L.
+6555699dce1e4a2596fdd64553efea97	37.37047	-5.94055	6	Diego Villar Delgado
+6576a93af6004f47a315d86ae90712ed	38.92209	-6.36783	6	A M Gallego 2012 Sl
+658c502569b24ea18e3eef587748435f	37.27207	-6.91168	12	Polígono Las Menajas
+65cc72df480449c2a1b733991c611ca9	36.12666	-5.44489	6	Duaport Algeciras Sl
+65d3677408474fe091d54714b4e3eda4	38.87051	-6.97129	5	Halcourier
+65d5a1ce4719485eb3b56001f74e26bd	39.10484	-8.83924	5	Politejo
+65f4721b003d4035978bd1108dd38617	37.37380	-5.94143	6	Juan Manuel Esquivel Moreno
+6622132f29e54ca099b7187338c2d98d	38.78330	-9.20000	5	Seamodal Cargo, LDA
+662dfe4df84744c492a3625d10a44e18	37.46022	-5.79065	12	Disayt S.l Sevilla
+664cda6a219d4501be264f1f22a405a8	38.76906	-9.12844	11	Metro Aeroporto
+666702fef27149d4bf1c438b0052942e	37.29205	-5.91101	8	Granallado Y Pintura Industrial
+668877372ed749809eea02a49fb81ff8	37.41875	-5.97130	9	Transportes Jimenez Lobaton S.l.
+668f419826de48d4ad92da6d2b18510e	37.15969	-5.92306	6	Iñigo Pérez García
+67101ea02e4540a6ad12ee8aea8ebddd	37.40598	-5.93143	5	Transitos Fergue
+6732b18ac5354dc5a1c7782e34115ed2	38.95462	-5.87663	9	Voltraex Operadora De Transportes
+67400df971fc440bb7fd3a80e6c5de99	36.67626	-6.02198	6	Transportes Rocío Y Anabel S L
+67452b22084c4032aea6e05b338b0e55	36.61617	-6.27612	5	Transportes Andrés Ortega
+679e1e4a790f40ee9ade597a2e9a5f38	37.01811	-5.14899	9	Materiales Y Transportes Espinosa
+67c451dfb7c943ab81cf3fbf85dabf0b	36.61068	-6.20991	5	Carame Logistics S.l.
+67dcd3b07d8d47c882867465812c0707	38.79211	-6.37565	5	Transporte Manuel Moreno e Hijos
+67e087f8c130442580b42a633adb1598	38.72200	-5.54427	5	Paqueteando Serena
+67f2c44c223447b399a61ec86775e7c3	36.12724	-5.35349	5	Medgate Logistics Ltd
+68085d4aa4574ac6895e7cdb2810440f	38.89067	-6.99224	12	Comerco Cash & Carry
+68719eab0b89462a8875c873664002ad	37.26914	-5.93674	9	Olocen
+687e4752636a492b83dcfa616d9e6b61	37.46283	-6.05562	5	Hatysa Operador De Transporte
+68860ee9bbb84d60a63d7bf6a2b84160	37.35504	-6.14129	4	Gas butano y propano Repsol
+68b35381dde84c968e45bcecc8809f0d	38.90255	-6.61993	5	Transportes Llanos
+692c207cbc434d0ab4d52cee5e51b4b7	35.88736	-5.31497	5	On Logistics
+694930d7db684baeb404b1c1f76c88e4	38.78558	-6.24892	4	AQUANEX - Alange
+6974e09f524b4ceab9791fb93d704754	37.34886	-6.06094	6	Villar Logistic S L
+697ca57e03004b1c8607599325ede8f1	37.26840	-7.02604	4	Grupo Unifood Alimentaria S.l.
+69c7e1a6c75e4381a6aa39e8604c8845	36.97909	-5.94596	6	Transportes Cabecense Hermanos Soria S.l
+69c94304d7374d519be5ddbf5122c1a7	38.12197	-6.53119	5	Bellido Almeida E Hijos
+69cfb6283b134458a95ca055a088f23f	38.90839	-6.33867	6	José Jiménez Sáez
+69dbd57eee094eab927a38763552d48b	37.39271	-6.19478	9	Transportes Y Grúas Hermanos Rioja
+6a201348086b4d1abf3a1925b9376aac	38.42974	-6.41543	6	Antonio Calvo Báez
+6a21a3bd58c24c0cbdffede034039874	37.12322	-8.29171	12	makro Albufeira
+6a45152c3fe04f2fa2f8801c18a94378	38.87724	-6.97206	6	Logistica Del Forcallo
+6a58138c676f422ca4ccc5bde02afbf4	36.28862	-5.41699	6	Fernández Rodríguez R
+6ab11d6a797141eeb2c5f78528d4c063	37.27837	-5.99099	9	Ttes Iberian Sl
+6ab1e61c3dbc411a8041ca1cd5773406	37.28611	-5.99635	12	Buffer - Dhl - Heineken
+6ab55d12d0944f189f81b442868b0860	37.48547	-5.94206	9	Friomarquez S.l
+6af137b5d8e7418cb02072d31786e94d	39.04854	-8.73202	5	Domingos & Ventura LDA
+6afe91cb05334043aac03e565b218d87	39.65632	-8.57310	5	Nacex OurÉM
+6b000fb4727d4dfab5645a22c69ab9af	36.42456	-6.14541	6	Diego Torres Díaz
+6b15712fb21e4b26b968e112bc932d23	37.48759	-5.93256	12	Cash Jurado, Almacén De Descarga
+6b4075ff1f7542a6885fbadc0ba97f32	37.35716	-6.14765	4	Proyectos E Instalaciones Rosmar
+6b462dcffc574378abdaebb10835d1d5	39.05529	-9.01034	5	The Lisbon London Line
+6b4f9d8a30824ca5a82bab707e6502aa	38.92142	-6.37578	5	Redur
+6b9524db275042cb8b532da8b52cf20b	36.71160	-6.11804	6	Roveluk S.l.
+6bceaf25bcae47448e9259c87035181c	37.38408	-5.92137	4	Ganavicola S L
+6bdf53b164354410812b6b0da84c8da0	38.64978	-5.65342	6	Paredes Y Galán Sl
+6c2315f72d144a82badea032836f193c	37.43254	-6.05259	5	Paniagua Transporte y Logística
+6c2523ce6373486884ad28ee2a64f2c5	36.69726	-6.09830	6	José María Soto Ramírez
+6c47a69e21c6493395de54bb5b99441f	38.86284	-9.07909	5	Transportes Rodoviários Alves Barroco
+6c736fa937d24d3987dbaa723d4b91a3	38.67865	-6.41856	5	Petrobarros
+6c8843d8c3744391b6f6bc123cb5e53a	37.53777	-5.07735	6	Transportes Hijos De Manuel Blázquez Rojas
+6c95754fadfd49cba3ce380d72217df0	37.26738	-7.02506	6	Marcelino Sanabria Briones Slu
+6cba4114585a4727b83f7f0071574075	37.61795	-5.66273	5	Palets Cervelo
+6cc2434025224a17a8389c132118a48d	36.18607	-5.49006	6	Pedro Fermín Sánchez Tocón
+6cc4beda7a224887a4381edbe49fa9be	37.35014	-5.83893	12	Espartales 3
+6ce68d57b804497194b15384f72825d9	37.35332	-6.06229	4	Hookahland Shisha
+6cee9b4f13534e368432bbfdeb66840f	37.15885	-5.72137	3	Mcc Control De Plagas
+6cef8508058e46c1833bb7d849807e12	39.45803	-6.38249	6	Gregorio Salas Cestero
+6d1e3e936def40188b6565df844b9567	36.93420	-5.26183	9	Transportes Hnos. Gómez Gallardo
+6d261283180d4b4cb9656ddb3c61d80c	36.42971	-6.14748	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+6d7fb3202d644823a1f8048ec156d592	38.89263	-6.99524	6	Bosch Menor S.l.
+6d834d5516594bd2a1f7ca50517ce1cd	36.12924	-5.44568	6	Frigo Cargo Europe S.l.
+6d8ea2ea14764183ac04352076f54742	37.39781	-5.98994	12	Moises Muñoz E Hijos Sl Centro Logístico
+6d8ff8d65d5c4214b4fbbc98e856d10f	37.33631	-6.03201	6	Ordóñez Verdugo S L
+6da246829d424313ad2969a1b06c6292	37.38201	-5.91886	6	Ryale Operador Logístico, S.l.
+6de1eb33143e46509bf1b08131ab95a0	39.22514	-6.15062	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+6df3fe526fdd41f9b170413d4d32f727	39.13516	-5.93272	5	Transportes Miajadas
+6e00211c7ebc4d9aa2557e4c7193c966	37.57293	-6.75465	12	Almacenes Del Valle De Fuente
+6e168681b9e64c1ba14abca0cb1cf208	37.30908	-6.86890	9	Transportes Eufrasio
+6e19df9e715841a1b281b08fec88380b	38.78153	-9.15653	5	Geocargo - Transitários Lda.
+6e1e85f8ac2843b8a5e52c8ff40d0021	38.79070	-9.21856	5	Mudanças_Internacionais_Beleza
+6e21da48b97e411bbfaaf4ec1b2de508	39.97798	-6.04660	6	Dionisio Villanueva Martín
+6e31f08c56884267a42191f1b2eba882	38.87852	-7.15058	3	SIGMEC - comércio de consumíveis industriais, Lda
+6e4084c6fbfc49e6bb340bf52cd3d843	38.49598	-5.14225	4	Higiene Lloyca, S.l.
+6e5926c2e1264bf889c4feacf52806f3	38.71516	-9.14167	11	Estacao Metro Restauradores
+6e6ddc753ba34c93afe57a5945946aa5	37.27955	-5.93196	6	Rubio Ruiz F
+6e73492d94b94ddfa4c069afa6ab1475	37.28458	-6.05412	5	Travir Isla Transitos
+6e8074417b6b40c19a5ec34e7e5d967f	36.58106	-6.21631	12	Fres Lote
+6e9be6d296c743469d20ac8ebdf981db	37.25930	-6.95544	4	Aguas de Huelva, S. A.
+6eae4397d881463c84d95b901dafb4f6	37.48949	-5.98243	6	Juan Francisco Machuca García
+6ebdad61ff06401db8e473684ab6c758	39.65507	-8.57899	5	Alfredo de Sousa Simões Lda
+6eca76058e374fc3aa7d670189dbfc3e	36.86601	-6.17304	5	Grúas Manuel Silva S.l
+6edec0e0bcea42bfa1ab2e824a0701d0	39.48799	-6.42343	5	Majetrans S.l.
+6ee3b699349046159df5f498bbecb0c9	38.67896	-7.10085	6	José Silva E Hijos
+6ef6733943da467e97fe7ea1e319f584	37.46683	-5.64820	6	Francisco Rodríguez Blanco
+6f012933c33a4896b81726a2b2530fd9	36.75963	-6.03106	9	Transportes Y Excavaciones El Choza S.l.
+6f1d0ce7c9564a249e43e5ee622a9319	39.06836	-8.86698	11	Estação CP Azambuja
+6f21b992c6f54e2c98a94576cd60fa11	37.56336	-6.75149	5	Mrw Valverde Del Camino
+6f2558def2994f22bb861f5881a7e526	37.39977	-5.71135	12	Avicola La Favorita ( Huevos Causo)
+6f3ff0ef7a45499e875b3b3c2d7827e4	36.15779	-5.34867	5	Ant Logística
+6f44a8859a0b400091e5aadd0d098eba	37.37324	-6.00103	4	Certifica Energia Sevilla (Certificado Energetico, Boletin Electrico, Proyectos Electricos)
+6f6d003ef33e4b1bbe4c12017e68229d	36.68379	-6.13305	5	Halcourier
+6fae960322ec4d29b5df13db8bf1c508	39.03486	-8.95338	5	Logifreight
+6ff8eb4b85a3413c88ef6b9516dc3351	38.92219	-6.33431	6	Transportes Combinados Europeos S L
+700f99bdcea14afbbb7d3cdfc7d54fcb	38.56343	-6.35652	5	Transgrúas Villafranca
+701a55fc25ee42c995128ca7b604a52e	39.22485	-7.01082	6	Ttes. J. Canchales J.
+702ade3729224fdaa64e7e4bcf48bb0c	36.66282	-6.13297	4	Ice Cleaning S.l.
+70691678d38d4807adc287fd39849ce2	36.53103	-6.19460	9	Loomis Spain S. A.
+70728f9a65144b1eb6f8c4c9af94a123	37.35332	-6.06229	4	Dermohigiene
+70745df4898a499993b36b02e0de9cb5	37.06334	-5.80643	12	Ladrytroy, Sl
+7075b90d929b49a8957cb53e8d372144	36.15953	-5.46596	5	Total Logistic Services
+7090b17a1efe4708b6d641c2772e5ae4	37.37444	-5.89300	12	Alberopack Red Ibérica S.l.
+70a021c5a91d4b86bb32dafa6bf9d283	38.87857	-6.77474	9	Manuel Pain Donaire
+70ac2201bd8e458285b0844cc7e83843	36.62521	-6.35654	6	Roe Trans S.l.
+70b199e01f16442f96fef90145fecda9	37.27954	-5.99845	5	Salvesen Carrefur
+70cc607c52f0469db009efb152a76687	37.98295	-7.91830	5	Ticjma
+712584e6cf074280895a93a05e636aa5	37.82296	-5.24762	12	Miguel Montero
+7155260a13e44b2189df8004ecec0550	36.41747	-6.14589	5	Transportes Y Gruas Benjamin Cadiz
+7169f9132ec944e8ad5b42fbb9836342	37.41190	-5.95157	5	Jlc Logística Y Transportes
+718c3cbc8a6b47ac8cd7fe319ac0b3a6	37.60740	-5.82308	4	Sumromain
+7196c3cb2a354fca92ada7b89089f010	36.62363	-6.36633	4	Servicio de Gas Repsol
+7198c18a781e4c4189397f058ff2a5f9	37.36803	-5.90144	12	D.b.g.(metaltris 2018)
+71aadec859cd488fba460a1219cb88ec	37.46859	-5.65713	5	Greenpal Palets
+71cb0380688d43d0be30bdafbeb1b855	37.38598	-5.91227	6	José Antonio Espinar González
+72254429796b43e3928b012da8923579	37.06070	-7.97368	11	Apeadeiro de Diogal
+72326d5889df4afd90db61372572e005	38.68819	-9.31169	5	Wavebar Portugal
+7261c271ec304bf886410934bb4cdad2	37.65129	-5.08380	12	Almacén De Trigo
+727ae37575134d9f9b385ac380ab9bb4	38.61630	-6.82234	6	Francisco Delgado Pérez
+72940e6f620a493d9137484039c3b3a3	37.23565	-5.10733	4	Productos Cáceres
+72c3ab7e0a744172baab6621715365f2	35.88258	-5.33032	5	Grúas y Transportes Hércules
+72d5d3b701454cc5af2b15f16c6e81af	38.72372	-5.54470	6	Nemesio Ruiz Romero
+7300f7f81e0a4ca4a810e8b3016e7516	35.88813	-5.31229	4	Chapela Ceuta Española Distribución, S.l
+730879c2bac44ec19c8bdefe269b1cf4	37.25764	-6.95477	5	Terminal Maritima de Huelva
+7308d71bc99949959978b2c71240542a	38.72077	-9.33063	5	Cepsa Gás Operiber
+734f38a8f2a9415485ca3d4d58a562c9	37.29750	-5.99438	12	Vgp Park Sevilla
+735e64599efb4e6499ac985c8519aee2	37.37276	-5.96773	4	Imarlia Distribución
+73859a6100a64027a8ecc14718a62161	36.69329	-6.09385	12	Jose Romero Soto
+738c3cb442234d35a308c82e2ed87b5d	35.77402	-5.80192	5	Société Fret Service Rood
+73b9633d55294e868d0b5849d7745252	36.72125	-6.08459	6	Emilio Pozo González
+73c1d8a78b5042cdb674fc238027788c	37.29054	-6.89661	5	Bandas Huelva
+7441e815df5a4d5da7984aecc16c0346	37.25804	-6.82337	12	Adhesivos Orcajada. Huelva
+744a9937260f40239beefd3267828042	38.89253	-6.38503	5	Transportes Kele
+74519417f7de4b56b5c8be9ffa63cc70	37.22332	-6.88553	12	Campo Arandanos
+7466e8067ff640049f9a35868aabe965	37.26708	-5.94038	12	Mazinger Z (leñas Palomares)
+7469e68ad17a4c6790041268023a5cd1	36.93600	-5.25872	5	Transporte En General Hnos Frutos Zambrano
+7474f312b06644898584385448e9e58c	36.15869	-5.46476	5	Iberia Cranes & Containers
+74a6d1db95b4442c81fda2ecfe782767	39.46839	-6.36983	6	Joaquín Gómez Gómez
+74d85e04bf154e15b17c3af38f28cfa3	38.86831	-6.97178	6	Juan Luis Morera García
+74ddcafadf124d8d8d3da62de6bf3396	36.17777	-5.43959	6	Transportes Sánchez S.l.
+74e6dd97c04343239105b5336e90790b	39.97285	-6.37485	6	Florencio Sánchez Robleda
+7575510dd2f34bcbb3dfbecc0968b88c	37.37733	-5.89634	6	Molartrans
+7589825868ff44efa7a6fb83d338b3b2	37.29603	-5.91107	12	Aluminios Nazarenos
+75a8bd2e86d647178f98a06713ae0728	36.60909	-6.21657	12	Pj Lann Puerto De Santa Maria
+7600ed7dfbe943b189244bc643b857aa	37.36547	-6.67934	6	García Carmen
+763b9d1db749474e9d73b7b41fd1cc14	38.81847	-6.21770	12	Hnos. Torres
+766c8db0b4d14c05927e29230525a70c	37.71034	-5.09675	5	Transportes Coloniales del Sur, SCA
+7677ee0e181a49d0b0d04d7e6944a69b	36.53178	-6.30247	6	Juan Lucero Bancalero
+768db70903eb4752838138699603bc49	38.68856	-7.10104	6	Transportes Jaramillo Rodríguez
+7697e255b70c484d90b75f08acb07628	37.30920	-6.87047	4	Estrella Huelva Services S A
+76e9b39f4e0247e887ffa0cb802222ab	38.97548	-5.79043	6	Luis Calderón Rayego
+76f789d2031244f590846c15959922bd	37.28812	-6.06840	5	Logicar RENT
+777b5e735e49440684afff961c531f95	38.74146	-9.14673	11	Estação Metro Campo Pequeno
+77f32d8a3ec44f49967f6dd43ec23b20	37.28022	-5.99428	5	Tramas European Logistics
+78acff846f2a409e93d0aca0f4c6db9d	38.92120	-6.38168	9	Enviàlia Mérida
+78cf2fc178404ef1972e25ffa9853442	39.97572	-6.06762	6	Transfrigomoyano S.l
+78d93bee0fc540d1b7b5cfcac8b90036	38.71134	-9.29709	5	The Walt Disney Company Portugal
+78ebe1affc1948b69a2a56a9b8ea6860	37.45506	-5.76522	6	Transportes Cumplido Y Solís Asociados S L
+78ee4bb88b4e458f9349344844d6a81e	39.80837	-5.14982	12	Molino Pablo Jimenez
+7921cc3e6673405998cd62702dcd84e6	37.28179	-6.00012	12	Contrego
+7927861f8dff48e4b6182f8194731403	36.72199	-6.09379	6	Caro Bautista Y Sánchez S. L.
+792ee34ad20b4c22930e7834c6b2a86a	38.89697	-6.33134	12	Finca La Torera
+7961ff9ea72840e79c3652765da575ee	38.96281	-5.95002	12	Egidillo
+797f35b0af9740149043b94c5d3917f3	39.21719	-6.99907	4	Machaco Catering
+79aa4d61a0e4401b9b46e191c8daac51	38.24717	-6.30595	4	Gas butano y propano Repsol
+79b5eb686ba14e3f88d97a064b339ca8	35.71687	-5.90766	5	SJL
+79bd1b8735074f49b1aceccbd6348bc3	39.97717	-6.04407	6	Juan José Fernández Sánchez
+79d0ef2d81b74138ac4747f86415e954	37.48911	-5.93958	5	Hita Galvez S.l.l.
+79dae7640ab4420aa91e3eef5bdc0ee7	37.30714	-6.60038	12	Emusa Fruit
+79e085f2e9454a8780077a88acfe8b6a	37.40312	-5.97953	6	Antonio Jesús Carballido Guerra
+79e8559506204ee9839ae132f52c88b7	39.04107	-5.87607	6	Juan Morató Rosado
+79ee6cc6b90c4f2a846b9e0d407087e7	36.67069	-6.12469	6	Transportes Suguero S L
+79f1f87e5cbd4da793f57b7fa412215c	37.53341	-5.07843	5	MRW
+79f4c3915c4e4e8c81ea081dd1fe6a31	36.72746	-6.09042	6	Torralva Grupo Logistico
+79ff45740aa9402b92bcee5983d19e49	36.70701	-6.12351	12	Infiniton World Electronic, S.l. - Jérez - Almacén Ajrz
+7a160f9c730c4da8b4462a9803a18e16	38.58864	-9.02446	8	Rauzol
+7a3ecf9f0a57493abef8d5b4af32e765	35.75784	-5.84719	5	inter BENFEL
+7a60e178ffe24bab9d1b5054eb6f9a43	38.85476	-6.94345	5	O.T. Mopa Badajoz
+7a69e733901c44518a0d960355c60933	37.27467	-6.83666	5	Transportes J.Conde
+7a81853017c04de8a907c2eb934dfd20	39.48570	-6.36645	6	José María Romero Romero
+7ab5bb9e851f4e43b5087a1ab3b98ee4	39.00157	-5.54015	4	Distribuciones Costa Dulce
+7ada131306c848febe46cd86c04eb300	38.87176	-6.97701	5	Gruas Cabrera
+7adf8bb49ee14384911dd43f31f90bcb	38.80418	-7.45589	3	Abelho & Amante
+7b08233d1b16495a8dd925cec4aac26b	38.61162	-9.12606	5	Rodasfalto Mudanças
+7b37de66046445aba5e58745ab6a23fe	37.35127	-6.68027	5	VEGA Grupo Logístico
+7b81efb0e71647149cfcc8c1802815c1	37.37705	-5.91694	8	Talleres Navarro
+7b8e4956e22b434d82b501980efdc066	37.38945	-6.00221	6	Trancesur, S.l.
+7babe46344af4df88fb2b92db1de1566	36.61489	-6.19788	4	Crown Iberia 4wd, S.l.
+7bb6a97077c04fb5b049aa40c7dc1cbb	39.44276	-8.73656	5	Jorge paixão transportes Unipessoal. Lda
+7bee9673facb4e7fb84c82040e4b4c69	35.88477	-5.50065	5	APM Terminals Tangier
+7bf1b90cbbce4f6cbee1b94479231837	37.28924	-6.94358	9	Transporte Grúas J. Domínguez E Hijos
+7bf47c59c78f45dcb36e2ecc2f1930a3	37.30009	-6.30712	12	Campres Produtores
+7c18b53373dd4b83b6bcc23ca491b4a4	38.71277	-6.82116	4	Distribucion Gasoleos De Badajoz
+7c7cfc271a54442d9323a9adac0d0c6c	38.89271	-6.70204	6	Francisco Franco Campin
+7cfdb47bb0cf45ec951454038505b3f1	37.38726	-6.55114	4	ELECTRICIDAD GIL MORENO - Punto de Servicio Endesa
+7d1bfe20621a4087ae8dc2eaeec6e4b4	37.32356	-6.02954	4	Lufilsur
+7d3f07271e874b34a382774bc4802878	36.40955	-6.15950	4	Fixune S.l.
+7dc6c1597bb84c3283c7f4e858bab402	37.39049	-6.08296	6	Francisco Javier Fernández Mejías
+7ddd05815213461085602fab1ffc0e0b	39.91558	-8.39843	5	Transtomas
+7dec638ab82e4e76b4417ff8116f03b2	38.05566	-7.98605	5	TransBeja
+7e162f3721e94ca58046840ffe404637	39.35921	-7.13781	6	Antonio Gómez Rubio
+7e61d35ec2e04ad0ae666269f060f385	37.26390	-6.92169	4	Abora Solar (fabricante Paneles Solares Híbridos)
+7e6527a9c4fa4d4ab1fe12f567a607f0	36.66934	-6.14775	4	Combustibles Y Distribuciones Maloca
+7e691ec7770146df926fdcfe709b5c7d	38.97552	-5.79740	5	Gasoluex S L
+7e75bdeca3ea4f3794dad9735e0f8843	35.74995	-5.80326	5	إصلاح وتركيب السخانات
+7e8be48ce674468788b19037e58acce6	38.92155	-6.38446	6	Extremadura Exprés
+7e9cb602ce8c4ba181d138109d987bb6	37.38823	-6.00300	6	Hormian S.c.a
+7ea61e1fff734f60a2e245122238d9bd	38.98287	-5.79706	5	Azual
+7eb1ec133b014a9884aae74e96f9b84f	37.24849	-7.19778	5	Blanco Travel Loghuelva S.L
+7ebf63383f30415facb6adb8fbf40d74	36.42397	-5.14744	6	Servicios De Transportes Y Limpieza De Jardines Prieto S.l.
+7f04ec39e11c4ab4a46d8ce2e99a4e51	36.91841	-6.08246	6	Francisco López Ramos
+7f12f0f91fa24e729cdb786ed1a072d2	37.30748	-5.97264	12	Fernando De Luna Granero
+7f5dcaae7a63470dabf136ec472925ad	38.98591	-5.25422	6	Tomás Hernán Arenas
+7f68e0ebc9514a82a2c60dd67bfa0df6	36.53051	-6.29372	12	Transportes Mazo (tenerife), 11006, Cadiz, España Muelle Marques De Comillas
+7fc5afaeab2549a1b8de50792d81b3fc	38.28007	-5.83033	6	Acero Y Cerámicas
+7fd6a4920405440daf801cb9ef97caa7	37.26547	-6.93695	6	Andrés Delgado Gómez
+7fe38998c48240c4b1efe22e34bda465	36.12921	-5.44476	6	Intercargo Andalucia S.l.
+7fefcde6410a454ea372cd20221b6de5	37.30541	-6.29378	6	Josefa Alvarez Montero
+7ff2565d90534232bc6af217e08f054e	35.75283	-5.85058	5	Aquila Logistics SARL AU
+8017f4330ed4421b9c8f45d425be02c7	38.59175	-5.45110	12	Digaisa
+804898c09bad4edea31bc5d9abaee426	39.46026	-8.66657	5	Marouço
+80497d36ec754bb986921bf79984cc55	38.97553	-5.80689	6	Alfonso Moreno Horrillo
+805525cbc7c6410cb1bd7960489bc5c2	36.66899	-6.14257	6	J M J Sur S L
+8060cb6ca576403da19e51c0fef6b737	38.44971	-6.36561	12	Recepciones Grupo Heca
+806187eff2284aa6a2b1eb0f407d4dce	37.27586	-6.83668	9	Transportes Francisco Eufrasio Dominguez Gil
+80661857804c4d1aa84df86094616819	38.42271	-7.54366	3	Alfaiate e Santos
+8096ea47e7d944498e14994f07f36afb	37.36713	-5.95649	12	Comercial Chaymar
+80e3eac21c3240eea2d07b0beb58e556	37.83205	-6.34230	6	Santiago Vázquez Flores
+8102656be5ee401f8bd7673e3e16a348	39.85412	-5.46077	12	Pfv Talayuela Solar
+81039711bd304a70a84c949707722a6c	38.92318	-6.32941	5	Juan Ramon Carrillo Mancera
+8112a1aaa9844ecb8a454aacbf1babd5	37.25707	-6.82149	6	Genaro Rodriguez e Hijos
+816e090d7f334fe19539478a0a1274db	37.36926	-5.95687	12	Reyve De Bombas Prat
+81dc66da2ee94b9a958d477aa82c57aa	36.50287	-6.26941	9	Gestion De Transporte De Vehiculos Gtvsl.es
+81dfdc5a4cdd4718a9857f2e40a4f709	37.40325	-5.98122	5	Euroenvío Sevilla
+81e44c9efef041e9955ced6e2c194b0c	38.92689	-6.38013	4	Distribuidor Comercial de Gasóleos Repsol
+81f2d7d4b92a43679db2ecad2370d7e0	36.69936	-6.10778	5	Mudanzas Virgen De Loreto
+8200f6ec50904ffeaebe5197edab8c5d	37.28783	-5.99587	12	Grupo Arnedo Lidl (txt)se Descarga
+8210cedb87934cdcbb364e8e03ddf017	37.27864	-5.92842	6	Fergobe Transporte & Logística Slu
+821d7b11de9f46b58e22d131f3bf77ae	37.37000	-5.87773	5	Contenedores Y Transportes Cornelio
+82218c6dfc534815b22215ad730002de	39.50555	-6.36850	6	Lourtrans Mensajeros
+8225c8e6d60c4f8487121be5a4873d61	39.02423	-8.97807	5	Braz & Irmão
+827d88c92f2c4c76ad08bc6f05963ad9	38.83229	-9.17305	5	W10 Transportes
+82a50165592d4ad59505e0cf1d4061eb	37.33092	-5.85050	12	Recuperadora Andaluza De Vidrio
+82e33e3190c6474f8bdcb49c86b5d8c1	39.82088	-5.34930	12	El Barruelo. Finca De Olivos E Higueras Secas
+830d64e1f6b74db2b28bbbc70c43bd1e	37.69923	-5.27126	6	Camytras 1980 S L
+83417743cfab480b8e48c5ae4ca3d086	37.53120	-5.12460	12	Plantaciones Cerro Perea, S.l.
+837b1a328a904cc4942d96c2ed1e42f5	37.39106	-5.72111	5	Paviso Alimentación Sl
+837ed7bc612f4e1c9f9469b7a63d8c1e	37.41866	-6.03180	4	I Vamos Empresa Servicios Especiales S.l.
+8380b8d4661a45929991de2651f099d4	37.34443	-6.00188	5	Rocket Logística
+8383b896965a4e1a8adebebb5fda4033	38.91148	-6.33724	6	Manuel Sánchez Béjar
+838b61b89213446abac83bc98d62ada3	37.32178	-6.05934	6	Antonio Salvatierra Domínguez
+83cb7cc07b9b4fd19607885b08155e0c	38.92759	-6.37761	5	Scania Cica Merida
+83d3c09b36d042de9a89b8e2a3eca9cb	38.87654	-6.98092	9	Agencia De Transportes Sorivaz
+83e7c5b9f87a45f29f67b5a2ca34fbd7	39.73400	-8.80291	5	Adax Trading
+8400d36f34b549b0aba117a6d66e6743	36.74872	-5.15528	6	Antonio Valle Atienza
+841d61dea61848449f4685f838759b3a	38.66944	-6.98087	5	Francisco Rodríguez Morera
+844b8d261f0945839a6845735233c03b	37.95432	-8.87471	5	TML-Transportes Três Mosqueteiros
+84801c8ddaf5460e9692dd02ef34e9b7	38.67819	-6.40636	6	Transportes Gregorio Nuñez Sl
+8485071224ff44f788898091a3ae1e4e	38.87602	-6.77259	6	Fernando Morgado Gracia
+849aed369fd44825b52e5d81dede0ba4	37.40017	-5.70909	4	Galp
+84ab020e9a454006af814313f49dde11	37.29197	-5.92619	6	Arroyo Valle J
+84ccff96a9e940909439446f9e8d5d7a	38.95141	-6.18432	6	Nicolás Frutos M
+84f2a58753164d9eb2403751b5675938	36.66245	-6.12832	6	Transportes Jose Galisteo
+85195d2213184fa69a73214dcda7b1e9	35.76771	-5.81323	5	Mega Cargo
+852094eaca8e4495b051585120b7f458	39.48171	-6.58377	6	Juan Arias Domínguez
+858f4124ad7c49088be657209fa98861	37.53208	-5.12416	9	Transportes Calderon
+85aa6b77f9ce4a3cac373f9eb4296d81	36.16546	-5.35926	12	Carrefour, Almacén De Descarga
+85bcc526adca454fa58e05d4ca354622	39.98681	-5.61039	4	AQUANEX - Talayuela
+85c8722633ed40c68e3e88bff2e5c41e	38.86500	-6.97048	6	Félix Núñez Pérez
+8625ce95f056479194ee5674c353c431	39.41352	-7.24214	6	Sealine Cargo Sl
+8648bf4f8476461abc11cc0714c4bbfc	37.36387	-5.87739	5	Mailing Servicios para E-commerce
+865989afad21457382fb8ee11f4be807	37.28511	-5.99786	5	Transportes La Murciana
+86710ef28a99427f860be2d5490386ff	38.32867	-6.76919	4	AQUANEX, SERVICIO DOMICILIARIO DEL AGUA DE EXTREMADURA S.A
+8686508f76eb4bcd8443d2b2fc687aed	36.11790	-5.73544	6	Transportes Y Mudanzas Ricardo
+86acad46d7e049d798c9361553b96a14	37.52562	-5.97424	6	Transportes Fernández
+86da1ebcbd4e49ca80de1c96038219d7	37.27822	-5.92920	5	MRW - Dos Hermanas
+86e709935bff42eea416dec2d7e97b7c	36.53031	-6.29110	5	Vapores Suardiaz Sur-Atlantico
+86ebda969d924d59858b0b76116dd69a	37.37852	-6.97663	6	Mrttransportes
+8719c50aee4b41a3975dd80ea25c669a	37.29387	-5.99378	5	Trans Mediterranea - Logisfrio - Acciona
+8749e6972d89496da21d669580d1d821	37.34242	-5.99064	5	Carbon Puerto
+87563aca877c4a2fa4bc811e9c225e28	36.12875	-5.44465	6	Compañía De Transportes Conesmat
+87596f096b20415d992f6c53cc28358c	36.10999	-5.46807	6	Transportes Alonso S.a.
+87766747dac94776a3a70571c560e0d3	37.28067	-5.99193	12	Exclusivas Alidis
+877990d89b9148699247417c4cbf6cb1	36.45886	-5.92519	12	Vestas Almacen
+8787da7a8d3b4c24a7dbe729e2461162	37.29383	-6.05943	12	Pre-zero
+87cd913f90434991ae1259deca20b675	37.40079	-5.71558	12	Organic Citrus Roldan
+882948176b7d486ca9480e31b8ac69c1	36.13231	-5.44646	4	Vodafone Pablo Mayayo
+88406463426343948344470cae70b072	37.92643	-7.40744	3	Casa Cubaixo
+887303db32ca43df9baa8f5159fd6332	39.15176	-5.90669	5	Machabeva Logistica
+888dfe285f0a46edb702cb8be5dba529	38.89850	-6.98977	12	AVIA
+889d98a54e274bcd836609c06d2ef7e3	36.29063	-6.06736	12	Parque Eolico Granujales (almacen)
+88be979569c14c22bc5610a3288cc6b6	38.61197	-6.51027	5	Operador De Transporte Transnoriega
+88cba12f16254b089afe3a06bcab507c	39.62858	-8.67060	5	NUNOC - Transportes
+88e1272724d944f1a8f20b1601e2d46e	38.93377	-9.31031	5	Tangentinteligente Unipessoal Lda
+88ec046315b149e590f6018c551d073e	38.24967	-6.30155	12	Silo De Fuente De Cantos
+88ed0c758f29417d9d35b7dda48a0be0	38.84318	-9.22432	5	Transportes de A-Dos-Cãos, Lda
+89266d94ace346bdb5c4a82beb8a18cd	38.71589	-9.22186	5	Correa & Terenas
+89763397f25448f08556479e111d47aa	37.69361	-5.27419	6	Antonio Canalejo Galán
+897d38a51e774865a2d40b3fff213c53	37.52343	-5.08337	5	Castilla Cubas y Transportes
+897e1ee4b33a4eb3ae4829350f0feca2	37.26970	-6.95475	12	Growtoteking Almacén
+89a817b3f74f40808305f817dc3d9e14	37.37726	-6.97371	5	Romero Bus
+89cff43ef8e540d09cfcaacaa8db304e	37.21154	-7.40238	6	Solazcortes José
+8a09001a96184770bee1f593a9498e29	39.09406	-9.11352	5	Netta Logistics LDA
+8a12bebfc879430c8c2ac5ea9f455b63	37.36942	-5.90130	4	Hiprosol De Andalucía
+8a1c29dd931e4cf68c7c7ed5dc014767	37.45029	-5.97511	5	Hucatrans Transportes de Líquidos En Cisternas
+8a1cebd5ccb149809e97d8f47299b5e7	38.68642	-7.09693	5	Puente Operador Logístico
+8a41824a804841c8a769a3b68e52a434	39.16820	-5.05598	5	Siberia Logistica Sl
+8a6148560b384836934eb801f805c1ac	39.15110	-5.90798	9	Transportes Juan Pizarro Gutierrez
+8aabdf98b8ea49ea85294105c6460988	39.74472	-8.91299	5	Marantsam Distribuition LDA
+8aac450a64a441a59bede77642e180a7	38.72238	-9.23447	5	Ecoreflexus
+8abd8200fa4d4d7ea5ef725f099293a0	38.77595	-9.30669	5	Rápido e Bem Transportes de Mercadorias, Lda.
+8b13946409de4721a2292b94889084f1	37.33650	-6.00089	5	Rhenus Logistics
+8b2b0be194a24453bcbbbf046cbf0f45	39.64720	-5.21706	3	Excavaciones Y Materiales De Construcción Sánchez
+8b2f6671e2ed4e55a098ca2eeeda4a82	39.66754	-8.83656	5	Servireboques
+8b3d05d6111e4325a8d905599bc3495e	36.66085	-6.12855	6	Rivillatrans & Ramoneda
+8b727d7a20e64d99b7e7d42c95d8db32	36.53243	-6.29401	5	Sherry Trans Logística Integral S.l.
+8b9268018fe44d47b32a2528ce17cd54	36.76829	-6.33759	9	Transportes Y Cubas Román
+8bb67a1b8b6f4964a0f31bcc08808485	37.37499	-5.91796	9	Transportes Diánez
+8bc1721ad5c145a9a0520d4e923ea5dd	39.89694	-5.54526	6	Transportes Y Excavaciones Mivic S L
+8beb9ecac3634f42b20890ce5d7eb58a	37.83263	-5.77094	4	Distribuidor Comercial de Gasóleos Repsol
+8c0dfde1ca1b49faac74d9ad5689d9ba	37.24954	-6.30676	6	Feliciano Sánchez Muñoz
+8c12f5e93c1b406d8e26afbd58f3a505	37.29802	-6.59356	12	Fran Y Lolo
+8c3619eb861d4d8480e8c99f0cb00c66	38.66664	-9.05393	5	Destakazul Audiovisuais
+8c49e66ab24d4cf2aa91a0f1a0a25b95	36.65631	-6.13397	9	Agrupación De Transportistas Y Usuarios De El Portal
+8c602ea782a64015a67f77396404e675	37.70535	-5.10531	5	Hnos Alinque
+8cf0c8980d874b50ad3e9315efb72412	37.37491	-5.89099	12	Orbie Iberica
+8cf5a0182cc34f85b54117327c60ee5b	37.57658	-5.43129	12	Kmf Eventos
+8cf9f31e4d1a41aa86e94cb1d22d37ca	36.68313	-6.07249	12	Ferpectamente
+8d73c87fe6484b6184d26955496e015d	35.78618	-5.81383	5	Saouir Transport
+8d9928b0c1f74a3fbf10dd4b158ff63b	36.86633	-6.03297	4	Distribuciones Rebueno E Hijos
+8dc4f48d2fed4ee4af498d39eebf5e06	37.29382	-6.05209	6	Luis Salvador Sánchez Carvajal
+8dcc4203f66e4d2d9acd56f5248aa124	38.86903	-6.97140	5	Borrego Cintas E Hijos
+8df7c460ce004e2982d1fcd65e06e7a5	38.52720	-6.44567	6	Diego López García
+8dff6ed37aac4f9fadca95293415cd2b	37.30792	-6.87046	4	Servicio de Gas Repsol
+8e293746cd104262a96250bbbb9297e0	37.42715	-5.97209	6	Control Documental Y Consultoria Sl
+8e3c1772968248e0b0c871e8c73c88e9	37.37790	-5.93763	6	Rafael Simón León
+8e3dfea5334c4a038575320aa594246c	38.92461	-6.35218	12	Almacén De Útiles De Jardinería
+8e73473ddf4d4955afb53ff24babc7cd	38.41704	-6.41935	4	Sunray Energías Renovables
+8ebaa5785de7478d83a5cb4c877d102e	38.69142	-7.09992	6	Juan Antonio López Pérez
+8ed21e95227449aca6f5fb7a91cf8a19	36.76605	-6.35473	5	Ricardo Enriquez
+8ed47433bf2245deb5fb0854514951c9	38.92115	-6.37527	12	AVIA
+8ed927f7fb60497c857aa77396e5962a	39.41139	-7.24638	9	Furgoncar
+8edb1212b4c54b6ebfc4c071164d9fbd	39.14565	-5.91620	6	Juan Esteban Bravo Moreno
+8edbd49ef79b4ce5954777a88b002c8a	38.85184	-6.45118	6	Pérez Rangel S L
+8edfde5e7af44df5a0b7725908acf0a0	37.52984	-5.12101	5	Transportes Hermanos Márquez De Écija, S.l.
+8f161d0c39c84ce699b2cf255fdaa925	39.25471	-6.03160	12	Secaderos Y Bodegas De Montánchez S.l.
+8f3c62a00d27406586ec3208cfd87028	39.13805	-5.63261	6	Alejandro Romero Cardoso
+8f55d10d1eb346de90d4c91796d1a63c	37.27958	-5.99128	6	Servitrans Marin, S.l.
+8f563197d14542c2956162600c565403	37.37031	-5.90010	5	Transportes Clemente Vasco e Hijo
+8f685736b2e84ba0954d4552ba3479f2	37.54501	-5.21600	6	Logística Y Transportes Friosol, Sl
+8f7615faaeec4a12ae92ff805699970e	37.25915	-6.93304	4	Lumielec S.L
+8f8579607444474c82ad1e94eb88c331	36.18108	-5.43621	6	Intertransco España
+8fa743b095504c97af866de0c09d42b0	36.18212	-5.43414	12	Alquiler De Traseros Y Mudanzas Ustore-it
+8fc59433354f4b0cb8c8fb02b0fee884	36.12702	-5.44565	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+8fd781ee889d423fb37d416c97ae4535	36.18258	-5.43585	12	Naftiliaki Poseidon
+901c2736df424739be880496397af232	38.40326	-6.00612	6	Transporte Y Materiales De Construcción Gallardo Cuevas
+90215cea09a64bcda3e17153737b0453	38.44969	-6.37444	5	Operadora de Transportes Transjama
+903d0b9d5e1c4ec0bbbb0e0e0dbddf87	39.46761	-6.38212	5	Autocares Emiz
+904d1dd283c84a65811c4980c9ed4308	37.37386	-6.00323	12	Comercial Hispasia
+9057b0085a754857bd7ec8a4a47e0ad9	37.31703	-6.82281	5	Enumplis - Logistica Integral
+907ecd98d09f4730b75639fbef7e078a	38.87228	-6.95812	6	Multiservicios Sergio Transportes Y Mudanzas
+90a7c34b4f4447728ab3ef87e469f337	37.38312	-5.93259	4	Linde Oxígeno
+90a7f239a0c540aea4bd20443fea81cd	36.71144	-6.41893	5	Transportes y grúas Narciso Jurado.
+90aa4c2cb99446628410251914512ffc	37.48117	-5.93305	12	Pepsico Delegación Comercial Sevilla
+90ae226ad5024de5b41171d38b978573	38.71070	-9.13910	11	Entrance/Exit Metro
+90f0f384984b4aae8df6b8ce81d528eb	38.89642	-6.99872	4	Verfol Salud, Sl
+90f7312e3972412692ed1013211a0c6e	37.37412	-5.95689	6	José Miguel Ramírez Nieto
+9108b461281d4be084391cf426c99571	37.36683	-5.96011	12	Gresancu Sevilla
+91163a3593f3457590599832c366613d	36.69353	-6.13040	6	Cinterys S L
+911967467ed24d199d271163b4f6a8d8	38.56038	-6.34514	6	José Hernández María Del Valle
+912e0037b20c4b7c9df95b1b2276d70b	38.06310	-6.64460	4	Gas butano y propano Repsol
+91357c3719fc4b4dadfc9c4300d8db49	37.35332	-6.06229	6	Trans Cat S L
+91a2063bc9d64838ba6d0ed53412d6ca	38.23990	-6.01362	6	Andrés Pagán Arroyo
+91adedc88ec041afa026c1b0d913bcc2	36.66653	-6.13294	5	Saica Medio Ambiente
+91c78c14b2ee4f43a9897406b6470069	39.41347	-7.24189	6	General Noli S.l.
+91d597502476450bad1c44d316abdfe7	35.73909	-5.88478	5	ALSA Tanger
+9218f1c98cab4609aa79442d7e32ed5c	39.80435	-5.17680	6	Javier Valverde S L
+92867c4a8c024f54a0fb4fde8bc9ac92	37.27207	-6.91168	12	Almacenes Andevalo S.l
+92bf7af999414fd6a58e9406231d13d6	39.94140	-5.74456	5	Transportes Y Excavaciones Mivic
+92dc4c580baf40c5bb48c01fd1dd9d02	37.13777	-8.66255	1	AIM Removals & Storage
+9313927ca53d4560926da4a632976768	37.42961	-5.97242	12	Ayuntamiento De Sevilla Almacen Y Mundanzas
+93410f618405407ca59f466ea52b0957	36.71572	-6.08466	6	Alogitrans S.l
+934baed8f7534333b52af3c4360df0ac	36.52259	-6.21004	12	Almacen De Digi
+9366c86d45694c05abe05e4e7f3fef09	37.40015	-6.03135	4	Vibraart Gifts
+93a95e4ea58542d58c7ff09cb19d48a7	36.53770	-6.29957	9	Tránsitos Y Transportes Logísticos S L
+93cf3991440849ceb72fb52da056f981	39.69359	-8.82304	5	Atlanlusi
+93f01a863e2d41889352207a0e688b97	36.43195	-5.16597	12	Comerco Cash & Carry
+93fd88c141e443d3b9d0795695cf6856	37.40193	-5.93947	4	Novonautic
+93ffd895a1924a5ebcdf321d4da50d95	36.74128	-6.43218	12	Serviagri 97 S.l.
+94439bb7ebe44ff4b80c303e3cb6e77f	36.11120	-5.47134	5	Transpiedra
+94671b6f25594fa7b167da9527c6582f	38.33020	-6.95500	6	Natividad Rivera Gamero
+948d33fa08ee49f8b1962d3f133521e6	37.35534	-6.14272	12	Gptech Almacén
+9495299a26b7469d83dca8cc8818f988	38.71768	-5.54746	12	Nave _ Almacen
+94a27bde0cd945b399f68eba48eddd17	38.08917	-6.42680	12	Embutidos Mateo S.l. - Fabricante De Jamones Y Embutidos
+94acaf455b0a4fe0b1854a0035713046	38.77186	-9.34507	12	DHL Supply Chain
+94d46a700e314389847f957a6214adbf	36.45571	-5.92600	6	Cayetano Cantero Guerrero
+94f81e9bfd944a38b774569c648ecc63	39.56033	-6.42070	12	Curtidos Marquez Sl Almacen
+953a01b71d2745dd8de5efc0dd506d56	38.73916	-9.10866	11	Apeadeiro de Marvila
+9558a3f9439844b5b34a303324c1891a	36.75244	-5.81009	12	Surfruit Depósito De Cajas Vacias
+95ace1d52af34ab8b7661a554aa17742	37.38310	-5.72466	5	Alsapitrans
+95e61b8cd3f74cb6acebc9e83cb5e8f8	38.90934	-6.61637	4	Vodafone Montijo
+95efb9ac7e784bfcbf6b148771cfea66	35.89342	-5.32094	5	Acciona transmediterranea
+9601f83edb4649cfadccc0ba1e8e580a	38.23773	-6.01753	6	Enrique Chacón Subirán
+961c51909dae4f31b8f893fc9081e510	37.35138	-6.54338	4	Adame Productos Congelados
+96338c1b6a734652a663a49929731332	37.42846	-6.03801	12	Azulejos Lm Centro Logístico
+964827aeb522478b9ea09b7eb8c9d340	36.42842	-5.17109	12	Impressive Cars Sl.
+964ad32d61f54386afe7bdec7cbc6705	39.13554	-5.92942	5	Machabeva Logistica
+965d710c860e47ab972c8d75ae9fcf53	37.37075	-6.07099	6	José Vázquez Romero
+96630de31a7c4ca8b0597a38d68fc0cf	37.03497	-7.91848	5	Transportes Santo António
+96906229eb3f4a9f8c51e523cee3b091	37.46021	-5.65835	12	Hierros Hiplamar
+9692ce66fb2e48218d7962d596df2388	36.42041	-6.13738	6	Pedro Luis Marín Pérez
+96f11b70f26b4a3e9d4a18039cb95165	37.38254	-6.08481	4	AMATEL 2000, - Punto de Servicio Endesa
+96f3a660c63e4d82891e72de6a290c72	37.48779	-5.92977	5	Transportes Hijos De Gonzalez San Jose
+9737ade44d9348d8a1fd12a4de83bbf5	37.37496	-6.06686	6	Francisco Emilio Carrera Carrasco
+978029fe6a6243a99b58324e59a4b09e	36.53193	-6.29324	5	Trasmediterranea
+97b65042a91946aa9f34e6c7cb400a1a	37.28107	-6.00088	12	Carrefour Flujo Tenso Dos Hermanas
+97be6a76db4b418da386ab7a4bfa1903	36.12964	-5.44773	5	Euroferrys
+97dbe7c2273a434db2264731cf0721d6	38.97259	-5.79118	6	Pedro Naranjo García
+97df172858ac491db56e337ced32334b	38.87745	-9.28045	5	Transportes Centrais de Cinfaes-Logistica e Transporte, lda
+98431bd8c40d4fed91165302184d8abf	39.44866	-5.32423	6	Francisco Castillo Reinoso
+98a98416d1874f21bd161b4680b268f1	37.46751	-6.00447	5	Autocares Paulino
+98cb02f66c504dc491d5f490e72549b0	37.70730	-5.09621	6	Transportes Ventilleros S L
+98dd8da771d247ffb86fe7ffe3a08b24	36.73927	-6.43320	12	La Vespacueva
+98e6cb43dbc3466f8e9b57f172a56b05	38.92430	-6.38272	12	Comerco Cash & Carry
+98eb48d2709746b7b46792963565d070	38.88837	-6.63127	6	Internacional De Logistica El Cordobes Sl
+99375f74910142f6b691033bb54edc80	36.61526	-6.20623	12	Cumarno
+9945fad407db4763926ea73f0e480e32	37.20162	-5.80719	12	Distribuidor Bebidas Bartolome
+9949f412592f4a128690f47021f04ff8	39.15048	-5.90730	4	Gas butano y propano Repsol
+995eae38a9f84d62bff4285540271c1c	39.98606	-6.53605	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+9969edd915b6404c8c64aa89091c6d66	39.95247	-7.80764	3	Eugenio Alves & Filhos
+9988bdbe957e40e39459825beb752224	37.27224	-6.95111	6	Palma Cargo S.l.
+998d58fab64143e0ac7edec9b6b89321	37.37359	-5.94076	5	Transportes y cubas Barcia S.L.
+999e2463f7534b2ea25656d930bb3a99	38.89093	-6.98348	5	Iberoexport
+99b6febe018f42d286222092ab2d3975	36.70892	-6.11179	4	Representaciones Romero S.l.
+99e6f7578ba247bfb0efa181a2bed889	39.46634	-6.37826	6	Hidalgo Demetrio
+99f2cc3018d7411b9c356d452621d0e2	36.70273	-6.13059	4	Exclusivas Agricolas Jerez
+99fcfefe8f194a69b34d69ec47c15b69	38.71108	-9.40763	5	Marcos Abreu Mudança&Transporte
+9a473ac1c4634e178d17e1586f900e56	37.65214	-8.22439	3	Concessionárias de Gás Repsol
+9a7931842c48413885fe2e8f6f84f2f5	38.12014	-6.53225	12	Grupo Adicentia S.l.
+9aca7770df754836ae1ee315dc5f249c	37.57629	-8.66413	3	Rodrigues & Nunes - Materiais de Construção
+9ada6576351349b1a044ab8734ea9da9	37.50218	-7.26933	6	Joaquín Morgado Maestre
+9b03703d29834ce0b5654db1816923cc	35.89097	-5.31875	5	Agencia Partida, S.A.
+9b0fd7e743354982a4c65f373cafefd8	37.36232	-6.03314	12	Tu Otro Armario | Guardarropa En Sevilla
+9b23e91d8c654a2f941cb054bef26966	37.28020	-5.99689	12	Almacén Exterior Alpla
+9b3860cc79524976850dd8d7a3d5747c	39.34968	-9.28726	5	Carina & Cordeiro transportes
+9b4085f9db404f4597d378478ec32ede	38.67677	-6.40831	5	Dismepack Paquetería
+9b4d8e916d694175a5d8c63befc3b78c	38.84323	-7.58776	5	Tarsibus - Transporte de Passageiros Nacional e Internacional, Lda
+9b658be2037a407daeec4fa89a63d877	37.52552	-5.25007	5	Servicios Integrados Luisiana
+9bb3093e6c634adeaba5648aed6abbda	37.38929	-5.90816	9	Catran 2010, Sl.
+9bda12925a164180bbb9f3ebf46a4e76	37.35412	-6.06288	5	Isidoro Gonzalez e Hijos, S.L.
+9c007ced162b4bffbb5b1b589ece9274	36.18686	-5.92705	12	Frialba
+9c131dedde20401695b0fb52f17c7edd	37.33779	-5.42545	4	Elfactorydelordenador
+9c3dfb7068ff44cbac40f16791ade5b2	36.74408	-5.16237	4	Gas butano y propano Repsol
+9c80b802b5b04621b8c5780476b7a518	37.70541	-5.25424	6	Transportes Romero&romero
+9c9c9cbcec0444dc98488ee5f679d828	37.41797	-6.07275	12	Valencina De La Concepción Calle Jacinto 12 Y 14 Camas
+9cd9d0ad85124e9eb93eea2fc25ed3bf	38.76005	-9.27336	11	Estação De Évora Cp
+9cdd24e2d5924361b9d62a359d3cbd30	38.84568	-9.17100	5	Road Crew
+9cfa4f01e1414a47a2f8640bf95f74e7	38.61709	-6.79745	6	Modesto Díaz Redondo
+9d1da839aa4c4884a31ef615dd6194fc	37.38298	-6.19507	9	Transportes José Luis Morillo E Hijos S.l.
+9d2efc1470a849f785b28ab14e6ce7dc	36.45301	-6.13944	4	Molec
+9d4d6f0e05424f02b71f3c3dcc87c2b3	37.34281	-6.13967	6	Eustaquio Bernal Mora
+9d6adcbf377c4478a50b116f509de11a	37.46898	-5.64971	4	Punto de Servicio Endesa - ELECTRICIDAD OSSORÍO
+9d771ac2e72443a2925d762b37b1c03e	37.49026	-5.98686	6	Manuel Pérez Lorenzo
+9d90d6add94d425aa4db81963ae3c153	37.38274	-5.96314	4	Plantas Medicinales La Milagrosa
+9d9240b646c04d23915801ebe6b8ca03	37.42688	-6.16286	5	Transportes Santiago Rodriguez Gelo
+9d9598fc24cc4b25a0d6b02beb22819e	37.25811	-6.52477	9	Transportes Logísticos Rocio
+9d97e5dbb8f94b258ddf01361e0d7eff	37.37163	-6.00234	4	Cosmetic Diffusion S.l.
+9da89e3ed0e74076ade59523483b614d	37.27228	-6.84155	9	Southern Logistics Group S.l
+9dd2544c4f5946eb911d980b378ae3f6	38.96383	-5.86812	12	Ibericos Iluxtre S.l.u
+9de3615a72824e4f8c62f510d767a6d4	38.90050	-6.99172	6	Mangrove Logistics Sl
+9def198004434c398e9d4c611e5f4a9f	37.25627	-6.95565	5	Maritima Del Mediterraneo
+9df624b24de7459c8926964045550ca9	36.50973	-6.27877	6	Andrés González García
+9e22d5b002ae4d20b8459e17d9f0ef6a	37.66178	-5.53308	12	Pradifir -nanta Lora Del Río.
+9e2c42e250a5435bb13488767471be4b	37.40735	-5.95330	4	Ppcr Stellantis &you Distrigo Andalucía Occidental
+9e46573d69894e78b1590ad45368ae51	38.18796	-5.01749	6	Antonio Fernández López
+9e4a90c507064421a1a371c4dc66ad95	37.37009	-6.33057	6	Francisco Javier Daza Romero
+9e77288633034c6bb8ddb0b1887bb176	39.89055	-8.83426	5	Transportes Lurdes Amado
+9ead0d2260584c47ae789330e188d07e	37.27308	-5.93139	12	Action Dos Hermanas
+9ed8f11d2f1849249bcc6c189c7f8b61	39.74326	-8.81203	5	M&F, Logística e Transporte, Lda
+9edeeaeb427f4f01ad6f589d79b873d6	37.65877	-5.53387	5	Cubas Hermanos Rincon Bravo
+9ee632cb41ff427bbf8d43b72b7ad0ff	36.63254	-6.36596	4	Jurodis
+9ef2c507adfd46239f7dba1873c8b427	37.38033	-6.00210	5	oficina de correos
+9ef44efde6e74c56b2f9f49823946df7	39.76942	-8.77303	12	Gameiros, Material Clínico, Lda.
+9f31c979df114006b335f641af783ae9	38.88140	-6.96233	6	José Pintiado García
+9f5ddee634a94031b33784ea59150cf3	36.51983	-6.28255	4	Agencia Distribuidora de gas butano y propano Repsol
+9f608b9300684e7bb432fe14264fe683	38.23978	-6.01391	12	Jorge Gallardo González
+9f6ab50bbb534521a316e9a314ef800e	37.07678	-5.09827	9	Transporte Sánchez
+9f88b0df3d9540a6b17ebc9947cd13e3	38.97043	-5.86421	12	Krebs Riegos
+9fc0efef6a594cd691ce79d9eb452f93	37.37669	-5.74271	6	Manuel Medina Jiménez
+9fec75dafd4c400b995589090d590831	37.28899	-6.06078	6	Transportes Y Portes 2014 Sl
+a0931d49206c40b5805dc825ee77eda3	36.14155	-5.45250	6	Miguel Bravo Madrigal
+a0a15eb5093e49f19354c6057a686ba7	37.14067	-6.82247	6	Adbtrasemisa
+a0d6196706f848789959d4b36c3ed082	38.49171	-5.15109	4	Construcciones Mogilba
+a13a15b04305436d911bea6ce0aec10e	37.54199	-6.05326	5	Antonio José Trigueros Arias
+a1522617376046b29694110d9d57e516	36.19074	-5.34965	12	Attica Home ( Almacen Home)
+a159823c96d048098906d13bac603d52	39.15459	-5.90974	6	Antonia Ortiz García
+a16cd2b4d1924aca88c694372d09f12f	36.85366	-5.32020	6	Transportes Gastortrans
+a17b954dfb6c48d9a8c0f0c28f18044c	37.46240	-5.64830	6	Antonio Rodríguez Nuevo
+a19d25be8e4444609036d5b48600e8d9	38.91194	-6.61786	6	Fernando Coco Sánchez
+a1a5f535d5ae4f8999c51933ed85d6af	37.52041	-6.08270	5	Nuevo Centro Logístico Mas
+a1b1eb0f8bb4470aa83977387dd4da0f	38.26587	-6.47426	12	Contenedor De Tampones Y Compresas
+a1ba903933c04c58935170fb8f9c4c6d	39.27746	-9.08448	5	7 Metades Transportes
+a1ed55e1ad384830bf622700f48fd24e	36.46445	-5.92688	6	Sebastián Pérez Montero
+a1fedab9bc4d4a819204c6dc2ec61101	39.13250	-6.84883	6	Agencia Extremeña De Cargas
+a2037678585e42bea3d9a54228437fb9	37.16117	-5.93885	4	Distribuidor de Gasóleos Repsol Directo
+a20950f0c6474381a6f1c548397f3fc7	37.67770	-6.18565	11	La Estación
+a2118ab0f9524ade88feba8b366ef4d2	39.01498	-6.00780	9	Trans Honorio Castaño
+a219ef6e81e44c60b720a30d418739f2	36.11417	-5.47288	12	Sp Consultores Y Servicios
+a21d33dc4c0342b4af5eeb7fef934354	38.33605	-6.77459	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+a229706b18624ceba9dc36e785839fab	38.92081	-6.37579	5	Mañero Trans Logistica
+a28ce33ffdd248379b8e6db6e54ec69f	36.51615	-6.28375	5	Airon
+a29a4849f1cd4a358dee25d364e7fd90	38.97423	-5.80445	6	José María Angulo Ruiz
+a29d3bff53d04a44ae5add95966da772	39.14617	-5.91147	6	Juan Tostado Torres
+a2d632cdaf4848da9acf934ad9240ca2	39.02065	-8.97085	5	ALB S,A - Área Logística da Bobadela
+a2d648bfb706421eb86aa80ad247ccbf	36.12171	-5.44021	12	Almacenamiento de Frío y Logística del Sur,
+a33d1450031d4234a20051e316fbd5db	37.89476	-6.56193	4	ELECTROLUZ DE INSTALACIONES - Punto de Servicio Endesa
+a37e7893d5c64e1e965cee942d0e15d4	38.75684	-9.30333	5	Delnext
+a3d4c54ac2af4195a6cd452f1f4c20ac	37.22765	-5.30440	6	Transportes P Gámez S L
+a3db16a936a74fd297ceaa460372a9ed	37.82241	-5.24695	4	Diurma S. L.
+a3ed035f31ad469cb8ddd66688571f34	37.44364	-5.78392	12	Los Alcores De Carmona, S.l.
+a3fd1f5fab3b4fa4ade77c01467f0e73	38.91667	-6.34579	5	Transportes Frigorificos Narval
+a42af64e82054da788d106b27a4a0e67	37.29924	-6.25303	5	Contagri
+a43a1558be4b4c4c94ee6409b6957abc	38.15815	-6.67482	4	Gas butano y propano Repsol
+a4479ec349cf4ca19c39f21d91dbcada	37.36805	-6.15222	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+a44b69b9c35f445ba0c171712a5f43b3	36.61578	-6.19680	6	Airon Logistica Express Del Sur
+a44bdac4c446483eb3db47167e08f530	37.25970	-6.52187	4	CECSA TELECOM
+a45e698b83894bafa23ffe0507cbd9e9	37.38719	-6.05719	6	Frio Vrm
+a469486c41da41409e3eca29ac8691ef	37.09236	-7.70060	5	Transportes Adelin Mandrut
+a4872d880e93402ebb5c459a9574488b	35.76605	-5.80692	5	Fassinox
+a49dce5a126b4bcb9ca1ae370929db57	37.37714	-5.89997	12	Rubio Y Plata ( Puerta De Carga)
+a4b5d6ee690f4e95916922755d32779d	37.28811	-5.99190	12	At Home Sl
+a4c2a560b0f343f7a7b25c3c370e1e11	38.82009	-9.14492	5	Best Line
+a4e05d65966f4ceeb096a683134f398e	39.27025	-8.01510	11	Socicarril
+a4e7f3010502497abb0fca92e55b84a5	37.38071	-5.73886	9	Grúas Y Transportes Morón
+a501cc6ab3604f74b23550394e171dba	39.15282	-5.91168	5	Transportes Pajuelo Pizarro
+a55581d220b24b748002b292c4397b6b	37.50053	-7.27206	4	Gas butano y propano Repsol
+a56efb5d6389439c896f661decad9423	36.46910	-6.17625	1	Islatrans, Mudanzas, Alquiler trasteros y Guardamuebles en San fernando
+a56f0473c1de45bd870af7ffe81b51b5	37.48337	-5.94593	4	Servicio de Gas Repsol
+a58458ad86db4fedaab92e3a5a5c95c0	38.71809	-5.54633	6	Pedro Morillo Del Hierro
+a5a1aaf7e6fb42998be01fdd01264e5a	39.69398	-8.02424	5	Transwolf Unipessoal Lda
+a5a7fe4752654e12bf0db016cf65f71f	36.13072	-5.44806	5	Inter Shipping
+a5bf0d34bb7546bfaa8c94170e0cb9e1	36.67733	-6.14536	4	Centro Oncológico Andaluz
+a5c05d56410b4fd18f9b23bf5aa0aab2	38.32852	-6.95148	4	AQUANEX - Zahínos
+a5ca9bffaead4573a9a85e172cb6d198	38.39402	-5.00239	6	José Luis Gómez Lemos
+a6423b6333b045bea70573ef204bb0e4	37.37735	-5.92743	6	Transportes Lucas
+a68a9a33b5d948e3bea79d7e8c1fd4ba	36.91862	-6.06852	9	Pintoro Transportes Y Servicios Agricolas
+a6b89065dc8040cbad4ce69148beb3c8	37.00319	-5.01809	12	Licopan
+a6bf72b5265c473982e639b02c36eac7	37.27765	-5.93562	6	5pl - Five Party Logistics S.l.
+a6e9cd1050474e62a4239f7da2d6005a	37.38211	-5.94047	6	Correos Sevilla Centro Logístico
+a701612191b64d76a93c919b732f01e0	37.36923	-5.74768	5	Bclogística
+a70a3e90ddf14e9a9fefcb7aa1b49405	38.30442	-5.27612	6	Cotransag
+a71711d024d64a16a83f70f5584e2e33	38.49373	-5.15020	4	Wgr Telecomunicaciones
+a728e527b27c49abb11e1f2af01bf7fe	38.54762	-8.81925	5	GEFCO Portugal Transitários
+a7303a7a3a3148b498b983d4ce6abde4	39.48043	-6.37353	6	Boyacá - Plasencia
+a73ef50648c8448d961c8dc9d9212e58	36.11413	-5.46902	6	Coaltrama
+a73fdccb646e44d888e727ee8af34acb	37.30479	-6.59959	12	Corazon Del Doñana
+a7419049afba482580a95da759097a8f	36.77824	-6.35128	6	Transportes Javi Sánchez
+a760dc6f91dd4fbeb886b3ebf2b146dd	39.47410	-8.18965	5	Cruzimpex
+a7663481dc3940848df6c37ed1babce5	37.38300	-5.97267	12	Eticom
+a7a7c6a9ca4e4f93bd2660afa192abab	36.42910	-6.13844	9	Palmeros Transportes 2016 Sl
+a7a8f728ba3a4a8c8f63ca81b819a6a7	38.71393	-9.22544	6	TDS - Engenharia e Gestão Automóvel, Lda.
+a7c5a1d33b62422180d4bda9dba203f9	37.36978	-5.75941	6	José Leocadio Cadena Toro
+a7d8084215744ddfbc87801145d77e55	36.11016	-5.47394	4	Hermanos Rosa Calero
+a84155b995f7441c914e8b0119429966	37.26542	-6.52088	6	Bejarano
+a84ceb0d4343432dbb5e572f38da5a9e	36.49624	-6.27141	5	Transbull Cadiz
+a84f276974ca46fe93a643746045a93a	38.91844	-6.34964	6	Alfonso Gallego García
+a8520ff9a8fa436594628cfb6dc2e95c	38.76318	-9.09653	12	Six Overseas Transport Solutions, S.A.
+a86f5e5be2334ce2820b65b82405f297	38.53596	-8.86710	5	CTT Correios CDP 2910
+a8806dfbec694829bb9f0eaef4b26c10	37.33276	-5.82983	12	Gonzweld, S.l.
+a88b8597cb2c476285afb809b17c4e3b	39.48682	-6.41807	12	Electrocash
+a8b0fddbbadb403ab84301bfe0034256	37.38441	-5.90533	6	Povedano (coca-cola)
+a8c022fd7c2846e28f9ce2ba75835f88	38.62511	-9.02930	5	Lasercosmetica, Lda.
+a8d05450740f4e9dabf51b22dc6b814b	37.38604	-5.89174	8	Talleres Navarro
+a913e7875ea54d09b0641a3f8f9cc242	39.27288	-6.12752	5	Transportes Hermanos Pérez Rico
+a92c7af498b34234b954d00044eb0cda	38.27541	-6.74544	6	Javier Martínez Chávez
+a94180d4036b4283a3469d156580af74	36.12464	-5.44279	5	Transbull Cádiz, S.L.
+a96245f3e95944efbf55b0da1b9312dd	38.77271	-9.10556	5	Auto Importações Portugal
+a972bf19c0e145f4a6766ba079b9716a	38.87620	-6.97568	6	Extremadura Business Limousines Sl.
+a99822edfb0648b9ae1b7a59b36eee6f	37.28161	-7.23857	12	Poligono Industrial La Gravera
+a998b4f296cd4d3d9f389362925c29c1	38.55205	-8.88469	5	Iswari Superfood Portugal
+a9b6cf1b561d4a6f9d26383333015826	38.79200	-9.09897	5	SF Internacional Portugal Sede
+a9f8073214f94026ae1fce301039ef79	37.39818	-5.94906	6	Inversiones Pérez Núñez S.a.
+aa006e3a312b481cb4c370ed3fde2dee	38.73610	-9.21626	12	OrangeSpace Self-Storage Alfragide
+aa19dea7c33446418a5ba42cd88473e5	38.49630	-5.13755	12	Hermanos Rodríguez Barbancho
+aa472581494e49b396bf78f1a461a261	37.37582	-5.93027	9	Transportes Tinrroso
+aa5f224e893443aab63053a061144bdd	37.43216	-6.05176	5	Transportes Y Logistica Nueva Andalucia
+aa86f3ec12304f92a6598f5063ee7548	37.37745	-6.11642	6	Aurora Vázquez García
+aa903e7e8a14406d97891a85e2d97630	37.33849	-5.84906	6	Ricardo Camacho De Dios
+aa93403e33cd43369f36e8f6024649aa	36.62468	-6.36366	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+aab9aaa681194630a792dfb11bf3dc4a	36.47416	-6.17234	5	Sogasur Tres Caminos
+aae0a236e3a348caadb83e74804d6c5b	39.14039	-5.62753	6	Jorge Cruz Garcia
+aae45fd424634d3f9b22f9acb50c12e3	37.25605	-6.82205	12	Ollero Ramos
+ab0381d01ae94bd8ba176fee96a559c9	38.94660	-9.22083	5	ZAS Transportes e Logística S.A.
+ab33fba898f04980b71ef4929bf4eca4	37.49011	-5.93325	4	Kublensol Sl
+abb0ded170034c46aa3fd14db8ef8603	37.37108	-5.89184	12	Pitayas De Andalucia
+abe706c9161d4e6b9b4f991707172a64	37.26238	-6.92006	5	Gruas Prudencio Gomez e Hijos S.L.
+ac04b690080d4ab7b370f003356d6533	38.71195	-9.24775	5	Trans Movers International
+ac0b403bab08414aa1ccb2d56f595098	36.13330	-5.35000	5	Monteverde And Sons Ltd
+ac58667da4b5494b82bab7aa7fc2c81d	37.35416	-6.00153	5	Unión Logística Integral S.L.U
+ac7d489a326e48b5834ee2a718256d79	38.08677	-6.27782	12	Antiguo Silo Las Moreras
+aca1691459774943837f3d0f307aeb11	37.38807	-6.00974	6	Felipe Fuentes
+accaec2607354c03996256372f3fa848	36.70690	-6.11042	6	Pekimaca S.l.
+ace1a8ea8e8c48339f2be4dbd2344e21	37.46460	-5.34623	6	Benito Fernández Díaz
+ad114666655d4e0ab699e018dde53b5c	37.38791	-5.90146	6	Josefa Cárdenas Santos
+ad2585888888495ca769a47c6d28df38	36.12825	-5.44476	5	Marítima Del Estrecho Algeciras
+ad52ca6b027045e6a923584477baf3be	37.28247	-5.99135	12	Fini Delegación Sevilla
+ad843da2bbb34b738a4755bbe46d0dfc	38.95343	-5.86118	9	Lucarbus Autocares
+ad9a2ed11df347b19eb7d113617f5207	38.88473	-9.05760	12	DHL Supply Chain
+adcf1d5912234f428c83394fe614c27a	35.76596	-5.80707	5	Groupe TB Maroc
+add44812c97c4731afd213367aed26f3	37.37589	-5.89495	9	Gamersur
+ade784efa69b41569605c2c25930b131	36.60958	-6.19378	5	Distribuciones Torre De Hércules
+adf549d0ee464810adb1591b5c444853	38.69805	-6.41184	4	Electrificaciones Parra
+adf9b9ae30f947819ae6758c7983de12	38.63137	-7.15857	5	Autocares Ñuco
+ae0812c1675d4e789b5412f95aec7fa0	37.36128	-5.88350	6	Transportes Camdios, S.l.
+ae0f858d280045148dc90c83ef86d9ea	39.18114	-6.23364	6	Juan Encinas Barrero
+ae125c1fc5bc4918bd8467e18e2b63ca	37.28893	-5.91918	5	Transportes y Excavaciones Valiente
+ae3f3939c95f4be3853da9c61295c411	38.41621	-6.40040	12	Siglos Family Sl
+ae5a8fac074b450e87a8860bdd2fb7b9	38.45238	-6.37927	6	Distribuciones Abril Manzano, S.l.
+ae71bb5996764e36b71346ac7fb65357	39.97367	-5.60287	12	Almacen Latas Olea Nostra
+ae77b23fa2744b49bdcedaac13423b4f	38.64968	-5.66249	5	Rogelio Huertos e Hijos
+ae8749ceb93a4b4388eb1ec04083ffef	38.93764	-6.83179	6	Juan Antonio Fernández López Fernández López
+ae8f8c7ed18742c98f81ba84a68edca7	38.75166	-9.10366	5	Logadis
+aeb1fd289604400bb05fedb5e9ffbba7	36.76773	-5.81066	9	Martinez Marcos
+aeb2e205a07a47839a770f0d1b4de1b0	38.72236	-9.23409	5	TLH
+aebd966ea89d40b081e6592ff629818b	37.33051	-5.85077	6	Land Cargo Logistic S.l
+aec6501cf4a048f5ba5f4a19842a73ec	38.02207	-7.47862	3	AJD Materiais de Construção
+aef3d42d9695470c98e7cc2c3991afe7	37.36073	-6.68127	6	Cooperativa De Transporte Iliplenses Sca
+af0f6c79c7ed4f3e968b054173196f96	36.46714	-6.20040	6	Transportes Collado Toledo Sl
+af113053073744c78620862c016d56ba	37.40361	-5.97683	6	Abaco Servicios
+af414e5153e944be92f9c96fbef80355	38.88701	-6.98086	6	Raimundo Núñez Sanjuan
+af78eb82447b450a94dc4c125c259fe0	36.29398	-5.30035	4	Achedosol Sotogrande
+afa2ef338d7c43b7b8524bd64aa73ad8	39.02327	-8.97805	5	Luís Simões - Logística e Transporte
+afe7e520fbbb419b9b5878f4b7d7b66f	36.11217	-5.43996	6	Arin Express Algeciras
+afff230967a14d779e4890dadf201971	38.87109	-6.98224	5	Tourline Express Badajoz
+b03f52b4384d4bd8a53a1e0580286a03	38.88899	-6.98415	6	Manuel Fernández Renco
+b049c6404e4742a8a2c17d9f7661c7d9	38.55365	-6.07394	6	Antonio Fernando Gómez Cuello
+b056e8200b324a26a0572f9f972a86a7	37.21442	-7.40222	12	Trebolberry
+b0775071b57241678016246f55de5fd5	37.35831	-6.05179	6	33 Pallets
+b084d98483ad43b5a789da3b07fb36ab	37.64227	-7.20360	4	Distribuidor Comercial de Gasóleos Repsol
+b0ffa648d97b44d5abc47a6ed86136b2	37.65462	-5.52803	6	Domingo González Pineda
+b158a71849aa4db2ba22ecd0807b6eb2	37.28030	-7.17003	12	Polígono Industrial La Pajarita
+b15bf11f054c4723a8b8807cf90c5dcb	38.55873	-6.35942	12	Serfoncal Almacén Central Villafranca
+b16d6634ce58450682c6aabf02826175	38.86623	-6.97640	5	Servicios Alquiler Y Venta De Vehículos
+b17ef3c46be54a6486713e11f27fa4de	39.11093	-5.73766	6	Frenando Pacheco Maeso
+b18f5608358340c2ad6cf8c6d9775e23	36.52717	-6.18293	12	Rancho De Alberto
+b19e1bc31467452097adff0197748c60	37.91111	-6.81729	6	Fernando Trujillo Borrallo
+b1b56f2afda542c5a6eaa7c9cc48ac65	37.27518	-5.90860	9	Juliotrans2014 Sl.
+b1c866fdc887441e81806889fa860876	35.89236	-5.31585	5	Autoridad Portuaria de Ceuta
+b1d793f124fc4af0abc8c8e59a9e1d23	36.27780	-6.08612	4	Electra Conilense,
+b1fa6760952244c6ae9b42e1ae5e173c	39.23326	-8.68577	5	BlueTrade
+b2128435cab34b5bb8f31eb18e9d11d1	36.76749	-6.34647	12	Dravo Sa
+b2177e548338454abcfca825458598f9	37.38146	-5.94103	6	Rubén Jesús Rodríguez Guerra
+b217aea01dd844078a98b114cdcf1509	37.21292	-5.81995	9	Iglesias Vela Nuevas Instalaciones
+b262fc08b5894dfd99e351b1b93a2257	38.89258	-6.99490	5	O.t. Mopa Badajoz
+b276ecc9426f4d50ae47553faefaf24f	37.42132	-5.96723	4	Salazar Manuel Luis
+b28746fe781e4c8792360d0351448701	37.25101	-7.19751	12	Exportfarms Sl
+b2877acdfd8d4be39f3c63aafaf80922	37.27975	-5.92885	6	Transportes Barranquero E Hijos S L
+b2c434d125464337a9488c0cba117730	37.25625	-6.95553	5	Agencia Marítima Portillo
+b2cbf1eebf9b42ca9493b6ae98723a25	37.31382	-5.89457	6	Clms
+b2d6918ee2914bd7a572abd89d290dba	36.87236	-6.17166	5	Grúas Manuel silva s.l
+b2f39d926a014f0fac07b8215d2adb18	37.37664	-5.92342	6	Doval Gallardo Y Camuñas
+b33b8bfc0aff491f8d68c8d84ab9face	37.50602	-5.64705	8	Chorro de Arena y Sistemas de Pintado
+b389198231924fd0bde353fc614df83f	36.61621	-6.20617	12	Suministros Eléctricos
+b3dabf1e8bc345f2aef4d927ed94d6aa	36.52998	-6.28339	5	International Ports and Shipping Services
+b3e8a8676a754a1485d7590cf777a100	37.45738	-6.05668	12	Tello Profesional
+b406c4d1418e4635b61de760dc27f60d	36.69787	-6.12537	5	Espacio Flexible
+b40cbba238fe4d728dedcbfab1407b3c	37.35731	-5.98619	8	Limalcan
+b442caa59ca840349ea2f05d7aa03239	38.75248	-9.27518	5	Trans-Tourém LDA.
+b48583ff640941bdbde4dff2c54cea00	38.90243	-6.33567	5	Autocares Morcillo
+b50a8f9df1b747c3a76035da95d95643	37.37804	-5.88327	12	Temancer
+b511bc12fbc34288b1d8d91379df92a3	37.41759	-6.03335	4	Lidelsur
+b524c990513549ef8e4bb95d2b2d2099	36.50385	-6.26677	5	Cayco
+b54c9a4364884049a44b40a44e4adb5e	37.40552	-5.92999	6	Transportes Santos Díez E Hijos S.l.
+b55d91da3ded4128889007e37cacd3be	37.41353	-6.15591	6	Gabriel García Rodríguez
+b5849473579245399584a1f838843e6e	37.32594	-6.84028	5	Enumplis - Logistica Integral
+b597a07272f84f93944e95eda341b69a	38.80662	-9.10230	11	Estação da Bobadela
+b5eecaf40d7c46bd96cc4ca75705be2e	36.10055	-5.47752	5	Transgesol
+b60fc842f620434a809c09c97f6bf295	37.37379	-5.83121	5	Ups
+b61b6420820140efa5f41fcfd34adf51	39.36375	-7.13582	6	Sanvilingu Express S L
+b683246cb6784262addc41b069e2bd5b	37.19085	-5.79072	5	Transportes Valiente
+b683c8f744de4b1b8ff75c892b0f1e33	36.47198	-5.94640	8	Panelados y Lacados Andaluces
+b6f1ad14a75845a2b68243b6dca75330	37.27736	-6.84336	6	Transportes Francisco Cordero e Hijos,
+b7047ac44fee4911a5a6644c2a75d215	37.48812	-5.92713	8	Reciclados Llorca
+b7196d7b0059448b9be8cce72834f5b9	36.81753	-5.74605	6	Angel Vega Girón
+b71f2de8e842467eaf5683a70efbbc3a	36.71275	-6.12694	9	Transruizjerez
+b7581148500f4631bb444a02a3a6b2b1	36.13330	-5.35000	5	Eastgate Freight
+b76054addc584156abbc9c195c8d20f5	38.27575	-6.92021	12	Canoliva
+b782aea409be47e2be33953b0a420bcc	37.29130	-6.89584	5	Gruas y Ttes. J Infante
+b78787a945f5442f9b718c7d8ceaf043	36.16175	-5.35509	12	Ipm Maquinas Cádiz
+b787a2414cff41d6918fa5ef29fd46ad	37.15027	-8.30561	5	Torrestir Algoz
+b79f93355c5e48589dc632f6192624b3	36.16169	-5.46394	5	Satransa
+b7a47921d399465596daead733c80840	39.60793	-8.98820	5	Gommo Arts
+b7a8072d5c164fb99b68d0eec539e573	37.27701	-6.99762	4	Atlantico Sites
+b7ecbebf660744fdabf6d0f74aed54a2	38.26051	-5.67834	6	Miguel Hernica
+b82ad76227a04004876d2b85a47c4eca	39.67204	-8.99271	5	Transportes Radar
+b82b7e49b38343468bda24c33d4b1770	38.97313	-5.79578	4	AQUANEX - Villanueva de la Serena
+b836e412be64448f994854554fcdf36e	37.67990	-6.65755	5	Transportes Hermanos Banda
+b8696602f52d4c118d7adf3dd6732811	35.77329	-5.80118	5	Group Inter Five
+b87fc3711b954e3a8c4ec48e5b59fb52	36.86355	-6.17167	12	Manuel Tejero
+b8936d302c6c45c9949a77ae1d4a1575	39.40441	-5.97309	6	Transportes Alfonso Martín
+b8e5f838504c4a83a3fb8c3bc1ac1c85	38.92520	-6.32277	9	Extremeña De Transportes Fran Sanchez S.l.
+b8fdc72fcff845fe90e477c4a02e3847	37.29329	-5.93182	4	Mercodis, S.l.
+b92657f8624c4244be27cd7fe223e5ea	36.52831	-6.28763	11	ADIF Renfe
+b940f2b112ba4975b705e23b1965ebce	39.14109	-5.92105	9	Transportes Francisco Gomez E Hijos,s.l.
+b949431bd6ba425297ea1bf0201b2a4e	36.76870	-6.36804	6	F Muñoz Logística Y Transporte S L
+b9715bd292d3449cb4e19e7a04c5845c	39.12360	-5.93329	5	Transportes Miajadas S.coop.ltda
+b9e2e093dea942fc891f2419a33a0ca7	36.53023	-6.29122	6	Euro Transit Maghreb
+ba31b06ac31e435a87c668881bcc802c	36.67639	-6.14109	6	Manuel Iglesias Valderas
+bad26b50a2524238a71cc3a9ee8796cd	37.42763	-6.04081	4	Distribuciones Híspalis 1997 S.l.u
+bae4d04baa374f1e9664ef7397caaf25	36.68252	-6.11252	6	Abma 2007
+bb0082046cab4e6b918d5faf159b536f	38.76368	-9.10420	6	PORTOCARGO - Transitários S.A.
+bb2929023b5c48449b5cb2b9447a0366	37.38348	-5.89790	6	Manuel Lara Ortiz
+bb40c08037484f13969883a0b85c2440	36.18276	-5.43554	4	Herbo 21 - Suministros Industriales
+bb7673c56a7f4ec2ba5f3216050df07f	36.17518	-5.43562	12	Esmartrading S.l
+bb7f6aaec98843c7b8cd4ff419de73d6	39.14223	-5.91655	5	Transportes Miajadas S.coop.ltda
+bbb17d89161049f689f979d9d14bca56	37.49993	-7.27317	4	CHC Energía Delegación Electra Servyven,
+bbb9e9e5464a45e5b38fe3eac87ec5ad	37.16258	-5.92745	6	Carlos Javier Tirado Martín
+bbc364f8067b4b08b4e9a8a4a3005d44	36.65234	-6.13215	5	Stock Distribuciones
+bbcea95e7c8a40cda9ae57204846e973	37.34673	-5.97922	5	MAIL BOXES ETC. Bermejales
+bbd245704fc94c7a8392d5b10546f016	39.35913	-7.13483	9	Tiare Trans
+bbdd7af5e4d440f0830e26303d2d7cf9	36.01832	-5.59881	6	Grúas Tarifa
+bbe2fdf694d346b888fcae527fb96dd7	36.11420	-5.47550	4	Divibex
+bbecf60478e9431ca2441fb8b3454bf4	36.61513	-6.20935	12	Cainiao Paquetería El Puerto De Santa María
+bbf000c77c84438598814405add099ed	38.73960	-5.66050	6	José Fernández Ortiz
+bc0cc60fbd844944b902264187064794	37.55144	-5.86326	12	Polígono Industrial Recisur, Calle 6
+bc1c9bf78a3d4707b405257bc3d29e62	36.69166	-6.09769	6	Transportes Atienza
+bc49f562734a4500b2d14e26eb7da97c	38.49680	-5.14181	6	Volpedroches S C A
+bc7c818c94814826b7659e98f624a225	38.05005	-8.79104	3	Macajo
+bc880cb5b33249cba4ce8ed5a7d72fd8	36.13011	-5.44524	5	Bernardino Abad Algeciras
+bcc55261662642ccacdb9a6f25635575	37.37161	-6.03611	5	DSV
+bce67a91604e49bba2c205839b53f2d9	39.68195	-8.62931	5	Transportes Broliveira
+bcf45aabc7ac428a92e0107eb9b7c163	37.34133	-5.80729	12	Frigoríficos Santa Ana
+bd3265a8d32146698a3670f42e4cf1b5	37.37655	-5.87891	12	Carlo Altiritiri
+bd3f3bb34cc34f1289f230b758433662	37.33409	-5.83907	12	Barcelonesa Sevilla
+bd4ec800e87c4c51b7d991362f194559	38.87602	-6.58455	12	Fdo Comercio
+bd5089e3a7c04344b7a67f8823c74494	39.97077	-6.38165	6	Transportes José Marcos Batuecas
+bd5ef9edbd6b466897d04c2753db61e2	36.65181	-6.12863	5	Transportes La Murciana
+bd75d24e4e4948699852d37c4652e506	38.84350	-9.36341	5	Portedina
+bd7700489c154d4491fa7547589a658f	39.43838	-6.27418	6	Rufino Cambero Niso
+bdd687b2f01241ceaaa2851882c87aa3	36.68127	-6.16045	5	Tenetres Transportes de Mercancías
+be160c07be8c47a091b5981505fcf933	37.41553	-5.99385	11	Ferrocarril del Alamillo
+be43d8b64d314dfb97a53471828102fe	37.67020	-5.98925	6	Victoriano Romero Gómez
+be5e038a3e1c40fc9d1ed942b860dfa7	37.33410	-6.03075	8	Chorreos Y Aplicaciones Del Sur Sl
+be781fe661f34f6cb4e0879486e69fd0	38.60424	-9.07763	5	Unilogos S.A.
+be849c034913425089541c3e69a4bac1	36.53151	-6.20171	6	Andrés Madroñal Atienza
+bec0b9eb88fc40b0b20c84eeb1e75e77	36.99855	-5.02738	12	Pabon Rubio
+bed63b03b4fb48a2b48f4f15d4974c7a	39.46323	-5.87590	6	Transerasa S L
+bee4e78b06424c9b8c7901babfc24245	36.75808	-5.50583	12	M.s Maquinarias Suarez Almacén
+bf262f60712747c999435981d338aa50	37.48492	-5.94333	4	El Cristo Del Perdón
+bf543ea132034e998ad3b7a6d872d260	37.28535	-5.98983	5	Carreras Grupo Logístico
+bfbd382b9ed04ef59f8b6033d5c66a41	38.97100	-5.86392	9	Carcetrans Sociedad Cooperativa
+bfd32ed84fb14d8691a08fd5001874cc	36.13076	-5.44724	5	Iberica Maritima De Barcelona
+bfd5ec7c531c42ef830b4be113851ed9	37.39913	-6.03938	12	Numero 60
+bfe2360bee434bdf9c87246305e2c7e2	37.37350	-5.89719	6	Hermanos Del Rio Granados, S.l.
+bfe3466802eb425b8067d438066896a8	37.35237	-5.99946	5	CAYCO Soluciones Logísticas
+bff606bc48544d108615dc2a01fa23d7	36.75256	-5.80847	6	Antonio Montalvo García
+c00640c307fa4f3dae2b17bcbe929a6e	39.33707	-5.49136	6	Gabriel Encinar Pino
+c00b88ef48b64e46b5a98a86377ffbb8	38.78957	-9.31267	11	Estacao Ferroviaria de Mira Sintra-Melecas
+c03005183fa94fcea34b5d0bf7bd678b	37.37433	-5.74206	6	José Curquejo López
+c06f19abd35440988f95f61262701117	36.16202	-5.35416	5	Ant Logística
+c0736f43ed7e41a9b43dee3d49b349f0	37.40910	-5.94992	4	Elmya S.A
+c07911f0f9364e7e9901bc5b7d9208d1	38.61448	-6.62453	6	Julián Madera Salgueró
+c0cb3b4cfbb7497fad2d219ebe0be644	39.12900	-6.85270	12	Coop Agraris Duran
+c0ce3b64c6e240e194d4d3538588d520	36.70003	-6.10536	6	Bautrans Sherry Sl
+c0e1635e5f45494d831aa9abcc8c9288	38.89153	-6.99696	12	MADERPA
+c0ed69f91a0f4f07873e69933d47bfa4	38.37761	-7.16963	12	Riosfarias Sa Curro
+c0f15f6c14a1497db6ec22070e02fcea	37.40548	-6.04239	6	Joaquín Pereira Morgaz
+c0f8f79016364a9e8aa847a186e960a1	38.70484	-9.23772	5	Jet Winds Lda
+c123ef22a7134c369aa85ba180d3efe6	38.50170	-5.82940	6	Francisco García Rubio
+c12f08bc544c4c43a25f7c4ceadf9e63	36.74710	-6.33650	4	Sanasur Laboratorios
+c1515bb12e594631bc70dbbf8978776b	39.41331	-7.24198	4	Estirplasticos
+c1683c5949834c92b3706e60bf4c5f67	37.37704	-5.90064	4	Valuvic Montequinto S.l
+c17f1e1fe61143209b3b27fa4d97838a	37.39227	-5.94857	12	Cainiao Spain
+c197638fb49143e7ba249706e76acad2	36.18496	-5.43619	5	Grupo Logístico Mellado
+c1b9b3c578524ad4a590ba28b905437b	37.42715	-5.97209	4	Distribuciones Vega
+c1cd030ea82a46de82013ab24ef97eb6	36.12951	-5.44487	6	Logistic Food Consulting, S.a.
+c1f23d1a82164c4ba7cc0f015446df54	38.74113	-9.27066	11	Vimeca Transportes - Viação Mecânica de Carnaxide
+c21ddd2fd9e14287a036de6b977052ab	39.13979	-5.92013	5	Transtello
+c245526e87ad4d61928a957c55df6e1c	35.77356	-5.79958	5	A.m.r trans
+c26b4c9194f84cbe8ca35d1557bdec34	38.87394	-6.96792	5	Rapiditos
+c2822df81728414f80abe81d2772999b	36.42543	-6.13534	5	Transportes y mudanzas Jose pinedo Rosales
+c2956662705243279d1da5c4f2382e92	38.71966	-9.15623	5	Cheeky Land Lockers 24/7 Luggage Storage - Lisbon Rato
+c2966eedd3354cdfb76093d863923166	39.91724	-8.62774	5	Jose Guardado
+c2a0f2f2cb1e46cd8762207c6ba0b4a8	37.37156	-5.90065	4	Bimaquinaria S.l.u.
+c2a2732fb1494a9cae1d5ac759ac4e9e	38.86938	-6.97083	6	Angel María Encinas Arias
+c2b64220603b4e399e78f68bcd38e38d	37.91949	-6.83589	12	Distribuciones Lorenzo Márquez Vázquez
+c2b7cb33a50840b8bbd2d68fd78bef3f	35.88894	-5.32696	6	Francisco Sánchez Cuesta
+c2ea790699f44fd094506a07b6b5aa9a	38.82611	-9.17400	5	MS Envio
+c2f129fda39149e8a3b8214c0b658e2d	37.34593	-6.04674	6	Isidoro González E Hijos, S.l. Transido
+c30a946fa07b44fd8c7daa006cac4c56	36.97776	-5.94729	12	Gestion Agricola Gonzalez
+c32e6e9a18544dd6949cd6bc3d6f0f28	38.56401	-6.35524	12	Jfcchipped Extremadura
+c370f9cd223a47bea17094c5b130fea5	39.72153	-8.92506	5	Alfaloc
+c3e4db6c472f432f9007a49dd480dff5	36.20933	-5.40823	6	Depot contenedores Transportes Intermodales Andaluces
+c3e958fe9f6c4c66bee0b876fa9a80cc	38.84729	-9.09197	5	Transportes Bruno Duarte
+c3ebdb7a65e641dda455f8457efe6c37	38.29824	-5.26068	6	Pedro Miguel Pozuelo Martínez
+c3edccb569c24a31a82c78cfc37bbb42	39.10379	-5.46945	9	Transportes Bermejo
+c3f4a2eb09ff475281f334d799ac4fa3	37.37757	-5.97548	6	Fys Agricola S.l.
+c3fb19abd0ea4693be8f1d2a05637a63	37.18961	-5.77820	6	Juan Cortés Fernández
+c4132080906f4492b5a7277692a3254a	36.16044	-5.34921	4	Gas butano y propano Repsol
+c431996725aa473d8569498c85bf8af5	38.44638	-6.37641	4	Almacén Santeña Distribución
+c43b5af9e6f44848bb606c79fa27cde3	37.34430	-5.84500	4	Vinossalud
+c4493ab26f5540a88f9f7bea9c548290	39.87541	-6.86256	9	Transportes José Linio
+c469c7c4fb514fdf94e525e72b256655	37.40157	-5.94220	5	Transportes Cárcaba
+c4765d234ecb4129ab5e97b4430f98d2	37.48335	-5.94587	4	Gas butano y propano Repsol
+c49213ece2ad4013aa2ea21ae493373e	37.54670	-5.86985	12	Lanaja 6
+c49282398d1b40e0a6268efc87400078	39.48497	-6.58336	6	Emerio Cordero Gutiérrez
+c49ab407e10745f49288bd4e2f51ea0c	38.88240	-6.93203	12	Ipal Logística Sl
+c4c77275a12643d883222216a7dac191	36.27814	-6.08953	4	Fridial Logístico S.l
+c4cb4ccb57be4efa9466de3c8b7b76f6	36.27788	-6.08335	6	Manuel Jesús Alanis Coello
+c4e097dd1d874f2fa7e192370354ece1	36.71338	-6.08851	6	Plataforma Mrw Jerez
+c516a38ba8fb42fca3da14850487b7d9	36.17871	-5.37487	5	ANT Logistica S A
+c520bf27b2e54f41896e40514df77715	36.81928	-5.74080	6	Antonio Hidalgo Jiménez
+c5464866298b43dc9fd2f1612f211c1f	39.05864	-8.89060	12	DHL Supply Chain
+c55b9fb18e44497c8ca0b999062139e4	38.87887	-6.97100	5	Transportes Unidos Extremeños
+c598bf97e992417ea62a2de76ac39d63	38.92252	-6.38998	4	Grama Papel S.l.
+c59aa25aad6847e8ad16fac87d95d91b	37.28420	-7.15262	6	Rafael Aletta Marañón
+c5b8baab25da44f29ae3fdf9c1cbabd6	37.25524	-6.51537	12	Manuel Medina
+c5b976cfc9664af291c2395694aa5ddd	36.50703	-6.26829	5	Go Planner
+c5f8965a010e4ce3a2b6a142f720f7b8	36.18400	-5.49295	5	Marcotran Transportes Internacionales
+c5faeab8c05a486b9d7f66a8d825d46f	39.00857	-5.53298	6	Rafael Sanz Marfil
+c6093c4b38144c578a966ea18747edc3	38.96266	-5.84766	4	Oficinas Centrales Seur
+c60e92214ed340d5af3a5b63f1d5b277	39.82157	-8.71603	8	Diartes Termolacagem
+c61c5597876841d68f50fee04a8465a8	36.49917	-6.27145	6	Artetrans
+c6328e5ad08d43ee8834276914700a29	37.69434	-5.12683	6	Transportes Coloniales Del Sur S.c.a.//oficina
+c637e8e1f34e45b39c60d295f87ae937	38.97913	-5.79376	4	Distribuciones Merlin
+c63d553cd1674c1d86734ae93584026b	36.42039	-6.15366	6	Ismael López Otero
+c67c7d48beea41d9b9d0f92c2b53af9f	38.71441	-9.13632	5	Afrijor
+c6c9ea85b8fb4eacae6b627934b9af5b	39.97594	-6.07066	4	Distribuidor Comercial de Gasóleos Repsol
+c6fc2d33dc254a8ea962be3fe4ca67b3	37.66145	-5.52244	12	Almacén Coino
+c721c1e1edba44cf8d97caf22462e39d	38.42448	-6.41548	6	María Esther Troyano Castizo
+c73488734543405dbde05eab9aabe72c	36.67107	-6.15004	4	Vidripack
+c7487d31bcd74ee4a754512b263e6ce0	37.34968	-5.83313	5	Solacarpinteros
+c75dd882ac904c908a30075f5c3bba6f	38.90967	-6.62080	5	Morfer Express Montijo
+c78e98614e3c4c55b717a43023de0b1f	37.38460	-6.06692	6	Operador De Transportes Gonzálvez
+c7be445a2beb4329a231d585513a6f83	37.54016	-5.07814	9	Cubas Castilla
+c7d6e8bc1d4d40fbb844b63a8b876839	39.81369	-5.67775	6	Juan Fernández Sánchez
+c7e4de39894343f78bd3a5ffc370f76a	36.45916	-6.19793	4	ISLATEL - Isla Televisión
+c8073bdfdb704236b73e62eaaf0a513f	39.36187	-7.13716	6	Emilio Salgado Sánchez
+c838d876e1d44980baa5ec4bbd27efe0	37.39237	-5.97478	11	Estacion RENFE Santa Justa, Sevilla
+c84c8f11df1b4e988f953d125fb734d2	38.59688	-8.66266	5	Lidl & Cia
+c8552c22a96545dd9748d6dc46b33cea	37.28107	-6.00088	12	Carrefour Salvesen Dos Hermanas
+c8579bcede894b75b5b2325f5c6abf7b	36.44385	-5.09444	4	Gas butano y propano Repsol
+c8bd228eb2564a5c9974820a164acb40	38.26402	-5.67122	6	Azual 2008
+c8d5a34a12894891a3fdaf16860c612c	36.69333	-6.10067	6	Marco Antonio Millán López
+c8eed876dcd749f281f73cd2e3e33f30	37.95123	-8.87628	5	TML-Transportes Três Mosqueteiros
+c8f9192d350f4675b4fa5196f4bff0c4	37.38391	-5.96750	4	Vicrisur Sevilla S.l.
+c91e1bf8ce3f4cc9963b156aeda79f91	38.75775	-9.11018	5	Helimotor
+c930e142d31e43668c4bfd72dcbc0837	37.46367	-6.00378	4	Pavimentos
+c94c6688321f48f8a0bd3232e6b0ff88	38.86858	-6.96735	6	Antonio Jesús Flórez Rueda
+c98242275c04425cae50d6cf5a755fa7	36.62479	-6.36103	12	Viña Los Arcos - Valdespino - Grupo Estevez
+c988533397a74fa3a52bb27c763e7872	37.41190	-5.95157	9	Domingo Hernando Sl
+c9bfec6ad29d447d8b26e6909c0cce3e	38.59307	-5.44154	5	Transportes Pedro Tena Arevalo
+c9e06b6a58a84b24a747312cb8e44d34	39.89298	-5.54197	4	Gas butano y propano Repsol
+c9eea9e5af0249fab96151c6c3aa63f8	37.36603	-5.95658	6	Dialce S.l.
+c9fd9f729d644359987e5228e2f0c191	37.37667	-5.89536	4	Distribuidor de Gasóleos Repsol Directo
+c9ffeb0e21814b70a1475f08bfe0ef5e	37.95639	-8.84557	5	Tracogas
+ca339a129a2b46bab981b5073b41783d	36.29297	-5.30217	6	Transportes Herederos De Marqués Almansa S L
+ca38a00c246449d0849df5e0c43cf7ee	36.62260	-6.35976	6	Juan Román Niño
+ca4034015ccf4253ad0de20cd6900912	39.08994	-5.46289	6	Benito Hidalgo
+ca518885de574a93940601e31bf694eb	39.99163	-5.60549	6	Transportes Gil Gilarte
+ca5baa9e4bcc4ee58eee2e2625219bd9	39.83384	-8.80502	5	GR transportes urgentes diretos
+ca6240cb928e494d89fbe546cc9bcdbd	36.59903	-6.23284	4	Tequila La Malinche
+ca6cebea05f14d7c9e020113e6dc6e06	37.38130	-5.88498	12	Panattoni Park Sevilla Ii
+caaaabb357c54e228f84c4be85dd31a3	36.20639	-5.42625	4	Fire Soain Protección Contra Incendios/mava Fire
+cad9acff9d26492c9c5fbbea5a11df1f	37.38287	-5.92377	5	Fitofox
+cada89aa220c4010bbcced26f4d8c3d5	38.89177	-6.99656	5	Dhl Express
+cb027f0ec8254068bba3084b61736b99	36.67946	-6.12657	5	Transportes Generales Comes
+cb276d2268fa434cb0fc58e7fc747cd4	38.91061	-6.35367	5	Unipost
+cbbe4d81597b40f282331631c0237b2a	36.12921	-5.45051	12	Asaad Amnad
+cc21fd40aa2d472b8df323656895b6f4	38.73318	-9.14475	5	DSV
+cc43d6be33b144faa3f3425cb7ba26d3	39.41125	-7.24261	6	Grupo Palo
+cc6729f80870490fbd4decc3c47e2546	37.65820	-5.52311	6	Julio Fernández Villanueva
+cc86a615c5ab4406a9dfeb8a5e327c29	38.98473	-8.97110	12	DSV
+cc8ee427e8d14b1697d8ed256fcc088e	37.38158	-6.13011	6	Francisco García Jiménez
+ccba972947824c37a0fb787f985de7e8	38.89846	-9.03654	12	Fnac Alverca Armazéns
+ccbcec6851e64d6b935717f9daef2652	36.43215	-5.16813	5	Matthew James Removals & Storage
+ccce623f876448d9a1a018f540fda08f	36.11305	-5.47255	12	Transportes Sabadell (tsb) Algeciras
+ccf53053cc2646789d2b472dfc9cfbb5	36.11453	-5.47324	5	Coaltrama
+cd3a353461be421183217d1fe35312bc	36.69260	-6.10292	6	Oficina De Control De Seguridad Sl
+cd582768e3fa4f659394742ac664110f	39.47417	-6.38785	6	Angel Pérez Parrón
+cd6ab810d81d4c989e6f402038703e01	37.26523	-5.99879	5	Dropservice
+cd6d2bb662024c28bf43514cb2db2f1a	36.13919	-5.45188	6	Transportes Directos Nacionales E Internacionales S A
+cd6d74353e0247b39726a468d739dce4	38.73498	-9.12326	5	Loja Das Entregas
+cd7bf21b6d9c41a38d12f77dfc5bd884	37.52059	-6.26774	3	Materiales De Construccion Aznalcollar
+cd957cdb9b224c67a92d7a0c9c4b9186	37.38042	-5.90077	6	Envos - Almacén Logístico
+cda7e780035d4725a3e17c9a5ef04d95	37.48547	-5.94257	6	Fermín Martínez Rama
+cdb6cc98ef7d4db5b45acc6febb47bcb	38.25701	-5.69502	9	Transportes De Ganado Alejandre
+cdb83bee843f4308b57aea07b8a82ee6	36.14061	-5.45519	9	V.g.m Docks Transportes Algeciras
+cdbac7d378ee48ad95f5d937963e8853	39.03617	-8.97064	12	DHL Supply Chain
+cdcf724468534bcd9ca178b3a8baf099	37.48975	-5.93785	6	Ramón Zarza Moyano
+cdd4aca20cc748c09a4a0cd1e7f3d51d	38.28378	-5.82421	6	Juan José Durán Chaves
+cde8ed1710bc4a6bb1a9ba59ec3bacd4	38.87471	-6.58856	6	Manuel Rosa Gómez
+ce10fb77d3b94d64b0c97aa7c154c082	35.77981	-5.80488	5	Sonesm med
+ce20ab180dd142888cd0981ce03b2033	37.12223	-5.45367	5	Pajotranss.l.
+ce29bb47f70b468086c9a30aaef79a0a	36.61026	-6.21892	5	Tipsa
+ce2d713666d44f699101e436ee2718af	38.88480	-9.04642	12	FNAC
+ce3d4e171b6d4ae5b5dc337263457c9d	37.33440	-6.13577	12	Transredosur
+ce52015ce30d4a49af59aa22206c32e5	36.53017	-6.29117	5	Maritima Bahia de Cadiz
+ce63cdb17f41463cb42fb392bf419236	38.93302	-6.69051	6	Puebla Y Estéllez S.a.
+ce8205413862449d89acbc3fae175660	38.66744	-6.98015	5	Transportes Francisco Rodríguez Morera
+ce895fbf0e5e42ed88a8cbc2be176100	37.41494	-5.95888	5	Cisterna Sevillana
+cebfc9bdea0a494798de789c134bce63	37.38069	-5.72619	5	Cubas Alcala
+cec4188189d748bb84936e9873812958	39.56299	-5.74052	12	Cooperativa El Parque
+ced4340c4c6a4cee9d119ef7637129e2	38.66780	-6.98222	6	Manuel Vaca Durán
+ceefc7d7ef8e40999efae553429ccca0	37.37245	-5.97731	6	Ensumar Enterprise S.l.
+cef163bfc044422cabb75aecc1b8c4b2	39.91570	-5.17428	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+cf1bf59b7ce24bde80402cc9c67937e0	37.25283	-6.94026	6	Juan Antonio Vega Peralta
+cf51e2b166b04176a85383c18d2461da	37.35072	-6.67994	5	Sercatrans Logística 2000
+cf54895572b543c184c5b76dfa035ad9	37.41994	-6.03826	9	Transporte Moyano
+cf555617d5894c738b32f4464aca981c	38.71359	-9.30983	11	SOMAFEL
+cfaa9a90ee7b41538472b5243e7bbc47	37.52937	-5.24994	9	Transportes Hnos Oterino
+cfb43dbf4de94de68a2056374ada4935	37.55877	-6.03129	5	Grupo Jiménez
+cfb50dd096b5445bbf28732835dc0f8e	36.49541	-6.26609	6	Oper Reefer Forwarding
+d0013e877d9a4ee2881dde210ef3bda1	38.68792	-9.33742	5	Qst - Quality Service Transportes
+d01e26725c7b46b19d89d610a6f12bde	38.85772	-6.45300	12	Pioneer Agrozeo
+d05e772eea2d4cd585c810e8acb7eeb9	36.77801	-6.36397	6	Manuel Jerez Benítez
+d08b3c9eb23d4d988ad9c10ddfbbccf5	39.03220	-5.71438	5	Anjamais Gonzalez
+d09eaab783d04ae5ab8d974e480443b5	39.01219	-8.73045	5	Transportes Ezequiel - Sede
+d0c99c2eaf384950b7895be1eab429c3	36.18395	-5.49325	6	Ruiz Troyano A
+d0ceeeea28874fca9caa9b170f8c401f	38.76030	-9.17979	5	Agimer
+d0e14028b75a475ea7566439308d306b	38.69930	-9.24171	5	Belimpex Portugal
+d0f4aeb387754b548bf8adf3e5a191b6	39.47920	-8.53923	5	MRW Castelo Branco
+d1198ce6c0bf4e3fb44151422e690d1c	39.45984	-5.87136	5	Gruas Martín Delgado
+d148245363434c6c85125ac77c7f9f6e	39.13221	-7.59212	3	UtiLar
+d158cf9841094fc3acdf9109e0948f87	37.37862	-6.00037	5	Imasur Servicios eventuales
+d196dd3530f74d7f986f3363af540aa3	37.40297	-6.03165	5	Black Bull Group
+d1b934f67c774421877d78040b128348	37.22902	-6.88895	4	Distribuidor de Gasóleos Repsol Directo
+d1f16a31c442466c97fb38cd943e11d6	37.69284	-5.12787	9	Tradiscar
+d20ff1e408cb4802a3e1902841e4dc5e	36.78399	-5.55950	9	Transportes Manolito Villalba
+d22c4fd060dd43698586201048d74992	36.45999	-5.72514	12	Legumbres Pedro
+d2326db9ae27482086d7ce4bd5c4c14d	36.42730	-6.14920	8	Hermanos Oliva Bahia
+d23c9f9caecd41db868e1e23f8480501	39.44813	-5.31854	4	Estación de Servicio Repsol JOSE CALVO LUCIA E HIJOS,
+d2b6e7b2932e47cf9ebacbbc3b78fc3e	37.61163	-5.82208	6	Francisco Manuel Campos Rodríguez
+d332577d70ef4ca698db74846badb6e1	36.77808	-6.35774	4	Gas butano y propano Repsol
+d3479cf11af9446e9e31e2a2dc789ee6	36.49541	-6.26609	12	Almacén Aalg - Iwe
+d369838eaf24473892cd02ccd81187bc	35.77245	-5.78995	5	Yasha & Partners Group
+d3995adc2dac47deb3bf6cefef889a46	37.36663	-5.88883	6	Gruas Sevillano
+d3a331ec603c448d81b7916b7bb60920	38.89245	-6.99665	4	Reysan Bebidas Badajoz Sl
+d3c2e57b0a1c44c39c42046ec71affff	39.46171	-6.37924	5	Grúas Transportes y Cisternas Gómez
+d3c54199add240ff8012093b254108ba	38.89148	-6.98541	4	Asun Solís Distribuciones S.l.
+d3f5e96d71fe43da97dfaa7dbbb48b77	38.77773	-9.21586	5	F.J.Campos
+d43485addfcb413d870cd65733e52074	36.98365	-5.94090	12	Palenquivir - Parque Logístico Empresarial Sevilla
+d448d81e2ac54be1a19182cf46cd4c66	36.75481	-5.81108	6	Pedro Chacón Merino
+d46775b960304ca180cd3f0e2899d605	39.58921	-9.02546	11	Valado dos Frades
+d4a2efc9b7be4603aba1cd39e2e75ca5	38.85829	-9.06926	5	Tudopararegistar
+d4fe658751ba4bda8038940510350e17	36.75254	-5.81155	6	Manuel Roldán Menacho
+d50c3fa9c14245dfae270f87d0f6448f	37.54865	-6.05555	6	Guillena Pacotrans
+d55050c25edb48f0a35c70c4f109e252	39.50361	-6.36787	12	Jms Dismarauto
+d550acd253c34ab19a0096a52d4570c5	38.91144	-6.61785	6	Santiago Mateos Redondo
+d5568279322a4e70a4e71a4a3be1a568	37.54045	-5.08760	6	Jesús Rueda
+d571baaf218d48769426d2def498e58d	37.80216	-5.10912	4	Agencia Distribuidora de gas butano y propano Repsol
+d58a882c4f1d45fca712c4863c878e37	38.67826	-9.15136	5	Lisnave
+d5ba45b0ddb648f7aa071f7ad890879b	36.47151	-5.94607	4	Distribuciones Losan
+d5de085b40f24584aaf3d5c30a1a0061	37.39280	-5.98517	5	Byciclo Sevilla
+d6098e9a51d34c7e9f2bc98de900cb17	37.24153	-6.94883	5	Hali Huelva Área Logística Integral
+d6568063b97b4d74b75debffae8da212	37.37803	-6.00132	6	Sede Central Grupo Lamaignere
+d6790db9cd994037b0b6fe9b4ea79922	36.70879	-6.11845	12	Tratamiento de Archivos - Custodia, digitalización y destrucción de documentos
+d69cac500ebe42c1a6eaaaf4b79f64e3	38.71354	-9.12286	5	Cais De Santa Aplonia
+d6a32f89109144b1b41bd9bf484ddfa5	37.41046	-5.71709	12	Frutas El Canario
+d6bd1ad3056349148891af60f7e14697	36.11096	-5.47143	12	End to End Logistic
+d6d35db357b54f52ab27777603116061	37.67727	-5.98479	6	Miguel Neyra Rivero
+d73a336ca1254926a00412a668f794eb	39.48372	-5.85887	4	Gas butano y propano Repsol
+d74baba727d646c6a1a4bf8e44d2e42a	37.32488	-5.86050	6	Javier Alvarez Torres
+d76556389fb1455f9e7bab595054aad6	37.52699	-5.15822	6	Transportes Dmd
+d7c3c274f6df4fd8b074865e5400f7a7	35.77647	-5.81413	5	Atbir delivery
+d7c9b5d7376a4769819d6a95ee9862c3	36.74869	-5.15540	4	Gas Butano Y Propano Repsol
+d7dc028f647e4ce69a210be05ddec56b	37.26967	-6.92844	12	Finca Cerro Del Almendro
+d815b3a2292a4278b80ac9e62d0fe815	39.08687	-5.62360	6	Moisés Muñoz Barco
+d8308f841ab84bdb86b3db166ff14e7f	37.18680	-6.50100	12	Chitin
+d870e1afb81f4d748528c5011229b05d	36.79801	-5.14064	4	Fire Soain Protección Contra Incendios/mava Fire
+d892d40df3bf495fafc36b6431d5b6f6	37.38293	-5.72534	5	Tipsa Viso del Alcor
+d8ac632f87874ca78340d636a58164a2	39.45811	-5.88244	4	AQUANEX - Trujillo
+d8ba0d1514dd4d4c8ff5ca3a20ca6137	37.26798	-7.02383	6	Francisco Castillo Hernández
+d8caa995895e47a791772c8a787d595e	37.39514	-5.87057	5	Transportes y Logistica Souto
+d8e08e18bf464f4f8463c3f8fd5b2d48	39.36031	-7.14155	5	Eurojola Transportes.
+d8f36afb3e8f4d3189e0672bc99008ad	37.12187	-5.45808	5	Tourline Express Morón de la Frontera
+d975c4ca31844c44bdca369f8956e29e	37.61274	-5.82649	9	Portacoches Lopez
+d98434f1e2da47dfb5e25645a34ea3a3	38.64168	-8.38434	11	Apeadeiro de Cabrela
+d9987ec1e0b5409f989f74577ecd1550	39.03833	-5.23455	4	AQUANEX - Talarrubias
+d9aafd5a78e34e0eabbb288c861684b3	38.87864	-6.97027	5	Dhl Express
+d9b80e4e0a6c4b4f99b3cf06c68b01b7	37.33899	-6.06554	12	Grease&oil
+d9c12ff01f6b441a98642143828540bc	36.12896	-5.44509	6	Samitrans Logistics Xxi S.l
+da0042657a9f4ae3b21f6b702f69c5ea	37.41709	-6.15747	6	Transportes A Delgado
+da139b2443a9476299485ce8cf2f7509	38.76060	-9.23133	5	Mudanças Mude Já
+da2f366b7df94d52a7804c7fd51b859f	36.13645	-5.45688	5	Mail Boxes Algeciras
+da3ef4c2e40b4210b0a1a831919b48c6	38.89752	-6.99953	12	Trevipapel Joker
+da53440b14ca4ed5b7e5be84a9b6121f	39.98920	-6.53576	6	Constantino Clemente García
+da79f533d5eb4becaebd6f79b0d30b1f	38.61705	-6.79720	12	Amazon Svq2
+da8d2aee30ce41c5b2737fef5c9b036a	37.37676	-5.92514	4	Perfiles Y Placas,
+da90fca146934cd18f730cbc07058e9c	39.27887	-9.26409	5	Stop Trans
+dace4dfe18dd49048ad68ccb34de5f16	37.39256	-5.94468	12	百货仓库
+dad2c3b65ee8494992651ba35f0e52c8	36.98270	-5.94116	9	Transportes, Grúas Y Agricentro Juan Fernández
+dad5022d9437440bac8666d367069953	39.73007	-8.91358	5	Transportes Radar
+dad7f2a761384fe5845dba5af3bc8a72	37.40689	-5.96602	5	Prosegur Compañia de Seguridad
+db0cae663266488dbea5d7c5da402660	36.11000	-5.43643	5	Yokofrio Sl
+db129398a85044178061cc6b70aaf6ae	38.23762	-6.01106	4	Gas butano y propano Repsol
+db47d0adbba8437dbd7e9817b0a291a3	36.20426	-5.40990	4	Grupo Cuñado - Delegación Cádiz
+dbcf9cfb5bc44cc1bbfa1e305d33d092	37.31064	-5.89018	9	Logística Codi Seco
+dbe175b5e8c147deb061e1908be4cbe6	38.76006	-9.10333	5	Portline
+dc24fe03ffd144488f9f047ca896d1e7	36.66585	-6.13380	4	Ibericos Arguiza
+dc34326002f44e8cbc977fcea5a6d57a	38.92985	-6.34178	6	Ragaldu, S.l.
+dc36eaf7d3f241259662e1c7edea656b	36.70164	-6.13979	4	Districonvalda
+dc37b0c67a774a74871b83b39fadf19a	37.27322	-5.99716	4	Corporación Jiménez Maña
+dc4d9605cecf4128b4991ba98522067d	38.79071	-6.37312	6	Nicolás Díaz Blázquez
+dc4f347895474cd8b3fdddf2983d1ca2	39.35856	-8.99894	5	Sotrapex-transportes Rodoviários,exportação E Importação De Cereais Lda
+dc73bf38eb1f44949ac79236ebad032a	37.33771	-5.84568	4	Tase S.l.
+dc88a52a90824d3eae886d3d71178ab9	36.11231	-5.45741	6	Logistic Solution Isar Sl
+dc9eab9a2b1b44fd96c40fea4b57d7d2	36.12282	-5.43928	5	Partida Grupage S. L.
+dca95455bfb24e869a59ccc2f50bdda4	37.16065	-5.92634	6	Biocetrans 2020 S.l.
+dcaa8754f2c1490ab4694c53eada53d5	37.35343	-5.99986	5	Mertramar Sevilla
+dcb69d732ba34e4fad27b432ebb39f32	37.16713	-6.13306	9	Transportes El Curita
+dcc77abe1cc34419a21293b37b2fa614	38.71346	-9.14217	11	CP - Comboios de Portugal
+dcc85555249b427aaee89943b0eb6cdf	38.92114	-8.86657	5	J.H. Custódio
+dcd6bb55ac3a406fbbf84416ff52fb80	37.39009	-6.00211	5	Transportes Tavallo
+dcdded396d254c118679a1db5131bcf5	39.13779	-5.63155	12	Distribuiciones Escobar
+dced953931824dc6a16418515f059ac8	36.36791	-6.17845	6	Solventa Service Center Sl
+dcff16993f8a4a3cae01483ec2e03df9	36.72229	-6.09425	9	Servios Urgentes Ms
+dcff796f471e463a9ea16db24a9223e3	37.37430	-5.88552	5	Transportes Ruiz y Bejarano
+dd23332e0e794b5f83dd8354bdd70cd7	38.70505	-5.30174	5	Adif - Almorchón
+dd35082b64fc438096222cac0ca4f258	37.54623	-5.99645	6	Miguel Sánchez Castro
+dd39508c20964a3c977967354ef0c926	37.28719	-6.05079	5	Travir Isla Transitos
+dd47441d5ff0408ead6d83b8d3b37642	38.92207	-6.38891	12	Amazon Dqe2
+dd4885c0e7714a02beeb0693b047e0ff	37.11137	-8.12389	5	Caruso - Ciccio e Bello
+dd5a2f80975a482fbb90b8ef630dce36	38.89748	-6.99921	12	Palets Guadiana
+dd73c4251b564d6281baec55105f4360	37.32936	-5.85528	6	C.l.i. Alcala De Henares Logistica Internacional
+dd865a8d2c514b8593d0b1d8b2a52804	39.46198	-8.66035	5	Transportes Faria Rodrigues & Filhos, Lda.
+dda2985911ce4a8d8644400f2a3ba6ab	39.47192	-5.87540	6	Urbano Martín González
+ddaa6756ca3d461c8ec06d5a0c507a60	36.53046	-6.29132	5	Cadiship
+ddbae5f56eba413fbb56e487d10e8b74	37.61208	-7.25021	6	Domínguez García, D.
+ddfe898b72af4f07beb112b37317c84b	36.76154	-6.36348	4	Distribuciones Cuevas - Cugadis
+de02f60016bb4dd9b567f721f44b62f8	36.17773	-5.37320	8	Lacados De Carpintería Metálica Campo De Gibraltar
+de710a748ef54e9dbf2dd7ace209fd86	39.55819	-6.41596	4	AQUANEX - Casar de Cáceres
+de79b580fc20499f84cb8a90c53e8bda	38.86475	-9.05643	5	DSV
+de79d7c3034f4c918bbf9ee4ece1f80c	36.51129	-6.27707	5	Transporte José Delgado
+de8b2df5a33e41da882a2c3890b2c1fc	36.37653	-5.22080	9	Ttes.movicda.s.l
+de90df65f1c2402391315e3ce8d3e4fb	38.81003	-9.16262	5	Play Envios
+dea253d8a7a44383ae2a0a84a44251f7	38.55105	-6.23946	6	Fernando Suárez Báez
+dec874f5ff1245a799b67ff548d63168	35.76231	-5.79513	5	BFTL
+dedd9313ae2e44558385e39297807495	38.71016	-9.14031	5	Absolutamper Unipessoal LDA
+def5b10c17944ff6a0564b10e5331a6e	38.77278	-9.15972	11	Lumiar
+df15d3a239f844e9a6244df78ab53bd8	39.48989	-6.58003	4	Extremafrescos S.l
+df17f42b2ef941f7a5bbc82d65e35a34	36.53418	-6.29401	4	Sertrain
+df6437952a2644f3b668a0b58e9e8c3a	37.38312	-5.93259	4	Representaciones Magenta 2012 Sl
+df6d504bb1cf49f8b329b2518f032632	37.37574	-5.88992	9	Logística Magna Española
+df877852d21145f698a48d3ac98be52e	38.57795	-9.00095	5	Torrestir
+df8c7a4f29fe4bc3b504d929ad1acd0c	37.46589	-5.34646	6	Angel María Ballesteros Márquez
+dfa75ebc28904a41bbcbb6bb7f411e42	37.13303	-5.45320	12	Palomo Y Rodriguez Sl
+dfddcdbaf06f4fd1b7327a43380d3fbc	35.75562	-5.83726	5	Ashams Tours
+e003b041680a457599f1d84f7c3d08bc	39.45830	-5.86908	5	Asistencia y Logistica Martin Delgado
+e019554e387f4b7999ef03c33f6b305f	36.85096	-6.03983	12	Reforben Sl
+e01a076dc2314130b2b2bf2ca5cafa8f	37.35412	-6.04308	6	José Luis Ruiz Cano
+e02d9fbafc36470f8a9525d9578713bc	39.41347	-7.24189	6	Ateia Valencia
+e049039f3cea42d98718d7f8051cf592	37.28843	-5.50411	12	Hacienda Patas Largas
+e04a62be3c8647c89a53d603a7429f01	37.46347	-6.05891	5	TransNatur Sevilla
+e057ff1551cd46628bea37d96bd02d0e	36.11953	-5.45454	6	Francisco Mateo Pérez
+e0714efcbd244aa5a4046ceaf25c1363	37.29286	-5.99572	12	Grupo MAS (Oficinas Centrales)
+e089d5db7ba54e4fb9cba6052dcfc3c1	37.28355	-5.99737	5	Dhl Exel Supply Chain Spain
+e0a08c764e1e4bf1898a5c17e8053a8e	38.09322	-8.20860	5	Distância sem Tempo - Transportes Unipessoal Lda.
+e0a20065eb10453eb8d9697ed0f93833	37.65376	-5.08184	12	Fumigar Plagas Sevilla
+e0cf80233bbc49caad0729d1b78761ef	36.66599	-6.12874	4	Guadalete Disribucion Y Logística S.l.
+e0e67c97538b4d5e9fdcbed29bdb68d9	38.42073	-6.40562	12	Maderas Biosca
+e0eaf4c3f2684c04a9a41eba53f23ed2	36.11337	-5.45669	6	Amana Express Messagerie
+e0f6abf3a8aa496ea77a56858c5f868d	39.55805	-6.41776	6	José Pedro Talavero S.l.
+e10bf6b32e0e4ba4b326ca9dc55ab9b2	37.26945	-5.99426	12	Trainlogist
+e114e029e070459e8529c9255677d143	36.87016	-5.80702	6	José Luis Rubiales Bernabé
+e129c638dcdb4f8183b36c4a3b7dab0d	37.35467	-6.06119	5	J. M. Alonso
+e15d7c689ecf4ee38ffb43c654a049ed	38.69270	-6.41347	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+e16d5a8b3962499d885d6560a80776dd	38.94667	-9.22104	5	transportes florencio e silva lda
+e17c5bce9d0d4bc9bf7b295bb8515adc	38.33427	-6.47357	12	Descargas Leroy Merlín La Pobla De Vallbona
+e1801f3a4ace4eea8e63262fc3952001	38.61252	-6.51070	6	Translleralva S.l.
+e196838bfccb493ab0b07b142d5dca83	37.31755	-8.55536	5	Transportes Quintas & Filho Lda
+e19af81acabb4dd9aa67d7bca4f710e1	39.44888	-6.48764	4	Distribuidor Comercial de Gasóleos Repsol
+e1a0a49797be45f4a33a26a33479ed62	39.36369	-7.13487	9	Transportes Anidomi
+e1dd965bb0954cdd8092b65fa6b4ac49	37.48450	-5.92853	12	Kms Technology S.l.
+e1e2e7dfdbf341ce967ce6ad7324a0b9	38.08829	-6.26608	5	Excatrans Rafa S.l.u
+e1e6f7f344b442f1a22e39485ddc327c	36.11335	-5.45790	6	José Gil Silva
+e25409c3a5d34d8b952d1bbc68f4efe3	37.31180	-5.89269	12	Almacén Muebles 1 Click
+e254bc66d02f4310b91ae0eb2d4b1a52	37.38899	-5.99960	8	Galatea Promoción Y Gestión, S.l.
+e2b892e99c454b1e870d71ecab3b0360	38.85640	-6.98889	12	Laguimar Siglo Xxi S.l.
+e2c03eee92fd4b06bf98338d0c2ab50b	38.98207	-5.79478	6	Rapi Villanovense S L
+e2c788726b254685979a40b12f14b992	38.48262	-8.79310	5	Lisnave Dry Dock
+e2d1308d177649ae8cf452c05e399d6c	36.17400	-5.33754	5	Transportes campo de Gibraltar
+e2e238f5e7a1413b833421fde4b2b24d	35.86965	-5.52940	5	APM Terminals MedPort Tangier
+e3622d53486f4ab5817188a9b7d0814d	39.69186	-8.88221	5	M&M Express Transportes Nacionais Expresso
+e3747db39d1c4a90aad9f9c568ac3f8a	38.76033	-9.30646	5	Iberoriente - Importação e Exportação De Artigos De Menage
+e379a95147be4114802c2b2e2dcfcb3a	39.33239	-5.48064	12	Edar Logrosán
+e436811fd0bc4ee3be49005574e7651e	36.53046	-6.29132	5	Reject Cargo Solutions, S.l.
+e44aa0b9d35447689533de17d8e73067	37.53219	-6.15151	6	Francisco Romero Giles
+e44b846cc8474d48aa1ed6905c9681fc	36.70640	-6.12327	6	Salvador Marchante González
+e453be9500b847319d5aaf11a818a135	38.74974	-9.19030	5	W10 Transportes
+e455947e97554dd7a7683358d90d523b	38.75852	-9.21834	11	Estacao Amadora Este
+e48c54eccd494bba9874026a553cdb09	38.87417	-6.76870	6	Blas Manuel Carrizosa Romero
+e4fe32135b484d5397d703d8c7421263	39.48685	-6.58375	6	Pedro Montero González
+e5328256d53c40949675ee2f699b7e58	39.01345	-6.01069	9	Antonio Escobar Gonzalez
+e544c8267e2e48bf9e79eb1d031d3eda	38.92610	-6.37909	12	Idl Merida
+e553a15d1d994d298c895a834ec4869c	37.88222	-5.62292	12	Ind. Quimicas Martinez Fernandez
+e56aee5e6e6647138fb6ddca915f1d54	38.64339	-6.48107	12	José Alvares
+e59101e35b314c02a73f321791c8849e	38.92308	-6.93916	6	Julián Torrado Gamero
+e599d3b363cd49bfa199387f40be1bab	37.84548	-5.76536	5	Transienort S C
+e59f7b68b27d453192b937008a4114ef	37.14086	-8.53412	5	Transportes Martins Bulavca Lda
+e5b9b14751fd4aafb70d4fad8647be89	37.37703	-5.90087	4	Rosco & Olmo
+e5c24de3e5194f71b8cf67d62dcf1af2	36.17173	-5.35391	6	José Marcos Marfil Izquierdo
+e5d28b6713704483a818be8e9bd80a2b	37.37803	-5.89934	12	Valuvic Toys Distribution
+e5e8daffeb194e1abfa315752e23bbef	38.41876	-6.40344	5	Endafreg
+e63f12d9d27f40adaaef291b336f8e7f	37.56409	-6.74994	6	Transportes Y Aridos Onubenses S.l.
+e6515a5e62d44519a4d70325bba802fa	37.38083	-5.87977	5	Tir Sevilla
+e6b4f529abc446e5aa4cd76808e744f6	37.47637	-5.64782	8	Chorro De Arena Y Sistemas De Pintado S.l.
+e711efa32d7a4fee9e309b3db0f45108	36.92253	-6.07158	12	Elecnor Lebrija
+e7373d634c974909a7e0bc2ea8f8b404	36.60558	-6.19537	12	Enercon Wind Energy
+e73bde1c08c644d59578377cf40f8dab	37.32298	-6.06797	5	Cubas M. Sevilla
+e746bd3f86124a489b45e9d4192169d0	38.69356	-6.44421	9	Transportes Tomas Fernandez S.l.
+e76becf94886408785a7c1b87c71ffd3	37.48193	-5.94199	6	Gls San José De La Rinconada
+e781098c5d454dd18284bc134e021054	39.62150	-8.88295	5	Alda Fidalgo Transportes
+e7beccaf8f974757b111df52e2f8e680	38.90818	-6.35996	4	Canal Extremadura
+e7c13ab076d849f891d20f6a76b405cf	37.38306	-6.00113	6	Miguel Angel Jiménez González
+e7cf847c9496412a8d992a9ecd96f9b3	38.92115	-6.33376	6	Román Díaz Flores Fernández
+e7f287a7795d4b0499af3e7579ebe800	37.38309	-5.97258	4	Café Bazar
+e805256658c44965b76e17753ebd84ce	37.36293	-6.54397	12	Grupo Fico Huelva
+e8467c50192c47d9bdf5446fb4836a0d	38.16471	-6.63036	12	Komvida
+e849f85a552946de91dd2feb122bc1b6	37.40084	-5.97894	6	Naxos Blue
+e87cce9ca0064ad3a21357c8866d3a5e	36.70946	-6.11167	6	Transportes Lorenzana Sur S L
+e88bdfc4e079425cb850336e55082860	38.72040	-9.23389	12	KUBOO Self-Storage | Carnaxide
+e8b230b1fb514d21bad70f1a72690884	36.52565	-6.18015	12	Finca Los Yesos
+e8d19d6399c34ab4b808e70efb2937cd	39.19454	-9.26645	5	Lourifrotas
+e8dbd58438f94467abef211e4672f458	36.12777	-5.44436	12	Antonio Manzanares Lozano
+e906ba2c752f44c0a5bc6966ced10143	36.75191	-5.81212	12	Punto Limpio Arcos
+e91a49fc28ff4c50a3be6cef6291e57b	37.89678	-6.56006	4	Dalbert Internacional, S.a
+e96a83925de4478eabf0a64d95f743e8	38.92584	-6.39103	5	Servisuar Cjs
+e96dd26c215945578cc75c631fad0abf	36.67643	-6.11766	6	Transportes Francisco De Los Reyes Izquierdo S.l
+e9762b8dc6024cc3a7e00255ff101e76	37.35197	-6.05856	6	Airtransa Transportes De Agentes Independientes Reunidos Sa - Oficinas Sevilla
+e97a939562984e4b9f3069dc25819b7f	36.49688	-6.26525	12	Brigada De Mantenimiento. Diputación De Cádiz
+e9922fe3c99a45e0827c40c161ef2800	38.86477	-6.98406	6	Alefrio
+e99f6216623d41f69257792563536a00	39.65108	-8.98914	5	Zimex
+e9a9c99a7eca4059a8dc632c7108d533	37.37327	-5.94324	6	Cubas Antonio Garcia Pastor
+e9d8881d61d34789acb654df8846974f	37.36877	-5.97677	6	Portes Y Mudanzas Sampe
+ea01fabd32764df291ce56e07e79fa63	38.27528	-5.67724	4	Distribuidor Comercial de Gasóleos Repsol
+ea150a66ecd644d595b076ef35f5bba6	38.56469	-6.34806	6	Andrés Cortés Arriero
+ea264e62bd7c448297b223d6aa9f31a4	38.64835	-6.49017	6	Transportes Extremadura Andrés Fernández
+ea539c4142df43e8835925cf712cff8d	39.89175	-5.54494	6	Conducción Y Mantenimiento De Vehículos S L
+ea59a03f3e0540a9ab4e84b71d00d240	39.59838	-9.07088	5	Transportes António Mafra da Graça
+ea6de185ae7c4ee8b96ab85c625830de	37.21257	-7.05103	4	Andalusi Distribuciones
+ea93da42f94c406e8595d10746f65141	37.08981	-8.23487	5	HoReCa Matic Lda
+eaba490de1264d40b087b8c3a8f1293b	38.64297	-9.15535	5	Mapapadrão, Lda.
+eabb0fefef1c403d8b81319fd710ffd8	36.27780	-6.08612	4	Romero Abreu Hermano S.l
+eae39dc4cbaf4c0691c1c6ba7c8a593c	37.00414	-5.02394	6	A Demetrio E Hijos S L
+eaf1c1bf8d12464990a164cf6c3afd1b	38.08545	-5.80682	4	Distribuidor Comercial de Gasóleos Repsol
+eaf77ef05ef44dfc942d32ea889b7fe5	36.12502	-5.44278	5	Agencia Maritima Condeminas Cadiz
+eb160e1526aa4f8ab6e2563a3c63b480	36.35589	-5.23209	12	Ustore-it Buddies
+eb315058c69e4ce4ad7786d98d0844d0	37.33310	-5.42112	5	Marcotrans
+eb3eaf5e023247a59d46526cec017aa2	38.86827	-6.97739	8	Pulimentos Gamero
+eb76c2c02e334c378ca7b34d2888223d	37.38058	-5.99819	4	Interecotec Sectors
+eb7980d507be4d2282129efc7b63d177	37.33317	-5.82953	6	Transportes Y Grúas Andrés López
+eb798bced5314dd39ef19d43ba42e76d	38.91183	-6.61584	6	Carreras Grupo Logístico S A
+eb86cadac7824f508143268abe76be39	37.43250	-6.03945	6	Juan Luis Pantoja Fernández
+eb8b7998da8a43b8b2ff6d305abcfd2a	38.77580	-9.29479	5	Costa e Madureira Transportes Lda
+eb98a74057e9410a86156528e67cd272	37.59135	-5.87604	12	Adina Exagri
+ebdc8419ad5e433ba3ebca5d442f12d6	37.30960	-5.97767	6	Team Logistic S.l.
+ebe10102f2ee4a30934ccc657f590d4c	36.42918	-6.14826	4	FRIO ELECTRIC CHICLANA
+ebf4b9da11fe4c748e81b709575a46a1	37.23856	-5.12920	12	Rolia Pharma, S.l.
+ec0ff3fb7be94aa0875f59270a986080	37.70710	-5.09614	12	Montajes Y Sellados Del Sur, S.l.
+ec435df2d6a444489bfc60ea837c68da	39.22434	-7.01186	6	Transportes Ricardo
+ec642f7c32424f8f8dd17e7b52160152	37.18555	-5.78014	12	Ibérica De Granos
+ec688c71c734428e96aa4a737fc9ee2e	39.06934	-8.87339	5	Shipping R Us
+ec6e99c8d88f438fbf9e156c119e029c	38.36431	-8.46918	3	Via Argila - Materiais De Construção, Lda em Alcácer do Sal
+ec7536f247344c4ab59149faf3547c08	38.97705	-5.79499	6	Pedro Tejeda Manchado
+ec8c23a492c1432cbc4de7ce31d8cdcb	39.45768	-5.87384	9	Transportes Tomás Jiménez
+eca0c5ba7b784fb8b92f3188abeecb22	38.71126	-9.12829	6	TROVISCO AIRES & CARMO - Despachantes Oficiais e Logística, Lda
+ecc1f2a88f5542048dec6e31aa40f35f	36.41790	-6.14547	6	Francisco Tocino Rodríguez
+ecf0791a22e94a959597df0c27c3d529	37.25798	-6.82326	12	Agroquímicos Gallardo. Descarga Fertilizante.
+ed3ab844893443a789737556289fb455	36.42915	-5.16985	12	Exclusivas Comerciales Maherji S L
+ed436d3945be4fe8bba76fee3cb391b6	36.11340	-5.45824	12	Saginver, S. L.
+ed74acc8e98048f3974191e12cee71fe	39.35989	-7.13739	9	Transjociles Sl
+ed9ebee677a14594869bb74ca6e96742	38.89841	-6.99771	12	Dulcoex
+edb75b686a3c4fdc990882d92053a8bf	37.57384	-5.91678	12	Primor Fruit 2 El Viar
+edd389d50c8043dcad13dbe345d08514	37.48868	-5.93349	12	Almacén Droguería Marina
+edd44338716d40a5895566a771b98ce2	37.28321	-5.92680	6	Rutranse Logistica
+edda39316aa745dca1e3764814887b4b	37.21838	-6.94724	12	Esferas Dióxido De Carbono Carburos Metálicos
+eded86be42ac47388f21353f9de24ab9	38.86347	-9.11075	5	DSV
+ee015642481941c5bbf68243c7ec291c	38.95102	-5.86041	6	Texeira Aliseda S L
+ee61c9a5053b46e08728e5ebd782d4d9	37.36265	-5.75516	4	Distribuciones De Bebidas Carrión,s.l.
+ee7bb45579294c1592657403e494515c	39.24129	-5.19025	12	Huelva, Bonares
+ee7f17a4f1894bf686f1f7dba838d4d1	37.37301	-5.93876	5	Estación de Mercancías la Negrilla
+eeb1ce172f134c088f536db356a93e9e	36.11172	-5.47451	12	Padilla (embalajes Y Cartones Del Sur)
+eec25baf55f34893a7cd30dccbcb4960	37.39116	-5.91972	6	Natividad Alcoba Monge
+eecf5a74a4d541fcab5db14f41609d90	37.35844	-6.05184	6	Portikeando S.l.
+eef6918709f5493bbc34b05da6119101	37.89564	-6.55885	6	Transportes Hnos González Aracena S L
+eefe21bb639145a4bba0c25b22e559f8	37.30935	-5.88938	9	Doyratrans
+ef486a132173442c8ee813ed7ca0a6e3	38.91797	-6.34447	4	Servicio Mantenimiento Oficial bombona butano y propano Repsol
+ef49a04bf2db4a50976ad89e0961caec	37.25900	-8.30120	3	Fernando Dos Santos André
+ef7bb2d194a54c45a897d9b0bc5b27fe	37.48896	-5.94709	6	Juan Jesús Jaramillo Rivero
+ef88abb5e7bd4ab6866139eb4ba7bb8e	38.82050	-6.21588	6	Juan Francisco Y David Ortega
+efd067f23d8a42108480760eca9aaf6c	37.36858	-5.87523	4	Severiano Servicio Móvil S.a.
+efe3bbe5479742299cdc2b3d3ccdca4c	39.80046	-8.78248	5	VVT
+eff822e25e9b40ec8589fedd7a301075	38.30070	-6.20783	6	Manuel Escudero Muñoz
+f00e4b580ff84150bc26630101ca41cc	37.28861	-5.99069	4	Distribuidora Andaluza De Refrescos Sl
+f00e4b9454224f179c7009e5d1f127d3	36.93286	-5.26498	9	Transportes Y Materiales Izpega Sl
+f0137486ff6947ebbde31d469f62c720	37.36049	-5.88411	6	Rolutrans
+f0560cdfec3342ac9dd076a343ad49a4	37.38744	-5.90774	6	Francisco Manuel Gragea Torres
+f0915359a6c8432389caaa9f1b45f91d	39.34869	-6.17028	12	Almacén De Construcción Pin Pon
+f0be33d8814d4081a0722798bdc8dce8	38.90953	-8.64559	5	Transportes Faria e Oliveira
+f0ef32b448f44aa081631a00fc84eca9	37.35419	-6.14297	12	Ampliacion Teknoservice
+f10e48a3dbda4fe3ad6fc16c7492be6a	37.30427	-5.97122	5	Autocares Lemus Vela S.c.a
+f1531b7725f04ae59092377be273ceac	36.81210	-5.74594	6	Alberto Moreno Galván
+f16b6ec4adee45b29f726a4073faa0f3	37.42835	-5.97586	4	Renewable South
+f1c8e4c1e883474fa23a0cbc1d2c3531	37.24066	-6.95418	8	Chorro De Arena Pedro Y Pablo Huelva
+f1e063a56afb479b8c214e1e509715c8	36.62321	-6.20186	6	Peixenor Cyb Sl
+f20748545dd84aecb3169a84ea225722	37.38537	-5.95563	6	Carlos Benítez Campos
+f20d43ee04e94f0a8b8d1d3f25a74539	37.39240	-5.93876	6	Novo Armazém Servicom Mercasevilla
+f21935e1714e4673a669ddf9ee1cfe61	39.03148	-8.96626	5	Luís Simões Logística Integrada
+f22ae0190f6d4d2c89f5a770dc1f1251	36.53416	-6.29431	5	Intpss - International Ports And Shipping Services Sl
+f23692af36b74b25a71bec36bce3c581	37.46344	-5.60374	5	Dhl Express Sevilla Spain
+f26b9d5754ce4026bbce9074f4527227	37.20204	-7.31646	4	Distribuciones Marcial
+f276a294c56e478e82ed7c06556c98e2	38.37854	-6.58574	6	Juan Manuel Milara Baena
+f28db0f47b9c47b9941fe2d4d500bd7b	37.34712	-6.14506	4	LUFILSUR
+f2c28de00e3248069d39c7c2c58a56a0	37.29521	-5.99220	6	Logiflor S.l.
+f2ebf3bce08a4117a99b67d142ff297a	37.52605	-5.12352	5	Rodohispania
+f2f8c297e74245e0af38ed72ce3d16e1	36.66374	-6.12934	8	Desguace Puente del Duque
+f32470bcf8014f56aeec97f9371193c8	36.12634	-5.44366	5	PARTIDA Logistics
+f3a2b7324bb0452ba1d35c69388d0867	38.65825	-5.65936	4	Distribución El Millonario
+f3b69d26c9394544bebd40c87ab27d18	36.53652	-6.29141	5	Bernardino Abad S.l.
+f3b723d423ba4f968b329b890c4155f1	37.54547	-5.08846	6	Transporte Paco Núñez Slu
+f3c7973216524bcfa5054d5b8366b766	37.38978	-6.55916	9	Hermanos Domínguez Casado
+f3d73f6f3d41421c97dd269e29811a74	37.36056	-6.54291	12	Carballo Cabello
+f3fa153a4a8c46c8b122cdda028f536f	37.37404	-5.87832	6	Rsg Pack
+f42dffbd5dbe429ba48ec23a15667927	37.31968	-6.03097	12	Asein Multiservicios
+f460dace5d9d42b48449419577eb24e7	38.86416	-6.10283	4	Maribel Mesón
+f48f8aeab83247e08cc87558f24eef20	38.50816	-6.78693	5	Alonso Caceres Cuenda Y Hnos
+f4b475472b2b43f4aa93a61cf2cd1792	37.37104	-5.75376	6	Transportes Y Mudanzas Eva Carmona S.l
+f4c63e1460d54a3f8d7952a619308cad	36.13092	-5.44571	5	Algetransit S.L.
+f4ccf645181b4433abc051917dd0cb76	37.37876	-5.89059	5	Contenedores y Transportes Cornelio
+f524380bc8434b848b7bbdbc59b71f5b	36.41980	-6.13834	6	Jorge Manzorro Moreno
+f52e451d7b1c4f259302580be9867b96	37.16376	-5.92344	5	Transportes Vigar
+f56616600eb14fcabe9e53f6cfae2605	37.25657	-7.95570	5	União De Camionagem De Carga, Lda
+f570883dff344e149d574924471e7d97	37.29104	-5.99132	12	Gm Technology ( Nave 2)
+f5883ddbdd31480caa13bd57ce1e9176	37.59314	-5.72672	12	Finca Hnos. Rueda Sc
+f5e7c282a22549628db0a6907baf58ff	36.40516	-6.13238	8	MARSUR
+f6004aa44b864f86b9fa6701a813f869	37.46957	-5.34963	6	Patatas Fritas El Cochero
+f60343c3a6194128a1be7499542ac284	37.12343	-5.45266	6	Transportes Casimu Morón
+f63b0165b1d34245afa853fca313b76b	37.25677	-6.95670	5	Zalvide
+f63dbef9980046888052e0d4be3112fd	38.70985	-6.39961	5	Noriega Grupo Logístico
+f67c646e11734f7db1e788606e963679	38.71710	-9.15758	6	Euroatla
+f67d886cd00e47bd8b992632604b1eb5	37.22202	-6.89068	12	Envases Odiel S.l.
+f6aef56239ee4330b413a612355f7448	37.54042	-5.08344	4	Gas butano y propano Repsol
+f6b43742929947c484a8600d71a19d0d	38.73602	-9.14905	5	Green Ibérica
+f6b60ac926634ae497f963d0527a794b	37.30760	-5.97727	5	Db Schenker - Spain-Tir
+f72af7e5dc494ca5aa531100e9ab57e5	35.89006	-5.30608	5	Jose Salama & Co. Ltd. Shipping Agents
+f745b20f92d645948e07b469fb447b2b	37.11856	-5.46325	6	José Chiquero Villar
+f7679413c2a74de5bbe551772d672584	36.41682	-6.13678	6	Tranchiberma S L
+f79b4e95c3ce4a1d944557df4af69ea7	37.35613	-6.14110	12	Panamar Delegación Sevilla
+f7b0e9f926be47ea81c00d6d7f6f5f1a	37.39654	-5.99548	5	MAIL BOXES Sevilla Centro
+f7e03ad358424183803a809c68582e0e	38.69476	-7.09067	12	Pinturas Y Decoración Chicote
+f7fd54d82ec74cd395b6f6979977638c	37.36504	-5.95973	6	Malvamar Transportes De Mercancías, S.l.
+f82612b145d54addb6b70aad90a3d1b7	37.28382	-5.99444	12	Activa Lucas Servilla
+f83f7314f64241719fb704e2c60a6d1c	38.51703	-6.85097	6	Joaquín Palomo Bermúdez
+f841c5c84cbd43c9b5cf80e320715024	37.32130	-6.94490	5	Romero Bus
+f842aba4d56f496eb77e84a17c09e03c	38.87754	-6.96087	5	Gruas Cabrera Y Transportes Especiales
+f8535067c8694d9f8a743ec70c11f474	37.12078	-5.45553	4	Gas butano y propano Repsol
+f86718ec697f4de0ada4828dbc2e2db5	37.40258	-5.93721	5	Ismael Bañuls Correa
+f8b21ea381784aacb30fd80ff356d806	37.09008	-7.98743	5	Reboques Cristina
+f8d7f3c7eca14a1d83bc00bc3a160900	37.22313	-5.31505	12	Centro De Residuos
+f8e3708e80c3470e92e53a3810b3ed3e	37.20034	-5.79545	12	Ametel Utrera
+f8e6642bda024a39b2a45c2bd28c81c3	38.73196	-9.13427	11	Metro
+f92cf2cc24264d7a9bac7349facfb24d	38.58136	-8.99674	5	Wheels
+f944636e3a714135a971dbed3f122d52	37.31350	-6.85208	6	Cargonuba, Sca
+f99d7e73af5f454baf28ad17e17dda81	37.38871	-5.95669	4	Herbodis
+f9a7942792b042c091e4207a752f0879	38.90987	-6.33932	6	Manuel Pulido Zambrano
+f9a7b06537bc4ea6b2e8c8bdb7e6c83b	37.29780	-6.96017	5	Expaonuba
+f9d7ae3348474ef0b4b45e5a402f583f	36.69970	-6.10498	12	Vrc Factory
+f9f0213a5907460db72875f6350c90ee	37.39642	-6.47713	6	Frio Huelva, S.l.
+fa22a7ca01d84ac5b8a7b34f37f14357	37.37451	-5.89519	9	Transportes Luis Iglesias
+fa3854cc7857411dbc241883c41683b3	36.09992	-5.46712	6	Torrecilla Olid Marruecos
+fa3b7a5f1b3041399caa7aecca465b36	37.28137	-5.99293	5	Aeroestructuras Sevilla
+fa48da9b47134247ac00b92dd90749c7	37.59090	-5.73383	6	Jorehitrans Sl
+faa565068aa74e4c8cc6b022e8e11108	36.15414	-5.46509	6	Las Pilas Campo De Gibraltar Sl
+faa9b32d76334460af6f649b4ffaef49	37.37856	-5.87452	12	Txt Alcala De Guadaira
+faced732a4ec4524b8cf957e85e17ab8	36.10055	-5.47752	5	Pérez Casquet
+fb152360b2734fd09ee6741a5c83e96c	37.38213	-5.89961	5	Ammeral Beltech
+fb42fb1386524421938d4e256e7d0568	37.20255	-5.80593	4	Flex Concept Sevilla
+fb72eb20823d4765a7977beb56def772	37.41705	-6.15603	6	Marcelo Cotán Pallarés
+fb83273aee7541ecaf441636f5dda3c4	39.33517	-8.93093	5	Remarkable Growth
+fb8b4b6df1764c5b921da45c6fd3e6ec	36.74573	-5.82676	5	MRW
+fb99e44277a942f2b860fe360d2ed3d5	37.48526	-5.93205	5	Grúas y Transportes Venteo
+fbc41c93c7d04c539bb9fce83b756e88	36.27992	-6.08730	6	Fernando Lobatón Vázquez
+fbea93c2946f40b49d59d04b42085f82	36.44955	-6.20793	6	José Antonio García Gómez
+fbf960e7d9a64195b201a18ef94685d5	37.65924	-5.52821	6	Antonio José García Delgado
+fc7d963484df40d7a5a80ed37b957a14	37.55939	-6.03114	12	Scalpers Company
+fc82de1f0da64175aa46842bcf1080a7	38.95711	-5.86065	4	Gas butano y propano Repsol
+fc9b3f9b49dd4f798e6a4b0105263b86	37.39729	-5.94728	4	Wpo Polimeros, S .l.
+fcc7dfe3936e46ba97e82cee5a70b970	39.05961	-9.32464	5	MK9
+fce0df599a464760bba0d2ad0767cec3	37.61765	-5.66221	4	Almacenes Parrilla Distribución S.l.
+fcf06ac2c17d4c03a0679db1c8440597	37.37643	-5.92214	5	Transporte Directo Terrestre
+fd056e965ae34037acd6ce8cbf49bef6	37.64909	-5.47161	5	Cubas Hermanos Rincon Bravo
+fd39e5df942247858b5b141d34b5410a	37.27279	-6.92943	5	Transportes Nacex Huelva
+fd461508e64941ccafe3374166044d49	37.42616	-5.97787	5	Division de Transportes Jl Pantoja
+fd4d8742913e438c9fafa022a8184b74	38.23692	-6.00923	11	Adif Llerena
+fd4dbb9a3c0b40debb875f2618b82c93	37.25925	-5.54591	12	Arasol Sl
+fd77e6ad60144938aeb025ed9f57367f	38.61399	-6.82054	9	Transportes David Martín Díaz
+fdb86af5b4794bd9ae32a0a1502504d7	37.25354	-7.23736	5	Primafrio
+fde163f199444e4bbc2080d9b84f4f43	37.12240	-5.46241	12	Ángel Camacho Alimentación
+fdec1499e4574dcea5e5a0d105856d3f	36.40338	-6.12782	4	Especialidades Lusol S. L.
+fdf04f18864a4e98b91dd542b69cbe60	37.42867	-5.97479	4	Eurobook Distribuciones
+fdf40c67707742908658cc779613f1e9	39.55530	-8.73714	5	Transaire
+fe1f00b852bc442c8a0297e79e553d65	38.86799	-6.96074	6	Translusitania Sl
+fe4d2826494f419484a147ed40fedf62	38.74839	-9.34304	12	OrangeSpace Self-Storage Sintra-Cascais
+fe7945994e07495dbeb5e3d05d84b0d3	37.26797	-6.54859	6	Transportes A.kiko
+fe826e4ff1b0472e9ef1b84ae8643da5	37.37559	-5.73544	6	Transporte Y Distribuciones Rafael Armenteros Dominguez S.l.
+fe90c99e35144cee9af59dc0efd6c717	37.26862	-5.99749	4	Renovapalets Sl
+fe94baa42bce49d99bbacccbd4b8b97b	36.42609	-5.14278	4	Inoar España
+fe95283a0e3645ac9470bed9956658d7	35.77316	-5.80085	5	Flamme Trans d'Afrique
+fe9914cd66ae4909b5aade8bcec3b0fe	36.14437	-5.70031	8	Ebar Tarifa
+fe9ecf3a1d8441f98930567c16d0759f	36.15945	-5.46558	5	TIBA
+fed5278ba2b0463b93a38b1fe43fb376	35.76312	-5.84955	5	Speedaf Express
+ff1e2add45764b4aad9ba5144dfe9344	37.53334	-5.12080	12	Habitum Hogar S L
+ff2db6b4077e440492032db325d68d0a	36.86159	-5.64037	12	Almacén 34
+ff4abb5c3e0242dc92e501b86b3e3fd2	39.24210	-9.31299	5	Heróis de Sucesso Transportes
+ff5f7faef66e4d92966db24c620857fc	38.97617	-5.79955	4	Pasaron CB - Distribución y Gestión Comercial
+ff69c662f4fb45a280f6916169ef27e2	36.77520	-5.56154	12	Almacén Polene París Prado Del Rey
+ff6bef1a0bea45888197c3b0685c44fd	37.16739	-5.92192	5	Transportes Ojuez E Hijos
+ffaac3beff3045f3a0ac422d693cea90	38.44877	-6.36630	8	Talleres Durocrom
+ffb3dc80bd2840bf80451bb02315bf4a	37.38523	-5.94667	6	Antonio Groba Chaparro
+ffcfe184d39f4040abb9e7950efb8ffb	37.38918	-6.20242	6	Mercancías Lotrans 2007
+ffdbd49c1e654c4cacba35718f1a7738	36.52823	-6.29272	6	Transportes Cornejo
+ffebbaae366e4c84b051b19ba7717231	37.31184	-5.89459	6	LAND CARGO LOGISTIC S.L
+]=]

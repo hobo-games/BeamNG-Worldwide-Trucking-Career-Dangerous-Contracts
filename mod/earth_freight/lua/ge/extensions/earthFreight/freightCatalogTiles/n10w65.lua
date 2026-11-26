@@ -1,0 +1,102 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+003e605c52214e339284416173b5ae81	11.18235	-60.73705	5	Scarborough Ferry Terminal
+02a3228ea36041a4823243beb491833b	10.64819	-61.47196	5	Microtron Services Limited
+030d0b41ed4f4f339ac6c6997d31b7f5	10.13260	-64.68196	12	Aerocentro Parque Industrial
+09417d273cd041b48add7313145fe70d	14.65756	-60.93485	3	Merine
+0ff9e8cb589d412aa8d86f215d545c11	10.64996	-61.45559	5	Jetmail
+19ca5040dcd5457b89e7742ffe240982	14.61095	-61.07122	5	Madgiex sas
+1a867ad36a9c49b8a7bee8ecd28e55c9	10.63123	-61.44917	5	AirBox/SeaBox
+1f1bb3b6021149f49f979d0402826a05	10.25298	-61.48118	5	BlueFire Products Limited
+2787418f7fc24200b0fbb020cfb6467d	10.64661	-61.26859	5	Anchorpoint Brokerage & Logistics Ltd
+2813e4b7bed74e45a6bc1ea125e3ff85	10.29571	-61.44820	5	Paramount Transport and Trading Company
+2c40f34346e14361b93c7c66d5343273	14.78350	-60.99919	3	Prefa Beton
+2ddac998ba5b48bbb00cd4ee7607e8ca	12.04620	-61.74544	5	SwiftPac Grenada
+3260de9b1b9c4a6b9997a9912bce855a	10.55292	-61.41603	5	Fairway Freight Consolidators Inc
+35a58090add946448a3c60b52b47b6e8	12.04947	-61.75266	5	Crowley Liner & Logistics - Office
+3acbb3061e5642d1b6d9cb4bbd51f5fc	10.63330	-61.35610	5	Ocean It Company Ltd
+3b9c00abbb40422ea7961c48ea2ceb93	10.59100	-61.34246	5	Swissport
+3bdb0c4655194cc98971ecbdc7991401	14.59896	-61.04589	5	Frigodom Martinique
+3d9790de0c5e40f697a7e8a37289639e	10.56920	-61.38488	5	CSF Couriers Limited
+3ddf632fb85a42ce882eb5c0823d836f	12.05447	-61.75385	5	Island Logistics
+3f8c1c1d0b054b228d8bdede1b9110bc	10.61408	-61.40099	5	TBO Shipping & Logistics Services Ltd
+42aa382299434f5782eaf0640e65a4c0	11.15641	-60.78768	8	Tobago Powder Coating
+42fbd6c1bc2f4bc4b2f533cb33127e80	14.00501	-60.99776	6	West Indies Shipping & Trading Company Ltd
+44600a07bf194460813baf272e7e8a22	10.66395	-61.52917	5	Caribbean Shipping Agencies Ltd
+45334b9e16cc4f3d9529fcb25166a116	10.58344	-61.33372	5	SwiftPac Trinidad
+454023b043cb47c68bdad2479cde91e0	10.62808	-61.44719	5	FedEx Ship Center
+45ee9639988c428494d1cf88f6b3b575	10.64380	-61.45052	5	Insa Shipping Services Ltd
+48289b9c576348b998a98e8c8879fea9	10.63761	-61.37564	5	RPM Express Couriers
+4e76c6f1ed2c449cbf60339a676e4f3d	10.65859	-61.46057	5	Acclaim Freight & Logistics Services
+519ebbf81a074f54b8d35f49ccb0ce32	14.79746	-61.03317	3	Scierie Crédit-Meuble
+51fbe244fab54776916107e76c30f88e	10.66033	-61.51419	6	Cargo Consolidators Agency Limited
+524fa00a6a93474ebcb07fbc27eb5e7f	10.56432	-61.41774	5	Alston's Shipping Limited
+5445fb02ca5042a8b458e9f69f824773	10.55030	-61.43737	5	Laptop Nation Shipping
+54e746b19c5c4139b0ee36693465bf15	10.64555	-61.40939	5	EHL Couriers
+5bbbce640bf244779792b4fa990abc35	14.65371	-61.00735	5	Bance Remorquage et Services
+6718654c2c50411594f8ccb6040fe84b	14.63718	-61.01997	5	O'tantik Tsp
+6938bee4823340089532a9f20af86044	10.47164	-64.12757	5	ForzaTrucks
+6a6d2b200949469c9f21b27ddfecf8e5	10.40813	-61.48974	5	Plipdeco Port
+6aa3572995a04d0d9dcbb6eaf0965cde	10.68458	-61.59710	5	D.S. Belcon Limited
+6e30986c13194fc8b86ce261d04d2303	10.65076	-61.51694	5	Port Authority of Trinidad and Tobago
+6e4480c00b2a44c3ab7072a01bfce4c8	13.15226	-61.18614	5	SwiftPac St. Vincent
+70f088bb99474379a09f65dfc509bd5c	10.66340	-61.52882	5	EpostalShop
+74a1b7a3934e49c9b122cadbba581f8e	10.56681	-61.40471	5	Ultra Shipping and Chartering Limited.
+75569f7b23814c1d9b0fe43259437349	10.63740	-61.39333	5	Gopaul's Trucking Co.
+770fe54d8e5644cbbd2560e840855f58	10.23141	-61.38098	8	Phoenix Blasting and Powder Coating
+77cd31ad8d8d4cad9b1b7887bb233563	10.67016	-61.53701	5	Velocity Shipping Ltd
+7a89794727014b17b443b44a86f38929	10.64978	-61.47548	8	Trinidad Powder Coaters
+7b8a8d8296ab4edf8000f890b04f757d	10.64763	-61.51200	5	Port Authority of Trinidad and Tobago
+8216e6c1c604413ca7613bfc9aeba4d2	10.24821	-61.63026	5	Brighton Port
+879c5f8626ed48ad8733850c429cd013	12.48247	-61.45884	5	House of Brokerage
+8bd6b34914de44ddbe87c9f5ff1e3691	10.63755	-61.45768	5	Shree Imports
+8e2ad2bfa4104fbdae9efd40a42426bb	11.15000	-60.83330	5	Blue Cargo Express
+8ecf5e3e9a01459d8f92c4d4f8e82ca4	12.05197	-61.75098	5	St Louis Service
+8ef7f0afd73d4a33b0d966ab6e6ed669	12.04808	-61.74917	5	Grenada Port Authority
+8efa62e8a6504000ad35e2b39362f1a7	10.63492	-61.44803	4	Eltinas Distributor Ltd
+9534c0faa93246f59a527acdc1818362	12.01003	-61.77414	5	West Tech Shipping - Grenada
+970cafe02bb0464fb7d6139c14bb1c25	10.65371	-61.51454	5	GULF Shipping
+a1cb78784d4b433d830a337365d16c1a	10.61853	-61.34641	5	Web Source
+a216729bb7e44eb38cb43a1a9fa05e98	10.64740	-61.50290	5	AeroMarine Trinidad Ltd
+a6413824bf2b43d08bbcd40d6001f31c	13.73168	-60.94180	3	Valton Buliding Supplies
+a66aee3b285f406c958d49664a144dc0	10.28028	-61.46428	5	Premier Couriers
+a7f417eaf4ed46c599ba305bc5b400db	10.41516	-61.47316	5	Reliable Customs Services
+a9af8c3f134e426c8f19a26d177e49e3	14.47329	-60.87352	3	COTTRELL MARIN
+ada5c0c2137747c081219644f4adfc64	10.21910	-61.56095	5	Bartlett Haulage
+afb13dcfcbe7457eb43c27e4fd33d8d5	10.63178	-61.44804	5	Trinidad Freight Solutions Limited
+b02f4ff207ef4d64af9d9091de0c40d6	11.06297	-63.95666	3	Construmateriales
+b117103959d644d5852e033e85151765	10.65110	-61.51676	5	Laparkan Shipping
+b3fa1c3f3f0d4d48b14f836113d0f416	10.11670	-64.71670	5	Milenium Metal, C.A.
+b6564f9871034ba78e65f4b403ccc3ef	14.01403	-60.98957	5	Ezone Logistics - Saint Lucia
+b7452149a94c43c59c51ec85289845fa	14.59939	-61.04725	5	TTOM Martinique
+b834ca01f3a948c49fc2c118517700b1	10.42278	-61.45406	5	Transbrokerage Services Limited
+bc5f93c630a24d3c85abf502bff3abae	14.60446	-61.04488	5	Somotrans
+bc6f6cefcb344feab48292e712ea7f76	10.36577	-61.44746	5	Sammys Multilift Services Ltd
+bcca899d0f85422889ea2d4b32c17e8d	10.65047	-61.50948	5	H.T. Freight and Customs Solutions Services
+c56282621e9546a790f7e57534f6fd0f	10.73525	-61.55550	11	BREMCO
+c597c549afb9478cb8df88d41a5f7052	13.15590	-61.22668	5	Arabesque Inc.
+ca913c7fe54a4d36a84ec5644f8e0c7a	10.65376	-61.51506	5	GG Logistics Solutions
+cb74c29c5cef4ba29316c37f3e5854f9	10.65204	-61.51131	5	Phoenix Logistics Trinidad Limited
+cef07a524acb4c5cb723894d22564596	10.62955	-61.45584	5	PAS Trinidad Ltd
+d609c9302cdf45918f8d8304f13ff6cf	14.01604	-60.98967	5	Konnect Global Logistics
+d6bb5b25b0604fafb2e858c31689ca3f	13.15188	-61.22301	5	PAS Cargo St. Vincent
+d71bdb9e5abf44e1b21b2d0f5e2b9574	10.42052	-61.42868	5	Twin Island Shipping Agencies Ltd
+d800461824c2491fb94025ac228b125e	12.05113	-61.74684	8	Jt Wetblast
+d98268a625f74d298d003e421b25e38f	10.40739	-61.49133	5	Port Point Lisas
+df2ed050543a41fab986520b033393c0	10.66732	-61.52812	5	Shipping Solutions and Services
+e2f3ce21c8b34815bb00f1478492d169	10.64774	-61.49048	4	L&W Engineering Equipment Ltd
+e3028dd38be3488b97b443db4bda78e8	10.66263	-61.52936	5	Elite Cargeau Logistics
+e3eae74003e84394839ace6e50d9c178	10.63598	-61.34441	5	Tropical Express Couriers Limited
+e564ae1d399f425ca32b502b711f15e6	12.01828	-61.75126	5	Ezone Logistics
+e76f34b1dad7434990bab95a3d284f86	10.64732	-61.50282	5	Caribbean Express
+e9a47c221404436bab1f687ea0851fb7	10.20727	-61.39852	5	ASHCO Industrial Marketing
+eb9d0111a04b472e8338fdbe9281c128	10.64883	-61.47210	4	Very Exciting Things Ltd
+f3410c0caaaf4de0977c283495acf819	10.41670	-61.45000	5	Quality Couriers
+f4abb1fda3264626aaf2bdc5837eeacd	10.51670	-61.41670	5	Blue Sky Shipping Limited
+f678144c94c94ba387bc9f4aa8b5ccfc	10.47999	-61.39853	5	Eagles Transport Ltd.
+f7d8bcfb376c4693be6f48ff550662fe	10.64631	-61.39459	5	Yicheng Logistics TT
+f8d040db0c7347b89e4256600c1f50c4	13.98210	-61.01397	5	Crowley Liner & Logistics - Office/Warehouse
+f989ddf891a64287afff419be6dd1cbe	10.64895	-61.47121	5	Ezone Logistics
+fb0890a767bc4baaa6acb78225d036cb	10.20942	-64.63187	5	Servicargas
+fcd9464d8a864b7cb817202332bed92e	10.27373	-61.45190	5	Archer Logistics
+]=]

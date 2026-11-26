@@ -836,6 +836,15 @@ test('freight door screen survives a missed proximity update and a HUD rebuild',
   assert.equal(a.scope.freightDesk(), null, 'an accepted load closes the screen')
 })
 
+test('Nearby shares the economic columns and routes business GPS by stable ID', () => {
+  const nearby = html.slice(html.indexOf('ng-if="data.nearbyRows"'), html.indexOf('ng-if="data.abandonAllowed"'))
+  assert.match(nearby, /p in data\.nearbyRows track by p\.id/)
+  assert.match(nearby, /g in p\.dots/)
+  assert.match(nearby, /g\.level \? \{background: dotColor\(g\.level\)\} : \{border:/)
+  assert.match(nearby, /demand unavailable/)
+  assert.match(nearby, /gpsToFreightCatalog\(p\.id\)/)
+})
+
 test('the HUD shows the closest freight pickup compass and routes to it', () => {
   const a = app()
   const freightCompass = { town: 'gn2', id: 'abc123', name: 'Local Freight', door: true, distanceMetres: 60, arrow: 220 }

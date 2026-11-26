@@ -1,0 +1,280 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+01385feb74e14551bcf9b819f0c4d923	-30.04064	-51.15860	4	Brewhouse Insumos Cervejeiros (Maltesul)
+01ef87003e704e58ab615a1fce5da3b5	-31.75503	-52.38886	5	TimmTur
+01fb3e526af54458bfaa7eaf61f30049	-30.09731	-51.12439	5	TransValer, Fretes , Mudanças e Viagens
+02000283666e4e1f88122f5170fd07a1	-30.01773	-51.19739	5	Panalpina Transporte Mundiais
+02c1b6c8ebb543c4a10561a5d238025a	-30.00400	-51.19882	5	Global Services Comércio Internacional
+02cc3572058f49ec9a075ccae529ea0b	-32.13227	-52.15260	5	Martini Meat
+031cf1ac0cf14a67a7a45c0562382c52	-30.02861	-51.20395	5	Cargo Way Event Logistics
+03eda2771e3e480eaf322181552309de	-30.85204	-51.80603	5	Planalto Encomendas
+04aee29c5b864c49ad21b5f9f7bb824f	-30.67084	-51.39887	3	Madeireira Vieira
+055e21d3c51f4e138466286ca8ba38a0	-30.00672	-51.17758	5	NJ Express
+056ed77f61374669ad7aacc3f6b2d5d5	-30.02953	-51.15765	4	Tec Solucoes Educacionais
+07c15ac53ff94697ac35d0743aa5c34b	-31.30728	-54.10884	5	B.B.B. Transportes
+0840ab4c094542abbd9776afb8c31f5f	-30.00280	-51.13433	5	Euro America
+090a5c816e7940fc8f191d6f1029da08	-30.02485	-51.22345	5	The Runtime Logística Ltda
+094d8b2f1913438797d94d477bef6fc5	-30.91118	-51.50186	3	Arambaré Materiais para Construção
+0967f74ee6154fd1962e74d2a2d52dc9	-30.09169	-51.18042	5	Di Tudo Um Pouco
+0b5ab55060434477adb8a80b9c661521	-30.87289	-51.81093	5	TW Transportes
+0d0dccd276924a6ea72e41329c3c8191	-32.23737	-53.07903	3	Casa de Tintas Polaco
+1016bf3de0984dd2959068f7e06b9bf0	-32.03238	-52.09467	5	i9 Trading
+130422b622e2431ab439f8b110855d3a	-30.87681	-51.81737	5	Réus Tranportes
+13e8bbf63bb942ea95a4fde4aa471972	-31.86296	-52.82625	3	SPECHT Materiais de Construção
+1418ede5102f4a4e80b7b552a86135e8	-32.03362	-52.10723	5	Vanzin Serviços Aduaneiros
+15c2afe064fb43ffa1a0b69388553644	-30.15537	-53.58944	5	Trevisol Transportes
+16906f3ed3b34ae4bfaa90b14eac9a94	-33.69162	-53.45852	5	Fernando Uiracaba Torino
+16bde62d618d4445b8f9c5badc4ab07c	-30.01607	-51.16456	12	Kalunga
+17f88dded9d648bf97eafad93355b10e	-30.00306	-51.19919	5	Techmaster Comercial Imp LTDA
+17f945f48836439198fae00dee129f6f	-30.03546	-51.20506	5	SV Serviços
+183bed0ad8ab43d38454a4ee5f77a3b8	-30.97884	-54.66582	5	Mauri Mudanças
+189e680b035043499576b630d539b9ed	-31.76028	-52.36396	5	Rainha Transportes
+18fbf7a1657144f9a5e60998bb1743bc	-30.00893	-51.20190	5	Alô Frete Transportes rápidos e serviços.
+19c2f09f59f144de9ce0e83cebe11c03	-30.68103	-50.55485	3	Jovape Materiais de Construção
+1a1bc3bc61b2414f9668946761311531	-32.06844	-52.09877	5	Odfjell Terminals - Granel Química
+1bb0fb119eb242c1855a661c3d786eee	-32.04307	-52.11758	5	Juliana Meyer - Despachante de trânsito
+1c1ab42c4b224a9095fec3171a7517dc	-30.00721	-51.12779	5	SJ Tele Entulhos
+1c2fba8a5b6d49a7836d0d32849ce92a	-31.32584	-54.09462	5	Trans Bueno Transportes Rodoviário
+1c53e92283d043199afdd5c826b9f4fd	-31.35959	-51.96654	5	Transportes Melodia
+1e304e4f18bc4244aa221948e5e05d45	-30.00409	-51.17548	5	CG Soluções Logísticas
+1e317fb54437447aae599c04de87a312	-34.48819	-54.31737	3	BlockMax
+1eb961e5b6db49809bce7bae0fdf48d1	-30.16458	-53.58403	5	Transporte Rodoviário Sepeense
+1ed952c5cc5741d8be1e116336ba0878	-30.03994	-51.16351	5	Mudanças Excelência
+2092a49ecbdb4f9aaf624d5aff3e3d57	-31.00204	-52.04841	3	Madeclarque
+21092afc28f248b892cd461d82ec05c7	-32.03361	-52.09395	5	Tegma Gestão Logística
+21f2485eb94b4246a42bfb5b82d98c2e	-30.06328	-51.16511	5	Sudeste Transportes Coletivos
+220e12a8d75345edb6ba4f2469fd5a9a	-30.14034	-50.50503	5	Espansul Transportes
+22f0f37720094b9584f8e31c9f6b2531	-31.35229	-54.05993	5	DTL Transporte Logística
+23660012089949baa2c82d1b2b2e7228	-31.43888	-53.10147	5	Expresso Farroupilha
+23b7ddc8c69748c48c039be863f93e22	-30.01785	-51.14779	5	Grostin Exportação e Importação
+24d7811a45e64de3a49f09e0fe2b0deb	-31.68376	-52.34139	5	Pinz Munck
+2610f329f42e4b79bae798d9835c89d9	-31.73104	-52.39564	5	Transportes Jorgeto
+26385b71c22b462fbf0bc008dd32d66f	-32.12817	-52.12796	5	Nln Logística
+273a4a5f0ceb407c956958473307e8f0	-31.54576	-53.71852	3	O Varejão
+29c4b79418814e0f8e8450e946ce0cec	-31.74323	-52.34783	5	Bosembecker Transporte Coletivo
+29eb43a81b734243969253984c6ffa68	-30.43705	-51.48740	3	Madeireira Rodrigues
+2b9380fd0c4f47d8923502b1ef029bc0	-31.86514	-54.16553	3	Asm Materiais de Construcao Ltda
+2de18053eb8442e98183954c8ed33d58	-30.87161	-53.11372	3	Comercial Santana Sul
+2e749f54710940a6b5ba65a9b0f4dae9	-30.87680	-52.25417	3	Mais Barato Materiais de Construção
+2e8c5fe94f214ab88a7409912cd3908a	-30.00899	-51.11665	5	Dicomag Tecnologia em Imas
+2f072a80de6f4c72ad4d7115c92386bc	-33.52846	-53.36808	5	Ferratur Turismo
+2f4b1ed599304e95b7d389e4a7c7dfdd	-30.34157	-54.32746	5	Gaúcho transportes e comércio
+317cadb76b3845efb2cf001d45793de1	-32.56042	-53.37602	5	Arismendi Transportes Internacionais
+3200b33253984c2dbd8323c88dd9cb8c	-30.02630	-51.22232	5	Acinter Assessoria de Comércio Internacional
+3376e6334bdb4246ac3f4e76e80f65b2	-32.03376	-52.10286	5	Comissaria Continental de Despachos Aduaneiros
+33dff5ab0f31449486c8461fd8c55515	-30.00419	-51.18780	5	One Way International Logistics
+3433f675dff544cdb0fd569552d9906e	-32.06305	-52.15065	5	Planalto Encomendas
+34d0ae93c6224c41a45c7b0d894c27cc	-34.89223	-54.97520	5	FB Cargas
+35e1ffadad414cf5a62a7d5ebfb6825b	-31.76239	-52.34191	5	Euricom Brasil
+3731b929f4a74e52a17f6215fa727c8a	-30.13768	-51.31591	5	Expresso Rio Guaíba
+38fec1aa2bb142738d8a209deda7c149	-32.08295	-52.15749	5	Moraes Mudanças
+39aa4a140cdc4eac860c610ff6bf600f	-30.05468	-51.22131	5	Ronaldo Fretes - Mudanças e Carretos
+3a1d504d0c6246eb93313bffd5953b0a	-31.75765	-52.30989	12	Kalunga
+3e7d840f6be442f9931380ca226bde0d	-31.71158	-52.34277	5	Saaltrans
+3eb619570c3443bdacf51a164697d752	-30.04598	-51.10186	5	Traffic Alto Petropolis (VAP)
+3efd6c4929cc433687e42789368fdba0	-32.12369	-52.11948	5	ID Cargo Brasil Filial
+3f7b4492f91d431a8b7c2669e6cd8ef0	-31.75697	-52.34498	5	Transleão Mudanças
+408861bc93ba4abda5413c4c28472c14	-30.02196	-51.18243	5	Mt4 Solution Log
+40a9bb3206d745febdff7720733c115f	-32.03614	-52.10486	5	Leamar Despachos Aduaneiros
+40bb717ad55d4bdf8e144c94e8c43315	-34.65436	-54.15917	5	DAC
+40c739f3ef5249d68d14aa380c818596	-31.69700	-52.34305	5	MC Transportes
+41d1eb69bd1947a39a21f2df48a4bb7f	-30.09429	-51.72816	5	Jotatur Fretamento e Turismo
+431a6a2992ea499dbafad502294dd14f	-32.55745	-53.36122	5	Brod Transportes
+44edc61a724c45c9a7b0c2e2b988aa2e	-30.03892	-51.19445	6	Globalgoods Brasil
+450fac78125749adb0fed56055ff515d	-34.79426	-54.92247	5	DAC
+452725a846934921bec27bc60dcd0ceb	-32.12546	-52.14094	5	Transmathias Transportes
+460474160823477f964f965ff6fc402e	-32.12662	-52.18935	5	Rota 130 Transportes
+46d09072f66143adaad64d3dc40ab684	-31.69189	-52.33933	5	Jovinter Transportes Nacionais e Internacionais
+47c2aa8728fc459ea25656adc845a652	-34.91004	-54.94580	5	Gruas Rosano
+47ceb40cca3d4a32b2d6687e144a17e7	-32.56324	-53.38962	5	Rainha Transportes
+487971146239467287eab18c57e91418	-32.03726	-52.09880	5	Sonpex Agencia Maritima Ltda
+48b3778539db4f9cb2b7d541dbb8c057	-30.01373	-52.92657	8	Jato de areia do Careca
+49b91cf6a8c04be68d0b31ae9cddd2fc	-33.63352	-53.41766	5	S&D Logistica
+4b7d385f964043558d4249f742427067	-30.00220	-52.92167	5	ABUR Cachoeira do Sul
+4c086cb3206d444b919e12e8395b0b8e	-32.03237	-52.09469	5	D-Log
+4c593c514d07476abc77e52f6fa66024	-30.00729	-51.19999	5	Grupo JAT Transportes e Logística | Filial Porto Alegre (POA)
+4c9ed7af62e3491997b8eeb22b9eb082	-32.12117	-52.11553	5	CTIL Logistica Ltda
+4df174d44d8d439a9a369596168ee7f2	-30.03130	-51.17976	5	DSV
+4e4fa5992a1c4467993413a41ef02027	-31.63148	-51.41780	5	GRAZY Variedades
+4ec479b2ffb540789442b2ebdfefc529	-34.89590	-54.97103	8	Arenadora Maldonado
+51a13887222c4f3798a9f2071e06b487	-31.10305	-50.91610	3	Madecon
+51d68dc2f2e74acdb36918158df017c5	-30.00495	-51.20446	5	Rede Nacional de Encomendas Porto Alegre
+545f5a56c7654e169e6d2d5716871967	-31.39764	-52.66565	5	Iguatur Turismo
+550f8773ac9247abbf7f09929fd0549a	-32.03456	-52.09499	5	MB Despachos Aduaneiros
+56728bae9b394702b210b7aaa52c488b	-30.03528	-52.91418	5	Unesul Encomendas Cachoeira do Sul
+56e58bbc2fe847ec8118ec372d0263cc	-31.73797	-52.32832	5	Melhor Envio
+59822ffcafa24e39b02a61e88cdec2fa	-34.93453	-54.93383	5	E.Pellejero transportes y mudanzas
+5a508c8f66dd43fb9e31ef5a366183b6	-31.31328	-54.12868	5	BAGÉ Transportes.
+5ad5cb3a5ab54344b2b0b5406156b584	-30.51500	-53.48927	3	Bella Casa Tintas
+5b1417d3c5eb4bd58f76666348a24af4	-31.73564	-52.32490	5	TS Transportes
+5bf64f32464f457f8965912b0a3f64a5	-32.06641	-52.25960	3	Ferragem Santa Cruz
+5c44aee0c73c4d0b8e095f36378a73e3	-30.01232	-51.19962	5	Service Line Express
+5c799c401a294259bd4d1f803e36388e	-32.07115	-52.15174	5	Hayasa Automóveis
+5d99e578a7dc45b88834e61c577e2788	-32.38252	-54.14593	5	Barraca y Servicios La Unión
+5efabc4cb84d4ccbb192ac30765b46da	-31.76793	-52.33847	5	Simba Transportes
+604fa4f83dd7494f976e30a6d899ea3a	-30.03864	-51.17690	5	Parker Migliorini International do Brasil
+62087b5b77624be18c963e1b36069083	-30.09410	-51.24461	5	Berferr Crédito Imobiliário
+646e6bf6e0fc46fabebd93f0fc82f05f	-30.00190	-51.09435	5	Vilmar Transporte
+6535d70368fa458ebeb0d3053c8766f2	-30.14371	-52.04486	5	transminas
+66878dd77e644ab18ef178589f97de2e	-30.13859	-50.50869	5	Magrao do guincho
+66df7166b392458da0ced40db30011e8	-30.34049	-53.88122	3	Incosepe Comercio de Materiais de Construcao
+675ad6c23bb04ae986a01ef5ee4c4527	-32.56415	-53.37983	5	Global Transportes
+684056f2ce62417cac69503957dd3a4b	-32.12986	-52.10639	5	Tecon Rio Grande
+6850e13eb2794a789acc98d8d0f01bcb	-30.00461	-51.15104	5	Luft
+6acb6ba13b8640759a41bdb8b3780efc	-32.05862	-52.14436	5	Maico Sul
+7005f7d2569d4a76ac1a6a74b62a2b6f	-30.07720	-51.17098	5	lt transportes Express
+71cb471da51049e594979fc758b1b94e	-30.08290	-51.03231	5	Bê Express
+71fe5994faf041658bdb6567ecbbbd27	-31.30827	-54.08845	12	Rodonaves Bagé
+73280e1767c94ea39d6a79b262dc5225	-30.00300	-51.11854	5	TW Transportes
+737e508392f9400686c5a34256e4a411	-30.02687	-51.20349	5	Exportadora Importadora e Representacoes Mega
+73caf5aef818458183341dfc679acb0a	-31.58427	-52.65274	3	Mafra utilidades
+74785c9835644323a0f8a03015b65445	-30.24053	-54.97868	5	Transportes F V Pinto
+7487efeffa1a4efb8f1998383217e861	-31.77079	-52.34089	5	FRETE rápido
+74c00ac39a5948cfad0b5baa1cb78444	-30.00471	-51.19895	5	Liga Logística
+76d80d81f0ba436eaf49903ac5176173	-34.14552	-54.61782	3	Barraca MH
+771bf87d9a324bfab6e8bb8806e441a9	-32.05599	-52.15909	5	Comercio Internacional. Transpotes y Logistica "Makroport Limitada"
+772a3f6229fb4bdcbca05c60ad56b4f2	-31.76383	-52.35272	5	Mudanças Canarinho
+772b1264f68b443d86aff5b163c6c457	-31.77902	-52.33762	5	Cifraazo
+78652f2070af459592e1feab167b0d47	-30.00298	-51.10104	5	Sul Frutas
+7a34f3048ae440efb0bdfec804664038	-30.06891	-51.22667	5	Doracorp
+7b96fdaa71f34f1aad84ecdc7547d105	-30.85633	-51.78165	5	SAFSUL Transportes Ltda
+7c5a6a2833aa454faa02040f0d4b9ff5	-30.00507	-51.20484	5	IPC Brasil
+7c5cfd6114a9452b9ab07f82972d3e1c	-30.96941	-54.67742	5	Carlos transportes
+7d1da12a14ae4b54808905bee259cc93	-30.35569	-54.32756	5	Comércio e Transporte PGA Ltda
+7ea3280faca64732a2dec6fb22ec33dd	-31.75798	-52.43038	5	Kajá Transportes & Terraplenagem
+7f5efca03fd54a4f8b2a56a86536a6bc	-30.10298	-51.73173	5	AgÊNcia De Cargas Ricardo
+80486224878741dead18d408fb6204d4	-31.76454	-52.35404	5	Charqueadas Transportes
+8111f20b9a0846eead9d2774c938cb5e	-32.11013	-52.17528	12	Kalunga
+81762592991942f0bc66335301eb5166	-30.03117	-51.15502	5	DSV
+82854b175fb347c0b62f918d755dcabf	-30.04034	-51.22223	5	AM Transportes.
+838d2c69501c43e1822a2b7af75add31	-30.18996	-52.36124	3	Pedro Eloi de Brum
+86a74e36ab37412d8d788fe928bf9595	-30.08680	-51.32077	5	Fretur Fretamento e Turismo
+8843ee3abbf04b0f9e9f28a0a8506558	-32.01308	-52.04362	5	Hidroviária de São José do Norte
+8a3416cbc85e4a55a23fd4c63c264d74	-31.35414	-54.04947	5	Dachery
+8a8c766991e142a9acb665ef3f087d6a	-31.70825	-52.33700	5	Berneira transportes
+8c2af02705a2461291a1ea8cde22d3ee	-30.00890	-51.15428	5	Followme Logística
+8cd85fa39337410b8aaf80c35cf02985	-30.01205	-51.13462	5	DS Logística
+8d5f20abf1e14a969af6f2fda702423e	-32.12580	-52.12487	5	Kuehne Nagel
+8e1d5defc10c4fc7960fb277a9889eca	-30.15327	-51.20055	5	Pro Nautic Materiais Nauticos
+8ed9e77b639d419f9432c87d10fbc4bc	-30.35036	-50.27446	3	Madeireira Palmares
+8f4c52f7fcef40ecb54b25af79dcac1a	-32.04077	-52.08350	5	Gr transporte escolar
+90a3c618ea394e60a1923e2f1a5df582	-30.00424	-51.11692	5	Centrosul Transportes e Logística Ltda
+913c51e8fe514c93a6cf688409113266	-30.59583	-51.75110	5	Pierre Garcia Despachante
+941ee70f4c104d37807095c2f67e3170	-30.11565	-51.96384	5	JR Fretes e Mudanças
+942894991daf47f5a1abdec2568ec4df	-30.25986	-50.23892	3	Madeireira Santa Rita
+953e2e1fb61a4743b8aabf68d9ff9833	-30.04536	-52.89643	5	Btl Solucoes Logísticas
+97bd7ac3fb824ba98772f35787d671da	-32.03081	-52.08043	5	Receita Federal
+98ea4743469a4221b974d615b424b4ef	-31.75346	-52.24115	5	Paty Fretes e Mudancas
+9a0bcf181e5b4ab88e46d1292ee49861	-31.77336	-52.33956	5	Prólog Logística Urbana
+9a24b6462f1844269db977af05fc5b2a	-34.83253	-54.94137	5	SWL - Proveeduría de Obra y Construcción
+9a35f280dc654537bb92ec4f1576f862	-30.00275	-51.19526	5	Gross Cargo
+9b544cfa903444638a19122862c20a3c	-30.54145	-52.50814	5	Transportes e Comércio Griguc
+9cc587ea72604c1fa19f6531c82c2b9a	-33.69024	-53.45728	5	Arper
+9d44401cb5b041ccb6f385be34c30b47	-30.04348	-51.19917	5	Freepoint Máquinas Automáticas
+9d8c0d6c8b144caea1d88b72b34646e4	-32.12645	-52.14260	5	Transportadora Augusta
+9d93ab0c78c344ec9d22cd79447312b0	-30.00022	-51.11530	5	Cargo Express Transport
+9de0473e365f4562ab6821cccae52e64	-32.60061	-53.39021	5	Fletes Leo
+9eb2b50d5a3e488197030ca2e760e8fa	-30.25898	-50.50952	3	REDEMAC
+9f6ca8517cc74198bce86359b8402951	-31.74190	-52.31073	5	pequenos fretes
+a0088fa9beea4380a36d3f9a52cfac03	-31.30900	-54.11716	5	São João Transportes - Bagé
+a0c989c23f9d4840a757f74e2e82ea8d	-31.33814	-54.12222	5	Tele Moto Estrela
+a0ff1dd3e3b049c9af1dec79ea102b1c	-32.19059	-52.17503	5	Msc Mediterranean Logística
+a102b1fc813a47c2a5cec1b954a6ca1b	-34.90904	-54.95480	5	Fletes Goico
+a1d252cce2044639af26eee82986c3e2	-30.06308	-51.19472	5	Equipe Flash
+a1eb7b0704e84c2ebc6976c11723c5d9	-30.02360	-51.18398	5	Mastro Química
+a1f22addd80440578dd9c98050acc996	-32.55238	-53.38339	5	Transfere Transportes Nacionais e Internacionais
+a298d23f52bf48c2a6d28f82b616fdcf	-30.01211	-51.16841	5	Frete e mudanças Nicinho
+a556a37a00f848658c08fd916c0d135a	-30.02998	-51.07842	5	Mr Fretes Pequenos
+a645da162df544868bde0af981dbbcd6	-30.15197	-51.15861	5	Fretes e viagens
+a7c104d1d80143dcaca061ab30fe4ccd	-30.02361	-51.18398	5	Boynton Importacao e Exportacao
+a9723f4d7f8746adab6c105d68a5c383	-30.02111	-51.19367	5	Expoim Comércio Exterior Ltda
+a9f98f28180c4ad7a90022816bcafaeb	-30.23910	-54.87072	5	Transmathias Transporte e Logística
+aa712486899a41778d43f9db4e0385fd	-30.11190	-51.15252	5	Sotero & Stochero LTDA
+aa96c2a5d32c4e25bcedbbfcda167033	-30.25917	-54.91934	5	Transporte Burin Guinchos 24Hrs
+ab9d5a8293574516aa896327e93b62dc	-30.06822	-51.08130	5	Trans Montanha Terraplanagem
+ac7121861d374c87ae5fb9a0121283b3	-30.03685	-51.23657	5	Terminal Sul
+ac7aedff4c7b4f7d967d1e3f2ef00c91	-30.06060	-51.21954	5	TT Logistics - Agenciamento de Cargas
+ae73e2da0f54426b907884e36348815d	-33.66399	-53.43741	5	Tegma Gestão Logística
+aed8bc0338d14c91bb075e8a1c1cb092	-30.03618	-51.16559	5	Amazon Freight Forwarders
+af101652399145b79281dc5f3309bc9d	-33.52033	-53.36897	5	Táxi do Binho
+b1d01e36c79942b9b61b2c47f307d1f3	-30.01748	-51.19032	5	Importcargo do Brasil
+b1e86c360b9e4bd6a4c82ee6936642ff	-31.75991	-52.49281	5	Transportes Gama
+b28b4d12cbae4c01a43cbe2700a419c2	-31.35854	-51.98576	5	Transportadora Hammes
+b506c3fd443549eca80aa18c8640f5d3	-32.03715	-52.09878	5	DF Agency
+b54b69cbbf654749a5e33c3f78959fa6	-32.03305	-52.09145	5	Sultrade Shipping Agency
+b561a9d2c5494eb59c7b8c6a60a5f6d9	-30.01067	-51.20886	5	Transportes Emecê Ltda
+b5a47ebeca0c48ab804817877e2fc013	-30.00851	-51.17715	12	Kalunga
+b621a1402c844a7f9353150401d8f7d8	-31.68118	-52.34175	5	Anselmini Logística
+b63544fe07a8435dbf1c0612e6bfe7fb	-30.00285	-51.11709	5	Reunidas Cargas - Porto Alegre/RS
+b6f093cd0eee4ae9a644e1e5fe8eef95	-31.74909	-52.34118	8	JetPoxi - Pintura Eletrostatica a Po e Pintura Epoxi
+b74a5a384fc946379bf7996917157915	-31.58083	-53.38395	5	Mina Intercement Candiota-Rs
+b7d33292043f4497ba3104beff5b516f	-30.02287	-51.21858	5	Viação Itapemirim
+b8641d9950a94fc99b012d8cde5b2d77	-32.53895	-53.36406	5	Ruiz Transportes
+b8734463aa29408a8eb3a44ec2cbe07a	-32.03203	-52.09870	5	Central 20Buscar
+b8c5014f83934c4a8bf72ff4cf21f224	-34.91613	-54.95297	5	Uruguay Cargo
+b9db093cdd5f47e9a76af57b2d921e31	-30.00277	-51.20583	5	Grupo Master Express
+b9ed649456b64d4b9ee1cfa56e14112b	-32.12899	-52.11254	5	Cootracam Rg
+ba500e9264914a60bba6052cd4209483	-30.33316	-54.33972	5	RB Transportes
+bb4acb9ed69a446f9d6166a9f0efaae9	-31.76976	-52.34559	5	Comercial Buffon Combustíveis e Transportes
+bd8b9760c6cc4adeb73a165baef6fad7	-31.75459	-52.34616	5	Transportes e Terraplenagem Brasil
+bd958eabea474494aaedc2bee133575d	-31.32586	-54.10273	5	Pecplan ABS Importação e Exportação
+bebdbe656c1f4e31b650bf3e00a09789	-30.06718	-51.17166	5	Mancha Fretes
+bfd9650195924d19b88e072c9e878ac8	-30.91205	-51.49959	3	Arambaré Materiais para Construção
+c038912a161b4046b8f9876afd2d4a5c	-30.09644	-51.23738	5	Gas Cidade - Revenda Liquigás Porto Alegre-RS.
+c1017eac0fc340f1b7be38131faa3aea	-32.33840	-54.15179	5	Turismar MELO
+c1f6b4add33249e0a0e512ecce7e54b1	-30.00622	-51.20707	5	Vex logística
+c3bec44b22a441e7b7f23e8a219f0a1c	-31.73373	-52.36933	5	Cisium Transportes
+c40b2008ddaa4b9c9a5fdebb20c1ab21	-31.73557	-52.39070	5	Rodokurtz
+c6de57d71e4d4ff18ab5a66a6e010d25	-33.52422	-53.36496	5	Estação Rodoviária de Santa Vitória do Palmar
+c7c5bc77e89f43db9488de3a7628e475	-31.74989	-52.38443	8	Jato de Areia Pelotas
+c820c562453c4d41af92bf14ed35792c	-31.72407	-52.35821	5	Box Cargo
+c93f7738e65141e6b72a0ea9eb548db8	-30.08464	-51.24742	12	Kalunga
+c9a06e9afe3443ac849c83f9e046e532	-30.04341	-51.17571	5	Lopgpro Transportes e Logística
+c9b270c9d8af440a9695a36e331a5820	-30.02912	-51.13283	5	Radalog Transporte e Logística
+cb458bf1926d4320bdc4602fe180c446	-34.78851	-54.92126	5	SWL - Proveeduría de Obra y Construcción
+cc0458a60b074d5fb841f36b07e12506	-31.74636	-52.30309	5	Lima Policarbonatos
+cd19b8ab2613479e8cb0233e12e11535	-30.00826	-51.19399	5	Usher Comercio Importacao e Exportacao
+cd38a823fb6b455cbe10e976177ca8b1	-30.09270	-51.08070	5	Fretes Viamão Rs
+cd529120a3e642e7986cdc09cc40f252	-30.61707	-51.57378	3	Semaco - Sentinela Materiais de Construcao Ltda
+ce7198a352494dce8fb1f065749dae40	-30.04124	-52.91291	5	RCA Transportes
+d08a809be1ee4ed5ae5f8a5e6ac072bd	-30.01064	-51.13438	5	Ultramedic Equipamentos de Diagnóstico por Imagem Veterinário
+d22ec3b53a7e45d4ba9e8b9c82816617	-30.00276	-51.11678	5	Rome Cargo Logistics
+d3eb3122619645fd8f0407bb674ec04a	-30.02798	-51.23000	5	Exim Aduaneira
+d76b84f2fe0a4053a1a6a8d39f101942	-30.00017	-51.11538	5	DL8 Logística - Cargas Refrigeradas
+d8e281936550427bae90cedd014b821a	-32.03223	-52.09053	5	Sul Aduana
+d90360cce37d4aa28f96292aeb20c66e	-31.72369	-52.29903	5	Rubinho Transportes
+de981febacd84436af93b0a5c6ae41e4	-30.14035	-50.87647	5	Jubiraca Serviços
+df025317e46a4e7fac6c0159f2c0bc65	-30.02314	-51.18421	5	Asia Shipping Logística Integrada
+df535090801d4d819bf4841b382ef238	-30.03140	-51.17972	5	Central de Diligências
+e0009cf9fe7e4a72a6cd0a78dbcf145a	-30.03111	-51.20426	5	Expometa
+e04841b1b25342a292401d9e306dbb75	-30.02357	-51.18263	5	Exportime
+e0d552323f974eafb7b6258f44971bbb	-30.02563	-50.15164	5	Reichert Transportes
+e1a57bcd3daf41c4a881d63df71ff050	-32.00784	-52.03870	12	SJN Pevecerca
+e2610cead0734c119cd47c4b9de7a59f	-30.10417	-51.73048	5	Central de Cargas BR290
+e281e19060554934b3de9ed8c946994d	-32.09117	-52.10945	5	Zanon Transportes Rodoviários
+e38534b44644428db06edada2c4ac9d8	-33.23453	-54.40442	5	Transportes Rodríguez Abella SRL
+e5a6049c2c8945c0a13e9c42199bdd74	-31.69720	-52.33941	5	Transportes Ludtke Ltda
+e6430c179c27456f9cf5cf7f4119e276	-30.00428	-51.20002	5	Fusofer Comércio e Representações Ltda
+e7221e2f57c643c098ea6378af48aef6	-30.03331	-51.17832	5	DHL Global Forwarding Office
+e886466f89954b4392ea665aa48b4f3e	-30.04029	-51.19102	5	Tres e Meia Comercio Importacao e Exportacao
+e8bf2520356b455789484ed6f29b2341	-30.05882	-51.15465	5	Via Brasil Mudanças e Transportes
+e91da3b92edd4b8da199c0cf0410dcbc	-30.02073	-51.07334	5	Alencar Soluções Logísticas
+e99b445fb87841fa8d04e5743811d068	-30.04869	-51.13429	5	Oneclick
+eafb4dc2a205482eb9d62226941a1e39	-34.96591	-54.94792	5	DHL Express ServicePoint
+ebe749317bca4d84848b621da517236e	-30.27630	-51.00799	3	Madeireira Itapuã
+ebe8f52dd3b848489bf8594088ec129b	-30.59409	-51.75127	5	Serraria Guajuvira
+ee7d52a8065745aaa25f4b03ecc9e2e8	-30.05022	-51.21534	5	Fischer Express
+eee8ee7a03c74c1aa5ba31118e1731a7	-30.81514	-53.89870	5	Rodogrill
+f0a56b9aa0ea4f999a204d050147fa15	-30.33316	-54.33972	5	RB Transportes
+f5a23e57d65d432cb45af43f33316eee	-30.00669	-51.17134	5	Tá na Mão Express
+f5cda5443a384191ba9ef429e1e590a1	-30.45972	-51.59714	5	Rv Despachantes Associados
+f659739ce8a24fc4a0c8eb16de5ecf50	-30.12206	-51.22227	12	Atacadão - Porto Alegre Vila Nova
+f6931743f7194244b7b7321fd7adb958	-31.30870	-54.09153	5	Kopereck Turismo
+f6c6a81d6e9c40dc8f31363baef19688	-30.00455	-51.31257	5	Diferencial Máquinas
+f7f739a9cc134d069b1e08743829e9f0	-31.77631	-52.33055	5	Expresso Embaixador
+fa04ec251d534ed19bc7952fa701b89e	-34.20325	-54.76379	5	DAC
+fb60054499044b769d6508264bcde9c4	-30.01083	-51.20077	5	Jumbo Jet Transportes Internacionais
+fbfe9cb454eb42d5bb027af8c1b07cf0	-30.00080	-51.18828	5	Expresso Frederes
+fc229c0fc59244be89679b9b699dff09	-30.00944	-51.16882	5	Lazzari Turismo
+fe6c9d54fac04043b044f595b051b94f	-34.03978	-53.55711	3	Barraca Punta Del Diablo
+]=]

@@ -6,7 +6,6 @@ local MP = require('earthFreight/multiplayer')
 local location = require('earthFreight/location')
 local places = require('earthFreight/places')
 local business = require('earthFreight/business')
-local catalog = require('earthFreight/freightCatalog')
 local build284 = dofile(dir .. '/build284_freight_saves.lua')
 local A, B = P.DIRECTORY .. 'save-a.json', P.DIRECTORY .. 'save-b.json'
 
@@ -76,9 +75,9 @@ end
 local pickup = location.destination(F.PENRITH, 90, 250)
 local destination = location.destination(F.PENRITH, 180, 8000)
 local function row(id, point, name)
-  return string.format('%s\t%.7f\t%.7f\t%s\n', id, point.latitude, point.longitude, name)
+  return string.format('%s\t%.7f\t%.7f\t1\t%s\n', id, point.latitude, point.longitude, name)
 end
-local index = catalog.new({ ['-35,150'] = row(string.rep('a', 32), pickup, 'Freight pickup')
+local index = F.freightCatalog({ s35e150 = row(string.rep('a', 32), pickup, 'Freight pickup')
   .. row(string.rep('b', 32), destination, 'Remote warehouse') })
 for _, onFoot in ipairs({ false, true }) do
   local adapter = F.adapter()

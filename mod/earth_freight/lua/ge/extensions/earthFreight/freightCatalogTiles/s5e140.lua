@@ -1,0 +1,26 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+04535c8c209f499fa16739a2d4a38933	-2.57683	140.68694	5	SMI Cargo Papua
+17437d21b5824de6868421a94b1a191e	-2.56918	140.70154	5	SMI Cargo Papua
+2a614f2fc54f4671bab5fb2ac7171b51	-2.55494	140.71320	5	Pelayaran Nasional Indonesia PT Persero
+2d3dba72396149fda3182d6d5ae23763	-2.56733	140.69868	5	PT Ganda Dwitama Express
+2f9a42ea781b41988091ef86c4424895	-2.55551	140.71282	5	PT. Catur Perkasa Cargo
+5b076cd2a8b348808191bd90fa01a3e3	-2.56762	140.70118	5	Pos Lion Parcel Entrop Ruko Bisnis 27
+725dd816015d47759b0c9c781edf2c9f	-2.61898	140.68387	5	Trans Oke Papua
+73bdf997cb4f4d579cb6088cfea99a49	-2.61519	140.67786	5	Suria Jaya Cargo Papua
+82261004ce254f57a698b74f4ed27aa5	-2.60466	140.64368	5	JNE Express PT
+84413a1d2db84b6aa1f7a7f34b9d0f36	-2.61047	140.66976	6	Sentral Cargo Jayapura Kantor
+8fa18bcd60cf463e895b636e42a35fd6	-2.54552	140.71166	5	Pelindo 4 Jayapura
+9b40db41baa44b32b07ff4cf9a78709c	-2.67239	140.80483	3	Toko Bangunan Murah
+9c95d775fef44c3e8d9791525267afa7	-2.55489	140.48210	5	Nas Cargo.id
+9e28f2f71b454d55b5c734e79a608457	-2.55493	140.71315	5	PT. PELNI Cabang Jayapura
+a4cccc2ce5c94727b02d44b25b4461c9	-2.53410	140.70619	5	Arisaka Jastip
+a5280b5ef305432a81476ca32645ba9b	-2.57258	140.69221	5	Primex Express Jayapura
+b040c894c6ac4dcb9726bf100f829e83	-2.56372	140.71247	5	PT Savay Papua Logistics
+b3e1a8f082c8445fbf3e44504d71ecc4	-2.55184	140.70179	5	PT Sarijasa Transutama Cabang Jayapura
+d14a5cb9381b49d3bc2f8c49acc4739b	-2.78712	140.62653	3	Toko Baru Mas Joko
+d7c9002e8b49418280d843fefeb2068f	-2.54849	140.71567	5	TIKI Jayapura
+e30ee29f3fa248e08a7bb070267312a5	-2.57234	140.51590	5	PT Mansapur Rani Cargo
+e7ff742afde6479780361aecb1f4350f	-2.59622	140.66953	5	Kirimindongkak
+f4beaa411ff84aaf86f1d2dae007bf94	-2.59418	140.67264	5	Papua Maestro Logistics
+]=]

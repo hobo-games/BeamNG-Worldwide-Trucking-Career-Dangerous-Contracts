@@ -1,0 +1,201 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+01520b4577064fec819a9b155b179cd2	24.66732	46.75388	5	RVK Global Logistics
+01545b03e61a4b5bb6db258f484c4b41	24.67298	46.74415	5	سما للشحن من السعودية الى مصر
+0222b7a460b04220bf0f4c76fb9eae5a	24.73359	46.82797	5	الجالية المصرية بالسعودية
+028d7c579d124d9780934858339b11c1	24.60634	46.76795	5	ركن المنار للنقليات والخدمات اللوجستية
+02d794b977cc49b2b95ed2983b27642d	24.65226	46.86399	12	Morni Warehouse
+0379a96d9f0c420699eaec9d7550277b	24.76549	46.80038	5	Routech Express
+044396de67dc4b56bf5e6c392a027c5d	24.64023	46.71723	5	BPL Cargo and Courier
+05aa644fc39e4238a433d11f89d2c9f2	24.63743	46.72682	5	Arabco Logistics
+05c305b623104d40b1fe1dc6e5b48636	24.58994	46.70846	5	شركة توصيل عمال 0554164650 باص نقل موظفين
+06ccd028c2e4446d93891b522627d2ed	24.65576	46.72743	5	نور الحياة للشحن البري
+0858bdf4d5434c30a4cf7a74c0d0444a	24.71306	46.83317	5	Sam Express Caro
+09b768bd1b47412dbdd461c5a520436e	24.58355	46.79522	5	Zajil زاجل
+0b1cc5b339a9494e96a7d61d8388e0d1	24.64183	46.79697	5	Jonex Express
+0b85774c160d48f686faffe3b4c24c35	24.58849	46.68197	5	Rolex cargo
+0e4710a2205a4b7691da7f29ff63588c	24.61245	46.71671	5	امير الصعيد للشحن من الرياض لمصر
+105a943013a3480594d73608e1681d4f	24.81699	46.77889	5	مسار للخدمات اللوجستية www.masarlogistics.sa
+11d097a74f914d8c864f36217bb3c680	24.67780	46.69290	5	FedEx Express
+12a8984b50fc473f907e2b5797d88fc9	24.61205	46.72022	5	SABB CARGO Service
+1679ba654b5042afa53f455cbd454384	24.71910	46.64170	5	GoNitros
+16b6f4dc99da4971a069471f6d5f2dc9	24.96284	46.70062	5	إرساليات للنقل و التخليص الجمركي - Ersaleyat
+17e0d19632f64574832017f127e7737c	24.67198	46.80464	5	Arab Bangladesh Cargo
+184c9fc3381248508776b770787c2617	24.97623	46.69092	5	Saudia Cargo Riyadh Customs
+19e089cc2dfd4761ba67a4279a3e5dec	24.69734	46.79526	5	دينا نقل عفش حي الروابي حي الجزيرة حي الربوة بالرياض 0554833595
+1b34d6a529674cc9ae60c38651cac493	24.67940	46.72101	5	Timeline Global Express Logistics Corp.
+1b4c4df0553e49ebb479d03176048f62	24.70885	46.68908	5	Aramex
+1ba7b9a26c3e4eeeb99120265fbeb9f7	24.69609	46.75347	5	حصاد سامي للنقل البحري
+1bfa915ae7e545b995111c602e573257	24.60046	46.86993	5	Aman Cargo
+1c7e1e1baf7a4bc095b30bd21503e378	24.73040	46.68903	5	وكالة أبو أحمد للنقل العفش من السعوديه لي السودان
+1ca9a379e0e2445e9f32b536687eae9a	24.73405	46.76563	5	Freight & Logistics Global
+1d7564b94ee54ed79b266bc1ecd249d8	24.69713	46.67273	5	أفاق الجسور لخدمات الشحن الدولي
+1f4f8b0e9bc74fbea0b73ad516abb100	24.63037	46.78009	5	Thabit Logistics
+2089623382514b48913cc7f4604a7c1a	24.55407	46.72903	5	الفرعونية للشحن لمصر
+20df106f25ec474089d6980fe083e8df	24.82180	46.72987	5	القوة الزرقاء للخدمات اللوجستية
+24f7b661522648e694cef681cada4987	24.64283	46.72529	5	ECJ Surigao Express Cargo
+2a7da33e88454cefa16b8bf993fa0989	24.62694	46.71733	5	طريق العلي للشحن لمصر
+2ab3662eab7b4243b6c703a5c22d37b3	24.77572	46.76514	5	شركة بوصلة للخدمات اللوجيستية
+2b1e81ff05cd4a99baaaca2460240228	24.62287	46.72247	5	اهرامات مصر للشحن لمصر
+2be03d8fc41b4f38a850a8b0e454e0ff	24.63316	46.67758	5	Gulf international Cargo
+2be5d3ad004a447e9bd0b18d33913cfd	24.68143	46.69090	5	مؤسسة نسمة الشرقيه للشحن الدولي لجميع محافظات مصر إدارة ابو احمد
+2f833cd9c2054ab793037bf0af05e062	24.72258	46.69072	5	ECJ Surigao Express Cargo
+31312877f4da4aee960cc7c2604b902e	24.69228	46.68344	5	شركة التكامل المتحدة
+316692b31d824d63a9fd1d15553bede9	24.14923	47.30314	5	RANA CARGO AL-KHARJ Freight and Logistics Company
+31afd6612d514d4ea02cff4baafa347b	24.78539	46.79078	5	Best Way Logistics SA
+35461c3346174635a94c9abe1440c1db	24.64401	46.71526	5	حوت البحار لشحن وتصديرالسيارات لمصر
+3684f70ae81741b5872b818ab47595be	24.81693	46.72470	5	Al-Meraj Cargo International
+3732c035a79e4723923c3179380ce48e	24.57510	46.69511	5	Al Saba for Logistics Services
+397fef1794a84d89a137b6cd1ecd7e2e	24.65748	46.78907	5	NAQEL Express
+3c22454d460f4a0998ddf693c9534f0c	24.98006	46.69193	5	DSV
+3fa5d3d09f2b4477b467c220332caad2	24.66890	46.73207	5	Tagus Global Freight & Logistics
+42ba48e2d3be454f96c396afec28fd2d	24.62504	46.77127	5	مؤسسة نسمة الشرقية للشحن الدولى لجميع محافظات وقرى مصر 0569175451
+432b569b0a774c6892aa30ffb7404f6e	24.64080	46.77280	5	MFarh Group
+435c08f278654f2db1aa109b37bbf573	24.76039	46.76448	5	Elite Freight Forwarding
+438c312815554cd295c5a5823fff9df7	22.27391	46.71973	5	شركة بحور المواني للشحن السيارات -البلاصي العالمية
+445bc2244c63405889b02890fc9ab232	24.57085	46.77621	5	Jawhara Nadira Trading Establishment
+46dca08dd0e849f299519e3b52a9d46c	24.63975	46.73904	5	HYQ Cargo & Logistics
+48296e55a0214659afb4f1ab22616b06	24.54942	46.43398	5	Wadi Tarj
+49577631a8304c6186acc09fbdb1b27f	24.59494	46.69528	5	Salla Al Sareeah for Logistics Services
+4c55ef70a9a14575ae5a84fd0799d2e0	23.44309	45.29297	5	ABOUDi
+4d41cb4e9e9446ac98ced03611ecbab6	24.68206	46.68757	5	Asia Philippines Worldwide Cargo
+4e01c3d2613245e3982df2e0b806d3eb	24.74355	46.65814	5	GBE Logistics
+5170bd64908747159ba4f89c0b06427f	24.68206	46.68757	5	تبارك للشحن الدولي
+519fd44c9f084083b63768063aa58ca6	24.61547	46.72113	5	مؤسسة نسمة الشرقية للشحن الدولي الى جميع محافظات جمهورية مصر العربية
+521a2569adf949c2a433b1039c1ff0b9	24.75711	46.77334	5	ارامكس | Aramex
+52c74c2fe64540e0b69c3f68755a72eb	24.68218	46.68719	5	Laksiri Seva - KSA
+52eaa6954ee84f82a067ff82edf11c74	24.65449	46.63404	5	HCL Cargo and Logistics
+5347154b0f384741b2768df24b9bc19f	24.64502	46.71862	5	Triple J Express
+5620d091950a49a689c8fd871ef3fe18	24.66011	46.84159	5	Kingdom International Movers
+56810dd279124857ad72faa1de48d94f	24.62232	46.73534	5	التميز للشحن الجوي
+56cb21f9478b4429be7ae86a0770af6a	24.61931	46.72488	5	Manila Express Cargo - Riyadh
+5702b084f2a44079b07805c328acc3cb	24.65163	46.71477	5	Al Riyadh International Cargo
+5987087845d64731bf4053ee03deda89	24.66012	46.72704	5	Skip Express
+5a450f2fa2934495ba1e01175144712a	24.68490	46.68562	5	دينا نقل عفش بالرياض0506800238 نقل عفش الرياض الدمام
+5b15f528e7a64cda99c315df7c703c01	24.66776	46.85691	5	3SLogistics
+5cfe02a5beb94325a088b171854881e8	24.67390	46.72831	5	Ship and Secure Logististics Co
+5e4140a6a89c40f4b517c503e5d7c3c9	24.75601	46.78764	5	مكتب الاحمدي للشحن البري
+5e7988e482df4c8998f0635d7665242f	24.61516	46.74277	5	لؤلؤة القاهرة للشحن الدولي من الرياض لمصر
+60c0f228422c45a1bb6924ecc004cf34	24.61971	46.70583	5	BM Cargo Agency
+63b54579fd0f423ea74ce8728da6ad42	24.66265	46.85165	12	مستودعات شركة قصر السرايا للمفروشات
+64eeb49f267c47fbadb6f509b0a9fe40	24.83459	46.68134	5	Nahez Logistics
+658ed40b3c984636b1e6e78e4ce4bf02	24.80343	46.62940	5	Fraikin Truck Rental Company - GCC
+67ca8f10e0334528857d8f4aecc8e975	24.62785	46.75017	5	فرسان مصر للشحن
+69534f405eee4bbcaae7b8333c80c430	24.81514	46.63521	5	Shahen
+69fc75e52c7244b7864e0940e1936af9	24.80683	46.78018	5	ون تريب أكسبريس One Trip Express
+6beb52701fc24e0e936e59090223d17a	24.79826	46.78426	5	Afkar Logistics
+6bf113c8d4a64260addf8cc6dfe285fc	24.81208	46.66345	5	العبير للشحن لمصر فرع الرياض
+6e40861199a947ea9f404bc6732a538e	24.64769	46.71757	5	Lbc Express Inc.
+6f44216228994ac388bd164c74c50a17	24.64290	46.77327	5	Noor Al Khair Cargo service Riyadh
+6f8f404868584c7d96bf7166e2391e11	24.60705	46.71260	5	swabi cargo Riyadh
+6f9d3b41beba47bba4a260db29f3dcaf	24.59190	46.67488	5	دينا نقل عفش حي السويدي 0558795399
+7263a43642494b16b89eea25e4a3637c	24.78802	46.54700	5	شركه نقل عفش بالرياض
+72e3222563344670b5232a8b1d1fb635	24.62469	46.71811	5	Aghaz Cargo - Saudi Arabia
+72ff7ea067d24cefa17697babcb36e07	24.75826	46.67461	5	وادي ترج
+7427d4e2b8ad48a1974e4ade54a8b4a2	24.64459	46.72872	5	Fil Asia Cargo Forwarders
+7490b91f53544bc2ae2c58d4fdffbdc7	24.57513	46.83817	5	DAK Logistics
+74ed92a55b66477e82943a2e215eba47	24.63417	46.71685	5	Bulacan Express CARGO
+7547ba3323fb49049690681c456b3f95	24.63788	46.71473	5	مؤسسة إتمام العمل للخدمات اللوجستية
+758f28b0ca0947b5830d18e0848ee17f	24.61928	46.70781	5	Sitara International Cargo
+77682b0d5ca848e7bc58322d8586db47	24.61774	46.70268	5	Al Riyadh International Cargo
+778982048974442ca7ec807efdd72d76	24.70038	46.70228	5	Asia Philippines Worldwide Cargo
+77a386b28719456f9704414d01bdd50a	24.12832	47.27702	5	Aramex
+7954c60c3a284bbc8b4e4adb6f6e4949	24.66420	46.70703	5	Saad Logistics Co.
+7ae3724991914d12be854be484f24fe4	24.62796	46.71149	5	alkaisar.co
+7b9cfb93d91040f6800600c545f13bcf	24.82943	46.75140	5	Selal Logistics
+7ce7aceaa5114f2b873c6da1b95143bd	24.67771	46.72990	8	KUBRii Trading Company
+803fff136053485ea8289e6c09e5161a	24.62506	46.86219	5	DSV
+8049bc26dfad4526a4a0911339b28e05	24.15369	47.31744	5	شركة همم للخدمات اللوجستية
+80f4241e596842f6a2d8546c3270ada2	24.60759	46.72921	5	Peshawar zalmi cargo Riyadh پشاور زلمی کارگو الرياض
+85559c3dbe3241e685e35cf7173911b3	24.65935	46.84208	12	UNITS | يونتس
+86414a60ae3444dbab944411600d2b1f	24.77051	46.81206	5	SAIF CARGO
+8680f77400d94b9d91e2d12b975c6b7a	24.64080	46.77280	5	ICI CARGO
+8800a216ee574468be8bdeca73027923	24.84084	46.64605	5	الزهراء للشحن الدولي
+88802eac59494eed835da71a8dd14eed	24.65451	46.99402	5	Anan Capital Acl
+8a55c6ce2a06464db389f070e8bb6218	24.65052	46.74045	5	نور الحياة للشحن البري
+8a922d184e30424b953325fc8dea60fa	24.97477	46.69419	5	DHL Express Riyadh Gateway
+8aa39a4f129b4744977baea06ed60317	24.61627	46.72401	5	الجسر العربي للشحن لمصر
+8e10671d19034fba8120b3e08cea8057	24.64765	46.76488	5	Abaseen Cargo
+8f1ae353879a4f769d498dfd5cbd0cb4	22.27391	46.71973	5	EramExpress.sa
+8f387a383d4245d9b223f38e67b88bbc	24.68206	46.68757	5	المسار السريع للشحن الدولي مصر
+8f663ac19961451f97a172f39b43f47a	24.82062	46.78231	5	Global Specialized Transportation Company - GSTC
+8fa84cfaf25b417d9c7e2e7532636c28	24.61437	46.72164	5	شركة شحن لمصر بالرياض
+942579e2c3e542f086225b89a3b7b7ad	24.67120	46.80884	5	Sailor Shipping
+96860654a35c4544be299209162c0dd3	24.61008	46.63483	5	DC CARGO Express
+96fb6e1604cd43d39e46e8c577e7d639	24.61252	46.72329	5	أطلس مصر للشحن الدولى مصر0563072392-0509782817
+98d0c9c0ff3844f4b87d409bad55664c	24.61163	46.72057	5	سجدة للنقل البحري
+99389d72b5b340778d71d1a118a1d51c	24.65244	46.73970	5	شركة خالد الظافر للخدمات اللوجستية
+9a1f2857f0fa48ee992973372f55249c	24.83682	46.76532	5	Aramex
+9ba04cc35f3940bd95927c9b456997b8	24.68844	46.77882	5	شركة داش بلس للخدمات اللوجستية
+9be3446e813f4c6c9e5c98ea1c472b10	24.59039	46.72394	5	الشيماء للشحن من السعودية لمصر
+a06fa4bdac38451b94f513243dc89786	24.61847	46.69551	5	نقل عفش بالرياض
+a1eaae7a13c34d06b1f7077785428495	24.75516	46.74731	5	آفاق الجودة للتحقق
+a30f005fd83046e094159e6e273cb4ab	24.73875	46.66893	5	عملاء شركة الطائر الذهبي للشحن الجوي
+a380ef3c8c10448d8d11ffba07641d6d	24.65915	46.83989	5	Imerex
+a8383a121b6b42669ededc76837c80a7	24.80662	46.61531	5	Near East International
+abd64b09956e466595285a02c3075afd	24.72968	46.76732	6	Freight and Logistics Global Company
+af05b619cdc245af88165b2582a46a09	24.78747	46.68081	5	Logiexus
+b23338807e264d32bb43f2672a6a8438	24.94180	46.71184	5	إرساليات للنقل و التخليص الجمركي - Ersaleyat
+b25f515907af49128e235cdf2a5c5073	24.83577	46.73956	5	Global Specialized Transportation Company - GSTC
+b4c009cb04914444b6247845479a6779	24.79728	46.70939	5	مجموعة بشكا للشحن والسفر الى جميع مدن السودان
+b6f5a9b6bc54426fa6d1aee5c459c043	24.62638	46.70414	5	نقل عمال بالرياض شركة توصيل عمال بالرياض باص توصيل
+b7b071438fcb411db87ae7a0abcb6a16	24.68204	46.68725	5	Peshawar zalmi cargo service
+b8e42180009144158089ca324e417ef4	24.68211	46.68722	5	دهب إكسبريس للشحن لمصر
+b93e26497c5343ab8c7b4a86791d0d71	24.66393	46.70075	5	البريد الممتاز السعودي Ems
+ba28da645a0b4d4b8ada3187b9df92e2	24.64080	46.77280	5	سپر پاکستان کارگو سروس.Super pakistan cargo service
+ba7dbbbad46a4bb5a3559f146447b1e2	24.80759	46.61743	5	Blenz Logistics Company
+c06c09be0a5b440b9e9100b538ec6f67	24.59251	46.58716	5	مكتب أطلس وادي النيل للخدمات التجارية
+c137c226eae74b0a852b3337a3ab5100	24.64080	46.77280	5	المصحف المظلل
+c242b94e34b8466fa291722fe20de2c4	24.76549	46.80038	5	تنظيم الافكار للشحن الدولي الي مصر
+c258db366e494df791289eed6302fa3e	24.59162	46.65057	5	Aramex
+c5ea2d50be9743d395e0f16144f1dab0	24.67203	46.72765	5	IDL Freight
+c67d135c1f224e24bfddaef221b4dc80	24.79390	46.62934	5	FedEx | فيديكس
+c8a6efa0058e41289a2d06eef078fce2	24.59492	46.69535	5	الصفقه السهلة للاستيراد من الصين
+ca39a0a2563741b88444b63b550acda1	24.16085	47.30080	5	النيل والخليج للشحن - Nile & Gulf
+cb7c37bc6b5e4d3d97b9e62e345539b7	24.59285	46.73628	5	مؤسسة طريق الأهرام للشحن الدولي البري الى مصر
+cbbb61e514dc40a98db0f2d61b5959f3	24.69704	46.68593	5	Barq
+cc083d31beeb434eb0faef609fa32180	24.57744	46.69935	5	المحيط المباشر للشحن
+cc4d9c4fc3bc4b259000777b150ad7e9	24.59560	46.72756	5	الجاسر للشحن لجميع محافظات مصر0536377271-0569192581
+cc99233cd71c4888bbe123c7a94a5f16	24.80545	46.69376	5	Advanced Logistic
+ccef08d51beb4b5492c0c5a9a9ff0dcf	24.16583	47.22865	5	Makati Express Cargo
+cd267c8a43e646ffa8e4dcdc0af390bf	24.75834	46.67478	5	في الثانية
+cdfdc1b8b9694b1d808568b5a140d8ba	23.10668	45.54155	5	Welcome Pakistan International Cargo Riyadh
+ce658ac8f9ac4a2aba9f697cfbf458bd	24.67823	46.83866	5	شركة ديكس لوجستيكس
+cf45728c91334ad8b51518f78a195327	24.67906	46.76481	5	Capital Logistics & Transport - Saudi Arabia
+d0b5af7b268e45ca92604601ea98a037	24.81231	46.66961	5	GSC- Golden Solutions Company
+d2ee7df305d447e79c55c18e968ec375	24.62228	46.70317	5	Peshawar zalmi cargo Riyadh پشاور زلمی کارگو الرياض
+d36960c3e4174734adf04cbc69a6edd4	24.66673	46.82581	5	Laksiri Seva Cargo Riyadh
+d392e183f9244df296fb0257b6002344	24.61284	46.72218	5	النسر الخليجي للشحن الدولي
+d3c19350cd3c4f67a88defa0111cfaf8	24.64080	46.71602	5	Shama pakistan Cargo
+d4c694f4c5394b54a9acb3f3f9b50408	24.79602	46.73282	5	Naqeeil logstic sa-
+d5142b0e0ed74b4787e834eef086b5ba	24.63555	46.71869	5	Premier Cargo Phl
+d7f4a72ebf4143d28c4ac4dfe9a736f6	24.67912	46.85170	5	FedEx Service Center
+d9d1ec5131bd48029f97b33438284e79	24.64882	46.80324	5	Abdul Aziz Sulaiman Al-Qashami & Partner Co.
+d9d4c6c0c0544884991956ca6b557aac	24.62254	46.75095	5	فرسان مصر للشحن
+d9f9aba9d394435bb6396324eb6090d6	24.66242	46.73347	5	Trust Furniture Movers
+da20aa2ce3bc4014aeb838635b0259e3	24.69468	46.68022	5	DSV
+dca554782f1645228b17815bea2a3008	24.59661	46.74021	5	السيف غاليري | AlSaif Gallery
+dcb8ade9fe4047f493b92f94010b02c9	24.62069	46.73486	5	آمنة لخدمات الشحن والتغليف الآمن
+dcda4eaed0a6468492a795031cb73c65	24.65303	46.72968	5	OTFS - On Time Freight Solutions
+de107b04dab84f16bbecf65cf3937d39	24.63663	46.83328	5	SMI Express إس إم آي إكسبريس
+dfa359c4d2be4d7f80e941e0d9c873c3	24.61195	46.74704	5	آمنه للشحــــن البحــري
+e0bf825fdc474d2da2cf6a69b904391f	24.71627	46.78458	5	الشربيني للشحن البري الي مصر
+e278566874b54d0ab59f30e44f900601	24.76681	46.78327	5	علينا للخدمات اللوجيستية
+e2f228576d4b41e68e6a01b07d82abb3	24.76549	46.80038	5	Jedyan Logistics
+e3d87c9d6ff44f2abd3fc05456b87f15	24.74980	46.67814	5	شحنة Shoohna
+e597dbb66ad0476e91887c47e3bfabe0	24.71355	46.67530	5	Khaled dhofer logistics services
+e5c460fe971b453487671ba44ec1875d	24.66581	46.68075	5	focuz line Shipping Services
+e6a10efc49f54160ac4517c80310c54e	24.75733	46.65250	5	oda
+e917af31a9994b1d8a2a85dbc66972b0	24.58361	46.72298	5	زهرة مصر للشحن البري
+e978d45a76ec411c9f4407f9fc1e4d07	24.61326	46.56038	5	logistech
+e9cfebb7bd5945069cd7e1adfbafc840	24.61755	46.71842	5	Dir maidan cargo serves
+eda84bc24da94004a44a9a9660581e07	24.68516	46.68639	5	Marda Shipping Services Branch of Shuraim group
+ef7c40cc36014270982be9e43d3edd75	24.64028	46.71591	5	KT EXPRESS
+efbfecc8694a474aa7934f1b4b39882e	24.58822	46.69455	5	شركة ادريس للشحن الدولي
+f55ccc8f725a4fa3aa25d80cb3250211	24.44715	46.64795	5	Airlink Cargo Agency
+f620ccaee3cf43c488dfda6d77e8704b	24.67741	46.74055	5	مكتب نجمة الملز للخدمات التجارية
+f6edbf78cb0e43aa8fe8522a4a2b5367	24.64080	46.77280	5	ARSL Logistics أرسل لوجستيك - Fast Courier & Shipping Riyadh
+f9dbfa445a5e4d0f91c374291e69cb2d	24.66051	46.73787	5	Sri Cargo Saudi Arabia
+fc89b55a8df949bd8001dbd0db855cba	24.58808	46.54796	5	النجمة الحجاز لشحن البرى لمصر
+fde3dad11b894e59a52b81b95d05e634	24.77923	46.78407	5	ALSHARQ Logistics الشرق
+]=]

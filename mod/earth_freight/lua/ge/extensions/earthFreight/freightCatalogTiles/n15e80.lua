@@ -1,0 +1,127 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+04b56b8fbc8c4023ba0f9e19573a0c7e	16.90005	81.67470	5	Navata Road Transport
+082bd8726e8f4589863116cefdcbd9ba	17.72692	83.30185	12	Expeditors
+0d800c8fc2da490f9c30d57371b168b6	15.53692	80.05112	12	KNR & Brothers Godown
+0ef9ec8d964a427fad182b74dbf69512	17.71930	83.30829	5	Ganesh Forwarders
+0fcdaefc2a8b4f4ca51ade0993e5b4bc	19.38494	83.32918	11	Sikarpai Railway Station
+0fe53b905f7c40ee9184cdfdf5bb2660	19.08998	82.02325	3	Jai Laxmi Plywood
+10407b51da8647e8aed873db0d43cfbf	17.71684	83.30849	5	Sprint Exports Pvt. Ltd.
+11b5d4e269e54a7aad4b3356a77069bd	18.49071	83.28281	5	Navata Road Transport
+13edfaf7595e45309cbef0db23b789a8	16.50973	80.62459	5	Emu Lines
+166f80bb0608470ba94fee0af80d00e3	16.98401	81.78350	5	World First International Couriers
+17229a9e34a14c30939a3c4e705634fa	19.07041	83.81475	3	TNR Tiles Gallery
+17c26b5825a4468ca927b12f14f1a2ae	16.58787	82.02045	3	Konaseema Super Gallery
+1b78adb4716d444ebad5d2c0a803eef0	17.74559	83.32961	5	Sri Aditya Logistics
+1fe79aa53d7046f096ad2aa3c9ef684c	17.72767	83.30247	5	SeaWorld Shipping
+215ec38330684b9599fefda9d2bd86b8	16.42255	80.99835	5	Express Eagle Couriers
+22365c40701543e5a84e797770c32f36	16.52128	80.59832	5	Shree Laxmi Venkateswara Lorry Transport
+2dceac23436a47bdb37d761ddd063f2d	16.18260	81.12870	3	Ganapathi Enterprises
+341d19cc923441608d3e00d00167aadc	16.50689	80.67372	5	Bharat Motor Parcel Service
+344847130c444c0e920193b35184e88c	19.30976	84.87013	5	IRE port
+3465202dbc394d258a409a3fb7d39688	16.23158	80.65908	5	Garudavega international courier service-Tenali branch
+36a43c0a14cf4a7d95a5d349c289718a	17.72587	83.30224	5	Röhlig Logistics
+36c900f0bdae4523a64f4dfde3e2b963	16.51764	80.65041	5	Vijayawada Hyderabad Lorry Transport Company
+395238121b844db2b3c3ef5975ba313c	17.74103	83.32825	5	Kranti Road Transport
+3974a66a8639487792cd99f178806e34	16.50625	80.64806	5	Fedex
+3c08d024465e412c8719e014112f90a9	16.50950	80.77869	5	Vlodx Logistics OPC Private Limited.
+3cf9acf6307447fe97686e76ea2a4322	17.71579	83.30180	5	Buyent Shipping
+3e3752cdaac849d78ce6d439827eb4c3	16.94159	82.24196	5	DS Narayana and Company
+3f995cec8e5a4eda857cdfac4c7d701a	16.54660	80.58479	5	MAT Parcel Service
+4191a671a6d64bbe92743652c2197ed6	16.48343	80.68767	5	Airwaves International Couriers
+429456996615497b852aaea9b775042f	17.74260	83.33840	5	Blue Dart Express LTD.
+45bba9a294534b7e9386bfa5b6a220b9	16.48629	80.67310	5	AAGA
+4ada068c86964328af375cb49c7a69e9	17.72300	83.31733	5	Hindustan Shipyard Ltd.
+5024c4f54e994902a71f9a36097a1d4c	19.49347	82.80630	6	Indane - Mahalaxmi
+52cfc503b8d44136afa2c83b0d413993	17.69678	83.29907	5	Visakha container terminal pvt ltd
+555f0cd4345f4d73b98e20f3eb46e5fc	17.55378	80.61528	5	The Professional Couriers Kothagudem
+587c10a77f734d27a61c71f9f6f7a1ee	17.72323	83.30890	5	SeaWorld Shipping
+58bdbfb1d0b2400dba7f320b21b1b5a7	17.04390	82.16568	3	Sri Aditya Developers
+590ccac49788462784669fddfcdfabf9	17.74586	83.26899	5	ICL Courier Service
+59c25ae3695548108fd9b396a234857d	17.73656	83.30578	12	Deals India Online
+5e86d98d5cd5451bbd490e273b4ea296	16.29112	80.42568	5	Local Loader Transport Service
+5fe0460c9164496a8c5ab92518b0cc06	17.00347	81.77014	5	JDPS International courier service
+61e9747e84e94a66b0254eb41ff8a125	19.10667	83.41300	11	Ladda Railway Station
+62f76e0a7b5941929307dc41e62f59e0	17.68720	83.18284	5	Navata Road Transport
+6387170e66d54202be61f19cf31a19f3	16.47682	80.70767	5	A1 Packers And Movers
+644d67789420484c9bb8431312cef4c5	16.50501	80.67972	5	Gati Cargo and Management Services
+66445d1879bc447bb133f0c13037d763	16.43418	80.99315	5	Gudivada world first international courier
+68425341594e43e5b1c3e8f34f272ac9	17.73100	83.30643	5	Sri Ramadas Motor Transport
+6a5de2128402414185d51cc62a485df8	16.50070	80.67005	5	CostaDart International Couriers
+6dd413e6d94d4996bbd2fe6a9148a074	17.71275	83.29855	5	GATI Logistics
+705fdc3de8684a5fa5aba86d2527c0cc	16.51493	80.63131	5	ELBEX Express Courier Services
+720048afcfef419b95db12bbad729368	17.72745	83.29974	5	VN Couriers & Logistics
+768d0fa8c3fc40a1813468567e34dbc2	18.45107	83.65037	3	GMB Tiles
+7714af3d3ecd40f6a2935425b5aef0c9	17.74091	83.24193	5	Wayzzag
+7cb19e3dd81f43dba7b769b2be9d7287	17.67914	83.18929	5	Ritwal Roadlines
+7e3509ef2fc549b5a493df7ee4a24760	17.72445	83.28197	5	Sri Sai Transports
+7f501785bb1f4e658d73c3b9725987ac	19.90596	83.16140	3	Utkal Tiles
+82578570db674e539b847be24678d8f7	18.64625	81.39442	5	Dharmik International
+853223b0493b4318972e4151003c2b19	16.81394	81.52699	5	TOHFL Freight
+8581ff447b704d168594a8a1d2824680	15.51493	80.02356	5	Sri Rama Packers & Movers
+85b3f55b02f148ffa317dc96699ddbc1	18.94169	84.58384	5	Sompeta DTDC
+8772eff87778406d9032399aa9ea77b8	17.72597	83.31731	5	Megasea Shipping and Logistics Pvt. Ltd
+89ff9e965ede426fa1fe9739d948ef43	16.52301	80.61124	9	Venkata Ramana Packers and Movers - Office/ House Shifting
+8b0888dc7e834d9dbae40effc32fe1ac	19.21892	84.74079	11	Golanthra Railway Station
+8c1e038be18041aba5d99e18bd90ed97	17.69966	83.29388	5	Marine Towers
+8f0f574ebd564a9188b0c153963a961c	17.74572	83.29710	9	Eagle Relocation India Packers
+91181a1225204dd0a2a6a7ba3a1fdb22	17.68593	83.16614	5	Prix Global Couriers
+95f0374e7f5448adb6b3685b371c945a	17.73897	83.24727	11	Visakhapatnam Loco Shed
+96c6f6c323b04c4f844fa0dd5eeb6725	16.31356	80.42047	5	Telugu Logistics
+97f7e05e447c4da69cec638c77ce0cd8	18.57165	83.34882	3	Naidu Steels & Building Materials
+993e5b7779ba46c39e4d3bc38ed2ce9b	16.75193	81.67715	5	Navata Road Transport
+9a149bc905284c3bbc81734a1147636f	15.72655	80.01676	5	Navata Road Transport(MDM)
+9a686e4829974969a531c794a72ae5b3	16.53365	80.59921	9	Agarwal Packers and Movers
+9c36d564251c461f93f4b5ca5c0bb48d	15.56808	80.05703	12	Keerthan Rural Godowns
+9c91d8c161d8492694450266fd511816	17.00984	81.79446	5	Sri Siri Packers and movers in rajahmundry
+9d3444288dae4162a2961c4901c347bd	16.30005	80.45004	11	Guntur
+9fa01f2d40ac45b8a81f566d262d2df3	17.72449	83.31194	5	Seaways Shipping and Logistics Limited
+a1f1d2894cdb4d8fbf3dfdb5ef69ffc9	19.31339	84.96917	5	Gopalpur Ports Limited
+a2b7c2fa7d924e988ae3d0e765b738c2	16.52227	80.68660	5	DTDC Express Limit
+a468803a969f4633a391627867be379b	17.73791	83.29558	5	Srivalli Shipping and Transport
+a754fc310c6b4c64bcd37f70a715af73	17.73631	83.31285	5	Fastway Domestic and International Couriers
+a8598decf8bd46909406ce5fbf711b76	17.73573	83.32210	5	DSV
+a8a6a946f629464b9eb7bfe79cd3d9f1	16.01795	80.83202	3	Lakshmi Durga Slabs and Tiles
+ab99e75bfadb4aaaa801574af6cdb890	16.43540	80.99300	5	Krishna Enterprises
+ac912e6911ff4fd0809dd5280a2f1bd7	16.53829	80.59889	5	Andhra Gujrat Cargo Mover, Vijaywada
+ae0669120fcb46079cefdb98eb4644b3	18.51553	83.20605	5	Navata Road Transport
+ae7e9a1e1f524d55b6bc9425b063e69f	19.31679	84.79404	4	Jugal Trading Company
+b33bf7885a5044979ac5418211f68b00	16.47845	80.70091	5	Kranti Road Transport Pvt Ltd.
+b5a9d1d4bd0a476ab2d2bcffe50087f5	16.86016	81.82423	5	Kranti Road Transport
+b627f7fffeab43fab95bf95c93e3dab2	16.54772	80.57863	12	Viswesh Sales Corporation
+b984c46e33ee4916a64d994be8eadc20	17.72719	83.31213	5	Inxpress Andhra Pradesh
+bae46f61b1f046d0bf6be49bad7f2350	17.82431	83.35643	6	Annapurna Packers & Movers Visakhapatnam
+bd0395694e2b46b0bb7bf8ad0bf3e995	16.99515	81.77377	5	First Flight Couriers Ltd
+c126dc87c7824620bc03df456a9d7016	16.95682	82.25476	5	Kakinada Container Terminal Pvt Ltd
+c1652fc477aa4d96be0233232fea5828	17.71898	83.29027	5	SRB Express CARGO
+c24fc638c5054d96a5423f309cc7f69e	17.71033	83.30142	5	Bothra Shipping Services
+c4ce85af9c55455abe5ad476a764ec8c	16.51136	80.65825	5	Fastruck
+c5f8369bb11d430c83a39ea4175003b5	16.49949	80.65607	5	Gati Cargo and Management Services
+c8f4f3ed477b4797a5ce933b596c98d4	17.72054	83.31690	5	Century Star
+c8f85a8bf253485ab27120cee152965c	18.11568	83.39772	5	Havya Logistics
+cbe7599a66a248939a90f04848c35d72	17.72020	83.26309	5	Sampath Vinayaka Express Couriers
+cf223c290d754c0cad4958329fb2f111	16.43064	80.99097	5	Gudivada world first international courier
+cf345182641b4304a42e5cf68418564a	16.95696	82.24530	5	Sree Sai Prasanna Services
+d0eb930f7bf64ee7a212670c50abfc66	17.76462	83.22239	5	Keerthana Packers And Movers
+d196fdc92614434fa7543c0ae480a265	17.24624	80.15279	5	jampani pickles and Couriers khammam
+d2b4bb85c9dc4138b3b35cbbcd3c9fde	16.31185	80.42645	5	Aadhya overseas
+d39e66002ada4360834c1048930ec33f	17.68100	83.19904	5	Delhivery Pvt Ltd
+d4aca0393df947a0af25fa814273f2e7	16.51695	80.62563	5	SR International Courier and Cargo
+d843a00db02743b39001a9194b08fcdf	18.88115	82.55289	5	Leixing Shipping
+d8bed485633544bf8206e8d644081a61	17.72553	83.30674	6	Hellmann Worldwide Logistics
+dc2bebcab87044eda238c925ae1c76f1	16.08765	80.16881	3	Sakala Venkateswarlu and Company
+dda6b2edb8d24666b623e6e836a79f69	16.25786	81.14573	5	Navata Road Transport
+e04fbf9c1f5e48d4a4510503d316e119	17.69342	83.29147	5	Mohsin Brothers
+e310f649da2c4a23bff7d8fb04a5897c	16.52589	80.59983	5	Navata Transports
+e58b4cb18b59433b8853c198396af368	16.51433	80.63199	5	Farine Express International Courier
+e872c71cbd954991b250bac1d8728d25	16.49890	80.67583	5	Kranti Road Transport
+e947f8cf8d674687bbb6fd304fb1987d	17.71392	83.29804	5	Sravan Shipping Services
+e9d08d9bb48e4a5990fa4d505729cc26	16.30931	80.43203	12	Max
+f09fb04c405441b1b2dc2f2c9a942f58	16.29654	80.45226	6	GK Services Computer Shop
+f184f7ce4cad4bbe91c971d60b1396e2	19.58919	81.66264	3	Priya Enterprises
+f5471c8348564f42bdaf0e5538eca795	17.69530	83.29236	5	JM Baxi & Co.
+f564b982135b4fb39ae596bf4945532e	17.01977	81.78889	5	Sri Siri Packers and movers in rajahmundry
+f75f9e682c974cd89609fc38bc2907a1	16.94669	81.40503	5	Navata Road Transport
+f87ba511918f4f3ca759367a58c142b2	17.71604	83.29743	5	Integral Trading and Logistics
+f98dfd7b120c4c24bc832f4a699176b1	17.71145	83.20460	5	Maha Shakti Transport Private Limited
+]=]

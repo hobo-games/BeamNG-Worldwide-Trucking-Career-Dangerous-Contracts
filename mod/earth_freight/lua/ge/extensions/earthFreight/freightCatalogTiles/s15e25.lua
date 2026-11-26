@@ -1,0 +1,43 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0ba1c18c12574b7cb5aaa09813cc1a2b	-12.96958	28.63376	5	Mai Logistics
+159b973d5c76443282ca0aca0c1333a2	-13.02423	28.65355	5	Goldstar Freight Limited
+15b6926a10ed447a9410a86e2d7eba86	-14.91626	28.21066	3	Elite Habitant ZM
+15da482484f24e15aae8bfe061f537bd	-12.80793	28.21265	5	DSV
+1b6f88ba3c0542209f38d7f396085a97	-12.96670	28.63330	5	Jasmo Logistics
+227238e209e842e6b8a799a5a045ca3c	-11.69411	27.42826	5	Ets La Providence Multi-Services
+230bb1db75a44ef1b04bd21cb9688fb4	-12.80988	28.20028	5	Truckmec Zambia
+2ee10928b8774a48bbed2fb6de9e25e1	-13.01968	28.63974	5	NDS Transport Limited
+319f9605a4844e8ea414f2791bc649cb	-14.42990	28.45021	5	DAVID MUTA logistics-kabwe
+4b4c80264b284f8cbfc9be05b3c18da1	-13.06033	28.63812	5	Access logistic
+5d98fc132a404ecebffe231e8bc9579b	-12.56758	27.90344	5	Zalawi haulage
+6167e19fc8014861a842ab64c9fdec0d	-12.20470	26.31519	5	Buks Haulage Limited
+708f6e36686f408a8a2f4cd3dbd16cb5	-13.01254	28.64677	5	Khalif Motors (Z) LTD
+717c861475684157b4ce87f05b535b88	-10.06297	26.30791	5	Hello Courier
+718bf180dc2e49c0a4816cbe66fe500c	-13.01777	28.66342	5	Cargo Management and Logistics
+722815602e284d07b26ec0091415b92a	-14.65000	28.06670	5	VICMO Investments Limited
+7bec78867cbe4162940b350b7a53860c	-12.97455	28.64699	5	Sheiz Enterprises Ltd
+807d0b2a906e4148afd699b93fc9770f	-11.64753	27.47649	5	Bollore Logistics
+8112b58a5eeb4a168d1c5737dfffb1ae	-12.80023	28.22081	5	Royal Imports & Exports
+8136824025e849f08e33f0a8a40ce0d9	-12.81450	28.20124	5	Polytra Fracht Zambia
+8490a5f73b9141579b0f66ba1d04f3e1	-11.73830	27.49878	5	Africa Cooling
+84e1a8b923ec4427aa0a48a278a755e1	-11.67276	27.48908	5	Africa Global Logistics
+8f3fd51a5d864d34b541882eac9f8c0d	-12.74867	28.20536	5	White line carriers express
+939b80b3fb6745ecb7c961aacab488b9	-11.66137	27.48518	5	BETA Logistics
+971646b248d448b0b026686678070b97	-14.44644	28.44232	5	Zambia Railways Limited
+97782e697c084e3a9f80e88e296a44a9	-12.09869	26.43248	5	KOKO's Transport & General Dealers
+987056c3bd7b4b2183bbb50d1e56d5e8	-13.64422	29.40857	3	Blocks and Building Materials
+a5377f08ece64bcab066c0c71b8e3a21	-13.12973	28.42730	3	Alite ec group
+a78b320622d54d33b2a67762ac37bbf9	-12.99379	28.63915	5	Sheiz Enterprises Ltd
+bd7e1a9079794e9fb0d18c300771b5aa	-11.67276	27.48908	5	Congo Queen Sarl
+be27ca2da0404aaaa3268e4d25e7ce54	-12.75433	28.16274	5	Nucleus Mining Logistics
+c6aada9186e042f9a364ff11b008eb25	-11.62397	27.47609	5	Enzi Agence
+e2aaf3ed27fd40bca0e0e1288d7adb6c	-12.97849	28.64211	5	Jeromenono Investments Limited
+e5c3d0937dd942f287c6dacd5d1a3b93	-13.96670	28.68330	5	Kapiri Transport Limited
+e7de21093b13411db2b0785317e380de	-12.99587	28.65776	5	DSV
+ecf89b9ec64f4b8f8620f4d0d1639d89	-12.83373	28.19980	5	Sonk-Tech Investments Zambia Limited
+edf7ce4883764ff5b6482d58754f4d5c	-13.00239	28.64926	5	Easyway Transport LTD
+efc83707bd50423682210935dbd46a33	-11.59785	27.47914	5	Fret Côte d'Ivoire
+f6afb3293b7b4e76854f7fdf47fd2029	-12.99104	28.63787	5	Oscarlink Zambia limited
+ff1a9956c4ca44e4a452ac977da10305	-12.96891	28.66062	5	Bonndo Logistics Limited
+]=]

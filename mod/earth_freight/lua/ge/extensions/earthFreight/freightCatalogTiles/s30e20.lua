@@ -1,0 +1,34 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00c4ca08abc147ec9777c12d8a93005a	-28.74161	24.76184	5	HENRO BULK Carriers
+05fbae1106d642068b3d0bea2a089119	-26.97652	24.78485	5	Springbok Transport
+079574fb89c244cabe7c10399095d76b	-27.77953	24.68875	3	Boz Bricks
+0e68b39f7db34458817fdb389c1a637f	-28.68727	24.72008	3	Lerato Park Sand and Stone
+28b9e23d6f584948b41adebe4195dcf2	-29.62495	24.09478	5	HD Transport
+29cbfe3f72754ba6bb0d779b39df9e1e	-28.46002	21.24023	12	Takealot Pickup Point Upington
+380a4582e6e04f6ab26a86af3f9c1087	-28.44908	21.25525	5	Hellas Kalahari
+3a5cdee69f8e479581d65bb3d8ebb0e3	-28.77335	24.75945	5	DSV
+3df06071504c43b0831eb9f50501171e	-28.71970	24.76947	5	Kargo National
+4762987790b648358c34de4bf8125771	-29.66379	22.74906	3	DIY Depot Prieska
+48c1538008a14141a193d5773f63da8f	-27.56180	24.74604	3	Build It - Brick Yard Taung
+54353ef4063b405aacb317347c37e399	-28.45494	21.24876	5	Plan Multiple Commodities Import and Export
+570a8016d57c4cd99b4801df2e0057c8	-28.71494	24.76989	8	TSP Sandblasting and Powder Coating
+5b0910373f584e50b311a2455973eff4	-28.76848	24.76986	5	Transnet Freight Rail - Kimberley
+63d21316e6a947d79632ac872012e80b	-28.73682	24.76889	11	Transtel Building, Kimberley
+7918d97717c54918ad4a0c04abf418fc	-28.73183	24.76296	9	The Courier Guy Kimberley
+8262928fea2c4afb82400d8c6b4a36b4	-28.32760	23.06629	3	Build it Postmasburg
+8f08f1c1c140436899d43c93134845a4	-28.18470	23.53011	5	Cloete Transport
+9021949674164ad288be29924af58982	-28.43107	21.22252	5	Coetzee Trans
+9d72f81089114660b89b6cde2f51ef8c	-27.75413	24.80407	5	Senwes Bpk
+a4433226f41447588cc287a5a6bee2fc	-28.77021	24.76592	5	Transnet school of rail Kimberly
+a85f2c3e8b88456f83b5a4dc7d0548ca	-27.47289	23.43464	5	Swannies Spoed Vervoer
+c46637fc9bf644039b0bf10b4ff59826	-28.45347	21.23372	5	Transnet Locomotive Depot,upington
+d37eb0bcf99848f49a8980097a053c78	-28.43638	21.23275	5	BM Customs Clearing Agency
+d37efff2f8a74223ac177ea945ae1ac5	-28.43317	21.28466	5	AHB Logistix
+d5dcc8b1659748ba86aa0af3f726f4b7	-26.02473	22.40293	3	Botoka Hardware tsabong
+d9e2402b235d4c628e0fb825df58a8e8	-27.74009	24.80824	3	Lumbercraft Kitchens
+dd3f3a115814430ca299c8b80dc199ee	-28.74379	24.76252	9	The Courier Guy
+e5b171fc80054e76afbcbb45229e7dec	-26.96215	24.72919	5	Deons Transport and Erectors
+f005be99104b496580ef344e65d6b1c0	-26.59159	24.17134	3	Cashbuild Ganyesa
+ffdc4776173c4ca880e690823b3a8b1f	-27.73172	23.01347	11	Transnet Freight Rail Erts Depot Sishen Kathu
+]=]

@@ -256,6 +256,7 @@ function M.new(deps)
   function c:reload()
     if self.freight then self.freight:clear() end
     self.freightGpsPending = nil
+    self.nearbyBusinessPins, self.previousNearbyBusinessPins = nil, nil
     self.freightDeliveryCheckAt = nil
     self.adapter:invalidate()
     self.odometer:reset()
@@ -1900,7 +1901,7 @@ function M.new(deps)
     local depots = self.freight and not self.mp and self.freight:depots(placeId)
     if not depots or self.hire or not self.adapter.setDestination then return false end
     for _, depot in ipairs(depots) do
-      if not depotKey or depot.key == depotKey then
+      if not depotKey or depot.id == depotKey then
         return self.adapter:setDestination(self.freight:pickupPoint(depot), depot.name)
       end
     end
@@ -1909,11 +1910,11 @@ function M.new(deps)
 
   function c:gpsToFreightCatalog(key)
     if not self.freight or self.mp or self.hire or not self.adapter.setDestination then return false end
-    for _, band in ipairs({ self.jobDistance or 'any', 'approach' }) do
-      for _, row in ipairs(self.freight:catalogNearby(self.lastSample, band)) do
-        if row.depot.key == key then
-          return self.adapter:setDestination(self.freight:pickupPoint(row.depot), row.depot.name)
-        end
+    local stop = (self.nearbyBusinessPins or {})[key] or (self.previousNearbyBusinessPins or {})[key]
+    if stop then return self.adapter:setDestination(self.freight:pickupPoint(stop), stop.name) end
+    for _, row in ipairs(self.freight:catalogNearby(self.lastSample, 'approach')) do
+      if row.place.id == key then
+        return self.adapter:setDestination(self.freight:pickupPoint(row.place), row.place.name)
       end
     end
     return false
@@ -2913,9 +2914,11 @@ function M.new(deps)
   function c:dots(place, now)
     local out = {}
     for _, good in ipairs(goods.carried()) do
-      local short = jobs.shortage(place, good, now)
-      out[#out + 1] = { id = good.id, name = good.name,
-        level = short and 'sweet' or jobs.level(jobs.need(place, good, self.needs, now)) }
+      local level
+      if place.type ~= 'business' then
+        level = jobs.shortage(place, good, now) and 'sweet' or jobs.level(jobs.need(place, good, self.needs, now))
+      end
+      out[#out + 1] = { id = good.id, name = good.name, level = level }
     end
     return out
   end
@@ -2947,7 +2950,7 @@ function M.new(deps)
       if job.depot then
         local problem, metres, door = self:freightPickupProblem(place, job.depot)
         local stop, status = self.freight:delivery(job)
-        depot = { id = job.depot.key, name = job.depot.name, distanceMetres = metres, door = door, problem = problem,
+        depot = { id = job.depot.id, name = job.depot.name, distanceMetres = metres, door = door, problem = problem,
           destination = stop and stop.name, destinationStatus = status }
         canTake = not self.load and not self.rockets and problem == nil and status ~= 'pending'
       end
@@ -3154,66 +3157,32 @@ function M.new(deps)
     local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading)
     local freightCompass = self.freight and not self.mp and not self.load and not self.hire
       and self.freight:compass(current, heading or self.heading) or nil
-    local nearby, freightNearby, nearbyRows = {}, {}, {}
+    local nearbyRows = {}
     if current then
-      local depots = anchor and self.freight and not self.mp and self.freight:depots(anchor.id)
-      for _, depot in ipairs(depots or {}) do
-        freightNearby[#freightNearby + 1] = { id = depot.key, town = anchor.id, name = depot.name,
-          distanceMetres = location.distance(current, depot) }
-      end
-      local band = self.freight and not self.mp and jobs.FILTERS[self.jobDistance]
-      local towns
-      if band then
-        local cache = self.nearbyTownCache
-        if cache and cache.band == band and cache.place == place and location.distance(cache.point, current) < 100 then
-          towns = cache.towns
-        else
-          towns = {}
-          for _, p in ipairs(places.within(current, band[2] * 1000 / places.ROAD_FACTOR)) do
-            local metres = location.distance(current, p)
-            if p ~= place and metres and metres * places.ROAD_FACTOR > band[1] * 1000
-                and metres * places.ROAD_FACTOR <= band[2] * 1000 then
-              towns[#towns + 1] = { place = p, metres = metres }
-            end
-          end
-          table.sort(towns, function(a, b)
-            return a.metres == b.metres and a.place.id < b.place.id or a.metres < b.metres
-          end)
-          self.nearbyTownCache = { band = band, place = place, point = current, towns = towns }
-        end
-      else
-        towns = places.nearest(current, NEARBY_COUNT, place and place.id)
-      end
-      for i = 1, math.min(#towns, NEARBY_COUNT) do
-        local n = towns[i]
-        local bearing = location.bearing(current, n.place)
-        nearby[#nearby + 1] = { id = n.place.id, name = n.place.name, size = n.place.size,
-          distanceMetres = n.metres * places.ROAD_FACTOR, dots = self:dots(n.place, now),
+      local freight = not self.mp and self.freight
+      local band = freight and (jobs.FILTERS[self.jobDistance] or { 0, jobs.LONG_KM }) or nil
+      local businesses = freight and freight:nearby(current, self.jobDistance)
+      local pins = {}
+      local changed = false
+      local currentPins = self.nearbyBusinessPins or {}
+      for _, row in ipairs(places.nearby(current, band, NEARBY_COUNT, place and place.id, businesses)) do
+        local stop = row.place
+        local isBusiness = stop.type == 'business'
+        local bearing = location.bearing(current, stop)
+        nearbyRows[#nearbyRows + 1] = { id = stop.id, name = stop.name, type = stop.type, category = stop.category,
+          source = stop.source, latitude = stop.latitude, longitude = stop.longitude, region = stop.region, size = stop.size,
+          distanceMetres = row.metres, dots = self:dots(stop, now),
           direction = location.compassPoint(bearing), letters = location.compassLetters(bearing),
-          gps = self.gpsTown == n.place.id or nil,
-          destination = self.load ~= nil and not self.load.drop and self.load.to == n.place.id }
-      end
-      for _, row in ipairs(nearby) do nearbyRows[#nearbyRows + 1] = row end
-      local seen = {}
-      for _, depot in ipairs(freightNearby) do
-        local metres = depot.distanceMetres * places.ROAD_FACTOR
-        if not band or (metres > band[1] * 1000 and metres <= band[2] * 1000) then
-          nearbyRows[#nearbyRows + 1] = { id = depot.id, town = depot.town, name = depot.name,
-            distanceMetres = metres, pickup = true }
-          seen[depot.id] = true
+          gps = not isBusiness and self.gpsTown == stop.id or nil,
+          destination = self.load ~= nil and not self.load.drop and self.load.to == stop.id }
+        if isBusiness then
+          pins[stop.id] = stop
+          if not currentPins[stop.id] then changed = true end
         end
       end
-      if self.freight and not self.mp then
-        for _, row in ipairs(self.freight:catalogNearby(current, self.jobDistance)) do
-          if not seen[row.depot.key] then
-            nearbyRows[#nearbyRows + 1] = { id = row.depot.key, name = row.depot.name,
-              distanceMetres = row.metres, pickup = true, catalog = true }
-          end
-        end
-      end
-      table.sort(nearbyRows, function(a, b)
-        return a.distanceMetres == b.distanceMetres and a.id < b.id or a.distanceMetres < b.distanceMetres
-      end)
+      for id in pairs(currentPins) do if not pins[id] then changed = true; break end end
+      if changed then self.previousNearbyBusinessPins = currentPins end
+      self.nearbyBusinessPins = pins
     end
     local town, freightTerminal
     if place then
@@ -3317,7 +3286,7 @@ function M.new(deps)
       -- The region you are in, from the nearest place, and what its roads add to a job's pay.
       region = anchor and { name = anchor.region, boost = jobs.roadBonusFor(places.boost(anchor)) } or nil,
       where = self:whereView(current, place, anchor),
-      nearby = nearby, nearbyRows = nearbyRows, freightNearby = freightNearby,
+      nearbyRows = nearbyRows,
       freightTerminal = freightTerminal, freightCompass = freightCompass,
       town = town, load = loadView,
       bestJob = not self.load and anchor and self:bestJob(anchor) or nil,
@@ -3432,8 +3401,7 @@ function M.new(deps)
       space = { slots = space.slots, kg = space.kg, boxes = space.boxes, boot = space.boot, litres = space.litres, tanks = space.tanks },
       fuel = self.fuel and { litres = self.fuel.litres, capacity = self.fuel.capacity, pricePerLitre = self:fuelPrice().perLitre } or nil,
       refuel = self:refuelView(),
-      here = trade.here, region = trade.region, where = trade.where, nearby = trade.nearby, town = trade.town, load = trade.load, bestJob = trade.bestJob,
-      freightNearby = trade.freightNearby,
+      here = trade.here, region = trade.region, where = trade.where, town = trade.town, load = trade.load, bestJob = trade.bestJob,
       nearbyRows = trade.nearbyRows,
       jobDistance = trade.nearbyRows and (self.jobDistance or 'any') or nil,
       freightTerminal = trade.freightTerminal,

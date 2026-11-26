@@ -1,0 +1,21 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+15dbdc0f789d453eb5b09e187e9a3b81	4.85614	-52.27169	5	Balguerie Outre-Mer Guyane
+2a32ec6286584728a7e5e0d932553723	0.09974	-51.05624	5	NWM Transportes e Logistica
+357ecb9f951b4f69a9015b682528e542	0.04609	-51.05955	5	Urbano Norte Macapá
+3ee2a2ccbb8d48f9883397d7875ac010	3.84389	-51.83470	3	Amapá Materiais de Construção
+41ed83cd73534266902cf8151a676754	4.94032	-52.31510	12	Sofrigu
+467364fe132f43f991f40d11cc16937f	0.03667	-51.13932	5	MM Transporte de Veículos e Guincho
+4a2fc3fe98b5482fb4b9db224d09caba	4.85721	-52.27615	5	Zordi Guyane
+5bc426d560e04c28bad9d80fe63398b1	2.49325	-50.95068	3	Lojas Criativas
+665261a06d6247f99065d8209022d9ca	0.03620	-51.06524	5	LATAM Cargo
+b2926a1e044b45189f424dc00110e0f6	0.97313	-50.80293	3	Mira Constrular
+b928a5507b4948d4b02fda8eacfe3329	0.70466	-51.40322	3	Sohfia materiais de construção
+bc7a5072ddb64434af7239ddc07a80d9	0.08662	-51.04468	5	Oliveira Transportes
+c305ebddc4224e589a39cbcb23a7a8bd	0.05115	-51.05152	5	Transmourao
+c9767eddce934bc381d621b320485107	0.01149	-51.06312	5	Exata Cargo
+d9f6196254884cb48246728321f3547f	4.90382	-52.31880	5	Sodis Chrismay
+ef5809a665ed4cffacb6173c770759ac	0.04097	-51.07789	5	Onça Transporte e Logística
+f3248c5449e54dc0960bdcd442abfd30	4.86780	-52.27859	6	DB SCHENKER
+fcb9be9e4694450f8c793823bb8bcf6a	0.85882	-51.18104	3	Casa SÃO Miguel
+]=]

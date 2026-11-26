@@ -1,0 +1,2044 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0014a960e9604776afa2d47cefb0ecdc	28.74169	77.14817	5	Mehta Transport Corporation
+001921f255c64e9b8e5618c20d93af17	27.70937	77.94441	3	Om Sai Building Materials
+004107b1d35443fdbd97ded1cb127f47	28.67616	77.32602	5	Kwality Transport
+00752cee28884b11a4352bd8a80fe45c	28.56822	77.18798	5	Tropical Transport System
+00814d9286dd4e859259c567219cbe1a	28.64260	77.13651	5	ABS Logistics Pvt. Ltd.
+00bf48abdacf417fa26b99b16e416bf9	28.68066	77.35163	5	Bhagwati Packers & Movers
+0100df87684142bfbed64f076947a8d9	28.59011	77.04008	5	House Shifting Services Delhi Ncr
+01293b35f9cc4e81848066b956ce97e8	26.92285	75.82357	5	BNL Air Service
+017225b9b0c84675b75113fabe247367	28.53124	77.11032	5	XpeedLogistics
+0182dfacc9174192918a38e8cdf40676	28.56159	77.21883	5	Blue Bird Logistics
+01848ee893144a3dac9ff21dee33522e	28.54828	77.12827	5	Alexa Shipping
+018eb1be070f441daf95d9425e317692	29.32827	76.30149	3	Shivam Building Material Supplier
+019664d9e4e847c6b0829da3499d0288	28.59721	77.08365	5	Shyam Sahara Trade
+01ae2893a10e4d5ba2960e654898896b	28.65274	77.20684	5	Delhi Bombay Speed Carriers
+01bfa4595e7c4d84a845894230c0cccb	28.50782	77.07138	5	Flexi World Logistics Pvt Ltd
+01e6ac3f99d64c7e9ba1e160e21bcde4	26.99525	77.59274	3	Singhal Traders
+01f795a5808048ecb06d6b69903d6e7c	28.54720	77.25078	5	Satyam Worldwide Express India
+02162c0e28da4f99b1f8b333bd9498c3	28.59027	77.31846	5	SA Consultants and Forwarders
+02b790927485493e914c6447fb698850	28.37203	79.39687	5	Overnite Express
+02c16ab4a47c47c58ffc59b0962861fd	28.90259	76.57509	5	A B Enterprises
+02f39523140a481baea15f221cc6bd86	28.65090	77.20546	5	Air Transport Corporation Assam Pvt. Ltd.
+03450c2fb695482f9fa95f67aa11ba0f	28.45290	77.06984	5	CJ Darcl Logistics Ltd.
+0391a4b5bce64e02ad0c64a78b952697	27.05615	76.57242	3	Shivam Enterprises
+03affefd88894fb285652ad60cd8a666	27.37624	78.41258	6	Indane - Krithik Gas Service
+03ba559d596346578399b3b1a310770a	28.98599	79.69661	5	V-Trans - Sitarganj Branch | Udham Singh Nagar, Uttarakhand | Logisctics Services
+03c13aab841e41dfb354c13e621a8849	28.72706	77.12569	5	GSI Logistics Pvt Ltd
+03c63c1bb5a440d6bb74978a4cdb1b33	28.44712	77.02601	5	All India Transport Company
+03f39ec5587e42b0ad63ea57b4afcb2b	26.83802	75.82856	6	Deepak Kumar
+03fdf58a9915432398bd91fcdf9c371f	28.58396	77.06579	5	Bmark Logistics
+03ffec3c830a404da35cb6ccb730ff1a	28.58253	77.31310	5	OMK Logistics
+0417e986331a47b495d83f62eee34b8c	29.93665	78.13819	5	Star World Express
+043237c6bacf4e19b2f07461e11eea89	28.54528	77.12164	5	BHSxpress
+0435005213ab40ff870e55d130a6e864	28.67420	77.41630	5	Dylan Logistics
+044e921a449a452eac4b889588fa71bc	28.48239	77.01037	5	Times Exim Packers movers
+04928c32bdc94180b4981115b6517514	28.61527	77.08366	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Toe Nail Removal
+04af7e21b3ad45209e906ae2d47d8c9a	28.56250	77.29021	5	Courier Services
+04e68bc051734d65afc63c0539aadb9f	26.34820	79.98426	3	Shiv khad bhandar & building material
+04ea2d035dea4f78915f0c2a98411b03	28.58331	77.32087	5	Shubh International Courier
+04ef08d279a14f0e888ba0893fec691c	28.63481	77.10851	5	CCC Cargo & Container Carriers Pvt Ltd
+04f5265c99d842849b8b58b881a2eb2f	28.21678	76.85716	8	National Coaters
+0537ce3d0dbd4f4ab32b1aa84d0a40c4	28.53971	77.13102	5	All-Ways Logistics Group
+053e5c939e6142e8abfdba9bf2df90ca	28.69444	77.06044	5	Om Telecom
+057fb3c4f9364066aeea835533f3fd57	26.26189	78.79269	3	Prism Cement - Chouhan Cement Agency
+05982c8b4b05497891bea03c842e478a	28.63049	77.39061	5	Noida Transport
+05a7c45c8de545369925aa801caf4ff5	28.51753	77.28327	5	Falcon Freight Link
+05b44b52c2204cbdb3a5097d42fe8693	28.53242	77.27159	5	Petra Global Logistics Pvt. Ltd.
+05beab1162f1466395ab0852415a83bd	28.55526	77.25042	5	Unique couriers & Logistics
+05d5578c51e54f4bb4b80c42c5db9f42	28.54297	77.11968	5	Aadhunik Packers & Movers Pvt Ltd
+05dc521cba5b4eea812a64f08e54d8f0	28.27281	76.27467	3	Sanyam Trading Company-Buchawas
+060e6f3da74542efa14a7b338aed47bc	28.55852	77.20812	5	Parcelace
+0653b88d0da04caeb43c9b28b136deac	28.72110	77.22762	5	Honest transport
+066184d79d2f4e54bb32447eecad99fd	26.91893	75.79930	6	Hellmann Worldwide Logistics
+0697f1ce8b3c4ebf874e7763e1955d37	28.53301	77.25816	5	Bhatia Shipping and Agencies Pvt. Ltd.
+06b5417df6a84692a84aa79bdf397710	28.67107	77.34828	11	Anand Vihar Relway Station
+06ce9bccf69e4426bfb3a315f633be0a	28.63028	77.08105	5	Trident Maritime Inc
+06ceec1bdb88486aa1016578977e1987	28.61582	77.24035	5	Atlantic Travels and Cargo
+06e2b786340146989cd520f67ce82e55	28.65796	77.14266	5	Sea Maritime Express
+070d41f299e645698437fe0d0364c48e	29.89931	79.57566	5	ग्राम सभा द्यौनाई
+072d3a018ca24b708ad4ea6bd3070442	28.56272	77.05042	5	Anytime Logistic Pvt Ltd
+0741a6d727e840b987251c1dbe3ee304	28.20501	76.87226	5	BMGC Transport Services
+074ed4168fd744abb99e9e996b36422b	26.92051	75.79770	5	Janta Cargo Jaipur
+075d3efd1e784e989b513c3278b82e0d	28.63761	77.09464	5	Manish Transport Services
+07ada39624044a3dbd880cbbd02e0bd6	29.87681	77.86319	8	R K Coaters
+07be9d236e334d05a5cd2bb242bf9486	29.41305	76.94146	1	Maruti Expres Packers And Movers Panipat
+07e7001e5840440b968af82ab2a09545	28.74003	77.14914	5	Golden Highway Goods Carrier
+07f92bf928bd429e82c44a2824677a5a	28.51848	77.07714	5	Seagon Transport packers and movers
+081cc82aa4fa48eca6b32aee2b4e601f	26.85294	75.76925	5	Gxpress Solutions India Pvt. Ltd.
+081f50a2400f4fd9a54ec247c66382ab	29.13529	75.73891	5	Allied international Movers Pvt Ltd
+082485278fef480ab56a96b98533da72	26.89021	75.72779	9	Maan Logistics Packers And Movers
+083f59a43045443fb1cd3ffbf3fddef1	28.47212	77.30412	5	All-Ways Logistics India
+08628392c7c540209fd50644e4933812	28.54462	77.12505	5	Delhifly Cargo Private Limited
+088b84920fdd4b7eb8ceb6d4745ab405	28.14809	79.71206	3	Mubarak Traders
+08d74425f89a404f8e46596f3de0431e	29.43654	79.64922	3	jagdamba paints and elactricals
+08dff754ebbb43b8813f8345b3018fbb	25.22426	75.89235	11	Wagon Repair Shop Railway, Kota
+091ea4d3bf5b46839b894f47d3febe9c	28.31322	77.29568	5	Meel Cargo Movers
+092b5b61e8c64855a8a3579051b88ba9	27.37663	75.55870	5	RS Roadlines
+093b00e46e104a809bb4e6e188d94c47	28.50782	77.01955	5	Fast Track Packers and Movers
+0941171010494ff28c03216cb2222649	28.54521	77.12311	5	Nexxus
+0942247a256a40baa0dad93d3e07df27	28.40206	77.04586	6	SS Supply Chain Solutions (3SC)
+095c1dd3da164d91b402f61541c46618	28.66342	77.17206	5	Mohan Logistic Carrier
+097646a3cc39434e93c4ff35173a05c5	26.91424	75.82594	5	Kamal cargo service
+09975683b4714164ab18e2cb5e4bfb92	28.51851	77.29458	5	Interocean Group
+09adf6a45db94ab399b7bed2cd93ac78	28.68244	77.03293	5	Bullet Logistics India Pvt Ltd
+09b2f95f10c8489e8aaea1c32446a957	28.49747	77.05547	5	HSR Logistics
+09baafdf8a044023a7cd972307aa6d52	28.64826	77.18906	5	Express services
+09bd411ad8b5443b8dce2952b95a6778	28.53256	77.27148	5	Pafex Prakash Air Freight India Private Limited
+09c207004f95468d8939510c352a32cb	28.75727	77.14773	5	Rajan Logistics
+09f000cbd4c249c5ab55b408c72c47be	27.39256	75.96842	5	Divyanshu Motors
+0a2c6702e66a4decb76ca507599d7ca9	28.72839	77.17626	5	Akash Ganga Courier Ltd.
+0a2e679a5d07403781c3a0a2a3279da6	26.91569	75.79406	5	SVG Express Services Pvt Ltd
+0a33e359bf5c4db8986b0d1d8d3ccc6b	28.63296	77.13888	5	Trackon Couriers
+0a4687331eb34108bb55155adbdf16a5	26.92024	75.79842	5	Business Plaza
+0a87773cfd0d4843a69b0393f9370260	28.57731	77.46305	5	Reliable Cargo Movers And Packers
+0a8a6a763f6f477d97199df922b9de55	26.92389	75.80614	5	Vandana Cargo
+0a8acd48ea6a49f2b01bf53b088f20bc	28.40146	77.04947	6	Röhlig Logistics
+0aa5f73adb734955a8d3012c1bb3e5c6	28.49971	77.07040	5	Zion Express Cargo Pvt Ltd
+0ad8d74bbe8d4934bdbe5b00e723cf99	25.17648	75.85009	5	DTDC Kota
+0b3b988b4ff8423489cf3b95e682cb61	25.13549	75.85038	5	Mahesh Packers and Movers
+0b4a0aaf3a494ed1a59883e5692fdf10	28.62010	77.01896	5	Bee & Pee Cargo Services
+0b5e2134dcd544ffac1f047398653392	28.62757	77.22243	5	Jline Overseas
+0ba228ab09f04d798f213b4eeb8d3565	28.89605	76.61100	5	Gurukirpa Courier Service
+0bc5c10b1e74450ab6c0f7986ea03d11	28.45671	77.08042	5	Agarwal Packers And Movers Gurgao
+0c258cbea9f1410591e48471689554b8	28.57050	77.32674	5	Agarwal Packers and Movers Noida
+0c3482ecaa88495d875feb36a749e7b1	26.98024	75.77458	5	Packers and movers
+0c456d27067a4551a5da2483729565b9	28.51679	77.04054	5	Beingships Logistics Private Limited
+0c4b3ba311ba4144a9b077478382de98	28.98620	79.40343	5	Nav Durga Logistics
+0ca5072ae4284129bcb409660e18d527	28.53441	77.53540	5	CMA CGM Logistics Park Dadri
+0cacc0f097304e1da8b2db45b77f7171	28.40915	77.32230	6	Apl Worldwide Logistics
+0cd1b0da561f4ee68df64d6bd270ae68	28.46987	77.03417	5	Shivaji Cargo Packers And Movers
+0cd30e337a044ac4b9da544dd7af6f47	28.58777	77.49622	5	Evergreen Trans Solutions
+0cd79d5ed81149d98bdc7a753b5743ed	28.73748	77.10993	5	BRC Logistic Pvt. Ltd.
+0cf339cb75f1420e9e5e8dee38f201df	28.50722	77.01590	6	Moving Agarwal Transport Seva
+0d48de31ed2c41e681d9dd311497fd9f	28.54002	77.11977	5	MA Worldwide Logistics
+0e15bcc07d6d4a7aa438d39b25b7af95	28.67815	77.31538	5	GNJ Logistics Pvt Ltd
+0e34f0d166c84f96858923b333aaa60b	28.47891	77.07339	5	Jeena and Co.
+0e9d120e4f5a4a4a8f012d6e30a6c36e	28.57260	77.32231	5	Smooth Cargo Movers Private Limited
+0eea541bbacd4f309e8f86f6499ee16a	28.38760	79.40652	5	DTDC Courier - mini bypass
+0eef7f9f88a84e0fa8431b5c23a3462d	29.41224	76.66788	6	Paul Merchants
+0f3bca7f5a364ad3a7521da236bbc100	27.69322	76.35516	3	shri mangal group of marble and granite
+0f4d55f5c1f7444f8338fe045516284a	26.91504	75.74122	6	Movers And packers Jaipur
+0f7b90cd47e34d729872ec6357ed0efa	28.55442	77.29002	5	Limras Logistics
+0f82f5a3a7e946528523b734cfe83d73	28.42425	76.88801	5	DSV
+0f89bf0c6d9847e3824d7081771fa06b	28.70872	77.09128	5	Movers Packers Directories
+0f921e63140b43e19c950668b221bd95	28.59297	77.32112	5	NV Express
+0fa9b30a889a4f96ad31ec09b59d42d1	29.67884	76.96992	5	Dhilon Transport Company
+100eee8592c9477dba9d8e38121fec0a	28.58937	77.33106	5	Maa Annapurna Transport Agency
+1030d3b49b924681b743174df0e70b82	28.42515	77.32638	8	Shubham Starch Chem P Ltd
+1045574f3eb34445b7ad6789866ebf6d	27.21768	77.50553	3	Poddar Associates
+10596f726e1a46ef9d37ec6791d0d68e	28.55995	77.24608	5	Deep Transport
+1087e25403344c048df20e768f0e7fee	26.93930	75.76754	6	Shyam Enterprises
+109ead7ed7584657a1f69bf9fc51afd4	26.87601	75.74820	5	AD Packers & Movers
+10f441443c17438ab112d9c4cba190a0	28.58233	77.05079	5	Mms Total. Logistics Services
+10f6f325944d4949956bac9f2b206269	28.69024	77.13426	5	Om Trans Logistics
+1112da2edc754dfcbfd1e3a65264321f	28.64547	77.33503	5	PND Global Logistics
+1124d6aaaa354f2297ac642dd9408f1f	27.59756	75.16061	8	NTR Coat
+1126d4a9bb5b4d1eab1be94a6a5c412e	28.59040	77.30553	6	WENS Force | WBIS Private Limited | Delhi | PSO Bodyguard Security services - Noida
+1139765524c745e3933fb1fd76ebfb9c	28.56116	77.15446	5	V-Express Logistics
+1152fa6e525940eda5fbcb1a58551ac3	28.62298	77.16151	5	DelRocket
+116c4774bcce421cb31e615649fc1f89	28.60780	77.44250	5	SG Paper Logistics
+118ae3f16e614e088fd65aca0a7f2854	28.66210	77.23526	5	Pawan Air Courier
+1190850336614c6b93e7e60a07fba10a	26.92901	75.74847	5	Envision Exim Private Limited
+11b4877b94224e4f943d835a1ad656ce	28.68421	77.42908	5	Neeraj Goods Carrier
+11d88c368c3640bb99365a2362c59130	28.49892	77.28697	5	Adya logistics
+11fc3c16366c41a0b4a2d92cd3bdcddb	28.65868	77.11953	5	Hilton Air Cargo pvt.ltd
+1284421200844591808a37a5d5c67691	27.38283	79.57165	5	Courier Kart Farrukhabad
+12de94ef980a4e7a8ba25c1c1cceefbf	28.67219	77.15049	5	Indo Arya Logistics
+1315102cd6564c49bab857c697edacb1	28.61252	77.08829	5	TCI XPS
+1329ccad33064af297509cad117dbb24	28.58128	77.32150	5	Noida Packers and Movers
+132e267a517740fa9d83c8a078ad2c6a	27.49944	75.12490	5	Salasar Balaji Roadlines
+13331d1e14734e1383b4b1e8231c4059	28.66399	77.22405	5	Shree Packers Service
+138e992cf7f94349a4f2474c2f6a4ede	28.62629	77.23288	5	S.A.Consultants & Forwarders Pvt. Ltd.
+139f5bf77e6c404b9f2c35a840f0cfa3	26.92387	75.80648	5	Nirmal Roadways
+13f1234a297448e1a5f599459c6dcac0	29.68310	76.99386	5	Airway International Courier
+13f567472b3840e6b91ee2a98c2b5a99	28.70828	77.65654	6	JK Cement - ARUN KUMAR AJAY KUMAR
+1450da9d1c3e4323a6d12418755e097e	28.67415	77.16726	5	Maa Import Export
+147b069cf2664b8093ae2523aab89e80	28.67804	77.40872	5	TransBox Logistics Private Limited
+148cb5910fc6499d97781e7c35c7318e	28.61026	77.20969	5	Aeroship Logistics PVT LTD
+14959e0f15004f85b9cd71908bf39ad1	28.37930	79.44087	5	First priority Packers Movers & Transport
+14b5c98b16a442e895b195488a190dd2	28.54963	77.05501	5	Agarwal Trans Cargo Packers and Movers
+14bb2cf56afc49788b8ce581fc5c85d8	28.64933	77.11362	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Toe Nail Removal
+14e84b27094b4516957ed76f62781342	28.67572	77.32566	5	CJ Darcl Logistics Limited
+153f77ecdffe4edebe33e76fc5db6c85	28.52147	77.16288	9	GATI Packers And Movers
+15d7a43e99224087bf69f70ddde456ed	27.05678	78.68586	3	Kulshreshtha timber traders
+15f8cfca616f4f689bd5d166947f0a75	29.97738	75.39958	6	Hindustan Hardware Store - Ambuja Cement
+160fe5d485eb45b69a5a3b8ead06e00f	28.46813	77.08318	5	ShipyBox Ecommerce Logistics
+1651e860dad744c1ac78b37b1350fc5f	28.72473	77.27616	5	DTDC Courier Service Delhi
+1653a75c47a54363804c41289caea392	26.99738	75.77347	5	Dehli Hariyana Roadlines
+166a2828179242ceb5c2b41be441dca3	28.71031	77.17756	5	Uk Logistics
+167333a889804d6f9c629de619d45684	28.50731	77.02010	5	Blue Dart Packers and Movers
+1681b454438c4eb6828378f6c157ad33	25.17511	75.84770	5	Tripathi Logistics
+1697973763e94d838a7fe7a91311acff	26.87411	75.79216	5	Weit Prime Private Limited
+16c5237cbfac480996429bb120047b1b	28.67604	77.32515	5	Guru Nanak freight Carrier
+16d2560dc1db4f25bd56dff3a69645ac	28.62199	77.28313	5	Gurudev Packers
+16e20852d8384312ac60b3f3d3be4d1b	28.96276	77.63985	5	chandra cargo service
+16ed40a6b9d94e248ff749c120486f30	28.77401	77.14864	5	Shri Krishna Cargo Pvt Ltd
+171d16c6076c42338a56f12153bff5b8	26.82800	79.67158	3	Yadav Building Material
+172a44f69e9f481cbcfded79a6304cf7	27.88276	78.07302	5	United Transport Forwarding Agency
+17402ec9f94f40549e7393f6a967662e	28.57811	77.27003	5	K C Traders
+1769e9db80754434a0a0a94c53a70757	26.92617	75.70592	5	Expressbees Cargo Packers Movers
+17c2d629318b4901a84fd01d9916704c	28.61142	77.09307	5	Industrial Cargo Service
+17e113afc32042ed8ac933266f6edd73	28.73420	79.06419	11	Shahzad Nagar Railway Station
+1840f5d484e641749079b19d257d2c47	28.46819	77.02572	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+1849a13b32104d85a1974f7bca9494f4	28.50190	77.06711	5	Hindustan Car Movers Pvt Ltd
+1872ea50359f48568e79b8e72b9263a1	28.53640	77.27108	5	Worlds Window Group
+187d837a970c4d29ad8f681ad77a2a31	28.60887	77.08273	5	Buhania Brothers Marketing
+18a723028fd34ec3af27707feef76223	28.54791	77.27386	5	Globizz Shipping Pvt. Ltd
+18c65f9b2067433191ddd75055b91fe9	28.74245	77.15009	5	Karnataka Freight Couriers
+18cc1f11dd11456eb51cb8deeff698f8	28.40265	76.94592	5	LoaDigi - Delivering Differently
+18cedd2de8aa4d94867939731ced7869	28.65367	77.22894	5	Cityland Express Courier Service
+18cf3aa35aaf4952846d7f1acec29c49	28.70625	77.24556	5	Rapid Cargo Solutions
+18deb7b0f26f49808e19abd4c00ee364	28.63449	76.95731	5	BinayakLogistic
+19018e271cfd44d382d4afc0a4584417	29.37519	76.97971	5	Excel Trans India
+194909d4c66f4d8fb46075f7329d5c98	28.65889	77.19253	5	Bakshi Carrying Corporation
+194e14ca02304dcf8aee98438a610939	28.57012	77.22058	5	Activair Airfreight India
+196df774da674db1bca770aea5c6b0cc	28.64724	77.20896	5	Jai Balaji Logitech
+1980d3e4bd714eb3884706b514df8a01	28.59172	77.37116	5	Logibazaar
+198c7f2d8cef42caa6afb4da9d0549c2	28.67804	77.42550	6	Dr Rajeev Kumar Diabetologist
+1993c13f8b2f4941a9235ade520e74ab	28.52706	77.40039	12	Nasiol India Warehouse
+1995d36fbe644f8083f69b7a5c96bfa3	28.64450	77.21728	5	Competent Courier & Marketing
+199874bdcc6244708fbf76dd8d2c655d	28.54265	77.12233	5	CG Logistics
+19da96d7f64147ae828d6d1596ca81de	28.44604	77.09875	5	Air Logistics Group India
+19e46e9783d143fe8f035fd2c8092eb8	28.69580	76.90615	6	Indane - Himani
+19f401bb201c4757af11e722e8621bc8	26.92000	75.79626	5	Neelgiri Courier
+1a1a1f55f44e4d9aa060ed26fccfeef0	28.65382	77.31139	5	Vertueux Global Logistics
+1a48273331324ee38af75f8cc3a46fd9	28.23479	76.82292	5	Shree Dwarkadhis Transport Company
+1a49d51649df472fa81633c37409269e	28.66100	77.09356	5	Sai India Enterprises
+1a5d756379db48699aa50604b05b8427	28.53702	77.12170	6	Naveen Associates
+1ad43d8f465f42ad84ab3581bbc3cc07	26.22357	78.17929	5	Palak road ways packers & movers
+1b18dbac2caf492ba7128edd832fb01a	28.46492	77.07922	6	Crane Worldwide Logistics
+1b30f9103e964e7fae11169e81b8d79b	28.56351	77.06885	6	BROEKMAN LOGISTICS INDIA Private Limited
+1b38ea2892624b0e85d69fdd7b75212a	28.65871	77.05438	5	Getgo Logistics & Transport Co.
+1b4647e42eda44f6baf952ec1aa7a3ce	28.53302	77.38673	5	Courier Junction
+1b480cb1a4b849dcb53ebf9f68d211dd	28.82797	78.75725	5	Flying Cargo Corporation
+1b4d35c12d8c4191a43d4c3bdba1de47	28.44577	77.30820	5	Zayn International / Best Logistics Company in Faridabad / International Freight Forwarders
+1b571499024548be89dd1bd51c39299b	28.67779	77.10495	6	Dr. Rakesh kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins
+1b7dda82f01d4ee48bac572d39858af9	28.65785	77.14291	5	Xpressparcel
+1b8dd1ad05084dcab631c1e84551a8f1	28.53385	77.09014	5	Ecom Express Limited
+1bb87d8ebaf0421b83e234c28c340fef	25.18588	75.84406	5	Milap Transport Roadlines
+1bc0f372c18441a384ff6fb782dcd298	28.55264	77.29135	6	NoBroker Movers & Packers Okhla
+1bc6dc7f454341a68285771242612c43	28.57141	77.27532	5	Aqua Ocean Ship Management
+1bd071c3df65437ca3e1de58102ce37e	28.49985	77.06460	5	Defence Cargo Movers & Car Transport
+1c5b5eb8ca8f420a99e4e4ff15b3aabe	28.54987	77.28214	5	The NYS International
+1c6152ff02844adfb06f442f0d29c7a7	28.61003	77.23022	5	Bluebean Logistics Private Limited
+1c84b4d02c27408f945c595e1dd97bf1	28.92950	79.70930	6	Indianoil
+1ceb4be71d184c4480053a649fcb63ed	28.21426	77.27858	5	Snowman Logistics Ltd.
+1cebd8ba96db49cd91e5f839f420ba4f	27.87011	79.94516	3	Maya Marketing Agency
+1d039d4a69ac480d9331e9eec60cbd7d	28.62970	77.22001	5	DTDC
+1db9fdfa9c9a45f88085b56213a80ef2	28.46189	77.07774	5	Dippers Logistics
+1dc9141d472d424385d957740efaf702	28.37878	76.96155	5	Vasudev Packers and Movers
+1e1afd8911a14dfd95eead55e43251db	26.91662	75.79164	5	Ramapeer cargo
+1e59fea35ab646f38633d486b162224b	28.70967	77.11591	5	InXpress Rohini Delhi
+1e68f2ada4dd4ab6b80bd6d32e8f07b1	28.83096	78.76781	5	Dtdc
+1e7bb7e7e23747658fea6ae49d186791	27.89970	78.05621	6	Maharaj Singh ADGC
+1e95f58436c84bac8af329684e249a54	28.47969	77.11372	5	Cargo Channels Private Limited
+1ea4dbb7bdd7494bb7540f5f22b8e803	28.67925	77.09142	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Corn Removal
+1eb6051000e34f31b06646b878545d2f	28.61776	77.37992	5	Spedition India
+1ec8dab644d745c4a0f65ea9fe36d2fd	28.60787	77.03460	5	Tnsa Shipping Consulting Private Limited
+1edcf5ff9048449499532465ec652887	28.64496	77.21108	5	Skycut India Cutting Plotter
+1f2fff7097914dbd898207c2f621dac9	28.72940	77.76928	5	Ranjeet Carriers Victory Transport Company
+1f4784623c8d4ad18e106359bccccfc0	28.92941	77.65731	5	MANSI International Courier &CARGO
+1fa820d0ebce45b38acedd38ee805463	28.64526	77.20980	5	Maruti Express Packers & Movers
+1fba7b5b746648e9a110f2455b680f6b	28.65044	77.32210	5	InXpress Ghaziabad
+1feb881146394115a7e3e4b38f8ce61f	28.37811	76.94687	5	Maruti Trans Logistics
+1fec355744db4440995355f2321533ed	28.67399	77.14102	5	Aggarwal Transport Organization
+2013dbd7c6dc46dfbd724d64dae6542d	28.98456	79.35282	5	बाजवा ट्रांसपोर्ट सर्विसेज
+20822520ea0842ea9ddabd520db1d452	29.80225	76.40900	5	Baru Ram Logistics
+20c5285f01034ed8b1eb64437dd06382	28.63178	77.21967	5	First fly express
+20c8d9832ab94f18a06cafae692ce967	28.63853	77.27665	5	3PL Logistics India
+20d36d78c7054d279d62183adc5ebff1	28.46506	77.03449	5	Safe Speed Movers
+20d813f36a664445ad2d9f09462e5598	28.54605	77.12473	5	AADE Trans Logistics Pvt. Ltd.
+20e46340f61a44ee927d5f86113adc50	28.54903	77.12944	5	Safexpress Pvt. Ltd.
+21002a9ac58645b7b6907f2d5016cdfd	28.66543	77.22946	5	DTC Packers and Movers
+2113130083114b769817f3036745ee42	28.50594	77.31674	5	RP Cargo and Logistics
+2138f76aebca41aa97a2edd683fd9bac	28.96599	77.09247	6	Msg Dera Sacha Sauda & Manavta Bhalayi Kendra, Bahalgarh
+2140cfac8b5e439589be60d243d6dea4	28.29269	76.86318	5	RP Logistics
+21490a2f4b3547198d7a39d2b0ba6de5	28.55533	77.25134	5	Kerlin Xpress
+21594d5d620c41d8bf974c894c93a8f1	28.44854	77.31446	6	ABB India Limited
+21b88aa5162c4cdebb8c2cab5ab686c5	28.74040	77.14772	5	Ludhiana Golden Transport P Ltd
+21cf6715452f4f548929c7db14eecc04	28.62906	77.07887	5	Alpha Sea and Air
+21f96d8944a741ea98fcfee26e5b2a5a	28.46521	77.03350	5	Packers Movers Gurgaon 91-9990847170
+2218a4293a1644b39294d4fd6619cc0d	28.64710	77.01657	5	Sat Kabir Logistics
+22228964b996419eb017e99fb1aadd9a	26.95167	75.75657	5	Mahindra Logistics Ltd
+226be44e4f6f4bf781e83def0f0469be	28.62889	77.08220	5	VM2 Logistics
+22c2979f982a4c42b9b02564d006c76b	28.54260	77.12887	5	DNAC international courier and cargo
+22c9fae215c94721a3e921c9881d872d	28.30226	76.82188	5	VRL Logistics
+22daace99a1346cc8693fd5de3595ee5	28.70410	77.11966	5	Freight Zone
+22f2bd9d0e82412f98a7563167f13c58	28.69141	77.15130	5	Trux Cargo
+22fcbe3b0129429e9769a2faa24ca7d6	28.61832	77.11911	5	Aditi Express Cargo India Pvt Ltd
+22fdc3da8c984bedb1544abca1408053	28.73408	77.13916	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Hydrocele
+2339b5f2fcb643ad8ddda302b3a30d29	28.74103	77.15069	5	Kathura Freight Carrier
+2348c0f4f2e24697bfb92c9f0fc930bf	28.52559	77.19393	5	Aastha Packers And Movers
+234910a16a704573a3edacbcb4c96913	25.17429	75.83908	5	Kataria Carriers
+2359e6590b004287b38f51e0e49cdf52	28.35082	77.32962	5	OMS Logistics Pvt Ltd
+236d7635160a4ca2be40034506df0279	26.89076	75.74035	9	Vishnu cargo and logistics and packers movers
+237bfb36a6c542a1bc360d08ed283460	28.50644	77.07114	5	Corporate Cargo Solutions
+2384466e69ac4e35a33b5f8f350f88d2	26.92277	75.80765	5	Sameer Road Lines
+23bd050546a84ab7a991fd60384397e7	29.41188	76.97442	5	Yakshit Enterprises
+23d26a2736074c1a9323d654ef305ba2	28.69794	75.87474	6	Indane - Kairu
+23ec26641e484877a2d5ba2687fdaff5	28.40548	77.31205	5	North East Carrying Corporation Limited
+23f53717d82b443894dccec090d1eecc	29.46663	75.51592	3	Shri Shyam Building Material
+2416defddc2d4a0998d7ed3939429fe4	29.13189	75.76212	5	Hisar Roadlines
+24a708c0130149f599f14adf2531d4cf	28.66704	77.42350	6	Dev Transport Company
+24c81c9f3d0f42cf8fab5414c480c550	28.66032	77.29402	5	GNJ Logistics PVT. LTD.
+24e03f18845447989d91e18c050cf3af	28.55072	77.27112	5	Falcon FreightLink Pvt. Ltd.
+2514f2bb932d46558ec282f02a89c5fd	28.83582	78.74759	5	Pridel Private Limited
+251c8e9879f54122b00e39f02127aaf2	28.62349	77.28673	5	Connect SR India Private Limited
+256e2ad93f3844b6976f8b6ea6ffb5be	28.69178	77.15235	6	Ekkam Enterprises
+25e3f301e7f54d0fb3abea634adf1c5f	28.67546	77.29487	5	Kargo League Logistics
+25e9d5c2884342bcbd5300c969925e3a	28.53000	77.41067	12	Nine West Warehouse
+2603bc961e674e6bb1878381dd354668	28.42016	77.04021	5	Arrow Global Logistics
+261966905c63449f8b79ae4012061e0d	28.68331	77.14605	5	Prp Enterprises
+262575eb2dfe4b3a891da72e0bd60c99	28.47102	77.51146	5	DTDC Courier
+262fb36a5a85465d9aa6f6e630a1701f	28.54182	77.12327	5	Farm2tech Solutions
+2635272308db4a7ba4cc1a3047dd4f6d	27.17253	77.99522	5	Garg Transport Company
+265376c755a240dfb5bbe4185fdfdf93	29.48763	75.90574	5	Darcl Logistics Ltd.
+2669ccdfc06046d69dadcf2d6adc1069	28.50848	77.02077	6	BLR Cargo Packers And Movers
+270bc6bde25d4c608d0b0c7edf4164e3	26.94525	75.83246	6	Dr. Rajesh Kumar
+27106fa4632f4df286ccf79c755fbfc7	28.54302	77.12342	5	UrbanClub
+274da4eaa3434729b6c235a1fabb9cb8	26.92257	75.82377	5	Pinkcity Logistics
+276bc7b659034f6b8fd30c86d117307d	27.70308	76.19295	5	Skyway Roadlines Pvt. Limited
+2771be5100c04732a20f72c0f13f5897	28.67621	77.37986	5	MyTrans Cargo
+27849a1552b144a6a455cd03083e6ae6	26.91526	75.71743	5	Shree Shyam Cargo Movers
+27caef5e63de47a5a964c271f3c1498c	29.69020	77.00510	4	Elzac Herbals
+27e4dc49a097481d82c9cc55ca6b7580	28.50692	77.08909	5	AvveeRaj Logistics Pvt Ltd
+281aa209523041d0948f639d06cef63a	28.55110	77.20400	5	EMU Lines PVT LTD
+28753e258cdd411da7c36442d228135c	28.50882	77.03141	5	Aditya Packers and Movers
+287d9290b5de4fc5ab868dc17ad1533d	28.54152	77.12718	5	Abf Freight International
+289b53d684d44a968e49431b0d28c522	28.68253	77.19692	5	Pathways Cargo India Pvt Ltd
+28faec03155e4c4b925ed0b37c0b8b83	28.86410	78.74507	5	Emm Gee Shipping Services
+291c6c83c4604e0a8d2fe7160ae3cc17	28.67401	77.06406	8	MK Enterprises
+29336dcab6534669ade77b81cde7cd05	26.84447	75.82922	5	Shipindiasey
+29482a05acd646d5af903b9956390e08	28.50061	77.08574	5	DSV
+297af54880c74c2aa050d04cad506dec	28.20987	77.81850	11	Khurja Junction
+2a08de92221f4e7bb01f42e8d2e61bb1	28.66606	77.42302	5	Trans Express Logistics
+2a15b49cbae1419183c1ce23c760cfe5	26.92113	75.79612	5	GarudaGo Cargo
+2a2b7da491634d61b1b56ec205ba4e33	28.64591	77.17762	5	Vipul Overseas Pvt. Ltd.
+2a38bf27f8564f1cb65b195e6c2d1440	28.63031	77.08200	5	Viraje Cargo Care
+2a6ef389a35148cfa2fd3104c040ff25	28.55583	77.25012	5	Paapos
+2a84d44c9b93477497b75bf9bb52d1c5	27.91163	78.04180	5	Shubham packers and movers
+2a914faa92fa47e3a71abc1f85a9ed2d	28.62911	77.08107	5	VK Freight
+2a99342704824617a4f44817565d9ea9	28.52745	77.21764	5	Snowman Logistics Limited
+2aa98058eff3405ba1c28221f8f0c732	28.49354	77.08810	5	DSV
+2ab0ec4ae4bd4ef3a2cafaecf197741f	27.94754	76.84510	5	Tijara Couriers
+2ac36443c9434e3ca05a169680622038	28.54249	77.25997	5	Avon India
+2aca0bf196874aec84b403dcd40a326c	28.64765	77.15915	5	Ontimepick
+2ace49c961bc40ca91697f246800d749	28.56547	77.18559	5	UBX
+2af0efe28b76441f906b99173ae3c120	28.35005	79.40176	5	Shiv Ganga Packers Movers and Transportation Service
+2b2467540f0c452d99da7099248da1f4	28.50224	77.28734	5	A B Cargo Services pvt. Ltd.
+2b4646cb02424166ad366c0dea3136a3	26.92331	75.80558	5	Bali Transport Company
+2b4deb2c98c04ffc8561a3313569e75e	26.87430	75.72272	5	Prem Cargo Movers
+2b64f812a4c24ccab2c111e08f0c06bd	28.69337	76.91932	5	Shiv Rudra Trailor Transport
+2b8023764fa342f2844fa36423f8bc76	28.59656	77.13329	5	Blue Dart Express Ltd - Retail Point Delhi Cantonment
+2b98d284762c43dfaf7fb51c74923330	27.18263	77.99770	6	Niranjan Singh Caterers
+2bacb468c1e34d3fb01123dda3cd7af4	28.40732	77.31786	5	BKP Wheelbase Logistic
+2bb1ddcbeb5d4894941bb7e93e28fb9f	29.76225	76.55430	6	Indane - Rudraditya
+2bd41c3658f64ae382dc42e420f413b0	28.60888	77.29516	5	Cargomate Logistics
+2bd63610b1cb4ae2b719b3594c47637d	28.56513	77.05436	5	Packers And Movers Delhi NCR
+2c02b372708b4ca0bc93effab92e56d3	27.17321	78.36686	5	S.S. Yadav Transport and Commission Agency
+2c119e8388d14b5a8d5606d83b7d0897	25.09535	76.50668	11	Baran Railway Station
+2c302a688a864ca3b92a87d5e3a1ab22	28.58904	77.25613	5	DTDC
+2c44159ee3564825be628c754af064f5	28.62295	77.22533	5	Prologis Freight
+2c5d60b9e2684ec0a509b66e38fde456	28.18062	76.71596	6	Chandigarh Maharashtra Logistics Solutions Private Limited
+2c601ba331404734b8fe47a5ac84220d	28.63356	77.21900	5	Jamaica Trading Services
+2c7a2ddb9cd14e0d9c8fbaaff752f3c2	25.38624	79.47068	3	Yadav Traders
+2c855b32b0394efcb843097af0fdff5e	28.65574	77.22195	5	Patel Parcel
+2cab654de669419db8aa43c118e34bf3	29.09779	75.96485	5	Blue Dart Express Limited
+2caeb69297084a23aec201c580d5d1d5	28.59195	77.33183	5	Apl Cargo Carriers Pvt
+2cb7cdb742534cab85f3578b5e85b85e	28.58816	77.25529	5	Log On Logistics India Pvt Ltd
+2cc00a2500b14893bdf8e65ed6d74929	28.67545	77.41859	5	GTAV and Co.
+2cc4c31b628c4055b5d41a010b197155	28.52688	77.28208	5	NDLS Shipping courier and cargo
+2cd6983052ca4e968ba80cabf3e056e1	28.42951	77.04962	5	Garuda Logistics Solution
+2cf154f3907c4294af004823b824c290	28.41298	77.10834	5	OM international Courier & logistices services
+2d6bb9684e0f4532965f32fdde914f30	28.54465	77.12558	5	Avlokan Exim
+2d9ad6318dac4e4fab8d64c286367019	29.51540	76.60574	5	Singh Courier
+2d9feeabfecc4a8291483140fca9b4bf	26.98028	75.77349	5	Jai Bhawani Transport Company
+2da46a23e6b44f00bb973a79d8dd0a6c	28.66120	77.37410	5	Tri Speed Cargo Pvt Ltd
+2dbc51330d1d417ca594dfe574ceed66	28.66364	77.22486	5	Shrinath Express Cargo Parcel Delevery Service
+2e0da571313045f099188b46a96dc405	27.19611	78.02261	5	Indore Arya Central Transport Ltd.
+2e2780538c384ff68586115c1c43847d	26.49830	78.48414	11	Sondha Road Railway Station
+2e7d40e5629c47edab06e522f0ed2321	26.81836	75.78304	5	All in one courier service
+2ea06c23195c408fb490e8f96f704710	26.91619	75.79970	5	Shri Ram Car Carriers
+2ec4dfff091048fcafc37e3b11d9b279	28.26716	76.13903	3	Shiv Marble & Sanitary House
+2ee40b84ca3645a0a33ed9f27274ade2	28.55566	77.25077	5	AVM Cargo Pvt. Ltd.
+2ef52497eb6648cb8356fb64e0bd44fc	28.99029	77.03509	5	Thakkar Logistics
+2f1d886c9b65480caba14ec0e46dfc32	28.64416	77.18845	11	Karol Bagh
+2f530ca6c18448f49eb44e3d0d19176f	28.69128	77.48706	5	Advance Courier Service
+2f5bab84e2d547dfb33215a948de4834	28.50947	77.23081	5	Fast Track Logistics
+2f655e86878b477ba43444ea24f6c444	26.83833	77.48146	11	Tantpur Railway Station
+2f65a801f92c40feb1c2e68950bfb583	28.59111	77.05916	5	R K Logistics
+2f8615bb5a794367aa50f0258480bd76	28.61312	77.42439	5	Multiple Courier Services
+2f9fa97cc1194883bf084bf1c3fc047b	28.41941	77.03288	5	Fora Group Pvt Ltd
+2ff4f3fbc367455e96a676d931149ea3	27.80191	76.63868	3	Vishal Cement Agency Khairthal
+2ffeb9c98ad3418a8a8fcdc2aa001d61	28.50885	77.28735	5	DSV
+3037f2431ad947aba935888e82d2062f	28.54148	77.12055	6	Naveen associates
+30d325ba45b746c19090c276ebeb2ef0	28.49677	77.02126	5	Seaflag Global Shipping Pvt Ltd
+30ddbd25df7544fa9e24a932d49dcf4e	28.54797	77.02955	5	DSV
+30e4d2a5e7964d81949abfb5ea0b38e3	28.50651	77.08703	5	Routevisor Logistics
+3135f385515e4eaf86f5a5632b1035a3	28.63974	77.07497	5	Duggal logistics india
+313613e0b67240cebfd0f45ebab96fc3	28.51374	77.01993	5	Shree Om Transport Company
+315c8cab01ec49449cc96944a708a425	29.53239	75.03263	6	JK Tyre Steel Wheels, Singla Gas Store
+317668365c3443daa546161647ea16b4	28.44548	77.04135	5	TCI Supply Chain Solutions
+31ba9594dba34383ae40fddc1b65453b	28.63917	77.31129	5	Shree Uma Tempo Transport
+31f185e417d3467cbc398b5b13d35b37	28.57151	77.32797	5	Rishishwar Logistics
+3203ab5534094e5a851d8c6d58806f52	28.67772	77.02678	5	Raftaar Cargo Pvt. Ltd.
+325466552ef949838d3770dcb46a2662	28.58937	77.31763	6	NoBroker Packers and Movers Noida
+32b1ba7e4fd647a2bbc28d5b596c53d0	28.58986	77.25648	11	Gatiman Express
+32bb8196fb0647499d57d07b19c20472	26.87184	75.77913	5	Daksh Overseas
+331bbc886eec4e8cb6621aa5f9d810d7	28.56834	77.31968	5	Kairali Shipping Agencies Pvt Ltd
+332a52a602b44012aba59ac232200400	28.64555	77.33557	5	Fly Over Cargo Private Limited
+33325189131843d2b23165ca37e638f8	28.48457	77.02653	9	Move Shree Relocation Movers And PAckers
+33352f9cb50a450fb0e0a74feab0499b	28.56958	77.32311	5	Global Cargo Shipping and Clearing Services
+336592349ee943dea4e7c8979efee032	27.20102	78.02761	5	JTCA
+337e40a43c3f44ae98355fc2c4f778de	28.72266	77.14408	5	Beyond Borders Logistics P. Ltd.
+338fcf863ba7426b8a312bf140ac4093	28.69331	77.17316	5	D D Logistic
+33948435ff8745ad9fb85abcb0b5ac8c	28.59011	77.08023	5	Blue Dart Aviation Ltd.
+33f22bb8b84641d6995312532354b611	27.60409	75.50146	5	Delhi Rajasthan Transport Company
+33f7336ab0344cecbf8527a634f25989	28.97313	77.69094	5	Nex Logistics India
+341017f2d87041c1be284f7c3751eda6	28.63928	77.20871	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Fistula
+342d15c4dc254b7fb75967412ebb2b80	28.55023	77.20556	5	Absoloot by WLM India
+3445751941254a88adf83b582a89ad35	28.50294	77.33077	5	Anshika Express Cargo Pvt Ltd
+34677925bbe74f75a1bafc6ac93f0417	28.56825	77.33608	5	FedEx Courier
+348d291f8efb4e8b88fcbb1ce330d9a2	28.47192	77.07314	5	Continental Carriers of India
+3492e669590949c3a8fef7dc087ba866	28.50396	77.01424	5	Mahalaxmi Moving Solution and Warehouse
+34bbe12558ac45de99fe0f08503e4d7f	25.04586	75.01553	3	Dhaker stone
+34d5ab61a3654f3fa1340e46b78800e4	26.48238	76.73386	3	Rawat brothers ,
+34d6ed913d20487499f0a0a7c46c7ee4	28.56526	77.12340	5	Air Shipping Services
+34e3c44a1d494b879f28456906992555	29.61514	77.41999	11	Thana Bhawan Railway Station
+350df000c02a4c62b362be4f0b905d03	28.33973	77.31391	5	HOME Shifters CARGO Movers
+355d3132e2884a519ac45ad5d9cd30fd	28.32177	77.30175	5	Abish International
+359fc16e67114035b685dbb421b11a25	28.62412	77.11552	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Toe Nail Removal
+35a848bb5f8f426289020184ae06bb8c	28.55654	77.10152	5	DSV
+36558e6ccac240bcacc74d8753d8807e	28.39164	77.30474	5	Harshil India Express Courier and Cargo
+367a18562b6b4832b5faf050ae9465a7	26.24703	78.21946	9	Aarushi Packers and Movers
+36805e662f354ac2a8b626da02194806	28.41024	77.32211	5	Trans Cargo India
+36a1db8333554957a710fb81b28a6b0f	28.40066	77.31138	5	Rawat Goods Carrier
+36a97966079445248665136a040e89b5	28.55611	77.34906	5	Instakart Services Pvt
+36d7bb2f588e49988f23932bab27fb61	29.12758	75.80197	5	Guru Roadlines
+36f8dd4db5e646df86bcc00efb9be47b	28.74169	77.14817	5	Mehta Interstate Transport Corporation
+372b9f80fd244ee4b2c1b5a77f4a7a1c	26.91684	75.79875	5	Sky Bridge Internationals
+374ff84fb9324f328ee80487ba03aacf	28.48262	77.03053	1	Excel Cargo Packers & Movers
+37969cb2384847a8a703def65c9ec9bc	26.90546	75.74977	5	Firstflightcouriersltd.
+37c46eedf8ad49ea8763174f96f3818a	28.54822	77.12770	5	Strans Logistics Pvt Ltd
+37dabd510135455e88c6c26fd29feb89	28.52894	77.08606	5	Paradise Packers And Movers Delhi
+37e8a4a2e8e04bdebb5559afb8582355	28.26247	79.32905	11	Bamiana Railway Station
+37f3e9b617394dff82bf1e144d90edf0	28.41443	76.99478	5	Ranolia Road Carriers Pvt Ltd.
+3828554ba7994c95952909284c2770af	26.88824	75.78581	5	DTDC
+3844d39e333d44d99f7b0b3ea83014c9	28.58513	77.31624	6	Deepak Generator Service
+3857e06e09844eb796b28c99604252f9	28.64534	77.24046	5	Essemmcitycourier
+386bc40933714203aace4e120db7449d	28.15896	76.81503	5	भिवाड़ी
+38ac7233fda64002a8885d79660212db	26.87774	75.77194	5	Dtdc
+38b4d0dae46e494993d3d738fc117950	28.63070	77.11803	5	Indian Express Services!
+391b1d65f5104bea9d154a3958447b96	29.91598	77.58319	11	Tapri Railway Station
+39410fcaee1c4f54aa16ba6c65b28270	28.68011	77.33191	5	SRH Logistics
+39a24ac74cee426e9429a67feb63c81f	28.55787	77.21065	5	Premier Cargo Movers
+39a45dbcb6af44859aaef949e6b27f84	28.50595	77.20002	5	National air courier DTDC
+39c5f45391704b119382219c2eb46e9b	25.67144	76.70067	11	Sheopur Kalan
+39dfbe9e61f048ccbb26cc131aaba4ad	28.49835	77.04088	5	Routevisor-logistic
+3a7f468f6df54697abdfab21d5abd8f1	28.62488	79.80697	3	Nirmal Loha Udyog
+3a881c161e6c49d5b27543daeda7730d	28.54445	77.12567	5	Global Connect Logistics
+3a9ec30f7905466e89943a660a8d7738	26.17675	75.81041	3	Sethi Tiles & Sanitary Depot
+3aa6c6fd63ad4358a066704fd30b3abc	28.83322	78.73782	5	Express courier and cargo service
+3ab7ff80c8394c5dbd26ed9314ba410b	28.69873	77.09665	5	Shajha shipping co
+3b197e699d6d4fdab9910599cc329eb4	26.92084	75.80356	6	Skyline Freight Forwarders
+3b2e1549b42841a4a92d50c14de7e13e	28.69807	77.11587	9	Packers and Movers Rohini
+3b66fc6efc1f44aeab06afc41e720205	29.21250	79.53337	5	Nainital Transport
+3bd78a22f10744fdbbe8174a43effa60	26.92231	75.79852	5	GOLD STAR Forwardings LLP
+3bdc998a8b9c4218a30c70ea7bee1c32	28.61196	77.04665	5	Balaji Transport Solutions
+3bdd3a5357ab45f0b30f1d20dfed72aa	29.51451	75.87664	5	TCI Freight
+3c3927fe8ce2499484eb0bc63e254c28	28.62118	77.10389	5	Golden Aero Logistics and Concierge Services Pvt Ltd
+3d516ddd6f954e2d8f0b403af2a7150e	28.54441	77.11423	5	United CARGO logistics
+3d54cbe859cb41a09c4bf11a20d24938	28.79923	76.14372	5	Shipex India
+3d586e4cdb5c4b3b8fa952d3058fa92b	28.53652	77.11382	5	Crownway logistics and packers
+3d70ad6cd3d04046a65f35ffb579452e	28.53545	77.42735	5	Sun Shine Packaging Industries Dadri Noida
+3dbe2088447f40aa803f3d97f865c02a	28.44331	77.31050	8	NationalCoaters
+3e888a37910d4d158521da4b083c063e	28.54353	77.12035	5	Suryan Cargo Movers
+3e9fc1833eef4339a7ba9f1abea3beba	28.48311	77.09568	5	A&S Global Freight Solutions
+3ebcd336b8824f748ce9db97c9b6e670	28.51054	77.33623	5	Tausifwap
+3ec4557bb7dd4b288f0ad0a160d2ac91	28.40211	77.31884	6	Shivangi Tarot Reader
+3ed29e967d3647669fdadb24056276ee	28.51818	77.19870	5	TruxApp Pvt Ltd
+3ee7b232c2834d8ca4f68b8dbebc2504	28.50054	77.06626	5	Hellmann Worldwide Logistics Deutschland
+3f00dac2503045179dac3828eb3dc341	28.54523	77.13408	5	D&V Logistiek Private Limited
+3f10efe659f24e759b925d8d7078c473	25.75822	75.38182	5	Delhi Rajasthan Transport Company Limited
+3f2cbb79189948baa22f42b7389e33be	26.91237	75.78725	5	Air Star Express
+3f76fcad75c548bb8d976b1d12a60ce3	27.20090	77.48657	5	WEIT Global Logistics
+3f8f5556e9fc40d79cedeb60932fb66c	28.64446	77.22404	5	New Dhillon Star Carriers
+3fb2d6cb634f44a19136bc4f6b4e3aa5	28.65073	77.23149	5	Madhur Courier Service
+3fd35fb2d569471f9d83edf8746f9ad8	28.54425	77.12382	5	ELVO Logistics
+3fe440d1375e45aebfcc3884b26d3db7	28.67938	77.06382	5	Efficient Packers and Movers
+3feb387cf8cb4bc8846c3031bce43556	28.62955	77.22398	5	International Shipping and Cargo Agency
+4000364648fe4428ae215e5a83e00d40	28.41619	77.03495	6	Nitesh Kumar & Associates
+401dc86ee0bd4b3f8461af10c56ae9d5	28.62809	77.13331	5	Krishna road carrier
+403e6db0cddf41f9a037f4b601ad9fe6	28.47145	77.51150	5	Gaurav Courier Services
+4087b3bd5cdc4e4faaa503af1ea459ab	25.61778	79.18025	3	Building Materials Shop
+40c7f99a6fba4e43af2abe9d151cd91b	28.49340	77.14593	5	Dtdc International
+40d4687bbf0a421e921abafcfa6be965	28.56570	77.18839	5	AB Shipping and Forwarding Private Limited
+410625384ede40ddbfd4fd220c5330f5	28.46510	77.02814	5	LRN Secure Tech Pvt. Ltd
+412016e0b4ab4d8fad55e3ad365a7026	28.66790	77.12402	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Appendicitis
+412078a8b01c4ba39085cc7be0f002ba	26.90947	75.84407	5	Jyoti Freight Carriers
+4151b8b947d847bca34d7139b1745c6b	28.60592	77.09552	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Varicose Veins
+41811b7c7f5340a5a583d7d23fca0922	28.42544	77.31069	5	Shipvey Cargo Pvt. Ltd.
+41c02166be0a483d8160bcd8489f95c5	28.89720	76.56140	8	Shree Jee PVD Coatings Pvt Ltd
+41da4963eee34108967f0c3355b7d151	28.49206	77.07973	5	Smartship India
+41e444567a164522aab0a2ec2a688ce6	26.91782	75.73218	5	Islanders Containers Line
+41e9906fb8f9443c8e127c379b045112	28.53560	77.26032	5	Multistar Logistics Private Limited
+41eb0a3fa4bf46c18014cc2046f2a265	26.83694	75.84412	5	Jaipur Packers And Movers
+4224ff55f0ef4a7589c6291f62bd0198	28.61011	77.07746	5	Jaiswal Overseas
+422fd4e7b541448589ff4bacd759d1a5	29.99690	77.04290	5	mahadev courier service
+42357e1d9444496c8a73608b448d80af	29.92632	78.04952	5	Rama Logistics
+423ac8766c8d4632b1cc967090d1e0e7	26.93294	75.79702	5	Sky Line Freight Forwarders
+42594518a2ce4e72978157daeede11cb	28.58660	77.07426	5	R M Freight Forwarders
+425f45f67a46451b9e34221a508d996e	28.40259	77.31069	5	Packers Movers Faridabad 91-9990847170
+4262d0f7e2f1440796c90fe7fcd7286e	28.58898	77.00066	5	Rajdhani Packers And Movers
+428c92acacce4fc7bd8c87d1294962b0	27.00479	75.77087	6	Jai Shree Packers and Movers
+42b2b45fdd9947dfa913fb982119936f	28.64582	77.21570	5	Surat Goods Transport
+42bc89ec4c3040b5854ad70414a80efc	28.65113	77.23015	5	Nagpur Golden Transport
+42cb7555c16743c7ac4abd31606fcd35	28.67315	77.13220	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Bariatric Surgery | Gastric Bypass
+42ccd73171d24d5a860130ab7dd0f973	26.94329	75.75086	5	TrueLife Packer & Movers Jaipur
+433158b851a74a2c89e97caedac3f44c	28.54634	77.26985	5	AIBS Logistics
+439a12d1b26a4515883331722e5889d0	28.57154	77.24110	6	Lions Incorporated
+43c4f8eb808348378f92cadbce105eea	28.64663	77.20791	5	Super Air Express Courier Service
+446a99e9dc97408ca1ffd5d35c6ab7b9	28.54001	77.25830	5	Cargo and Courier Services
+44765fc105ba430c88df1cc58b34d23f	28.66082	77.29424	5	R B Ram Nath Lambah & Sons Pvt Ltd
+447fe430fd20455ca6320ac8c2f8306f	28.66607	77.23041	5	City Express
+44ae97a4eb10474d91285da4105dc4a0	28.62473	77.28391	9	SDM Packers and Movers
+44b5e7a33cdd41e39bbbb6f265c4c344	25.03524	78.42264	5	DTDC Courier Pvt.ltd
+44f1a6bbd6514a1185c31d9969a8b0c3	29.99597	77.05072	6	JK Cement - SANT LAL PUNNU RAM
+44f31b923cc447ceb46d815efb5d7527	28.54513	77.12801	5	Expedite Comsol
+4546b75149754acfac028155db125653	28.99485	77.02545	5	twobrotherscourierservice
+4565c7a50f334fcc882d2840fe6cd4cc	28.61372	77.31701	8	mansuu
+4597615f2072403fa566950190861012	28.56252	77.21942	5	Maximum Express Solutions
+45bd76d0c10d40c7970291f6c4907b9f	26.90192	75.74002	5	Om Packers and Movers
+463c11c031c34bef930dcae92cb7634c	28.49064	77.07333	5	PDS International Pvt. Ltd.
+4649ade0ee5044bc9b64146261a1b55c	28.41073	76.99219	5	Truckia
+467d9c817e014c1db54211cffa7c3151	28.48308	77.50647	5	Amarsons Packers NCR
+46809239aaf74a7cb9d0493adae5fb73	28.61891	77.02748	5	Kashish Cargo Packers & Movers
+46c6daa9969342a0bb0d26a08d9f3b8d	28.63011	77.08109	5	Utopia Freight Logistics
+46cadd8a6e374ca98b442b1355bba528	28.59543	77.08631	5	Citi Mail Express
+46d05298f3504e7c98d5a0a47625ff33	29.52987	75.08883	5	Sidh transport company sirsa
+46d79e2d032b4eb7835abd71f1d99ffd	28.68001	77.02155	5	Unique Fragrances
+46e920abf94447b49d6fedbd08e678ea	28.48189	77.09633	5	Synergy Express Logistics Pvt Ltd
+47547d84da69440185ff1306fcc7f2fa	26.97881	75.77362	5	Shree Maruti Courier Service
+47565d75917a449f8e17c92acba25e41	28.63647	77.34989	5	United packers and Movers
+477656a125cc4a148a7ce96488e7ff73	25.15158	75.84276	6	Pawan Dance Studio
+477f7a0451fd41109b4b61ecec8ac63d	26.91055	75.84209	5	Gatiman Transport Corporation
+47894bcc9dcb4f4c9a27a83b12e6e657	28.63246	77.14523	5	Aman Cargo Pvt. Ltd.
+47911f99cc3d464a9796e976242fd7e7	28.69715	77.20581	6	Blessings Logistics Solutions LLP
+47a1357013e04d8ea25c2d1203aec0f6	28.67104	77.36904	8	Value Added Coating Solution Pvt Ltd
+47aa8a649b994a7d8a4ff2a2bc493e19	26.82030	75.80094	5	Secure Global Logistics
+47af917d34af4b92b72b2f537fa75692	28.69347	77.43706	5	ARL Worldwide Express
+47b3e007b31e4d0990c5c4cc3546c664	28.41386	77.32043	6	APL Worldwide Logistics
+47c8797a831e40c395230c1ef1c25f63	28.52612	77.08473	5	Riya Car Transport
+47e908c3bb144936aeaa08c27460ff28	28.58845	77.25430	11	Gatiman Express
+47eb2c13411f4099aaff676014ff787e	28.46890	77.30472	5	Global Freight Connections Pvt. Ltd
+481bcf420efa46df97b8347a580e11fa	28.49658	77.08509	5	Cosmo Shipping Services Pvt. Ltd.
+48367de6e6734b719b598e147116ab1c	26.84020	75.82965	5	Shiplifi
+483a7eaa9ee9497eb4d9b367205aa296	28.62801	77.22166	5	GSI Cargo Private Limited
+48656e31f20243a1bb447fd90e848c00	28.54440	77.12386	5	The Logistic Partners
+486d751d789a4030b81566c4bf174e85	28.54959	77.13596	5	Carex cargo express pvt ltd.
+4873b843a6ff478ea5cf0683d4a31639	28.54959	77.12945	6	KM Cargo & Courier Services
+487cc3323de74ba98170f0b3d89dfd24	28.45957	77.02665	5	Diamond Shipping Company
+489d4391880c4f97889256dc509496a2	25.76499	75.85915	3	Jyoti Stone Supplier
+48ab05b096f948729536200f905cd3cd	28.63017	77.08198	5	Arikas Logistics Pvt Ltd
+48accae8c9364cc5b2383f63fb39f64a	28.53993	77.26161	5	Cavalier Logistics
+48bed048b1ed4c0d92dc11f913bd3136	28.64405	77.21174	5	Crescent Roadways Pvt Ltd
+49036d0436a4433bbf2ce48fd95d8a0b	26.91236	75.78715	5	Aqua Route Marine Services
+4908a4d6aa594c1fa62d5318a8c635f3	28.54315	77.12839	5	Courier and Cargo Services
+4934bcc6c6c84f278e73c96de64cef60	28.62648	77.13351	5	Srd logistics
+49378ac6dbb84cf3aa24e0830793a920	28.44086	77.03969	5	WTI Logistics
+49410e8f67444710813d74c9d526ab4f	28.22712	75.64884	3	Verma International
+494ce4a56efa4785bc3ad883b3ccd14b	28.53854	77.11841	5	Express Packers And Movers
+496e6588dc0143baa4d7d4239f287b43	28.50126	77.28537	5	Omega Exim pvt ltd
+4975abc8e25746c29d41cf38dac7cdd0	29.39632	78.13286	3	Ultimo Cement
+4982aa52c67747e68a5001d2afd11038	28.64565	77.33327	5	Arctic Logistics India Pvt. Ltd.
+49c52e458c304ac3b3e50cafee437348	28.55823	77.20861	5	Nedlloyd Logistics India Pvt. Ltd.
+49ecfe912eda4df1a897955b3f9377e7	28.64894	77.21769	5	Punjab Freight Cargo Carriers
+4a248d4ab6854e4ea8d72cc7d0863d83	29.13722	75.74334	6	Indane - Gaurang Gas Service
+4a2af5d497f1457dac4c6f56e9e5a45e	28.44476	77.01812	5	Mohan Logistics
+4a2fbe4e20ba40c2961381bde4c01586	26.91812	75.82930	5	Nivesh Express
+4a558b046b174f62b90067d82203cf69	28.65368	77.35349	5	DTDC Courier
+4a6c110b9b224ef28f5d9a84a61b2efc	28.64448	77.17391	5	DFX Logistics
+4aa980bb0b0342eb967b8ff6a87b58f5	28.63580	77.09565	5	Courier Services Pihu Enterprises
+4ab485889a7541dabfd7d1ca90bb5a17	28.48005	77.43148	8	Akzonobel Powder Channel Partner
+4ae2da8572b44e7db370ea670ed45169	28.66364	77.22486	5	Gatti Packers and Movers service pvt Ltd
+4ae57b55235d424f969db132b530e779	28.61244	77.39262	5	Worth Cart Private Limited
+4b57985ce1da46e0bd36e731f35cd4ec	29.35318	75.88928	6	Axis Bank
+4b95f758168b45ab8e7223f298a84876	28.69960	77.14060	5	Alwick Logistics Pvt Ltd
+4b968bdc76f543649af8aa167fe2d8c3	28.48978	77.06709	5	Destination courier Service
+4bb8a05f7ad04e72b3610f514fee4787	28.37656	77.24107	5	Ahmedabad Roadlines Pvt.Ltd
+4bc2deae3b6c4716bc24406aeeb7bd0c	28.68114	77.05532	5	CTS Express Logistics Pvt Ltd
+4be1b33a100c4d13b40962b2da1e4c6b	28.17777	77.57363	3	Jain Brothers & Co.
+4be41e1404d249ebbeed1bc82c2a43ba	29.83379	76.11577	3	Balaji Cement Store
+4c4551c0c298444186d213fb0b1ed129	29.30647	78.50217	11	Dhampur Railway Station
+4c53848179f746b38d0b28d60b8c03b8	28.59486	77.34291	5	China Bangla Logistic Service
+4c7b9a632fd74e708f81d02cbb6bdff1	28.64368	77.27372	5	Sav Logistics Limited
+4c84f4b1998e449aa3d56702e4381267	28.62840	77.22661	5	AV Global Corporation Pvt. Ltd.
+4c883d3b28ea497c9be8f872d0fbbd23	26.94164	75.75998	5	Sainik express transport carrier
+4c8ba57f412846bdb30c4a70960de8a2	28.64969	77.18403	5	Mahadev Cargo Movers
+4ca272e4f29746f1b41132f7cc358660	28.60380	77.07758	9	Bhatnagar Packers & Movers
+4caf398a0a514585bb0bef4dc7488c7f	28.54620	77.12608	5	GlobeX Logistics
+4cb5850a4ad841139ac6fbb923572f49	28.56784	77.18826	5	Navchart Maritime Co. Pvt. Ltd
+4cc2d76c4e3747fe936a6dcfb6957d92	28.52830	77.27854	5	Om Logistics
+4cc5ffd59d3e4f409a188745e76132f4	28.64971	77.19085	5	RBR Lambah & Sons Pvt Ltd
+4ce0dd343aa643c09812f8fae1c0154e	29.01021	77.01778	5	Ayush transport Co Ltd
+4ce3c9c81cc447b0bd499c5608cfb25b	28.74049	77.15176	5	Dot2Dotz
+4cede874a71c44f891f222f3373e63f2	28.53748	77.27286	5	CCF Logistics Pvt Ltd
+4d0a873164bb4fb09a0c151f1a9eb43e	26.21239	78.17589	5	Yuvraj Express Logiestics
+4d4ec27f2adc4e099ea83882864b457c	29.68545	76.99049	5	Associated Road Carriers Limited
+4d66cdd4f0674094921c6942bd500301	27.21867	79.30108	3	Kamal Cement Agency
+4d6eccea6cfb41b8931f2249a0097572	29.38256	77.20050	3	Garg Plywood and Cement Store
+4d9db9c3ed7c40cf809ac152a73e467f	28.60675	77.03437	5	Shainex Relocation Packers and Movers
+4d9ecb3e114a4a7790482db5e67fc2a6	28.74375	77.14610	5	NextIn Logistics
+4dcd95d1bff9444285da6577e413aff2	28.56447	77.24831	5	Shri Balaji DTDC Courier Services
+4decee6a24d344999fb40ba2e6173704	28.43176	77.01637	6	Fore Representations & Travels
+4e0575d8fb324497aaa1812c3626476d	28.59544	77.04478	5	Manvir World Wide
+4e08b8341f8b4c81bc2a64f9e1144b11	28.63903	77.08305	5	CCC Cargo & Container Carriers Pvt Ltd
+4e279c12645d4a9b865f404df3210a78	29.71667	76.98306	1	Maruti Express Packers & Movers Karnal
+4e3922dd1bb04cc1ae4c1dabcd82aebb	27.23248	79.04357	3	Verma Building Material
+4e4e7d8913ae4c1cb10f8f8ed17f7079	28.47406	77.50357	5	Safal Shipping Pvt Ltd
+4e53486fa56440239fc9f6b072f9c64b	28.37108	77.30047	6	Fuelbuddy Raj Auto Service
+4e69b8aaf9094a38933976ccc2523590	28.49921	77.03025	9	VTrans Movers and Packers
+4efee14a61234e278908d12efe121956	25.15040	76.30174	3	Suman Enterprises Anta
+4f05a9b2cab646c79d79537004cff2f4	28.71394	77.45925	5	DTDC courier Ghaziabad
+4f0a907d91ab4f0399a48e341b2bad7d	28.58639	77.04465	5	Bonanza Enterprises
+4f1773610a3b483197b8614c4514725d	28.59046	77.22854	5	Vikas Transport Service
+4f188f576d1c4e02922d03fd1b51c74f	28.69356	77.14714	5	Move Assure
+4f41acf2704146f9bef6c49868a98041	27.58206	76.63108	5	src logistics
+4f4c678210ed4bb7afa0d4e0fb03c9d0	28.47673	77.06881	5	AszeRelocations
+4f741173e143441bbde6fa5682da084c	28.74173	77.15029	5	Commercial Transport Company
+4fa13edbde834e87b96120913bd941a5	28.80361	77.13856	5	Pahalwan Transport Agency
+4fb0d2ba25d34e7cb84f3814757e5c2c	28.66590	77.05069	5	Jubilant Road Carriers
+4fd44537f10540bb86b2bc0f85de9b5f	28.58855	77.31746	6	Noida Home Packers Movers
+4ffcc292b64e4510a8728847f18be66d	28.64922	77.20551	5	Blue Dart
+4fff70890016479081e0b9550eb4c61c	26.90885	75.84538	5	Ganesh Roadlines
+505491dc903e40698b35c3139b9ee2b6	28.67479	77.12301	5	Om Logistics Supply Chain Pvt. Ltd.
+50ad95f82c9e4029a8f89ac1d868ee23	28.63987	77.37604	5	DTDC & BlueDart - Indirapuram Courier Service
+50da7acecec14b1495f49c144339a062	28.67424	77.14104	5	Rajdhani Interstate Transport Company
+50fb336f8e1445d9baab8778c07b7f1b	28.62049	77.04122	5	20, 32 feet container trucks supplier
+5149bb5901994f0f84b2653d99e91811	28.51616	77.02395	9	Nycvibe International Packers Movers & Logistics
+51665f5125e64adc97c51271683948a3	28.67798	77.37377	8	SK TOOLS
+51899da897b145f8914cc6fe331e9a4a	26.89556	75.73915	5	RTD Express Courier & Cargo Ltd.
+5226597d81e6459d82a5b883e958a103	28.56775	77.18900	5	Skyline Cargo Agents
+5232bada61be4b21ab746a4354af6ced	28.52952	77.38795	5	Sahara Packers And Movers Noida
+525be8eb10914cc48574ecffa4ada767	28.54583	77.12765	5	Rahat Cargo Pvt. Ltd.
+52742f589d5043e0b79cdc7a62061837	28.69134	77.20234	1	Express Packer And Movers
+52ab55b500354edca6f9554875d95801	28.67804	77.32822	9	Raj Vardhan Packers & Movers
+52bda69f663b4d04b1b405f27933b729	28.56021	77.05487	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+52dba0bd6cc5439aab291dac7e46f8c2	29.16744	75.72340	9	Shiva Shifting Packers and Movers
+52e835d31b06488bbf5b11b7c0e2185d	28.78134	76.11897	5	Hindustan Road Corp.
+52f55070f3a74ec5b60c67cd0cab6d01	28.69836	77.44770	8	Asian Coater
+530e4bc148e74f0fa7f915f5ec664d7b	28.54232	77.12185	6	United IT Services Private Limited
+5325de8e6dc841df90ac6c868906023d	28.54190	77.12936	5	Cargo Bazaar
+532d5093a25e4ae89fc83bb135c2f09d	28.98639	79.40245	5	Habibi Logistics
+532faed3a5134dca9207d1a8a6ab1ee7	28.62679	77.12498	5	Shri Mangalam Transport
+53419f896d1349f694f6b5c8685ed98e	28.49713	77.08551	5	Zion Express Cargo Pvt. Ltd.
+5364ae5458dd4084a48f131d3386bf22	28.65378	77.21269	5	Road Transport of India
+53c3530eaae34eac8bddcd42a9ad7d33	28.64576	77.17802	5	Intrans Logistics Pvt.Ltd
+5410ac30f9fa43dfa458239c5691a365	28.57436	77.22640	5	Sona Sweets & Caterers
+547caae3784c428a8821efef9bf1ed43	28.53459	77.09148	5	Riya Car Carriers
+548a3292a0eb4305993dd9618a877f01	28.58779	77.36167	5	Anil Tempo Transport
+549c99e2ce154d1da55d6829681bf06b	28.58230	77.31121	5	Balaji Packers & Movers Noida
+54ba713807f848ebb731cc1524b9a204	28.59282	77.31920	5	Shikhar Logistics Private Limited
+54d0697d1a7a4b1ca3d1d5ce3bf87458	28.51169	77.28634	5	DR Courier Express Pvt Ltd
+552c8bb6a1ab49f09e5421cec8d1194c	29.96435	76.84158	5	KK Group
+552ee13b5d784ba49ab854a917a28c1a	28.67785	77.35511	5	Airtime Courier
+556f0704679942cab5b4549df4aeb558	26.91476	75.79357	6	Expeditors
+55afd91431524eb28fc5de1ecada6deb	27.79950	78.27240	3	Shri Hari Enterprises
+55b593416abe4935bd537c2a62766471	28.46402	77.30641	8	Haryana Coating Private Limited
+55c656c3610f44ceaec92703c8815dc0	28.52860	77.27237	5	Senate Freight Forwarding Pvt. Ltd
+5605af948db84b21980f3c3508e2c4ea	28.64931	79.70943	3	Rk Tiles
+562553f255e34f58a288322abb1ec43c	28.75504	77.12712	5	Delhi Mumbai Gujrat Carriers
+565c5005e60248068e2a746584d1c752	28.59636	76.27750	3	Vijay Paint Store
+566c32d4b95a4d4cbd31cd296a1f268d	28.30351	76.87861	5	Safexpress Logistics Park Binola
+5697103c703a4eaf9a1745cdbaa2783a	28.48307	77.01433	5	All India Car Transport Company
+56a9d988cd254f579f3a56f881fd94cb	28.11917	75.38096	5	DTDC Courier&CargoLimited /OM enterprises
+56e18e1904304290ad805d29588c5e53	28.44005	77.10193	5	AWL India Private Limited - Corporation HQ
+56e80b40b86c427892cbde2b6e202c6d	28.37423	79.42969	5	Sodhi Logistics
+56f6517b51624f808e883373f2b24d12	28.70819	77.13292	5	Elite Movers delhi
+56feff209e0b46cb846cfda37eab2ebe	28.58022	77.31635	5	Englobe Logistics Pvt. Limited
+576bde2392a84513a8a42141c7082912	28.64391	77.22552	5	Tci Freight
+578662b4eaa04060be8db085fbf2028c	28.64770	77.21610	5	PRC Pvt. Ltd.
+57a060f12ac443f6ad36144b8e083f8a	28.55785	77.26517	5	Kashyap Exports
+57b5b02401ad48ceaac956c905dde27a	28.72812	77.09088	5	Goochu Global Logistics
+57bc123b01ac41a681eaab34fd2061f3	28.58095	77.05141	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Corn Removal
+58235b09d07d44899e04cdbe012e9715	26.89556	75.73915	5	RTD Express Courier & Cargo Ltd.
+5841b9ccc97847f994dd94ecdd90e8c1	28.67352	77.41589	5	Kanpur Delhi Goods Carrier
+5853995a239e4bb4b358c243d8c4c8f8	28.53782	77.27763	5	Delhivery Private Limited
+586aed6390f94d7193ed07523cd307a9	28.69114	77.15094	5	OW Logistics Pvt. Ltd.
+588ded84d30c4b0ea471d9073e9c57da	28.49851	77.03071	9	Abhi Car Transport - Car Transport in Gurgaon, Car Carrier, Vehicle Transport Gurgaon, Car Shifting Service
+58ab0ce50a714688b9f3a81af53676fa	28.54553	77.12400	5	US Freight Express Pvt. Ltd.
+58ad1383c4844f7899e70ed14c1815ad	29.79607	76.43355	5	DTDC Courier Service Kaithal
+58bab0220c8a427c87fafa9d3d459e4b	28.66594	77.20414	5	TCI Express
+58bb8ec5ea574de884d1123cf7538d10	28.57388	77.07124	6	NoBroker Packers and Movers
+58edb9e0962b4170935474db0cd25b6d	28.54098	77.29727	5	GlobalRoute Logistics
+58efbe9bc3884a0990ca93a226bd134a	28.61741	77.04901	5	Vandana International Courier
+591a6d4531184b0f96275f68106cab67	27.43426	78.03685	3	Raju Building Materials
+5923fca4e41c4b30bded6ee2a028c101	28.53646	77.28063	8	Paintwell Industries
+5936fd75a68f487f846f683271135ae8	28.65158	77.19916	5	IRC Group
+5939a6241070459c8a25565b36e826d6	26.90958	75.84376	5	Kailash Goods Transport Company
+5966b48087c6408791f2bc1cc5974082	28.66513	77.20591	5	North Eastern Carrying Corporation
+597d8ae3d42b4fafb28de626491ab837	28.49163	77.08074	12	Ethics Group of Companies
+5982696cc9e944fb8528e4dc46dcc9cf	28.54260	77.12254	5	MD Express
+5985e19b50b9475fbf4f72834f66c7dc	29.79461	76.39827	5	Shandilya Associates Courier & Cargo
+59a855061ad44942ab053a62e510b4d7	28.54787	77.13305	5	Movex Services Pvt. Ltd.
+59c3ed4d1ac14520a6620a4a12b03940	28.64211	77.07948	5	Awat Logistics- Best logistics Service Provider
+59de8f2658634bf7a019bb70b084ed25	28.48540	77.31187	8	DNA Engineering Works
+59e3792327e64ccba30014edce036622	28.66872	77.10187	5	Nirmala Marketing Company
+5a1ad22d07194cea9435ca1636801c63	28.83482	78.24946	11	Gajraula Railway Station
+5a77aa16937c4953bfd3dd4f128aca7f	28.53956	77.28185	5	Container Corporation of India Ltd.
+5a85d2b2fa5f49508aaa537f3051b788	28.62574	77.47341	6	Hindustan Packers and Movers
+5a920db1696e40a3b6ba3e991607c293	25.16529	75.85832	5	Deluxe Transport Company
+5abd75dd34274b3e91a4cbec565f4e70	28.73928	77.14549	5	BETC lucknow transport
+5acc63f8392c42cd8e8c9f5273571c30	27.49499	77.67014	5	DTDC WORLD
+5ae6f5dc02a04886ae2805f871c3fb19	28.46437	77.07385	5	RapidShyp
+5b5cf578ccc74335826844938bff5438	28.50103	77.23438	5	Amichhaenterprises
+5b687d46a8b246579bd123e1b7846da4	28.61127	77.32996	5	PRD Logistics India
+5b9cdb8be2014a4793d9f9bd15ba8dd8	28.64691	77.10686	5	EPS
+5ba5149cb8fe4af8a45e435c118f83c9	29.96327	77.54445	11	KRT Logistics Rail Cargo Service, Saharanpur
+5bb462f761bd4a2bb06719870522f32b	28.57973	76.76810	12	IndoSpace Industrial & Logistics Park, Badli
+5befb30cd38c4c739d420e5fe367a6cf	28.63898	77.07622	5	Sai Global Express
+5bf7b8852f0a433e8d3748ac57169fa0	27.50000	77.68330	5	New fauji tyre agency
+5bf8bf3b14cc4d94b0eb6a9b605b692b	28.63923	77.33520	5	Conter Shipping Pvt. Ltd
+5c6693cd31bb47f3bac59d3ce1c2a7ca	28.51701	77.17871	5	DTDC Courier Services
+5c78066240de4fefb7ad9ffd9240ea35	28.66028	77.21851	5	Chinar Roadlines
+5d65a5125666400c9f84a1baea08a391	26.91810	75.82928	5	Mahachand Pannalall and Sons
+5dbff63343f848b4a763853f46946f46	28.10153	79.87558	3	Mishra iron and cement stor
+5dc9e15b284e4a25b2bf562f9def2fb8	28.63592	77.29995	5	DTDC Courier
+5de80e83e7cb4e199463f73b16c6ec3b	29.54475	75.02667	5	Gagneja Freight Carriers
+5e2953b0745b4dae844c1c6e65d0e459	28.62216	77.04258	5	Etruckload Logistics Pvt. Ltd.
+5e2d2ecdc1394efc99be3ad83a02cded	28.50784	77.01958	5	Mahika Transport Packers and Movers
+5e3bcce2f065455795b5c7b29f0b2538	28.67612	77.29575	5	Vaishnavi Logistics
+5e481aa69c604eff8fe261eccfcda1df	29.95681	78.06178	11	Phooltas Transrail
+5e569239f13643f0abc57708e35e8f38	28.46901	77.02628	5	Pratap packers and movers
+5e6099b88df34064bf8d14cbeaf18b34	29.12881	75.71124	9	Kaiser Packers & Movers Hisar
+5e620d66aa5f4a798df67bda51fb1ba6	28.66305	77.29404	5	Uttarakhand Logistics
+5e7bd55be6db425987d6d98490571545	28.55818	76.16781	3	Sangwan Groups and Transports
+5e880381f89647d999ceb32166a8fc01	28.60993	77.43098	5	Shiprath
+5e981bc6000143ffa87ed7bed2e2e41c	28.67318	77.08597	5	Vulcan Express Private
+5e9afb1d805e414c8cb931181413089b	29.92224	78.07928	5	Zee Zee Packers and Movers
+5e9dfcbe1f644ffab2682dec14ae9487	28.53825	77.11961	5	Portex Trans Logistics
+5ebff165e65e47da8214fa2ce25808dc	28.41294	77.05524	5	Omrion Delivery Networks
+5f1065f12a7c49778888897c94fee988	26.91659	75.82645	5	Jaipur Cargo Service
+5f5e20d5911a42c2b31ff55e2ab7e3db	28.63606	77.32797	5	Seatrans Agencies Pvt. Ltd.
+5f63202f313b47d3bac36918b15ac955	28.55062	77.24303	5	Rohan Cargo Movers
+5f798caedc054bdd89424dec1a1652f6	28.58118	77.05089	12	Steel Racks
+5f8e6a488df74659bb98d9f85f83223e	28.53064	77.22022	5	National Air Courier
+5f9293dfff4b45fd85943a1ca529834b	28.58226	77.30888	6	NoBroker Packers and Movers
+603eea871a9542a28fcab922575f8d31	29.28481	75.48022	3	New Loha Market
+60458c6c1cc040b3b3c40ded333f5b97	28.50202	77.03558	5	Top5 Packers And Movers
+606c01d175dc4f27bd829b703ba55d56	28.45950	77.02664	5	ABC logistic packers and movers Gurgaon
+607a4ad9cf284ed7a5fada6849ebc994	28.84597	78.74560	5	Priya's Courier And Cargo
+60c546062b0c4829a5e6836faf64c739	28.54827	77.25263	5	Tekies India Pvt. Ltd.
+60d7c43e301f4264929e80acfafb51ff	28.65698	77.43670	5	Modern C&F Agent / Super Stockiest
+6114eb33a62a4729bbc1ad3ecde85d42	25.98009	79.43781	3	Ganpati Sales
+615b6b4ce33c412c9ce61a96d1e54f43	27.15807	78.38646	5	Trackon Couriers
+616bd9f73c044945bd30e9919231d7c4	26.82333	75.86052	5	DTDC Courier & Cargo - Jagatpura
+6173e90938ba4821a5bf4d93a4dc6f4b	28.53627	77.25586	5	Alwick Logistics Pvt. Ltd.
+62104c69e0164c9cb845c3061e723001	28.40842	77.05915	5	IndiGo Airlines ERG
+62126862cb574881ac9db25be94a7260	28.66734	77.42102	5	HC Motor Transport Co.
+624bca6bbc8a48aaa7b30ed8e08ef7f7	28.65679	77.26353	5	sspt logistics
+624d439b45b24564b8ebe8d880622f59	28.55869	77.07347	5	Transzone Logistics India
+627c439f28db4bb9968d725434a0a69e	28.67425	77.14093	5	Delhi Shimla Goods Carriers
+628567a3434e42119acbc57a9840f437	26.94301	75.78700	6	Udaan India Packers & Movers
+62a3e0933a05461eacc8e18cf112cbe1	28.44655	78.78117	5	Pankaj Courier
+62f06faf3b964854896ecf0161227b20	28.30473	76.82272	5	VRL Logistics - Pamidi
+63225159f3864a119748acd4e7554ea6	28.21492	76.78472	5	Overnite Express Limited
+634348be463943898269f8cfd86dd019	28.63336	77.07641	5	Travel Express
+6362c3112d7b4a3fb9ebb469500a944f	28.43393	77.06912	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Bariatric Surgery | Appendicitis
+6369552643814865871217d42fbd013a	28.37853	77.31228	5	Faridabad Hissar Road Carriers
+636bbdea8c02485a9bb502d683575185	27.56130	77.68247	5	DTDC WORLD
+63c3e3a70c0f466e80c5a0e283c8cb88	28.54602	77.04932	5	SHS Packers and movers
+63d930b8548e4b3f8160089b7a7b1550	28.60727	77.05182	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Vasectomy
+63fba03b7a0449d6a7d3286a876e93d7	28.54071	77.26403	5	Delhi Bombay Freight Carrier
+6406e3064d264ad4b9c11029ae715c15	28.22878	77.06581	5	Great Ashu Transport Company
+6432d4d94a1f49368b139bdf507ec689	28.50166	77.04748	5	Kanchan cargo india the best car Transport company and fast sarvice
+64499f35bf7c4925aa442b68960ca9d5	28.61185	77.37223	5	TransBox Logistics Private Limited
+64795a3351d1450296a97701dd5fe323	28.73379	77.12974	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Hydrocele
+648db8be4a914b70a61801a24af086ca	28.55203	77.13266	5	ShipGlobal.in
+649a92fade074228ba04c6a6818ea154	28.72061	77.17668	12	Dev Bhumi Cold Chain Private Limited
+649cdbd4a61446d7a08093f65534c343	25.16717	75.85209	5	Pushpak Courier
+64d138f95d7a470dabaa8c18b01a698f	28.54779	77.25239	5	Glocal Trade Solution Private Limited
+64fe90d722ba49ecaefc5635bcf73300	28.66918	77.20486	4	Ethnicity Magazine
+652b173ef0ca4354a76e170bda86cc6f	28.69072	77.47865	5	Shatakshi Freight Solutions
+6546e21b02e3460990c655544a1c458c	28.49794	77.28967	5	Space Logistics
+6552615a714e4aa8a5eda9eaaca175f3	28.64518	77.15767	5	Charchit Logistics
+656eb4195e254a85acab595b3e366a8c	28.63853	77.08653	5	Gur Kripa Courier and Cargo
+65791214735e47cb90524835702f1536	28.42926	77.07016	5	Dtdc - Anu International , Sec 51, Gurugram
+65909f9a73e34978bc08b37f75fcc1f0	26.97391	75.77749	5	Chirag Road Lines and Packers
+65ab5139ff174d3d991258209cb4fca6	28.45753	77.04124	5	FGR Logistics PVT LTD
+65f63fe4eee94a9c8c2d454af2dc512d	28.56011	77.25003	5	Continental Worldwide Express
+6605f36154ea40c3ac2a9608a536f08f	28.60738	77.09153	12	Coupanz Master
+6673bca8caa34943bf6e6de0a412edef	26.91012	75.82372	6	VRL Logistics
+66a9fc855a384fc299e1a08b08d9407e	28.64052	77.20971	5	DTDC Courier
+66b4beac4a26476c855ae85559d94f91	28.54442	77.12468	5	Seven Seas Lines pvt. Ltd
+66c4ba35868d4ef2ab75d22a72ae481d	28.06949	76.55489	6	Indianoil
+66ccca5535d04ae0a00c7622fc79930c	28.65950	77.14326	5	Redefine Express Pvt Ltd.
+6703aa66464d4417b83de83c4b821578	25.70733	79.85539	3	JK Cement - NARAYAN TRADING COMPANY
+67232e6ef39a4a01b4f781f983a461d5	26.91841	75.84515	5	Shree Ramvilas Golden Transport Company
+677589c3a37d49e0a16c4573fba97f07	28.58263	77.36738	5	FR U Logistics
+67bd5c5a16b542aab87ec8fbc83b9ec5	25.64533	77.90898	6	Indane - Ayush
+68139fe537554f43a34b1c48cbe4c2e2	28.30826	76.84223	5	DSV
+6850cee3bcd047a687f2806158898b34	25.16527	75.85915	5	Shrinath Cargo PVT. LTD.
+6866e5ec1ed94fcbbca88a6fb682cdd5	28.67776	77.08399	6	Rahul Kumar
+6874e269cf48468a9fc0157370597045	28.47145	77.01873	5	Madhur Courier Services
+68a95d51feb54fb886ba9971e382e004	28.63039	77.31739	5	Anand Agencies
+68aee1220be648a496fa16a98b938d72	28.83354	78.77171	5	Intercity Cargo service
+692a062a98834ca0b16f2f4e1383616a	26.85597	75.75785	5	Renwal Courier and CARGO
+695f2ce75856473ea35f1fed5317cca5	28.54875	77.23640	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Pilonidal Sinus
+697ff5c723a84c988806318678e92489	28.34886	77.32344	5	DTDC Courier & Cargo Ltd
+69839c1e050e4efa8b8ef0606adf51cd	28.54262	77.04921	6	D Agarwal Packers And Movers
+69ee741999254d659f778de5ac646c06	28.57054	77.32710	5	Star Way
+69ff0287a8484a238dd2757211e4c9fc	28.73007	77.77287	5	Shree Maruti Courier Service
+6a21f08ffcb644e192da4e6cf59cf7df	28.64167	77.45241	5	Goyal Transport Company
+6a39cdef69794e83bb28486272f281a5	28.59984	77.33070	5	AVG Logistics
+6a4c606fc9b346ab9afafa904fce2437	28.61882	77.28642	5	Global Star Logistics
+6a58db1ed5fa49b398198f5f6c74dff8	26.23555	78.14498	5	New Nav Bharat Transport Company
+6a6e5cdc828347c09a1cfb794d4bafb9	28.65626	77.22045	5	Dinesh Goyal and Sons
+6a9595fb0d2a49b78620853ec8d8ee7e	27.72712	75.47538	3	Shiv Trading Company
+6b1b6fd9d25749899597f14c4dca2072	28.68021	77.44765	5	Spearhead Tactical Solution
+6b44c2e064664981a2b1c10a941802c3	28.52400	77.02791	5	Signal Logistics
+6b66b519ec144ebd9bf45de5e50a87a9	29.60531	78.34040	5	DTDC
+6b6c73684e55496b947d6f38edf2e0be	28.64356	77.17735	5	The Professional Couriers
+6b7f00d663c94caa80c57910c0c4b0cf	27.55639	78.67087	3	Kushwaha Cement
+6b88be3ad59d4a4e84a2a136faf0607c	28.61945	77.31695	5	A.K. Cargo Movers, Delhi
+6b98d203ee464b498050734a6e803ee8	28.41139	77.10798	5	GoBOLT
+6c3187082c01473785f05b5eb6964d2d	26.90654	75.84373	5	Gautam Roadways
+6c3cde57646c433cb530d35c2ea547ad	28.46542	77.03482	5	Bharat car transport company, Gurgaon
+6c6b417f7a1b45efb1edad9c20df3882	28.57721	77.04266	11	Acme India
+6c753858ba314a0a9193b3258846f95d	28.62857	77.27394	5	DTDC Courier & Cargo
+6ca582ad7cb94c3c983518ba0abddc06	29.39467	76.96849	5	DTDC Red light Panipat
+6ca61b7a9eaa46e9b9707b58ce5417bb	26.87910	75.71719	5	Salasar Courier and Cargo
+6cbc663c25f34032830a44453e67edb5	27.89473	78.08850	6	Birla Opus Paint Gallery - Suresh and Company
+6ce6552295364d3c9258db52b68ffc17	27.20521	75.70734	3	DK Tiles, Marbles, and Granite
+6cf4cd88b2864783b87c491037b6c870	28.31663	77.30799	5	Balaji Logistic Service
+6d25a89b548f439da6294aea046e87b9	28.63531	77.22494	5	Celebi Delhi Cargo Terminal Managmement Pvt. Ltd.
+6d484f1bdbac43bea651a9fe94ca7a1a	26.45983	79.51025	3	Purwar Building Material Store
+6d5084247fe74d76870f7c1e5821db0d	26.06432	75.01530	3	Babu Mohammad Cement Supplier
+6d55bfcb0d064062a10a7a7ad51c7e31	28.20976	76.81883	5	Sai Ji Transport Company
+6d5fb10a00474075a42d8b95d7c33b7b	28.87490	76.57317	6	Rohtak Packers & Movers
+6de401fbd6c141119a6b827061f5e3b7	26.35939	75.94476	3	Swastik Cements
+6e08e8a3b073425b844610e53c053fab	28.55609	77.08496	5	Tulsidas Khimji Pvt. Ltd.
+6e1e398990344f8680667fced6d08000	28.54786	77.13309	5	TMT Logistics Pvt Ltd
+6e32dd89301245d891f1dc010f65204b	28.45235	77.06754	5	Apollo Logisolutions
+6e744a54b1c04063ad5eb561ed9891ab	26.89630	75.82965	5	Gati Ltd.
+6e76203fae104e58bac2b4241f08afd8	28.49010	77.14616	5	Sky Barge Freight Private Limited
+6e8109458ff443a2af955cca860e4d0a	26.86336	75.79975	5	Indian Relocation Packers And Logistics
+6ec2a3b8ad614549bec17dbe1391c7aa	28.40632	77.05539	12	Studio Pepperfry
+6ec8ee651ba74dfc9d09f00014189bdd	28.54959	77.13596	5	Hindustan Airways
+6ec9b45d7eae4dd3ae540c274cd2e910	28.53235	77.28138	5	V-Xpress
+6ed258f163bb4aaa89d0da60b61d315f	28.72313	77.05596	5	Balaji Courier Service
+6ee0de7bc8cc4f8b85b055444093afb5	28.46670	76.97008	5	Instant Transport Solution
+6ee5359662854eff8840344259894d67	28.64949	77.18986	5	Kiran Logistics
+6ee90157216d469e8b651d4b8b139c7c	28.66783	77.16550	5	Ganpati Logistics
+6ef9cd5760e94f8896d4761e510f6c19	28.42575	77.31064	5	Transportty (AVN Freight Systems)
+6f14eae223e44d45bda4b98f7d0c1f4c	26.89171	75.73583	5	Paras Logistics
+6f28e4beab42457abb6f020c8e93778c	28.75684	77.15085	5	Professional Couriers Swaroop Nagar
+6f2f0cb52e6f4ebc87c4a5b8f4d31fd1	28.51338	77.23301	6	Modi International
+6f363f510836420594fe4692a04077d7	28.64492	77.32006	5	Starship Lines Pvt Ltd
+6f3988386efa452ca8464d93c9980792	28.47222	77.30449	5	Creative Shipping India Pvt. Ltd.
+6f5c371fceb34b51b31703b2ec52a242	28.66821	77.14787	5	Raj Packers & Movers
+6fb1e898033b47d6b302581f2e80fa79	28.66422	77.20937	5	Atul Carriers Logistics Management Pvt. Ltd.
+6fbcd3dc9cec490fb2f5b98816a0f22b	28.89323	76.77607	3	Khokhar trading co
+6fd009746f6548f39ee0e826c17d925c	28.53993	77.12982	6	Nihao Logistics and Marketing Private Limited
+6fde1a3b888644a988c91343685cde56	28.54486	77.12805	5	Tulsidas Khimji Pvt. Ltd.
+6ff4561c3cb14c1fb4f4c39bb4e05536	27.02013	78.94846	3	om shiv traders karhal
+6ffe7b3d5d9e4dbf934b69048fdf1498	28.57053	77.32571	6	Abn Travels & Vacations Private Limited - Travel Agency Agent Noida Sector 18 India
+70052bee2d514cdd8cab195fa3646556	28.44507	77.10155	6	Koenig Solutions Private Limited
+701b10f0eb604462a83ef470851e33d8	28.53114	77.08518	5	Arena Cargo and Logistic Pvt Ltd
+705097ceb7e84728ad1b7eb6710cc389	28.69636	77.16941	5	Courier Services
+70527d0e1894486591a11be38f3e76d8	28.63521	77.13145	5	Y&H Cargo Pvt Ltd
+706debc3ff654fa094472249d73be39f	28.65412	77.35824	5	Aum Express Couriers
+707eccdafd214ce1afffa189d9962fed	28.43492	77.10637	5	Darya Shipping Pvt. Ltd.
+708edbe7aead44f7983822fddd078c5d	28.69583	77.13718	5	Tiranga Logistics Private Limited
+70a54649a1be4099967a198a83c2684b	28.99138	77.03423	6	Best Cardiologist in sonipat | Dr. Devendra Kumar Agrawal | DM Interventional Cardiologist
+70a5cf701f0a4437bc2a755b111d4128	28.67534	77.32482	6	Packers And Movers Delhi
+70f6cf26b8d7480c9b60efb7883a8cf9	28.51535	76.99895	5	SST Packers And Movers
+712ab46377a544dda7bf9629aac0acf8	26.88153	75.78085	5	Ridhiraj Packers and Movers
+7168fd08c61d4f16bf222e2fc1ffe89f	28.24284	75.06148	3	Super Marble & Granite , Bissau
+7186aac535774045bf6f1c9fbe9ad8c4	28.68662	77.27637	8	Euroshine Technology
+719a5f50cac8420ab1a2516e5b576325	28.63363	77.22445	5	Shree Tirupati Courier
+71c187eeb6854ff4991fc7564f57d98d	29.94760	78.15420	11	Haridwar
+71c71ef95de9483591cb22fdbb65a2b1	28.70667	77.16828	5	Daewoo FastEx Shalimar Branch
+72188670332a4095b39d98e31be9fdcb	28.55226	77.10993	5	DSV
+722a1f016a48415c80398893651ceb1c	28.62409	77.13495	5	Total Cargo Solutions Pvt Ltd
+724e4fbfd4704da98cd88e398e50040b	28.57771	77.21956	5	PCCS Logistics Private Limited
+72653606e9744f30b2cf0f038e72d14d	28.49693	77.06287	5	Voyd Logistics And Manpower Services Car transport Service
+726dc7f080db4b2b9249771d4bbf36ae	28.83537	78.73898	5	Blue Star Cargo Logistics
+727040c93cfa42c09364be3e3599325e	28.47967	77.03978	6	Apollo Tyres - Tridev Tyres Trading Co
+729fb748699945229d3f531021bc7479	28.78800	77.04771	5	Love Hamper Gift
+72c8aa100d394d58996fff2a52615aac	28.63933	77.07574	5	SBR Freight
+72cecfafcf8748179988b1b5c721197b	27.04179	76.92625	3	ABC Material House
+7312212e10c34e0baf6da330b0aa029d	28.65696	77.22506	5	On Time Services
+7329a1b35a8c4f62b37c845051803207	28.35766	76.91252	5	Singal Translogistics Private Limited
+7356e2bca49e4544a1c2dd396ba0ce40	29.31918	78.44873	3	Veer Building Material Store
+738071602ce5429ca8ff4761951a3bf8	28.64644	77.33359	5	Diligent Global Shipping
+73cd77634b87416ea903ef79fbc67be4	28.40398	76.96022	5	Ankur Transport Company
+73d2ca7517d7426d910c0da964842c51	28.67608	77.33031	5	Bharat Golden Carriers
+73de33745ffa4ca38f22d8538f668c01	28.66408	77.35075	8	Value Added Coating Solution Pvt Ltd
+7421304bade94981b980ebb3e2fdf8f2	29.42687	76.99743	9	Satyam Movers and Packers
+7489eb2b1c654b31973b284f6133a389	28.88194	79.70471	6	Indianoil
+74a998c8c87946108e687cdb8987642a	28.70121	77.16607	5	Namastey Cargo Logistics
+74c3fe3ae46744f58ac7d43e74c9eaa8	28.40766	77.35757	5	Pingaksha Overseas
+750b0f4d812c457b814e307af7002559	28.40279	77.31075	5	Nonu Delhi Poona Roadlines
+750cbed214374d4b82149af654d83b68	28.63227	77.09758	5	Rapidex Worldwide Express: International Courier Services
+7514a63de6f141c7a4def73cf78179e9	28.54877	77.12983	5	Committed Cargo Care
+7559ddb296094730b592884e18b27e63	28.63104	77.27565	5	Kalyan Packers and Movers
+75771cc8714747f79f25b3a3cbfab972	26.88718	75.78874	11	Kartarpur Phatak
+759a83c602754cc4882d1945b8c87c89	28.64938	77.19875	5	Udaan Cargo and Logistics Pvt Ltd
+759eaced93e54342b92608ed802c18bf	28.66279	77.15538	11	Jindal Rail Infrastructure Ltd
+75b4df74571e48a08e8286c3275def25	27.56645	76.63642	5	Trackon Courier Service
+75d48f79ba4a432d8d4e932e2f09e86c	28.58843	77.06632	5	VRL Packers and Movers
+75e72870298048b7b7b2f8ab9ee3578b	25.98001	75.15660	3	Arihant Sanitary Tiles
+7602837178e84308be6548562ae740da	28.79452	77.13939	5	Radhey Transport Service
+761cda24a9ea4953aebb8c31b6dffedf	28.47108	77.04541	6	Agra
+764a884002d54db7ba410aafa7ac47f9	28.50882	77.28736	5	Container Corporation of India Limited Inland Container Depot
+76c9b4d4562f4b50aa7c8a69c4da9f91	28.50037	77.28621	5	Cargo Care
+76e897453d714fbebfcdbd634ec6199c	28.65106	75.35819	5	Poonia Transport Company
+76ef49f4ec0841fcaa047ec40915bece	27.18490	78.02137	5	Aligarh Hathras Goods Carrier
+7716866d20ac43389713324ebff905d6	28.55550	77.20655	4	Yamuna Power & Infrastructure Limited
+777c37f6dc39490b9fac50557431dfc1	28.64246	77.14340	5	ARC Group India
+77a59f9283b3474aa1e079ef53418233	28.59235	77.04519	5	V Care Freight Forwarders
+77ab4ea996cd43f2b8817b15159d8187	28.61744	77.05010	5	Aadinath Packers and Movers
+77acac1f105d41e9a1506789b9878c4e	28.70977	77.11262	5	GCI Global Corporation
+77cd47f79a1141be9da8f520d6cbf124	28.92752	79.70218	5	DTDC Courier Sitarganj
+77de884cd4d44afeaabf0911c2bd5ff5	28.63510	77.41204	6	Interam Shifting Corporation
+780abb81c6ac49cda2c6fabbdc0555a8	26.91220	75.79265	5	Tej Express
+782d9d0eec954e378baa7aeca00ea344	29.15618	75.72161	5	Safebox Packers And Movers
+78572e4b202445789e48503b1d2d1a4e	26.92930	75.79412	5	LCL Logistix Pvt. Ltd.
+786db9e57fe84e6eb45425daff6d7a54	28.58187	77.04809	6	NoBroker Packers and Movers
+786e5e83986943c7837a6046f46fedb2	28.58630	77.08558	5	Jagtarni Cargo Services
+78a42ebca1e946e5ad61ca51059a2a80	28.55117	77.13165	5	Ddu Shipping and logistics Pvt Ltd
+7941b25af18c48f7b07282a13fffd4e8	28.41775	77.05625	5	D2D Express
+795473c7520f46678ee0e3c8091b8162	28.75794	77.15840	5	Professional Couriers Swaroop Nagar
+795dab6b11364d559c4e0957dfab3fb4	28.54229	77.20288	5	Om Sai Enterprises
+7965b22a39a2450980946fb4a803fff0	28.55201	77.05836	12	Reliance Jewels
+79accde4cd4d441b93c35f0c9cad0e85	26.87130	75.80055	5	Brand at Home
+79c324c43043435da95da9459fac74db	28.73708	77.15341	5	V logistics
+79d9ec461dcc4d2da6372fba67ebb6da	26.89210	75.74335	5	Manglam Cargo
+7a06762bce6a4ee687e311062d05da93	26.60215	75.94760	3	Rawat traders chaksu
+7a6dc2825bc7497892da970381ec3b8d	28.46320	77.02237	5	Shivaji packers & movers Pvt Ltd
+7aa298271b3844ba8341aa1220d4eef2	28.52449	77.17785	5	Swift Freight Moovers
+7aa9c76358e845eebe28fc1997737ae0	29.13357	75.75283	12	Warehousing Express Logistics Private Limited
+7ac8247a3fa441d297ec885c0c75a90b	28.51077	77.07527	5	Hellmann Worldwide Logistics
+7aea8f9a75b04eda8661a73c018fa64d	28.52768	77.27599	5	CCI Logistic Limited
+7af34a7f7965467cbe4dea3fcd89059a	28.55095	77.13259	5	First flight head office
+7aff0872692644c7bd4d08aa6c2c59be	28.53868	77.45150	5	Sania Logistics
+7b488c75e2ec4051b10ad3701bb577b3	28.35631	76.93115	5	SSPT Logistics
+7b5af21660a74f3ab5922b6bb51992c1	28.54833	77.25251	5	TekiPost
+7b5e4536f31b4f0ebaeb467cf69a036d	27.96233	79.73643	3	Ajay Building Components
+7b5f8361d313466385e0e7f4ad3a701c	28.52806	77.27454	5	Singhania Logistics and Distribution Pvt Ltd
+7b6e163e94e64fffb829ab56ef013081	28.55246	77.27023	5	Jai Express cargo services
+7b76920f094143a3b16b07f7078c422b	28.73731	77.15029	5	Jaipur Golden Roadways
+7b7b0106b00045148668ec1eaf1f6807	28.64510	77.21659	5	Lalit Airways Pvt. Ltd.
+7b957709a40f40ab9d92eb5127ed5175	28.46583	77.00405	5	Karni cargo packers and movers
+7bdc9b7a48704f1c83b436b502fc4dd6	26.99616	75.79552	5	Gangour Logistics Pvt Ltd
+7bec76808ef9486bab44f3f187905a49	28.46511	77.07447	5	Ayvens India
+7bedf72eb3ed46b9bd72ddfd406f0dc5	29.92747	78.04958	5	Haridwar International Packers and Movers
+7bf3a84bc38c4493bec93e3dd61d1929	28.54770	77.12713	5	Spice Logistics
+7c0315ed4af44258a5d3cfc0e6ea9933	28.54558	77.27376	5	AIBS Logistics
+7c054ae283a5435d8c5ce10b9715a727	27.58069	76.62898	5	Thakur Logistics Solutions
+7c0a7ce79b3d4475bb720a9d5b9b0ae9	28.62862	77.38060	5	Sugam Group
+7c2797a1019d49dd8c69705bf169683c	28.38224	76.93864	5	STPM Logistics LLP
+7c2ac9c757c94fdf8074c89e23dddf90	28.47994	77.49994	5	Krishna Road Transport
+7c425def8a72465dae506f3c01e6c0c5	28.54281	77.23951	5	Indian Cargo Express
+7c9db2055087445eb01fb46b951af8da	28.69826	77.05432	5	Blue Dart Courier & Logistic Service Kirari
+7cdaed4c1f094376bd1b4dec3c19b4a7	28.63461	77.22694	5	New Delhi To Patna Junction
+7cfd051ce5c649a0b37c3593e2667952	28.40556	77.31094	5	Vivek Transport Company
+7d50f5192815401f84bab5e0954d9ebd	28.54405	77.12363	5	Power Line Air Express
+7d5a129d46554a55ab71453a531969ef	28.58721	77.23778	5	Greenway Logistics
+7dec0997a0c4414d81b65a3daf1a8b3f	27.39445	79.58032	5	Maa Mangla Services
+7df97706b96143328b31011741f12557	28.47553	77.03873	9	Anand Ratana Corporation
+7e06fd6cde3f4f8db3b59949341b3b75	28.66091	77.43520	5	Flying Golder Carriers
+7e3286ccb9bc4ae0b2c7b908cf810aa8	28.74146	77.14661	5	Golden Packers & Movers Pvt. Ltd.
+7e5f67b7c62f4539871f3bc4ad99a733	27.88190	75.76443	3	Om shiv traders
+7e8122c73e4146de962e05ee8fc07fe5	28.61798	77.38456	5	Synergy Industriez
+7e8f7efa867f4db9bfc2f6388a646351	26.84750	75.81999	6	Kalindi Custom Broker
+7ec4eb0db64445e283d49648a39769fc	28.53398	77.25787	6	Dr. Rakesh Kumar- Dermatologist & Venereologist in Delhi
+7edccbcc47e44f5182f79dad94cf03ac	28.45827	77.07175	5	ShipKia
+7efcda31b328454eaed08aee56c98660	28.55089	77.13138	5	Charlie Freight Systems
+7f1a96f7c6c4417eb6b4f03cc41f18e9	28.62317	77.40748	5	Matri Chhaya Bhawan
+7f3e1ffe967c4f2d85ab02aa0d7a7524	28.78986	79.03116	5	Shamsi Freight Carriers
+7f46197071af48c8875add0466d53ecc	28.54943	77.12809	5	SKart Global Express
+7f493996e6cd4b4eb75b6c73a2dedbba	28.53705	77.12163	5	Air Cargo Packers and Movers
+7ff2f77a65a74f428cc954977093353f	28.56236	77.16294	6	GATI Packers And Movers
+7ff557fd571c4e49a6e93d8a29287565	28.42998	77.09129	6	GATI Packers And Movers
+8003375589ad4fb3a698669a6e343cd2	28.54522	77.12510	5	Baral Logistics Pvt. Ltd.
+80174bf4d6c84ef0be43cf00ca352d80	28.49396	77.18376	5	Amarsons Packers Movers
+802b4350c8f648ae819f9c71dc0b66f3	28.69047	76.93541	5	E riksha stand
+803ee01a180c4fbfb2e920751b0c8a5c	28.48748	77.06511	5	Precise logistic solution
+80423256e810440a85a3a1887f2e362c	26.90598	75.75166	5	SHREE RAM CARGO Movers
+8048685792e1496aba38fbb425f6b95b	28.59187	77.05985	5	First Mail Courier and Cargo Service
+8068b226df1342bc99b7719b1c22a92d	28.57581	77.26164	5	Parcel uncle
+809aeb4afb2f42c5960786470266a285	29.10026	75.96385	5	Delhi Rajasthan Transport Company
+80e932f36ad74fc0b60fcb194c44d03e	28.63531	77.22494	5	New Shakti Highways Carrier
+80f601521e724c3f96ecd1ba060e04d8	28.70827	76.93587	9	Jeet Bike & Car Movers
+810d53736fd0420f9fae4648c7363994	26.97363	75.77590	5	MRL Transport Pvt. Ltd.
+814589f798cf465f903a5265ae2b59cb	28.69451	77.05319	5	Trackon Courier - Prem Nagar 2 Kirari
+818f5217cca64fba91b5b94b1b55fccd	28.46244	77.07737	5	Packers and Movers
+820aa687a6bb43549385b5c706ff9015	28.66257	77.43049	5	Sri Mukteshwar Parcel Service
+824e6fadd3cb4f9189b4614d08907dbd	28.48121	77.08501	5	ColliCare Logistics
+824e89c12d6a4c3e942b3f3e8864ccbf	28.64686	77.11707	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Deep Vein Thrombosis
+8269d6ed2f214cbf8adfc68caa672879	28.43418	77.00859	5	RoadExpress Freight
+8296dc50c8e7484a8edcbf4cde8cccbc	28.44965	77.06892	9	GATI Packers And Movers
+82b541dadcdd4fa2a110c9c2b6849149	28.58491	77.32101	5	Madhur Courier Services
+82f14813614c41fb8ada916e2099f2e4	28.79059	76.12593	6	JK Cement - DEVI SAHAI SUBHASH CHANDER
+830d7c36f6ab42119c51d14654f6655e	26.99729	75.78548	5	CTS Express Logistic Pvt Ltd
+831649f255334c80ad136b67cf92bc4e	28.56181	77.09604	5	Air Cargo Packers and Movers
+838888d73595410b848d90f94b403963	27.16017	78.40185	5	Radheshyam Transport Company
+83beb6acfb6348088795fc907e069b6f	28.53297	77.26240	5	Blue Bird International
+83cb0cd1361b4c75a3b384662eac5455	28.55103	77.17253	5	Planet Packers and movers
+83e509e3dbb34a04a1d97f0eb9b2cd15	29.92150	78.05593	5	Haridwar International Packers Movers
+83ebcf78c24b4b6b8232bd314f1e6379	26.83393	75.74511	6	SRB Group Packers & Movers
+83ec51399f394699b9cb8c6e9650c1f0	28.50849	77.31503	5	Tarang Shipping Services
+840a7df95dfb408382c0dd8622c1e058	28.64237	77.20947	5	Falcon Cargo Movers
+840a962c3bd24ec98cdc16250f4df84e	28.54956	77.21579	5	Quick Silver Freight Systems
+842859c565bc45d0abf0b3c97921b672	28.57388	77.03127	5	Partex aeromarin logistics Pvt Ltd
+84310ca6eb2d41c086a45e7150180180	28.48622	77.01794	5	V S Bhagwati Shipping Private Limited
+8472cd76e5db42dba0913bb556913bf7	28.61873	77.07657	5	Hercules Aviation
+84761083a5bf4eaeb50cd59376e1b3e5	28.65999	77.22871	5	Allied pack & Move Private Limited
+847d6394af524b31bcdae3e21cb8ddf1	26.93495	75.78981	5	Rajasthan Intercity Courier
+849166793ec54a77864941a40303fe6f	28.54050	77.45039	5	Elite Courier Pvt. Ltd.
+84d1279adb544a2c99f396c823070e03	28.98513	76.51586	6	Srs Packers And Movers
+84e73f548ffe4060a774827f8e463401	28.69241	77.15097	5	Mehta Transport Corporation
+84fc8d29fa4d41fa922e5cef23dea6e5	28.67359	77.10739	6	India Packers and Movers
+851263b8833343a8bb66c03d7aa23a89	28.50938	77.28729	5	JBB Logistic India
+854eafbecef64fcd8d87eaf58095837a	28.64923	77.16604	5	Cargaison Freight Solutions Pvt Ltd - Delhi Gurugram
+857c12d390374bd28500702827461a67	28.53538	77.28043	5	BWI Logistics Pvt. Ltd.
+859ba5ceb3cf48148d06f7e29ff9b02d	28.49267	77.10765	5	Xtracare Logistics
+859f620ec6004aadb2406afa6aa9d1d8	29.12333	77.70785	11	Daurala Railway Station
+85a9483d1bbf4cb6ac6a6f21a87fc482	28.54177	77.12913	5	Taurus carriers
+85d2fcaf63e545308aebcb7755a536ac	28.63201	77.12800	5	Goods Deal Packers and Movers
+85d5aeaa851b4540a171ed9cd08d9367	28.58652	77.32761	5	DTDC courier
+85e58c8ef3a3453285f3eb58498b2147	28.53879	77.22750	5	Zaoranao TradeMart
+85e9d4d352714b0f943429edd6c41e5e	26.91626	75.84451	5	New Khandelwal Transport Company
+86158105fa1a4d648fe4a76c02d29f49	28.64191	77.18541	5	Fast clearing and Forwarding Agency
+861b139442814a2caab626ccd16109da	28.56267	77.19771	5	International Cargo Movers
+861f23de38d24417ac452750b5755da7	26.90461	75.77398	5	R. B. International Exports and Traders
+862be597b7674e0b87fe3ea587022055	28.51783	77.19841	5	Intelligence Cargo & Logistic Solutions
+862eec9475854892bc358503a51c644e	28.47927	77.07924	6	Crane Worldwide Logistics
+86856b6c39f24e3e829167ddec44214f	28.69559	77.33030	6	JK Truck Wheels, Bharti Bulk Carrier
+868e639bfd9243a0aa7bc8a93e89f17a	28.59361	77.07820	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+868f0a5a395f4ab6a243ded188453e53	29.50537	75.92735	5	NM Brothers Logistics
+86bc99fafa494c8e9e0285da129291c9	28.69523	76.92379	5	Go move logistics
+86c353f0375e460294a161037fb81ad3	29.03062	77.68057	5	DTDC Courier
+86c55cf074944d8aa90e243bbe6d08b9	28.41493	77.04196	5	CABT
+86c5a10811124fe5b066ff2cd9ee20d2	28.60374	77.07020	11	Jai Maa Kali Cargo Service Delhi
+87074344afbe4dde956df3f8e1c4f8e3	28.54258	77.25990	6	Swift Cargo Private Limited
+870a07a28f594ee5b5004e6c1c65e11c	26.93363	75.79391	5	Prem Kaushal Transport Carriers
+87129eea15ac4ab3981e324226ecb6bb	28.56624	77.18708	5	The BonnEx Group
+875ff28aac59495792991f79b39d21fd	28.71019	77.17382	5	Brahmaputra Cargo Carrier Pvt Ltd
+87b9c397d8534726af5a7e23bb275807	28.62772	77.37042	5	Expedite Impex Private Limited
+888134b555394c0dbaa732bb784fdaac	28.74462	77.14524	8	The Number One Powder Coaters
+88ddeacb1f854c6d83783b4a217f6372	28.63521	77.13145	5	Y & H Cargo
+88f7f6076938496fac1368ca01d751d7	28.65155	77.30488	5	Bombay Banaras Transportation Company Private Limited
+8934bf7de9b54cbebdda54a9823073b0	28.54798	77.03079	12	Self Storage India Warehouse
+894478669f5549e081fc9345306b577c	28.54846	77.25328	5	Inter Continental Logistics
+89477480cdb44f1dad883c9e96aa8449	28.50190	77.06711	5	Guide Logistics Private Limited
+89665e391838440488f94513019f4f09	28.54681	77.19699	5	DTDC
+89b40cd3de2d4e35abb27f800fe4c2bc	28.57659	77.18395	5	Gordon Woodroffe Logistics Ltd.
+89c70a553f8a4334bf03208a55fc87e5	26.89127	75.77278	5	Sure Cargo Logistics
+89d3e85b82bc4239ab42cecee33aa644	26.90179	75.72829	5	The Prime Packers and Movers
+8a740269681744889fbcfe34669381aa	28.54845	77.21154	5	WCL Couriers
+8a75c6b2e0a941e08be19fd3c3a1ae46	28.53262	77.27171	5	Spm Cargo Pvt Ltd.
+8a82f915d76a4c3eb78be0470c4e6d4d	26.90880	75.84541	5	Kureshi Transport Co.
+8a9234a9303e47038e6b0546c2b667bf	28.62579	77.03625	5	Vaibhav Enterprises
+8a94abb3d2f34eaa97c83cc8340f3427	28.50017	77.28623	5	Nidhi Shipping Services
+8abed59b9e5646c0a8c2d2ded1972a75	28.54816	77.13317	5	Asia Shipping International Transport
+8ad7256fb3ad4155bfbc750990304575	26.25283	78.14023	5	New Achleshwar Freight Courier
+8aec24ba15864da4b5ba6bd4ab4a4618	28.65113	77.22239	5	Maruti Express Packers and Movers
+8b13da5f4fef450098c473d20fac8826	28.56777	77.18884	5	Sap International
+8b2d39f94ea747de90af212be77e6e36	26.81289	75.77545	5	Ishu Roadlines
+8b4f688444cd4e12b9d99b17fd6beb89	28.04557	76.09451	3	Shree Shyam Building Material Suppliers
+8b5b2c0b6bfc4e998133c7e29a808f8f	28.54280	77.27675	5	TQS Logistics Services Pvt. Ltd.
+8b71f5b16e6f4802a161e2a525d15341	28.60790	77.42236	6	Indane - Haibatpur Pradhan Gramin VIT
+8b84a3c659624798b7fba65c3fef05bc	28.63141	77.22677	5	Movers International
+8bbc90f2ac9341d58a54ffe8110e7afe	28.53485	77.12328	5	Vistara logistics & Packers
+8be7d6f5260445c2a794d91d41853556	28.31396	77.30014	5	Vijay Bharat Cargo Movers P. Ltd.
+8be90a6b970b4588a4241a5207bd81b9	28.64945	77.19869	5	Flight Despatch Courier and Cargo India Pvt Ltd
+8bed99ca290046d79d60b1f5deb85fe6	28.69062	77.32760	5	Jmd Cargo Packers
+8bf67a770c4644cbbccb15408d55d474	28.46964	77.30580	8	Haryana Coating Pvt. Ltd.
+8c238893232d4c5fb777c60201f8ea88	26.22878	78.18288	9	Agarwal Packers and Movers
+8c42bb1037c54ae6882c9eea8a8c4ffb	28.67488	77.30172	5	Jai Bhavani Roadways
+8c4d92f5bda241a796aff06a7d6a7f54	28.61259	77.33580	6	PRD Logistics - Best logistics service provider in Delhi, India
+8c76df75fc2447478650f99712256ed3	28.40327	76.99736	5	JKM Logistics
+8c7f19d17fd647228bc8b715d55dd51a	28.28954	76.61460	6	Indane - Bilaspur
+8ca53f19f8b442549fed4130c904d38a	28.49980	77.31168	5	Yadav transport
+8cf9247751104415a1556726f2267b87	28.68062	77.18614	5	Bikaner Assam Roadlines
+8d36de5f06c3444d8ba4786ad4c91f14	28.91886	77.10362	5	Dada Jodha Transport Services
+8d522daea28c4420a93fed4742cfadaa	28.54262	77.04455	5	SHS Packers and movers
+8d57fd6ae9034e68b5da711d9c3b9f57	28.59918	77.33381	6	Express Cargo Movers
+8d5884bc218446b5a99838e8265291a0	27.39153	77.26489	6	Indane - Sinsini Gramin Vitrak
+8d627a9e53e346fa86ebc0991753da2a	28.74925	77.14225	5	Uniyal Transport Corporation
+8d7b841e15bb4c69a418fa30fa6860cc	26.89164	75.79111	5	Krishna Packers And Movers Private Limited
+8de0f3cc65f4405a96652d7dd54d9c16	28.57874	77.25842	5	Caprio Global
+8e128298791f4362b91dd89046029fd0	28.65388	77.18874	5	Online Logistics
+8e37ff8c9742470fabf17be097ff7021	28.62902	77.12338	5	Globe Overseas Inc
+8e46947375974218868585b18f5c8e48	28.62653	77.13317	5	Shakti Freight Carriers
+8e6c698d9b644190a0dafe49ebd477c0	28.85340	78.77121	5	Touchglobal Cargo Forwarders
+8e8490a03ac047a885535062101801c7	25.45069	78.55494	5	Shree Tirupati Courier Service
+8ea5f320b5e44153876a216c1b92a737	26.00201	79.46809	3	कालिंद्री ट्रेडर्स ,ओरई
+8eb4adbc394a48d480bae0a18b4177b7	28.37087	75.58455	5	Carefullogisicoackersandmoverspilani
+8eba833a4f3b47a98539d387f7dc7d87	28.69073	77.15038	5	DT International
+8ec2689557034d468604fb312c7e53f8	28.65482	77.23505	5	B.R.L Logistics
+8ef7d381357f451db6ed91a0e1e91c6b	28.45146	77.07203	5	Allcargo Logistics Ltd
+8f0782574cef4316a06bdab12c04ab0b	28.60699	77.38009	5	Spedition India
+8f2d497ab1c34d2a9f27544efa60697c	28.50708	77.08807	5	Shiprocket
+8f49d75f6db248d3a5becf7fb3e6e36f	28.64968	77.18791	5	Seargo
+8ff9552e9745455e962c07d809bacfc1	26.93588	75.81886	5	Trackon Courier Pvt. Ltd.
+90030c84a44e4370b20a61e5bff427ee	28.70795	77.28899	8	OM COAT
+90241fb625f44c3d9c477d20e5a08991	28.69067	77.28039	5	Elixir Overseas
+90267f189f374798b03d7b7ec42e5814	28.44893	77.02264	5	First Flight Couriers
+902eb6cd83624f189d54bcd6df2bb0ee	28.52429	77.29120	5	All-Ways Logistics India Private Limited
+909772bb12d140b78188f4ca83af579e	26.82256	75.54869	6	Tata Motors Cars Showroom - Roshan Motors, Ajmer Road
+90ca0760620d44efb650af21c819ebcb	28.67958	77.34218	5	CRL Packers and Movers
+91070eb064834868b0bf8c3fac9de52e	28.66465	77.39182	5	Unicon Packers & Movers
+912298e842bc4c1eac347b357de46c62	28.73955	77.14814	5	Nice Freight Carriers
+91311d2aad4e47c2a8677b88fa89a1d2	28.46728	77.04641	6	Aggarwal Packer & Mover
+9145c96610954fa6b6f391359f48f707	27.49249	77.67721	5	Goyal Globex
+916e54f10063462090883d33449b66f1	28.54509	77.12555	5	Urban City Logistics Pvt.Ltd.
+9173409fae704618a4d6200176be6ea1	27.85277	75.28549	3	S. K. Market
+919c6e882bd74e10a25412d9a54fe119	26.94615	75.83931	5	shreeshyamlogistic.in
+91c6539837a24972acf358325c6806d1	28.48609	77.01992	5	Agarwal Packers India
+91d2783eed294020a92278886bf28669	28.65623	77.22321	5	New Delhi Kotdwar Carrying Corporation
+91fb1ddb03d7486a8be960c09aeec36f	28.36112	77.06286	5	D2D Courier and Cargo Services
+92b1e31149fd4638b09c522d7485b6e7	28.61432	77.20873	5	Inter state transport & Logistic Co.
+92d58cd3a0f34ca1961aaaaaa8f6ea82	28.67528	77.31013	5	Blue Dart Express Limited
+92e8edfa44f0473696c645f3ed5f95d3	28.47673	77.06881	5	Punik Worldwide Logistics - Courier Services Pan India & International
+92f2ee13e43c4ab8bb463746700aafab	28.65574	77.28976	5	Asap Global Logistics
+93294bc717a24334bbd08d3aa05b2dbc	28.63087	77.27809	5	Shatabdi Air Express
+934542cc28ab4b13b4a45b410be6c05e	25.12870	75.85251	5	Ekart Logistics
+937f0bfd7c4e485ba9717f86b96a8055	28.56749	77.18809	5	Amit Cargo Agency
+939a7873e0fc43a399cc1c9db7178fc3	28.64858	77.23320	5	Sheoran Cargo Packers And Movers
+93c98a18aa3e4d5db81d4e8f16b32e75	28.53603	77.12248	5	Paradise Logistics
+93e22d640d174c5789b3b9c81db76d98	28.64958	77.14094	5	Imports from China Inc.
+93f4773e1a07432383b0b249f0ccd87c	28.59198	77.33247	5	Sahara Air Courier
+943395f31bd040e78dcd2e2eea9b90c9	27.73784	75.77958	3	Subhash Building Materials
+945d4f1ee95a4ef882904f9f54341c04	28.69171	77.14929	5	Transpeed Cargo Pvt Ltd
+946220f312f449f09f8ad4e9141a49d8	28.69060	77.43629	8	MMPowderCoating
+9467759ec1c145d797b6340b7ef7b2bb	26.20593	79.16634	3	Tomar Traders
+9483f9db984940a580490bd848e595da	28.50803	77.05965	5	Getway Cargo Carriers Pvt ltd
+94caa04f9750400ca7aa9cedd6b5e156	28.67520	77.06094	5	Bhartiya Transport Corporation of India
+94da155b481543bab4c1bb04408234f3	27.17325	78.36683	5	Agra Ahmedabad Road Lines
+951318c89b334e30a82b49f9b37880be	28.61655	77.18980	5	All-ways Logistics India Private Limited
+952b4c6490664c70ab5f55f801246b85	28.50544	77.04925	6	Crown Packers and Movers
+952eebc9e96d4ec1951f5b1b1051a00e	28.37915	77.33812	5	B and R Transport Corporation
+956d44ea14ef426aa2ac0cfa7bd2f8cc	26.89812	75.79518	5	Sequel Logistics Private Limited Jaipur
+9578edf200ba4076a1297af30011c898	28.93314	77.04391	9	D.Mariya Packers And Movers Sonipat
+958883bff010477db01481cbd5adf986	28.60157	77.03198	5	Advika Container Line LLP
+95c7cae7f33448429512fd002e226483	28.95919	79.41975	6	Indianoil
+960454f4742040628c1caeeea8538aa5	28.52061	77.16666	6	ONS Worldwide Logistics
+960ad2e417774c498f337f76160dd7db	28.34403	76.76222	5	شركة فلامنجو للتجارة الدولية
+960e0cc7fcda4db8aba54681f7a97115	28.52971	77.25410	6	Sachdeva Electronics
+9611811a419c40d385abd1b0b079e38e	29.03960	79.25041	6	Bajaj Finance Branch
+9642b27572d448098d51e5deb5269f48	26.96027	75.79157	5	courier_service_in_jaipur
+966458c218f9478197bbeeddbe542740	27.32355	75.90035	6	Angel One Limited - Rakesh Kumar Yadav
+96b15dc7c77a4c779530e1b96884e5fc	28.36161	77.31584	5	Chetak Logistics Ltd.
+96ba93ff4c19419c84843b85b31dd3d0	28.56611	77.18614	5	RoyalRahi Global Logistics Pvt Ltd
+96db5d13c5fb4504bf8ff709c31d0040	29.51396	75.45309	5	Shri Ram International Courier Services
+970315d19a9741aeaa7d8e298de30c6e	28.67650	77.31858	5	Superme Freight Carriers
+9769cd4aef984a308c8b084fcac05c30	28.71894	77.10913	5	Golden Wings freight Solution
+9782ef7be4f14ef3b01ff3db8a911e21	28.68856	77.17469	5	International Courier Services
+97be382b886644929e8268d5f0b251ae	28.54630	77.12391	5	Saga Freight Express Pvt. Ltd.
+97e643fbb8684822a1ebaa7fd84ed79c	28.47356	77.05898	5	ABT Packers and Movers
+97ea178eed764beaaa70e9d7eddd42e1	28.64417	77.45225	5	Ssp Logistics
+97f24bce1a00486a92364172b1018a75	28.59937	77.34722	5	UrbanClub Logistics India Pvt Ltd
+97fae2da53974c21aad3197c9bda9f54	27.16501	75.35629	5	DM Flex
+982ec6bf09884e39a649a737ff087ec7	28.53177	77.08340	5	Monu Tempo Service
+987946a8b80a4e74a0d630f157f07476	28.53021	77.27227	5	Jai Express cargo services
+9899e62353c648dea8ce629c5e36f261	25.66737	78.45945	3	MK Agencies
+98c3689b7ce94e6caa8c22216163cfc2	28.58921	77.30478	8	Procoat technology
+98c9541d252845c897d24f4768028181	28.66648	77.21249	5	Delhi Indore Transport Carrier
+98eaf4e7b8004c138cc788b54c4a57ef	28.48083	77.04725	5	Perfect Cargo And Logistics
+991ded12fb3048e2ae6313595de80c25	28.55701	77.17037	5	KGB Express Services
+99344b6b67064277b27a4e1159caa13a	29.36627	77.34962	3	साईं सीमेंट एजेंसी
+9937dead620748bdb4b1bcb624cfe3c1	28.98563	79.40560	5	Shree Shyam Packers & Cargo
+995da5ff86c542a28aab86886e608fa1	29.53593	75.03299	5	Akash Taur Travels & Cargo
+99a5d659f35b45f1a8133ea951faa8b3	28.63745	77.11311	5	Xpressbees logastics
+99eaa1752d67466d82f4aa6a0be905e7	28.53592	77.27049	6	Trinity Worldwide Packers & Movers
+99f1f1efa0384bdaa31b9d2e72760c70	27.39256	75.96842	5	Shri Balaji Logistics
+9a127fcb91464f379646e129029debf1	27.94272	77.84126	5	Packers and Movers in Khair
+9a1d2a553a4144848b5d1c464c964857	28.60797	77.03169	5	Cargodeals Services Pvt Ltd
+9a4bb39d53254af8a52977b6db0bd931	28.54181	77.12307	5	Jumbo Logistics Group
+9a5266d24f8f449987b04b4977948704	28.64349	77.17770	5	ADL World Wide Inc
+9a63232444b345e7ad11eb5544e7659f	28.35796	77.29966	5	Madhur Courier Services
+9a6e7f31f0d34628970627a36ee8653a	28.83125	77.09408	5	VRL Logistics Limited - Narela
+9a71774dd6d94e51881bece4724a4274	28.71014	77.13506	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Gastric Bypass
+9a9ec32fb48241519489d06d9c6dac59	28.64569	77.20089	5	KVM Air Cargo
+9acb29a9df6342219131c92389a89c44	28.64514	77.33283	5	CJ Darcl Logistics Ltd.
+9aded6cd69044de789b5611b3fa2b980	28.54122	77.12685	5	Apex worldwide express
+9b16730cf2f447bfb603ed5663549354	28.63267	77.13876	5	SN forwarders
+9b184bc379ca405f8abf4d809ecff314	28.53739	77.20107	5	3SH International
+9b4095a10cc44ca196d1814aec6f059b	28.69905	77.42463	8	AWSFS
+9ba1d7156ef84ef9b2b5d879048145ea	29.86113	77.33532	3	Agarwal Timber & Iron - Ambuja Cement
+9bb85d0facf44587a4c6adddccc1e514	26.91690	75.79425	5	West Express Logistics
+9bbbd33deb174267a2387651d50370dd	28.64424	77.22480	5	Delhi Rudarpur Sitarganj Goods Carrier
+9bbd38ead8f44deb8aa27ae119eed6a5	28.32660	77.35624	8	Sharp Coating
+9bc89f3964044a0684acce9526e1fc7d	28.63211	77.22590	5	Delhi Metro Rail Corporation LTD Head Quarter
+9bf77b8de68a4c518658716bd6ab9c9e	27.50364	77.67127	11	Shri Krishna Janam Asthan Railway Station
+9c2da070a2a544d1942a749d8ae3fe5b	28.63807	77.88361	6	Indane - Rajbala Sewa
+9c51332c56c148e2bf56adc59cce1bff	28.44767	77.06852	12	Cashify Warehouse
+9cbf732c66f4469b8d2e0786707eb711	26.89071	75.73891	5	ABC Cargo
+9cdc26ea21084a099b935bbde62f6e61	28.64839	77.30321	5	BUD Logistics
+9d43baaac2d84243b829e68c96e8d003	26.23553	78.14799	5	Dexters Logistics Pvt. Ltd Gwalior
+9d5e79d4d8e14e148e822fb9fcec5224	26.91062	75.84318	5	Ghai Logistics Company
+9d6336d18dde4bb9956118200d862b80	28.50526	77.24809	5	Mondal International Export Traders
+9d966215a0aa44b789c223783826dc3b	28.79760	77.04742	6	Amit Transport Services
+9d9d11c80dcd431eb357977630fee7b6	28.51560	77.49556	5	Cma Cgm Logistics Park Dadri Pvt. Ltd.
+9df175e2f39340798b0ce707b4a0fd5a	25.57636	75.50188	3	Shubham enterprises
+9e10fc00a54042079f16d80d79671b21	29.69104	76.96027	5	DTDC Express-Ram Nagar, Karnal
+9e4f5c1daffc4839a54f3d8c328050bc	28.70960	77.16993	6	Dr Devendra K Agrawal Cardiologist
+9eb4fdfedb9c45239463ce5977ca122a	28.51287	77.20261	5	Ghura Industries Hindustan Private Limited
+9ee4b0a528ef4e2bb2972c9af7ebb624	28.33023	77.32454	5	MV Translogistics
+9ef31fd5b2b74f739b04537ef5064946	28.57447	77.15056	5	Jupiter Travels - Transporter and Fleet Owner
+9f6829f51a5d48f480c23bfb7c6d0ded	26.23294	78.14558	5	Savita Freight Carrier
+9f9ffcdc89e545b5a908f70f1e71f8e2	28.30427	77.30026	5	Datar Trailer Services Private Limited.
+a032d522814d4bcdb8e29b771cf91aa2	28.56003	77.24146	5	Hello Transporters Pvt. Ltd.
+a0531f67e5f045808ff9758c0a063176	28.66508	77.21325	5	Shrinath Cargo Pvt Ltd
+a0a3a5d6f27f46a2b5d008a773581a23	26.87863	78.90285	5	Shri Hari logistics kursena Etawah206245
+a0c958eee04e4b4c86375d9d1bc56111	28.61393	77.20901	5	Paradise Express Office and Local Domestic Household Shifting
+a0d4105eccdd4c459ccd093d3e525973	26.86750	75.81932	5	Bytto - Book Your Truck tempo Online
+a0d46e20c51c4b01ab67a6f6ed5a536c	28.53992	77.28206	5	Adorish India Private Limited
+a106ef136ee34dc4ad2501b86780e7c5	29.86449	77.87805	5	Regal Nauticals
+a12efdb0dae74a29a6aa7ca0ba649491	25.15849	75.85201	6	FuelBuddy - AMBEY INDIAN OIL FILLING STATION
+a156f65c3c674d819a80ed3087ebd58b	28.53252	77.27154	12	Rcpl Logistics Private Limited
+a1616bd3b48340de94a4d7fa58b84c40	28.54147	77.20375	5	Royal Connexions
+a16c7d4653ce48be882df154d3346aa7	28.57462	77.07114	5	Sirius Cargo Solutions LLP
+a17aea2c8ccd4cbd9262bf4d6de768e1	28.49366	77.49748	5	Tradeonport
+a1cd0371d65f44de978fccf717043c4c	28.76265	77.18175	5	Shypkart
+a1eeb9c130df406fb595eeb1ae3e973f	28.54869	77.25061	5	AMI India Logistic
+a235ad0282e0434b83b15681b9921335	29.96650	76.83024	5	Guru Nanak Enterpriess
+a23617bf49684eeaa58eb59dd5c7dd38	26.91476	75.81353	5	Parnami Group-Logistics
+a2511bf887454d7aa95dedda4ee0aee5	28.68309	77.02164	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Corn Removal
+a267678468ab46c0a76a3b1d4a0f2d11	28.54111	77.11783	5	Air Cargo Packers & Logistics
+a2850233bcf44dd99abeac2302873c3d	28.63842	77.29477	5	Container Guru India
+a28c664dec3745978c2c6155e0aa2a61	28.58316	77.05128	6	Dr. Naveen | Best Bariatric surgeon , Delhi | Max Hospital
+a2a31ddf4b604ec68142bf07a89fc184	28.46207	77.05137	5	Saharan cargo relocation
+a2a38a80b1184a58b54900ddf2366863	28.71060	77.17911	5	Courierseva
+a2a39a845b9b491d9692f3405754a2c1	28.60741	77.43616	5	Magpieshipping.com
+a2bbd803c55b4af19fd9d13f7a913548	26.78096	79.02141	5	SPICE MONEY and Amazon Easy Store Etawah
+a2d162190ad04a378f804ac1c922b4b2	28.18922	76.72414	6	Freight Cargo Movers
+a2dd84d9673241d4a5c810a04b9f3180	28.78692	77.38770	5	Well-Trans Logistics India Pvt. Ltd.
+a2f1d69d8f44492893f77b4103cc4d7c	28.62941	77.09644	5	Ameo India Logistics Pvt. Ltd.
+a2f9b25874144d61bee929ab66414fdd	28.64605	77.21498	5	Bluesky courier & cargo
+a2fa70ffc3cc4df093313d8303c0541d	28.51936	77.27990	5	Satkar Logistics Pvt. Ltd
+a324f9335e7640e1838e36a97bf791bd	28.45942	77.02648	5	Shri Sai Freight Carrier
+a3352403467c4b5a89f563ec8d22e5a8	27.01041	75.78996	12	AWL India Private Limited
+a34e42b9bc1d48adaf75efe5519639b7	28.59034	77.05865	5	Sharma Enterprises
+a373685b4495450a81465dd89d5c2632	28.58076	77.33590	6	Nobroker
+a38ae8181e1740f2967dcdfb788e12ac	26.97728	75.78009	5	Pooja Road Carrier
+a39e68c4aab5439e8474afca19966e5a	26.66222	79.77741	3	Prism Cement - Agnihotri Building Material
+a3e7a7590cc94d9db82f41df2db3c62a	28.59490	77.31383	5	Packers Movers Noida 91-9990847170
+a419355bb0a74ba1acc8f9e544688404	28.43359	76.92444	5	Sainik Roadlines
+a4602f73140f4c209bdc29e8de440a54	28.62906	77.22567	5	Air Flight Courier & Cargo
+a4739e84f44d4e1d99ab140327c8b7b1	28.55963	77.26725	5	Paapos
+a47a781abed74ea1af4f70523d85a748	26.91168	75.84246	5	Kataria Carriers
+a4e5072f8d984f32984d4c39d6862f13	28.46715	77.31039	12	Vincular Testing Labs India Private Limited
+a50e5d20429241d8b87d3b54fefec31e	28.48247	77.08605	5	Reliable International
+a5439c12e4e14b4ba62c230d4cc0efcb	28.53444	77.06228	5	Carewell International Packers And Movers
+a576203435404a948cb43d2c3601acc7	27.79020	77.43864	6	Kuldeep Auto Enterprises - Hero MotoCorp
+a58ddc05fc69428c82ad3f753c5d4871	28.70199	77.16582	5	NBRL Express Services Pvt Ltd
+a5f9c597dc814d589b1fa85b1d824f68	29.02509	78.56754	3	M/S Umar Traders
+a61951df2ba34e95a36f2796cdc76d67	28.02358	76.83624	5	New ARL Transport company Kota
+a61b6d2e29f2499fa245b7bf1d94fca0	26.91193	75.79946	5	ACS International
+a62157c1e59c40a89693d91dc4ba32b0	28.53053	77.08790	5	Panya Global Relocation Pvt. Ltd.
+a62383df2e2b4c75898d48d585461396	28.53193	77.05945	12	TransWorld International
+a6338044e48a48c2b4556384e371b25c	28.53485	77.26145	5	AnP Relocation Services Pvt Ltd
+a660c047aee248dfa255029532eaf7fc	28.47568	77.04566	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+a66da919427c4c539e08b620c195e739	28.66946	77.05719	6	Himanshu
+a67973c23dbb4d17b3d8387c7f816159	27.54434	79.33952	3	Ganga Ram Jatavji Traders
+a6bf6cf024da4d368a88aa13b393d25e	28.03595	76.50279	6	Indianoil
+a6d7d658a1f3403585c128ca2bd8c2ba	28.53734	77.26727	5	New Ok Transport Agency
+a74c1b45379f497995fdcfd426eb82de	28.55194	77.26876	5	Neetco Freight Carriers Private Limited
+a7510ca4b7ce421699d1e7b204ca6fcb	28.65427	77.34563	8	Rapid Coat Powder Coatings
+a759f7ef452946c68468bbdf11f9cb8b	28.62920	77.08069	5	UBIS INDIA
+a77f76118f2f4445800dfdb558d7ddfe	28.39236	77.31092	5	VHS Worldwide Services
+a78ef98c39bd43fa8ed139e6e0876403	28.56679	77.05561	5	BlueBean Logistics
+a7ae1de71dc6498b93fb0d7d36414c75	28.50726	77.02181	5	OM Logistic Packers and Movers
+a7e8f436696b4bf3a65495c8225f80ca	28.53815	77.11735	6	Naveen Associates - Best Courier Services in Delhi NCR
+a80e350e616f4f46b1a6bc269d772c47	29.66846	76.99045	5	Ajit Goods Carriers
+a816310e9769444cb1159df5919fcb14	26.88197	75.71625	5	Udaan India Packers and Movers
+a851e2550f38405298a77a5dc3586dbe	28.58832	77.08083	5	Rising Sun Logistics Pvt. Ltd.
+a87f5e51c7a443ad80d27a04a1defb0d	28.66049	77.35238	8	Arihant Powder Coating
+a8975a323a204b9abeef8cc4d2efc1de	28.63275	77.43164	8	Rapid Polymers Adhesion Powders
+a8e077b69c9b46b29aac44b25922e2ac	28.67818	77.09224	6	Gulf Retail Shop - Prince Roadlines
+a8f2a0090f014fe5a9a2f3949b48137c	28.39460	77.03599	5	Shriram Logistics
+a90660b538784ea39b2e4247c5a523c6	28.57693	77.34399	5	Shri Bala Ji Packers & Movers
+a934d48e6da340468383a3649ef7932f	28.44659	77.03993	6	Transport Corporation Of India Limited
+a9617f85ff0649f587b35c2a6d8ff682	28.54950	77.12814	5	E Com Shipping Solutions
+a99165dfd70c48e4b9c1454c8a0a1bba	29.98887	77.55270	9	Mahalakshmi Packers And Movers
+a9c35596f28041df8bf76f52c753938f	28.62989	77.22429	5	Go Track Express Private Limited
+a9d550726ecb4498b20cf36994cfa898	28.53192	77.05237	5	Ansh logistics packers
+aa052ddbb7c64aefa6ec209b6d22482e	26.20890	78.14302	5	M K D Cargoways
+aa1627c1496040c8a92799e6fbb55a9c	28.60767	77.35953	6	Leeway Softech Private Limited
+aa168fe1efd545a2846b9a676f08e660	28.98907	77.72135	5	Blue Dart Express Ltd.
+aa2ebebb5e0f41158164b5dd10da9b03	27.80240	78.64172	5	Baba Transport Company and Shree Kamal India Roadways
+aa74903995b8429ba6fce27e27062bcb	28.64686	77.11707	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+aa8aeeb65dba4297909e00e9ba9d7840	28.70683	77.28447	8	V.k.traders
+aad1840395d74720be434bc5eca84060	28.46096	77.02891	5	Shipmozo
+aad32121228c455aa46e183d3c395c9e	28.51511	77.07590	5	Jagdamba Transport Service
+aae2c57b6eec487ca60851c2f6e14b78	29.89118	75.62016	11	Datewas Railway Station
+ab253454ab6f42a9a6dcab41971a6218	27.19368	77.96563	5	Hariom packers india
+ab90619208da49219022bd11d6d3f192	28.54252	77.25730	5	Ventrans Logistics
+ab9bdc9e100f452a869876e0b5e2e803	28.53482	77.26563	5	Sst Logistics
+abe0a5a1732f47178190103fe9ade1dc	28.49478	77.06041	5	Dolphinarium Trans Logistics
+ac379ee5d4e441b88ca0370197a2f469	28.54571	77.12312	5	ST International Express
+ac8f40777e3a4bb5aeb143a72a0c8aec	28.48340	77.01490	5	Riveego packers and movers
+aca1789f56c347eba726d7a44d1e17e5	28.41385	77.04218	5	Unisia logistics
+acc3459a768c434ba78cc4d7cd01c9e9	28.66246	77.37914	5	Dd Cargo packers and movers
+acc434e759b9471b8b27b6a00c94f833	28.42642	76.99563	5	Paradise Packers And Movers Gurgaon
+ad10c42d2b904bee96823e26ed8c1cf1	29.16890	75.77278	6	RKSA Packers and Logistics
+ad34f42d96994b1caf416a7aa119bd46	26.91509	75.78081	5	Dtdc Salasar Courier & Cargo
+ad477ef929844df098ceb1f92e2b5da9	28.67804	77.40872	5	SRC Logistics
+ad67b62e91f540b2a2610b25723b8076	27.48271	77.65107	5	Khalifa Transport Company
+ad730040c61542dd8aefd8d702fb4900	28.57921	77.04542	5	QuickShip Global Express Pvt. Ltd.
+adccc5a39b89448da1d4f75ad773242f	28.63594	77.17068	5	Oracle Logistics Pvt Ltd
+ae08a5fcd7744957a7ada1b51c738722	28.66842	77.35233	5	Sumpap Logistics
+ae09edc040654e27ab9139b7e3a806f4	28.46206	77.01700	5	ROR Business Solutions
+ae349d77ab6e40f1853f10176eee189f	28.45259	77.06770	6	Marvel Tea
+ae4b964b649746de8aad61159e3859fb	28.61342	77.03037	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Varicose Veins
+ae59050015204780b5a25cd171a1995b	28.64539	77.21537	6	V R L Logistics Limited
+ae5d7427233f450f853b7cafc589fae4	28.64515	77.21162	5	Express Roadways Pvt. Ltd.
+ae6f4531f5ee41b1be16bd3d2ba37329	28.50060	77.15862	5	Samrajya Global Shipping Services
+ae7aa751bdb34cc9bec0f1de712ed7a3	28.63869	77.27956	5	GIR Logistics
+ae9060c3e6b04b8f81117daafee21d2e	28.56508	77.24763	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Fissure
+aeb4f34e72a44bbdbe4460a8b409d193	28.47142	77.02156	5	Lucky Courier And Cargo
+aed1d7947fee4f10bfd562d66a87fb13	28.97148	77.68859	5	Sharma Packers & Movers
+aefafbfc57ae42249dbc42fa002e8a66	28.41201	76.99557	5	Vasudev Packers and Movers
+af0051110d79443bb3d91f077cc0f93e	28.75680	77.14749	5	Baba Shyam Transport Co
+af0a47741d2849218d63a2675c668612	28.69934	77.30818	5	Shivam transport corporation
+af1dfeeab9cd467e871169495ef09c77	29.97207	76.84325	5	Mohit courier service
+af3b5652913742289d1722f643f170aa	28.66321	77.33098	11	Chandar Nagar Halt Railway Station
+af96956c9c694e698c6fa2ece241943a	28.65918	77.17237	6	Mohan Logistic Carrier
+b022e62619074b709c3a6e3427988558	26.91900	75.79920	5	DSV
+b024285ffd674138a91e36ca417cadec	28.62272	77.07878	5	Adroit Shipping Company
+b02cc6f2f5a34907bc09310b2a688091	28.60894	77.37177	5	AOR Logistics Pvt. Ltd.
+b043204265c247eb8b7acfaa8d06ccd6	28.54256	77.12564	6	SRS Cargo Service
+b044ba5a1ae44cf79ef07b26dcaec1ca	28.74078	77.76890	5	New Bharat Roadlines
+b0481236c462420db30062cf68bb2fd4	28.69896	77.22317	11	Khyberpass Metro Depot
+b04a6fc9bf6b483db090d0fc504c48b1	28.66239	77.21564	5	Langer Transport Company
+b0b15103944b49c08a153b1b43c82993	28.64722	79.36215	3	Prism Cement - Maurya Building Materials
+b0bb08f615be4e53bdf57330b388d04d	26.91614	75.79634	5	SVG Express Services Pvt Ltd
+b107cb6f73bb468baf3f5aa6644e715f	26.91534	75.79715	5	ᴀᴘʟ ᴘᴀᴄᴋᴇʀs ᴀɴᴅ ᴍᴏᴠᴇʀs ᴊᴀɪᴘᴜʀ
+b11a533ae4204ae28d8caec12b16e418	28.49099	77.07304	5	Avi Logistics Packers and Movers Pvt Ltd
+b11c49831b8f4f9d94ba20192f9a70d7	28.58592	77.15539	5	Professional Group Cargo Services
+b13dfe7ef48a44b0b5dd1309f34b7d2d	28.51799	77.52043	12	PlastOne Noida WH
+b13eb5fa0366491a911b997f2f14c950	28.69351	77.15092	5	Kangra Global Logistics
+b1421c24a3f945168f277caf9c246dc9	28.62797	77.12376	5	Aditi Express Cargo India Pvt Ltd
+b166a443718f4197abf04f46a9b25dec	28.65442	77.21543	5	Bhai Bhai Courier Service
+b1ab786b26e94f6ca3b10bd6629ab66d	28.55096	77.13097	5	IndiGo CarGo
+b1b229f1fd704ab1a3964650267e7505	28.59790	77.04866	5	DTDC Courier & Cargo Ltd
+b269bdf11bbd41e1ad8b4ef095168f51	26.17070	79.97196	3	Sunil Cement Agency - ACC
+b26e5d02d8834a40afbfaee109167409	28.66323	77.13872	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+b2bf6f2dd0e54d8980c33d483f8b7f33	27.02138	77.17069	3	श्री राधा श्री राधा
+b2c48c8da47d4742918325b14da6937b	28.56633	77.18803	5	All-Trans Shipping and Logistics
+b2f6071ec56746a3a12aead9b9d51586	28.59497	77.33790	5	AD Global Trading
+b2fe3653a8d7443a8d7c4bf1a99670f9	28.56950	77.32498	5	DTDC Express
+b3013dc6296d4069a4ed29a6a397ffba	28.71303	77.17289	5	Bhatia Forwarding Agency
+b3147764917740328298cde177dc1914	28.65223	77.20709	5	Delhi Modi Express Transport Co
+b327be9e6a7c4a0280cb6cef34987871	28.63035	77.21684	5	First Flight Couriers
+b35f2db7fea04a4294f9ab68c7392cea	28.55160	77.13346	5	Professional Logistics Pvt. Ltd.
+b38cc4a78a4c42eeab118d1b9e187a6f	28.62868	77.22309	5	Blue Dart Express Ltd - Retail Point Antariksh Bhavan
+b3912fcc37a04aafb4580d6316e10ef8	28.51452	77.02812	5	Bright Safe Packers and Movers
+b3adbde3c4574e1bbc9b0b4fa2000280	28.90460	79.70230	6	Indianoil
+b3aef86d83f64ef080ff05a0d0044c69	28.37209	79.39747	5	Pcc Logistics Ltd
+b3b42561600f4190815a114f1c1c608a	28.65130	77.12644	6	Swagatam Tours
+b3bc57cd51c143dbbdccd992fa0def74	28.84486	78.23935	5	Tci Freight
+b3bfc669c52a496e81ccac8f0bd700cd	28.57191	77.26967	5	MW Internationals
+b3e0510270e54031b80281e0e2176498	28.46555	77.00409	5	HariHar Logistics Packers and Movers
+b400bdb6d0f743fe9f46265c4c87a156	28.62196	77.08786	5	Alianca Logistics Pvt. Ltd, India
+b400f866ed37423c8d4c3460ec362fef	28.55600	77.25370	5	Aeon Supply Chain Pvt Ltd
+b4b40ca823e04d368d9716cfa1cac1e8	28.64686	77.44891	5	TruckInTransit (Book delivery boys for anything)
+b505e5b86b72400da8fd1de289d00711	28.62606	77.14316	5	A.U.M Logistics (India) Pvt Ltd
+b51bbba843c048468b6fad721077db29	28.50604	77.18323	5	Luvyansh Logistics
+b52e40c2bca74026bdb3601c9221f45f	28.63333	77.13444	5	Shiv Freight Carriers - Regd.
+b5450de24e374bed861a13004317eab8	28.49016	77.07532	5	Safexpress Pvt. Ltd.
+b596f94c516541c6a77134faced1c3ca	28.54262	77.12256	5	P K Cargo Movers
+b5ee76ed8b95450c9f84261c115e0208	28.75594	77.16055	5	Rajdhani Cargo Motor Pvt. Ltd.
+b5f882a57cc645b5849e4cd5715bf13e	28.73661	77.14931	5	New Delhi Allahabad Roadlines
+b5f9fc1652484953a426a0b032546485	28.64281	77.18197	5	Roadways India Ltd.
+b647a411debe451aabeccc295e0c8aab	28.69407	77.11042	5	Global Cargo Movers
+b648d96cddfd4408b256833efbe3115c	28.57997	77.32496	5	Everfast Freight Forwarders Pvt. Ltd.
+b65f6c546bb1434497d74fe708b9b275	28.55728	77.07223	5	Suro Logisticle India Private Limited
+b73d291ae4ec49bf8d5aa39c3d711650	28.64656	77.14458	5	ARC Worldwide Group
+b75846932a0a4d318ed83547d13958f0	28.37451	77.08543	5	WTI Logistics
+b76d67ebb3fe452ea1fdfdd78a9394fe	28.62373	77.13404	5	Ocean Sky Logistics Private Limited
+b7743123a08f4be79239b2278fb03c6e	28.72426	77.73990	5	Shri sai bharat transport company
+b785d787cf8a4511b9f596959287a9b2	28.60171	77.07281	5	SJ Logistics
+b79d6c440b454a458ff970d8532f4226	28.67315	77.13220	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+b7a205d6402c4a6c8cf1f5ae4bd2a164	28.40544	77.31191	9	Sampark India Logistics Private Limited
+b7abfc2547eb48ea939966bcb2b59bb7	28.89924	76.60921	5	Speed Department of Transportation
+b7c29591cd3a473ebf6d5455cfc25dbd	28.65958	77.42808	5	DTDC Courier and Cargo
+b7cf4d27eb5447848fbdab0098dd1106	28.40378	77.32411	5	APL Worldwide Logistics
+b7de8b3914d8477c9d608cd62fe53b6c	28.63708	77.14153	5	Eagle shipping logistics
+b7dfb7da49db4eccb473503f687d5699	28.84250	78.75789	5	Gurbinder Singh and Company
+b8066b93b6b94179a57247c4b07fc6fa	28.34299	77.32021	5	Bansal Road Carriers
+b80c46517657450280ffdb094571aac4	28.55970	77.06758	11	Metro Depot
+b80f8cc743274c26bcfbfc3edb50fe7f	26.94222	75.75122	5	Bhanu Movers and Packers
+b82e0da59daf4291977cc3076bab6091	28.62242	77.13559	5	Bhagwati Cargo Movers
+b83610ea9de2454f87d7f555618e1196	28.52634	77.21765	11	Ircon International Limited
+b847a9b6c5fd45939110e9506374f7b1	28.67315	77.13220	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Appendicitis
+b859c022db134ce4967208b1cb83044a	28.79805	77.14425	5	JM Transport & Logistics Pvt.Ltd.
+b86c68492daa4f1db8e9fbcc546b8d22	28.62649	77.22258	5	United Ocean Ship Management
+b8a458c62aba4328b3f5992e4ee4ff29	28.46984	77.02255	5	TCI Freight
+b8ade39a74a644b4a1dc412bd2cd2c55	28.74266	77.26408	5	ARC Logistics & Cargo
+b8e00c2185e74ccbbf83b9d2b4cd6548	28.64874	77.21165	5	Amritsar Bombay Carriers
+b8edb5c041c94da792ecde4d4f14fa42	28.70982	77.17876	5	I.P. Roadlines (India) Limited
+b8f5985286ec4fe0aa49a448214a1328	28.61149	77.39175	5	Altitude Global
+b911ba05f8a84fea9f45e4e15cdcbb2e	26.86634	75.68765	5	K M Trans Logistics Pvt Ltd
+b9449c54cdbb4eceb2613a0d041605be	28.67725	77.35557	5	Shree Krishna Road Carrier
+b950cca1b8a54638b60d2bbb7d7aac23	28.62915	77.08115	5	Flyjac Logistics
+b96c8e8fe29c45a5b319228db1c2bcfa	28.45950	77.02662	5	Jay Bharat Packers
+b9ad3c19716748fd8a9235a724f6676d	28.53170	77.46746	8	RT Enterprises
+b9cc7d398b3b4b27a261fb75ff6fc6d9	28.57638	77.32046	4	Route2market
+b9e3bbee57de43f997826a7012f96082	28.35979	75.61472	5	Packers And Movers Pilani Rajasthan
+b9e894a5bce545828703024a91a71f68	28.43704	77.03511	5	Transplus Logistics
+b9eb3b02d0a347539c828a2b8a7cda54	29.15528	75.71991	9	Great Deal Packers And Movers
+ba1e1e99d0b9412d896321e324a648e7	28.39116	77.30242	5	DTDC fbd
+ba3137b6f8a54c42aaac1c8d94fa059a	27.88738	78.07413	5	Capital Transport Company
+ba35597af3ab49f5921a182004e9807e	28.69435	77.05947	5	Delhi Packers and Movers
+ba51b28de2ba49eeb9556f69ebe52299	28.62387	77.13485	5	ASB Logistics India
+ba8c30d2ae55475a8440c9385321405d	28.71418	77.08568	5	Xpressbees
+ba995fead56545a59674cd719d51724d	28.21256	76.86239	5	Packers and Movers Bhiwadi
+baa4d3b4fbe14c849def7abe7c8c54d0	29.92642	78.12623	5	Easy Xpress Courier
+bacc4fd664fd4f259b8ca3f58edda1e8	28.64011	77.35199	5	Tyagi Packers & Movers
+baf182a851ff4e2cb15fbd1af9133588	28.49008	77.06712	5	Turner Logistics India Pvt. Ltd.
+bb04db9be52a4cd4948f4aae163b7858	28.65716	77.36355	5	PAN Global Logistics, Vasundhara
+bb180f4820974dd4a65f98b2ce62f438	28.65262	77.22921	5	Cargomate Logistics Pvt. Ltd.
+bb1ca455763c48a6bb09988a28a17a8b	28.69268	77.54108	5	DSV
+bb2bb6f7414446b2a0778effcdf6de2a	26.97018	75.76352	5	पार्थ रोड कैरियर
+bb302ed75c8a420196098ea0ff3c211d	28.65401	77.20110	5	Manoj Cargo Carriers
+bb3f3a41d9d64113a153011c57dae3f5	27.56573	76.60815	5	Patel Logistics
+bb4ec0df5cbf42428bb86b68fc1745af	29.08641	75.31754	3	VB Trading Company
+bb505de4cdda4700a5b8f8d90adc8c3a	28.79745	77.14447	5	Shri Krishna Cargo Pvt Ltd
+bb67c8a238fb4e5183522489a30cc07f	28.37928	77.07262	5	Star SkySea Services Pvt Ltd
+bb8d846ac9f847fb831331cfab663f92	28.44326	77.31095	5	Faridabad Industrial Automation Company Pvt. Ltd.
+bba0eba643c340a1a3009209bd81c421	29.14937	75.73353	5	Vijeta Logistic Solutions
+bbbf044648134428a86b996fc91cf403	26.23665	78.13839	5	New Mahaveer Transport Co. All India
+bbd5a3de93e641c99275cc4514c70787	28.64455	77.27601	5	Ma Bhagwati Logistics
+bbfb327d478a4618ad41c9e65a330f26	28.55524	77.08334	5	Royal Nepal Airlines
+bc21d0872977401b8c3a8bfc2a401c25	28.54443	77.12321	5	Global India Express
+bc2fe6f7660c4ece994cf1c634881d01	28.72318	77.16256	5	Hercules Aviation Pvt Ltd
+bc4599b2c27e41ceb2090b01cdbb7d74	28.42998	77.29815	5	All India transportation
+bc941783262c4829ae63ea1eb9c4a28b	28.69259	77.44043	8	RP Powder Coating and Spray Paints
+bc993e25a01c441a98695fa43b03bef8	28.64263	77.20514	6	Jaykay Freighters Private Limited
+bcc93bfa60ee4679a7120664250d74e2	28.60275	77.05809	5	Inext Logistics & Supply Chain Pvt. Ltd.
+bcc9c350a17d4a5a89cb0224f4cfb56f	28.46449	77.07882	5	Blue Dart Express Ltd
+bcfe701a865847ea9ffa9e792d799166	28.67610	77.33521	5	Kiran Roadways Pvt Ltd
+bcfecde77d7b436488b154ecad5e909b	28.84289	78.73780	5	Ms Logistic
+bd03f8dce2d64f4d87e4b8ad3ee3cdd3	28.47673	77.06881	5	ProShip by Prozo
+bd1bd061c2104fc5a4c1d73583723ea0	28.45131	77.31893	5	Rama Logistics
+bd22984f27544fc2ab44e3ca1b6996cc	28.92478	79.96368	6	Indane - Shiv Gas
+bd384dd419534b0ba676d54c26190d1e	26.92391	75.80321	5	Globe International Carriers (P.) Ltd
+bd769d793a4249018a3a3ce1ddfd8993	26.89266	75.76043	5	Trueline Logistics Solutions
+bd7cc1f9f18f4791b04b2c1f5a6be083	28.64798	78.79443	5	Aal India Crafts
+bda15c733113428cb954086ae388eebd	28.56883	77.28551	6	Himanshu
+bda36191ff4d43f18861f8cc15466518	28.53079	77.08636	5	Velogic India Private Limited
+bdabe4f342ce4a77abb63a5ce561f100	28.39312	77.31367	5	Amol Freight Carrier
+bdccd9361c1644cfb71412320eda5c26	28.46907	77.05329	8	Paramount Powders Private Limited
+bdd504be1df044bc86f6d1276ec6618a	28.74118	77.15343	5	Delight Courier & Cargo Services
+be1bbf7d6ee54476827d7485fb6d5014	28.54718	77.21582	5	Sai Freight Logistics
+be36180cead44cf6af35233aea369d60	26.91229	75.80413	5	Vs Trans Lojistik Limited
+be692d7e3317415ebdce6111e65a5497	28.67369	77.28326	5	Shri Balaji Logistics
+be97eaf045d44ac29648f0c05e59103a	27.79206	78.83663	3	Balaji marble and plywood
+bea4877440194286979786140b68a840	28.68133	77.14924	5	Sri Nasrabad Kotputi Roadlines
+bea6930859c44fe2a51b1ba9d7e1291e	28.66815	77.22799	11	New Delhi metro station
+bef246c4bbdd4a6bb5c7e818999f3955	29.92344	78.07716	5	Haridwar Trailer Service
+bf09faef5edf412e9fef0c445c33f641	28.33240	76.77367	6	FuelBuddy - RAO JAGMAL SINGH FILLING STATION
+bf0da559aa9845329ce659c2990f0dbe	25.25342	79.06374	3	JMB building material
+bf752799a704401c86c5ea09b2240eb1	29.23047	78.92574	5	New Jagdamba Transport Agency
+bf7ade3e24f442f189fe405e97267ae8	28.61528	77.08364	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Vasectomy
+bfceb81652ba424b9c69f1eb786258be	28.89443	76.63705	5	Omk Logistics
+c00e5528fc684baebdfabf079d07be6b	26.90425	75.79401	5	Speedex Courier & Cargo Jaipur
+c052bc290fcc453da9b47fb9a7345caa	26.90983	75.78172	6	Roshan Tata Motors
+c067e8b71c3b4b298bcd7196c8d82ba9	28.47908	77.29790	12	Market 99 Warehouse
+c06b2fbd7aea4fe68ec8ba4353c00bad	28.54531	77.10920	5	Ethiopian Airlines Cargo
+c072ccf65da04b8cbabad562ae175098	28.46629	77.04082	5	Bhardwaj Road Carrier
+c079ae418af5450a8f2fed292d2810b7	28.63390	77.22443	5	Aryan International
+c08e52f63d9940fe88702c387b1bb283	28.53976	77.22979	5	Zaoranao TradeMart
+c094f0369b0e484096f76ca96c98d374	28.65348	77.23533	12	Rajkamal Bar-Scan Systems Pvt. Ltd.
+c0e9718e073c4b529206c37eb1108adf	27.61332	75.14735	5	Biznova Express Logistics
+c107902b8bcd49d9991e0f05906821f5	28.65230	77.20784	5	MJ Cargo
+c16757f35037479fa53533adaa1b836f	25.99001	76.37889	3	Ramkaran Hanuman Prasad Kumawat
+c19f4a3f36f04a7ab24e649de1b8730a	28.64065	77.20179	6	Dr. Rakesh Kumar - Best GeneralSugeon in Paharganj | Piles | Circumcision | Hernia | Appendicitis | Deep Vein Thrombosis
+c1a472bf023a4df1bef14d94987b300e	28.62497	77.13417	5	CCC Cargo and Container Carriers Pvt Ltd
+c1ad73cbd9614a45b555091128553baf	28.66086	77.21258	5	Delhi Panipat Golden Transport Company
+c1c58623c5f446e091a2356f74365de0	28.44140	77.31070	8	S S powder coaters
+c1e07ca081fb4dc0b215c9a91df9f4cc	28.66902	77.20485	6	Chirag Transport Organisation
+c20c8430eb03400db4dfb71c63453507	29.93087	78.05156	5	Uttarakhand Gujarat Carriers
+c2231e7cab34468dab588cf2aaa9b866	28.47787	77.31605	8	DNA Engineering Works
+c24f81b67edc49cab2f6319e735336c7	29.38793	79.11794	3	Shri balaji steel
+c279e8302e1b4a3db69abdb92c8d7d0f	26.90958	75.77867	5	Inexaergo Services Pvt Ltd
+c296e6130d5d4b3a81496f253e9f708f	28.54253	77.12907	5	Mishra-Log Global Services
+c2e828d6dacf4374bee6f643e50d5a02	28.53105	77.27198	5	Globus Transitos Pvt Ltd
+c2f2a0d2d87f4182847166d7c5bf7eab	28.58531	77.32071	5	tanya packers and movers
+c2fcc1e6f25a4000b055baac0ec8d332	28.76621	77.13837	5	Ramakrishna ROAD Transport Corporation
+c324697891624d6380220278db657ffe	26.88110	75.78246	5	Trackon courier mahesh nagar jaipur
+c326199ddbff4a2a9d5b988f6d59fb9f	28.51756	77.21441	5	Holisol Logistics
+c339267ea3e44732a76837a497e00c6e	28.47075	77.04646	5	Baroda Freight Carrier
+c33c090c44b84a01985d542e1ddeed03	28.55834	77.20303	5	WLM India Courier & Freight
+c353914f65ec4a33ad5a99973ee30bd4	28.04458	76.51592	6	Indianoil
+c390e388cbb44e7a92a4b9f9fd6dde9f	27.89081	78.08054	5	Blue Dart Express Limited
+c3f21a6d7f26425ebc1c340878254632	28.64602	77.20471	5	Xfas Logistics Private Limited
+c413c4cd32f843dab1bcdba8944f99fe	29.82635	78.09837	5	Grand Geet Packer & Movers
+c4262787844a43e5b882e40a420da345	26.94611	75.77327	5	Rightways Packers And Movers
+c47606d3b0ac40c180c81e1135d282e8	27.16057	78.40300	5	Durga Saraswati Road Lines
+c4a6c829ca85498c89f58ad49de6267e	28.54465	77.12558	5	Durga Logistics
+c4d0122d966f4b118f92db37873bb388	29.12122	75.70284	5	Hisar Packers and Movers
+c4e316ee87d447a4a2661b684f156f8b	28.62515	77.29493	5	Uniyal Logistics
+c4fe6a9a947f41c5915d656a3a302c01	28.67925	77.19859	5	Arun sagar
+c508871fc80d40a8a64a514c45a05a0c	28.58679	77.05557	5	Yadav Travels & Cargo (P) Ltd.
+c5201677a8c544e78666044ddb57cd09	28.55813	77.24101	5	Madhav International
+c537441eb06e47a590deed59b5c0d735	28.67582	77.31306	6	Avg Logistics Limited
+c56c4b152aa24c52b2473db23df6e2fb	28.51059	77.02479	5	3 Arrow International Movers
+c57450a2476d46d49bbb22ff6f54b97f	28.54427	77.12389	5	Aerosea Logistics Pvt Ltd
+c58ade3e144a472691f6bd8ef7c940e7	28.67542	77.32856	5	Datar Trailer Services Pvt Ltd
+c5a00677227b4ce7a2715dbe5d5c9900	28.62946	77.38704	8	SHIV Shakti Enterprises
+c5aea2e67bf24fdfa7b0acb6aca00745	28.62959	77.13705	5	Rad Logistics India Pvt Ltd
+c5cd7ee892f94f41b90508db6cb54c25	28.50370	77.29202	5	Suddham Services India Pvt. Ltd.
+c5fadb7c30d44c22b6fe42b67e587ec6	28.44570	77.01301	5	SANSU Cold Chain LLP
+c621c1018b9e4ef483838cceeb2249c5	28.63219	77.09573	5	Westin packers and movers pvt ltd
+c6590ca2930a4d9e92f290b93b687e4f	26.91864	75.80210	5	Atc Express Courier
+c6742cc1d2384b8f97eb3ac61b634383	28.65668	77.18529	5	PCC Logistics Ltd.
+c6b573b84459412ebd6a3b94dc10540c	28.52640	77.21562	5	RedTrack Courier Franchise
+c6b7687871474b2fb096d8fc7c8ba182	26.99467	75.76634	6	AG Transport Company
+c6d455ded9d641bdb81643b7ab66f205	28.55368	77.34843	6	NoBroker Packers and Movers Noida
+c6e08d45fdb7434a9cb37d0f5b78fab4	26.91098	75.78375	5	Khaitan Logistics Pvt Ltd
+c71c98d9dcad46e39be2f7c0b9868e54	28.58442	77.05906	5	Packers And Movers Delhi NCR
+c731b18ef1fd40e08dc5e027bc55a973	28.41829	77.30102	5	Last Mile Xpress
+c75af47e6ecd4f06a8a28eab111a9759	28.56878	77.35320	5	Radhika Trans Logistics
+c7ae9f85b8584f2ebb91cbe5fa547c8d	28.70052	77.11773	5	Aramex India
+c7afa5259e434845a19eba27f81eaf85	28.54307	77.24923	5	DTDC Delivering Value
+c7ec2d87e5cf472c8f3251caf966a6b5	28.66780	75.05110	5	GSF Logistic
+c7ffc2a6824b4f45920141aa5bb00c92	28.61390	77.05306	5	Blt Packers & Movers
+c8c0b550bb0146efb532283ff666d9fb	28.64574	77.37563	5	SG Freight
+c8d4e4f2338e45d58506bea41cfe7536	29.37357	76.97841	5	Royal India Transport Corporation
+c8df1effe01446dc9d706a95e44d3558	28.53550	77.12288	5	Express 91 Business Services
+c917b17bbc15498682a67c9132bb9f16	28.42319	77.30965	5	Engg. logistics
+c943e93ecde14aca95bf5ce1d175b864	28.04137	76.51264	6	Indianoil
+c94c9d90e9c64b64a4d9a2f8ac309096	28.43570	76.88980	5	DSV
+c9626035ed58401d94e4d40e5af55aea	28.35579	79.40462	5	Rawat Packers & Logistics
+c97c20d23008460d947f5828a24bd206	28.64545	77.13630	5	New Orient Road Corporation
+c97d875d73844c94b92806fbd3f2700c	28.62554	77.07611	5	United Artlogistics India Pvt. Ltd.
+c9b1d0f549dc495683e5d676bda69d0e	26.91124	75.78367	5	Hellmann Worldwide Logistics
+c9b5bdc2ff79490ba7bdd18a71f79477	28.54558	77.12539	5	Excel Traffic Logistics Pvt. Ltd.
+c9bbf7f03cee4576ab2688579aa26cb0	28.47443	77.00302	5	Pragati Car Carriers
+c9c82e63002e4de1aad9106c65da2597	28.59815	76.98020	5	E Trans Logistics
+c9deec0f137e452783b27876392e4815	28.54395	77.12385	5	Mahavir International Courier and Cargo
+ca3ac4e3bc1e4fc0a6b8e7b286babb8b	28.59210	77.33321	5	Schwert Impex Pvt Ltd
+cadce360ce394ea5bd1cf8cb46665118	26.23283	78.18493	9	Niks Packers And Movers Gwalior
+cae27cd9aba741d68933ba4761840f78	28.49158	77.01879	5	SML
+cae9d5b7d64449df9b127f2505ee6408	28.46935	77.02451	5	Shiv Shakti Goods Transport company
+caf1a13357344e0f87345a235def38de	28.52181	77.27782	5	Tiger Logistics India
+cb0fadf6acf14a66911de83b4f31891f	28.20518	76.78807	5	Ajay Transport Company
+cb892c424a4a4e938ee533242e8ab9b3	28.59358	77.09473	5	Desire Express
+cb8d6f69ec764037895eedf99857aa6d	28.71747	77.32438	8	Shine Coating Industry
+cb939faa2dae434cb1517ddebd675fee	28.71781	77.17651	6	Dr. Naveen Kumar | Piles | Circumcision | Hernia | Hydrocele | Appendicitis
+cb98b8a4078c454dbee49227b5f2a5b5	26.91092	75.84203	5	Jaipur Dholpur Transport Carrier
+cbb3637bcfb44beb9a1186ea3d354f9d	28.70298	77.05303	6	Grewal transport of essential goods delhi
+cbc87fc4d4e943c798c4f3b6f38d0521	28.89232	76.55786	6	Srs Packers & Movers
+cbddaab4d0354d3ca72fb95fe86859b8	25.20465	78.75538	5	DTDC Courier
+cbe8ff3af49649f28ef97431cce2dba0	27.64687	76.13435	5	aarav cargo
+cbf7f26e5d0d46eb9359c013cf85ee72	29.15657	75.71959	9	Shivshambu packers and movers Hisar | movers and packers hisar | House Shifting Service Hisar
+cc06a59079aa47debf258f93f016ac1c	28.61919	77.03125	5	Courierwale
+cc2a129fd17445ef9b4da4936b5aa3b0	29.37951	76.96196	5	Blue Dart Express Ltd.
+cc63cad364864dc49c010a0e5757c490	28.51745	77.07358	5	Supermax Frieght&Logistic Servises
+cc69804d7e49439e822ad8fdf63e64de	28.75508	77.12739	5	Balaji Golden Transport Company
+cc6b56b77d974ef6b237c6fac899eab2	26.89351	75.73412	5	Gaurav Trans Logistics Packers And Movers
+cc811b98b0214f068ab2a2fab6eb9e73	28.56993	77.32700	9	BS Packers Movers
+cc883514205846879d22f47ecd9e91ee	28.20052	77.32623	5	ICD Palwal - Hind Terminals Private Limited
+cc8e25b6209d4fd88cf49812199f7b2c	27.15501	78.39476	5	Jammu Punjab Transport and Commission Agency
+cc8ed63c7fbe454b8f6f7149d171628d	28.52477	77.14069	5	LaamarRose Marketing and Trading
+cc9e04025d4a4bb399c12803717ecdb6	28.44517	77.04178	5	TCI Express Ltd.
+cca1f2a53bcf4feb929ee6f81206ac85	28.66261	77.15283	5	Super Transport Company
+ccbe353153374b9aaae189bcf5998095	29.85428	77.89190	9	Mahalakshmi Packers And Movers
+cce4a72f96664662b6758256798e9938	28.53570	77.25761	5	M-Agarwal Packers and Movers
+cce7b8637fc94ed285dd6fd272d49bfc	28.60874	77.06070	5	UBN International
+cceb0b18a16f429a8db3a56bbffc8c50	28.52786	77.10986	5	Budget Logistics Courier
+cceb697dfa9a4922a401d644d1840111	29.96604	78.07844	5	om Logistics ltd.
+cd0d793121dc4b83b534f35898571c39	28.55427	77.23024	5	WLM India Courier and Freight
+cd0f4f5aa3f7414fa16077bbaae3863a	28.91136	79.51507	5	Rudrapur
+cd1883ff105947fb9a208c2f8b597251	28.54144	77.11417	5	Delhivery Delhi Gateway Automated Sort Centre
+cd1e654aa2a34d8f92e6531ef2aae774	28.55522	77.07531	5	Response Xpress
+cd4cec550e6f4093b9077adab56efde0	28.85247	76.45292	5	Shri Balaji Transport Services
+cd4d98296f724bf0b1e37aeb5d0eeada	28.60105	77.34471	5	Sigma Supply Chain Solutions Pvt Ltd
+cd55158ea843494b9b8b0e7b0ebbfc25	28.47058	77.09598	5	Arnavpot
+cd593b1448d043d1a33dd2e54a00312e	28.54436	77.25396	5	YAM Logistics Pvt. Ltd.
+cd616cfb9a0e4f3fb65d8f1b7368f96e	26.89997	75.73644	5	DTDC Courier
+cd62c03ff9fb44a4b4490c775c6dcf0c	28.52214	77.28035	5	Synchronized Supply Systems Limited
+cd6c34e8a0a5475f88ec99ad66a0dc92	29.14469	76.99878	3	PR STOCK,s
+cd7e3acc1ac348b2b1944bdd8d288e15	28.79303	77.15571	5	Shree Shyam Cargo Movers
+cda6934973c2400cba16ef5aa1af936b	28.74916	77.13914	11	Delhi Samaypur Yadav Nagar
+cdb66c2ed8ae4940aade001dfc16438b	28.64963	77.13559	5	Timeline Logistic
+cdc71f1b9a954ec0ae24899f088f25b3	28.63374	77.22338	5	Eastern Express
+ce0328d73b334bb5b5581d0194f4190a	28.63135	75.62139	3	RK Marbles , bahal
+ce603ecbc3f14d4498ad83ee8a029277	28.54917	77.13134	5	Indo Globe Shipping Services
+ce6169562b154fd681bcf98994071820	28.21820	76.86250	5	Minoti Containers
+ce9c4f0951304f178a374c92820c5633	28.62970	77.07964	5	JRI Logistics Pvt Ltd
+cedc3fdf4b4749258c42741775253a59	28.40860	77.28384	5	All India transportation
+cef44cd110ae4c469f53822dd4b7084f	26.19291	78.13576	5	Growth Impex
+cef499cd13834ee98f9ebd3c3691c3c9	28.60726	77.05182	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Fissure
+cf2c757c26d84fbb94bf139b80d63ee9	28.90815	78.45392	3	Sangam steel Farnechar
+cf4550da49514398adef4b193169a7c7	28.75457	77.14851	5	Cucku Transport Corporation
+cf5e9393ff8a46b2bc9b4fab88163090	28.56319	77.05537	6	Move Shree Relocation Packers And Movers
+cf623a32ce364d159eefef2fbc786139	28.73564	77.10268	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Diabetic Foot | Gastric Bypass
+cf71dba29f744a36b430a77bbea3a720	26.89988	75.81367	5	Rajasthan Logistics
+cf74f4308ec24ccb8a782735bd879891	28.50945	77.29646	5	Ayras Logistics Pvt. Ltd.
+cf7f012cf40348fb8482ae518f0f2cb2	28.78573	77.14035	5	CTS Logisolutions
+cf8025cb555942e7ac5701a38128e762	28.57864	77.04520	5	Infinity Relocation Pvt Ltd
+cfbb2051eaf24351b5f31f56e2ec6aee	28.65258	77.19111	5	Shree Krishna Freight
+cfef71df7e38446a8ddd4b8334125f8b	28.50444	76.94178	5	Shri Balaji Cargo Packer
+d02dcb5dad1048f0b4460cbc8d8679d3	28.96439	79.40820	5	Uttarakhand Transportation Services Company India
+d05d9febe7db4df984688db970c48e98	28.82820	78.24679	5	Jindal Courier
+d08b74b54f954911ace01ddfb83608dd	26.91088	75.80570	5	International Express
+d0cda6918f08487ebb358dd9b29af0fd	26.23665	78.13839	5	Vahan Logistics LLP
+d0e8adfa5ee44c79a5d89cd9a2b19137	28.70889	77.08723	5	Ridhima Logistics and Packers
+d0efb43092ce42eb9af30a7715039aee	28.64278	77.21818	11	IRCTC
+d148e146af5d46a196914b2765371793	28.54707	77.27430	5	Pacific Cargo Carriers
+d165299b75a04bda971b289837f1b652	26.99110	75.77782	5	Bhavana Roadways
+d176d6e13f6d482d96fc7c804bff0f00	26.92347	75.80581	5	Sainik Express Transport Carrier
+d186835a9cfd439691b545858bb13850	28.54007	77.14635	5	All-Ways Logistics Group
+d1b0059adf854b0ba964c8631e3cc815	28.64299	77.22211	11	New Delhi metro station
+d20c9a4e935742f7b09a18a2ae375a8f	28.82114	78.87701	11	Dalpatpur Railway Station
+d21831ef7e2a48e1ba962f3e3b459dc9	26.96390	75.78105	5	Floret Group
+d226e18e844e4090b8c8fe0d3aafd4a1	29.97213	77.58316	5	Keshav Transport Co
+d26e73226add41c0a8c45a36d32bc569	28.54486	77.12805	5	Airlogix Solutions
+d28ce410eb114c3aa49979a984300745	28.65132	77.22178	5	International Courier Services
+d29440ec3efc437897d801668898969c	28.40393	77.32329	5	P3B Global Logistics
+d2ab8f6ed1d74f14b3b74fd5dbd7d57c	28.64081	77.23565	5	Shypfy
+d2b16da397594146ae2403f817d676e0	28.43364	76.92253	5	DSV
+d2cf3175651741eaa46ea376ef94b53f	28.57625	77.07004	5	Delhi Transport
+d2e6dd4b027e4d5c94d42b626db086fd	28.90873	79.50975	5	TCI Freight
+d2fc3ad3964340e78efc4521a8f0ecce	28.54936	77.12813	5	Skyways Group
+d305baf1084c43a18125fa5c531cbe5f	28.62889	77.12698	5	SAM Aashirwad Logistics
+d32a3b9a32e540559538329ecbe4690d	28.04910	76.49384	6	Indianoil
+d32d0702d5184a6890e620c78eef7a42	28.47549	77.06171	5	Shree Tirupati Courier Services
+d3426c12ef954b159114aaddd9ba7f95	28.65029	77.16863	5	Courier 'n' Cargo Alliance
+d34ed09507bf4a42a3219f7c278007c8	28.54976	77.13127	5	Logitrust Global Solutions Pvt. Ltd.
+d359a9994c34404796d726200e822e5a	28.61658	77.08027	5	Aerospeed Courier and Cargo
+d363ab00f5994803a39dc8ed9ad8b9c3	28.50786	77.37967	5	The DFL GROUP
+d38217efceed40ef9644ce390b1819b8	29.96982	77.58159	5	श्रीShubham Transport Corp.
+d392b093cdaf49b4acd6ac442abc9593	28.53488	77.09061	5	NK Cargo Carriers Private Limited
+d3dcf0250fc04b6699648bf5f4fe96e7	28.54206	77.25417	5	Image Cargo Movers Pvt Ltd
+d3e53c72247e4b0fb43e42564933aaf9	28.54438	77.12471	5	BracePort Logistics
+d3e7064cd46349599351b9b9cee77583	28.75492	77.14619	5	Malik Road Lines
+d403130a509846808efc1295495a79ab	26.20753	78.20088	6	Om Transfer Packers & Movers
+d40c7986231145c18b84e600828b3fed	26.89513	75.72557	6	Thankful Packers And Movers
+d41774506d7e47fbb7fc62e028e863ac	28.96096	77.72765	5	Khushi Packers & Movers
+d42a8b2614b54685b27ca1114f9174ac	28.62505	77.13442	5	Sahil Transport
+d436bbd67e364fa29142fbcc678dd7f7	28.66158	77.21048	5	Guru Logistics
+d43b01cedfbc465480f25f734c4ed1ba	28.59198	77.36634	5	Brave Icon Packers And Movers Group
+d440d76bf2b240b0ba8a8022ff023f94	28.34705	79.44319	5	TRIVI Packers And Movers
+d45190370fa74c84b4069ca54f16b616	28.42249	77.03756	12	Warehousing Express Logistics Private Limited
+d4573ba3df3b40eebdb5aeab671071ba	28.68445	77.22635	5	Air Mail Express Couriers Service
+d46995c834114b35bce48682ad732b0b	28.63490	77.28361	5	Rajdhani Air Express
+d48a6da7aaf34ae8b7963e8d6f605d9b	29.14124	75.73337	5	PHR Packers Movers Hisar
+d49f5eff1a7e4d499d9d792c8e87f54d	28.84976	77.58725	5	Kamal Road Carrier
+d4abd5d80790422387715aab830fb337	28.64723	77.28176	6	Dr. Naveen Kumar - Piles | Circumcision | Hernia | Deep Vein Thrombosis | Varicose Veins
+d4b8e702b3c64ce0b41a450be5914951	28.83796	78.74910	5	R. G. N. Export
+d4c098010efb4aa296aa161a1cf6161b	28.70837	77.11022	5	Shajha shipping co
+d4e59fe44b264de6b63456a11886c38c	29.99153	77.04480	5	mahadev courier service
+d4f7b37398fa4becb9f687cacff9f1e9	28.49757	77.16113	5	Shiprocket
+d50f6e67bf8c4cdb92c5f3573e9b5956	28.05067	79.13274	5	Bombay Punjab Freight Carrier
+d528c3b7ef574fe1a37991d71b107164	28.52715	77.08470	5	Cargo Channels Private Limited
+d53d7e3d19ac424e91bff5417707030b	29.22000	78.95000	5	RRL Freight Carriers Pvt. Ltd.
+d5570a0f1be34d10a2e64ebf259a8705	28.64561	77.16682	5	Jai Balaji Logitech
+d5a1772cd1e344b8893127338e826c46	28.61527	77.08366	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+d5abe133f88a40b5806e169e0a1b6413	26.94215	75.72460	5	Marwar International
+d5d99b89a6bc4f9ab7940c26c9bd300e	28.73166	77.13170	5	Seven Star Courier Service
+d5da303d07af4d33a4e23917df650a5a	28.70654	77.13758	5	Freight Corner-Door to Door Courier and Freight Solutions
+d5dce66d7ae94150841a344abecd4f26	28.60639	77.10763	5	Airmount Logistics Private Limited
+d5e0c28619e94bcf887c5898c45a3eea	28.74040	77.15100	5	Punjab Bangalore Road Lines
+d5e7666c232b4de3b6a5c21a95b1f3bf	28.51785	77.64426	5	𝐃𝐞𝐜𝐭𝐫𝐚𝐧𝐬 𝐋𝐨𝐠𝐢𝐬𝐭𝐢𝐜𝐬 𝐋𝐭𝐝
+d63b2a8ea0864069a221d9e3b50dc23d	28.52964	77.27504	5	Arrow Xpress Solutions Pvt. Ltd.
+d63ef32be5ae44f2b3266cf2a9f70c00	28.73407	77.13915	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+d66f1b1d5d724755834bf13fa87c4d35	26.89961	75.79303	5	Blue Dart Express Limited
+d67725a0262040c4bd19193e7e98cc76	28.50648	77.29770	5	Ekart Large LPG House
+d694cd9958544a54a9e4efff0c777a11	26.91603	75.79905	5	Shipdockets
+d6c04c4a99c949b48674e7a903c0eec7	28.50911	77.02555	9	Leo International Packers and Movers
+d6c10f794c19469dbd0b991f67f68303	29.92693	77.53867	6	Choudhary tour and travel | best travel agency
+d6f524cac0584f76874d5a176e96ee63	29.47268	77.70851	6	Saurabh Swaroop Bunty Bhai
+d71383a64e684a2ca05978be5c1473ae	28.73991	77.14754	5	Five Star Transport Co.
+d72c2c4f0942440bb55cf7a63566b995	28.30330	78.93916	6	Eicher Tractors - Satyam Traders
+d73ce1a27bf744a6ba30a70335229921	26.69261	77.88966	5	JSD transport company dholpur
+d759c6a424044752b6973b00f4fb2efe	26.97768	75.77283	5	Shree Sai Parsal Service
+d787f81dc1244e12b9c5803934bb5f9f	28.47848	77.04306	1	Ravindra Relocation
+d78f6a0b31d4409a8465b67bf195026c	28.63603	77.07723	9	Nikhil Packers and Movers
+d79e3731e6be4ee9affa9ba7ed46f87f	28.45016	77.52441	5	Reliable Cargo Movers And Packers
+d7a92f67585140ce92ddde87f3de91ce	28.51523	77.14563	5	GR Logistics (I) Pvt. Ltd.
+d7af4664ceb244bea4960b7791103773	28.42228	77.03826	6	Radius Logistics Private Limited
+d7c3b62873ed4081a4f7f1b9d9bddede	28.54454	77.12546	5	D. K. Cargo Agency
+d7cbc34cb0ef47b79f944af8c598cb17	28.63577	77.33491	5	JSB Cargo Movers
+d7d2a356c773428b965a4fb146c4c945	28.47322	77.31062	5	Shipnet Worldwide
+d7ec12df46d94f688daf99302f71ac96	28.43327	77.04686	5	Fystic Logistics
+d80bc7aa2817497ea527b96215f3ef7f	28.70376	77.17673	11	Azadpur Railway Station
+d82474e15a6e441a8680e9252e17fec6	28.64670	77.20786	5	Jai Balaji Logi Solutions
+d837360cb6ff47efb1aa73bd1c3da793	28.76431	77.09235	5	ARP Motors
+d8402147b24e46809261ba0c754e24fa	28.51204	77.26614	8	Rollon Powder Coaters
+d8409dfa006b40f4a1e4a53158bc7d17	27.35538	77.57411	11	Jajan Patti Railway Station
+d8531f523645420b8c2f51ecda74f0a4	28.59739	77.31310	9	City Packers and moving solutions
+d8559ee96ee1440a8d228cb478bcefea	28.75142	77.15194	5	Sure Shift Relocation Services
+d890b49e20ec4d5eb0bb03fe1eb762d7	28.66834	77.46739	5	DTDC Courier & Cargo Services, Shastri Nagar, Ghaziabad
+d8c1df57a84c486a878509ff52ebe70a	28.64681	77.21015	5	Fast Courier and Cargo Ltd.
+d9036a9080f648f594b98107f1db21c3	28.49766	77.16797	5	Dashmesh travels and cargo service
+d91758dcfd1a4896a13ba7e14d5250e7	28.20130	76.83221	5	Go2 Packers And Movers
+d92f664ccb154ba89b58b7f14ac8a48a	28.56809	77.23542	5	Interocean Group
+d95488cb336a4ea39fa62483009d53dc	28.55095	77.35754	5	Viang Global Pvt. Ltd.
+d95647c4894f4d549369889f3886e824	29.54077	75.04759	5	Trenx Logistics
+d95b130c22494b2d80486ee28eeff56c	28.46538	77.01673	5	Smart Air Cargo
+d95c1e8fc14d4d94b11cb6def45c4bc3	28.11692	75.39292	5	Trackon Courier Pvt Ltd
+d965ede638d341558d11e4c0218478fe	28.98013	77.03459	6	Vivek Suvidha Kender
+d98bfb35c1eb4b2a86695f6bef61e126	26.90487	75.84356	5	TCI Freight
+d99c46b3706348e1b41eff550846f50e	28.54791	77.27386	5	Shree ram Transport
+d9a985109f4a412b80a49722074c3805	26.87906	75.71717	5	DTDC
+d9bce8056fb2438fb187fb0dd8269e5e	28.63630	77.10184	5	Express Courier Link
+d9c0347aa5c040dfbf944ae82bd2cd98	28.44018	77.10210	5	AWL India Pvt Ltd Corporate Headquarters
+d9de156462cc4923ac448d52679053df	28.55597	77.10470	5	Delhi Cargo Service Centre
+d9e12208532b4e6699404b5af50119db	28.61112	77.38648	5	Columbus Integration Services Pvt Ltd
+da05e1a9e0534d91b6f8a37f8964e8d2	28.52213	77.21477	5	DTDC - Shree Balaji Enterprises
+da12b2893a9a4bacbdcfa49faf804edd	29.68587	76.98936	5	Lavanya Courier service Nigdhu
+da19796f6e2c46d8b5e4d5f9e7225ca6	28.49266	77.05825	5	Pragati Car Carriers
+da6cc1709e0643059977072cf01d31ac	29.50308	77.05107	6	Indane - Satya Gramin Vitrak
+da80ba380ee247168bc70e509ac0027c	27.56634	77.46118	3	Shree Ratti Building Material
+da862973fc8f4a2c8df9fc012e519095	29.53217	75.03235	6	JK Tyre Steel Wheels, Rattan Lal Singla
+da93f4be4dde45db879161861ee4be76	28.68488	77.12626	5	Movers And Packers Delhi
+dabc32588e8a448a813bffe6b8b56562	28.71259	77.11579	5	BSA Logistics
+db47b091078948f8bc67544031f1f141	28.63543	77.46235	5	Manvi Logistics
+db73655ccca24b02bc7a938b98aa8409	28.63955	77.03660	5	BLT Packers and Movers
+db90cfc93cdd4e8a9b5427ac85a5e066	28.64179	77.22181	5	Delhi Andhra Bangalore Carriers
+db991fca56bd4fc7a67e6edf5f87e66a	28.53038	77.27220	5	Aeroship Freight Solutions
+db9cbe447c91464287b9a8e3e7e6a3fa	29.97037	77.78258	5	Rama Goods Transport
+dba341891ba1406287a8f87c9c3e2718	28.54110	77.28354	6	Dr. Madhu Roy - Best Obstetrician-gynecologist in Delhi | Apollo Hospitals
+dba942b1955b49f1a679c091f136ad2a	28.37438	79.42997	5	V-Xpress - Shahdana Colony Branch | Bareilly, Uttar Pradesh | Express Logistics Solutions
+dbae4e8fcf984d3f8ee0bcbec14b950c	28.50510	77.04763	5	Vivo Logistics
+dbc11c7436934ef5909c8f1404acbe80	28.63071	77.27759	6	Dr. Sanjay Kumar Saini Homoepathic
+dbe9f7fa1de1472ebf674c70b6757ab4	26.90590	75.73391	6	Packers And Movers Jaipur
+dc01498f63b4454f97900b633bbe26dd	28.39512	76.96143	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Bariatric Surgery | Hydrocele
+dc1758dfb06f4c7595117bfa408482d6	28.66152	77.28701	5	Blue Moon Cargo Shipping
+dc5b50c59516455299d59cbfac4adf1f	28.61631	77.03153	5	A.K. Logisticle
+dc87c32f443f41ddb34af943f31a9072	26.73260	77.03374	3	Dilshukh Ram Babu Lal
+dcad45b3e043489e87336672c5c1d08c	28.55561	77.25006	5	Jindal Packers And Movers Pvt Ltd
+dcbe393faee9402cb09824d427d8cdd8	28.64624	77.36392	5	Raaj Packers & Movers India Pvt Ltd
+dcc40cdd09e841e3a41010ec268c458b	28.26168	77.39882	5	Allied Trans Way - Packers and Movers
+dcd1945972c14694b2c6c877a2cd2f6f	28.53732	77.23039	5	Shri Karni Air Couriers and Cargo
+dcfe57a2cffe4fee98eb432dd8c7a055	28.96945	77.67896	5	Sharma Packers & Movers
+dd2cb9339922479dbd08cc8a214fdb1b	28.56721	77.22819	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Bariatric Surgery | Corn Removal
+dd2e192e4b6340f3b0bd719ca3d9d757	28.65462	77.21992	5	BLJ Courier & Cargo
+dd39b995a5384245b6fc6bc868f5d851	28.50197	77.16863	6	BDG International (India) Private Limited
+dd3ffa7db0914b708484b047a771058e	28.53374	77.45945	5	V S Logistics
+dd413947e0c44b6c86bde10558140be9	28.66211	77.21613	5	Delhi Kuchaman Sikar Transport Company
+dd5245a4e00d4e67a1f0fecf38d83458	28.54762	77.12739	5	Fabulous Freight India
+dd992de4ffa2475bb7af0898669385d4	28.62910	77.08108	5	Anax Air Services Pvt Ltd
+dda44d0000a84a05a9791fa6cb078ad5	28.45809	77.02987	5	Pal Roadlines
+dda4ca5f150349d4aa9be31ab30e654c	28.64666	77.41481	5	Yolojet
+ddcbe6e93c1143c3877658419b74a960	28.72007	77.01218	5	Kanjhawala DTDC
+dde6804bcf7445998844a0adf56d29cf	28.74171	77.14773	5	Tanwar Roadlines
+ddeea98be0c6469a8749791a815b4f49	28.51859	77.27589	5	Falcon18 Imports pvt. ltd.
+ddf586903cf6429cb1b9dae54947790a	28.65947	77.21860	5	Delhi Saharanpur Roadlines
+de58c0b3bba542f19f5797ab5037f5dd	28.61196	77.28438	5	Tirupati Logistics
+de60f5790931474db56c6f3625f4cec1	28.95556	77.73184	5	Premsons Enterprises 25/5 G Block Shastri Nagar Meerut-250004
+de6f235e103a4af9aaea40d8517b8d4b	28.55889	77.20638	5	Om Sai Worldwide Logistics
+deab84a4527043eabc5398cc3403d3b0	28.52706	77.40040	12	Detailing Devils Warehouse
+deb1a5cb8bf84b51ac629a5e67fdbbbd	29.89709	79.57497	5	ग्राम सभा द्यौनाई
+dee8ac3d096642c89ed28243d5aa0870	26.87236	75.80168	5	New India Transline PVT.LTD.
+df0ff406831146ec863facf09667a001	29.12255	76.40885	3	Choudhary traders
+df1814841e7b4d3ea0bc764a2931126d	28.68199	77.43469	5	CVM Logistics
+df2788f1950b498fb4992e7200fad374	25.12952	75.85169	5	Shree Nagpur Chhattisgarh Roadways
+df3c560bc972454c953137c3b0822668	28.61364	77.21027	5	Holisol
+df52c5afefec40fa9c38f3aaa2b376bc	28.97561	77.73295	5	Dhanpati Packers and movers.
+df52d6fb00fb4439b198b1556aee7cfb	26.95415	75.74709	5	Bharat Setu Overseas
+df8aa920120c48839e4f48b4070b0034	28.41034	77.04246	5	Velocitywave Logistics Pvt. Ltd.
+dfca58d09c5844319e0be33084e4354c	25.99338	79.15363	5	ParcelKaro
+dfeb1245642843e3adab5c2941301b20	28.63339	77.22214	5	White Water Logistics
+dfebe1efc4514ed09323ce09227b7749	26.79878	75.81717	6	Ravindra Singh Karnawat
+e000324bfdc44172a4ae2dffa74f6cde	28.68966	77.32763	5	Pankaj Transport
+e02bdfb773984faf993c9da7f83a0fef	28.74960	77.24837	5	ShipBee Couriers
+e02fc25b45e641919190d8bbc3f2713e	28.53633	77.25322	5	Malik Packers & Mover
+e03414c1f74f4e89abf8ccd84a7b3450	28.49871	77.28754	5	CRM Logistics Pvt. Ltd
+e05e92ab04024722a069382922523cff	28.49766	77.25586	5	Asia Shipping-India
+e07199b71be34ea69ddee53cb1969531	26.91092	75.84206	5	Patel Roadways
+e07cda6aa79a4c779c03eb497260fd68	28.54879	77.12981	5	DTS Cargo Pvt Ltd
+e0a866501395465fad0215ca35c46914	28.34990	77.06552	5	Packers and Movers
+e0aa1b6f09414d148e69e9749f0058be	28.56087	77.27121	5	Shipmiles
+e0ba47de49d34e7285a2ec3440263020	28.66011	77.21830	5	Chadha Golden Freight Carrier
+e0f212a319ee4a3687758d8e6975c3fd	26.67591	78.36726	3	Deepak Building Material and Supplier
+e10978da6a4a47ed9abaa24005e8e6d7	29.38923	76.96801	5	Shree Maruti Courier Service Pvt. Ltd.
+e1208b20117543f5a14115b7eb8feb97	26.91845	75.82867	5	SKJ Express
+e1325d665eae45ebb52ea818415923c5	27.89033	76.29787	3	Smart Building Decor and Solutions
+e1416a44b6a84a5e8e8492aa42c5f357	28.64989	77.15719	5	Disha Cargo Care
+e15ed9df79b647668febbb5399783eb5	26.91535	75.79602	5	Rajasthan Transportation Service Company India
+e17dba1731bd428099fa86511606debc	26.90780	75.82694	5	Orient Roadways
+e198303a327449dfac44aac8a47a72a8	28.61363	77.08703	5	SAK Logistics
+e1a47d5a2a8b4ef991af25f23be91ed3	28.49180	77.08135	6	AIT Worldwide Logistics
+e1c823b8cf8649a6bb434c7b8197b1a1	28.68750	77.00985	5	Delhi Gowahati Transport Service
+e1cd6dc5d7cb4a3e910eb6fde532057f	28.54913	77.13121	5	Avikam Logistics
+e1d7c595987c46a4b18276e9cd9d2541	28.80132	78.76094	5	M.R. Cargo Movers
+e21f4de4c33747a383284bfdc14099ec	28.70993	77.13496	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+e2468c66ef554f09a6511852dd266b3f	25.44917	78.56550	5	Trackon Couriers
+e25fceadba4145b59f96ffbf1b54e440	26.92447	75.80846	5	Raj Roadlines
+e2691b78962744ec8871346d4942cd96	28.54714	77.21587	4	Vedicline Personal Skin Care
+e2911db9aadf4eec8759bfd579cdd773	28.37807	76.93939	5	Life Line Road Carrier
+e2a3be330c9e431084d2f45e591a4bb5	26.78105	79.03019	5	DTDC Courier & Cargo Limited Etawah
+e2b7cd04eda2479fa0d0a48ea92ae145	28.53462	77.53538	5	DSV
+e2cadd83373b4adc96bf21ca8ec75f7d	28.52240	77.06299	5	Gati Xpress Packers & Movers
+e2cbafe046de4849a8b9aa7a98511614	27.39022	78.97277	5	Kanpur Delhi Goods Carriers
+e2d6a269b3b6488f98d4b170be088f6b	28.53294	77.45374	5	AAJ Enterprises Pvt. Ltd.
+e2e12dc52c91430e879e2c0cc1fcf475	28.61203	77.11558	5	Globe Overseas Inc
+e31300396f7f46ca9846d367b6c9b4dd	25.85521	76.80214	11	Durgapuri Railway Station
+e3569aa9b3f846d18ea53002a55b9858	28.55455	77.28910	5	DanishAliOverseas
+e3754bf95c5e4123bf0080b05dbf79cc	25.31523	76.51500	3	Raza Building Material Supplier
+e384e22813da4655869a68f12b6cbc76	28.38444	76.97186	5	Sandeep Logistics
+e3923bdf96834099a8722b9c9d6aac2e	28.64889	77.28137	5	Narang car carriers
+e39b19b1276f4f3da1e0fcd7445789be	28.54432	77.12306	5	Skynet Express India
+e3a46eb96d274ad792f3cea609924550	28.48448	77.52596	5	Om Logistics Ltd.
+e3b22d1825804e81b3df27e456476c03	26.84089	75.81130	11	North Western Railway
+e3cbf1b71ae541cca9692161e1670b9f	28.64964	77.13544	6	Speedage Logistic Solutions
+e3d2606e624d49828b34af34c9b45543	28.56077	77.07208	5	VVM Exim Pvt Ltd.
+e3d7af42dc0d41c0b8aca8b8ec85310e	28.47234	77.05277	6	FuelBuddy - KRISHNA SERVICE CENTRE
+e3ee8070a6fd44edb0a3669fb877098b	27.96689	75.12977	3	Kohinoor enterprises
+e3f0311c996c4c8f8b0da945af7002d9	28.66443	77.39898	5	Jyoti Road Lince Ghaziabad
+e40df2aa0087442e9eae026a3a8ce855	28.33176	77.31467	5	Balaji Logistic Service
+e446746269ff4ca8ac654c9eac43c777	28.59533	77.06706	5	Dockyard Freight Movers
+e4962d829ee7463c9ccac5700036166b	28.67838	77.09433	5	Safe Express Pvt. Ltd.
+e4b6a8017c7d4da1a80ea287c5d7ae68	28.17889	76.62394	6	JK Cement - YADAV BUILDING MATERIAL
+e4c603ad5dfe4f249eceb75cd9b9a94a	28.54959	77.13596	5	Orangestar Logistics Pvt Ltd
+e4f16bfbab89496e93698afbb80e894c	28.54869	77.01939	5	Arena Cargo and Logistic Pvt Ltd
+e4f9fd0d63804af1ba9008968201f4f2	27.89278	76.11453	5	A S Group Lujota
+e50c75c872e84d7888763055a0359aaa	28.42939	77.32218	5	DTDC Courier and Cargo
+e53a9d5442b747f4b3f2a926b43f1daf	28.83140	78.76570	5	SafDelivered SeAir Shipping & Transport Services
+e56508522f844999bbd91ab54c16a925	28.73679	77.15460	5	Gati Cargo Packers and Movers
+e581405041a44c0395d2cfcd531fb82b	28.44002	77.01307	5	Fastrack Logistics
+e58d26f0d35d4807a37d45da59291511	28.62902	77.12338	5	Shipcon Logistics & Supply Chain Pvt. Ltd.
+e617610200d1442da7fa94180445d90c	28.59230	77.33385	5	Ocean Gate Cargo & Courier
+e627e66c8e194698976a4fdb25c27714	28.59163	76.66170	3	Shree Ram Builders
+e63c929fb33a41dbae41e47b8fa75874	28.54511	77.12403	6	Alfa Packers & Movers
+e65462591e644aceb46ad6766e59d232	28.48083	77.04724	5	Pcl Logistics Pvt Ltd
+e65bddca3a7746cca20d891038797ab5	26.49491	77.99394	6	Indane - Jhundpura Gramin Vitrak
+e692ac04e8444fcdb662826bfb7ef76d	25.43931	75.63025	5	Mayank transport company,bundi - Rajasthan
+e6c00f9d2c67476dad354808eb7bb4cd	28.62697	77.19411	5	Krownshipping Cargo Services Pvt Ltd
+e6ce7e5b3e414ce4903a682e9805a4eb	29.04660	79.68400	6	Indianoil
+e6dea9a558a84d81916cd916a621a367	28.95058	77.76033	3	Santosh Marbles
+e6fce6eaf2324dd9be2f8d8ccd5c1c29	28.57981	77.05876	9	Transline Packers And Movers
+e73622662fbb48a8bc79223e6fb386df	28.64961	77.27978	5	Unified Freight Services
+e7ee16a4ad964b76b770c66f5147d093	28.99422	79.74501	6	Indianoil
+e8091cb4fd894387a4c7b3c64304adac	28.53674	77.27904	5	SRS Combined Cargo Pvt. Ltd.
+e80bf7341de14ae9a409725ff4d2dea2	26.99524	75.77168	5	Chitransh Traders
+e82639ae0c4f447f8a718870801e8c41	28.54725	77.10587	5	Honest Cargo Services Pvt Ltd
+e83b3927595b4950b39e563dcd079cdd	28.64992	77.19106	5	Whip Logistics India Private Limited
+e85e0c501bfa4647b8f4cc8ab601ed22	25.40156	79.74103	3	Kashi builders
+e86cc71e7d834b64b068a7cc8de65bfe	28.63247	77.21960	5	Delhi Paradise Express Transport Services
+e88e70e9905547bb8a6efd503c78f77a	28.55737	77.17247	5	South Delhi Packers Movers
+e898ab5875504c5ba4077f8d31d16c39	28.45371	76.99140	5	One Planet Cargo
+e918ef35a2e84383b1b4365ee3f4b495	28.74251	77.14875	5	Profitruck
+e96afd2f531046f5b5857de296da8fac	27.57106	76.63848	6	ShriRam General Store
+e990b3dba1f1473d8987a6eb100f8ffa	29.93408	78.13500	5	R R Packers and Movers - Haridwar, Uttarakhand
+e99e4ea2a5914a1c88e36ae97ffefcda	28.50596	77.08637	5	Info X
+e9a9f706713b454fb31a749c6553f8c5	26.13450	77.13700	11	Birpur Railway Station
+e9aa4bc0184b4482a2c438499c55e3da	28.99721	77.03346	5	Star logistics
+e9ce7004fffd46dd87a875da7f23a4d7	28.53377	77.15275	5	DTDC
+e9fd7a6607624ab8ba715e4a1e66b8a0	28.68678	77.32487	5	DTDC Courier
+ea25024e37444ee19df223647f949d47	28.79845	76.13364	5	Inland World Logistics
+ea274f85eb5d4058ae1582bbeda88826	28.54381	77.05101	5	Retro Packers and Movers Private Limited
+ea39dcc0354341d9941a26707781231c	28.55105	77.13144	5	Zipex Global Logistics
+ea3d845bf5084c5a8e027aee7a5e74c6	28.49785	77.00685	5	SV packers and movers gurgaon 9266803806
+ea407559582a4cf185a77217b6fb1941	28.65057	77.19319	5	Anytime Logistic Services
+ea520c6d2cf74312a7b233c77d5da679	28.43332	76.92290	5	Gateway Rail Freight
+ea6240d667b745c4911ff0f66cb76085	28.57266	77.07665	12	Self Storage India Warehouse
+ea670d22381d4e8091edb53d88a23b6f	28.59088	77.04366	6	RLP Cargo Logistics
+ea996f6b5621447fb1e9144e446ebc8f	28.58065	77.31751	5	Cormorant Shipping Services Private Limited
+eaa48671a7244214b778c166b352f5ae	28.57455	77.23002	5	BSA Citi Couriers Pvt. Ltd.
+eab2757187c849018403b1f0c263bd7e	28.42596	77.09453	9	Packers and Movers Gurgaon Sector 56
+eac33225dcee48aba87c27cf62217bef	28.33388	77.31864	5	Transport Carring Corporation
+ead04023abb94b2e896d05bab66bd8cb	28.70385	77.16181	5	INSTA POST
+ead66d2963774d7fb9cf7ee4f3b57a5e	28.66258	77.14658	5	United Cargo and Travels
+ead7251b10714b89addb4a8234067d58	29.11133	75.82324	5	BaBa Bajrangi Transport Company
+eaf9fbc7084b4e2c8468c1f370e7997c	28.36191	77.28063	5	Baghel Logistics Transport
+eb09eabba79e49908dc62e6c7493d269	26.99031	75.78675	5	Gangour Logistics Pvt Ltd
+eb0f1cad55bf457596dc4a0653fd70bd	28.54748	77.21317	5	Lipi Exports Private Limited
+eb13f39f92f2427497c862bc6d82a731	28.36792	77.30247	8	Micro Powder Tech
+eb2e84165110434bba23ac64f744dfe7	28.69162	77.14917	5	Surya Logistics
+eb68797bc3e9452fb6725bdbca4a4a13	28.43393	77.06912	6	Dr. Rakesh Kumar - Piles | Fissure | Fistula | Circumcision | Hydrocele | Varicose Veins |
+eb6bd5f39f204bf9ae3e2fe3fc7f4e7b	26.23517	78.14188	5	Shreeji packers and movers, Gwalior-M.P
+eba913c265db4efc97635da8397666a9	27.26878	77.80862	3	Deepak Building Material - Ambuja Cement
+ebad0c044e584cc086eac67facf11a7e	28.04682	76.51940	6	Indianoil
+ec22bd5717a64c0bade9591fc7939d45	28.51727	77.16577	5	IIC
+ec32cf0bf24b4240863eb887ac308e39	28.63249	77.21734	5	Bsa Citi Couriers Pvt Ltd
+ec5ca9a976894043b4e1e9ddd74e1c88	28.53461	77.29854	5	LBS Tempo Service
+ec6472ccb35e4649811d866f5a0f6006	28.50478	77.40293	5	Atlas Shipping Services
+ec7a5f98d9844f09b39ec3c859cc3597	28.42094	77.10080	5	Aardour Worldwide Logistics
+ec974984838f4f8995174b5edc83f02c	28.53802	77.28861	5	Blue Dart Express Limited
+ec9d4d7ce2d84b99a8e7114b8df2e08d	28.64473	77.22564	5	New Akash Deep Freight Carrier
+ecc71fb824a14f6fbde4d7976fc26423	28.53800	77.27262	5	Ocean Pride Logistics India Private Limited
+ecc8d9227cd249faa7b7ecfbf77d4312	25.70687	77.45647	3	Balaji cement brick factory Bairad
+ecdc4fec4e7940a1b3cf11b44cdcc543	28.56006	77.05967	5	Shivam Cargo Packers & Movers
+ece81d0084954d0aa02cf77e30f20370	28.54664	77.12520	5	CG Logistics Private Limited
+ed160ccf72414a7896bd99a412404077	28.52620	77.28953	5	E-Shiplite Logistics Pvt Ltd
+ed1b677588d94db088ccd43127f392a8	29.10453	75.16152	5	Ved Trading Company
+ed1c91c3a18744acbd8a89be424251e5	28.61473	77.21366	5	Etruckload logistics pvt ltd
+ed2de2c6df2548f1a02686d97356e1d5	27.92030	78.03203	5	Shubham packers and movers
+ed5a7973478840ed8e4a762bd7d8b9e0	28.26103	78.40109	3	Tejram Dharm Kanta
+ed6b4de902854877b732618812888635	28.54972	77.25007	5	Trigon Synergies Pvt Ltd
+ed7124fd4b86460f83c5576884088bc1	26.63918	79.26141	3	Shankar Traders Mahewa
+ed78856c9f734afbb251acee1855d0df	28.94820	77.67920	6	Birla HIL Pipes Retailer - Shri Sidhi Vinayak Traders
+ed9c17b83f3a4a5f8062003d299a4038	28.47003	77.02356	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Pilonidal Sinus
+eda6d3969cfa4d7c9938b2d40083325e	28.54319	77.12190	5	S S Worldwide Relocations I.G.I Air Port New Delhi
+edcd845ca76848acaa56440c0cc3a973	28.80375	79.20102	5	Kemri Truck Association
+ede577042b8d49ee9274ed1d3c9decd2	27.48755	77.65546	5	Shri Balaji Transport Company
+ede7515ccd8b4581aec9a33734fc516c	28.54538	77.12181	5	DELHI CARGO Services
+ee52ffe550034af99d8398a924850861	28.54095	77.12708	5	Deluxx Courier Express Pvt Ltd
+ee53c9bd189c4c02b36daa4c68672f04	28.61854	77.07488	5	PackOver Logistics
+eea55893f8984fc6a9a69af1f7399e71	28.37493	79.39305	5	Om Packers and Movers 9219077607
+eedce8aa968c4ec986ec9b16f04ad8f6	28.46267	77.03147	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Pilonidal Sinus
+eee0698142514f1ca35a0af336cff0e8	28.69298	77.15139	5	Times Logistics Limited
+eef3648e5c22428e9784e31aab93d3f8	28.68775	76.97184	6	VRL Logistics Limited - Tikri Border
+ef267923b6ab49649f0dd03ff16a0d62	28.54554	77.12719	5	Carex Cargo Express
+ef6fe89b27a044eab99a7b49d3212450	28.55967	77.05271	5	Dios Logistics pvt ltd
+efc87b540ca8476da0368158bca89725	26.84474	75.80046	5	Shipdockets Pvt. Ltd.
+efca2ed0385b48f684314cc45624db1d	28.47482	76.99500	5	Delhivery Private Limi
+efd68136955a438aa0d252b304b65148	27.16264	78.03961	5	Kaushik Enterprises and DTDC Courier Services
+efe96aac382a4a1e994b4b01430a6305	28.71913	77.17610	5	All India Logistics Group
+f0140b591831452cbd74ba02c37becca	28.64372	77.21210	5	R.S Courier & Cargo
+f038791fb9004c138390d3374afdc7a9	28.20796	76.80819	5	Aggarwal Packers and Movers
+f0570d15964a4ffab562b358436eafd5	29.93685	78.09870	5	Z.S.Logistics
+f05f0c89c2044d08ab23a02192010dc9	29.93304	78.13749	5	Shivaay Enterprises
+f09dc8cc866c44d39040bb174334adb3	28.21573	76.84605	5	First Relocations Packers & Movers
+f09dd47ffcd64829ad881c11db07d1e3	28.07270	76.57504	5	Jaswant Enterprises
+f0aa7a5c8114423092ce37d691683b0a	28.68750	77.33343	5	Shree Shyam Logistics
+f0ac4f829ddc4660be82a850120a61de	28.57303	78.56471	5	Chacha Road Lines
+f0c2f5d8dc184b17ae770da81639a329	27.20644	78.02948	5	JTCA
+f0deb25e07d3464bb1f18a67253dbcf1	28.32517	77.30921	12	Apeejay Global Logistics Park
+f0e2a6f212f04ca8949484bdb7436152	27.87112	78.07258	5	General Transport Corporation
+f104c891ac4a4227965bca0eafeb743f	28.67322	77.15244	5	Overnite Express Ltd.
+f11fced04afe45788457e7a50aa278bc	28.46519	77.00802	5	Aaditya Integrated Logistics
+f164748bad204d40b26aa63377b81f1e	28.41715	77.31001	5	Hind Global Logistics
+f19e779bfd684d4ab89f8a411b5ed399	26.92999	75.82982	5	RCS Express Logistics
+f1e3bcc6d0b2427d98741da226a2cebf	28.51686	77.17926	5	Exwork Cargo
+f1efcedafc9c4ed59fbe6db28420d4be	28.48761	77.01821	9	Packers And Movers Gurgaon
+f1f88d19e38642dfad6e4bc6e8cd8d9e	28.55105	77.13144	5	DVC Express Logistics Pvt. Ltd.
+f1fae9a66cfa4b3aaca0a8139ebfd153	28.55118	77.13155	5	AFM Logistics
+f24e04af4f8144de8679f2c9f673c088	28.61712	77.09037	5	United Global Lines
+f24eba0a8bc4444c9da8cf3d0296fec3	28.53302	77.26061	5	Aaho Express
+f277859b1cc24565b059e80a88a7b9e9	28.45990	77.06250	5	Suntek Axpress Pvt.Ltd
+f28940430e294759abe10ddd8c80244d	25.41936	77.64490	9	FastLane Packers & Movers Shivpuri
+f2ba3e657d244582b7ec1e6a75bb366b	28.44314	77.01869	5	Anil Cargo Pvt. Ltd.
+f30e3ed926444af4aedcfc5924ea6aec	27.80000	76.95000	5	RaftaarCargo
+f365435252be4bffa7c978b356c9e90f	27.15983	78.38255	6	Indane - Jai Narayan Gas Service
+f3733211df404247bc05ce561c295c9f	29.38865	76.95862	5	Shipping Container
+f37519948bd34c569f5456d87398fe66	28.56876	77.22151	5	step to step supply chain solutions
+f3994f5e2c3f448eb11ac3e48f2dcfc0	28.60369	77.06266	5	R K Logistics
+f3ced7028954438cbec6c1bebe788612	28.84342	77.09976	5	Shree Maruti Courier Service
+f3dd3faad5c24d2daf5e5899921d93a5	26.96430	75.74271	5	Shri Balaji motors
+f3e76c4dc70d4f918f964142caf7d0b8	28.59282	77.32429	5	Three Aces Global Logistics Pvt Ltd
+f3ea2eda889c4bb593a850b221e9514b	28.50867	77.06893	5	Sunschein Logistics
+f42f855089ab44dfaf13842481d934b0	25.61380	75.28301	6	TAFE Massey Ferguson India - S.K. Motors
+f42fae998dd542318026569eb3512515	28.64161	77.21571	5	Akash Ganga Courier
+f4856bdaedca46ffb0c3fa0179968889	28.39217	77.05915	12	Pepperfry Furniture Shop/Store in Joy Street, Gurgaon
+f5366ba52f0b4cf582214e6afaef6cd5	28.53378	77.21452	5	ARS Logistics
+f53e1c8ee973410b959c8e11a046e6ba	28.68399	77.12857	5	Max Worldwide Cargo Private Limited
+f547c7789e274b9e90afb229da00d85b	27.58049	76.63229	12	JK Super Cement Authorised Dealer (CHOUDHARY BUILDERS)
+f556895dd0c14daca4fde0c17512920f	28.62416	77.13447	5	ocean sky freight
+f5c60e497a9348dea25aaffb375515c9	28.63633	77.35766	6	Dr. Mohit Bhandari - Best Doctor for Weight Loss | Bariatric Surgeon | Robotic Surgery | Endoscopic Surgery
+f5cb1562dbad4c8dba6f4c736f12f4b7	28.66020	77.21600	5	Ashoka Transport Company
+f5d92226150e4061bef6961c50bab7d1	27.22226	77.93433	5	Anil Kashyap
+f5f29cfc110f4e9e8f2413879c9aa899	28.45142	77.01256	5	Shivaji packers & movers Pvt Ltd
+f600ed0d17bd47618f4e6de11042e3e8	28.58776	77.37916	6	NoBroker Packers and Movers
+f645dca178bb45b48d516a2f9e9fb965	29.14371	75.72340	9	Safebox Packers And Movers
+f67113d99faf4b1691708ead08b19f59	29.46625	77.69574	5	Jagdish Transport Company
+f67dce574c8148b996887d9f66ff8117	28.52180	77.39868	5	Ram Packers & Movers
+f690e1082f024bf2a57a00f985f26569	26.90294	75.82362	9	JKR Logistic Packers & Movers
+f6abd0fbbd7a4b73b489f80541b60219	28.55082	77.24969	5	SS Cargo System India
+f6af35509e0943359c736be4bd614135	28.52240	77.29498	6	Dr. Madhu Roy - Gynecologist
+f6c0a460f73a4cc3bfeb602c5b6a8836	28.51911	77.28333	5	Vin World Express Pvt. Ltd.
+f6cd50466cdd4252a3c72a8d04427ec1	28.54383	77.05101	5	Superior Packers Movers Dwarka 7042550355
+f7344ddc6502447a8a7ef50465ec86c8	28.73918	77.15007	5	Asian Roadways
+f73bbd7f1d974b708c66ff4d5c5426c3	28.58335	77.31489	5	Wave Logistics
+f7437bc3b1eb4492924c37797120bff1	26.94321	75.75053	5	VML Express
+f747f58466544485bf059f8e6d2a2159	28.63529	77.22486	5	Jaguar Enterprises
+f749a9a486e04e72ad76a5d6fd691315	28.66426	77.37609	5	Packers And Movers
+f768386887d64ca298b90f49f40f099c	28.04507	78.42576	3	Duraguard Cement
+f77d8263a947439b8c38d0b6167cf924	28.63688	77.11146	5	Dcsc- DELHI CARGO Service Centre
+f7bd66bc3110417c899b191281c2e730	28.62879	77.27737	5	AAA International Courier and Cargo Services
+f7c2ea9159844138a1ea61f7c324dc7f	29.44697	77.70115	5	Pawan Transport Company
+f7faefd1d0014d1691cf6bf1ec82f959	27.60239	75.15216	5	Chandra and Kalpna Cargo
+f81cdd1dc3344bdcbbb7338ee35fa16e	28.30656	77.29538	5	Malai Freight Carrier
+f8494641951d4fd99bb84b4d310e4b0e	28.62853	77.13295	5	GPX Express Couriers
+f88d1249c1a645228ee011a32d4a6782	28.96394	77.57223	6	JK Truck Wheels, Bharti Bulk Carrier
+f890393e33af496f86b203b86c70eba9	28.58138	77.31440	5	Namkala world trade
+f89a63e3ef2c4523b4ac524c4093b5f6	28.53221	77.05271	5	Anand Courier and Cargo Services
+f8befd34abb84e2cb5a2aa5d9ad35b61	28.35978	77.32018	8	Sai Chaitanya Coaters
+f8cd39b3e51b422daaee1caeb82a02ea	28.63175	77.21967	5	SD Forwarders pvt.ltd.
+f8da7dae5e654d0db509869e7e39ce94	28.60204	77.29811	5	V&S SeAir Logistics Pvt.Ltd
+f8ddadf6175449f9b11d8d0bb6c799c6	28.53003	77.28145	5	East India Transport Agency
+f8df0c084d134687a81d62ccd586c154	25.95580	76.22007	3	manoj traders pachala
+f8f55db4f0524255898e6c86194063cf	28.39405	77.30381	5	Flyking Courier Service
+f8fd6fc7f09049a2941f484a3fd29d0e	28.71106	77.16091	6	Dr. Devendra's Heart Clinic | Best DM Cardiologist | ECG, echo, TMT, Stress echo center
+f90524dde7e84fb094abd2339f0b3bb2	28.45503	77.07050	5	Delhivery Corporate Office
+f90e004ccbad4887a38001cdbcae7598	28.63531	77.22494	5	Logistics Solutions
+f91ba15cc99b41d8bfce85ef91659f0e	28.54244	77.25735	5	All cargo logistics
+f92ef561129d457093d87353d1750e32	28.49560	77.02136	5	Shivam Trans Movers Pvt Ltd
+f94a8bdf09c4494aad1516047573ebdc	28.59340	77.08055	6	Dr. Rakesh Kumar - Piles | Circumcision | Hernia | Appendicitis | Diabetic Foot
+f951a6a92f814349b17e194a7da306e2	28.51255	77.22838	5	Agarwal International Cargo
+f977cc5621b74da6aa9f5b32ae7d7118	28.65036	77.20539	6	VRL Logistics
+f9e2c3fbcad64ec3af52912c63ad8bbf	28.41926	77.04744	5	Digital Transport Service
+f9fc67a7de134a139294c3830f15a5e4	26.92261	75.80544	5	Ashoka Road Courier
+fa0fea96cac042f9b7078e95bb519de8	28.37043	77.31447	5	Akashganga Cargo Movers Pvt Ltd
+fa11a8c2a2bd4e55ae81b3dc137e3fef	28.54791	77.27386	5	Senate Freight Forwarding Pvt. Ltd
+fa14d8844f754b3f872fc33f5a49a3fc	28.98021	79.39296	5	Sandhu Transport Corporation
+fa23fabfabe54b3aac3dcc1bda4af979	28.45691	77.01588	6	GATI Packers And Movers
+fa3f6eca0d3b4ffcbc8a63597f96a4db	28.55502	77.24966	5	Amrit Seair express pvt. ltd.
+fa5f2ffb127a446b89f60bf4215b066f	28.40260	77.31085	5	Yash Logistics
+fa61f8da94aa40fd8445f7bf2a2ab874	28.67663	77.33376	6	Modi Transport Company
+fab4c85d10264979b3b6aea25e5950ac	28.62974	77.23931	5	Riya Cargo Packers And Movers 9350220607
+faebe3c5ed094de0aefdaee08d5299a8	28.65301	77.19238	5	Trackon Couriers Pvt. Ltd.
+fb0dfd371d1542699041757b6c798e39	28.33644	79.41060	11	बरेली जंक्शन
+fb2914e590364b5c96ad85d62d16607e	28.65418	77.18799	6	Ram Dhari Krishan Kumar
+fb29551ff25846519cbd67c71fd88dfb	28.56788	77.36228	6	Ramagya School
+fb4047702cf045809397a049fa379496	28.64261	77.31855	11	Luxury Train India
+fb413f31480b46208d7ae675a2695ceb	26.98012	75.78613	5	DSV
+fb4e0a1909184f0c800e02a753d147a5	28.48214	77.05750	5	ABT Packers and Movers in gurgaon
+fb6b2f50505a43c1bfd8ce6b49b6eddf	28.51942	77.27876	5	Starlink Logistics PVT LTD
+fb80c8276a8c4ac4be346801f4c50a83	28.63478	77.28539	5	Sahyojit Freight Forwarding Pvt Ltd
+fba901e745d9474fa6acc34b706a812e	28.40110	76.98235	5	Vijay Packers & Logistic
+fbb55d850ff54551871050cceba0a519	26.90292	75.73504	6	Mm Automation (Gaming Paradise)
+fbc41fdf18c84195b43731fb6cf3a032	27.39876	76.31368	3	Mh Building Materials
+fbe40a6e81114d14ba4756b19d6eb36a	28.70797	77.16763	5	Shareef Impex
+fbe544cbde054bb09b9ffa2c9180a9a8	28.60077	77.29252	5	World Wing Express Cargo Services
+fbf64a5baecf497d999c80e725758944	28.54735	77.10712	5	Cargo Channels
+fbfe3e8a605d48508f1c4c50e9699db1	28.62013	77.04587	5	Perfect Cargo Global Logistics
+fc52d9c91e7049e6926c7195c53f21fc	26.50708	79.68795	3	Shree Balaji Traders
+fc5da5c9010a48849e1a77ab97b5a1e9	28.44840	77.02875	5	Raghav International
+fc8d895cc8254d7d80c6a2a5f7be48f5	28.62466	77.29594	5	Max Logistics
+fcaf997229704977a3ec3a63dbea16e9	28.66856	77.45200	5	Trackon Couriers
+fcc13003192d4627a4af59896e3d68dc	28.40185	77.84210	6	Indane - Tirupati Gas Service
+fcde74e7350f42848b0ed45f6b0d2bca	28.54912	77.25263	5	Samaritan Exim Pvt. Ltd
+fce5eacff70d4091acd559fa1bb6c04c	28.61650	77.04293	9	R2A - Packers and Movers in Uttam Nagar/Delhi
+fcf3a627fe7946cd9cd680582a0f0fa4	28.66161	77.26423	5	Naveen Traders
+fcf5a61edefb47a1ae3e5a457df714df	28.67050	75.03974	5	GSF Logistic
+fcf7515159604509bf42516a96f66237	28.66583	77.42291	5	Kartar Cargo Movers
+fcfdf2f9d06e45ed8077a202d5f0670e	28.61750	77.02943	5	Fast Freight
+fd00d1aa9246416a842b14fab0dd5b94	28.67286	77.26714	5	Rapidship Courier and Cargo
+fd03164a5cc1455fb58acc602b915fcc	28.54745	77.10740	5	Mayco Freight and Travels Pvt. Ltd.
+fd19b80ada4542128391697afaf6e2f4	28.54778	77.40174	5	Blue Dart DHL Courier
+fd2558311d57423583f406e0035370fd	26.90996	75.84284	5	Sharma Roadlines
+fd33058fc70a4f769ad13b59f8a3fea5	28.45123	77.09684	5	FeroCrafts.com
+fd723d4c9ede4c8a857a6e005c5dc9a9	27.26223	75.17696	6	Indane - Dantaramgarh Gas Service
+fde59e8d9e8046fe907a98abe92deb2c	28.68573	77.52635	5	Amaan traders
+fe0f6b65cf1c4e538b34855d00996f2d	28.66301	77.17137	11	Pujara Engineers
+fe14c8e6d4734969ad5b67a929a3ed0f	28.59315	77.31945	5	United Seair Private Limited
+fe332837409c463397ee4b2016645517	28.62895	77.14137	5	AUM Logistics
+fe342c357d0b454788c19f32e507cc7e	26.93389	75.79748	5	Western Cargo & Logistics
+fe41438df69e4c73afea7ad3b83b4d4b	28.62206	77.37119	5	Vasu Nath Enterprises
+fe6c837adc5b4bc88412642d58e3767f	26.92935	75.79192	5	Asian Pacific Cargo
+fe7ccc9bff094d3e89e078241c40f8b5	25.59046	79.55048	3	स्वामी ब्रह्मानंद एजेंसी बिडिंग मैटेरियल सप्लायर राठ
+fead0dbadafc47c29cc238ea9c900ede	28.65461	77.23576	5	USA Logistics
+feae78ea3020469e8bdf1ecda746bdbf	29.16879	79.00450	11	ICD Port, Kashipur
+fec0ee4368374da6bced0c4afaa118bd	28.47495	77.03926	5	Chirag packers and movers
+fed8d1c3d0a241bfa374d16420ff0ccd	28.60622	77.25147	11	Nizamuddin coach care Center
+fef5c1f107a847eea0bda2b21d74f34a	28.45302	77.01881	5	Simon International
+ff2065b6b43143e19b0b9d256a0043c5	28.75978	77.19009	6	Fastmove Logistics
+ff2312cd96bd40b98ce619e200637d57	28.51794	77.50029	5	Vindhyavasini Road Carrier
+ff92a16248354b27b41184840dc2f701	28.70920	77.11790	5	ShipIn logistics
+ffbb913bcfdb47b2814d355dff132bd2	28.47752	77.03208	5	Taleram Cargo Movers
+ffd26fd7ac274ee38a76aa238ae7c2ae	28.67804	77.32700	5	PH Logistics
+]=]

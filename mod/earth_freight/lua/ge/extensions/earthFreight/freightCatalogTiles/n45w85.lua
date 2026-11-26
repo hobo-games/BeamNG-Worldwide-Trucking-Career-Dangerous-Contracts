@@ -1,0 +1,108 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+025d3835d5084caaad92794c516b8717	46.41288	-84.04016	3	The Plumbers
+09915a97b9bf4a88aa9ac2e765343c21	48.47645	-81.40044	4	C J Equipment Sales and Service
+0b6f5f82645b4f239a4aa12acc7c5abf	48.49448	-81.35635	5	William Day Construction
+0bae006a315d4abda87593aae952036d	45.65200	-84.48760	5	Central Transport
+0ca3205c3f1b40e6872bcba392d535a1	46.52115	-84.28808	4	Lajoie Bros Contracting
+0cb16a5462354d6fa198d4dcf7876560	46.29354	-83.39364	3	Rosenberg Building Supply Inc.
+0e7e64a79006496295ab10e355cd017b	46.52822	-80.91311	5	Dynamex
+1296235adc654b6bbd46cb90bf5c479a	49.68730	-83.65834	8	Boosted Customs
+12c7f6c4a08949da971c9cf3eb4a14c1	49.41148	-82.41125	5	Ontario Northland
+13149b2306634e25bec50687d06979e5	48.47094	-81.41998	5	Northwind Transport LTD
+164301286a5d497fb772b4cc5b1e4263	46.54166	-80.91495	5	McKevitt Trucking
+18a9129e750e4171820554e0b379d62d	49.06019	-81.02324	11	Polar Bear Express
+1ac130ed758b4be1b08d1882fe555a43	48.76608	-80.67298	5	Abitibi Connex
+1b4006fe8ba640d3a1271b796c63f38a	46.37517	-84.47758	9	Ken Graham Trucking Inc
+1d043cf6fa2c4736a1529d2e13fa4409	45.07027	-83.41693	9	Byrdsway Trucking
+1f041d16d36544c3a45282c9b56b1baf	45.02437	-84.68131	5	A & L Lavigne Trucking
+21761b3c2d3c46adb30cd785b3e84551	45.00600	-84.69131	5	Usf Holland Motor Express
+251c84b9211d4348a651ec98d99e5032	46.18402	-82.92778	5	L A Trucking
+268881f8597b4948bfef2ff37150f906	46.46797	-84.36721	4	Williams Distributing
+2798df9812c14c218d243df8c70e20bb	45.00653	-84.69685	5	FedEx Freight
+2a25918cc82a4b5c81d95875f170d482	46.54228	-84.31688	12	Vanfax
+36c1277378aa43a8ad29c7a40a12bf4e	46.28576	-83.57153	3	Midway Lumber Mills
+3714699a0f624cb48dec242eba619828	45.02613	-83.46457	9	C And S Dust Control
+3777609b4683460c9f98637d0eed8a51	45.40568	-84.87325	8	Skop Powder Coating Inc.
+37dd728c765a40299c7969a78eea8e5b	46.48152	-80.84340	12	ATCO Structures & Logistics Sudbury
+3a49e932ab4243b6b607131e53c33091	45.38444	-80.04740	3	Quality Insulation
+3e0ca63840244ec2a4e7cca7d44c57b2	46.47502	-81.02011	4	WESCO
+3f687f3c54494e44a807d497cfaefa18	45.25706	-81.66407	11	MS Chi-Cheemaun
+4236969cbaf7457eb95d82cd78895b6c	45.41762	-83.83144	5	Rogers City Mini-Storage
+42493b5610a84ead8aacb431a39b7003	45.35417	-84.23969	11	Onaway & North Michigan Railway Co.
+437c0b22b45f47d8a461fc85dce89f79	48.75941	-80.68367	4	Yarns
+43bcb7da5e604ca798e39a397e19eff2	46.45402	-81.17257	4	Air Support
+43c8dda8461d452fa7acb0cb4dd9bca2	45.17399	-83.69813	9	Northeastern Transfer Inc
+43e9968608f6434896677679769c0357	46.23391	-84.60372	3	Mayer Jody Plumbing & Heating
+4546994adaf5403ebfdfcdbca659f7c8	46.27422	-83.93300	3	Lyons Timber Mart
+4918afc32afd441382a70715eae62d6d	46.52999	-84.31900	5	The UPS Store
+4b2594f7965e4867b21026ee65758351	46.56050	-81.13337	5	Belanger Enterprises
+4ed22d3f095c4f57821f177b60704a1f	45.40068	-83.92871	5	Whatever Farms Trucking Llc
+52d944c92fcd4ba58a56ae0becf24bfa	45.01787	-84.68048	12	Auto-Wares
+556eb51399424adf93888cc88bcdc6fc	46.46461	-81.02853	4	Lakeside Process Controls
+5a9751eecfef464481a0a2802b254b95	46.37722	-82.63973	5	Jessie's Quality Svc
+63757fa8d1394d94affc258836757401	46.52019	-80.90954	12	Victaulic Sudbury Branch
+64e9049bc7f3436090651d1da5cae717	46.48921	-84.38697	9	Jas Inc Veneer & Lumber
+6b4a7fb933444ae9b5ce069c650907f9	45.03344	-84.69294	4	Wheel Bearings Inc.
+6c3c360bbe3a417dbe8ca7aff83e0303	45.08108	-83.43200	5	Jim's sand and gravel Alpena
+70ef527fec7245a3817bd71022fd5cf8	45.99151	-83.90214	3	Detour Drummond Building Center
+719e300372b74ac9b24d3d1dbae57919	46.21258	-82.07647	3	Pro Desk at RONA Sonnenburg Hardware Ltd
+730d769117a74f70a40c3f745e254a3e	46.53432	-80.91346	8	BBT Zinc Flake Coating
+73ad9928d9194839aaefd43c18ee99a2	46.52299	-80.95040	5	George a Gray Custom Brokers
+73dc535755c6466db9351418c55218ae	45.00600	-84.69131	5	Saia LTL Freight
+743265edc0b54c788b78ef296af1a3f8	48.51364	-81.42227	3	Paul's Construction
+79b4c04d8798482b9f7794899026eb1a	48.47999	-81.36574	8	Diamond Performance & Custom Coating
+7a46ff53d32f4f83875a37e02c56aab5	45.06194	-83.46925	8	Bare Metal Sandblasting
+7a8ab7bd681a4bf996e1673e2204d693	45.85426	-84.70262	5	Arnold Freight Company
+7ce8f8ada22c44e1a267ea2e4026a263	45.89626	-82.51329	3	Pat Noble Lumber and Building Supplies
+7dd9bde522914b4785a2f9f269cd2299	46.84253	-84.45770	3	Pro Tech Landscape Contracting
+7ea67626f1ad43cfa391b1ee98e77195	45.16206	-81.33685	3	Miller Lake RONA
+85f4b451d1ee4e97a5d5e8a7763b9155	45.05927	-83.87715	3	Alta Equipment Company
+8cd0e4368531423988b989a059c3c071	45.06215	-83.65662	5	Tulgestka Transport Inc.
+8eead86aba1c4bb5b7e6ad978b98d35b	46.37528	-84.45992	5	Graham Ken Trucking
+975b8c0ac9fa4419a23c3216ff8839bc	46.50806	-84.36179	11	Sault Ste. Marie International Railroad Bridge
+97985ef0f4304240b1ca8fe6d1f69058	46.43990	-81.09695	5	Tank Truck Transport Inc
+988b47d6d6d64a1d8ec34216c0b6efe8	45.90351	-82.45498	5	Manitoulin Transport
+998d48e35fd14a00a76e09111919fd5b	46.10462	-80.62659	3	Castle Seguin Hardware & Building Supplies Ltd.
+9ae4b20ec654464f919cee77120a865e	46.50989	-84.32271	11	Huron Central Railway Inc
+9b54481fae6b4c7e82a72c34e319e9bc	45.06275	-83.65703	5	Hansen Gene & Sons Trucking
+a10be8850cc34ed9a026a5b5d4d263e3	46.43474	-81.11634	5	Commercial Transport Ltd
+a37954500dd74b11a9c2d4a7c9c4f34b	48.55104	-80.66552	8	Caribou Custom Sandblasting & Powder Coating - Shillington, Ontario
+a4a4a579654b43cbadd4584ac7d8b3b1	49.08354	-81.00209	5	Genier Bros Trucking Ltd
+a5e58d00bf9845f09979b7201e85bab1	46.43259	-81.12228	5	Commercial Transport Northern Ltd
+aa3c6a81b42b414686a737ade10f9770	45.64816	-84.52168	5	Scrolls Unlimited
+abde35630eba4046b99912b68578405c	46.51662	-80.92446	5	Nickel City International Truckinig
+b1ca87efdc754dbcabc5d7bab92645b3	45.06573	-83.65968	5	Coastal Charter and Tours
+b1e5ed4c66124b9bb1191eadd9885558	46.47353	-81.02292	12	Vanfax
+b36fda5487bc477692e2ed873f2a0a66	45.40428	-84.67057	3	Alta Equipment Company
+b57b4d209cdf44489879a14a8d495bfd	45.00471	-84.69873	5	Con-Way Central Express
+b63b685334b34d00a77bda0a65732150	45.41080	-83.82605	9	Tulgestka Transport
+b7b541ac5a284d9a8702515db6187952	46.43516	-81.10716	5	Gardewine North
+b88b889dd0e7429a9243680468ac8674	48.50468	-81.13080	12	ATCO
+ba2e2d0778d9495e9f87b2d566776157	46.51902	-84.34730	5	Cole International | Sault Ste. Marie Branch
+bcd9cd357cd846c49846f10d38fc22e2	46.52221	-84.35339	5	Near North Customs Brokers
+bdc1e1b2a8b94379b0e62fcc21c0c131	46.48589	-81.00487	5	Canadian Pacific Railway
+be5407f2c1824872bc49db3a28ca213d	45.00737	-84.72050	5	FedEx Ground
+bfff5a7357c34604b75c4fda3e6917a7	46.43113	-81.11065	5	Manitoulin Transport
+c2d7b862b2cc4279ab4b9f9c5a1caa69	45.18021	-84.88136	3	Heartwood Mills
+c4b9248678b54e199a270dc42b44a251	46.59806	-81.20650	5	C & D Bus Lines Ltd
+c735a0ae0b14468e9fd277ab7f1da96f	45.58662	-84.49844	9	Us Special Delivery Inc
+cb99a1b974d94e2391753fdffe5a2028	45.99353	-84.36341	3	Tri-county Building Centers - Taylor Lumber Company
+ccc2253d9d1042e39f305784962b815d	46.21663	-84.36309	5	Vern Huyck Trucking Inc
+ce97c0932ce741dbb75be98ca048a892	46.51411	-84.33634	5	Cole International | Sault Ste. Marie Branch
+ced7a1c754b84287b83acf6d317fac87	46.32806	-81.58913	5	T Bell Transport Inc
+ceed67e7cfa3496b9fc8573dd5ca4afb	46.53331	-84.24328	5	Mckevitt Trucking Limited
+d37ecc2ac1ac426792dfe55a0fba12d7	46.51662	-80.92446	5	FedEx Ship Centre
+d8b350e1b1b744388f666c1759f24f37	46.48704	-81.00346	8	Morin Industrial Coatings
+db86183c5de54ea9af99bb4a9f15d9aa	45.01087	-84.68706	5	Tandem Transport
+dce7878405ac40e2b26fec4e86993ab4	46.51483	-84.34071	11	Algoma Central Railway
+e29802f7b0594e22a395d2a26651addc	46.37528	-84.46883	5	Ken Graham Trucking Inc
+e2c537c84426465fb3b054a3e25700f4	45.40271	-83.83508	9	K Z Trucking Inc
+e65437f5dcbc4990b79eda1a8f8ed606	48.46152	-81.32941	5	Mckevitt Trucking
+e7f2f70244ae4c579f7157008df7bd4d	45.12910	-83.41640	9	Everett Goodrich Trucking
+ee5c8b3dbe384e74a5b588889d05b3df	45.42663	-84.89251	8	Little Traverse Disposal
+f879799f32974e6e880a73c9c2638a05	48.47603	-81.32893	5	Quality Contracting
+f8ffe91bdd664497929b2617548ddb6e	48.97548	-80.79583	5	Northern Freight & Logistics Inc
+fb7bb057d19f4a229e6d7a315677ccc0	46.27454	-80.42243	8	Parri Coatings
+fe529d993b8549ae91f43498fe1e3fd1	46.49333	-81.01109	5	Consolidated Logistics Inc
+]=]

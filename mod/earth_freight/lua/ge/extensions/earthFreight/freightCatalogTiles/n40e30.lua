@@ -1,0 +1,324 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+022acf8e8a4d469089b862bfd4eb93ad	40.84700	31.05581	5	Kuruoglu Kerestecilik ve Dis Ticaret AS
+03090338e95f4c11961f8ed91a2034d1	40.84884	31.11086	5	Erpet Lojistik
+03192007abc14763bddb83265a355116	40.76682	30.41230	5	Yurtiçi Kargo Erenler Şubesi
+036083108d074c5abe5fc7a15747f860	40.07423	32.95623	5	Netlog Lojistik
+03941830fcae45caaaf5cccc464237b3	40.72919	30.13960	5	ANT Lojistik
+03ac43811af249deaab1e80aebc63ef8	40.84110	31.15094	5	Özçelik TUR
+040d7b77e4ce453cb382b45bb9d3f545	41.97039	33.75825	5	Uysal Nakliyat&Ticaret
+041cf04854c64a72808f8fc6ae21f697	40.03610	32.88754	5	Nakliyeci Ali Arıcı
+04ae8e797a834f23b4455356f2053225	40.16762	33.01544	5	Arı-Tur Nakliyat
+05cb0de638324c828cde0614934fd390	40.13421	32.98706	5	Sako Global Logistics
+05e62b4cb2914b92a85e80bd53c14485	40.83720	31.16976	5	GKN Kargo Düzce
+062e79eb49b743b292202b26c05c7abd	41.20071	32.32564	3	Özen Cam
+074f44605461410ca48c1e41c556aa94	40.01436	32.84848	5	Ankara Evden Eve Asansörlü Taşımacılık
+0825717fcd2648c5afa521597fe84734	41.37220	33.77110	5	Yilmazlar Taşimacilik
+08d39c4867764556a96179110707e7c4	40.73659	30.33523	5	Akın nakliyat
+090ee6526e1941faafeeda1a630cc66a	40.77223	30.40384	5	Atmacalar AĞIr NaklİYat
+0a9d8411bbab4adc84ca947d27db89b9	40.05717	32.59494	5	Ak Börü Lojistik Depolama Nakliye Dış Ticaret A.Ş.
+0ab482a855444e2fbab2c4eb52b0ab20	40.73097	31.62800	5	Mahir Güvenler Nakliyat
+0c74994178604459a56ce1d3d9c8a84d	40.02976	32.63882	5	PolarXP Ankara 1 Lojistik Merkezi
+0d1a93c5030d42ed93417d9683316e14	41.95375	34.21433	3	Karabulut Insaat Malzemeleri Yapi Market
+0f0ad9bc7df14a0f89d4dab88b7d9ecc	40.49558	34.90302	5	Şato Lojistik
+0f3ee08b04dd4103bbb856bdcfbefe3f	40.00043	32.86689	5	Beytaş Global Lojistik
+104bc5ddc93a4dfeb9e4c8f1bc54bedc	40.07884	32.61415	5	Yilnak Proje ve Agir Tasima Servisi
+11983cf701834f28a00246df2f28410e	40.73165	34.47184	5	Sürat Kargo İskilip
+11dcb1cf7c844a6eb4c4645f3f2527b9	41.42240	32.07920	4	Aras Kargo Çaycuma Şubesi
+11e1c8408ff7451aa600e912e21fb04f	40.69079	30.23502	5	Arapoğlu Lojistik
+121c7e28290044e08202028118d9c718	40.73669	30.41388	5	Sakarya Can Lojistik Hizmetleri AŞ.
+133d11f5974f4945a437bd0049d84b97	40.00531	32.77644	5	Özstar Nakliyat
+139d7674c383486ab3ba6a62b7a50a68	41.19422	32.61541	5	UPS
+15acffba7eeb45fc8555b7b9bb8cd05b	40.77203	31.31526	5	Güvendi Global Lojistik
+16717c29f61548bc869f1e77bbe99231	41.39482	34.78180	5	Köseler Ticaret Kömür ve Nakliyat
+1a0adc19936d49da95162fa756d235bf	40.12902	33.07657	5	Erşahinler Turizm Seyehat
+1b4bb8db380b438187d20fddc63fbac3	40.21391	32.68245	5	Gören Lojistik
+1cb4cc9fc7d246b88cf4e2fcbd9e9b18	41.63250	32.34167	5	Dogus evden eve naklıyat asansorlu
+1da29e90e90544c8a5f7cf4c67611f0b	41.42122	31.73361	3	Sayılı Beton
+201e43ef1c6a42d5a10afa3f911538eb	40.77318	31.31768	5	Ozan Global Ulus.TaŞ.Ltd.ŞTİ.
+202615f8b79e4404a05f5cf1ea150c4b	40.60077	33.61056	5	Çankırı Şehirler Arası Nakliyat
+206337ce87754c6d8f9d01d12fb031b2	40.12901	33.08380	5	Akyurt Nakliyat Evden Eve Taşımacılık 0532 720 10 38
+2082356d4e904a469f32679b0d10ccb8	40.55854	34.95333	5	Kardeşler Taşımacılık
+20d10a9036eb4a37b66696b5e4895eda	41.24236	33.32709	5	Esin Meşrubat
+20e73ac2db8f41b6aa4c6ed8e72a439a	40.17930	33.02367	5	Ofis Lojistik
+214421a820844173999974fed728a2aa	40.83891	31.16525	5	YK Melen Şube
+217b0ea8701c4a3288042027311de41f	40.16130	34.37416	3	Seramik Dünyası Yapı Market
+21c9037e0e2a47d0ba9ea7d78270d287	40.10703	32.60085	5	Tetnak
+220a5d9962ab4702b64b52be60766266	40.03837	32.89636	5	Aktur Kargo
+226bc3fec29742e688810470e995ab7f	41.19637	32.61084	5	Akbaşoğlu LTD ŞTİ
+232e93246c2a42a08f12fb73c7a898e3	41.01540	34.03964	5	ARAS Kargo Tosya Şube
+23894f2dbf5646efb9516bd4de809a8c	40.97670	34.79608	5	Özşahin Nakliyat
+242e5b6053534de7bf25f6c8b0710982	40.40878	31.84830	3	Mamuroğlu inşaat
+259a5c4aef354a77902b3ddb61948902	40.73798	31.65787	5	Bolu Nakliyat Akaryakıt Limited Şirketi
+25e216ca2fe04df5a988a9aec4493f84	40.81112	32.89095	3	Han Yapı
+26a529ed15b246299a0e216e2c8190d1	40.74616	30.38107	5	Steely Holding
+26f0c76a0919434b9ce9363e108de631	40.54430	34.94999	5	Arslan Nakliyat
+276645aef60a4fd08e40b5cbb614c679	40.84068	31.15263	5	Düzce Evden Eve Nakliyat
+27c0ece103124a19abc4124f75ed9d93	41.46462	34.77024	5	Yurtiçi Kargo
+27cde22550394c6eb2563e0bc577b4c6	40.20506	32.68096	5	Kazan Nakliyeciler Sıtesi
+27f4630057f84d5295efd839ceb51553	40.72845	31.60334	5	Kökez Uluslararası Nakliyat
+27f4e36323744dfa85295150d7396b60	40.94144	32.53010	3	Demirtop mermer
+29459686a2d247af8e581ed81db43bcd	41.45304	31.78938	5	Maser Lojistik
+2af3bcb910a54cd4a4e133d4bf85983d	40.54487	34.95079	5	Yıldırım Nakliyat
+2be4d03cd4834ac5b097f263105b1381	40.73090	31.60285	5	Karadeniz nakliyat bolu
+338afedb744c435cbc01243d42962cea	40.73388	31.59850	5	Özkanlar Nakliyat
+33bc86c78fc14d53a946658c618052f8	40.72855	31.60710	5	Karaoğlan Uluslararası Nakliyat
+33c523a45b7e4b15b69b0910f591e8b9	40.90397	31.15007	5	Konuralp evden eve taşımacılık
+34200e58359e449d9b9b7354c3a8271e	40.83883	31.16531	5	Yurtiçi Kargo
+34cd3c991dfd4715986c2f938a7c3c16	40.83130	31.17445	5	Düzce Hafriyat
+369520728f044538892671d583441b98	40.73493	31.62347	5	Abant Nakliyat
+377877407bd4454dae13e41af77d0653	44.94007	33.83042	5	Wildberries
+37becf436dd3464ea2386df85aa9baa6	40.35926	30.01687	3	Osmaneli Yapi Malzemeleri
+3835765e06464a78b760aba889a555bd	41.20929	32.62115	5	Tuğçe Lojistik
+38b7f83fe7284a53ad7c86e0002673ab	40.85354	30.95446	5	Düzce Çakıroğlu Lojistik Aş
+391c30230e004ab098553bf77e330f5f	41.63710	32.33688	5	Miray International Shipping Agency & Trading Co.
+39375b114d284951969352283f76572c	40.77402	30.39560	5	ALTIN Nakliyat
+3a18f05e83b64871af988a9901323144	40.16910	34.83947	5	Çorum Çelebibağ Köyü
+3b013c6c58144a60b3f51814d1659896	40.80743	30.40263	5	Senkron
+3be3f1aa2e294f15ad5fe983bd7d6c45	40.79652	31.24863	5	Düzce Mng Aktarma Merkezinde
+403cbd9f44a346fe8b9e44b876e068ce	40.80070	31.24355	5	Taşhan Nakliyat
+40cf229319364268a0e5f09198547fed	40.73389	30.40350	8	Systech Boya
+416fc91508884d2bb14671b0e087546a	40.84066	31.14323	5	Exim Teknoloji Park
+42f744b99d7f4b3bbb92aea71fb52c21	40.07124	32.62446	5	Maydonoz Döner Lojistik Merkezi
+44bf831390814b008c0ee218dc5e7bef	41.21180	32.64360	5	Akbaş Nakliyat
+44cb626074464ce2851d5cd54d085e00	40.85809	30.28828	5	Sakarya evden eve nakliyat
+45748367ccd54ee481381361b2a6de83	40.04749	32.60207	8	Ay Yildiz Kaplama Ve Boyama
+45ba7c0f6cd44523b47a35a7c35f8515	41.42657	32.08321	5	Filyos Limanı Nakliye Hizmetleri
+45c44177b36947f487a8a0b30f6b94a1	40.09560	33.40938	5	شركة النجاح للتجارة والإستشارات والخدمات العامة والشحن.
+46c5cb63f9cb450c91347023ecf06650	41.21700	32.76100	3	Tekzen
+48db9c69c6b24dd598199c10190da746	41.89123	32.99932	5	Cide Kargo Lojistik Cide Otogar
+495f1bbe5f224a1588ca519d4c8dd227	40.73472	30.38570	5	Yurtiçi Kargo Sakarya Şubesi
+4a3b1ed4ed3545409a4573b19a34a36a	40.00614	32.80993	5	Halitoğlu Nakliyat
+4bd23ff2ebaa43c28635f3060922700e	41.08361	30.72168	5	Nur Evden Eve NaklİYat
+4c19d5185e304474b80decde4a849c44	40.01594	32.52794	5	Sincan Asansör Kiralama Kiralık Asansör Fiyatları 0532 720 10 38
+4f250e36c0d84e4fa559824598608ee4	40.01835	32.51644	5	Sincan Nakliyat Evden Eve Taşımacılık 0532 720 10 38
+4f308abacce04dddaa1063eee1919379	40.78277	31.15550	8	ZE Teknik A.Ş.
+4f730daaca2f47cb9f03f237cf1c8626	40.81389	31.24487	5	ÖFY Grup Hafriyat Nakliyat
+51418047da784da281fd02bd8e45faa8	40.83575	31.15503	5	Düzce Velioğlu Forklift Kiralama & Çekici
+517a2b50e041478b8c823b20e4d90422	40.72125	30.41291	5	Sever Lojistik Nakliye Organizatörlüğ Ltd. Şti.
+523d06e33376472eabb206f0774d1659	40.77088	30.37900	11	Frensan Demiryolu Ekipmanları
+52de81675fcb49aab53ec0a6d4294ed4	40.73323	31.61016	5	His Lojistik
+54460534bb2446f9a6c796041b08b3f3	40.47172	32.64730	5	Erduran harfiyat
+5495be6949b34eaebe22deb6b541cd48	40.03165	32.63491	8	ÇKS Elektrostatik Toz Boya
+54b38a695eb242a28752e02d9ca8f890	41.44357	31.78156	5	Gülen Nakliyat Evden Eve Ilden Ile
+5521f5f5bf8b46ec8db9e340cb55e1b8	40.67143	30.57756	5	S.s. 111 Nolu Karapürçek Tırcılar ve Kamyoncular Kooperatifi
+556bc66815a34a63b6b20a0f6e094947	40.84521	31.15765	5	Sürat Kargo Düzce Melen Şubesi
+56ae715d18304cd88496ed393917cf96	40.72678	31.58641	5	UPS Bolu Merkez Yetkili Servis Saglayici
+584e8ea9e64e4a9c96a2b9ac9ec71476	40.83487	31.17336	5	Bilmer Express
+5a86d7fe76c94dd98204c2b3469001e4	40.73221	30.42919	11	Famec Ltd
+5c0b0c6292694db89560a8376722c97f	40.96111	31.44400	5	S.S. Yigilca Damperli Kasali Motorlu Tasıyıcılar Kooperatifi
+5c872aeb01634dad827ef7657ab76608	40.77310	30.39203	5	AltınEvden Eve Nakliyat
+5c9eaf374fc34e1796e227b39ffe41ca	40.78603	30.40099	5	Enp Polatlar Ltd.Şti
+5d49b1386a0d404b999d67e55441dc7f	40.06155	32.64816	8	A star kumlama boya
+5d8a20a9891c4114a85777d106d919c2	41.17788	31.38377	5	Ereğli alaplı nakliye
+5daacefd9172423d9955194191eb9f3a	40.60497	33.61765	5	Çankırı Evden Eve Nakliyat - 0532 592 30 86 - Çankırı Nakliyat
+5e8d46a12dfe4654bd642ec0afe88a07	41.62213	32.34472	5	Akman Nakliyat
+5eae449e8181460581c06decfae864f3	40.81487	31.21679	5	Engin Tur Lojistik
+5eaebb70b8804a30a42a70ac227fcff9	40.75173	30.02849	5	Aras Kargo
+5f400f823724409c90cde4007c42203e	40.77424	31.30842	5	FST Lojistik
+601bc1dda2b14a5c99dc0429e31c8c8a	40.51438	30.24759	5	Gökar Lojistik
+60d775ead15943239794e9103fbc4847	41.50008	31.87529	3	Furkan Ticaret
+61ed11d0308644f9ad0c71165b7d490d	40.77475	31.30893	5	S.S. Uluslararası Kaynaşlı Motorlu Taşıyıcılar Kooperatifi
+621ce556572d46f698d88a76feafef4e	40.73180	31.60685	5	Kokez Uluslararasi Nakliyat
+62d19e1aa2994954bc27593318e3ebb6	41.42849	32.07487	5	Sarıkaya Nakliyat
+652bed9904ff4269bfd91634be0c52f0	40.54869	34.95759	5	Hisar Şehirler Arası Nakliyat
+657e454ba54f4000a51b188d7b9219ef	40.69353	30.26595	5	Emil Lojistik Hizmetleri
+659517f3dfb2457c9b1b5cb93667a6d2	40.72135	30.41267	5	Kervan Nakliyat
+677bd4ec6a7d4feeaaab05d342e2aee3	40.01661	32.51291	5	Sincan Karaman Evden Eve Nakliyat
+679efbc056054003a7de4c2f0f44d6e7	40.21083	32.68221	5	Baydoğan
+69265be9803540c990b3c1531c23bb35	40.28350	30.31339	5	Ünallar Hafriyat Nakliyat
+6a0b92904f774173a59c732772ce1383	41.05412	30.85085	3	Gözde Yapı Banyo Sistemleri
+6af737742b1b4b8f96d52b25e9328ceb	40.77619	30.38807	5	Kalkan evden eve nakliyat
+6bcc8187bd254202b22e14baecce77c9	40.84196	31.15066	5	Alibey Lojistik
+6bfc1a7ecdc34069a1607570e6304338	40.24049	33.02644	5	Eser Tarım Market
+6c00e3e82fcb493dbd90202483b779bd	40.94102	30.48342	5	Ferizli kamyonet nakliye
+6cd8102963214b018f029c580655dd3e	40.53490	34.91451	5	Fsn NaklİYat
+6dbff1b224cd4b92b4126131125088b2	41.02746	30.30744	5	Konakçılar Uluslararası Nakliyat San ve Tic. LTD ŞTİ
+6fbfa192965441c09da34dedb2e4945f	40.78540	30.72319	5	Ss. 14Nolu Hendek Tasiyicilar Kooperatifi
+7027b67888e648af98437ea48ce7ddae	41.94366	34.58835	3	Ayancık Suleyman Oglu Muhendislik
+70a658218d404767b6e6811ec856f401	41.19437	32.61541	5	Ulusoy Gıda Dağıtım Nakliyat
+714942912a204e03a961c7e51d9ed1cc	40.77238	31.30956	5	Kaynaşlı Global Lojistik
+728527fcc00a46b2a7e8a55d554bc5c8	41.37675	33.77559	5	Anatolia Global Trade
+73058d6d6da24c03aa7e9b588c6c9d99	41.22881	31.68839	3	Limit Elektrik Yapı Market
+734f4d3f55be4b4b8f3bcb6e1e13d982	40.68522	30.62293	5	Sakarya LojİStİK HİZ. DemtaŞ
+75c5befe069848d48c21062768bc285e	40.22518	30.15047	5	Mrjet.Co
+7667e2c88b3741008a28c5b43c48b119	40.83869	31.16292	5	Hanedan Nakliyat
+78001c20fb1d4d3cb9323113216a8012	40.16803	31.92021	5	Defne nakliyat
+7845c442cc474f83a8c421af665fc3b4	40.83010	31.18635	5	Özdağli Lojistik
+7881476c1b7d47349a399ed9517ca3e8	41.25194	32.68096	5	Sürat Kargo Safranbolu
+792e7777b9d5451a8b88baa4eb24c20b	40.04477	32.84238	5	MR Nakliyat
+7bdcec8f541844b7944fa3abbd4be2c9	40.09203	32.61128	5	Günerler Lojistik
+7c0af5272c4c4075b1132a1fb833bf5b	40.79156	31.24085	5	Bolu Kaynasli Tirsan Tesisi
+7c4900208e6a4b58b53de593fa2877f0	40.79381	30.72568	5	Sarilar Findik
+7c936f8a2beb4045ba93f4afcb321ca2	41.52074	33.74717	5	Kastamonu BIM Depo
+7df2a1bb0242428ea4032bbac47c88d1	40.12544	32.55155	5	Ersan Grup Lojistik
+7ffea90d2cc94952bf23cec443fe57df	40.66073	30.36222	5	Aslı Yüce Treyler
+801c8f0b8ad443a58893ffad2f2f6bc5	40.78067	31.27710	5	M Keskin Lojistik
+809b02c8f4034a19ac6fdd29e3b1ef3c	40.85169	31.12040	5	Ergül kargo Düzce Şubesi
+80b63ccb02c1433c999ec29796048ed7	40.73238	31.60965	5	CRC Lojistik Ve Tasima Hizmetleri
+8102993794bc4142a7e86be493a11233	40.08113	32.61855	5	Aras Kargo Ankara Aktarma Merkezi
+812becd12d7e4faabc073a6cde19a0d1	40.11798	32.59625	5	Özden Nakliyat
+8236f7d945c048fe8645ee5aa2ef773c	41.40944	32.09041	5	Çaycuma Nakliyat Kooperatifi
+838bf1dbf32e47f5ab074461eb7ed062	40.44695	32.34375	3	Er-pa Insaat
+83ea630f712046bd980ac18875eb4cc8	40.77835	30.39853	5	3 Kardeş Şirketi
+846bfe46e05542219c41608bf6cf4e75	40.01655	32.33352	5	Ayaş Nakliyat Evden Eve Taşımacılık 0532 720 10 38
+87b311b3897b4805a9ba67f8268c5ecb	40.73790	30.39222	11	Alnal Railway Systems
+898433d054914d17af48957cdf54e4f4	40.04096	32.61438	8	Elbamak
+8bfb69da8fd04e9d82695c0cf343eeae	40.74495	30.47659	5	Marina Lojistik
+8c80a8bccbb740e1bb2ff0ba89927d11	40.11057	32.60098	5	Pusat Lojistik
+8f267d2ee332481283765e0bf3436e0c	40.71340	30.38385	5	Eti Şenkardeşler
+8f845c60c2bc40f0920a09446252664c	41.88996	33.00610	5	Cide
+912d6ce8265d40d58b302e090c943809	40.54751	34.93954	5	Samtaş Özşen İzmir Taşımacılık
+92251d34a1294d41928401ffe34bb093	41.50847	34.75969	5	Kale Nakliyat Ali Duran
+9228df71a2324de182be07106d7b1a40	41.24620	32.67275	5	Cem Taşımacılık
+933a0714a058497bbd6a2eb50a671315	40.68506	30.62580	12	Aras Kargo Akyazı Şubesi
+94517dba02204c67a767784ea0b1a505	44.94171	34.07548	5	DHL
+950e3a54e03f40cc8ddaf3e2884c2821	41.62109	32.32159	5	Toksözler Petrol Ürünleri İnşaat ve Nakliyat
+955d1a4b75b24d63b8472c058f8051f9	40.64532	30.55827	5	S.S.38'nolu Karapürçek Tırcılar-Kamyoncular ve Motorlu Taşıyıcılar Koop
+9561c72061ab4b54b2b71ba4d1e6fb3a	40.13046	33.08802	5	Türkiye Nakliyeciler Federasyonu
+95630476ac5d4c31919255cb8231223d	41.38838	33.78187	5	UPS Türkiye
+95ce8363925e4219959f96956b2eedbc	40.77573	31.30940	5	S.S.Ulus. KwynaŞLi Mot. TaŞ. Koop.
+963381489ee9487d8788499ebaa36a92	40.73275	30.19293	5	Kartepe Kocaeli Çekok A.ş
+970695eccd0742a3b8573df88d41ab3a	40.12544	32.55155	5	UÇAR Nakliyat
+97235add4bbd41fd9aa9cb2c2ebfbda1	40.72303	30.41197	5	Sakarya Nakliyeciler Sitesi ve Tir Garaji
+9790b7777d7440beb2a508febd86cc14	40.72863	30.41977	8	Boyasan Statik Toz Boya ve Kimyevi Maddeler
+987a6d35280749fe9b6fd00b4ec287ee	40.08711	32.63110	5	SF Şirketler Grubu
+9895e3aebaef4378a92337b70cd35ee6	40.28210	30.31523	5	Kervan Ticaret
+99c8e26f39584560a95d0fac7c43854c	40.75141	30.02467	5	Sürat Kargo Kartepe
+9a5c93c6b9b74f0f9522b409ec2d7044	41.62971	32.34087	5	Bartın Şehirler Arası Nakliyat
+9aa75dd831654402ae6cbe8d1014b5d9	40.13354	33.08657	5	Akyurt Asansör Kiralama Kiralık Asansör Fiyatları 0532 720 10 38
+9ad0b492228041acac87fce858e0f9c5	41.13484	32.66893	11	EMAS DEMİR ÇELİK (Fabrika)
+9b7dfa59298f4fdb9651ee438cd1db0b	40.16813	31.92053	5	Kılıçarslan Tarım
+9b90a1a578de45aa972631e544bf4b7d	40.77233	30.40371	5	Yuser Denizcilik İnş.San.Tic.Ltd.Şti.
+9deea7b8559748df8f72fcb6ec168b7c	40.79987	30.43728	5	Sakarya Başköy Nakliyat
+9e89e335527945d1b015c63810852b37	40.84810	31.16999	5	Düzce Evden Eve nakliyat
+9fb9ba06975448978eebeb39c04c0693	41.20297	32.51398	11	MZA Demiryolu Malzemeleri
+a24df7efca714084b44c2d3185d7d5ff	41.21979	31.95886	5	Yurtiçi Kargo DEVREK Şubesi
+a25687f6cd9a44f5bb452ffe586fbdb8	40.00054	32.87072	5	Keçiören Nakliyat Evden Eve Taşımacılık 0532 720 10 38
+a330adc79eef4106821bedbbb291b3e9	41.47877	32.33976	3	Kahraman Yapı Malzemeleri
+a402cda0c33049acac1f60dba1524a29	40.11714	32.59655	5	Kınık Uluslararası Nakliyat ve Dış Ticaret Limited Şirketi
+a4e110ae8f2d437fb7f1388d920ae2c8	40.07351	32.91894	5	Sarıoglu Nakliye
+a51436ff683247fb8d6b2c290b54e4e8	40.03857	32.89841	5	Pursaklar nakliye
+a53c5eaa29e24f87a3b97e488797ef0a	40.72727	30.06932	5	İzmit Sapanca Otobanı
+a5b1d27a12d64fd083c36744f7161ccb	40.72124	30.41269	5	Merttaş Nakliyat Sakarya
+a5dfe4966149461aa44ad05ca07b8457	40.72305	31.46500	3	Tekzen
+a644f73206fd40d0841d91bd0d887a81	40.67940	30.62530	5	Reşadiyeliler Özgür Lojistik
+a66453c9093b415e999f720afd7b78e9	40.79748	30.43412	5	Nazmi Özen Nakliyat
+a6c0167a243442a38dc5669f32c281a6	40.70063	30.09844	5	BAŞOL Nakliyat
+a71d24468435463ba7021abad55b2e37	41.41787	33.77787	5	Ünlüler Petrol Inşaat Kereste Nakliyat Tic ve San Ltd Şti.
+a9740c80bd614598935a862cde678c7b	40.50711	30.16688	5	İzlog Lojistik
+a9845482c7a74ec78bc625902b2dc80a	41.43556	32.07872	5	Zonguldak Nakliyat Ambarı
+ac48627185e84789aadfee2e65ba0b7b	41.60208	33.83996	3	Erol elektrik-Nalbur
+ad4eaf754c7f409585808c43b298c708	40.07019	32.60605	5	MOTAŞ
+adacbad5c6284656989810e0a1cbf39c	40.72761	31.60283	5	Duman Nakliye Lojistik
+adb9eee9e2824c7197892d5434fcb58f	40.77280	30.37039	5	Elipek EVDEN EVE Nakliyat
+ae8358dfad384d909c07aafe58cc6d39	40.73026	31.61355	5	Bolu Star Nakliyat
+b0573dfc06874942ab4a43998eb67a58	44.94590	34.09614	5	Transparalleli
+b1c8a077f22d48d399eb5b45ea3d7514	41.52344	34.21903	3	Namtaş Orman Ürünleri
+b2e854536c324558a57c8602e4af949e	40.75947	30.36304	5	Öz güler nakliyat
+b37621f45f814f03a43ff77516ea4c29	40.06628	32.61906	5	Horoz Lojistik Ankara
+b427ff8228334e30ab8fc630311b198c	40.77469	30.38040	5	Evce Evden Eve Nakliyat
+b44178b1f83d46839fc6838aca553a8c	40.72032	30.05749	5	Sinirli Sorumlu SumotaŞ LojİStİK TaŞIma Ve İŞLetme KooperatİFİ
+b5aa7c80420f496ca3feb446729216a7	40.77828	31.17492	5	Takamoving Uluslararası Taşımacılık
+b5b429adbbf94db8b56bd3e3c8a118ae	40.84792	31.13765	5	Yildirimlar Lojistik
+b616404c851a43d58a7e6f0c9e6521b5	40.81847	31.69936	5	Oz Bolu Nakliyat
+b72f13b6341d4248b3d0283819dee4e9	40.70744	30.11272	5	Fer-Nak Nakliyat
+ba3caf4738b947409916e4503792af37	40.72180	32.06424	3	Yıldız Ticaret
+bbcc6baf3c7041b78d55381214039950	40.03290	32.90195	5	Sürat kargo
+bee5e8d625e24416b0dfc31b4ffa5c61	40.54824	34.95382	5	Çorum Nakliye ve Taşımacılık - Zirve Nakliyat
+bf5edf50e06544bfad70a3577f7fcff0	40.76386	30.03102	5	Taşpa Antrepo
+c09587bb196f4ba5884d45bdbb50c5d5	41.25457	32.67673	5	Yurtiçi Kargo Safranbolu İrt Şubesi
+c13a632707434d04bfd6f41d61c59009	40.03746	32.61178	5	Tupperware Ankara Depo
+c3175a81e60444388455a5e121842861	40.73650	31.64520	5	Yüksel Group Lojistik
+c3f32d3633b84deabdd0e9658eee65bf	40.68478	30.62503	5	Adali 54 Transport Nakliyat
+c56a4bd1fe5f42989e083ab7388a4b18	40.17345	31.85920	5	S.S. Beypazari Kamyoncular Ve Tircilar Motorlu Taşiyicilar Kooperatifi
+c5a3a2a97eb749c7a743386e1912dc66	40.84646	30.93672	5	Gümüşova şehir Mezarligi
+c6d202dd728347b59069ea107d1dc1ae	40.54116	34.94361	5	Çorum Ambarı Ltd.şti.
+c6f775355f2c44caa1885f7581281063	40.53501	34.91513	5	Çorum Nakliyeciler Sitesi
+c81ba34e9f3e4b69bb69095555dd8b3e	41.27280	31.43663	5	MNG Kargo Erdemir Şubesi
+c92889b166d1400cb7020150d759a2f6	40.84429	31.15453	5	Sürat Kargo Düzce Melen Şubesi
+c93a9fd4c2304252906992da7c32cb23	40.04587	32.89452	5	Hs Star Trans
+c93e667594f4471db230fb691cd1a36c	41.38031	33.77894	5	Çatalzeytin METRO Turizm A.Ş.
+c97a8070a90f4e24bc8f0c3b4aea4c52	41.45737	31.78966	5	Yanık Nakliyat Evden Eve
+c9a65deed75649d4be4f441128a35fa3	40.68337	30.62287	5	Kalyoncu Nakliye Hizmetleri
+caacb5d4bebf46819f9d935b2f020eb4	40.50573	30.16846	5	ŞAfak Madenİ YaĞ TİC. Ve NaklİYe
+cad6e07a7e934d5a93504d90e78b5789	40.01514	32.51862	5	Demirkıran Lojistik
+cd161ca055104d5ab9755c5137da6d32	41.08805	31.12032	3	Öztürkler Group Banyo Dünyası
+cdb4eb0bfd5246fa9d1c73234671fc25	40.57601	31.01355	5	Acar Nakliyat Orman Urunleri
+ce8e2e01b3a34d4c9147162be456cfbe	40.77407	30.65070	5	Sakarya 2 OSB Kam Tır Mot Taş Kooperatifi
+cf0f6119b8d44286a84d7c566689d9f2	40.10740	32.60127	5	Murhak Uluslararasi NaklİYat TİCaret Ltd. ŞTİ.
+cf7ed0e7263e41ea81a3510102b36648	40.12908	32.59669	5	Kuzey Ankara Lojistik
+cfbec64c5e384b47b7269f190d58cae4	41.37635	33.77489	5	Kastamonu Has Nakliyat Alışveriş
+d00878c41a454549b363c1b3771085e5	40.49631	31.20625	5	Ss Mudurnu 2 Nolu Motorlu Taşıyıyıcılar Kooperatifi
+d03a6011c24747ad90a553c3440d1d9d	40.50855	30.22802	5	Izlog Nakliye Ve Lojistik Hizmetleri Limited Şirketi
+d099cd8683d549c29018695d671ef58f	41.27406	31.42798	5	ÖZ-KA İnşaat Nakliyat Hafriyat
+d171b880d5b2478bba576394b727f186	40.77087	30.38485	5	Ada Dost Nakliyat
+d2e82ac37dbb42ba98db945dddbaba28	40.84847	31.08658	5	Horoz Lojistik
+d345038c343e48618f67d557d406978f	40.84748	31.09621	5	Saydam Kargo Düzce Şube
+d3690c4b153a460b8e075510f21e7c30	40.84649	31.09354	5	Ceva Lojistik
+d38fd1f4f48947029483a510983fb6b2	40.77461	30.38048	5	Borinli Evden Eve Nakliyat
+d393285a84394a1fa0d28b18cf69cfeb	40.08264	32.61361	12	EAE Ankara Bölge Ofisi
+d3eb8d909f3e47c397d963241afed9ee	40.11575	32.59818	5	Ankara Çözüm Grup Nakliyat
+d4e6ee5c0acb4aeca9f4b30c586e9e8b	40.68062	30.36558	5	Reysaş Lojistik
+d7205d14cc2848f1be101619fee8d914	41.19472	32.61899	5	Karabük S.S 40 Taşıyıcılar Kooperatifi
+d979baf5a8e44a409f8ca8aab72b8cb5	40.74752	30.03343	5	USE Otomotiv
+d9dfcd06062d40f9a6c6ab745f835f60	41.19560	32.60774	5	Mert Spot 2. El Eşya Alım Satımı EVDEN EVE Nakliiyat
+da4aba1efa7f476daebfddcea3d8b2db	40.07867	32.61432	5	Alp Özler Lojistik A.Ş.
+dc01ce57d5a74d7797068e6027cd33eb	40.50318	34.68353	5	Çorum Şoförler Odası
+dc6bf96c2eee4ac7b87176be33b30d10	40.11745	32.59642	5	Safa Nakliyat
+dd6e2982766b40429ea7580af802ba1e	40.87468	31.88581	5	Mengen Kömür Ocakları
+ddbbd1a8b5da4e79aaf5c554d8f0f487	40.77951	31.31374	5	Mavi Marti Trans
+de354b3838244ab090cb779cfa147cc1	40.77407	30.65070	5	Global Security A.Ş
+dedc20f751f44447b0c3d0a2062f74a2	40.80016	30.41313	5	Adapazari Ekspres TaŞImacilik TİC.Ltd.ŞTİ.
+e0133ca3df8847dc98ac798100b85b4a	40.76489	31.62210	5	Ankara Istanbul. Otoyolu
+e015c2cb39cb4e7191780a3a509f3f50	41.27551	31.42553	5	Çilek nakliyat
+e06aa8789b234a34a8f4842315448400	40.84439	30.94544	5	Gümüşova şehir Mezarligi
+e0e34e7dbebb4ae1a01a81e587a8bb12	40.60130	33.61835	5	Emc Taşımacık
+e13be4b5d9874fe19a8280b1d086a7db	40.65644	30.35228	8	Picasso Statik Toz Boya
+e31f66d98e2046aaa0d87d174904daa6	40.08949	31.88566	5	Irmaklar Tarım & Nakliyat
+e36cf02fe45d4efdbf5cc79417bc5293	41.19642	32.61531	5	Akbaşoğlu LTD ŞTİ
+e494c84c300444d3abe5aaa06a2b4721	40.97913	34.04274	5	Karabakal Hayvancılık ve Nakliyat
+e4a6b3c7db854b6d8adba2bcf46cdcf3	40.11306	32.59736	5	Ankara Nakliyeciler Sitesi.05358439031/Ankara kamyon Tır Garajı telefon num
+e53c18203972419ebe76fbfd989c380f	40.84977	31.16501	5	Özgirişim Nakliyat
+e75617f828b84801a4f630cd8008a518	40.55506	34.94142	5	Ocak Nakliyat Ambarı
+e87f40214df841f489bba66462e5544e	40.80080	32.19690	5	Esentepe Hafriyat
+e898472a476c4603b9f49d8db3b39ecd	40.70979	31.59677	5	Aydemir Nakliyat
+e9b200274a9f461ca40d325046b5cfcd	40.10710	32.60124	5	Çobantur Logistics Ankara
+e9bf35a463e941efb5ce9bb937fb66c1	41.30589	32.14551	5	Ss.81 no'lu Şimşek Koop.
+eaa191d211e14a08880a659a8e239144	40.08695	32.62465	5	Kazan Sarayköy Reysaş Carrefoursa Depo
+eb684b2114124b23ae151073d86a1b03	40.83166	31.16190	5	Huzur Ambarı
+ebc02c240e4d4c598622ad5e56026d81	40.12048	33.00156	5	DSV
+ec90070858fd4fa2bb7a485f57854639	40.02520	32.64089	5	Zontaş Karadeniz Taşımacılık
+ecf5d34955f24cc888dd873ba4726b99	40.11815	32.59603	5	Ankara IŞIk NaklİYat
+ee0cf327975142888c3cb2f59d5e4bdb	41.94668	34.33697	5	Yılmazlar İnşaat Nakliyat
+ee6c856fd4f149d0a57bb7e255673c82	40.09388	31.67108	3	Turgut Taahhüt Inşaat
+ee6ee0ee48b94e9db345545fad8b3636	41.27808	31.42414	5	Nehir Kara ve Deniz Acenteliği
+eeabbdf54d214bc6be4eaaa5827755e6	40.21219	32.24493	5	Güdül Nakliyat Evden Eve Taşımacılık 0532 720 10 38
+eec7e6129c1843468f5e9a8cab03a82b	41.42899	32.07590	5	Neşeli Tonga Nakliye
+efb028443fe64f43bb3bb531fa4224c5	40.03779	32.90266	5	Atak Nakliyat
+f0e93c96fcc7477381c89a31426719fa	40.76807	30.41095	5	Görkem Temizlik Ve Nakliye Hizmetleri
+f1c1cf8e8d4a4951a5de53a502731a3f	40.71887	30.43244	5	Adapazarı Tır Parkı
+f1d7871d0eed44fe909f10918a3757e2	40.79610	30.39907	5	Adapazarı Taşımacılık Dağıtım
+f1d793815eca45b2afd71b0e6a78b90e	40.90127	31.16899	5	Düzce Ev Taşıma Şirketleri
+f1faed8420c0468593c692ebe847a893	44.67415	34.39457	3	1000 Мелочей Алушта
+f2f4d8921dd049f1ba94a945c13b6619	40.10522	32.62716	5	Veyseloğulları depo
+f33da22f0bda40ddb50c5616b27aa704	40.75963	30.36234	5	Nod Lojistik
+f45d656d894e4f0ba0e8a2c6887ab4d2	40.77116	30.38357	5	Sakarya Öztürk Evden Eve Nakliyat
+f49855e01591419f9002860f7d110a52	40.94712	30.49741	5	Çiçek Akaryakıt Nakliyat Taşımacılık
+f598c4b70991492a9e106da46dc000cd	41.63815	32.32683	5	Yağmur EVDEN EVE Nakliyat
+f5aa1fff8a864d58a0970d961b2bf7f6	41.41666	33.77560	5	Kesoğlu Scania Agir Vasıta
+f67412b4dda04a57b42418a57dfa5944	40.84199	31.15097	5	Taşhan Nakliyat
+f893d9d53c9c47fea1a6e44b8d602784	41.19606	32.62247	5	Uzlaşancars
+faa80c2ec01a448bb8eadd4edecc01d1	40.04174	32.76834	5	Evden eve nakliyat
+fac4604aad9641328102b2ec84cc3d60	40.48148	34.87251	12	Saray Tarım
+fb0a665b8ce249ae9c2c914afad0b5dc	40.75311	31.61181	5	Mekkari Evden Eve Nakliyat
+fb9e7515befd4751bb5f1923798b0b01	40.75479	30.38286	5	Adapazari Sakarya Evden Eve Nakliyat 0534 600 66 00
+fba7cb54910342aa8528189f1a435373	41.49000	31.85098	5	Türkyılmaz Ticaret
+fc51bacb35e1460d84f43f1dddc60e08	44.60066	33.51472	3	Лайт-терра маркет светильники Севастополь
+fcb8c3534c774d9c8a44804020a472f8	40.74162	30.39037	8	Boyasan Statik Toz Boya ve Kimyasal Madde Sanayi ve Ticaret Limited Şirketi
+fcc57b40397044308ff2554388f5b844	41.63979	32.32156	5	Bartin Nepa NaklİYat Ve LojİStİK HİZmetlerİ (Evden Eve-AsansÖR KİRalama)
+fd781313e63e40eb953323e9fd2aa76d	40.78449	30.73367	5	Sakarya Global Lojistik
+feba7f29bfef4145a14aa7ed658524be	40.84700	31.15542	5	Düzce Efe Forklift Kiralama & KURTARICI-Çekici
+ff2bfb48c3034db19296cf1ba04a2fe8	41.45671	31.78888	5	Yanık Nakliyat Evden Eve
+ff4ea7097b2a4494b5d23e38ebf95a5e	41.24192	33.32685	5	Esin Meşrubat
+]=]

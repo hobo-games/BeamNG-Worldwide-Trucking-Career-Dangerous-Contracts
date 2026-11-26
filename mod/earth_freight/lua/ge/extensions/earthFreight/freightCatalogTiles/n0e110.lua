@@ -1,0 +1,186 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0139c1b0892f4963913d8157fcf532ec	2.25572	111.87707	8	MA Garage
+01e3685528d7445da391ba809c9b61eb	1.63606	110.34117	5	J&T Express Bandar Baru Samariang
+022f0924fd104bd980ad8b35ef372437	1.58711	110.42053	5	Leesing Logistics (E.M) Sdn Bhd
+037e5f0777564b2d902aac394c1a1064	3.18534	113.03951	5	Kontena Nasional Global Logistics
+042f555d2fb04509aa2abe56f5b48f98	3.80403	113.75413	3	MK Hardware and Household Center
+060dec589278484eba727a5a22099232	4.32513	113.98366	5	All Trading-Miri Branch
+06a30a53298948c9a6c2db86eaca22c9	1.46320	110.31628	5	Ezypos Express
+072f751e7d5f48a4bcd9c694db58bd9e	1.49247	110.32952	5	Starland Logistics Sdn. Bhd.
+07f4384e620c453e80f8986a4605a073	2.24717	111.84481	5	dhExpress Sibu
+0868041f5d024009a8d53a8f4b506560	4.87689	114.84783	5	L. Mark Express B Sdn bhd
+0e776a1d6a424fe39e8df88f1447c397	4.45133	114.03371	5	Putera Shipping and Forwarding
+11b72ed1712e413584389c4a0428dca5	3.24681	113.09378	8	Hicojaya Sdn Bhd
+12bef5eb1af04d60841a9f4e5bef1ef3	2.10474	111.52365	5	King success company
+13b32d67f318466faab37e4cc4baf64c	2.33373	111.83206	5	Moh heng Company
+13e7302cafdf428eb7f73f3bcdbc4766	3.26447	113.08732	5	Intercargo Sdn. Bhd.
+14357198d00247c8841c4c98b7afd2ad	1.49453	110.32733	5	Syn Soon Huat Transport Sdn Bhd
+14557a2585c14b5cb5068efa63a85180	4.90222	114.92563	5	Lbc Kiulap
+150b71a6c4fd4cbabf87486e061e169b	4.46523	114.04215	5	Miri Express Parcel Collection Service
+16285a96bbff4b0a9d361a2c601eaac2	1.59535	110.45376	5	Terrahub Warehousing and Logistics Sdn Bhd
+16cfa59d4722489f8a62befb365249f0	1.57053	110.39196	5	Bumichung Logistic
+17280759e7fa448f97b1d2155f593fe9	4.42730	114.00284	5	Zippos Logistics
+1b1733c176454bcf85037fc4e803be3b	4.46523	114.04215	5	Debest Continental Sdn Bhd
+1c45e5fe8d5244d299f06190d36e15e1	4.35589	113.98618	5	Poslaju.Mosjaya
+1c91531da8bb4ac3990512a372680a36	2.28578	111.83346	5	Kanowit Transport
+1d5baac4e4dc4d5daad20a16cad88c3e	1.17215	110.56694	5	Pertubuhan Peladang Kawasan Serian
+1ecd2f58ee8a419e98bfc4d9e2b75b12	4.95369	114.95411	5	Econopak Forwarding Co
+1fae3bcec86c4fe2bbe682db460603f5	3.19603	113.10194	5	Intercargo Sdn Bhd佳運集團
+21b5e9ccac614027a2f26b37129cfe24	1.49450	110.36132	5	BD Express SDN BHD
+2264587f567b4966ad23d597eac183e2	2.30298	111.81409	5	Tuong Aik Shipyard Sdn Bhd
+23f87c423eaf430e9609db9661780919	3.57250	113.32558	5	Samalaju Port Bintulu-Miri
+2510dce84a2448a88141c8cd5c13e30a	2.31852	111.83027	5	MK Forwarding and Shipping
+252a19eb18274816a2d87f2def91634f	1.46755	110.33050	5	Just Ship Logistics - JSL
+263b01198a2f45509a8ed677ef5beb4b	1.55277	110.37056	5	Victorious Logistics Kch 2024
+26c0a8c4132a4bf1be5ab22c10495fc2	4.82006	114.84140	5	Postbox Logistics
+278bb291bc754427ad6a3a8a2e45e7df	3.57365	113.32279	5	Samalaju Port Bintulu-Miri
+28728b66a78340ae9b993536989a91a3	2.29110	111.82831	5	Phy Forwarding & Shipping
+28d7602587174fbd9631914fa02d3771	1.48086	110.32741	5	Jarah Logistics Sarawak
+293d90deadd94cdf9dcbe720a14e4e46	1.50255	110.34759	5	Macrolink Express - M Sdn. Bhd. Kuching
+2b50cc07f61b44d1ba0c17f123bdac6b	4.41656	114.01164	5	Collectco Boulevard Miri - Poslaju Authorized agent
+2c16cdb768514c709cc7795b86efb702	1.56956	110.37841	5	Maps Logistics
+2e97ee60dc544cb78a9d37753c8378e2	1.53458	110.33532	5	Simhagreen Logistics Sdn. Bhd.
+2f0c369c084347aeba001ddee6ccb4c8	2.30740	111.87090	5	Posstore Ulu Sungai Merah Sibu - USM SIBU
+2f245720f5b04800a3e458f20eac4a31	4.37795	114.01285	5	YLL GROUP of Companies
+2f68d110d5004244bb7af01e2e8ca5ac	3.19438	113.09243	5	Asialink Cargo & Packing Agency
+3394a35323434bdf84ca643285a8eac0	1.56628	110.31927	5	Darul Hana Sdn Bhd
+342e4075a0a243869d7ace1cf35c9756	4.49680	113.99728	5	A T DUNIA LOGISTICS SDN. BHD.
+3488568f967c4873ac9d3b2a5343a4ee	2.30639	111.84912	5	Pahlawan Resources Sdn. Bhd.
+34aa45e6e80b43f59d51cc9c33b999d7	4.89489	114.92054	5	Globex Global Logistic
+362bc4bd31e34fc78d991af376f19178	4.56930	113.97686	5	A T Dunia Logistics Sdn. Bhd.
+38d49ad5dc8e4f699afa23ce03b2e70d	1.54120	110.39468	5	仙施运输
+39d1af6b32444a188bba090069dc39ee	3.18090	113.03935	5	BFF Services
+3ad2551348b144bcb89a24f58164420b	1.55225	110.36016	5	Sedia Antar Transport Sdn Bhd (盛安通运有限公司）
+3ba8bc027ae54bdc8182f8cc83831fd5	4.39442	113.98795	5	M.E Logistics
+40eee25fbd644d0ea817878d72f48ccc	1.54999	110.38606	5	Bong Forwarding Agent
+41143424ed4e432ebe3039211529f6be	1.55227	110.37706	5	City-Link Express
+41ba56815c9440a5af623fdc4efe8cdb	3.18507	113.07228	5	LSM Logistics 乐行物流
+42a967793bf34ead912f4e84fc4d7d0c	2.12928	111.52430	5	J&t Express Sarikei
+45d10b322c124ab5bc5f87fa03ee1eb0	2.25335	111.86336	5	Transworld GL Logistics
+46349032c3c643e7b9bb4b3a6df03a09	1.53733	110.33090	5	Yourway Logistics
+4962d86fa2dd4304bd905f3d0fdb5efb	0.85893	112.92783	3	TB. Devon
+4ad4dba17d01473dba61de8538554ca1	2.27574	111.85237	5	N.B. Express Sdn Bhd
+4b77110f2e174456bf4b80131eca0971	4.87130	114.86280	5	Bonyan : China to Brunei Shipping
+4caed7f74e3b40d999cf3c34bf10398e	2.10861	111.52112	5	WHL Transport
+4ee3acc69d7c439cac2af4ee70d56615	1.54108	110.39175	5	A.C.E Leather Kuching
+4f679d6d75714716b3554527f21be7cb	4.44568	114.01115	5	Borneolink Express
+4faeb5013fd74ef1b04009392ed9810e	1.53524	110.33764	5	H.A.Z. Shipping & Logistics Movers
+50ffcfba189a47b58d15e322cabaee94	3.18435	113.04295	5	Harbour-Link Group Berhad
+5136e7d8d2a7461db45da380e4fe1d41	1.46670	110.31858	5	Majuhin Logistic
+5390a55a1b9a4b9ca8843f5a912229d2	1.61558	110.44306	5	Tiong Nam
+560f93472311467da51bfc1e9e692992	0.06478	111.49434	5	Lion Parcel Sintang
+566794f02e9b472c9d2f85afee928af1	3.25952	113.09819	5	Leesing Logistics EM
+56944ec834bf4e9c964cd931172857e2	4.61388	114.33035	5	Chong Shin Forwarding Agency
+57d3a5b26a724e248f1f10b99e43190c	1.56859	110.40841	5	Mega Logistics
+57e874ebf0d44ad9805c867996437388	2.89450	112.09233	5	Skynet Worldwide
+5e5966b56a234c2f8ca87f6a55ca98de	1.51238	110.38303	5	Chinma International Logistics
+5eeb7310a1e340b98ff56a3d3accd624	1.55521	110.38558	5	EasyMove-One stop Cargo and Express
+611778fceabb4d6382620803749d21ba	1.51694	110.37179	5	K.C. Logistics Enterprise
+667523fcd8bc46c8b2eabb06719491af	3.20002	113.06043	5	Air-Marine Cargo Agency
+6a87afdc242341fd99b718602cb9dd94	1.53316	110.37638	5	AK36 Logistics Company
+6cc41485d0c94ef288bfd31ece91540d	3.26162	113.10194	5	Logistik Cergas Maju
+6e4d161e92844e5a959bc9e45e8e1a72	1.57150	110.39457	5	Borneo Consolidated Agencies
+6ff877080e8848129b18ebdc21207a87	1.59782	110.43299	5	Rimbunan Ekspres Sdn Bhd
+70084289b440452cbf89e07e25ed717a	1.41510	110.15445	5	Chop Nam Kuang
+70506409575246fa850bb7b2294dd6a0	1.57625	110.30269	5	Aquaria Borneo Sdn Bhd
+72b9afa14046453d921f2b8170644990	4.39351	114.01695	5	Macrolink Express Miri SB
+76dea556560c4acebfe929b3838b5d42	4.39657	114.01995	5	Sea Lane Shipping Sdn Bhd
+799ec7fb39254ca881c2b3a3a6707a97	1.54111	110.39227	5	TWA Logistics and Handling
+7b98b428a786430fa7606da06192b14b	4.47301	114.00776	5	Fesa Marine Sdn. Bhd.
+7bc51ce974174e028290e8eef97f64cc	1.58793	110.41492	5	Prasarana Sempurna Sdn Bhd
+7f1c0467c9c148f391f2929111d1fce8	2.82829	112.62530	5	Palmgroup Palm Oil Mill
+813a0a45afb343c58101b57441426e66	4.94581	114.94837	5	Morley Movers Brunei
+81823dab18494bd9acf23f98bedf2f7a	4.95377	114.95287	5	Logistics Network & Consolidation
+82387a03a89044c0886adbb0e4315f1d	4.45129	114.03338	5	Posstore Permy
+824fc47c071b4d9a996c4b1184b004c1	1.59695	110.39953	5	Pharmaniaga Logistics
+832db5df6a964829a42878bbd52dc74b	1.45225	110.28014	5	N.B.G Enterprise
+8387c6d602324ac39276d7d32e24620e	1.60372	110.43184	5	Tasco Berhad Yusen Logistic
+84ae7e8eb2dc465f908d255ac94d0fa5	1.59863	110.40489	5	Jipun Logistics Sdn. Bhd.
+8535808ab80445e7923deb4defc14e53	2.24746	111.83814	5	C & L Transport Trading Co
+85c05b10a5644ee2b58d351354bf3315	4.39357	113.99052	5	Exjet Logistics Enterprise
+871f83ceccbe447f8bdb73eb77cc0f4b	4.58333	114.18300	5	S & J Transportation Services
+87a871be4fd847d4beb6c8814844f222	2.16993	111.63716	5	Victorious logistics
+88a4ef030d714862925f6054a18fc8e8	2.33185	111.82984	5	D2D
+89a6971aa0a146158c8256dc38bc41b3	2.33158	111.82979	5	D2D International Sdn Bhd - D2D 国际物流
+8b06f1f73c134a168b726c8775d247f4	1.41066	110.33471	5	Tropico Sdn Bhd
+8dcb41aafb624b05966ef56347d3a1c1	4.41594	113.99681	5	Woodman Sdn. Bhd.
+90379f9594db4c6d9308092e60e87dd4	1.58391	110.41258	5	Song Transport
+91b86606e7d645808c26de3f3f417101	1.55215	110.37351	5	DSV
+9284ea0c88494083acfecb0254531a44	1.54895	110.35611	5	Ananta Logistics
+929fb53b97714d6c90cbeacf248b1c4b	1.55278	110.36227	5	Macrolink Express Kuching
+95f4ffd77e6d4c89a51bb4e35e4209d2	4.88016	114.87007	5	Caresbridge Forwarding Company
+9675a5bcb2bc4e40a037dc9291ead498	1.49044	110.32271	5	Dong Ma International Logistics
+97b7d57321144f2a965812c62c1b3aa2	1.52311	110.34543	5	dhExpress
+9a892623bea943349be133f824947955	1.57207	110.38148	5	Zainon Shipping
+9cce247ba5c6480f948872f098a70ea4	3.18054	113.03714	5	Harbour-Link Group Berhad
+9cfdc3d5dae64281aaf5c4bd5b38ca6d	1.61044	110.44365	5	R. T. Cargo
+9d86d339a93c4370b94994c0dbf6a3a2	2.32108	111.83284	5	Dorpedo Sea Air Express - 多比多中国海运空运代运
+9f98b98f54e0451aa5492ca7e526f0f8	1.56429	110.31634	5	J11 Logistics
+a1698fe1f59541bd93a5bf995009dfe6	1.50473	110.36244	5	Bumi Raya Kargo Sdn Bhd
+a30295ff92764a0681ed4f6a5945650d	4.85135	114.88883	5	GoParcel Enterprise
+a497e0131f7b44fdb88541049c5f3e39	4.39089	113.98123	5	DB Logistics
+a65452f29b6c4db4b85345134d67a116	1.53905	110.39452	5	Energy Transport & Forwarding Agency
+a69667cc90344b18aae419c4a0f5f511	1.59154	110.42561	5	Nasqar Trans Company
+a89292c16a6b4c5eb12996e086d01cd0	2.26900	111.84554	5	Rockcar Transport Sdn Bhd - Sarawak
+aa8427bf0f5b44f0abebee783c0a65f6	1.51239	110.38304	5	Amber Courier
+ab64e4019d684f589651df3ee1e14400	4.89080	114.91120	5	Globex Global Logistics
+ac851c3f17de40b8a60bb6c190741490	1.41095	111.52845	3	Joo Sang Trading
+adb074132e2d4000859e5ffdad043f60	1.57439	110.39016	5	Sy Forescom Plywood Bhd Bintawa
+ae861fc5f55046c7abe0c4fbb7e6cd39	1.57069	110.38812	5	Console Cargo Logistic
+b195cb0edfa549d1a27ae81bc58715c4	3.19284	113.09698	5	Starland Logistics Sdn Bhd
+b5a0e90c9ac341c7969e71fbe3a4d2fa	4.41418	114.01221	5	Sentral Destination Transport
+b64d3b22c23d479d9d219c27a3111da6	2.32073	111.85120	5	Posstore Ulu Sungai Merah Sibu - USM SIBU
+bc41b48a893d4e9e9cae889aa18b6b88	1.55536	110.35614	5	Sedia Antar Transport Sdn Bhd (盛安通运有限公司）
+bd13ed6963634ba2b11e2147bf875942	4.39594	113.98645	5	Sutra Harvest Trading
+bde4f140e367426aaa4deb64f9382323	3.24494	113.09447	5	SKA Logistic Sdn. Bhd.
+be3bc27dc5244ce9a2282ab211cb0edc	1.54341	110.39127	5	Sarcargo Agencies Sdn. Bhd.
+bec74d9012c34eadba4652dad0bceba4	1.52711	110.38476	5	Thong Yak Sdn Bhd
+c0319df80a7d45439e3c035ee42fe33e	2.31901	111.82892	5	Dorpedo Sea Air Express - 多比多中国海运空运代运
+c05e436353a540d2a1ea9f975d2d1166	1.55958	110.38527	5	East Coast Freight Forwarders
+c2f008e4d2ba46709b61a3aec70fdf22	3.20535	113.05950	5	百世快递 Best Express Bintulu - Medan
+c4ae8d091177479fa6b6694df597a26a	2.87816	112.85245	3	Lung Huat Trading Company
+c99493a5032c4588a1ff5a8a4c7c0a70	2.24090	111.85412	5	Exceed Enterprise Transport Sdn Bhd
+cbed91206a8140a8b092605fac000dfd	0.08486	111.81556	3	Toko Bangunan Fajar Abadi
+cc066b506a934b039ce258fd825b3363	2.32194	111.83784	5	Matahari Logistik
+cda55db286694d8eb3647383ecb2e7ae	1.64502	110.45626	5	Metro Segak Forwarding & Logistic Sdn Bhd
+ceb3838415c54884af4d76e051c6e37a	1.48854	110.34514	5	Klass Warehouse Kuching International Airport
+cfe0d9799e3544d7abd84360309738e1	1.58786	110.40599	5	Hexagon Highs Transport Sdn. Bhd.
+cfe629417d7f40f7af949e87830de276	2.28360	111.84834	5	GIMHwak Shipping Sdn. Bhd.
+d23e7981850e41f7ba23e78881aa540e	4.38898	113.97913	4	Cummins Sales and Service
+d2c900fca7f04231a0f93600f57cce83	4.88812	114.94366	5	MEX Brunei
+d30af69d6b1a454fb6e2ab2c6fec5249	4.44129	114.01546	5	Sentral Destination Transport
+d61eaafceeb843a6a8980f7358fcc72d	4.35220	113.99211	5	Xing Long Logistics Sdn Bhd
+dac592d49feb4688bda4b63ae9ea9fd5	1.55317	110.38004	5	Sjn Agency Shipping and Forwarding
+ddfe23cccd6b4c56850edac18b64568a	1.56915	110.39045	5	Era Integrated Logistics
+df37c658a7c246fda6402b881b594b09	3.17554	113.04219	5	Chosen Express Sdn Bhd
+df6f77c142b44669b50987a74a073706	1.55174	110.38840	5	Wee Lee Forwarding And Trading
+e04598f195fd4e84a1b973066b393f61	2.26045	111.86502	5	Transworld GL Logistics
+e1491b43323744e594d387ce3806e480	2.28647	111.84516	5	杰递物流 J&D Logistics Sdn Bhd
+e1e9e29847204be7a5bf881b6e6ad3f7	4.90155	114.92921	5	Brunei Transporting Company
+e1ec7548a04f4701b08d7fb0447fe61e	0.20738	110.43383	5	TIKI
+e1fd5b7dc6c24bc6846fc0bdc44326df	0.06314	111.50562	3	Tb. Logam makmur
+e28290fad75341c5b4182c7d000adc74	1.52915	110.34144	5	Abx Express Jalan Rock
+e2fffe5277304be68b428b890ad58b8b	3.16077	113.07477	5	Borneo Shipping
+e42f647952e4482193e153851057bc70	2.31974	111.82814	5	Sing Kiong Hong Dockyard
+e9ee545677954469b0d3a3893fa5a07f	2.31057	111.84026	5	Stargo Logistic Sdn bhd
+ed92affe7ed54313aa88efe16befe9f9	4.35412	113.98780	5	33茶室 Thirty three cafe
+f05a5149907d437daf7c695cdb5f3be1	1.57644	110.33765	5	Whosend Logistics Sdn Bhd
+f095599306604d4f810c5efaf99c61ae	2.31974	111.82807	5	Singkiong Hong Dock Yard
+f305c5937b7b4fd8b08533b7fa02b293	1.54810	110.36677	5	Kobe Shipping & Forwarding Agencies
+f38b723329cb45028d36c0fc35db9e24	4.95615	114.94392	5	CEVA Logistics
+f3d271800e944e889d8309f9d8292dcb	1.35709	110.40691	5	Dong Ma Logistics
+f5147fdc080b491fb61478a750d5aa99	1.58726	110.41357	5	Brightsun Warehousing Logistic Sarawak Sdn Bhd
+f59852dd2b364cecad914e8a0d049c5c	4.45145	114.03330	5	MGC Enterprise
+f6a14ad14e6b4e43a22343a06d02cfd7	1.59394	110.43083	5	DSL Services Sdn Bhd
+f7e9f523858f4e918e6065f6344d1417	2.13550	111.48280	3	Leader Concrete Sdn. Bhd.
+f91fb17ee7954b12b9ea26d781a41183	4.89187	114.85264	5	Fetch Logistics
+fb8663b54fb8401799052f19f790d5fc	4.39842	113.99057	5	J&T Express Miri - Jalan Parry
+fbd95c5be71a4555a6730b986cd9caca	4.86006	114.89422	5	Tri-Star Shipping & Trading
+fdb520c8d6cc405eb6dd1b31c7c7d853	1.55175	110.38824	5	Metro Segak Forwarding & Logistic Sdn Bhd
+fdbf40d1f40849eaa746532d5c6eef7c	1.54731	110.38688	5	Exprexa Logistic
+fdbfb8a76f8841eaa9e821f3b5c2367c	4.44403	114.01083	5	Boon Hua Importers and Exporters Sdn Bhd
+fdc3fb86f3104eceb2ea33b2ee0000f8	3.19971	113.06770	5	Air-Marine Group
+ff4f9bf04d7948798b748458f7558d18	4.39348	114.02001	5	BGS Global Logistics
+ff994ed0047c493492cca96b7b3b0304	1.59657	110.44552	5	Freightmark Logistics
+]=]

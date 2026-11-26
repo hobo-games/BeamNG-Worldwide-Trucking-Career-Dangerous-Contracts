@@ -1,0 +1,57 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+010f59c881f54572852a46693b297a2a	-2.23439	-80.90593	5	Cooperativa Union Profesional
+0119131cb5f74f309cf926a21e508704	-1.33529	-80.57701	5	OTIF express
+041db989dbce43eab4c7ec4c3c3dc53b	-0.70081	-80.09587	5	Bemau Express encomiendas
+0a0341bf7b1b470ab09cb5670e49afc6	-4.58117	-81.27421	3	Comercial Ricardo Constructor
+0dbc12407b204f50b8b9ff0f24033e44	-0.76650	-80.21419	3	Ferretería San José
+115027ee31e240f89397dc3ba9f7b82f	-4.10599	-81.04652	5	OLTURSA
+12d1c8b0414a4d41abb5ce6bb8462be4	-2.19612	-80.07630	5	Galagans
+153bdbc9a1db45539b079c6803f76872	-1.83333	-80.75000	5	Compañía de Transporte TurÍstico Brisas De Montañita
+176e4138b8d343be952b4d6c39912459	-1.05644	-80.64081	3	Faleeco
+1a00e48001ff43958c124cc3f5649ced	-2.22143	-80.06836	5	Rpscourier
+1f6da2a18857496e95c6c05ab423e73e	-0.96376	-80.70843	5	Enetsa Manta
+3064e74c96564015a767f96c0441d242	-0.89450	-80.48936	3	Deposito Richard
+3bf0edfee3cb43bfb716b24798ad1f1d	-3.48550	-80.20945	5	Importaciones y Exportaciones Calva
+401876f937594c0aadffc590d08284ab	-3.55421	-80.42917	3	Roque A&A Puyango
+4091abf0d13d4f1684c114e7fbe1698e	-4.10441	-81.04553	5	Delicia Peru SA
+42ee981684d349238e3d08a0c508c86b	-0.95624	-80.76596	5	El Frutal
+5593ac4195d4458ea23122362800620b	-4.92917	-80.34280	3	Ferretería El nuevo constructor
+55ea7a2e7484463593e0733fe9bb4c4a	-1.05049	-80.46252	5	Unidad Manabita
+590877d81db6489ea4d8550f5fe3c03b	-4.91926	-80.69419	5	Sermarsu Sac
+5997464eb6b44faca9fb553de10c6d87	-2.19171	-80.05626	5	Nextransport Company Cia. Ltda.
+5fa2a9af510443d9ba0736ea218e63a2	-2.22296	-80.92056	5	Cooperativa Manglaralto
+5fc94807a9fd437c8869d15da873c51a	-3.48522	-80.21466	5	Cooperativa de Transporte Pesado Centinela Sin Relevo
+655b7854ae0b41ed8d09f388a9aa2431	-0.98109	-80.69669	5	Manacourier
+67f76bd4ee774bb8aa901beafe8e25d4	-3.55465	-80.07523	5	CIA Trans Victoria S.A
+70753c21e0c64800a57b05ac66187077	-3.46656	-80.23075	5	Yama Motos
+8bf47d3a881e4299a1e14bf43529600b	-3.55466	-80.06856	5	Grúas Dakar
+8cef2bae8c5c46eea02805dcef7acc46	-2.23094	-80.88337	5	Transporte Saltos
+8ff0288a9f494692a8117110bcf176f7	-3.55116	-80.06204	5	CIA Trans Victoria S.A
+901a98f44c124541a7f6a76a45f0869f	-0.96024	-80.71023	8	Almacén Pinturas Veracruz
+92ec066ad1e54cf29dfbbd8fddd3c988	-0.98109	-80.69669	5	Cargomar Logistics Ecuador S.A
+941403352649458f8c69ecfcc15ec707	-1.05224	-80.45797	5	Servientrega
+949569e921b749c2b8b3e8968440942d	-4.11255	-80.10874	3	Ferretería Guaicha
+95cd16d1007a4e50b264054e3afd7b09	-2.23030	-80.88041	5	Cervecería Nacional Santa Elena
+96d8608bf8624eaf8349fe8de89d0526	-2.22302	-80.91547	5	Comtranscosta
+9fad52983d5c4723b913cb0382569f4e	-2.36467	-80.16585	3	Sistema de Construcciones
+b0c2eed11d4747a794652a99d1985e0d	-1.55328	-80.42852	3	Disensa PAJAN CIVINTA
+b1ef93684956443aba0c7adf23cd8978	-1.04622	-80.46946	5	Alaici Express
+b811ba9e67b2432a80fd66b2d9995c47	-0.94231	-80.73394	5	Embarko
+bae20f4ce2f14bb6a9fdc08a6f429e93	-4.88950	-80.68050	5	selvin logistics
+be14a7f9883a47f6842ece0a9bd48909	-0.65498	-80.40731	3	Concrenor
+c2af9e883ce54ab7988bda5fda650f46	-3.78428	-80.06430	5	Servientrega La Victoria
+cbb5e683a28e4daf91abfa05f3cb05d4	-2.02208	-80.72038	3	Disensa
+db0e333e2f3247c0bf334b127e46cad4	-0.38008	-80.18711	3	Ferreteria La Económica
+dd3fc5758d144cd88b65e63e41a3623d	-1.11488	-80.41234	5	Enetsa
+dec1348cf75e40a79ecbf6f06336e9b9	-1.91072	-80.01194	3	Disensa
+e0ee7ecb09cd48e28b5c5a512bddccc3	-3.48507	-80.23906	5	Couriercorp Cia Ltda
+eb3eff23bdfc4b3e9180c4f9a46b919a	-0.98109	-80.69669	5	Andina Courier
+eeb4514d7a7240fdaa9cf3c3e86f1639	-1.06331	-80.45599	5	Cooperativa Reales Tamarindos
+f1a839d0411c458690482d25a7fead50	-2.63555	-80.38884	5	Aldo Cargo Express
+f5e2e1533d21452293de46dfca2ec8fd	-4.91427	-80.69450	5	Servitrans Alemat
+f717a92e3ae141b49fb45605de7ef97e	-1.00809	-80.75811	3	Bloqcenza
+f78604b97dc84a07b97a84ac6344a053	-2.32630	-80.89032	3	Ferretería Lisbeth
+f79c8bea79694bf0a9606fd3914b1980	-1.79736	-80.75665	5	Nueva Olon Cia. Taxi Ejecutivo
+fcafb5b65bfe4f57af0275f2c6e5edc7	-0.95710	-80.71959	5	Grúas Hermanos Salvatierra Lopez
+]=]

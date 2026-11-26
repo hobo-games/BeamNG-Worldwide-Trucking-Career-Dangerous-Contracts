@@ -1,0 +1,28 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+13860ece38154dc5b79be7990d848796	-20.77459	116.86770	5	Sealanes Fuji
+272bf002e6fb4c16a66a016be3435cee	-20.31624	118.55798	5	Utah Point
+46e34979c1da49c09ca5996f770abfb2	-20.75568	116.76582	5	Centurion Karratha
+59943260575c438aa29e2ee87e20e526	-20.74125	116.82495	8	Resource Coatings
+68f672c4046c4166b76337e7ad76f0b4	-20.76475	116.87600	5	Karratha Taxi Trucks
+6bc6e6f435034c6b98cef7a528cfb7c8	-20.76920	116.87061	8	Pilbara Protective Coatings
+6dc9e9dccc334a7eabc8d3b0fef9b958	-22.68781	117.78570	3	Hitachi Construction Machinery Australia
+709fa6c9fb2c4955b80954226fde8141	-20.37559	118.58515	8	MINJINY
+71af9e2f875545128a3405e036031d25	-23.37060	119.73466	5	Linden Logistics
+859b50128f6f43b1ac29175fee07f080	-20.75575	116.76891	6	Crane Worldwide Logistics
+8e4f52184b8241de97bc647de2db61cc	-20.77340	116.86996	5	Dalwood Transport WA
+8f1e7f1bf85f4553a326b43bc5d25168	-20.77159	116.86765	5	CTI Regional Freight - Karratha
+8fe380ecc8fb44fba7146ac1f1a31149	-20.31255	118.58088	5	Odyssey Marine
+9a0fd1b6bf4c4a81a0cbe78f61c76c75	-20.77019	116.86652	5	Pilbara Highway Hallage
+bc42ed0ec34e4a19a1510ba7c7968f26	-20.77385	116.86880	5	CJ2 Logistics
+c185e278465f4d018a4203a93504de94	-21.64752	115.12708	5	Onslow Freight and Logistics
+c449484e5d484d71aad56f473fe43acc	-20.76031	116.88068	5	Malley Heavy Haulage
+ca2bc9d380de45abb678251847f185cc	-20.77160	116.86684	5	CTI Regional Freight - Karratha
+da5c3a341a6a49748b674a08ecae5c1f	-20.37076	118.58955	5	Centurion Port Hedland
+db9e57994ab54400b532376e1975a6de	-20.77183	116.86942	5	Pilbara Freight Services
+dc39cc328c68475da06d0e67fdb1d161	-20.37828	118.58937	5	Town Link Couriers
+dceac6efef88453f8d03bfac4be8f1df	-20.37138	118.59354	5	Jamieson Transport
+dd0cbcdcb70946f583a2f5329d8579ed	-20.36832	118.58974	5	Toll Ipec
+ddd9df3e57a6481b98176f8b5a0e6be8	-20.69945	116.78629	5	Ponderosa
+f32664a4e2fd44c29234d3ff1233250e	-20.66247	117.15043	3	Norwest Sand & Gravel
+]=]

@@ -1,0 +1,20 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0ca5ad20e9714819a1ccdae5833d2f24	-0.90630	134.03598	3	Fajar Bangunan
+1b786c92e0f24f0db7f9b7188e69d2fe	-2.92754	132.27159	5	Fharez Fakfak
+203ac884aad5434491a56db669dc6719	-2.92148	132.29903	5	Kantor Pos Fakfak
+441ff684f77d4d71af2a7e280b6017b5	-0.90031	131.32731	5	Jastip Najah
+61a947d7c1de40b4bede93f4068d5429	-3.09766	133.01902	3	Berkat CV
+a405d4efb7634524a21d954158e15fc8	-0.98725	131.30264	5	RD Jastip SOQ
+ad87f2f7a1f9413590372d3f99b3672d	-2.93171	132.30898	5	JNE Fakfak
+b3e763af825e48999133db8679687b1c	-0.87760	131.29915	5	Lion Parcel De Londre Malanu
+c3ef1216415345aea6c2636ca36ac5d6	-0.88797	131.29123	5	Lintas Logistic Cargo
+c8bb29d5f7c448acb7c56e593a46ee75	-1.13247	134.87270	5	Pelabuhan Numfor
+cda90f44d9bc4f63b1318d847b1f6d70	-0.90133	131.31748	5	Lion Parcel Malibela Sorong Timur
+ce1f1f285b224f159a49941bd07ca25b	-0.87622	131.25693	5	PT Sarana Tirta Lestari EMKL
+d10ce47c904e4e55bc819a381fcd19c3	-0.87629	131.25580	5	NEO Jastip
+d94f3eaa976a4b74a3034d1b6eaed9aa	-2.11213	133.52678	5	Pelabuhan Teluk Bintuni,Papu Barat
+da7403e8a5dd4503a850c69748e71f37	-0.87667	131.25609	5	PT Salam Pacific Indonesia Lines
+e4c875b7fd474521834441bc97d661dd	-3.66028	133.71733	5	Gudang Senja Bantemi
+f49c187960b44c58bdfafda97c992b42	-0.87609	131.26249	5	ASDP Indonesia Ferry PT Persero
+]=]

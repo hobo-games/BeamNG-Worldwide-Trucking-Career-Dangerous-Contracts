@@ -1,0 +1,195 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+002624c7733843278152cc46af2c8a29	31.19911	29.91945	5	Agility Egypt For Shipping and Freight
+048e705b83bd434888db4d5adef1fdbc	31.20017	29.90251	5	Magic Cargo System
+068a7ffbe94747dda928833e3714c44c	31.19930	29.90559	5	Master shipping logistics
+08407a07fb8b468192286603810e01a5	31.20134	29.90271	5	Miramar Logistics Services
+08cc0aab0296458bbf5822d419eac6c5	31.19664	29.88615	5	Golden Ship
+09973339de924c368ecb021acaa35b2c	31.22391	29.95161	5	ATEB Group
+0b1c0e793926443a883e120ac2e769d2	31.20422	29.90629	5	Aramex
+0bc9b832cfe44ea4be9f0a6b20ed99d2	31.21049	29.91280	5	شركة الاهرام لنقل الاثاث بالإسكندرية
+0ca3da3ea8964fe8b31a9e4071738b77	31.22398	29.95139	5	ORIENT Transport Services
+0cf3f49761474448b66dd63126351a3b	31.19640	29.88796	5	R.H.M for Customs Clearance
+10996836b4b1463480dafca43a9f2d8f	31.20174	29.91004	5	Unifreight Global Logistics
+122d37e4ab00414c81957dd152daead2	31.19226	29.90760	5	Rosiport- Logistics and Shipping Services
+1250c49068e545caaf110fa96373f95c	31.23887	29.98526	5	الأمير لنقل ورفع الموبيليا
+149c58a4d2a44fb38fa372e8e263749f	31.22536	29.93678	5	BLS Logistic Solution - Alexandria
+1664fc2c28bb4d39bbb971ceeb4e3ee1	31.25329	29.98673	5	New Trans Co
+167a7049f82540728b285cfa151da355	31.19930	29.88630	5	El Goudy for Import and Export
+1681b64892ad4df1bd312d4374b3971c	31.21082	29.95391	5	Speedy Express
+168e197990114f808c725d810b39cc22	30.86581	29.57893	5	Borg Al-Arab
+171df20fa3374765a17912a3cc1f8bea	31.26579	29.99043	5	shipper express
+18a33ed80ba040d68a89bde81e19d0de	31.25713	29.98465	5	أعمال الأهيف التجارية
+18cdba3fa437405ca7c16ddba95870dd	31.19660	29.88548	5	العالمية للتخليص والخدمات الجمركية
+1b1dde6e200749c085284c3efe3d7a19	31.19575	29.89616	5	Red Sea Egypt
+1c1cc37578374efe95235cdbf366c479	31.23204	29.99934	5	الفادى لاستيراد قطع غيار السيارات
+1c59125f9fd44392bce3da001cedcc38	31.05542	29.76821	5	شركة العمار لاستيراد الاخشاب
+1d2781bfb9214274944af8d699f1c6a0	31.20078	29.90782	5	El Mohandes Logistics
+200dd7059c1346b487ef785a543754ed	31.23681	29.96070	5	Egy grains
+20f90c68806a447dbcad6872a170b43f	31.20945	29.95536	5	Mandoo phone
+2482abb0811849e99c69adfa40258870	31.21798	29.93919	5	Modern Enterprise for Business and Supplies
+254a45a946bb491eb5ecc860a38fa667	31.11148	29.76493	5	ونش رفع اثاث بالهانوفيل 01032445109
+257c20284cb24d2fb05616e02103be3b	31.26105	29.98369	5	Tangent Global Logistics
+26744e559efe4636b670153d91e4c1eb	31.19728	29.89754	5	Agile Logistics
+2770ae70a90b47b3b6728c9cd0a8fb8b	31.19681	29.89646	5	SACO Shipping Egypt
+2776ac4a206f4c2cb083b6b031e4431d	31.19952	29.91383	5	All In Shipping
+27a4dc78b1014ad98a6cf97c756a3d3c	31.19773	29.91066	5	Rek.Nav Management Co. LTD
+296c8cbc25024ebfa7c2b0a21f2e4e7b	31.26204	29.98661	5	مكتب الوطن للشحن ونقل الركاب
+29bc88d2a35c481791145eb3323ebfbf	31.19758	29.91264	5	شركة نقل الفرش 01153484555
+2f3ac7315a904fb99c5043ff5d80ed30	31.20418	29.91212	5	Raiedco for Clearance,Transportation,Import and Export
+30874a02d2554c1fb5044af004f29615	31.19558	29.89938	5	Sky Light
+3127e9d880d847619775e5cddd7d9f02	31.20044	29.90838	5	Seagate Express - Alexandria
+3138677c661b436baa8697392c7e5545	31.09593	29.77554	5	Nosco Egypt
+3775e7f753be4368803520e6ef4fcb15	31.16328	29.86515	5	Shaden Shipping and Trading
+385beb20b8104b9784817aac2573d652	31.23101	29.95587	5	El Kobtan For Import & Export
+3a289cfc166a4fa1acda2b8dfc108252	31.20054	29.89778	5	Lotus Container Shipping Services Egypt
+3a4cddb46d9a487a875896386623611e	31.20688	29.91274	5	ونش رفع العفش في الاسكندريه 01032445109
+3a4d354b153d44ea98737569c31f1609	31.20999	29.96138	5	Crest For Agricultural Development
+3c5d3223c6414e01abbaf1d1fc58a8b5	31.19756	29.91258	5	MESCO
+3d1c8830f5984e21904a56c2e5b90ad3	31.19669	29.88950	5	شركه عجميه للشحن و النقل و الاستيراد و التصدير
+3ec2e499ae0948b2bb33b0c1dc026e01	31.20793	29.93689	5	Any time
+401a0691c5fb4268b9165691a788bc54	31.18888	29.92086	5	North Africa Logistics Solution 3PL
+433802eea0914162a4ceea30a95c9b78	31.20206	29.90213	5	Top Logistics
+437f456754a14ba6b48591d34fd62fd8	31.19850	29.90586	5	Schenker Egypt Ltd.
+458a5b434bb9468aa13f4ec8a8916911	31.19977	29.90519	5	World Trans Logistics
+4665a463213743108d0dab0877203302	31.20049	29.90852	5	TLS Total Logistics Solutions
+46722049ae7a40b4940f13ef2d2b991f	31.19963	29.91239	5	Evoc Logistics EG
+4754a82396954ee88c78e6788d48126f	31.20901	29.96254	5	Flash Express
+4842215b81a74f99a9e51eb132cc92c3	31.19888	29.90828	5	Eleman For Import And Export
+496b319a217e4211a58ec192ebb20db5	31.33773	27.25261	3	جولدن ميتال فرع مطروح
+4cbcf5ef1e3e47dc90a0af67e65c74e6	31.21260	29.94118	5	Talent Logistics
+4cc274cf5d4643f4a174f33be853fb2e	31.22544	29.98271	5	ACS Logistics Co.
+4f7d949e0462431d8e863207e93665c8	31.19576	29.89637	5	Trust Shipping Company
+501809bdc428473d9de856f897d470fb	31.19650	29.90588	5	Shipping Castle Logistics
+50cf5604a4db424e83e62b43ee0b5a26	31.20051	29.92309	5	Plan B Logistics
+55be53758fb34626b08da5a33f57d4bc	31.21744	29.92570	5	hs logistics
+56b3d8b00f9743c7a4f736003ba7c5e4	31.19210	29.91627	5	Salama For Customs Clearance
+5a4c10d144224a5ab452003402ddc34e	31.19985	29.91244	5	Komy Alex Fox
+5a6cb1c4f7c24c07b65ce90bfe408098	31.24480	29.96655	5	Orbis Global Logistics
+5a901e7bc17d49deb090b48d2d56e7d2	31.20145	29.90107	5	Schenker Egypt
+5b4753b3c2d3402dbf7c565e18c10be9	31.19990	29.90759	5	Navigator Egypt Co. For Logistics and Marine Services
+5c264cccc5f9434c8b39ce7f3e6afafa	31.19908	29.90882	5	Pacific ocean Logistics
+5eb72fb99b154b38ba0dd9d5ba93e462	31.21887	29.94031	5	Transtar shipping company
+630f6fa520134bcda6086d183e4de6f9	31.19873	29.89375	5	Miramar Shipping Agency
+678194385250485ea21767691d0579f9	31.19094	29.88784	5	MRSN Line For Logistics Services
+68a5a32ea39648a2b7290e26b8f94a32	31.19831	29.91918	5	Qr Logistics Egypt
+69386f3ec767450298d3729c4ecff08d	31.20458	29.88007	5	Alexandria Port
+69daecc46c7241ac8d96928bad7a3503	31.07042	29.72881	5	Ocean Express Shipping
+6c0e2e0a5e814bf184f2e3204a305223	31.19957	29.91976	5	Egyptian Freight Services
+6ce92bbf28424fe6bb01eeefcce4f671	31.20053	29.92991	5	Elite Logistics Group
+6e3ddbd5bace43439753b4cfe596571a	31.19618	29.88789	12	Mediterranean Shipping Company
+6f98e5ff0f4240cfb707588d25f16ef5	31.19973	29.91269	5	Egy Line
+6fd96e3bd46741699f554b929f5fa672	31.23396	29.94996	5	El Mansya - Export & Shipping
+700e6f691d4f49dd8ad3ea7074c41af6	31.13590	29.82184	5	الكفراوى للشحن البرى لجميع الجهات
+7053249541be41d29cdab2bc7f666f58	31.18421	29.88044	5	ميناء الإسكندرية
+71cc4394f0de4963a41b560b3371e89b	31.19977	29.90089	5	Infinity Line - for Logistics Services
+7280670ef0a4453c942d4d9a2c463207	31.24099	29.96241	5	Khawass Logistics
+729ab10bd5f6478da718bdbdba712322	31.19810	29.88757	5	Commercial Shipping Company
+735b0bc6c3dc41229bf5d5aa96d8a4b2	31.26653	29.99658	5	On Express
+7381eefae1fb4ac5a5cb58aa1c69fcfa	31.25371	29.99981	5	الأول لخدمات الشحن الدولي - Uno Freight Services
+73fe15e5d5404c98b25051a37f3940f4	31.20664	29.92819	5	Shipping Dove
+742de3c0667549e485c5c99c9acf28f8	31.19419	29.89248	8	Oudes Store for Wallpaper and Decorations
+77e12d8fa57e4437b49338d7988401b1	31.20058	29.89769	5	DSV
+79ad53f9ea094a7d9f5f57b1e5de2c36	31.16853	29.89024	5	MLS - Maintenance & Logistic Services
+7b9fd370b1264221a34b10b16875be59	31.19791	29.88828	5	International Trade Shipping
+7c5c84cf3f114a83bd043eccc8fdb010	31.25417	29.97589	5	الحر للتخليص الجمركي و خدمات الشحن
+7f486896d1174d059e8cac919e210eef	31.25965	29.98626	5	Dim Express
+8092b19ec3e848b1a77cb485ad1ffc90	31.25154	29.98258	5	Protection for Import and Export
+80b4d41b56a04d02859d165c23f97a43	31.19054	29.89412	5	World Sea Logistics
+80ca127bd72e4ae29133da37f8418bae	31.19581	29.88487	5	ميناء اسكندريه
+81cab77ca116425482c78ae2783c1f7c	31.22621	29.95254	5	دومينيون للتوكيلات الملاحية
+8504be190bf64d3cb4a76d70e838d0a9	31.24070	29.99086	5	HoGo express
+87d54314879b421ea08b7dbd524fe884	31.26044	29.99084	5	Speedy Express
+89c7be732b4c4e1bb639e35a234a69dd	31.35000	27.23330	3	شركة الشوربجي للتجارة والتوريدات مطروح
+8af5554acfb4477e831c6680eb10b4b9	31.15143	29.87506	5	Npm الوطنيه لإدارة الموانئ
+8b36123523474d19bfa87451d1c210fe	31.19758	29.88733	5	GreenPoint Logistics
+8c08a8cfb20543c1aab45f6d2cd1b894	31.19985	29.89619	5	Starlink Shipping and Trading
+8c3c115a5eb94d8a8e866bd3bdbbe332	31.20177	29.90957	5	Globe-Link Egypt
+8c758a6cb09b4d1ea5c253110866430b	31.19609	29.90093	5	U Shipper Logistics Services
+8f02ed994a0f4140a26e6749254a9a00	31.19822	29.91922	5	Agile Shipping and Logistics Solutions
+8fd715b1ccc14ef9958be0cc8468613b	31.22051	29.97413	5	الفريدة للشحن
+929d2bf77f3c4d54bf500832b47008ca	31.19760	29.89154	5	ونش رفع عفش الاسكندرية 01020620448 ،اوناش رفع اثاث
+9479994ef2fc4cda876e659f45258549	31.19810	29.91920	5	شركة Crg إكسبريس للشحن والنقل الدولي
+959df27a03884335a3b1c94fb82e04fe	31.25184	29.97358	5	Sedra Egypt for Import and Export
+95b6f48c986a46a0af931eb1fc401949	31.19774	29.89580	5	النمرللشحن-elnmr
+966181b397a34ada98569f0089c9b6ee	30.87625	29.60439	5	Ecs Egypt container and caravans services
+997720d3612845f1adb1d4b769bd2b55	31.19651	29.88420	5	Live Freight
+9a2f10ab2b904fc0b6ed845aa77a45b3	31.19678	29.88571	5	Global Marine Logistic
+9d0858f6fd7c4e38a63d66a40c87f834	31.20849	29.92951	5	ونش رفع عفش بالإسكندريه01019443750
+9ded8a06166a44eba202ddd0abce3b71	31.26570	29.99431	5	ميناء الكور
+9e7d5af8dfa140918b1ce80923704f59	31.19834	29.90510	5	Arkas Egypt
+9ef62e637fbb468fb94754f9fa56ba8b	31.20044	29.90087	5	Alpha Car
+a0e63276396e4836bca06204718fc6b6	31.26096	29.98966	5	International Company For Export and Clearance
+a7fb4752107140b0a4de04ee1503c07f	31.01496	29.79690	5	اماكن بيع كراتين فارغة بمدينة نصر والتجمع والعباسية01011727776
+aa210cda3a6d42d4abd5d2cec34191bf	31.20196	29.91762	5	Relan Global Logistic Services
+acb94f6918034dbfa2cd7b4dd9bc2d9b	31.20014	29.90863	5	Sea Born International
+af25435e186841a48c1d078ca475860c	31.20115	29.91411	5	EVL Egypt
+b01ec7fc89c146798a5d700a11db2963	31.19996	29.92907	5	DSV
+b307801a6c474e93b621eb78e21065df	31.18883	29.93230	5	Agamia company transport and import and export
+b3e36478eb964d35ab9d2edff658886e	31.19810	29.91920	5	ابوهاشم جروب للتخزين والاعمال اللوجيستية
+b675d5badf074fac9d302cd17e470b0c	31.19989	29.91367	5	Alfath stevedoring
+b7368cf3d79448ef9bd2e316c35124a1	31.20500	29.90603	5	الازيطه شارع شامبليون
+b771929878e94f46a08a54f37e2bbeee	31.18589	29.87597	5	Alexandria Containers and Cargo Handling Company
+b98a3c7f408d4ff586e05859de6c37cb	31.19907	29.89285	5	Milmar Shipping Company
+ba6f7bd4a6814f749070d5458acc9370	30.88166	29.60245	8	United Group for Oils and Coatings
+bb4b05e8c7e64afbb55249a99acd5216	31.19850	29.90586	6	DSV
+bc2054b2b9014bab8ff9646a199a44ad	31.02482	29.77402	5	الحوت للتجارة والاستيراد
+bc878f7a71354ddbaec284ddfb0b0e52	31.20140	29.90288	5	Nano Logistics Egypt
+bce479661883424a9ccf89a3011190b4	31.19810	29.91920	5	Elbassem for Customs Works
+be1a00c1991c42a7bcad25f935216f84	31.19865	29.90437	5	Safty Group - El Safty For Custom and Marine Services
+be3edcd8922d4c9d9ce7da6150ae5b78	31.19878	29.90259	5	Compact Supply Chain
+be72182f1b5a4656965b4faa7f2d8815	31.22906	29.97964	5	OPL - Ocean Pioneers Logistics
+bebc4ccb4e76499ab9436eb2fc31d3b8	31.19680	29.88581	5	SpeedWay L.S.C
+c3fa7138da1044d0876e4bffbb983c01	31.19990	29.91242	5	Easy Way Logistics Company
+c411334500da44d78bb9d0790c577a7e	31.20038	29.90965	5	Ark Business and Logistics
+c43a3c7854d84749816b39fe2708c6ff	31.19810	29.91920	5	Pickup courier eg
+c52d8356a2864e728f8f250f3e8d4835	31.12939	29.81336	5	SendEasy L.S
+c611981b3e764e0eaa4b27bcad27c6ee	31.20125	29.91072	5	Falcon Freight Group
+c7072c16f8e141178ef16c599605c15a	31.21035	29.91606	5	United Global Suppliers
+c960ddd93f02436bb44649e807e7ba1c	31.19875	29.90874	5	Atlas Gate
+ca03e63f52eb4d6998c90d83b83b15c2	31.19810	29.91920	5	Nanmar Shipping and Trading
+cbf97d0d8df943e08acf24ffa598d94f	31.19791	29.88828	5	E.L.C Express
+cc1e5ea0943249a6af0e597d476daa1d	31.12578	29.77941	6	شركة الكيان للتخليص الجمركى
+cc8191e1fce24c809620f8eb1a485040	31.20172	29.90989	5	Msc Egypt
+cecfe04bd24945e4a0607eefc75e241f	31.21239	29.93889	5	Air Sea Land Logistics
+d0e01872aeca4534812488264292b3c7	31.19597	29.90916	5	Seven Stars Logistics
+d12c455b29ee4d13b6ba5a94fa671dd9	31.21274	29.95049	5	Origin for Shipping and Logistics Services
+d300a5557917485c85382b44199d8ce5	31.19769	29.91951	5	Pyramids Freight Services
+d37eef8eaa8f48b2b179fc5299ce6af1	31.19887	29.90877	5	Pick&Send Logistics
+d3f300d3e9f245daa1845a2dbce2abc5	31.13193	27.83252	3	المتوكل على الله للمواد البناء
+d508dfebd16a4a0cb3cdd6520cf0059f	31.19968	29.90104	5	Alex Logistics
+d62b414883c446b98ed4d78588c38b07	31.23622	29.95058	5	First Global Logistics
+d76015190dff4e17b088cccfb62e3b4e	31.21052	29.95645	5	On Express
+d864f9cc7ee04fc4bc6f07abfa36531d	31.20008	29.89644	5	RBM Logistics
+d9462017f1594d93a73f9291e99721c8	31.13637	29.82239	5	Golden East Logistics Company
+de6aee97dcf7473d99dafb418b809391	31.20019	29.88650	5	Sea Movers Shipping Co.
+e08ad7f3ad57492a8b7f5abc2861da12	31.19651	29.88420	5	Alex Customs Services
+e08efb01a87842619d148728ce000aed	31.19703	29.88598	5	Al Wafaa Export and Import Co,
+e0bfecbd84b14db0b54e2ac6093fcb14	31.20817	29.90779	5	Med-Sea
+e26a30b0440e47b9a30a19a0dba216f1	31.20175	29.91239	5	Direct International Logistics
+e31ea6b16605406788da07033296d0e8	31.19833	29.89341	5	شركة الرشد للخدمات اللوجستية AlRoshd Logistic Services
+e4739d1d37db482c953c94a636c2749a	31.19662	29.89926	5	Sawaby Shipping
+e503aec058404f70986013cfba7c992d	31.19988	29.91252	5	Consolidation Marine Service - CMS
+e7988723f3d84820b93484e53870bfeb	31.12904	29.81386	5	Gulf Marine Alex
+e9406600d1db4c4e9126113862d41131	31.19957	29.90527	5	EGTT Logistics
+eac7219890f344a5ad05e0bfb3701e3a	31.19649	29.88412	5	ACS Logistics Co.
+ec5dcddc24474f42ad3d97cff8b78d95	31.19997	29.91083	5	general group shipping agency Logistics Services
+ed24c6991dcf404ab3e38245e226d83e	31.17202	29.89517	5	Alpha Car
+ed34276fbdf94cb095d7f66112f7936d	31.20157	29.91067	5	TMT
+edc96739a9dc455d8514e678f983da36	31.19910	29.90860	5	Alfa Trans Egypt
+f1354cf861fb4d2e912ff018c36920bf	31.20227	29.90267	5	AM Cargo for World Transportation
+f163cfea432f40a984afaa8fc6159d78	31.20030	29.89201	5	شركة هاما للنقل والملاحة البحرية
+f1de0f81d3b6424489535294a1a0a3d5	31.19781	29.88769	5	الشركه الدوليه للملاحه
+f22041d883574ac9b0b40e9b04d75123	31.19874	29.89841	5	كادمار - Kadmar
+f2ce6862b26f4b6ca75b7291f5c6ee36	31.19637	29.90081	5	MIL Egypt
+f34096c520394fcdabc27e6649735bdc	31.19518	29.90159	5	Links United
+f780019a6e454740bb3209048c0c6fde	31.20181	29.90986	5	GMAC Egypt
+f874fc03590446c2963c631e369bc887	31.20378	29.90695	5	South Gate logistics
+f8b33267b70e4a62a05a00753140c11f	31.19876	29.92004	5	Global Logistics Solutions - G.L.S
+f98f9813ab9c4c1581aedd0b96a3134a	31.23402	29.99919	5	ونش رفع اثاث في اسكندرية 01032428296،ونش رفع العفش
+f9d65da453ff4bedbb1b813d602488f7	31.19803	29.90744	5	Egyptian Forwarding & Logistics
+fc6ef757f7004fbaa8cc27f54fa55685	31.19871	29.88346	5	Elroby Customs Services
+fd1723fb43af474798cdadb607cc4601	31.19719	29.88753	5	International for Transportation, Clearance, and Navigation
+fe04f634436d461d899ed7b214db7ae3	31.18626	29.87586	5	Alexandria Container & Cargo Handling Co.
+ff018718b35a427abd4323f3533202ea	31.19985	29.92059	5	Consolidated Freight Service
+]=]

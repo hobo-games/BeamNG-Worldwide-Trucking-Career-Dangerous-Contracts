@@ -1,0 +1,608 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00a675f6acb1407fb7eb3f8d94c8a113	6.95848	79.88790	5	Laksiri Seva Freight Forwarders
+00d4f8e66eec4fa69b6c436ad1f34157	9.96600	76.26490	5	Harbour Traders
+018845240ef14f9e8ac43e1d2ebabbc0	8.76417	78.13483	6	Rhenus Air & Ocean
+02816ed9b44b4a24a59a8151a38669d1	9.04053	76.71779	6	Indianoil
+02af5707d89b4712987e4d2d93e651b9	6.93019	79.86422	5	Best logistics
+03164dd8f3df4900a4c681636bd95e34	9.25644	76.85506	3	Mallelil Industries Pvt Ltd
+032ce37a52bf46b3b669911aa15ab6be	6.83315	79.90822	5	Wickramaratne Logistics and TSL Holdings
+032d4098c8564baa84a75e7851daac87	8.49946	76.94468	5	Zion express courier &cargo
+03a80e54ce4e45d9ac47f3470cf0a5b4	6.82211	79.90695	5	Domestic Express - Pvt Ltd
+03c05d113a8342f4a569c05b56f7dd3d	6.95291	79.85845	5	Dart Global Logistics
+03e4a6bb9a1c42b9aef5e03ccdaa5f17	6.94779	79.88410	5	FedEx Station
+0486336f88b040e88b7f88fcef392eb4	8.79794	78.09331	5	St.John Freight Systems Ltd.,
+04a6fe6977af450f9933743c6e6ee2da	6.86218	79.86592	5	Colombo Mail
+05e07cd4177043d19bd76466bcefb641	9.93812	76.27997	5	Meghdoot Cargo Services
+0601b4398a90473aa2324682495cb86b	6.95434	79.86877	5	Trico Logistics Ltd
+06045b204de74d069d62fe47d1e27147	9.33751	76.70971	5	DTDC - Poyanil Junction, Kozhencherry
+06063685ee584f01a595bb58702f6945	7.21786	79.84963	5	Quick Delivery Express Couriers
+068c084d10a4478baa809af06e8744d0	6.91363	79.88479	5	SCS Express
+06ee0bcdcf0246aeb0f92d064111fe42	6.93891	79.84209	5	Colombo Port Control
+077e2e05745b46288689a929b9b4c7ae	8.69508	76.81697	5	Deliberry - International Courier & Cargo
+07d61ac6a1e642caaac9acde180a047c	6.92204	79.86458	5	United Logistics Colombo
+08667102c7d84ed2a256b48fc44239be	9.06585	76.64666	6	Indane - Kamala Services
+0903eff41f094cc6a476bc4529bace57	6.84181	79.89973	5	Trans Express Services Lanka
+0955e1d6b144426ea22e800be7c9f651	6.94169	79.84374	5	SAGT
+09ba2f0214f24c0daa1e75b1d44c0039	6.91700	79.86614	5	DRKN Logistics
+09cba56b20004af39d9b9ef2ae2808d5	9.87374	76.30657	5	Bosco transport IN
+09cdcc28d4b04c75a56f8c7dbd4a7e32	6.92019	79.84872	5	CL Synergy Limited
+09d3210e23024e41aaacb49fffefd3b7	8.46435	76.92622	5	Kichu Tours&Travels
+0a046f8f1fd4484f95c265629fe77069	6.91382	79.85182	5	Lanka Shipping & Global Logistics Pvt Ltd.
+0a123569d25e4ec5ac993eac67652c83	6.90489	79.86480	5	McCallum Cargo
+0abf012fa7dd405c8e6d6e4fbb0065c9	9.01818	76.92088	5	Kollam Garudavega
+0afa63ad9e0c4250be5d2c520e3310f3	6.71655	79.99170	5	Dulaj Logistics
+0b056fb6707b487199b8112cc25320c4	9.82250	77.99633	3	Buildhomemart Techno Solutions Pvt Ltd
+0bbcc847fee149b4880fb39a215321ea	8.80588	78.15805	5	Vilsons Shipping
+0bceba0417dd4657980ae03584b37c4a	6.92013	79.84650	5	Bestpac
+0c09b9462861491e8b15e5658e4af4d7	9.96525	76.26406	5	Cochin Shipping Company
+0c291493fddb43d4a7a7525188d7801b	8.29462	77.25635	3	ABAB and Co
+0c2d06b9329046be820b557a0774bee7	6.92466	79.85592	5	Dreamco Express
+0c602a816d384658bb889f04151ea83d	6.92091	79.84684	5	Gtg Global Logistics ( Private ) Limited
+0c995b2bcc9a468486bac2073a381197	9.91965	76.27123	5	New C S Brothers
+0cf18f130e7347b6961c9d70e7609f8c	6.90236	79.85572	5	Super Fast Logistics Private Limited
+0d586099eef941c390bcb478f3714aa0	8.75431	78.18449	6	Hellmann Worldwide Logistics
+0e6d278712fc45b3a9770694c4b460d7	9.94882	76.30167	5	G&S Packers And Movers
+0e7b75d436904202849a024017f6513d	6.92153	79.86359	5	Delmege Tours
+0e97537539ad4dc09fb6d729b93e8b30	6.89476	79.85559	5	Ocean Trade and Logistic
+0ec5959cf6be49bd94b0a24d79b80514	9.92981	76.31751	5	Manchester Freight Systems
+0f301c35a1a14581a18f268dc8840e19	9.96230	76.26958	5	Alpha Plantations
+0f70b85f1ab848de858a4661b9378baf	6.90605	79.91569	5	GS Material Suppliers
+10e2eb146e164fdfafff47f8602f4e1f	9.98836	76.24701	5	MIV Logistics Pvt Ltd
+10fd51245cf0424e9f36815aff601e0d	8.50516	76.95163	5	Trivandrumdeliveryvacancies
+113389809f994adab5ab067a9c292e9f	6.97565	79.89330	5	Ocean Care Shipping
+114dfd2480eb40cda494070286b35526	6.90223	79.85458	5	Oki Doki
+11c963da29384c83be796bb46716c5c6	6.93583	79.91605	5	Excellent imports
+123ce74445bf46818d3b21e8d8d60423	6.94773	79.87813	5	Gex Logistics
+130ed7a8d9ab4c5db9110c6c03349496	6.87986	79.86965	5	Loginwin Cargo
+14414a55383441468419d3922db2a4a5	6.89493	79.85769	5	Panda Lanka Express PVT LTD.
+1477a465a6824f35896bd9ec383cb888	6.94658	79.85736	5	Dynamic Freight System PVT LTD
+149ab0db6b1d42a0ac83053768d37ef1	6.85241	79.88343	5	Himo Engineers Pvt.Ltd
+14d23d848a6949988dfde595e51ce306	8.48582	76.94886	6	Merino Laminates - S Pottuvelu Pillai & Sons
+14f338f3bdef4ab2999275333c352348	6.96255	79.87993	5	Exel Logistics Service Lanka
+15ee4159d0884109b0bbece04ab61416	6.96954	79.87334	5	Cargo Logistics International
+1669a44b8b5a4a83ba6f26b2648a8761	9.93624	76.31684	5	Blue Dart - DHL
+179e5ea1cfde47e987680099b0ece885	6.90672	79.87114	5	Chrisslogix
+17cd8ca138314734aaa75fc8d3937751	9.44604	77.55302	5	Overnite Express Parcel
+17cdeb77854c4b749fc6c89fdbd955e2	8.47488	76.92053	5	Trisys Express
+180d00c675834ef19a8615c5bfc45f7a	6.93789	79.85580	5	Empiral Logistics
+18b6b7592f5841e19ffbf0b05d711c2b	8.49728	76.91725	9	Anyhelp Packers And Movers
+1a91e2637f5f4a6592692dc9d5d540a0	8.92282	76.55805	6	Indianoil
+1ab615a8688145c38ed0e1f2aea2940d	6.86771	79.86240	5	Yellow Freight International Pvt Ltd.
+1b690475782c48a88f953f8bfdc296ba	6.88831	79.86599	5	CargoLogin Group
+1eb401d4a1834b508bb2ba0e3904a041	9.97711	76.28701	5	Logon Logistics and Shipping
+1ed4702083ae467581bb66f1736a7f4d	6.90980	79.85307	5	Freight Masters International Pvt Ltd
+1f03f86dcb6f4337a74ecba3236404f7	8.87672	77.50850	3	Velaa Traders
+1f3489a9bda84e1eb7bf54871647a4fa	9.92067	78.09193	5	Anu Export & Import Corporation
+1f3967a968434ee799c5a0da16bc0eaa	6.91627	79.86629	5	IAA Globallink
+1f556567d59d4dcdbb73faf1e6a1ff14	6.94386	79.92141	5	KMJ Holdings
+1fef0022f6a443c5993c3445ab4a80c1	9.43751	77.80181	9	Sri krishna Packer movers And Transport Sivakasi
+205d3f5fdea24fe3ab9898eb455e5d9b	6.91522	79.87942	5	Antron Express - CMB
+21c4f703294346aebd2716b382610fc5	6.89303	79.87609	5	ASB Freight
+2223cbfbffe94263914d1873ff1f6082	6.93626	79.84678	5	Shafeek Clearing Agency
+22281639a43441dfb6828ef6723bfa86	6.85512	79.86435	5	Domestic Express - Pvt Ltd
+2378f39d82bf4949a919f355f672feee	6.96419	79.88162	5	My Cargo Dubai
+238eed3b4a6744bb9c4210000a258e20	9.93774	76.26075	5	DTDC
+23b02279c82f45c0bba83bc2714edbd3	9.98111	76.28291	5	K.c.jacob and Company
+24435037848f441e885f0f61a8f5860a	6.89106	79.86724	5	Boda Boda
+248f0cd40f1e4694b1c2aaf47d53b98b	6.91855	79.85154	5	Shal Lanka Logistics - pvt ltd
+26272dd3d3b848b5b9608a154b1a38ae	6.92673	79.86779	5	Global Trust Holding
+262cb18f5bb4441b9bb5b0b5c54bed32	6.93191	79.84562	5	Sumith & Sons
+263b141c213b4b3cbe4e11cc3d819066	9.99552	76.29231	5	Pan Asia Ship Management
+266e9243eb46405f94b9a448d8f4c0a8	8.76427	78.13500	5	St. John Freight Systems Ltd.
+2672641f023049efae337deb56da1a39	9.58909	77.95351	3	Anantham Builders
+2680b3f9eb784a6eb2af4db67f5c7db3	6.96972	79.91330	5	Agacia Ceylon Private Limited
+26ad1793c1774dbebd0d99d4f543a853	6.93464	79.84398	5	E C S Shipping and Logistics
+26b176ae32d04746bf3d6fb13c517686	9.97417	76.31241	5	Quick Express
+27581c5eef6749f38439eebfedd311ec	6.87699	79.89295	11	Hidden Valley Model Railway
+27f9ab8898bd4f4bb315703530e3cd62	6.91780	79.85852	5	TMCS Imports and Exports
+283919b54da54cb4b3465478c52ce658	6.84661	79.87346	5	3H Logistics
+2855c1c3d43c4dae9980333daa21e7df	6.80009	79.87208	5	Aayuk Logistics
+2878e7de2a394770917584655afbf30b	7.19934	79.85165	5	Safe Move Express Couriers Pvt Ltd
+289fc0bc9ca8473fa8ea177deb01c69e	9.96863	76.29864	5	Kerala Shipping and Inland Navigation Corporation
+28abd73b443f4fc6951c8e1c1e438f3a	6.90700	79.85047	5	Merge Shipping Agencies
+28def909b9244a64ac5648285be29a6f	9.88097	78.03411	5	Flyon Logistics Private Limited
+28f274a8b4ae486682b5058da5e05ceb	6.91521	79.88232	5	D&D Trading and Logistics
+2a22a468b8bc4be299bd0422e847fe9a	8.52295	76.93275	6	Indane - Capital Gas
+2a30b08416f84b3ab7b727909425843d	6.86786	79.86159	5	GTV Express Maharaja Courier
+2b134c1ba37c4783830b101bbab3460d	6.92226	79.86514	5	Radiant Logistics Colombo
+2b1fc51a3afb40bf84c54e81141e0e47	6.92337	79.86556	5	Finota Global Logistics (Pvt) Ltd
+2b993d46c35148e588df16ed73ad53e9	8.72299	77.72138	5	Joen Packers and Movers
+2bf1033321034e2f9c0fd8144267f54f	6.96060	79.99583	5	OVIKLO International
+2c9c64390ddc46398f14e4e5e8c94b46	9.99748	76.27960	5	ACJ Transport
+2cd205fc15224c7c843f06ddc228322e	6.92673	79.86789	5	CLO Xpress
+2ce0b1b65d864420ac55ef063d99e83c	6.94026	79.85336	5	Asha Lanka Import & Export
+2d31dc08e67840b7aac137ebbcf2458c	6.93561	79.85230	5	AURA Logistics
+2d460b5be3f64a8f900dd82ddcd441e6	6.95215	79.86698	5	Freight Line International
+2f26130e5514481ab19b380a4d75bc10	6.84082	79.90445	5	Plush Paradise
+31bcc68c7c59474a90c451b7fd777bc1	6.94141	79.86036	5	Alfaone Cargo Pvt Ltd
+321cdc8c732a4123bc8c84ba42532556	6.86590	79.87970	5	Asian Movers Pvt Ltd
+334cb0c4b5cc4f16a7062d67b3cfe938	6.80710	79.87786	11	Ceylon german railway
+33ca63c49d854019bb803a157552e4fa	6.91884	79.84981	5	Transcare Solutions Pvt Ltd
+34311c2ce0314f93a12c66f9d535036e	6.93627	79.84693	5	B T Express Freight
+3448a7c0be024bafa5c2aeb68b251d2a	6.91431	79.85767	5	Ceylon Freight Forwarders Association
+345b0b4de68543aab892ac21e3da0a2d	9.98613	76.25208	5	Prima Shipping International
+348e937f28b843b7bb7b1e4671a9f232	6.93437	79.84414	5	Anoon Clearing and Forwarding Agency
+34a83e37b4094d81a2aea9427d3965a3	6.93511	79.84499	5	Fortiz Logistics International
+35261ba9bc5b41108a29a60afcfc01bb	9.92850	78.09658	5	Rofly International Shipping and logistics
+35901581b3f14636a238228ab631f40b	8.18481	77.41562	6	Perkins Campus
+35999d32edbf49e198b9b078937d23a9	9.98820	76.28309	5	G3 World Wide Mail Logistic Pvt. Ltd.
+3815e54a196c43efa9690d28f218f684	6.90830	79.85807	5	Worldwide Logistics Lanka Pvt Ltd
+391b8c8d2c264633b6ab71b19945509c	8.93155	76.55020	6	Indianoil
+39a6cd65be274242bbd8af22ad1fe5ae	9.95860	76.29199	6	Swift Cargo Private Limited
+3a2ef9fe2035405a80d8e344ebf618a8	6.88402	79.90083	5	Delivery Services In Sri Lanka
+3a42a0adf4cf4b97a4e2f027cc137073	6.94397	79.85896	5	Bridges Worldwide
+3a951003ea324e658f68dc1cbb3fdf3a	6.93514	79.85343	5	Starsons Global Imports
+3ab91c06d593494bb8d7d26ccee9d500	9.83603	76.42814	5	Thottara Logistics
+3b72a869c05e47d3947c186f536dbe03	9.33196	78.08481	9	Continental Tyres - Essakki Enterprises
+3c2ab24fe86c465ba5319540efb53976	8.89553	76.63906	6	Indianoil
+3c5ee6a774054656a38af1f30b2b1757	9.09701	76.85144	6	Indianoil
+3c9a065f3a054853ade8ff3664e6bcf4	7.16072	79.82839	5	Lighthouse logistics
+3ce295b466ea441482b39b6bb6f10a6a	7.17477	79.95496	8	General Accessories and Coating
+3d0789318088412aa75dd9b6137334de	8.51378	76.91252	5	Gorod International Agency
+3de0f2d8ebd24829a7c00238d09ee48c	9.96963	76.35630	5	Petrokart
+3e2da929037849b1b2abe39b14134745	6.90361	79.95472	5	Unex
+3f87ed111769474190f7ef0367657188	6.93872	79.85167	5	M.A Razzak and Company
+3fc5aeac4d5d482b8fd19375f41dcf23	8.92207	76.56632	6	Indianoil
+3ff85e54b72b42bf949ef10f67905643	6.93321	79.84315	5	Colombo Port Control
+402ff0ea9b11481886d3955d1afa3488	9.33231	76.53182	5	Regal Johns Transports
+4082239dd46840d4b81ce619a58c8d12	6.94762	79.86139	5	KLN Logistics Service
+408ef41e19cb431c92d41d60305ee2e9	6.91360	79.87959	5	Nexera Logistics (Private) Limited
+4337312739f74904b98d1866faa19f27	9.51499	76.33831	5	DTDC Kaichoondi - Alappuzha
+44306b26c6b7487b85d8b9e2742040ad	8.93307	76.54420	6	Indianoil
+445f7ece608c4296a02c29afa75aa2f3	9.66155	77.15924	3	Nirmala Enterprises
+4490604dab8c4285a717bb6475db232d	7.08109	79.98720	5	Senmo Lanka
+4556dd15ccc7481187e9cb005f4b923e	8.49263	76.94432	5	Shivex Courier & Cargo Pvt Ltd
+45cf7fee81c248449d7066a4716647da	6.90483	79.85406	5	JST Maritime Pvt Ltd
+47001638922545c89d62ebf9bbbf156f	6.93385	79.84442	5	MFA Cargo
+475292d85b454f88abb7f9da7e23130a	6.98704	79.88804	5	P F Perera Logistics
+47567c46d5704e029d378d7b452694b2	6.96112	79.89347	11	Pattiya Handiya
+476115be4f0842c9a9cacab679e49273	6.95087	79.87440	5	Ceylon Star Shipping - Pvt Ltd.
+47d5017dd10c4269bc53235f5111652a	9.96652	76.31764	5	Arabco Logistics
+48407eb236a54d68952dd1d19cdec226	6.92195	79.85247	5	Hellmann Worldwide Logistics
+48c0180228f548c88a639e5f933fe0d6	6.97254	79.87160	5	Rani Courier Services
+49114b23f25a47fdbca58af221d970ef	6.93727	79.85026	5	Shaflanaz Enterprises
+495d97b45f2f4cc3b62786d584647cfe	7.32297	79.83988	5	Dabareara Logistics
+49fd60938ea340f5918eb2196ab1aec2	8.80905	78.14840	5	St Xaviyer Logistics
+4a151209b1b342d9b97e6021b33e4cfc	9.98842	76.24670	5	Frete logistics international
+4b0323d9521a463da8ccea4cb528de13	9.55474	78.57621	3	Greenply - Larsen & Toubro Limited - Infra
+4b125c10dd8e4be191ab2ceabe75826b	9.98178	76.27795	6	VRL Logistics Limited
+4b896a62ffcd4748b2ef52b99697f825	6.95246	79.85857	5	SPRYN Logistics Pvt-Ltd
+4bc5ca3df6aa489890b6c151007f9cdd	6.92475	79.85260	5	Monami Freighters
+4bf510d8609148ae83eb827acfb830eb	6.93191	79.84562	5	Overseas Cargo Consultants
+4cbacda4e603483b81ad3ff9a995eaa3	9.93208	76.29934	5	Willingdon Shipping Line
+4ce6e691301d49e7b7a3582359a1c925	9.95449	76.29434	5	REC Maritime
+4d711f8806f24904879a92d9cc1f8146	9.96467	76.28752	5	K.c.jacob and Company
+4d955e1e38dd492fb2d14ce018ab1df7	9.96931	76.29078	5	Eranakulam Junction South
+4de65f6fc5ad48deb0edcd26d3a5f7a7	6.94227	79.86939	5	ASL Logistics CMB Private Limited
+4f5e9cddaa2943cb84f4c2db392d5ad9	9.38634	76.57498	5	Global Logistics & Exports
+5056f5abfeb547cf9696b8f8548cb193	6.87278	79.89080	5	Admiral Shipping & Logistics Private Limited
+507bf907af08480181fdaf3f514da703	9.36568	78.84973	5	Pioneer Cargo
+5089c894a496455e9b70930301d42191	8.80624	78.13626	6	BROEKMAN LOGISTICS INDIA Private Limited
+513638e9800b4679805e744dca5ad17b	9.92113	78.14547	5	French Express Couriers
+519de433203c463e98a62df34f6ed3fe	6.91449	79.85710	5	Naveklo Logistics Services (Pvt) ltd
+51c72a3dcf5c430e9cbf275db0fe5b54	6.90789	79.85214	5	319 Logistics
+51ddbedcc16d47cfacced87cc5aabe6d	6.98116	79.88825	5	Bestone Express
+51e2229bfb824a6f9c0db56920483312	6.90278	79.90830	5	Hp Cargo
+521ea5e6e261454a955e7c1c13fe98dc	9.90592	78.10965	9	Kaveri Packers and Movers
+52a15e0d807648be98077dfef58bb6c1	9.98053	76.29391	5	AVW Global Logistics
+52d8beefc7004a4aa3578bdd5062c25e	6.94335	79.86324	5	Nautica Maritime Consolidators (Pvt) Ltd.
+52e0ad75366e4ef6bb4e0519d0a6cd76	8.80525	78.14469	6	Expeditors
+539819e77d224293a18af8b7735b177c	6.84976	79.88189	5	Fright universe
+5445add309d544dfac049569c8a6b33d	6.95588	79.89181	5	Lanka Globalport Logistics Pvt LTD
+5568de67c2e744ffa1ab00067e1ce78b	8.48183	76.96688	5	Shree Maruti Courier Services Pvt Ltd - Karamana
+55a93e3dec374db3aa9ae33b84c140df	6.89740	79.93354	5	Chavy International
+55c43330698d4ae1952f818e287ef7b6	6.88817	79.85927	5	Wise Freight Logistics (Pvt) LTD
+57293420bb6e4593af51c54b74f6b87c	9.75001	76.39448	5	Shree Maruti Courier Service Vaikom
+58e98e0b8ef4497e9175ed813739da38	8.80320	78.09659	5	St.Judes Freight Pvt. Ltd.
+590e2f699e42404eb53f6878aa239a6d	6.85285	79.88518	5	Green Robin
+5965ebd6625a4141994755944494bfa7	7.04746	79.89724	5	Lineage Logistics
+5a064a52e01045fa9ffa773d00383c3d	9.98480	76.28623	5	Amit Transport Corporation
+5a16f9c765b947649def212e15f0e5c1	9.28147	76.44884	5	Shree Maruti International Courier – Haripad
+5ac174ffccb44777bc4f3da33c737919	9.17173	77.53307	5	The Professional Couriers
+5c304834b73943088caf7c33281d89b2	6.87014	79.96060	8	Clean Blast Sandblast Services
+5c3ec0222ad641ddb736e485c559c4d3	6.92577	79.84992	5	Able Container Line Colombo (Pvt) Ltd
+5c561e2945544d10aeabe798065ccae6	9.91961	78.15285	5	sharvesh logistics
+5ce372cb387c4e6186e18ce4fa825cd2	6.92567	79.85042	5	Harbour Link Colombo
+5d095071ec7a4bae819603c77f185570	7.04778	79.89390	5	Logicare
+5db8347408e247c78657d07cdc181378	6.89311	79.87351	5	Fardar Express Worldwide Pvt Ltd
+5de10f4a6a5d41c1a4918681dd9e53c6	6.91583	79.88779	5	Neomed International
+5e3b5ab44e7a470fb20fd3c59a3a2b22	6.85662	79.86916	5	XFO Express
+5e3cf3a8018846b883dde43add8290fa	6.92466	79.85059	6	M. M Noorbhoy & Co (Pvt) Ltd
+5f19e28f87d24f87885f3c2f3a4996ae	6.89912	79.87701	5	Seascape Logistics Pvt Ltd
+5f6338fd93b34ff386c402fcd6d6fc1d	6.47583	79.98602	5	Velox Express
+5f66f409bfc74220818e549d0c87d3dc	9.75189	77.15187	5	DTDC
+61967446dae249a58dd047106dac9cef	6.93935	79.86591	5	Tranzgate Express - Pvt Ltd.
+61b8efcffdd64a1789a0c07790552389	6.91058	79.85258	5	Expolanka Freight
+61de87e82c4c44f496b926aacbb68bb3	9.24039	76.75472	5	Sree Gokulam Speed & Safe - Omalloor
+623259e576ba4ea2a25b01096fddc014	6.86889	79.88062	5	Msk Logistics
+623392f43d994c2d9039bdd716c1c81a	6.89118	79.85560	5	Complete Logistics Solutions
+62b0b2d1f0d84ff2b4375ae908c374ca	9.92163	78.12508	5	Thangakani Transport
+62e21756180a41b4b5c6677eabb8eae1	6.93999	79.86597	5	Wintekh
+63132f724f0342a49f88f348896946fd	6.92121	79.87104	5	Expo Lanka Cargo & Courier
+63287b89dda84e0ea9fb6cf021e76c16	7.17247	79.88580	5	SLFFA Cargo Services Ltd.
+63b8831eb8f242d193c0b0f16c361b82	9.96323	76.27076	5	Ahlers Pvt. Ltd.
+64f7c0bd0b9e4aa98ebdc31e3cb2c8ff	6.92044	79.85977	5	McLarens Group
+6541552301ed43ebbccba017c5f67759	9.92490	76.31863	5	Addax Logistics
+656fafd49f0c460c8c4fabc455087edb	6.86636	79.87576	5	CAT Cargo
+65b02a8fd6c54c909e33cbe6875db561	6.89312	79.87348	5	FEL
+66059a6a25144cf2b1a6e12567c16040	6.89237	79.87020	5	ASB Logistics (PVT) Ltd
+660b7cd3f1864798a6706f6f87f6f66d	9.00928	76.65676	5	LufaCart
+665e5282725c40d18aa763d61f76416d	9.60318	76.53211	5	DTDC Choottuveli
+66899ac92ee74b0ba7792bca0c162b97	6.90351	79.85151	5	Euros Freight International
+670b1a779b784844b0343292cce4c34d	8.96044	76.68366	5	DTDC Courier Service
+675842078ae84542af4f1850dfd4e927	6.91957	79.84963	6	Expeditors
+67e3ce44b68a4d258dfcdc70d875b7ad	7.14276	79.87392	5	Fygon Lanka
+6831e0be72174ef6be4d6a69892ec712	7.02723	79.90871	5	SR Export and Import
+684adaa5257742e8b1c333ad6af9247c	9.99594	76.30083	12	ARDEX ENDURA INDIA Private Limited
+68501f6c1be14d0abbb4d521e79f27af	6.85703	79.90987	5	Ep Shipping
+68f649f89ac0438981ab31ed7b4a9a83	9.95675	76.24240	5	Rightway Logistics
+690e3d2a958847cc986cf7c21bda9eca	9.98361	76.28566	5	Av logistics
+695cd5470e204c00beb498fc9c37aae1	6.94267	79.86254	5	ZAAZ Global Shipping & Logistics
+6a1a188f9340496cb276a19b4d195d25	6.89696	79.89305	5	Proxima Logistics
+6bf8c4b57ced4c4dadded1b49cf11641	7.17446	79.86347	5	Sankem Enterprises
+6c3adf2880814546ae25503d203cce67	8.90944	76.62530	6	Indianoil
+6c71f76cf477426dbe804988c918db86	6.88406	79.90352	5	Polsambole.lk
+6c959b37ac524dbc9242149dcb4f4172	8.78362	78.10923	5	J3 Logistics
+6d5dc75ddcfc4b1fbedd298854eec2d4	9.90476	76.31824	5	Vignesh Group of Companies
+6e1e65e0e7b44adfa577c9c4d2b1fb44	8.50458	77.09199	3	Ivani Associates
+6f04d0a1bde947ae8521061248e8c0fe	6.90475	79.85503	5	ImpEx_Deliveries
+6f1929b935a241c38e38aa4fe7362743	6.94539	79.90367	5	Wedage and Company Private Limited
+6f9efd0565fa4ae2bb5d4e04118b3b57	6.89197	79.85776	5	M&M Logistics
+6fd787b3173f456d930afadf760370d2	6.87609	79.93516	5	Royal Express
+6fed766f8cca408d80a20683c5897ea0	9.93692	76.26030	5	Rossline Logistics
+70123d9790f44dbb8d09ea628f87ddc6	7.54761	79.81053	3	H. N Ceramic
+70238db3eb354fc0a482ca188a9e390c	6.93401	79.86508	5	Shipping & Cargo Services - Pvt Ltd.
+707ef83ec78f40159f3311383cbf733f	9.36891	78.10188	5	Sri Krish Enterprises
+7093f02fbcb845cc9ee55f360529a76f	6.95233	79.98620	5	Hemani Holdings
+70c78907a017424699f78cf2dd0bf4a3	6.89202	79.85518	5	Crossport Global Logistics - Pvt Ltd
+70cdcc52add3400fb781d53c27fb4be3	8.50658	76.96139	5	One India Logistics
+7142f187049a47febd4cbde555d99819	6.90778	79.85302	5	Eagle Logistics Colombo
+723822d15eed4242a87d5654778402f7	6.89718	79.85502	5	Ideal Logistics
+723918bb8c13413bb13ecdb24791ece6	9.58646	76.54277	5	Hindustan International Courier Kottayam
+72574b989b084c2995884bafec1be11d	9.51560	78.10000	5	Dtdc International Express Courier Aruppukottai Head Office
+72598cfd57d34f87a828ee3cb037952a	6.91790	79.86300	5	Expert Maritime Pvt Ltd
+7344d77fe9884cb2b36442fdb65f5c4c	6.95145	79.90889	5	D.N.S Warehouses Pvt Ltd
+73b1920aae9c4b11b86ae027be0cf2da	6.92387	79.85100	5	SWAT Colombo Pvt Ltd
+743631f0fe21408093043b59af03ab1d	9.56772	76.75348	3	Athiyalil Paint House
+744090411e414a82836bd718a22c0112	7.03373	79.96608	5	Global Wings International Logistics
+746dfa19ff0044ba97791557148d4151	8.92677	76.70690	6	Indianoil
+74720e9bb5974464bda274ff857ae906	8.34160	77.15498	5	DTDC Express - International & Domestic - Courier & Cargo Service
+75511b48aa3b43ec868661143a19bdfc	6.91897	79.84997	5	Diamond Shipping Services
+765c6291561d40b6b2d31d093f2a8cb4	9.96633	76.28278	5	Total Logistics And Shipping
+76f97ea478ce472a926f54dd554e3b9e	8.49463	76.94355	5	Shivex Courier & Cargo Pvt Ltd
+77a747943a524bb28c65d9d3facc6371	6.78296	79.91773	8	G-Silva Sandblasting
+77cf226fc97e4644a022ec0c70e50947	6.91648	79.87100	5	Colombo Logistics World
+7892a3b4ad594b079d30170392d95431	6.85469	79.86533	5	Exglobe Private Limited
+79fd79aadc4940a2b209681a241343e0	7.23456	79.87447	5	Aqualife Lanka
+7ad3ad40fdf640a58c94ad76e106780f	9.79568	76.64062	5	KS Logistics
+7b17153760134a2780258cec59f9be16	6.91290	79.90062	5	Max Express International
+7b7f2398333e4f78bc44e66c7d4410f9	9.92500	76.26000	5	Ocean Line India
+7b8a7fa4d0dd49f0a5a75cc26fc19ce9	8.49286	76.95377	5	NEELA Logistics
+7b9a0a7f422e4618b4990073cd913f49	6.91772	79.85965	5	ECU Worldwide Lanka
+7be789533ae64d75b2ffba42464947d8	9.97235	76.28572	5	KineticHub Private Limited
+7bf8525309664181813a831f96c255e7	7.26022	79.85677	5	Simplicius
+7c560441cc1948e4bccaf93786eef459	6.89515	79.85662	5	Autarky Logistics
+7ce0fb9f12f64580b125f25e04d7e812	6.87707	79.88282	5	M&M Logistics
+7ced7122b5204ea6ba4aa95cb9074ce7	6.92913	79.84952	5	Advance Baggage Service Worldwide
+7d37fad998f54d1ab934b59825b46f70	8.22885	77.19588	5	Rsr International
+7ec6f1e87fc642d6b17f5e9dcca5789e	6.94625	79.86178	5	SASI Import and Export Private Limited
+7eca8c5260024431b77eb9ff90f2b7ce	6.90584	79.85171	5	Skyport Logistics Worldwide
+7ecc0a57d9124069b946fcec3ea9511f	8.73466	77.71129	5	The Professional Couriers
+7f87093be68e40f2905c712a8136b4d9	6.90202	79.91605	5	Omego Holdings
+800a27768ac7476cb995670728b64e95	6.90818	79.85879	5	McLarens Logistics Ltd
+80a7d520b4cc4a3e81677462888c20fe	9.91787	78.11693	5	UNTGlobelExpress
+80e50f1930364d2e99fd247bb5570d2c	6.87799	79.87984	5	Cargo Overseas Freight ( Pvt ) Ltd
+80f494aa216e4a1a9d7b2b1ec68cf347	6.93923	79.87847	5	Jayalath Logistics Pvt Ltd
+812b2c0f8bd846d09c913c657b87210b	6.97844	79.91982	8	Sunro Powder coating
+812eaaca080149628b8a3d912eb2c1fd	6.86705	79.90284	5	Betterway Charcoal & Agro Exports.
+8145e65fb6bd4911ad3ee0d46b527dc9	6.93480	79.84993	5	Inter Freight Forwarding Service
+81f71895b9e046199bb0a0e7d7ed8561	9.95672	76.29078	12	INDUS MOTOR CO Private Limited
+81fea8b6804e4f7babc5fd326fa9d205	9.71385	76.68279	5	ST Courier
+82554623e8724d36923df6aec69a0694	6.91536	79.86009	5	CWF Logistics Pvt Ltd
+826911ebd99c419ba8b575816e10e5cb	6.84077	79.86474	5	Nemo farm
+826a414dc49c4f84898a9075374ac15d	7.09276	79.99861	5	Chandra's
+82b1eee097f94f7ab72587f2a0823f18	6.91395	79.87976	5	Platinum Logistics Colombo
+834435e6ac674159a233057e6931e4b4	7.96094	79.83363	5	RMH Imports and Distributors
+842032ba6dd14beaaa0fbdabf33df178	6.92060	79.86072	5	FAR EAST Shipping Agency Pvt Ltd.
+84964fcddcee43cc9f0ad8bd631be1f7	6.88791	79.85461	5	World Scan Logistics
+84b4612ddc0a4c66a307696f409f5519	6.89821	79.87984	5	ASB Logistics Pvt Ltd
+84d8cf5962a7444abc3099ac3e36d913	6.95299	79.87030	5	Trico World Central Ltd
+84e7e6fc68624f1e86f1730614ed69d4	6.88230	79.87568	5	Prasad International
+8513cf8a51234e9f8ff775e05793f808	6.87331	79.87838	5	Spedicon Logistics
+853d1a24fae943a5acbb061ba6ed5af8	7.89960	79.80375	5	Minhas Impex
+855a88e00ef641de8ed3e3547a2ae2d4	6.94393	79.87279	5	Bastel Pvt Ltd
+856eb776cad0407784f951a9358c547e	9.73293	79.99858	5	T k imports
+85899d5768f347868d362917bc504373	6.83576	79.95962	5	Global Goods
+85dc875589f84cbe863d9e0ece26251e	6.99590	79.97619	5	Motif
+868c873329c6403496cd51e8157c2dee	8.88683	76.59050	5	Jithvi Packers and Movers - Kollam
+8709be3c66d44d68af132b9ca0c2360d	6.91087	79.89034	5	Kanoo Prudential Shipping
+872b1d61dab54bd499f98fec3a7816bb	6.93047	79.84826	5	Pacific Container Line Agency Colombo
+87b495898ac247d3beeaa05b2e3d2702	9.17031	77.86181	5	DRL Logistics Pvt Ltd
+8863e54e51f54fa4b794998fd4e4b9bd	9.93565	76.26122	6	Hellmann
+8874df81da0e4fe2b9c04f89d935b600	8.42837	78.02766	3	Greenply Plywood (Sutha Plywoods) - Best Plywood Shop And Dealer In East Bazzar
+88826ffe9ad54d67a22a13a74d0234ab	6.93020	79.85549	5	Ceylon Shipping Lines Ltd
+8916e53da3b4461ba4d4e3108b7de8c2	6.94854	79.86246	5	FMN
+898d94dff7b94cd8bcdcdc6e9c2fe19f	6.88820	79.85598	5	Iah Line (Pvt) Ltd
+8a9339eecc0e43cdb7aaa485080c73b8	9.97372	76.28483	5	Taprobane Aviation Pvt Ltd
+8ac90312146a4a3aba51c666b9948dd6	9.99697	77.48544	3	Apollo Ceramics Theni
+8b12f14f06d84f1894fc7ff064fedbea	6.93071	79.90784	5	Speed Link Express
+8d340774722141cb886f890a053109cd	6.94103	79.88577	5	Efl Logistics Park
+8d3fea999ca74cdaaf15e6fa39f14c6c	9.95614	76.27071	5	Harbour Traders
+8d6b7f28bac04c26aa74656bafea71ec	6.93593	79.85178	5	තොග භාන්ඩ ආනයනය - china shipping
+8df1f21bb583499283780f8bd198c49d	9.70960	76.67680	5	The Courier Point
+8f0760c26fac4b17b866f035074218f1	6.91285	79.85286	5	Abanchy Ceylon
+8f6f211f8c4243d2bc9dd11e46758fe9	6.92072	79.88489	5	M&M Transport and Distribution
+8fc58a3ad5c442329393c24a3df85f04	6.93596	79.85177	5	Mass.Air.Freight
+90ac6b22446f408fa3521d7f2f0de6aa	6.91482	79.85265	6	Lanka Shipping & Logistics (Pvt) Ltd
+90b2dd99d7154352a7e9db3e84206e91	8.93677	76.91582	5	St Courier anchal dhl international
+90bb4ba37ad64881a3ed07cf7412b865	8.93283	76.54586	6	Indianoil
+927114dd523e4d1fa6a3345dffa94198	9.96117	76.26888	6	Expeditors
+92727e1695d54d4ca81dd9c5075b9dee	6.91644	79.85798	5	Confia Ventures
+9376bb77244548cdb0b0d8236d2e4f30	9.96525	76.26645	5	Capricorn Logistics
+93abaf8c56364ff291b410fcc3135140	9.88715	76.27552	5	Kerala Transportation Services Company
+9489354b14d54fa3b657a8bfd7420074	9.94314	78.08088	9	Arun Packers & Movers
+95f7d14e5dc3433e863765378dc527bd	8.40763	77.01482	5	Waterline Shipping and Logistics Pvt Ltd
+961954b1c6844c8e817b8d24877acc4a	8.96667	77.26670	5	Integrated Logistics
+969843073f4b4c7f85a098af31da5483	6.84292	79.87060	5	Redbox Sri Lanka
+97cb95e10fc54d87a247af083f36bd5b	9.93893	76.32766	5	Cargomar Private Limited
+981bbac54321402795e5f538b42a5b6d	6.96892	79.95441	5	PeakFreight
+98481afc7f9f4819982b5bf629a140a8	7.03127	79.89992	5	JetEx Fulfilment Services Pvt Ltd
+987dc0f9f2514dfeb8a93bc4db8b7ea7	8.70873	76.74794	5	Larison Exports and Consultancy Services Pvt. Ltd.
+98b6511870fb4ee6b55fa3a4b633a718	7.01512	79.90711	5	IWS Logistics PVT Limited
+98bab3b757764b9784cabe179069eb65	6.93464	79.84390	5	Shafeek Clearing Agency
+995b1e7cdc084925be239cd1be26b23e	6.85669	79.89014	5	Sri Line Express
+9ac34b2f53d14aa0af2ba214ea090201	9.94285	76.34939	5	KRS Pvt. Ltd.
+9af00a44de7e423dbf0cd21d5bc6209d	6.94322	79.85729	5	JVK Import & Export Lanka (Pvt) Ltd
+9b0184906c65448fbf021e9db5199656	8.92836	76.60099	6	Indianoil
+9b8c2180f2954655bb23c544e4da8648	9.95015	76.28087	5	Oceanic Cargo Services
+9bb0522fcf9e49098e6066c4453688c7	6.90482	79.85198	5	K-Terminal Logistics
+9bc5e0e994aa4ef1a236ef44c1fd99c4	6.91493	79.85756	5	Platinum Logistics Colombo
+9c2cf9d6a24e40189b8fac1c847e71d5	9.95653	76.29163	6	BROEKMAN LOGISTICS INDIA Private Limited
+9d97d08eaa2c4fb7ae17903044af4a15	9.79680	76.84673	3	POWER Distributors Moolamattam
+9dd840fe6ce1473682b5f5cff6e5a569	8.14604	77.57271	3	Beni Traders
+9dfe9260dcb64db1a79157a8c095815b	6.80988	79.91272	5	China Sri Lanka Import & Export
+9e34773f985d4e3e88133c10f26ea8c3	6.91877	79.84715	5	Network Cargo Services Ceylon Pvt Ltd
+9e772e6d6bbc41ac994190579bbea801	9.93603	78.14735	5	The Vegin Global Express
+9fd5a3a1a18c40ffbe47fb872c929f9e	6.93528	79.85239	5	Sea gate
+9febcc1682a741ae89f36a2313c732d5	7.24852	79.88061	5	JMH Perera Logistics
+9fefd3ebabb646a5b6cae08409055ab8	6.95242	79.87459	5	Trans Asia Freight & Logistics
+a0f3547046c1457c89a726f8f0877659	9.98522	76.28909	5	RN Cargo Logistics
+a136b65fef844695b5c81b538ee32f61	9.47046	76.34009	5	CM Nri Gift Delivery Services
+a1513aec7fc642e59171db190fdcf29c	9.97945	76.29847	5	GoL Trade & Logistics
+a1b40ac37bd44ae4afad0b4891093640	6.94399	79.86592	5	Prestige International Logistics
+a21800bd39b3419c82ba6cd7d77166bd	8.33579	77.86102	3	ஶ்ரீ செந்தூர் வேலன் டிப்பர்ஸ்
+a220b25daefa491fbaf5115ac0626ac6	9.60291	76.32860	5	TripNship Worldwide
+a2667573263448b392a55544e2984baa	6.95522	79.87643	5	Trans Asia Freight & Logistics
+a2b2d58e079a442aa766ab570bf9a456	9.96315	76.26701	5	DSV
+a2ee155e2cc24dc0bb73513708d22fc1	6.96066	79.96233	8	SK Coatings Lanka
+a322284ab07f4d65898a7ea36825414b	8.21619	77.24105	5	Kayil Transport, Tamilnadu, India
+a39dfb000b7c4e4389340a3aac5f3c46	7.08886	79.88602	5	Aesalon Firm
+a3f5c1af0cd3412ca244257e2a741eac	6.93048	79.98244	5	China Cargo
+a433d3aa30a3446396b82a7cd8572a5b	6.93463	79.84408	5	Samoona Freighters
+a453b9c0e9b14b30b39a28a002e81af9	6.90624	79.91557	8	Kavindu Industries
+a59bd74677a7453cb7cbb20e8fedfdab	9.96816	76.30076	5	Exprezy Logistics Private Limited
+a5e5f717c80d4a3b8fc71302a158e44d	6.91783	79.86297	5	Wisdom Lanka Trading
+a656a6ad44b04f21ae7b7036ba9c9ab3	6.93951	79.85201	5	Misa Smart Logistics
+a704723ac90f4c0890bef36a5a54775a	9.94989	76.33007	5	Consolidated Shipping Line India Private Limited
+a7477e5c75694ab296c3f6e2fd7a1379	9.98808	76.25531	5	Vallarpadom Container Terminal,Cochin,India
+a74b6b28b5af475281ee910878e1dee3	9.98162	76.25226	5	International Container Transhipment Terminal Kochi
+a7668e0647294aef9c3945d8b3137fdd	9.97193	76.28626	5	Agility Logistics
+a7d877f902a643b3b0ff5be2c3ee0e5b	6.83662	79.89894	5	First Class Courier Service
+a86823e5861744a397a09a7da2c4d2db	9.30300	76.43159	5	International Courier & Cargo Haripad
+a8ad157fc3a444a484c5be59bf7ee1b8	9.97358	76.28789	5	Alapatt Brother
+a8eccef3d7d049bd9b86ae18f6954223	7.21162	79.83695	5	City Enterprise
+a96367acd9ae4577b0197270b19ab8ae	9.44418	77.55185	5	Ganesh Speed Parcel Service
+a9757bb3249c45b1816b558e87c16177	9.94793	76.25308	5	Teal Marine Products
+a98f4355c8ed4d1a890e26b33df5e25c	6.94053	79.97941	5	REB J Holdings
+aa2b656f3b48400ab7f5edb7970729a8	9.50134	76.34520	5	Airex Worldwide Express
+aae902a2521749a1805ab085c60fbbc6	7.13184	79.88008	5	John Keells Logistics
+ac7b01d90a7f41858feaf7eb891af013	6.94547	79.88729	5	SCS Express Pvt Ltd
+ac7f3a0543264a0ba246760cd14b0008	6.79228	79.87954	5	Ntn Logistics Pvt Ltd
+acbc551c6fc84bd697f8aa846189f0f9	8.92413	76.56212	6	Indianoil
+accc735598824ce6bb0ab397925496a6	6.91958	79.85064	5	Citypak
+ad566083559140ee9001f11ab4040086	9.36175	78.85107	5	Wings Courier And Cargo
+adc5b5f6474a43aa845a4d68671dd4c4	8.48448	76.95356	6	Merino Laminates - Glass Point - Chalai
+ae75e2436d3a4bf89a064db4446d7062	8.32402	77.20907	11	Kuliturai West Railway Station
+ae890a51e8e3497ebba82fb2c8d1e1a7	6.93552	79.84211	5	Exceed Cargo Service
+aeda0dfdd4e94e1ca7127e636ba90f22	6.93265	79.84423	5	Sea Master Group
+af2c9e10d37a44a9add1faff8b643f60	9.61100	76.60539	5	SR International
+afc74a1223b840b2a9e0eaa6a0db1a4c	8.98463	76.70656	5	Kailas Cashew Exports
+afd0c2ca1924439c8c2334b21e2fa0a3	9.23213	78.32537	6	Indane - V B Madhumathi Gramin Vitra
+afd2bdbef58247ca9072538d9aa19e48	6.94005	79.86456	5	Global Cargo Logistics (Pvt) Ltd
+b099a786667840b2be93e9cfce6420c4	9.17400	77.86806	5	Franch Express Courier
+b160707132bf49f7b8dee11ffdc62e16	9.98811	76.56781	6	MG Motor India - Quick Service Point
+b19818fb32f847a2885877272a986823	8.72391	76.89803	5	Ecstatic Imports and Exports
+b228bb9b1e9949dba8052303ab608734	9.25353	76.52126	5	International Courier & Cargo
+b2ce74c6204247b3b0eaea46d7a05aa6	6.93946	79.85410	5	S.L Cargo
+b335c73c505842829e42860b7397d016	6.91888	79.84977	5	Sea Trade Services (Pvt) Ltd
+b3ac776545c64a7b901714561ac9f3c8	6.93862	79.85097	5	Master Freight Agencies C and F
+b3e88a9dd98d4f0d97df6050a4e688a8	8.79422	78.13200	5	Blue Atlas House
+b4d4dc0ec5ef43718b9363f906cd4ea9	6.93104	79.86190	5	Mega Asia Express (pvt) Ltd
+b4f74ba646d242009034c8a42bda048c	8.62278	77.90598	11	Srivaikuntam Railway Station
+b4ff048a302f4e77a7a956e84e44de65	8.80575	78.15312	5	Ms Logistics
+b51868cbca5b4a479dc343e05a62e5f7	6.84662	79.88521	5	Trans Express Services Lanka
+b5a87f6153674b77b3f86c84bba549f6	9.93655	78.13595	5	Narayana Transport
+b71188177d7a4b7dba10c7ae4044b5ad	6.92757	79.87782	5	GRIT International Logistics
+b77df14f871045dd9edee50f4d3226f1	9.75084	77.11628	5	Trackon Couriers
+b831c9031fe34bcfa04e6affb9e70d9b	6.92019	79.85368	5	Premium Global Logistics Lanka
+b8c6148713734eebbf6e8aa819852fba	9.99339	76.57365	5	Thl Express
+b9c4d3f258684acc9facb3a6ec2ac3f3	8.79985	78.13646	5	Deepak Garnet Sand and Fly Ash and M Sand Supplier
+b9ebbbd460704a30af146007dc16c042	8.80137	78.15609	5	Macsons Shipping Agencies (P) Ltd
+b9ff6c6733e04e7d849f71957035454b	6.94154	79.88045	5	Benchmark Logistics
+ba494200a380488bb41b118229e703f8	6.91062	79.87051	5	Shermans Logistics
+ba8b80e100ae48d5903b5502b02a67df	9.73708	76.51667	5	GPL Cargo kottyam
+bad35321b38b4e368f3639b7e7fcb1cd	6.99798	79.89825	5	Eventus International
+bb0347393e04424aafb110bd7419e9bb	8.83664	78.09890	9	JK Truck Wheels, Essakki Enterprises
+bb139b8316464d1e875b61ce9a8064ee	9.96707	76.26482	5	Paul Abrao Agencies
+bc7f3ee73f7546e4989f06a838911c68	6.94410	79.86419	5	SRM Freight Forwarders Pvt Ltd
+bd8bffbfb6914e51823ce7315ac753fd	6.88806	79.85860	5	Wings Logistics Pvt Ltd
+be1e224a54e14b6295d47b242c245ab5	6.79362	79.88248	5	Alliance Freight
+be5f23d9f95a499787e6a1734320115d	6.91564	79.87610	5	Aries Global Logistics
+beaf463cccc440d9b93588cb495da76e	6.93629	79.84640	5	Sara Logistics
+bf02617149734f4583030fb056d571ae	9.96135	76.24499	5	JE Shipping and Logistics Pvt Ltd
+bf8e4e8cc8f140d0b37447e1da85fc28	6.98930	79.89339	5	Red Rocket Pvt Ltd
+bf9be4460b4c4f3aa5e76c37219b95d9	6.93231	79.84593	5	CWB Fretes
+bfbd6b1f31c24850bc9cf725750e5b39	9.94721	76.29914	5	Nice Cargo Carriers
+c060f1dcf00e439c850f7cd268a74a3e	6.88094	79.90138	5	Dellogistics International
+c063d2ca3c97440db549a623b17a20ba	6.76753	79.88322	5	VRD Express
+c15c541860f947cd92d1f57f0c075784	7.14788	79.87358	5	Amazing Freight
+c245b20c2caf4cdda94b273717b294e3	6.92377	79.85018	5	Bast Logistics
+c2b7c2c1aa8b49b68d5637314086cf9d	9.50587	76.34618	5	DTDC Courier Service
+c3612d2f64f84c5780edc7136775ef9b	9.96662	76.24656	5	Al-Madrasathul Huda,Kakkanad
+c3845f3f947041c983e770cc3733c631	6.84135	79.86959	5	Global Cargo Care
+c3d3b3f14706422081433d56fda4ad41	6.90784	79.85306	5	E-Visible
+c42c268f1b39495c96c3a15dba2829eb	8.78333	78.13330	5	MI TRANS International
+c42ccc9b7e9b49d5ba75257365ef8f65	9.96690	76.28184	5	Shipment Solutions Private Limited
+c450b4af4cca4e0ba2e11e95a62e3517	6.91433	79.85125	5	World Express CMB
+c495d23d509d4735bcd0528cb4c21b83	6.86602	79.87908	5	MJ Holdings
+c4d190935acd4078adba6ff2d8f42c6d	6.91820	79.85779	5	KLN Sri Lanka
+c528f3572e8f4df192f35070eea1d3e1	9.95608	76.27310	5	Nautical Cargo Pvt Ltd
+c55890de9b7944deba80fcfc579af304	6.93268	79.84376	5	Revmaxx Group Pvt Ltd
+c66e7b51d8c04b3f97517ccbaa744495	6.92577	79.84992	5	Able Container Line Colombo (Pvt) Ltd
+c77aeed7e4414d16957a0905d3a524b4	6.91957	79.85062	5	Advantis Freight
+c7ea1e0228c648589faa2ab949716ef4	6.89245	79.90429	5	UNEX Global Express
+c84e9617638d4fa4ac7427c0ff96f2b0	6.91042	79.89340	5	3WAY Freight International - PVT LTD
+c868446ec79041838ab0390d7f0c6932	6.89903	79.85444	5	DBS Logistics Ltd.
+c8848e616ef74f2ea639638a5ccf5d3b	9.83335	79.03137	3	Modern Traders
+c8ad17229f834d37bb0b8838fdeec391	6.81071	79.90751	8	JSS Colour Coating
+c90a0f79a0a040a6995c0523c52b9928	7.14465	79.86781	5	Global Park - Seeduwa
+c90d69c3ef4842fc88751bd90621f0a2	8.75688	78.13045	5	Ayyanar Transport
+c9440693f5514c0ca96f0fef48fd0b1b	9.93359	78.04199	5	Patel Roadways
+c947f33c51da4f3db1724f976f873549	8.93758	76.65268	5	Sree Associates
+c9bf990b101242ce8791accba6e0693e	6.88454	79.86016	5	Lovikta Logistics Private Limited
+ca5ac6cba5e8426da7b08ff276a35712	8.81301	76.75822	5	Airx Worldwide
+ca8398e100014a009a118e7e8f927920	6.91385	79.85463	5	Foreway Logistics (Pvt) Ltd - Sri Lanka.
+cab7f34567e9490b8567156dd85fb45a	6.87396	79.87654	5	Swift Logistics
+cac7b1cdb26c49c3bd901e52e9762aef	9.25230	76.52148	5	DTDC Courier Thattarambalm
+caedc99f680446bfae51e18168c81c20	9.93576	78.13168	5	Guru Chandra Road Lines
+cb63b6c1879f49ab8069546150df6570	6.91568	79.85197	5	Scanwell Logistics Colombo Pvt. Ltd.
+cbf9f7b098a84c6a9aa81571257e4f13	6.93551	79.84241	5	Prestige International Logistics - Sri Lanka
+cce958ff31e2410492751fc7793eb54a	6.93321	79.84315	5	Xpress cargo
+cdc99b05445b4747afd0cf3480a7827e	9.97851	78.79188	3	Krishna Builders Devakottai & Karaikudi
+cdfa81e731be4f6999fc2a31d3ac4c97	7.01782	79.87999	5	Spectra Logistics - Pvt Ltd.
+ce147de383ef4350b8e3358ad85a6799	6.80299	79.94688	5	Sky Air Holdings
+cf351b502a3741d0a89d8c4e61eae89a	9.63657	78.84791	3	A.R.Naina Store Building Materials
+cf412d8e3bf042c09918fb67be8d8400	6.93272	79.84363	5	Stargate Shipping (Pvt) Ltd
+d062049651084068bc55f664fdd84cb7	6.88776	79.86112	5	Island Lanka Trading
+d0f11aea18a24830b3944d45e42d7aae	8.45634	76.96355	9	TrucGOs Movers and Logistics
+d19207151220419ba3bd125f3f7992c6	9.67276	76.56598	5	Job Availability All Kerala.
+d2142a59be1742adb16152f6e907000e	8.77940	76.84724	5	Worldwyde Express Logistics
+d242cae531b544e4ba5693377e15292d	6.93837	79.85242	5	Fast Freight Forwarders
+d3a19028656647aaa53d696a37706113	9.96795	76.29255	11	Diesel Loco Shed Ernakulam
+d48d5b6ff7bc4c60a894967f0b7a7fc0	9.31939	76.61207	5	Roadoz Courier and Cargo
+d4e44e4eebd1447aa423454de0f51bf9	6.90462	79.85532	5	One Team Express
+d4fec225128c4e1e814bfde2acccfb90	9.48786	76.32844	5	DTDC Collectorate Jn Alleppey
+d5ac0309c1f847a2a2c464c9f3f95360	6.79893	79.90134	5	RHK Express and Logistics
+d5cce41492d04e84bd2386e125f5a36f	9.35880	77.91861	5	DTDC Sattur - Nirai Logistics
+d61b4cb38dd44cfd83405805814da41c	6.89643	79.88926	5	Shine Express and Logistics
+d63939bebd2d4d8eada6a5ae7fa1dd06	6.93642	79.84679	5	Speed International Freight Systems
+d6663f2f8ea84314837ba78c96388a7c	9.99196	78.63849	6	Indane - Sanjivirayan Gramin Vitrak
+d678211e9b224816a704607781e64082	7.13322	79.88864	5	Jaguar Logistics
+d68c0fc21ecf49aebd3f8e14c99397dc	6.93617	79.84407	5	Ark Freight Solutions
+d746149193ad4ee1932901ae7d6bcd33	7.15466	79.88401	5	Wickramarathne Export & Import
+d75a65570c15455481b28ab981404741	6.90881	79.85113	5	Peri Logistics Private Limited.
+d794b22e96c549e799c548a085fbcd23	6.88542	79.86621	5	CargoMate Pvt Ltd
+d7c0f69e360b4d3d89cac6b31cee489e	6.95040	79.86565	5	Vibin Logistx Pvt Ltd
+d7e1316ae5d7463890a98eb5ddaacade	6.90820	79.85881	5	Interocean Containers
+d7f04aa216954e6e8d31dfdd17a61715	6.91282	79.88505	5	Oracle Freight Solutions Pvt Ltd
+d830c749d71b423cb1ce2fb0a01cd949	6.95292	79.86497	5	Navin trading company
+d89c2fec265543ada91fcd0eff729bab	6.93715	79.85177	5	Eminent Cargo
+d98dc16d63ed4da09b04b0ede91f8859	6.88356	79.87593	5	Forward Logistics
+d9951c81f93f4fc7b292262288a815cc	6.88905	79.88108	5	Forwardair Aviation
+d99fde9c6d4441b3a160a894d1377dbe	6.82682	79.91985	8	MP interior
+d9a97c7433804b1c88e48fa72ca2a64a	6.88877	79.90104	5	Koombiyo Delivery
+d9e99a04a91d4365be248866010d871d	9.96493	76.33978	5	Royalglobelia Maritime Solutions Pvt.Ltd
+da3e4ccc50f441789140fc1fc98b154b	9.93993	78.12348	6	M N Packers & Movers
+da5e6c8a217a41bdae8221256e89dd74	6.93657	79.84982	5	Sheroll Holdings - Pvt Ltd
+dae8870a53624f4d8a9fe36e811da6cb	6.89397	79.85812	5	Lanka Shipping and Global Logistics
+db61c3a8d1c94f0283b67c5e8cfda641	9.98601	76.28591	5	IMD Courier and Cargo LLP
+dc199247e4c74f9a9db661e95f9eddb8	7.15609	79.87616	5	Euro Lanka International
+dc7345a34d304dc686243b9b5836a5b6	9.96431	76.26477	5	Bulwark Shipping and Logistics
+dd857b0503d4421bb0f5791b1a954784	6.88964	79.85919	5	Smart Marine Lanka Pvt Ltd
+ddcca2de4cd74191acb79bc9ebe73d06	9.49469	76.32493	5	Alleppey Parcel Service Head Office
+de691aead33941989bf650fe8c16b52e	9.97593	76.28452	5	Sabelatrans Shipping Pvt Ltd
+de84089a39ef41219e7cfb9beedb316b	9.92260	76.31647	5	Rony Transports
+dee887a8947e441fbeb2ebbc687b5f23	7.33359	79.84936	5	Perera Express
+def204818136462fb4712bd8b36fc487	6.91746	79.85893	5	Cargo Worldwide Lanka (Pvt) Ltd
+df1ca8e3014247838ff968511a0a86b2	6.93633	79.84641	5	Angel Freight Services
+df31184fdf28409db284f19ae33bac20	9.01379	79.87603	3	Golden Hardware - Tharapuram
+dfec43057f6b47fd949186eb1c03b538	6.89851	79.86891	5	Sri Lanka Logistics & Freight Forwarders Association
+e055363668db4a9287780376f0d9f65c	7.01257	79.95439	5	Gamlath Cold Logistic Pvt Ltd
+e14eb8688f3e4050b252989748deb6cc	9.89758	78.11528	5	RRG Exports
+e19c9196669d407e80e8490532824f6e	6.94339	79.86900	5	DWW Logistics Lanka Pvt Ltd
+e232d0f00a394de08c1a8cc00a5a8579	6.77359	79.88170	5	Ceylon Sha International
+e259b45294f2407cb9ecab94cb37a526	7.08084	79.84989	5	Hellmann MAS Supply Chain
+e28fe51005ff4ce7bfed27abf3ec2568	6.91838	79.86294	5	Vanguard Logistics Sri Lanka
+e2b467d3bd8d4bb1aad4e0d7c826fa7b	9.43496	76.60975	8	Ellen powdercoating
+e2eeb49d713e48d283b3e8e6f56a079c	8.52203	76.95447	5	Haanp Freight PVT LTD
+e315f8a19fed472fbea872388b12d401	6.88122	79.85645	5	Wings Logistics
+e33a7e7ae80c44d098798764d194bd66	6.89656	79.85761	5	DSV
+e38d4d99d8504430b8d0b47b9809709e	6.89782	79.88159	5	CEF Logistics Pvt Ltd
+e406490e685e428f9ed0189ef57c6fdc	6.92114	79.85921	5	McOcean Logistics
+e42a219d9f47488f8a7d45c1b7af8889	6.92401	79.86689	5	Habli Lanka
+e448a72996f74e26b1ef4485dc8f135e	7.05671	79.89282	5	korean lanka holding
+e4f1265b14c54654bafaadec91b44e70	9.35812	76.54126	5	United SR International Logistics
+e528f33e5799421fafc8efdf826e8ce4	7.11772	79.91383	5	Advantis 3PL Plus Logistics City
+e5e2842f3f194a6d81c7fe2496e96f96	9.95252	78.13480	5	Navogo
+e5eb879619ea4f17ab71314b7ea31592	6.92244	79.85792	5	DHL Sri Lanka
+e5f7291116294ef9811b35a0891466e0	9.94417	76.34914	5	Sellogs Metamediary Solutions Pvt Ltd
+e674ee13ce7b42fab601fc789125da37	9.96746	76.28537	5	Cloudline Cargo & Logistics PVT LTD
+e6d2da989d2341179be6842268e7cc89	8.48046	76.93525	5	Trisys Express
+e6e22f2010ff4cf587744e774f3a9ec6	9.98450	76.28179	5	Hellmann Worldwide Logistics
+e74460548ba34119831ba413c089fc76	9.93307	76.26258	5	P. L. Logistics Clearing & Forwarding
+e7d6958776584af3b2fbd9b8cca2d5ee	7.13541	79.87565	5	Power Freight Pvt Ltd
+e802ed571eac486daabbde5a28ba2b6a	8.79195	78.11164	5	Pearl Shipping Agencies
+e8d1ddbbfaa14335b74220b77aa7da1e	6.87114	79.86142	5	Saaji Express
+e91eb337c19c47dbbdcc91cd0695b774	6.84940	79.96563	8	Powder Coating SriLanka
+e98b862ce3ea40aa934ee45aa6caaeec	6.94602	79.87043	5	Gro Universal Marketing
+ea09b60679ff4a75a3ee0b6f498420e2	6.93427	79.84361	5	Star Line Shipping
+eaac1ed63d4644ccb1d89a16191a766a	6.95529	79.87501	5	Nihal Trade and Transport
+eab392d7d8da4817878965e78bb2b204	8.49590	76.95506	5	ICL Courier Services
+ead23f7b24c944969eac6a21b4af0a8b	6.85364	79.86585	5	Expo Ceylon - Dehiwala
+eb9ab12415fc453cbe77fc6f1129a25f	7.10136	79.91007	5	Asian Logistics Park
+ec2c637470234aa4a95aa01e0dee56ff	6.87321	79.86430	5	Power Green
+ed15475240254091999b9ad0d9385964	6.91310	79.89137	5	First Continental Logistics
+ed50d6bf322b47ea9b74b96a39116c1c	6.91203	79.89132	5	Max Express International
+eda7d4c8cebf44cf8b1e8566205800b7	6.95277	79.89512	5	Platinum Logistics Colombo
+ee85cbeb4ff5471a954d11e7bb03b47d	8.80425	78.14209	5	Rashmi Logistics
+ee89e0f6a76848dc8397e34f5371b7de	9.92581	78.11508	6	TAFE Massey Ferguson India - George Oakes Limited
+eed600bd405743a1aa20fcb2c74223df	9.55000	76.63748	11	K K Abraham & Co.
+eed7741fd33f4a89b9fac3d2941ef342	6.90790	79.85307	5	EGX Supply Chain
+f01083a506ea4ef7a08ccf9ba6052d3f	6.86914	79.88312	5	Cargo House
+f14b269f21f04c189d7f3029f6a2ed0b	9.92064	76.27520	6	Indane - Vimal Gas
+f1509054d72f479bb45bc5c9a93f7a8f	6.94659	79.86310	5	Travel Delegates and TD Express Worldwide
+f152b7f77388443cac712f424ff0bb1d	6.90001	79.85281	5	Horizon Logistics
+f16e8f8149354b81a30c1b1c6aa02612	6.91895	79.84982	5	Transwing Logistics
+f1b24c3cb1e84f6eab12eaf515d29bd5	9.98728	76.25242	5	Navigate logistics
+f25219d98b0f4e08b844c795307ed711	6.91104	79.89035	5	On Time Worldwide Logistics ( Pvt ) Ltd.
+f299c972a8304994826b0ba6d41b3f7d	9.88653	78.11789	5	Raj Exim Group of Companies
+f346a79770d345b198e2ed5ecf6bf84d	8.86212	76.70524	6	Indianoil
+f49795e700c64d33aba79fd27d4c5032	9.30485	79.02626	11	Irumeni Railway Station
+f4989d49000d486eb47a3d100d4de04e	9.94283	76.34833	9	Pro Cochin House Shifting and Moving Packers
+f538b9775d564450a8fe9beed5f43a1a	9.96203	76.25640	5	Kerala Transport Company
+f557151a269542b8b21ea2593c327b43	9.98627	76.25079	5	Gateway Distriparks Kerala
+f667ae98c055424bb8de8b272567c5f8	6.93327	79.84275	5	Ocean Links Logistics
+f69905c6f3ef4dacae9bbaf9fc5215fb	8.37825	76.98964	5	Gangway Shipping and Logistics Pvt Ltd
+f69b2d8cb2e947b9a0edf6750413f6fc	6.88802	79.85579	5	Euros Freight International - Pvt Ltd
+f6a46f861aa54b8bbf3c3323a2776642	6.90474	79.90138	5	Boda Boda (Pvt) Ltd
+f730140488044ce1a93254200833c4dd	6.87331	79.86384	5	Bingo deliveries
+f7884af23c024a0f96dba31560b4e6f7	6.79512	79.94404	5	Celeritas Pvt Ltd
+f7a65f39e5c04cec829c1a10a4fea0f0	9.59287	76.53196	5	Al Fajar International
+f7b0c7154f8f4ddcba52341fd7e2e46c	6.91556	79.85637	5	Metro Quicky
+f92f21d7eedb4c8783eca98794cdc7bd	9.98738	76.31369	5	International Courier and Cargo
+f9b327965a96453fa43a15c839004839	7.31652	79.84664	5	Siyapath Enterprises
+f9cf9459d8944bebaf1a34a958bef842	8.58607	78.04059	11	Kurumbur Railway Station
+fa2acd306d9c4aaf9b368bf6f4080b03	6.85510	79.86184	5	Zaya Global Exports
+fa84c0e98eda488391383c0c9dd79e9d	6.90741	79.89593	5	Interflow (Pvt) Ltd
+fa976585a4cb42f99f5ec799329ce3f3	8.18932	77.43637	5	KNT Logistics and Travels
+fa9dbe26ae924c8e8f1febfc04911dd5	9.95759	76.24246	5	Coforce Mpower Logistics
+fb0ce741919e4ebb82fdee39e5a5e318	6.88603	79.88815	5	Suchintha Trading Company
+fb7f13cef17243588bcfae19c1a2dba2	6.83153	79.86597	5	Acmshipping
+fb888ec0a7124ad79a8925849cf12564	6.90636	79.85139	5	Dag Groupage Services
+fd78937f24894c5ea989b3ef3151656c	9.96480	76.28975	5	Speed and Safe Couriers
+fdced5dae9264a3f9268bb95f488a5fe	9.44404	77.79902	5	Sri Kannabiran Parcel Service
+ff4a1671cde7458db121b602c030a2f7	9.98954	76.29364	5	Blue Dart
+ff6e7dd452b744b6843f464f92ab0776	6.85249	79.87208	5	Cargomate
+fff5d031b93f4b979860450f5f40c31c	6.78479	79.94443	5	Creative Fright Way Logistics
+]=]

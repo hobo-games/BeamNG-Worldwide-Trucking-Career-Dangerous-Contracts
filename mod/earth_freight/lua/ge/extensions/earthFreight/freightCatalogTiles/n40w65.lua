@@ -1,0 +1,87 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+02f7a1a333b240bc8b05d1a9df1de47c	44.76873	-63.76536	5	National Priority Express
+032a6023dafc4f0f9fd157e11b026d48	44.65183	-63.57551	5	Kuehne & Nagel Ltd
+0349e35d03174538811bc00579b1b466	44.38402	-64.51629	5	Chester Basin Transport
+062583fa132c462ebecad284fc951fa5	44.71289	-63.71772	5	Anytime Freight Service
+08c0f7873f5a4742847689e3d59656be	44.87056	-63.53491	5	Cargojet
+08c982cf01734025af02531f2bd2594f	44.72399	-63.73748	5	Topaz Transport Inc.
+0b888c71c691404faab7dfaae284b0bb	44.71266	-63.57746	5	Fastfrate
+12bcb8be358047fb86326f48ac92d512	44.75713	-63.57320	5	Worldwide Perishables Canada Co
+15c5a845857f4ebabb5fd235979b0468	44.70382	-63.85846	5	The UPS Store
+1aecd31bb9a141d48c3ec9e0fd36ecda	44.70983	-63.60890	5	Mackie Moving Systems Nova Scotia
+1b260102e32f4ef4b3b18521762e63f1	44.60802	-63.46899	5	Azimut BV Inc
+24c73d89a33446788711a7d0343034fc	44.70731	-63.59356	5	Bhura Gill Trucking
+25aa1ee5d183448097c2449dc6fd202f	44.70395	-63.85487	4	B F Consulting Materials Handling
+2c5dbcad65744d89815d93bc595b4527	44.58153	-63.64226	8	Magic Solutions Powder Coating, Sandblasting and Painting
+2e54fabee06a43bfa9e19ee32b12768b	44.70278	-63.58659	5	Bax Global
+2ec9586120aa4d83a9932a4cbb30a7ed	44.37682	-64.31871	3	Heritage Landscape Services
+3218072a2be44739adf7783ead55d829	44.71540	-63.60466	5	Purolator Inc.
+36aae12b766349238531dc74161dc7cd	44.76097	-63.65550	5	Atship Services Ltd
+4123529f4d7748f2bb861e49b1a69d33	44.70120	-63.68601	5	Atlantic Resources Partnership
+43692863896240598be96cfa6c113658	44.76312	-63.69032	5	Fastside Atlantic Shipping
+48726638252f44daa5215a875957dc7c	44.70668	-63.61382	4	Aramark
+54c7b91921ea4da98c9a7f3937b298dd	44.70916	-63.59970	5	Atlantic Tiltload Limited
+591f222f4f884bb68045719783e041ae	44.65755	-63.54074	5	MF Courier
+602985160c384b67912ea6f1c8b4ac59	44.65701	-63.63329	5	Quicksilver Courier
+61b90863f1b34d9fa7dade8f43dd9ab2	44.64691	-63.57152	5	Schenker of Canada Ltd
+68e579ed6a354a3f80debfec6ea3ebda	44.66913	-63.57643	5	Canada Cold Logistics
+69b5e3b54ccc44daaf1235b61e003a18	44.87840	-63.52178	5	Halifax Air Canada Cargo
+74825b2141ba4905bdd7e4e95361c5c3	44.98745	-64.00109	9	Tidal Wave Water
+75e49e6957ba4d4ca983cba6f9e2a140	44.64681	-63.57262	5	Protos Shipping Ltd
+786eb26da5fa48bca4341c03210113ea	44.91199	-63.77933	5	Trination Transport Inc
+831df6e4329e4dc5ac1f3cc26a4fe337	44.70088	-63.60625	5	Friends Transport
+836074d8d0a144d8aedb943ce2311304	44.71131	-63.57399	4	Containers Unlimited
+84945dcc7aa94d4bacabc29fab30feb2	44.70854	-63.60210	5	Day & Ross Freight
+867514634b2d4419b82e5f037dac3bdd	44.93711	-64.19130	8	Perfect Powder Coating
+888c58121bd440e4b7db3689c09a9f10	44.67379	-63.60442	5	Marener Industries Ltd
+8a9bd29b1dc44451b9bb8da4f729d289	44.67701	-63.81465	5	UPS Access Point location
+8f35a03f26cf48bd89bb600a2cf310fe	44.62110	-63.48072	5	Hodgson Trucking Ltd
+8f4bd5c0700f4ba79f60eb77ab8a7bc5	44.71328	-63.58491	5	Saybolt Canada-a Div of Core Laboratories CanLtd
+8fcba0fbfb0542369ccbaee01e400438	44.71545	-63.71674	5	Slh Transport Inc
+902bb40daa3944a8bd2b19434f5ef38c	44.71623	-63.58054	1	Premiere Van Lines Moving Company Halifax
+92eb3e0f8ced413b83b91a795cc5958c	44.71353	-63.56525	12	The Brick Distribution Centre
+9350f0bdcd9f4beb86b5ec71b4ebb53b	44.72416	-63.57136	5	DHL Express ServicePoint
+937c221b78084b58acdd2c12fa269338	44.64080	-63.57494	5	UPS Access Point location
+9f29a6fa5e9e4781b1ece109155d8b26	44.71540	-63.71520	5	Seaway Distributors Ltd
+a0225b49b0e24b9f9437f161ff9d4bde	44.54415	-64.71684	5	Holland's Carriers Limited
+a232e0077a8f41f2b58bbcdad8d0707e	44.71564	-63.60400	1	Two Men and a Truck Moving and Storage
+a2532d4c20ed49bfb28d2a7c7393986f	44.65415	-63.63173	5	UPS Access Point location
+a3ad067c155a428c9003c8c300383d21	44.99862	-64.93114	3	Fraser's Pro Home Centre
+a411ddd2b83b411ab756ab3b5f444a81	44.59217	-64.26646	3	Kwyet Waters And Properties
+a77b742c8db74c0e8382e9a8d9e7d52e	44.70790	-63.58157	12	Vanfax
+a8a8b89be27d49f7b8e244608151b043	44.69225	-63.58781	1	Canada Moving
+a9823e934c934a03a9905c6275198319	44.69448	-63.50004	6	Euro Transport
+aa455bcfd53749b6969578dec4d7d692	44.60247	-63.67500	5	Bhatia Freight Services Inc.
+ab955eac396845f1a9cc073b9e99f293	44.70567	-63.61311	5	SCI White Glove
+abdcfa1196b24a13b14d90b121f079b3	44.70676	-63.59888	5	Purolator
+b0f95b9c3a22412ca0ddbef66c3daa54	44.66665	-63.62795	5	Cerescorp Co
+b2423d31a14a441b90ae2dc27e701334	44.70366	-63.59967	5	Trebley Warehousing Ltd
+b6b8e2e82db6488cbf556f9fd65fb68e	44.69543	-63.58771	5	Guysborough Transfer Ltd
+b97513b269c443a3ba2b876b8f2449b4	44.61316	-63.61649	4	Atlantic Automatic Sprinklers
+bf5877494fb549d6b0b3bd55039ece56	44.68619	-63.42423	4	Bluenose Well Drilling
+c019f4683f474d6db459eed8ef04f49e	44.70688	-63.61349	5	Karlo Corporation Marine Group
+c55c30a0c0504c9f82ddb6e587e793b6	44.83158	-62.62427	5	Hawes Trucking & Excavating Ltd
+c570e2b4339d4ce2a642000573ed95f2	44.64715	-63.57214	5	Kuehne & Nagel Ltd
+c6f185bed8cf4fc581edec4203f1b20a	44.77840	-63.62937	5	ARJ Logistics
+c7b92b6afc41482fa1c6668479da7cde	44.01167	-64.72736	3	J & H Industries Ltd
+d10992c66ce541b599d8c9c40069126c	44.65415	-63.54540	12	Benji's Bargain
+d438d4a425194f7fb4ea2eae5e7204cd	44.69720	-63.59124	5	TDR Transportation and Logistics
+d8bc111256b344adb1f312a3c695c2ec	44.69633	-63.58137	5	DSV
+df37a66012b04d29938d1b37a73365ec	44.68500	-63.59003	5	Canadiantruckers.Com
+e158d4dd9e6f42299813771e970a9a96	44.70908	-63.61288	5	Medic Delivery Services Ltd
+e1f85bb44ff044aeb69dd57d9bc16d2b	44.71693	-63.60052	8	Versa Coatings
+e22f6a9e224746a688cef0db5f28fe2b	44.73216	-63.65762	5	Ab Rawal Transport Inc.
+e2cfc23f73a94201811770d37467535c	44.70568	-63.59377	1	Office Move Pro
+e561f8ebecb6419b87596d79064d46c9	44.62100	-63.42175	5	JM property service
+e5d5c6c7bcd64e1fb33e04ca9345901a	44.64349	-63.31819	4	Baileys Plastic Fabrication
+e64ae3298835425d89805c919d876954	44.65273	-63.64141	5	Xtra Transporter Inc.
+e9090185b6394753a7ffaec69b43c03c	44.70533	-63.60526	5	Bestway Pro Can Trucking Services Ltd.
+ed4be956e1144f0d85380a13c221eb8f	44.64091	-63.58421	5	Matt Maillot
+edb0c8f83e8f4dfab0c654fa585b8952	44.72225	-63.56065	12	SOPREMA Dartmouth
+f3f27db8b7504682ab7ad3027f60d1fa	44.70869	-63.59046	5	GTL Transportation
+f74cd20915d74bf29f19c417df2ad934	44.64340	-63.57693	5	Atlantic Custom Brokers Ltd
+f8e8aaeb34c14e6b8c85d2592c13c0dc	44.72921	-63.74941	5	Royal Containers
+fbcc11a04d66453b901ffa05a7c0fd39	44.97493	-63.47530	3	Molnar Welding And Machine Shop Ltd
+fcb45a5834084a9ca560c5d357ddf200	44.63273	-63.56808	5	PSA Halifax
+]=]

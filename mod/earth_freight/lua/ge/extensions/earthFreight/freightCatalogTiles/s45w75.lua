@@ -1,0 +1,84 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+006b2525227f4ead8953e7a48fab4736	-41.45581	-72.96100	5	Varmontt Puerto Montt
+020e04e87be349c0992ecb6f634eb28b	-41.45512	-72.94419	5	Fletes CYL
+0323e78472de4a9fbd9fbec68abe6f15	-40.76052	-71.63614	5	Transportes Imaz SRL
+0ccf88926bc3429dab3076edf1a9a057	-41.48059	-73.00036	5	Sotrasol spa.
+0d8aa7a9d85242a385868b8d8a56e7e6	-41.24787	-73.01301	3	Hidalsur
+0e7c498776544d16954979aab91ede8f	-40.57842	-73.16815	5	Sociedad de transpotes Rahue Alto .SPA
+10d22aaa2a6848378589f36e5229c6d3	-41.33049	-72.97180	5	Maderas Tres Puentes
+10f778238ef54effa6d6de00b1f20d61	-42.03358	-71.56981	3	Bolsón Sip - Fábrica de Paneles
+1341a2b4c5e84513ad78ea6d1a869852	-41.47064	-72.95956	5	Victor Asencio Y Compania Limitada
+13d67b3f9e574ba19dee3b7a8799a171	-41.15426	-73.41722	3	Ronald Mansilla Soto
+151afe0ecc8a4a558fe787ad2854246d	-42.47353	-73.77967	5	Cargo sur logistic spa
+21bc106683f74fd28c096ca14d050240	-43.11835	-73.57443	5	SPQ
+29c7af0c66f04a338cb23f1c1163550e	-40.57472	-73.13223	5	Transportes y Mudanzas NACE
+2d18abe45d474d6dae7b53cd0b9af244	-41.37949	-72.96552	12	Frigorífico Unofrío Puerto Varas
+33932f1e02644af9bdf1b0d60913c8ca	-40.38048	-71.26087	3	LMC Tejidos
+35017fd29b6847f3bf340c1827e60bf7	-41.44638	-72.93274	5	Servicios Acuicolas y Maritimos Transmar
+355c3ee2e8544b6d88113e37d8ac7ef3	-40.57332	-73.12581	5	Buses Queilen Bus
+3aac995de87c4a88ab6a52dd28c895d9	-41.44559	-72.93193	5	Transportes Ruta 7
+3c8b1914ebd446ba93bf7cc6630724ac	-41.47746	-72.96319	5	Transportes Sonic
+3c969558b3e04267899f743aa424a794	-41.73423	-73.69258	5	Maquinaria y Transporte San Francisco
+3ea32c2e4c1b4aad877dcd05d3480017	-40.48393	-73.03054	5	Alisur
+3fd245e3daf04717a20302a1fb2a5168	-40.31410	-73.02534	5	Transportes Betancourt
+42a9de37618b4db3a621135ee1b4d42c	-41.44407	-72.93481	5	globalcargopuertomontt
+495c37fd480e4446ac81a464e7dbe950	-41.42567	-72.95176	5	Comercial Binder
+4f8f325279ab45f1b1dce2df859a7857	-41.32174	-72.98634	5	Transportes nicabal
+52c72c1c6e75459ebea8430082f6bdae	-40.57253	-73.13528	5	Transportes V&V SPA.
+56970d017eca48c7af1ce4f75383cbba	-42.90645	-71.31335	5	Vía Cargo
+60b7a2f2c4a345e688cdcfb273272af8	-41.45078	-73.00917	5	Logística la frontera
+627976ba079c4b94adce6f6feab68551	-40.59936	-73.06590	5	Transportes Kortmann
+64bdd3d9309542bfb49d1f9a02bb22d9	-40.07580	-72.86703	3	Maderas Mireya Obando
+6d00fff17f8d466a8e4dccdffc490d8d	-41.49305	-73.00457	5	Calbuco Caicaen
+7f964d29ccff4a9a9df2b99b864b2677	-40.15306	-71.34978	5	Mudanzas/Fletes
+80872606a99043a791d97d9aefd6a689	-41.16039	-71.41394	5	Fletes "EL Radal"
+85046936260c4274abe77093c6a9b4d4	-41.44656	-73.00530	5	Fletes y mudanzas
+86805d8f38594127910b974c542145ae	-42.61588	-73.78966	5	Pesquera San Andrew Chonchi
+88e0648ef1134ad3b101f0b4f3607b5e	-41.98044	-73.60871	3	Ferretería Los Mañios
+8a14dac8982b47c980a63e946d7f5d94	-42.46894	-73.76593	5	Centro de Envío FedEx
+8e13f9f0a9a04bf38ab59fc0908ce0a9	-40.59073	-73.10339	5	Transportes Kortmann
+8e25df9daea34ebe89b92c64ec1e1dfc	-43.07597	-71.46252	3	Pucara Sur
+903d86cc14674651aaf359174d4b0252	-41.49015	-73.02305	5	Jorquera Transportes S.A
+90c72181201e4393bfb63aea2724ebf6	-41.86730	-73.82630	3	Dimasur
+95a382169bdc4f7c8262136e22ba7664	-40.57581	-73.13496	5	V&V Transportes
+95ce9275b8b9444e8eaed02b022e5d00	-40.12860	-72.39340	5	Transportes Pinilla Spa
+97632c6f34c147d7a9fac17dc108ace6	-41.14381	-71.27876	5	Cd La Anonima Bariloche
+987611a79c034cb4ad552eb9d88f1a24	-41.13058	-71.27196	5	Andesmar Cargas
+999d9c0297984e96a2cd6f35522969e1	-41.47271	-72.96702	5	Transporte Mudanzas todo destino
+9ca4736e065240319b4b6cb599cd61f3	-41.52626	-73.06592	5	Sitrans
+9e0487a85485466293c895d1f421a009	-41.07333	-71.16144	3	Bitecco
+a435648dedf5478cb9b940df5535439a	-40.59983	-73.10167	5	Transportes Rodolfo Thone e Hijos
+a4986a8c400b4c83af27e63b8c8cd4c5	-41.98201	-71.53431	5	Mudanzas Los Coihues srl
+af297b0950fb4c11b70ff239a25b90ef	-41.47102	-72.93416	5	mudanzas y fletes
+b1a9cf45ace64f07ac2a3e05d33fef6e	-40.26960	-73.06564	5	Transportes Moenne-Loccoz
+b25e4b2e535b44288e413a496a01998d	-44.59047	-70.31250	3	Twinsip
+b420c723488640a7b15de2832f5d9922	-41.47055	-72.94064	5	Liberty Express Puerto Montt
+b471e7071cbb4f3c949afa791d7e022c	-41.45708	-72.91686	5	Transportes AGM
+b54f51765b45461e9b975a8079f16564	-41.56956	-72.72632	3	Filter Chile
+bb1bf6898e0c45759b8cbce1f749bcca	-40.85803	-72.05859	3	Energías y Construcción
+bb393b9ddf0a45ddb3f0694c01b15464	-41.45918	-72.91769	5	Estación Central de Puerto Montt - La Paloma
+bfa9987a2a61432daed65b8b9ececd41	-41.45192	-72.92538	5	Transportes de carga Acuaterra
+c473a2be5a534fea8ed86579ce479505	-41.95095	-71.53744	5	Transportadora El Bolsón
+c560e3af08f34a1a8da69fa94ca2a811	-40.58950	-73.12228	5	Gruas y Transportes Jeal
+cc0e03997af14fb38566b8f4c34d37f7	-41.49033	-73.02046	5	Transportes Carwis
+cdfec6bcdc0b41bf9395aad5e59f6029	-41.12676	-71.25094	5	Transporte Gutte
+cf16cb21efc244ad8d399e491f8e16e3	-40.47660	-72.98177	5	Alisur
+cfa060cde1a94c42a194ae7e0601287f	-41.76957	-73.13241	5	Alumco Sur
+d1b87a65222641caa832c4120c94a7b1	-40.12556	-72.38716	5	Gruas Futrono
+d5a55cb3d8644ad4871c0571a8596362	-41.95927	-72.46246	3	Sayen estampados y artesanías
+dbc1e3cb71514a76a889de3c19ef0a4a	-41.45512	-72.94419	5	Transportes Isidora Puerto Montt
+e510423a47be4bf9ad520f47d7abbdc1	-42.30360	-73.66897	5	Central Viajes
+e6b8671af8754edb9e5b5edefb036c5f	-41.47645	-72.95366	5	Comercial Los Molinos
+eae33f59a7f644eeafa7a99dea2c4ceb	-41.49574	-73.01966	5	Transportes Flores
+ec37662f0d6d4b9792bc032599165651	-41.44304	-72.93814	5	YoRetiro
+ed8accb84b7f446bb3ed281be7772dc8	-41.44952	-72.92521	5	Fletes Cristian Puerto Montt
+f17e7c04df2a4a4c9a059cc5c0c7e42d	-41.50733	-73.01473	6	Transportes y Turismo T&B spa
+f31b805a5a4348e688ba3f4ffb25f2df	-42.23161	-71.36926	3	Ferretería Dominguez
+f456cccfad9d46fab4c7182aade83209	-40.57466	-73.13223	5	Fletes y Mudanzas Sur Osorno
+f46b8476297b4dd3a91a833583d27b8b	-41.45842	-72.99673	5	Tresol cancha de Osos Rugby Club
+f6dc48995964442088553711562e27b8	-41.15922	-71.33376	5	Fletes el papu
+f7c84e81462645a080121d174bf974e8	-42.91201	-71.29277	5	Alas Patagonicas
+f8656a8dcea343d08a741f0f62f3c20b	-41.45613	-73.00762	5	Gruas y mecanica
+fa5ec001008a40b7866388df14690a36	-41.46673	-72.97804	5	Transportes Kémelbus ltda
+]=]

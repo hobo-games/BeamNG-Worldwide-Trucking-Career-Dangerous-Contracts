@@ -77,8 +77,8 @@ for _, offer in ipairs(c:view().town.jobs) do
     T.eq(offer.depot.destinationStatus, 'town', 'empty business search falls back to the town pickup point')
   end
 end
-T.eq(c:view().freightNearby[1].name, depot.name, 'discovered pickup appears under Nearby')
-T.check(c:gpsToFreight(town.id, c:view().freightNearby[1].id), 'Nearby GPS routes to the selected business')
+T.eq(c:view().nearbyRows[1].name, depot.name, 'discovered pickup appears under Nearby')
+T.check(c:gpsToFreightCatalog(c:view().nearbyRows[1].id), 'Nearby GPS routes to the selected business')
 T.check(not c:takeJob(job.id), 'town pickup does not authorize a business job')
 T.check(c:gpsToFreightJob(job.id), 'offer has GPS to its pickup')
 T.eq(a.gps[#a.gps].name, depot.name, 'GPS uses the business name')
