@@ -245,6 +245,7 @@ function M.new(deps)
 
   function c:reload()
     if self.freight then self.freight:clear() end
+    self.freightGpsPending = nil
     self.adapter:invalidate()
     self.odometer:reset()
     self.sessionVerified, self.lastSample, self.error = false, nil, nil
@@ -1828,12 +1829,12 @@ function M.new(deps)
   end
 
   -- Why taking or delivering a job at this place is not possible now, or nil when it is.
-  function c:tradeProblem(place)
+  function c:tradeProblem(place, allowOnFoot)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived then return 'Jobs are unavailable right now.' end
     if self.hire then return self:awayText() end
-    if self.onFoot then return ON_FOOT end
+    if self.onFoot and not allowOnFoot then return ON_FOOT end
     if not place then return 'Drive into a town to find a job.' end
-    if not self.odometer:stopped() then return 'Stop the car to take or deliver a job.' end
+    if not allowOnFoot and not self.odometer:stopped() then return 'Stop the car to take or deliver a job.' end
     if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
     return nil
@@ -1858,7 +1859,15 @@ function M.new(deps)
 
   function c:freightPickupProblem(place, depot)
     local close, metres, door, pending = self.freight:pickup(depot, self.lastSample)
-    local problem = self:tradeProblem(place)
+    local problem = self:tradeProblem(place, self.onFoot and door)
+    if not problem and self.onFoot then
+      local parked = self.ownedParts and location.distance(self.footCar, self.lastSample)
+      if not parked or parked > pickups.RADIUS then
+        problem = 'Park your truck near the freight door first.'
+      elseif not metres or metres > 3 then
+        problem = 'Walk up to the freight door at ' .. depot.name .. '.'
+      end
+    end
     if not problem and not close then
       local instruction = pending and 'Looking for the entrance at ' or door and 'Stop beside the freight door at '
         or 'Stop at the freight pickup at '
@@ -1991,7 +2000,12 @@ function M.new(deps)
     -- A real business in that town, when one was found before; otherwise the HUD looks for one.
     local known = self:businesses()[business.key(destination.id, good.id)]
     if known and not known.none then self.load.business = business.clean(known, destination) end
-    self:gpsToJob()
+    if self.onFoot and job.depot then
+      self.freightGpsPending = true
+      self.tradeFeedback = 'Freight collected. Get back in your truck to load it.'
+    else
+      self:gpsToJob()
+    end
     if job.depot then self.diag:event('freight_collected', job.depot.name) end
     self.diag:event('job_taken', string.format('%s x%d %s -> %s for %d', good.id, quote.units, place.id, destination.id, quote.pay))
     self:saveNowOrSoon('your new job')
@@ -2780,6 +2794,10 @@ function M.new(deps)
     end
     local sample = self.adapter:sample()
     self:observe(sample, dt)
+    if self.freightGpsPending and not self.onFoot and sample.valid then
+      self.freightGpsPending = nil
+      self:gpsToJob()
+    end
     self:spawnFirstCar(sample, dt)
     self:hintHud(sample, dt)
     self:reportHud()
@@ -3085,7 +3103,8 @@ function M.new(deps)
       end
       local refuel = self:refuelQuote()
       town = {
-        id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(), problem = problem,
+        id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(),
+        problem = problem == ON_FOOT and 'Get back in your truck for town pickup and delivery.' or problem,
         region = place.region, boost = jobs.roadBonusFor(places.boost(place)), character = characterText[kind],
         jobs = self:boardView(place, takeProblem == nil and not self.load), distance = self.jobDistance or 'any',
         -- Why the jobs can't be taken here, such as not being at the pickup point.

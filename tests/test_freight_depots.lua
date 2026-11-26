@@ -26,7 +26,7 @@ function scene.spawn()
   return { delete = function() removed = removed + 1 end }
 end
 
-local c, _, _, garage = F.controller({ adapter = a, freightScene = scene })
+local c, _, _, garage, cargo = F.controller({ adapter = a, freightScene = scene })
 garage.fitted.box = 'pickup_cargo_load_box_m'
 local function freightOffer()
   for _, job in ipairs(c:view().town.jobs) do if job.depot then return job end end
@@ -56,14 +56,35 @@ F.drive(c, a, atDepot)
 T.check(not c:takeJob(job.id), 'pickup waits while the entrance is being checked')
 footprints({ complete = true, buildings = {} })
 T.check(freightOffer().allowed, 'a missing facade falls back to the business pickup')
+garage.walking = true
+F.advance(c, 0.2)
+T.check(not c:takeJob(job.id), 'walking does not unlock the fallback pickup')
+garage.walking = false
+F.advance(c, 0.2)
 reset()
 F.advance(c, 1)
 footprints({ complete = true, buildings = { {} } })
 T.check(freightOffer().depot.door, 'resolved door changes the offer interaction')
 T.check(not c:takeJob(job.id), 'outside the door radius the job cannot be collected')
 pos.x = 10
-T.check(c:takeJob(job.id), 'collecting from beside the door starts a job')
+T.check(freightOffer().allowed, 'driver can collect while stopped beside the door')
+garage.walking = true
+F.advance(c, 0.2)
+T.check(not c:takeJob(job.id), 'walker has to approach the door more closely')
+pos.x = 2
+local parked = c.footCar
+c.footCar = location.destination(atDepot, 0, 100)
+T.check(not c:takeJob(job.id), 'truck has to be parked nearby')
+c.footCar = parked
+local weights, gps = #cargo.weights, #a.gps
+T.check(c:takeJob(job.id), 'walk up to the door and collect with the truck nearby')
+T.eq(#cargo.weights, weights, 'the load is not put on the walking character')
+T.eq(#a.gps, gps, 'delivery GPS waits for the player to reenter')
 T.eq(c.load.from, town.id, 'settlement remains the job origin')
+garage.walking = false
+F.advance(c, 3)
+T.check(#cargo.weights > weights, 'weight applied to the truck after reentry')
+T.check(#a.gps > gps, 'delivery GPS set after reentry')
 T.check(c:manualSave(), 'ordinary save schema accepts the active business job')
 F.advance(c, 1)
 T.eq(removed, 1, 'door cleaned up when the offer is collected')
