@@ -196,6 +196,8 @@ class InstalledHooksTest(unittest.TestCase):
         self.assertEqual(state['onFoot'], on_foot)
         row = next(job for job in state['town']['jobs'].values() if job['allowed'])
         payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot')}
+        if on_foot:
+            payload['insurance'] = {'allowed': False, 'pending': False}
         payload['town'] = self.from_lua(state['town'])
         payload['town']['jobs'] = [self.from_lua(job) for job in state['town']['jobs'].values()]
         # The template's actual click bindings run against the real app and produce GE Lua.

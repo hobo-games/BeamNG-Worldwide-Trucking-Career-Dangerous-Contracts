@@ -59,6 +59,77 @@ function M.attach(c)
     return { latitude = place.latitude, longitude = place.longitude }
   end
 
+  -- Recognise resolved freight access independently of the geographic town
+  -- circle. The rest of the town/garage simulation keeps using that circle.
+  function c:freightTownHere(here)
+    if not self.townAccessReady or self.mp then return here end
+    if here and self:atPickup(here) then return here end
+    local town = self.roadsideTown
+    if town and self:atPickup(town) then return town end
+    return here
+  end
+
+  function c:watchTownAccess(sample)
+    local tracked = places.get(self.gpsTown or self.gpsPickup)
+    local destination = self.load and self.load.destination
+    local pending = destination and destination.accessPending
+    if pending and (not tracked or tracked.id == destination.id) then
+      tracked = places.get(destination.id) or destination
+    end
+    local active = self.load and self.load.to
+    local candidates = places.within(sample, M.SNAP_NEAR_METRES)
+    if tracked then table.insert(candidates, 1, tracked) end
+    self.roadsideTown = nil
+    local nearestAccess, nextTown, nextDistance
+    for _, town in ipairs(candidates) do
+      local spot = self.pickupSpots[town.id]
+      if spot then
+        local away = location.distance(sample, spot)
+        if away and away <= 180 and (not nearestAccess or away < nearestAccess) then
+          self.roadsideTown, nearestAccess = town, away
+        end
+      elseif town.id ~= active or pending then
+        self.pickupSeen[town.id] = self.pickupSeen[town.id] or self.clock
+        local d = town == tracked and -1 or location.distance(sample, town) or math.huge
+        if self.clock - self.pickupSeen[town.id] >= M.SETTLE_SECONDS and (not nextDistance or d < nextDistance) then
+          nextTown, nextDistance = town, d
+        end
+      end
+    end
+    if not nextTown then return end
+    self.pickupSeen[nextTown.id] = self.clock
+    local spot = self.townSite(self.adapter, nextTown)
+    if not spot and tracked == nextTown and self.adapter.gpsRoadEndpoint then
+      local routed = self.adapter:gpsRoadEndpoint(nextTown)
+      if routed then self.townRoadTarget = { id = nextTown.id, point = routed } end
+      routed = routed or (self.townRoadTarget and self.townRoadTarget.id == nextTown.id and self.townRoadTarget.point)
+      if (location.distance(sample, routed) or math.huge) <= 170 then
+        spot = self.townSite(self.adapter, nextTown, routed)
+      end
+    end
+    if not spot then return end
+    self.pickupSpots[nextTown.id], self.pickupSeen[nextTown.id] = spot, nil
+    local away = location.distance(sample, spot)
+    if away and (not nearestAccess or away < nearestAccess) then self.roadsideTown = nextTown end
+    self.diag:event('town_freight_access', string.format('%s | %.6f,%.6f | %.0f m from pin',
+      nextTown.id, spot.latitude, spot.longitude, location.distance(nextTown, spot) or 0))
+    if pending and destination.id == nextTown.id then
+      -- A new contract can gain roadside access once. Keep the original
+      -- delivery point valid and leave its locked pay and distance alone.
+      destination.access, destination.accessPending = location.copy(spot), nil
+      self:gpsToJob()
+      self.tradeFeedback = 'Roadside freight access found at ' .. destination.name .. '.'
+      self:saveNowOrSoon('finding roadside freight access')
+    elseif not self.load and not self.pendingFreightTake then
+      local label = self.gpsTown == nextTown.id and nextTown.name
+        or self.gpsPickup == nextTown.id and nextTown.name .. ' pickup point'
+      if label then
+        self.roadMeasure = nil
+        self.adapter:setDestination(spot, label)
+      end
+    end
+  end
+
   -- How far the player is from a town's pickup point, and whether they are within RADIUS of it.
   function c:atPickup(place, current)
     current = current or (self.lastSample and self.lastSample.valid and self.lastSample or nil)
@@ -87,6 +158,10 @@ function M.attach(c)
     if self.state ~= 'READY' or not self.arrived or self.hire or self.onFoot or not sample or not sample.valid then return end
     self.pickupSpots = self.pickupSpots or {}
     self.pickupSeen = self.pickupSeen or {}
+    -- Existing unsnapshotted deliveries retain the original upstream snapping.
+    local legacy = self.load and not self.load.destination and not self.load.business
+    self.townAccessReady = not self.mp and self.townSite ~= nil and not legacy
+    if self.townAccessReady then return self:watchTownAccess(sample) end
     for _, place in ipairs(places.within(sample, M.SNAP_NEAR_METRES)) do
       if not self.pickupSpots[place.id] and (location.distance(sample, place) or math.huge) <= M.SNAP_NEAR_METRES then
         local seen = self.pickupSeen[place.id]
@@ -147,7 +222,7 @@ function M.attach(c)
       if not driving and self.onFoot then return self.freight:pickupPoint(stop) end
       return self.freight:accessPoint(stop)
     end
-    return stop or load.business or self:pickupSpot(places.get(load.to))
+    return stop and (stop.access or stop) or load.business or self:pickupSpot(places.get(load.to))
   end
 
   -- Delivery compass to the actual stop. Close to it, show straight-line metres and the delivery radius.
@@ -176,7 +251,7 @@ function M.attach(c)
 
   -- Guide the driver to the active board's access point.
   function c:gpsToPickup()
-    local place = self:boardOrigin(self:here(), self.lastSample)
+    local place = self:boardOrigin(self:freightTownHere(self:here()), self.lastSample)
     if not place or not self.adapter.setDestination or self.hire then
       self.gpsFeedback = 'The GPS cannot be set right now.'
       return false

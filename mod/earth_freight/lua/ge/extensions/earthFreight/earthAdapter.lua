@@ -242,6 +242,21 @@ function M.new(environment)
     return nil, 'planning'
   end
 
+  local endpointVersion, gpsEndpoint
+  function a:gpsRoadEndpoint(point)
+    if not location.valid(point) then return nil end
+    local ok, gps = call('gps')
+    if not ok or type(gps) ~= 'table' or gps.planning or not gps.routeVersion
+        or (location.distance(position(gps.lat, gps.lon), point) or math.huge) > 5 then return nil end
+    if endpointVersion ~= gps.routeVersion then
+      local good, route = call('gpsRoute')
+      if not good or not route or route.version ~= gps.routeVersion or not route.points or #route.points < 2 then return nil end
+      local last = route.points[#route.points]
+      endpointVersion, gpsEndpoint = gps.routeVersion, position(last[1], last[2])
+    end
+    return gpsEndpoint
+  end
+
   -- GPS through several stops (API 1.2, gpsSetRoute): stops is a list of { point, name }, the last one
   -- the destination. Each is sent as { lat, lon, name } by position and by name. Returns true, or
   -- false and why; on an older Earth, false and 'route_missing', so the caller sets one destination.
@@ -319,6 +334,20 @@ function M.new(environment)
     if not (readyOK and ready and rebaseOK and not rebasing and poseOK and pose) then return nil end
     local x, y = self:entrancePoint(point.latitude, point.longitude)
     return x, y, self:entrancePose() or pose
+  end
+
+  -- Prove the whole nearest-road search lies inside collision terrain, with
+  -- room for Earth's graph clipping at the edge. Future versions can omit
+  -- these internals and still resolve access from the matched GPS endpoint.
+  function a:roadSearchRadius(x, y)
+    local core = env.core and env.core()
+    local lattice = env.module and env.module('lattice')
+    if not (core and core._state and lattice and lattice.groundBox) then return nil end
+    local ok, state = pcall(core._state)
+    local b = ok and state and state.block
+    if not (b and b.cx and b.cy) then return nil end
+    local x0, y0, x1, y1 = lattice.groundBox(b.cx, b.cy)
+    return math.min(x - x0, y - y0, x1 - x, y1 - y) - 90
   end
 
   function a:watchEntranceFrame(reset)

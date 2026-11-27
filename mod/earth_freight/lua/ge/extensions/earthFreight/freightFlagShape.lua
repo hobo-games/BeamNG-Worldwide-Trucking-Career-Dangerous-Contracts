@@ -30,8 +30,11 @@ function M.retexture(source)
       for j = i, i + 6, 3 do
         local p, uv = corners[j] * 3 + 1, corners[j+2] * 2 + 1
         assert(coords[uv] and coords[uv+1])
-        local u = (positions[p] - 0.04) / 1.18
-        coords[uv], coords[uv+1] = back and 1 - u or u, (positions[p+2] - 0.98) / 5
+        local across = (positions[p] - 0.04) / 1.18
+        local along = (positions[p+2] - 0.98) / 5
+        -- Both faces put the top line next to the pole. Reverse the lengthwise
+        -- direction on the opposite face so the complete phrase is readable.
+        coords[uv], coords[uv+1] = back and 1 - along or along, 1 - across
       end
     end
     assert(sides[true] and sides[false])

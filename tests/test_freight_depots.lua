@@ -179,6 +179,7 @@ T.eq(c:view().town.name, 'Nearby Shop', 'the shared board browses the specific b
 T.eq(c:view().town.problem, nil, 'business boards omit the town-only instruction')
 local another = c:view().town.jobs[1]
 T.check(not another.allowed and not c:takeJob(another.id), 'the active job must be delivered or abandoned first')
+T.check(not c:deliver(), 'a different nearby entrance cannot complete the active job')
 garage.walking = false
 F.advance(c, 1)
 T.near(location.distance(c.load.destination, freightDestination), 0, 0.1, 'the saved endpoint is still the original pin')
@@ -211,6 +212,51 @@ T.eq(next(signs), nil, 'leaving the area clears all local signs')
 T.eq(signsRemoved, signsMade, 'each created sign is removed once')
 c:endMission()
 T.eq(detached, 1, 'Earth listeners detached at mission end')
+
+-- Two identities on one facade share only the physical entrance. If both
+-- qualify, the active consignment wins even when the other pin is closer.
+do
+  local nearby = location.destination(atDepot, 90, 19)
+  local id1, id2 = string.rep('1', 32), string.rep('2', 32)
+  local cat = F.freightCatalog({ s35e150 = string.format(
+    '%s\t%.8f\t%.8f\t1\tCustoms\n%s\t%.8f\t%.8f\t1\tContainers\n',
+    id1, atDepot.latitude, atDepot.longitude, id2, nearby.latitude, nearby.longitude) })
+  local adapter = F.adapter(nearby)
+  function adapter:watchEntranceFrame() return function() end end
+  function adapter:freightFootprints(_, done) done({ complete = true, buildings = { {} } }); return true end
+  function adapter:entranceFrame() return 0, 0, { x = 0, y = 0, z = 0 } end
+  local made, cleaned, mountedSigns, removedSigns = 0, 0, 0, 0
+  local shared = {
+    resolve = function(_, stop) return { buildingId = 'facade', outward = {x = 1, y = 0},
+      pos = { x = stop.id == id1 and 0 or 1, y = 0, z = 0 } } end,
+    spawn = function() made = made + 1; return { delete = function() cleaned = cleaned + 1 end } end,
+    signSite = function(_, _, hit) if hit then return {} end end,
+    showSign = function(_, before)
+      if before then return before end
+      mountedSigns = mountedSigns + 1
+      return { delete = function() removedSigns = removedSigns + 1 end }
+    end,
+  }
+  local ctrl, _, _, truck = F.controller({ base = nearby, adapter = adapter, freightScene = shared, freightCatalog = cat })
+  F.advance(ctrl, 4)
+  local stops = cat:within(nearby, 0, 1)
+  local destination = stops[2].place
+  T.eq(destination.id, id1, 'the other business is the closer pin')
+  T.eq(made, 1, 'the shared facade has one physical door')
+  T.eq(mountedSigns, 1, 'the shared facade has one mounted sign')
+  truck.walking = true
+  F.advance(ctrl, 1)
+  local focussed = ctrl:view().town.id
+  local target = focussed == id1 and stops[1].place or destination
+  ctrl.load = { from = town.id, to = target.id, destination = target, freight = true, good = 'parts', units = 1,
+    slots = 1, kg = 10, pay = 100, drivenKm = 5 }
+  local view = ctrl:view()
+  T.eq(view.town.id, target.id, 'the active recipient wins when both doors share an access point')
+  T.check(view.load.business.delivery.allowed and ctrl:deliver(), 'shared door completes only the active delivery')
+  ctrl:endMission()
+  T.eq(cleaned, 1, 'shared door is cleaned up once')
+  T.eq(removedSigns, 1, 'shared sign is cleaned up once')
+end
 
 local hotel = location.destination(town, 90, 250)
 local temple = location.destination(town, 90, 650)
@@ -276,7 +322,8 @@ createObject = function(class)
     delete = function() mounted, deleted = false, true end,
   }
 end
-local adapter = { entranceFrame = function() return 6, 0, { z = 0 } end }
+local adapter = { entranceFrame = function() return 6, 0, { x = 0, y = 0, z = 0 } end,
+  roadSearchRadius = function() return 120 end, entranceGeo = function(_, p) return p end }
 map = {
   findClosestRoad = function() return 'south', 'north', 6 end,
   getMap = function()
@@ -286,15 +333,24 @@ map = {
     } }
   end,
 }
-castRayStatic = function(_, _, _) return 2 end
+castRayStatic = function(_, dir, length) return dir.z == -1 and 2 or length end
 local stand = entrance.signSite(adapter, {})
-T.near(stand.pos.x, 4.2, 0.001, 'native road node pair puts the ground pole on the shoulder')
+T.near(stand.pos.x, 4.8, 0.001, 'native road node pair puts the ground pole on the shoulder')
 T.near(stand.outward.x, 1, 0.001, 'ground flag projects away from the road')
 T.near(stand.pos.z, 0, 0.001, 'standalone pole starts at ground height')
 local wall = entrance.signSite(adapter, {}, { pos = vec3(6, 0, 0), outward = { x = -1, y = 0 } })
 T.near(wall.pos.x, 5.82, 0.001, 'mounted flag starts next to the facade')
 T.near(wall.pos.z, 2.2, 0.001, 'mounted pole starts above the door')
 T.near(wall.access.x, 0, 0.001, 'driving GPS keeps the road and ignores the elevated flag')
+T.near(entrance.townSite(adapter, {}).x, 4.8, 0.001, 'a town uses the clear shoulder as its access point')
+adapter.roadSearchRadius = function() return 4 end
+T.eq(entrance.townSite(adapter, {}), nil, 'a road outside known coverage is deferred')
+T.check(entrance.townSite(adapter, {}, {}), 'a matching route terminus can resolve access independently of the town radius')
+castRayStatic = function(origin, dir, length)
+  if dir.z == -1 then return 2 end
+  return origin.x > 0 and 0.1 or length
+end
+T.near(entrance.signSite(adapter, {}).pos.x, -4.8, 0.001, 'new collision can send a standalone flag to the opposite shoulder')
 castRayStatic = function(_, _, metres) return mounted and unwantedCollision and 0.9 or metres end
 local signSite = { pos = vec3(0, 0, 0), outward = vec3(0, 1, 0) }
 local testedSign = entrance.showSign(signSite)

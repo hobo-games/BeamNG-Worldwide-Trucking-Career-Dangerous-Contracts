@@ -8,6 +8,7 @@ local SEARCH_RADIUS, DOOR_RANGE = 3000, 500
 local SCENE_RANGE, SCENE_MARGIN, SCAN_SECONDS, WORK_SECONDS = 180, 45, 1, 0.25
 local RETRY_SECONDS, MAX_PER_TOWN = 20, 3
 local DOOR_RETRY_SECONDS, DOOR_TIMEOUT = 5, 15
+local SIGN_RECHECK_SECONDS = 12
 M.WALK_RADIUS = 3
 M.VEHICLE_RADIUS = pickups.RADIUS
 
@@ -21,19 +22,29 @@ end
 function M.new(adapter, scene, report, catalog, townPickup)
   local d = { towns = {}, revision = 0 }
   local query, retryAt, release, scanAt, workAt, doorClock
-  local markers, request = {}, nil
+  local markers, entrances, request = {}, {}, nil
   local catalogCache, localTown, localDepots, commercial = {}, nil, {}, {}
 
   local function remove(object)
     if object then pcall(function() object:delete() end) end
   end
 
-  local function clearScene()
-    for _, marker in pairs(markers) do
-      remove(marker.door)
-      remove(marker.sign)
+  local function releaseMarker(marker)
+    remove(marker.sign)
+    local entrance = marker.entrance
+    if entrance then
+      entrance.count = entrance.count - 1
+      if entrance.count == 0 then
+        remove(entrance.door)
+        remove(entrance.sign)
+        entrances[entrance] = nil
+      end
     end
-    markers, request, scanAt, workAt = {}, nil, nil, nil
+  end
+
+  local function clearScene()
+    for _, marker in pairs(markers) do releaseMarker(marker) end
+    markers, entrances, request, scanAt, workAt = {}, {}, nil, nil, nil
   end
 
   function d:clear()
@@ -98,7 +109,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
 
   function d:proximity(stop, current, onFoot, live)
     local marker = markers[stop.id]
-    local hit = marker and marker.hit
+    local hit = marker and marker.entrance and marker.entrance.hit
     local metres, radius
     if onFoot and hit then
       local pose = live or adapter.entrancePose and adapter:entrancePose()
@@ -136,7 +147,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
 
   function d:accessPoint(stop)
     local marker = markers[stop.id]
-    local point = marker and marker.access
+    local point = marker and (marker.entrance and marker.entrance.access or marker.access)
     return point or stop, point
   end
 
@@ -314,12 +325,35 @@ function M.new(adapter, scene, report, catalog, townPickup)
   local function placeDoor(marker, buildings)
     local ok, hit, reason = pcall(scene.resolve, adapter, marker.stop, buildings)
     if ok and hit then
-      local spawned, object = pcall(scene.spawn, hit)
-      if spawned and object then
-        marker.hit, marker.door = hit, object
-        marker.doorPoint = adapter.entranceGeo and adapter:entranceGeo(hit.pos)
+      local entrance
+      for existing in pairs(entrances) do
+        local other = existing.hit
+        local sameWall = hit.buildingId and hit.buildingId == other.buildingId and hit.outward and other.outward
+          and hit.outward.x * other.outward.x + hit.outward.y * other.outward.y > 0.95
+        local radius = sameWall and 2.0 or 0.65
+        if (hit.pos.x - other.pos.x)^2 + (hit.pos.y - other.pos.y)^2 <= radius^2
+            and math.abs(hit.pos.z - other.pos.z) <= 0.5 then
+          entrance = existing
+          break
+        end
+      end
+      local shared = entrance ~= nil
+      if not entrance then
+        local spawned, object = pcall(scene.spawn, hit)
+        if spawned and object then
+          entrance = { hit = hit, door = object, count = 0 }
+          entrances[entrance] = true
+        end
+      end
+      if entrance then
+        entrance.count = entrance.count + 1
+        marker.entrance = entrance
+        marker.doorPoint = adapter.entranceGeo and adapter:entranceGeo(entrance.hit.pos)
+        if entrance.sign then remove(marker.sign) else entrance.sign = marker.sign end
+        marker.sign = nil
         marker.signRetry = nil
-        report('freight_door', marker.stop.name)
+        report('freight_door', string.format('%s | building %s | %.2f,%.2f,%.2f%s', marker.stop.name,
+          tostring(hit.buildingId or '?'), entrance.hit.pos.x, entrance.hit.pos.y, entrance.hit.pos.z, shared and ' | shared' or ''))
         return
       end
       reason = 'door prop could not be placed'
@@ -343,8 +377,10 @@ function M.new(adapter, scene, report, catalog, townPickup)
         if not business and not townPickup then return end
         local point = stop
         if not business then
-          local pickup = townPickup(stop)
-          point = { id = stop.id, name = stop.name, latitude = pickup.latitude, longitude = pickup.longitude }
+          local accepted = load and load.destination == stop
+          local pickup = accepted and (stop.access or stop) or townPickup(stop)
+          point = { id = stop.id, name = stop.name, latitude = pickup.latitude, longitude = pickup.longitude,
+            roadside = pickup.roadside or accepted and stop.access ~= nil }
         end
         local metres = location.distance(current, point)
         if metres <= radius then
@@ -367,6 +403,8 @@ function M.new(adapter, scene, report, catalog, townPickup)
         for _, stop in ipairs(places.within(current, SCENE_RANGE + pickups.MAX_SNAP_METRES)) do
           include(stop, SCENE_RANGE, 3)
         end
+        -- A roadside pickup may be outside its town's discovery circle.
+        include(town, SCENE_RANGE, 3)
       end
       include(selected, DOOR_RANGE, 2)
       include(load and (load.origin or places.get(load.from)), DOOR_RANGE, 2)
@@ -379,8 +417,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
           marker.priority = 3
           if marker.metres > SCENE_RANGE + SCENE_MARGIN then
             if request and request.marker == marker then request = nil end
-            remove(marker.door)
-            remove(marker.sign)
+            releaseMarker(marker)
             markers[id] = nil
           end
         end
@@ -402,21 +439,46 @@ function M.new(adapter, scene, report, catalog, townPickup)
     local sign, door
     for _, marker in pairs(markers) do
       if marker.keep then
+        local entrance = marker.entrance
+        local checkSign = not entrance or not entrance.mounted or marker.signMoved
         if scene.signSite and clock >= (marker.signRetry or 0)
-            and (not marker.sign or marker.signMoved or marker.hit and not marker.signAtDoor) and before(marker, sign) then sign = marker end
-        if not request and marker.stop.type == 'business' and scene.resolve and scene.spawn and not marker.door
+            and checkSign and before(marker, sign) then sign = marker end
+        if not request and marker.stop.type == 'business' and scene.resolve and scene.spawn and not entrance
             and clock >= (marker.retry or 0) and before(marker, door) then door = marker end
       end
     end
     if sign then
       sign.signRetry = clock + DOOR_RETRY_SECONDS
-      local site = scene.signSite(adapter, sign.point, sign.hit)
-      if site then
-        sign.sign = scene.showSign(site, sign.sign)
-        if sign.sign then
-          sign.signAtDoor, sign.signMoved = sign.hit ~= nil, nil
-          sign.access = site.access and adapter.entranceGeo and adapter:entranceGeo(site.access)
+      local entrance = sign.entrance
+      local signOwner = entrance or sign
+      local site = scene.signSite(adapter, sign.point, entrance and entrance.hit)
+      if site and site.pos and not entrance then
+        for _, other in pairs(markers) do
+          local p = other.signPosition
+          if other ~= sign and other.sign and p and (site.pos.x - p.x)^2 + (site.pos.y - p.y)^2 < 2.25
+              and math.abs(site.pos.z - p.z) < 1 then
+            site = nil
+            break
+          end
         end
+      end
+      if site then
+        signOwner.sign = scene.showSign(site, signOwner.sign)
+        if signOwner.sign then
+          if entrance then entrance.mounted = true end
+          sign.signMoved = nil
+          local access = site.access and adapter.entranceGeo and adapter:entranceGeo(site.access)
+          if (location.distance(signOwner.access, access) or math.huge) > 0.5 then signOwner.access = access end
+          sign.signPosition = site.pos
+          sign.signRetry = clock + SIGN_RECHECK_SECONDS
+        end
+      elseif not entrance and sign.sign then
+        remove(sign.sign)
+        sign.sign, sign.access, sign.signPosition = nil, nil, nil
+      end
+      if (signOwner.sign == nil) ~= (sign.signUnavailable == true) then
+        sign.signUnavailable = signOwner.sign == nil
+        report('freight_sign', sign.stop.name .. (sign.signUnavailable and ': waiting for a clear site' or ': placed'))
       end
     end
     if not door or not adapter:entranceFrame(door.stop) then return end

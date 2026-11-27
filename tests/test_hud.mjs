@@ -781,7 +781,7 @@ test('business doors and vehicle pickups open the shared jobs board', () => {
   const holder = { querySelector: selector => selector === '.ef-board' ? boardNode : null }
   const a = app(undefined, [holder])
   const job = { id: 'depot_abc123_parts_gn2', to: 'Local Freight' }
-  const near = { state: 'READY', arrived: true, onFoot: true,
+  const near = { state: 'READY', arrived: true, onFoot: true, insurance: { allowed: false, pending: false },
     town: { id: 'abc123', name: 'Pickup Freight', business: true, jobs: [job],
       pickup: { inZone: true, door: true, distanceMetres: 1 } } }
   const prompt = () => a.document.body.children.find(c => c.className === 'ef-door-prompt')
@@ -789,7 +789,7 @@ test('business doors and vehicle pickups open the shared jobs board', () => {
   assert.equal(a.scope.board.open, false, 'arriving at the door only shows the prompt')
   assert.equal(a.scope.freightDoorPrompt(a.scope.data), true)
   const open = prompt().children.find(c => c.textContent === 'Open jobs board')
-  assert.equal(open.disabled, false)
+  assert.equal(open.disabled, false, 'an informational insurance card cannot disable a valid on-foot board')
   open.onclick()
   assert.equal(a.scope.board.open, true)
   assert.equal(a.scope.boardName(a.scope.data), 'Pickup Freight')
@@ -801,7 +801,7 @@ test('business doors and vehicle pickups open the shared jobs board', () => {
   a.state(away)
   assert.equal(a.scope.board.open, false, 'walking away closes the board')
   assert.equal(prompt(), undefined)
-  a.state({ ...near, onFoot: false })
+  a.state({ ...near, onFoot: false, insurance: null })
   a.scope.openBoard()
   assert.equal(a.scope.board.open, true, 'the cab opens the same board')
   a.state({ ...near, load: { business: { id: 'abc123', delivery: { allowed: true } } } })

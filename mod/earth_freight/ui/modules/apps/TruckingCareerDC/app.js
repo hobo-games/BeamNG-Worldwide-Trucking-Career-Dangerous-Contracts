@@ -526,7 +526,12 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return !!(f && f.hub && f.atDepot && !d.load && f.runs)
       }
       scope.boardButton = function (d) {
-        return !!d && d.state === 'READY' && !urgent(d) && (scope.boardTown(d) || scope.boardFuel(d))
+        if (!d || d.state !== 'READY') return false
+        if (scope.freightDoorPrompt(d)) {
+          // A repair/insurance offer can coexist with an eligible freight door.
+          return scope.boardTown(d) && !d.partsChange && !d.carChange && !d.stranded && !(d.insurance && d.insurance.pending)
+        }
+        return !urgent(d) && (scope.boardTown(d) || scope.boardFuel(d))
       }
       // The board's name: the town, or the fuel depot when the player is only there.
       scope.boardName = function (d) {
@@ -552,7 +557,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var town = d.town
         var delivery = d.load && d.load.business
         var localDelivery = delivery && delivery.id === town.id ? delivery.delivery : null
-        var boardAllowed = scope.boardButton(d) && !!boardPage
+        var boardAllowed = scope.boardButton(d)
         var feedback = localDelivery && localDelivery.problem || town.takeProblem ||
           (boardAllowed ? '' : 'The jobs board is unavailable right now.')
         var key = [town.id, boardAllowed, !!(localDelivery && localDelivery.allowed), feedback].join('|')
@@ -602,7 +607,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
           var status = [d.town.id, d.onFoot ? 'foot' : 'cab',
             inline ? 'inline_present' : 'inline_absent',
             doorPrompt && doorPrompt.parentNode ? 'door_rendered' : 'door_absent',
-            boardPage && boardPage.parentNode ? 'board_mounted' : 'board_missing'].join('_')
+            boardPage && boardPage.parentNode ? 'board_mounted' : 'board_missing',
+            scope.freightDoorPrompt(d) && (scope.boardButton(d) ? 'action_ready' : 'action_blocked') || 'no_action'].join('_')
           if (lastFreightHudStatus !== status) {
             lastFreightHudStatus = status
             core("freightHudStatus('" + status + "')")

@@ -124,6 +124,8 @@ local function endpoint(value, id)
     return nil
   end
   return { id = id, type = kind, name = value.name, latitude = value.latitude, longitude = value.longitude,
+    access = kind == 'town' and location.copy(value.access) or nil,
+    accessPending = kind == 'town' and value.accessPending == true and not location.valid(value.access) or nil,
     boost = location.finite(value.boost) and value.boost or nil }
 end
 

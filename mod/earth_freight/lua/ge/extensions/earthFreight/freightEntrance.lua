@@ -286,7 +286,10 @@ function M.resolve(adapter, depot, rows)
         local length = norm(walk)
         if length > 0 and ray(road, shift(point(0, 0, 0), walk, 1 / length), length) then blocked = true; break end
       end
-      if not blocked then return hit end
+      if not blocked then
+        hit.buildingId = building.row.id
+        return hit
+      end
       rejected = 'walking approach from the road is blocked'
     end
     reason = rejected or reason
@@ -330,34 +333,82 @@ function M.flagBasis(projectOut)
     point(horizontal.x * sin, horizontal.y * sin, cos)
 end
 
+local function clearSignGround(pos, z)
+  if not castRayStatic then return nil end
+  local height = ground(pos, z, 2, 24)
+  if not height or height > z + 1.25 then return nil end
+  -- The sign is non-colliding. Rays can still find walls and low geometry that
+  -- would surround the cloth or appear after the terrain first streamed in.
+  if ray(point(pos.x, pos.y, height + 0.12), point(0, 0, 1), 4.65) then return nil end
+  for _, h in ipairs({ 0.55, 2.5 }) do
+    local center = point(pos.x, pos.y, height + h)
+    for _, dir in ipairs({ point(1, 0, 0), point(-1, 0, 0), point(0, 1, 0), point(0, -1, 0) }) do
+      if ray(center, dir, h > 1 and 1.8 or 0.55) then return nil end
+    end
+  end
+  pos.z = height
+  return pos
+end
+
+local function besideRoad(pin, road)
+  local outward = point(-road.dy, road.dx)
+  if dot(delta(pin, road), outward) < 0 then outward = shift(point(0, 0), outward, -1) end
+  local tangent = point(road.dx, road.dy)
+  for _, along in ipairs({ 0, 5, -5 }) do
+    local roadsidePoint = shift(road, tangent, along)
+    for _, sign in ipairs({ 1, -1 }) do
+      local side = shift(point(0, 0), outward, sign)
+      local pos = clearSignGround(shift(roadsidePoint, side, road.radius + 1.8), road.z)
+      if pos then return { pos = pos, outward = side, access = road } end
+    end
+  end
+end
+
+function M.townSite(adapter, town, routed)
+  local x, y, pose = adapter:entranceFrame(routed or town)
+  if not (number(x) and number(y) and pose and number(pose.z)) then return nil end
+  local pin = point(x, y, pose.z)
+  -- The local search can prove a nearest result only inside the streamed road
+  -- coverage. A matched GPS terminus can lead to a drivable road much farther away.
+  local range = routed and 40 or adapter.roadSearchRadius and adapter:roadSearchRadius(x, y)
+  if not range or range <= 0 then return nil end
+  local road = roadside:road(x, y, pose.z, range, true)
+  if not road or road.metres > range or math.sqrt((road.x - pose.x)^2 + (road.y - pose.y)^2) > 180 then return nil end
+  local site = besideRoad(pin, road)
+  local spot = site and adapter:entranceGeo(site.pos)
+  if spot then spot.roadside = true end
+  return spot
+end
+
 function M.signSite(adapter, stop, hit)
   local x, y, pose = adapter:entranceFrame(stop)
   if not (number(x) and number(y) and pose and number(pose.z)) then return nil end
   local pin = point(x, y, pose.z)
-  local road = roadside:road(pin.x, pin.y, pin.z, 65)
-  local access = road and road.metres <= 45 and road or nil
+  local road = roadside:road(x, y, pin.z, 75)
+  local access = road and road.metres <= 75 and road or nil
   if hit then
     local mount = shift(hit.pos, hit.outward, 0.18)
     mount.z = hit.pos.z + 2.2
     return { pos = mount, outward = hit.outward, access = access }
   end
-
-  local pos, outward, referenceZ
-  if access then
-    -- Pick the side of the road containing the pin. Face approaching traffic in both directions.
-    outward = point(-road.dy, road.dx)
-    if dot(delta(pin, road), outward) < 0 then outward = point(-outward.x, -outward.y) end
-    pos = shift(road, outward, road.radius + 1.2)
-    referenceZ = road.z
-  else
-    outward = point(1, 0)
-    pos = shift(pin, outward, 2)
-    referenceZ = pin.z
+  if stop.roadside and access then
+    local outward = point(-road.dy, road.dx)
+    if dot(delta(pin, road), outward) < 0 then outward = shift(point(0, 0), outward, -1) end
+    local pos = clearSignGround(pin, road.z)
+    if pos then return { pos = pos, outward = outward, access = access } end
   end
-  local groundZ = ground(pos, referenceZ, 2, 24)
-  if not groundZ then return nil end
-  pos.z = groundZ
-  return { pos = pos, outward = outward, access = access }
+  if access then
+    local site = besideRoad(pin, access)
+    if site then return site end
+  end
+  for _, direction in ipairs({ point(1, 0), point(0, 1), point(-1, 0), point(0, -1) }) do
+    local candidate = shift(pin, direction, 4)
+    local offLane = not access or math.abs(dot(delta(candidate, access), point(-access.dy, access.dx))) >= access.radius + 0.7
+    if offLane then
+      local pos = clearSignGround(candidate, pin.z)
+      if pos then return { pos = pos, outward = direction, access = access } end
+    end
+  end
 end
 
 local function offset(p, axis, metres)
@@ -390,7 +441,7 @@ function M.showSign(site, existing)
   if not sign then return nil end
   local ok, why = pcall(function()
     sign.shapeName, sign.canSave = shape, false
-    if stock then sign:setScale(vec3(1.4, 1, 0.6)) end
+    if stock then sign:setScale(vec3(1.4, 1, 0.78)) end
     sign:setField('collisionType', 0, 'None')
     sign:setPosition(vec3(p.x, p.y, p.z))
     assert(sign:registerObject('') ~= false)

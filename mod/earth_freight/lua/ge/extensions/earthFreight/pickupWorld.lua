@@ -29,7 +29,7 @@ function M.new(environment)
 
   -- The nearest road to x, y, z: the closest point on it, its half width and how far it is. Nil
   -- when the game has no road map here.
-  function w:road(x, y, z, roadsideRange)
+  function w:road(x, y, z, roadsideRange, drivable)
     local ok, result = pcall(function()
       local m = env.map()
       if type(m) ~= 'table' or type(m.findClosestRoad) ~= 'function' or type(m.getMap) ~= 'function' then return nil end
@@ -39,6 +39,9 @@ function M.new(environment)
       local nodes = a and b and m.getMap().nodes
       local na, nb = nodes and nodes[a], nodes and nodes[b]
       if not (na and nb and na.pos and nb.pos) then return nil end
+      local edge = na.links and na.links[b] or nb.links and nb.links[a]
+      local quality = edge and tonumber(edge.drivability)
+      if drivable and quality and quality <= 0.2 then return nil end
       local ax, ay, bx, by = na.pos.x, na.pos.y, nb.pos.x, nb.pos.y
       local rx, ry = bx - ax, by - ay
       local len2 = rx * rx + ry * ry
