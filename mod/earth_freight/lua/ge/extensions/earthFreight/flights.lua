@@ -11,6 +11,7 @@ local heli = require('earthFreight/heli')
 local beacons = require('earthFreight/beacons')
 local places = require('earthFreight/places')
 local jobs = require('earthFreight/jobs')
+local trialRuns = require('earthFreight/trialRuns')
 local M = {}
 
 local dollars = pricing.dollars
@@ -21,6 +22,8 @@ M.SIGHTSEEING = { model = 'moonhawk', key = 'earth_freight_sightseeing',
   config = 'vehicles/moonhawk/earth_freight_sightseeing.pc', name = 'Moonhawk Sightseeing' }
 
 function M.attach(c)
+  -- The race car is a hire too (trialRuns.lua).
+  trialRuns.attach(c)
   -- The Bell 407 config to hire, looked up once in the game's list; nil without the mod.
   function c:heliConfig()
     if self.heliFound == nil and self.garage and self.garage.configs then
@@ -36,7 +39,7 @@ function M.attach(c)
       return 'Heli flights are unavailable right now.'
     end
     if not self:heliConfig() then return 'Install the ' .. heli.MOD_NAME .. ' mod to hire a helicopter.' end
-    if self.hire then return self.hire.sightseeing and 'Return to your job first.' or 'You already have a helicopter.' end
+    if self.hire then return self.hire.trial and self:awayText() or self.hire.sightseeing and 'Return to your job first.' or 'You already have a helicopter.' end
     local problem = self:leaveCarProblem('hire a helicopter')
     if problem then return problem end
     if not self:canAfford(heli.HIRE_FEE) then
@@ -64,7 +67,7 @@ function M.attach(c)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived or not self.garage then
       return 'Sightseeing is unavailable right now.'
     end
-    if self.hire then return self.hire.sightseeing and 'You are already sightseeing.' or 'Press Back to my car on the Heli tab first.' end
+    if self.hire then return self.hire.trial and self:awayText() or self.hire.sightseeing and 'You are already sightseeing.' or 'Press Back to my car on the Heli tab first.' end
     return self:leaveCarProblem('go sightseeing')
   end
 
@@ -107,6 +110,7 @@ function M.attach(c)
 
   -- What the player is told when a career button is pressed while away from their car.
   function c:awayText()
+    if self.hire and self.hire.trial then return 'You are in the race car. Press Back to my car on the Time Trials tab first.' end
     if self.hire and self.hire.sightseeing then return 'You are sightseeing. Press Return to your job first.' end
     return 'You are flying a hired helicopter. Press Back to my car on the Heli tab first.'
   end
@@ -237,7 +241,8 @@ function M.attach(c)
 
   -- Feedback for the Heli tab, or for the sightseeing panel while sightseeing.
   function c:awayFeedback(text)
-    if self.hire and self.hire.sightseeing then self.sightseeingFeedback = text else self.heliFeedback = text end
+    if self.hire and self.hire.trial then self.trialFeedback = text
+    elseif self.hire and self.hire.sightseeing then self.sightseeingFeedback = text else self.heliFeedback = text end
   end
 
   -- The car takes the helicopter's place, with the parts, fuel and damage it had; like a reverted
@@ -279,6 +284,12 @@ function M.attach(c)
         h.stage, h.heliId, h.respawned = 'flying', vehicle.id, nil
         -- The admin robber's car (adminRobber.lua) says its own.
         if h.admin then return end
+        -- The race car (trialRuns.lua) goes on to the track's start.
+        if h.trial then
+          self:showFlash('delivered', 'TIME TRIALS', 'Your game is saved. Taking the race car to the start. Teleports are free'
+            .. ' while you race. Press Back to my car on the Time Trials tab when you are done.')
+          return
+        end
         if h.sightseeing then
           self:showFlash('delivered', 'SIGHTSEEING', 'Your game is saved. Go anywhere you like: use the BeamNG.Earth map to'
             .. ' teleport, and Street View to look around. Nothing here costs money. Press Return to your job when you are done.')
@@ -289,7 +300,8 @@ function M.attach(c)
       elseif self.clock - h.at >= heli.SPAWN_SECONDS and h.sightseeing then
         self.hire, self.ourRespawn = nil, nil
         self:applyWeight(true)
-        self.sightseeingFeedback = 'The sightseeing car did not turn up. Your game is saved; try again.'
+        if h.trial then self.trialFeedback = 'The race car did not turn up. Your game is saved; try again.'
+        else self.sightseeingFeedback = 'The sightseeing car did not turn up. Your game is saved; try again.' end
         self.diag:event('sightseeing_missing', '', 'W')
       elseif self.clock - h.at >= heli.SPAWN_SECONDS then
         self.hire, self.ourRespawn = nil, nil
@@ -306,6 +318,10 @@ function M.attach(c)
         self.hire = nil
         self:showFlash('delivered', 'BACK IN YOUR CAR', 'Your car is just as you left it, with your job, money and fuel.')
         self.diag:event('admin_robber_returned', '')
+      elseif back and h.trial then
+        self.hire = nil
+        self:showFlash('delivered', 'BACK IN YOUR CAR', 'Your car is just as you left it, with your job, money and fuel.')
+        self.diag:event('trial_returned', '')
       elseif back and h.sightseeing then
         self.hire = nil
         self:showFlash('delivered', 'BACK TO WORK', 'Your car is just as you left it, with your job, money and fuel.')
@@ -347,6 +363,8 @@ function M.attach(c)
   function c:sightseeingView(current)
     if self.state ~= 'READY' or not self.arrived or not self.profile or not self.garage then return nil end
     local h = self.hire
+    -- In the race car the Time Trials tab has its own way back.
+    if h and h.trial then return nil end
     if not h or not h.sightseeing then
       local problem = self:sightseeingProblem()
       -- A helicopter has its own way back.

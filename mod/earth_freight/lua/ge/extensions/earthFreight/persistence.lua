@@ -149,6 +149,13 @@ local function load(l)
   if l.trailerUnits ~= nil and (not integer(l.trailerUnits, 1) or not integer(l.units, 1) or l.trailerUnits > l.units) then return nil end
   if l.contract ~= nil and (type(l.contract) ~= 'string' or not optionalString(l.contract) or l.drop == nil
       or (l.started ~= nil and type(l.started) ~= 'boolean') or (l.fee ~= nil and not integer(l.fee, 0))) then return nil end
+  -- The special delivery (special.lua), a contract too: what its load cost, where it was taken (Give up goes back
+  -- there) and whether its free full tank has gone in.
+  if l.cost ~= nil and (l.contract == nil or not integer(l.cost, 0)) then return nil end
+  if l.back ~= nil and (l.contract == nil or not drop(l.back)) then return nil end
+  if l.fuelled ~= nil and l.fuelled ~= true then return nil end
+  -- Its EMP charges left (desertRun.lua).
+  if l.emps ~= nil and (l.cost == nil or not integer(l.emps, 0)) then return nil end
   -- A Ship Day container from before Mayday Rescue replaced it: which ship and which container on it.
   local container
   if l.ship ~= nil then
@@ -180,6 +187,7 @@ local function load(l)
   return { good = l.good, units = l.units, slots = l.slots, kg = l.kg or 0, pay = l.pay, paid = l.paid,
     from = l.from, to = l.to, origin = origin, destination = destination, drivenKm = l.drivenKm or 0, drop = drop(l.drop),
     contract = l.contract, started = l.contract and l.started == true or nil, fee = l.contract and l.fee or nil,
+    cost = l.cost, back = l.back and drop(l.back) or nil, fuelled = l.fuelled, emps = l.emps,
     pickup = pickup, jobId = l.jobId, beacon = l.beacon, trailerUnits = l.trailerUnits, business = shop, ship = container,
     -- JATO rockets were fitted on this job online (rockets.lua): it pays nothing.
     toll = toll, fuelRun = l.fuelRun, freight = l.freight == true or nil, rockets = l.rockets == true or nil,
@@ -314,6 +322,70 @@ function M.validate(s)
     end
     thiefClock = { played = k.played, hour = k.hour, due = k.due, last = k.last }
   end
+  -- A Raider's EMP ended the desert's dangerous contract (desertRun.lua): what the lost load cost and where to go back
+  -- to, kept until the player closes the message.
+  local caught = nil
+  if s.raiderCaught ~= nil then
+    local g = s.raiderCaught
+    if type(g) ~= 'table' or not integer(g.cost, 0) or (g.back ~= nil and not location.valid(g.back)) then
+      return nil, 'invalid_load'
+    end
+    caught = { cost = g.cost, back = g.back and { latitude = g.back.latitude, longitude = g.back.longitude } or nil }
+  end
+  -- The desert's dangerous contract delivered (desertRun.lua): what the sheikh paid, what the load cost, a note on any
+  -- relocation paid back, and where to go back to, kept until the player closes the message.
+  local done = nil
+  if s.desertDone ~= nil then
+    local g = s.desertDone
+    if type(g) ~= 'table' or not integer(g.pay, 0) or not integer(g.cost, 0) or (g.back ~= nil and not location.valid(g.back))
+        or (g.note ~= nil and (type(g.note) ~= 'string' or #g.note > 400)) then
+      return nil, 'invalid_load'
+    end
+    done = { pay = g.pay, cost = g.cost, note = g.note,
+      back = g.back and { latitude = g.back.latitude, longitude = g.back.longitude } or nil }
+  end
+  -- The desert's dangerous contract delivered (special.lua's RUNS_PER_DAY): when, in real seconds, the latest few.
+  local runs = nil
+  if s.specialRuns ~= nil then
+    if type(s.specialRuns) ~= 'table' or #s.specialRuns > 10 then return nil, 'invalid_identity' end
+    runs = {}
+    for i, t in ipairs(s.specialRuns) do
+      if not integer(t, 0) then return nil, 'invalid_identity' end
+      runs[i] = t
+    end
+  end
+  -- The Time Trials tab's race car (trialRuns.lua): bought once, with the tuning and paint the player gave it.
+  local raceCar = nil
+  if s.raceCar ~= nil then
+    local r = s.raceCar
+    if type(r) ~= 'table' or type(r.model) ~= 'string' then return nil, 'invalid_identity' end
+    raceCar = plainConfig({ model = r.model, vars = r.vars, paints = r.paints })
+    if not raceCar or (r.worth ~= nil and not integer(r.worth, 0)) then return nil, 'invalid_identity' end
+    raceCar.worth = r.worth
+  end
+  -- The weekly Time Trials times (trialRuns.lua): this week's best and medals for each track, and each track's record.
+  local trialTimes = nil
+  if s.trials ~= nil then
+    local t = s.trials
+    if type(t) ~= 'table' or (t.week ~= nil and not integer(t.week, 0)) then return nil, 'invalid_identity' end
+    local function times(list, medal)
+      if list == nil then return {} end
+      if type(list) ~= 'table' then return nil end
+      local out, n = {}, 0
+      for id, v in pairs(list) do
+        n = n + 1
+        if n > 64 or type(id) ~= 'string' or not id:match('^[a-z0-9_]+$') or #id > 24 then return nil end
+        if medal then
+          if not integer(v, 1) or v > 3 then return nil end
+        elseif not location.finite(v) or v <= 0 or v > 86400 then return nil end
+        out[id] = v
+      end
+      return out
+    end
+    local best, medals, records = times(t.best), times(t.medals, true), times(t.records)
+    if not best or not medals or not records then return nil, 'invalid_identity' end
+    trialTimes = { week = t.week, best = best, medals = medals, records = records }
+  end
   local cargo = nil
   if s.load ~= nil then
     cargo = load(s.load)
@@ -385,6 +457,7 @@ function M.validate(s)
     atStart = s.atStart, load = cargo, offer = offer, playerName = s.playerName, needs = recent, beacon = found,
     trailer = trailer, spareTrailers = spareTrailers, property = home, storedCars = stored, commissionId = s.commissionId, rewardId = s.rewardId,
     corp = member, extraCarSlot = s.extraCarSlot, noRobbers = s.noRobbers, robbersOff = s.robbersOff, thiefClock = thiefClock,
+    raiderCaught = caught, desertDone = done, specialRuns = runs, raceCar = raceCar, trials = trialTimes,
   }
 end
 
@@ -455,7 +528,8 @@ function M.new(io, directory)
       playerName = candidate.playerName, needs = candidate.needs, beacon = candidate.beacon,
       trailer = candidate.trailer, spareTrailers = candidate.spareTrailers, property = candidate.property, storedCars = candidate.storedCars, commissionId = candidate.commissionId, rewardId = candidate.rewardId,
       corp = candidate.corp, extraCarSlot = candidate.extraCarSlot, noRobbers = candidate.noRobbers, robbersOff = candidate.robbersOff,
-      thiefClock = candidate.thiefClock,
+      thiefClock = candidate.thiefClock, raiderCaught = candidate.raiderCaught, desertDone = candidate.desertDone, specialRuns = candidate.specialRuns,
+      raceCar = candidate.raceCar, trials = candidate.trials,
     }
     local clean, why = M.validate(prepared)
     if not clean then return nil, why end

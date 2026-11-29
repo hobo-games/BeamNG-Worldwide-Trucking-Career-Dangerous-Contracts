@@ -222,7 +222,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
         add(stop, places.roadEstimate(origin, stop), places.businessRank(stop))
       end
     end
-    if #found < jobs.FREIGHT_TARGET then
+    if origin.type == 'business' and #found < jobs.FREIGHT_TARGET then
       for _, row in ipairs(places.nearby(origin, band, jobs.FREIGHT_TARGET - #found, origin.id, nil, eligible)) do
         add(row.place, row.metres, 5)
       end

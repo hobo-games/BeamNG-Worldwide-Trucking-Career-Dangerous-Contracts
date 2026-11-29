@@ -29,5 +29,18 @@
         "roughnessFactor": 0.65
       }
     ]
+  },
+  "earthFreight_delivery_flag_sleeve": {
+    "name": "earthFreight_delivery_flag_sleeve",
+    "mapTo": "earthFreight_delivery_flag_sleeve",
+    "class": "Material",
+    "version": 1.5,
+    "activeLayers": 1,
+    "Stages": [
+      {
+        "baseColorMap": "/art/shapes/earthFreight/delivery_flag_sleeve.color.png",
+        "roughnessFactor": 0.85
+      }
+    ]
   }
 }

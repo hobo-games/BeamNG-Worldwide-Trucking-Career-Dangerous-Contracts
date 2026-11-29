@@ -367,6 +367,18 @@ function M.new(deps)
       if not r then return false end
       self.reward = r
       return true
+    elseif event == 'wwtcTrials' then
+      -- This week's Time Trials: its tracks, boards and prizes (checked by trialRuns.clean in core.lua).
+      local d = decode(data)
+      if not d then return false end
+      self.trialsRaw = d
+      return true
+    elseif event == 'wwtcTrialResult' then
+      -- The server's answer to trialDone: { track, ok, why, place }.
+      local d = decode(data)
+      if not d then return false end
+      self.trialResult = d
+      return true
     elseif event == 'wwtcSaveNow' then
       -- The server restarts for an update soon: the game saves now (core.lua).
       local d = decode(data)
@@ -546,6 +558,10 @@ function M.new(deps)
   function s:maydayWin(round) return shipEvent('wwtcMaydayWin', { round = round }) end
   -- On a run: how far the car is from the scene (to 100 m, never where it is), for everyone's standings.
   function s:maydayPos(round, metres) return shipEvent('wwtcMaydayPos', { round = round, metres = metres }) end
+  -- Time Trials: a run's GO ({ week, track }), and its time when it finished ({ week, track, time, splits, resets, car,
+  -- parts }), for the week's board.
+  function s:trialGo(t) return shipEvent('wwtcTrialGo', t) end
+  function s:trialDone(t) return shipEvent('wwtcTrialDone', t) end
   -- The server page: where the player is (a town, never exact coordinates) and what they're doing, and each delivery.
   function s:where(t) return shipEvent('wwtcWhere', t) end
   -- Whether the trucking HUD is on screen: the server reminds a player without it how to add it, in chat, to them only.
@@ -584,6 +600,10 @@ function M.new(deps)
   function s:robbed(who, what, taken, paid)
     return shipEvent('wwtcRobbed', { who = who, what = what, amount = type(taken) == 'number' and math.floor(taken) or nil,
       paid = type(paid) == 'number' and math.floor(paid) or nil })
+  end
+  -- The Shed in the Desert, for the live feed: what 'set off', 'gave up' or 'caught', and what the load cost.
+  function s:desert(what, cost)
+    return shipEvent('wwtcDesert', { what = what, amount = type(cost) == 'number' and math.floor(cost) or nil })
   end
   -- A base of operations: asks the server whether this town is free (one base a town, 10 km apart).
   function s:claimBase(t) return shipEvent('wwtcBaseClaim', t) end
@@ -639,7 +659,7 @@ function M.game()
     for _, event in ipairs({ 'wwtcServer', 'wwtcCareer', 'wwtcSaved', 'wwtcMayday', 'wwtcMaydayWon', 'wwtcReward', 'wwtcSaveNow',
         'wwtcPlayers', 'wwtcLocate', 'wwtcFound', 'wwtcBases', 'wwtcBaseClaimed', 'wwtcCommission', 'wwtcRejoined',
         'wwtcCorpDone', 'wwtcAway', 'wwtcOutpostDone', 'wwtcBoard', 'wwtcAdmin', 'wwtcAdminSpot', 'wwtcAdminState', 'wwtcRobAsk',
-        'wwtcRob' }) do
+        'wwtcRob', 'wwtcTrials', 'wwtcTrialResult' }) do
       AddEventHandler(event, function(data) handler(event, data) end, 'earthFreight')
     end
     listening = true

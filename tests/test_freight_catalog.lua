@@ -73,7 +73,7 @@ T.eq(rows[1].type, 'business', 'shared location model identifies businesses')
 T.eq(rows[1].source, 'overture', 'shared location model retains the source')
 T.eq(rows[1].category, 'warehouse', 'shared location model retains the category')
 T.eq(#rows[1].dots, 4, 'businesses share the four economic columns')
-for _, dot in ipairs(rows[1].dots) do T.check(dot.level, 'business demand has a level') end
+for _, dot in ipairs(rows[1].dots) do T.eq(dot.level, nil, 'a business outside town shows unavailable demand') end
 local town
 for _, item in ipairs(rows) do if item.type == 'town' then town = item; break end end
 T.check(town and #town.dots == 4 and town.dots[1].level, 'towns retain their four economic values')

@@ -7,6 +7,7 @@ local location = require('earthFreight/location')
 local places = require('earthFreight/places')
 local goods = require('earthFreight/goods')
 local contracts = require('earthFreight/contracts')
+local special = require('earthFreight/special')
 local M = {}
 
 -- One-line settings. Tune these after testing in game.
@@ -143,6 +144,7 @@ local function clampNeed(n) return math.max(M.MIN_NEED, math.min(M.MAX_NEED, n))
 
 -- The town's need for a good before any deliveries.
 function M.baseNeed(place, good)
+  if not place then return 1 end
   local _, known = M.character(place)
   return clampNeed(M.NEED_LOW + (M.NEED_HIGH - M.NEED_LOW) * hash01(place.id .. ':' .. good.id .. ':need')
     + (known == good.id and M.CHARACTER_BONUS or 0))
@@ -152,7 +154,7 @@ local function needKey(place, good) return place.id .. ':' .. good.id end
 
 -- How much of a town's need for a good recent deliveries still take away, now.
 function M.saturation(needs, place, good, now)
-  local entry = needs and needs[needKey(place, good)]
+  local entry = place and needs and needs[needKey(place, good)]
   if not entry then return 0 end
   local age = math.max(0, (now or 0) - entry.at)
   return entry.drop * 0.5 ^ (age / M.NEED_HALF_LIFE)
@@ -174,6 +176,7 @@ end
 
 -- Whether a town is short of a good now, and the seconds the shortage has left.
 function M.shortage(place, good, now)
+  if not place then return false end
   local window = math.floor((now or 0) / M.SHORTAGE_SECONDS)
   if hash01(place.id .. ':' .. good.id .. ':short:' .. window) >= M.SHORTAGE_CHANCE then return false end
   return true, (window + 1) * M.SHORTAGE_SECONDS - now
@@ -214,6 +217,12 @@ end
 -- the quote's baseBonus is how much it added to road.
 function M.quote(job, units, needs, now, shareAt)
   local good, from, to = goods.get(job.good), job.origin or places.get(job.from), job.destination or places.get(job.to)
+  -- The special delivery pays special.PAY_TIMES what its load cost (special.lua).
+  if job.contract and contracts.get(job.contract).special then
+    local cost = special.cost(good, units)
+    return { pay = special.pay(cost), cost = cost, base = special.pay(cost), factor = special.PAY_TIMES, need = 1, road = 1,
+      shortage = false, level = 'sweet' }
+  end
   if job.contract then
     local base, times = M.basePay(good, units, M.BASE_KM), contracts.get(job.contract).pay
     return { pay = units > 0 and math.max(10, round10(base * times)) or 0, base = round10(base),
@@ -229,9 +238,10 @@ function M.quote(job, units, needs, now, shareAt)
       factor = factor, need = 1, road = road, baseBonus = extra > 0 and extra or nil, shortage = false, jackpot = job.jackpot,
       level = job.jackpot and 'sweet' or 'normal' }
   end
-  local need = M.need(to, good, needs, now)
+  local town = places.economicTown(to)
+  local need = M.need(town, good, needs, now)
   if job.decent then need = math.max(1, need) end
-  local short = M.shortage(to, good, now)
+  local short = M.shortage(town, good, now)
   local factor = math.min(M.MAX_BONUS, need * (short and M.SHORTAGE_PAY or 1) * (job.jackpot or 1))
   local extra = M.baseExtra(shareAt, from, to)
   local road = M.roadBonus(from, to) + extra
@@ -336,10 +346,6 @@ function M.board(from, seed, needs, now, distance, candidates)
         end
       end
       if best and factor < 1 then best.decent = true end
-    end
-    if from.type ~= 'business' then
-      out[#out + 1] = M.dropJob(from, seed)
-      if M.CONTRACTS then out[#out + 1] = M.contractJob(from, seed) end
     end
     return out
   end

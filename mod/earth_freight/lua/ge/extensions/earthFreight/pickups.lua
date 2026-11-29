@@ -140,8 +140,9 @@ function M.attach(c)
 
   -- Why the player is not at a town's pickup point, to take a job ('take') or deliver one, or nil
   -- when they are.
-  function c:pickupProblem(place, deliver)
-    local inside, away = self:atPickup(place)
+  function c:pickupProblem(place, deliver, spot)
+    local away = location.distance(self.lastSample, spot or self:pickupSpot(place))
+    local inside = away and away <= M.RADIUS
     if inside then return nil end
     local what = deliver and 'drop-off point' or 'pickup point'
     return 'Drive to the ' .. what .. ' in ' .. place.name .. (away and (', ' .. math.floor(away + 0.5) .. ' m away,') or '')
@@ -159,15 +160,31 @@ function M.attach(c)
     self.pickupSpots = self.pickupSpots or {}
     self.pickupSeen = self.pickupSeen or {}
     -- Existing unsnapshotted deliveries retain the original upstream snapping.
-    local legacy = self.load and not self.load.destination and not self.load.business
+    local legacy = self.load and not self.load.fuelRun and not self.load.destination and not self.load.business
     self.townAccessReady = not self.mp and self.townSite ~= nil and not legacy
-    if self.townAccessReady then return self:watchTownAccess(sample) end
-    for _, place in ipairs(places.within(sample, M.SNAP_NEAR_METRES)) do
-      if not self.pickupSpots[place.id] and (location.distance(sample, place) or math.huge) <= M.SNAP_NEAR_METRES then
-        local seen = self.pickupSeen[place.id]
-        if not seen then
-          self.pickupSeen[place.id] = self.clock
-        elseif self.clock - seen >= M.SETTLE_SECONDS then
+    if self.townAccessReady then self:watchTownAccess(sample) end
+    self:watchOriginalPickups(sample)
+  end
+
+  function c:watchOriginalPickups(sample)
+    local spots, seen, towns = self.pickupSpots, self.pickupSeen
+    if self.townAccessReady then
+      -- Ordinary freight can use more distant roadside access. Fuel keeps the original snap.
+      self.fuelPickupSpots = self.fuelPickupSpots or {}
+      self.fuelPickupSeen = self.fuelPickupSeen or {}
+      spots, seen, towns = self.fuelPickupSpots, self.fuelPickupSeen, {}
+      local load = self.load
+      local town = places.get(load and load.fuelRun and load.to or self.fuelHubId)
+      if town and not (load and load.business) then towns[1] = town end
+    else
+      towns = places.within(sample, M.SNAP_NEAR_METRES)
+    end
+    for _, place in ipairs(towns) do
+      if not spots[place.id] and (location.distance(sample, place) or math.huge) <= M.SNAP_NEAR_METRES then
+        local sawAt = seen[place.id]
+        if not sawAt then
+          seen[place.id] = self.clock
+        elseif self.clock - sawAt >= M.SETTLE_SECONDS then
           local me = self.pickupWorld:where()
           if not me then return end
           local spot = M.snap(self.pickupWorld, me, sample, place)
@@ -175,10 +192,13 @@ function M.attach(c)
             spot = { latitude = place.latitude, longitude = place.longitude }
           end
           if spot then
-            self.pickupSpots[place.id] = { latitude = spot.latitude, longitude = spot.longitude }
-            self.pickupSeen[place.id] = nil
+            spots[place.id] = { latitude = spot.latitude, longitude = spot.longitude }
+            seen[place.id] = nil
             self.diag:event('pickup', string.format('%s %.0f m from the town point', place.id,
               location.distance(place, spot) or 0))
+            if self.load and self.load.fuelRun and self.load.to == place.id then self:gpsToJob() end
+            if self.gpsDepot == place.id then self:gpsToDepot() end
+            if self.townAccessReady then return end
             -- A GPS set to the town follows its point onto the road.
             if self.gpsTown == place.id then
               if self.load and self.load.to == place.id and not self.load.business and not self.load.destination then self:gpsToJob()
@@ -222,6 +242,7 @@ function M.attach(c)
       if not driving and self.onFoot then return self.freight:pickupPoint(stop) end
       return self.freight:accessPoint(stop)
     end
+    if load.fuelRun then return load.business or self:fuelTownSpot(places.get(load.to)) end
     return stop and (stop.access or stop) or load.business or self:pickupSpot(places.get(load.to))
   end
 

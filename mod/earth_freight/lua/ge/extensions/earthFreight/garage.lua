@@ -381,6 +381,13 @@ function M.new(environment)
     return stock
   end
 
+  -- A config file (.pc) as the game reads it: a table, or nil when it can't be read.
+  function g:readConfig(path)
+    if type(path) ~= 'string' or type(env.read) ~= 'function' then return nil end
+    local ok, pc = pcall(env.read, path)
+    return ok and type(pc) == 'table' and copy(pc) or nil
+  end
+
   -- The game's options for respawning a vehicle where it stands. The game puts the player in a vehicle it respawns
   -- unless told not to, a moment later, once it has spawned. A vehicle that is not the one the player is in (their
   -- trailer, respawned to fill its Load Volume or to put its parts back) must not take them out of their car: they

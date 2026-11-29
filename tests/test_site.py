@@ -23,9 +23,15 @@ class SiteTest(unittest.TestCase):
             self.assertIn('town', p, 'players are shown by town')
         for key in ('name', 'story', 'latitude', 'longitude', 'radiusKm', 'reward', 'state', 'movesAt'):
             self.assertIn(key, s['mayday'])
+        for key in ('week', 'endsAt', 'prizes', 'tracks', 'lastWeek'):
+            self.assertIn(key, s['trials'])
+        for t in s['trials']['tracks']:
+            for key in ('name', 'type', 'km', 'board'):
+                self.assertIn(key, t)
 
     def test_page_reads_every_field_it_needs(self):
-        for field in ('players', 'feed', 'leaderboard', 'mayday', 'movesAt', 'nextAt', 'winner', 'deliveries', 'earned', 'truckers'):
+        for field in ('players', 'feed', 'leaderboard', 'mayday', 'movesAt', 'nextAt', 'winner', 'deliveries', 'earned', 'truckers',
+                      'trials', 'endsAt', 'lastWeek', 'logicbox'):
             self.assertIn(field, self.html)
         self.assertIn('trucking-server-stats/main/status.json', self.html, 'live stats come from the stats repo')
         self.assertIn("'status.json'", self.html, 'with the sample as the fallback')

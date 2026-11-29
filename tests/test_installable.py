@@ -130,7 +130,8 @@ class InstalledHooksTest(unittest.TestCase):
         self.assertFalse(self.core.takeJob("food') os.exit() --"), 'odd ids refused')
         self.assertFalse(self.core.takeJob(job['id'], 50), 'one job at a time, whatever the share')
         self.assertTrue(self.core.save())
-        saved = json.loads(self.path(SETTINGS + 'save-a.json').read_text())
+        saved = max((json.loads(p.read_text()) for p in self.user.rglob('save-*.json')),
+                    key=lambda snapshot: snapshot['generation'])
         self.assertEqual(saved['load']['good'], job['goodId'])
         self.assertEqual(saved['load']['to'], job['toId'])
         self.assertEqual(saved['load']['pay'], job['pay'])
@@ -208,37 +209,28 @@ class InstalledHooksTest(unittest.TestCase):
           const state = JSON.parse(readFileSync(0, 'utf8'))
           const a = app(undefined, [{ querySelector: s => s === '.ef-board' ? { parentNode: null } : null }])
           a.state(state)
-          if (state.onFoot !== a.scope.freightDoorPrompt(state)) throw Error('wrong prompt')
           const row = state.town.jobs.find(job => job.allowed)
           const click = (area, pattern, env) => {
             const button = area.match(pattern)?.[0]
             if (!button) throw Error('missing click binding')
             const run = binding => vm.runInNewContext(button.match(binding)[1], { ...a.scope, ...env })
             if (button.includes('ng-if=') && !run(/ng-if="([^"]+)"/)) throw Error('hidden')
-            if (run(/ng-disabled="([^"]+)"/)) throw Error('disabled')
+            if (button.includes('ng-disabled=') && run(/ng-disabled="([^"]+)"/)) throw Error('disabled')
             run(/ng-click="([^"]+)"/)
           }
-          if (state.onFoot) {
-            const prompt = a.document.body.children.find(c => c.className === 'ef-door-prompt')
-            const open = prompt?.children.find(c => c.textContent === 'Open jobs board')
-            if (!open || open.disabled) throw Error('no visible door action')
-            open.onclick()
-            if (!a.scope.board.open || a.scope.boardName(state) !== state.town.name) throw Error('wrong board')
-            const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
-            click(board, /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: row })
-          } else {
-            click(html, /<button class="ef-inline-take"[^>]*>/, { data: state, j: row })
-            if (a.scope.board.open) throw Error('inline take opened the board')
-          }
+          const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
+          if (!a.scope.boardButton(state)) throw Error('no native interaction at this pickup')
+          click(board, /<button[^>]*ng-click="openBoard\(\)"[^>]*>/, { data: state })
+          if (!a.scope.board.open || a.scope.boardName(state) !== state.town.name) throw Error('wrong board')
+          click(board, /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: row })
           process.stdout.write(JSON.stringify(a.commands.filter(s => /\.(takeJob|freightBoardOpened)\(/.test(s))))
         """
         run = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
                              input=json.dumps(payload), capture_output=True, text=True, check=True)
         *opened, take = json.loads(run.stdout)
-        self.assertEqual(len(opened), int(on_foot))
-        if opened:
-            self.assertIn(origin, opened[0])
-            self.lua.execute(opened[0])
+        self.assertEqual(len(opened), 1)
+        self.assertIn(origin, opened[0])
+        self.lua.execute(opened[0])
         # The HUD gets a new terminal before the old click reaches Lua. Both stops are in range.
         self.lua.execute('if walkToAccept then live.x = 2.8 else fakeEarth.pose = neighbour end')
         for _ in range(15):

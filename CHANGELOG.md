@@ -12,9 +12,105 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
-- **Freight jobs stay tied to the business you clicked.** Open its jobs board from the Town tab, the cab prompt or the door. Look above business doors and beside town and business pickup points for yellow delivery flags. Existing saves still work.
+- **Use the jobs board at freight pickups.** Stop at a pickup point or walk up to a freight door, then press Open jobs board. Business deliveries inside town limits use that town?s demand and shortage bonuses. Yellow delivery flags have larger, borderless lettering.
 
-- **Look for yellow DELIVERIES HERE flags.** Browse the jobs board from your truck or walk up to a freight door for a prompt. Collect or deliver from either location when your truck is within 50 m of the business. You can browse other businesses while delivering. Finish or abandon that job before taking another.
+## Build 305 · 29 Nov 2026
+
+- **Losing your trailer through the ground no longer cancels your job.** On BeamNG.Earth your truck and trailer can drop through the ground while it loads, and the trailer falls out of the world. Before, that cancelled your job and charged the $1,000 abandon fee, even near the end of a long run. Now your job and the distance you've driven are kept, nothing is charged, and once you stop on the road the trailer comes back behind you with its load. Back up to it and it hitches itself. Any repair it needed before still shows on the Garage tab. If it can't come out behind you, bringing it out on the Garage tab is free.
+- **New Recover rig button on the Route tab.** If your truck falls through the ground or gets stuck, press it and your truck goes back to the last road it was on, for free, keeping your job, fuel and damage. Your trailer comes off and comes back behind you with its load once you're stopped. You can use it every 30 seconds. Your saves still work.
+
+## Build 304 · 28 Nov 2026
+
+- **New Time Trials tab: three tracks to race each week.** Every Monday at midnight Sydney time, three of six real-world tracks open, at least one of them a circuit: the Harry Bosch Loop in the Hollywood Hills, the Bridal Veil Descent in Colorado, Le Bushey, the Pikes Peak Highway Ascent, the Route du Col de Turini and Get to the Volcano! on Mt Vesuvius. Press **Race this track** and the game saves, parks your truck and takes you to the start. Stop in the green box, press **Start**, and drive through every checkpoint. A circuit is one lap from a standing start, and each reset adds 5 seconds. **Back to my car** puts you back in your truck where you left it.
+- **Everyone races the same car.** Buy it once on the Time Trials tab. For now it's the sightseeing Moonhawk at $56,000, until a proper race car arrives. Tuning, paint and repairs are free, but you can't change its parts.
+- **Online, the best times win big.** Each track has a board for the week, and you hold one spot on it. When the week ends, 1st on each track wins $500,000, 2nd $250,000 and 3rd $100,000. 3rd is only paid when at least three truckers raced it. A run with a reset doesn't count. New top three times show on the live server page.
+- **In single player, each track has Gold, Silver and Bronze times**, paying $50,000, $25,000 and $10,000 once a week on each track.
+- The timing, checkpoints and tracks come from Time Trials for BeamNG.Earth by logicbox (WillTheConker), included with permission. You don't need to install it. Saves still work.
+
+## Build 303 · 28 Nov 2026
+
+- **Precursor crates for the Shed in the Desert are now 4 times heavier, at 85 kg each, and all precursors cost $6 a kg.** A crate is now $510, down from $1,275, and liquid precursors are $5.10 a litre, down from $45, so the same weight of either costs and pays the same. A full $150,000 run is now 25 tonnes: an XL cargo box takes 29 crates, so you need a truck with 10 XL boxes, or a big tanker, to fill it (a trailer still stays behind). A ute with 2 XL boxes takes 58 crates for $29,580, which pays $177,480. The heavy load really does slow you down and brake later. A small box or the boot can't take a crate any more. A run you're already on keeps what you paid for it. Saves still work.
+- **BeamNG.Earth's rocks are switched off during a Shed in the Desert run**, because the Raiders crashed into them and fell behind. They come back on when the run ends, unless you had them off already. Your BeamNG.Earth setting isn't changed.
+
+## Build 302 · 27 Nov 2026
+
+- **The Shed in the Desert now has a cap: you can take up to $150,000 of precursors, so a run pays at most $900,000.** A car or tank that holds more only takes as much as $150,000 buys. The jobs board and the help page say so. Saves still work.
+
+## Build 301 · 27 Nov 2026
+
+- **Trailers no longer bounce on the hitch and run up a huge repair bill after you resume.** When your trailer comes out behind your truck (after loading a save, Bring out or a new trailer), it now waits until your truck has settled where it stays. The drop onto its legs, bumps while you back up to it and the jolt as it hitches are no longer added to the trailer's repair. If the trailer still gets bent and bounces on the hitch, it is fixed where it stands, for free, and hitches again. Damage it had before stays owed, and crashes once it is hitched are still charged. Saves still work.
+
+## Build 300 · 27 Nov 2026
+
+- **Your EMP now has 3 charges for the whole Shed in the Desert run**, down from 10. The jobs board says so. A run already under way keeps the charges it had.
+- **The Shed in the Desert's cards now say plainly when you've used up your 2 runs.** Once you've made 2 successful runs in 24 hours, each card shows "Time to next precursor drop" with a countdown, right on the card in the HUD's jobs list too, not only when you open it. If you can't afford even one unit of precursors, the card says how much you need. Holding the mouse over a greyed-out Take job button says why.
+- **Fixed: the shed at the end of the Shed in the Desert sometimes floated in the air.** It now sits on the sand, and it settles down onto the ground as you get close. Saves still work.
+
+## Build 299 · 27 Nov 2026
+
+- **The "Turn on the trucking HUD" pop-up now shows only once, with an OK button.** Before, if you played BeamNG.Earth without the trucking HUD on screen, a reminder kept popping up in the corner every couple of minutes, even when you were only driving around and not trucking. Now you get one pop-up: either "Add the HUD?" (press Add the HUD, or No thanks) or the steps to add it yourself with an OK button. After that it never comes back, not on another map, not after a restart. You can still add the HUD any time in Esc > System > HUD Apps.
+- **Turning the mod off in the Mod Manager or on the Add-ons page now really turns it off.** Before, the mod's code kept running until you restarted the game, so its pop-ups could still appear with the mod off. Now it stops straight away, and turning the mod back on starts it again. Joining and leaving servers works as before. Nothing to delete, and your saves still work.
+
+## Build 298 · 27 Nov 2026
+
+- **The EU tanker now says it needs a drawbar hitch, not a fifth wheel.** It's a drawbar trailer with its own steering front axle and a towing eye, so it hitches to a rigid truck's pintle hook or towing jaw. Before, its card under Buy new trailer told you to fit a fifth wheel, which it can't use. Its load now sits evenly on its axles instead of being pushed towards the drawbar.
+- **New trailer: the EU tanker, 2 axle**, a shorter drawbar tanker holding 16,800 L, for trucks that don't need the full 22,500 L of the 3 axle one.
+- Trucks with a drawbar, drawbeam or pintle hitch now show a green tick on drawbar trailer cards. Saves still work, and an EU tanker you already own keeps working as before.
+
+## Build 297 · 27 Nov 2026
+
+- **The Open jobs board button no longer disappears after a crash.** If your car was badly damaged, the insurance offer hid the button in the middle of the screen, even though the Town tab told you to press it and you could still take jobs. Now it shows at the pickup point whether or not you claim insurance. A garage bill or an unpaid relocation still hides it, and the Town tab now says why instead of telling you to press a button that isn't there. Saves still work.
+
+## Build 296 · 27 Nov 2026
+
+- **The live feed now follows the Shed in the Desert.** On a multiplayer server, everyone sees when a trucker sets off across the Rub' al Khali and how many dollars of precursors they took. They also see when the trucker reaches the shed and what the sheikh paid, gives up, or gets caught by a Raider's EMP. Saves still work.
+
+## Build 295 · 27 Nov 2026
+
+- **Raiders on the Shed in the Desert now fire their EMP only when you're doing 5 km/h or less**, down from 15 km/h. They only fire it at any speed in the last 5 km to the shed, down from the last 10 km. Saves still work.
+
+## Build 293 · 27 Nov 2026
+
+- **New for everyone: the Shed in the Desert.** Every jobs board now has two orange dangerous contracts carrying precursor chemicals for a sheikh, as crates or liquid. You buy the load with your own money, are moved to the Rub' al Khali with a full tank, and drive 20 km north across the dunes to the shed, which pays 6 times what you paid. Raiders hunt you all the way: you have 10 EMP charges to stop them, and if one catches you at 15 km/h or less its EMP ends the run and you lose the load. There are no repairs or insurance on the run, and you can make at most 2 successful runs a day. The help page (the **?** at the top of the HUD) has a new section on it. Saves still work.
+- **There's now a real shed at the end of the Shed in the Desert.** It's a rusty corrugated iron shed, open at the south end so you can drive in, with crates and red drums inside. It appears as you get within about 2.5 km of the finish.
+- **Delivering at the shed shows a message with a Close button**, saying what the sheikh paid. The Raiders drive off while it's open, and you're taken back to where you took the job, for free, once you press Close. Before, you were left stuck in the desert. The game saves as the message opens, so it shows again if you reload. Saves still work.
+
+## Build 292 · 27 Nov 2026
+
+- **Still hidden: the last 10 km of the precursor run are harder.** With under 10 km to the shed, a Raider within 15 m fires its EMP whatever your speed, and every Raider has one EMP to use. Above 15 km/h it doesn't end the run: your engine dies for 10 seconds, your brakes lock for a moment and your truck is shoved, and you have to deal with it. If they catch you at 15 km/h or less, the run is over as before.
+- **Still hidden: at most 2 successful precursor runs a day.** Once you have delivered 2 in the last 24 hours, the jobs board shows when the next one opens and Take job is off until then. The run's description on the jobs board says so.
+- **Still hidden: your EMP now has 10 charges for the precursor run, up from 4.** The jobs board says so in the run's description. A run already under way keeps the charges it had.
+- **Still hidden: both EMPs now hit with the EMP sound and a shove, without needing Bolides – The Cut.** When your EMP stops a Raider, its car is kicked sideways away from you and lifted a little. When a Raider's EMP gets you, you hear the EMP sound and your truck is kicked away from that Raider.
+- **Still hidden: after a Raider's EMP gets you, you now see the Raiders leave.** They no longer vanish the moment it fires. Every Raider still running speeds away from your truck and disappears once it is 500 m off, while the message stays open until you press Close. Raiders now fire their EMP when you are doing 15 km/h or less, up from 5 km/h.
+
+## Build 291 · 27 Nov 2026
+
+- **Still hidden: the precursor run's job description now warns you to expect hostile Raiders.** You see it on the jobs board and when the run starts.
+
+## Build 290 · 27 Nov 2026
+
+- **Still hidden while MadMerick tests it: the revolver is gone from the precursor run in the desert, and your EMP takes its place.** You get 4 EMP charges for the whole run and no more. Press the EMP button on the HUD, or the Fire EMP key, to hit the nearest Raider within 15 m: its engine is cut and it is out. Every press uses a charge, hit or miss, and the EMP then takes 20 seconds to charge again. The HUD shows how many charges you have left. Downed Raiders' boots no longer hold rounds, so there is no Open boot button, and the Draw revolver and Reload revolver keys are gone. The help page is unchanged while the mission stays hidden. Saves still work, and a run in progress gets its 4 charges.
+- **Still hidden: the Raiders have two new cars.** Besides the rusty and the fast Barstow, a Raider can now turn up in a black 4WD Roamer or a rusty white front-cab van, each a quarter of the time. None of them turn up in traffic. If your game lacks one of them, the Raiders use another.
+- **Still hidden: the Raiders now have EMPs of their own.** A Raider fires its EMP only if your truck is doing under 5 km/h for 2 seconds with a Raider within 15 m. That ends the run just like Give up: your engine dies and you lose the load and what you paid for it. A message tells you what happened, and you are only taken back to where you bought the load once you press Close. The game saves as the message opens, so if you quit before pressing Close it is still there when you come back.
+- **Still hidden: the precursor run in the desert is now called a dangerous contract, not a special delivery.** You see the new name on the jobs board, the HUD and its messages. It keeps its orange colour, so you can still tell it apart from the other dangerous contracts.
+- **Still hidden: no repairs or insurance on the precursor run.** Once you set off into the desert, Get quote, Repair and the insurance claim are off until you make the drop or give up. The Raiders panel says so.
+- **Still hidden: the precursor run is shorter.** The Shed in the Desert is now 20 km north of the start, down from 30 km.
+
+## Build 289 · 26 Nov 2026
+
+- **Still hidden while MadMerick tests it: the special delivery's money is now checked by MadMerick's server.** Online, the server only accepts a special delivery from its admins while the mission is hidden. It pays at most 6 times what the load cost, and it refuses a payout that comes too soon to have driven the 30 km. Without VR, the revolver now only ever hits Raiders, never another player's car or traffic in the way. Saves still work.
+
+## Build 288 · 26 Nov 2026
+
+- **Still hidden while MadMerick tests it: you can now shoot back at the Raiders on the special delivery.** Without VR, press **Draw revolver** on the HUD (or set a key for "Draw or holster the revolver" in the game's Controls). Aim with the mouse and click to fire. The revolver holds 6 rounds, and **Reload** refills it from your spare rounds. They run out, so open those boots. Four hits stop a Raider, and a shot through its driver stops it at once. In VR, MadMerick's own VR revolver mod (a separate download) does the shooting with the same rounds, and gets its usual unlimited rounds back when the run ends. Saves still work.
+
+## Build 287 · 26 Nov 2026
+
+- **Still hidden while MadMerick tests it: Raiders now come for you on the special delivery.** About half a minute after you reach the start in the Rub' al Khali, rival clans' Raiders in rusty and fast Barstows start turning up out of sight behind you. They circle you, swipe at your corners, go for your back wheel and work together to box you in. Up to 4 are out at once, and a new one comes whenever one gets stuck, is stopped or falls 500 m behind. Your revolver starts the run with 60 rounds, shown with the Raiders on the HUD. Get out and walk to the boot of a stopped Raider, and an **Open boot** button finds you anywhere from 0 to 20 more rounds. The revolver to fire them comes in the next build. Saves still work.
+
+## Build 286 · 26 Nov 2026
+
+- **No change for players yet: the special delivery is hidden while MadMerick tests it.** Admins on the server, or anyone in single player with `"specialDelivery": true` in `settings/earthFreight/config.json`, see two Special delivery cards on the jobs board. You buy precursor chemicals with your own money (crates or liquid, as much as your car carries), are moved to the Rub' al Khali with a full tank, and follow the arrow 30 km north across the dunes to the Shed in the Desert, which pays 6 times what you paid. Give up loses the lot and takes you back to where you took it. Raiders and the revolver come in a later build. Saves still work.
 
 ## Build 285 · 26 Nov 2026
 

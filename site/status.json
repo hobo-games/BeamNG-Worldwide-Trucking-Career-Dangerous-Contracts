@@ -18,6 +18,7 @@
     { "name": "Jonno", "town": "Bormio", "region": "Stelvio Pass, Italy", "latitude": 46.47, "longitude": 10.37, "doing": "Dangerous contract: Stelvio Pass" }
   ],
   "feed": [
+    { "at": "2026-11-08T18:59:00Z", "kind": "trial", "text": "Ruby set the best time on Pikes Peak Highway Ascent (Long): 12:22.318." },
     { "at": "2026-11-08T18:58:00Z", "kind": "delivery", "text": "Sam delivered container 4 from Valparaíso to Casablanca for $31,240.", "name": "Sam", "town": "Casablanca", "latitude": -33.32, "longitude": -71.41 },
     { "at": "2026-11-08T18:51:00Z", "kind": "join", "text": "Ruby joined the server." },
     { "at": "2026-11-08T18:44:00Z", "kind": "delivery", "text": "Jonno finished the Stelvio Pass dangerous contract in 14:32.", "name": "Jonno", "town": "Bormio", "latitude": 46.47, "longitude": 10.37 },
@@ -37,6 +38,17 @@
     { "name": "Sam", "town": "Kalgoorlie", "latitude": -30.75, "longitude": 121.47, "radiusKm": 420.0, "outpost": true },
     { "name": "MadMerick", "town": "Parramatta", "latitude": -33.82, "longitude": 151.0, "radiusKm": 966.0, "land": 1.1 }
   ],
+  "trials": {
+    "week": 2970, "endsAt": "2026-11-08T23:00:00Z", "prizes": [500000, 250000, 100000],
+    "tracks": [
+      { "id": "pikes", "name": "Pikes Peak Highway Ascent (Long)", "type": "sprint", "km": 17.9, "board": [{ "name": "Ruby", "time": 742.318 }, { "name": "Sam", "time": 768.004 }] },
+      { "id": "bushey", "name": "Le Bushey", "type": "circuit", "km": 10.7, "board": [{ "name": "Jonno", "time": 431.442 }, { "name": "Ruby", "time": 433.9 }, { "name": "Sam", "time": 440.27 }] },
+      { "id": "turini", "name": "Route du Col de Turini, Côte d'Azur", "type": "sprint", "km": 9.8, "board": [] }
+    ],
+    "lastWeek": [
+      { "track": "vesuvius", "name": "Get to the Volcano! (Mt Vesuvius)", "winners": [{ "name": "Sam", "time": 402.11, "prize": 500000 }, { "name": "Jonno", "time": 415.6, "prize": 250000 }] }
+    ]
+  },
   "race": { "win": 50, "left": 7257600, "leader": "Sam", "leaderLand": 1.6 },
   "winners": [
     { "season": 1, "owner": "Hybrid", "town": "Wichita", "members": ["Kez"], "land": 50.4, "why": "land" }

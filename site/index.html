@@ -65,6 +65,13 @@
   .mayday .standings li:first-child { border-top: none; font-weight: 700; }
   .mayday .standings .place { flex: none; width: 2em; color: var(--muted, #8a9a9f); }
   .mayday .standings .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trials h2 { color: var(--gold); }
+  .trials .track { margin-top: 10px; }
+  .trials .track:first-child { margin-top: 0; }
+  .trials .standings { list-style: none; margin: 4px 0 0; padding: 0; }
+  .trials .standings li { display: flex; gap: 8px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+  .trials .standings .place { flex: none; width: 2.4em; color: var(--gold); }
+  .trials .standings .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .countdown { font: 800 34px/1.1 var(--head); letter-spacing: 1px; color: var(--mayday); font-variant-numeric: tabular-nums; }
   .muted { color: var(--muted); }
   .small { font-size: 13px; }
@@ -148,6 +155,10 @@
       <section class="mayday" id="mayday-card">
         <h2>Mayday Rescue</h2>
         <div id="mayday-body" class="empty">No call out right now.</div>
+      </section>
+      <section class="trials" id="trials-card">
+        <h2>Time Trials this week</h2>
+        <div id="trials-body" class="empty">No times yet this week.</div>
       </section>
       <section>
         <h2>Where everyone is</h2>
@@ -329,6 +340,59 @@ function renderMayday(now) {
   body.appendChild(el('div', 'small muted', 'Teleport to an edge of the ' + (num(m.radiusKm) || 40) + ' km circle in the game, then drive to the middle.'))
 }
 
+// Time Trials: this week's three tracks with their top three times, what they pay and when the week ends, and last
+// week's winners. Timing by Time Trials for BeamNG.Earth by logicbox.
+function lapTime(seconds) {
+  var n = num(seconds)
+  if (n === null || n < 0) return '–'
+  var ms = Math.round(n * 1000), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60, f = ('00' + (ms % 1000)).slice(-3)
+  return m > 0 ? m + ':' + ('0' + sec).slice(-2) + '.' + f : sec + '.' + f
+}
+var PLACES = ['1st', '2nd', '3rd']
+function renderTrials(now) {
+  var body = $('trials-body')
+  clear(body)
+  var t = stats && stats.trials
+  var tracks = t && Array.isArray(t.tracks) ? t.tracks.slice(0, 6) : []
+  if (!tracks.length) { body.className = 'empty'; body.textContent = 'No tracks this week yet.'; return }
+  body.className = ''
+  var prizes = t && Array.isArray(t.prizes) ? t.prizes : []
+  if (prizes.length >= 3) body.appendChild(el('div', 'small muted', 'When the week ends, the best three times on each track win ' + money(prizes[0]) + ', ' + money(prizes[1]) + ' and ' + money(prizes[2]) + '.'))
+  if (t.endsAt) body.appendChild(el('div', 'small muted', 'New tracks in ' + until(t.endsAt, now) + '.'))
+  tracks.forEach(function (tr) {
+    var box = el('div', 'track')
+    var km = num(tr && tr.km)
+    box.appendChild(el('div', 'who', text(tr && tr.name) || 'A track'))
+    box.appendChild(el('div', 'small muted', (tr && tr.type === 'circuit' ? 'Circuit, one lap' : 'Sprint') + (km !== null ? ' · ' + km.toFixed(1) + ' km' : '')))
+    var board = tr && Array.isArray(tr.board) ? tr.board.slice(0, 3) : []
+    if (!board.length) box.appendChild(el('div', 'small muted', 'No times yet. Be the first.'))
+    else {
+      var list = el('ol', 'standings')
+      board.forEach(function (e, i) {
+        var li = el('li')
+        li.appendChild(el('span', 'place', PLACES[i]))
+        li.appendChild(el('span', 'grow', text(e && e.name) || 'A trucker'))
+        li.appendChild(el('span', '', lapTime(e && e.time)))
+        list.appendChild(li)
+      })
+      box.appendChild(list)
+    }
+    body.appendChild(box)
+  })
+  var last = t && Array.isArray(t.lastWeek) ? t.lastWeek.slice(0, 6) : []
+  if (last.length) {
+    var past = el('div', 'track')
+    past.appendChild(el('div', 'who', 'Last week'))
+    last.forEach(function (w) {
+      var winners = w && Array.isArray(w.winners) ? w.winners.slice(0, 3) : []
+      var line = winners.map(function (e, i) { return PLACES[i] + ' ' + (text(e && e.name) || 'A trucker') + (num(e && e.prize) ? ' (' + money(e.prize) + ')' : '') }).join(', ')
+      past.appendChild(el('div', 'small', (text(w && w.name) || 'A track') + ': ' + (line || 'nobody raced')))
+    })
+    body.appendChild(past)
+  }
+  body.appendChild(el('div', 'small muted', 'Timing by Time Trials for BeamNG.Earth by logicbox.'))
+}
+
 function renderTiles() {
   var s = stats || {}
   var players = Array.isArray(s.players) ? s.players : []
@@ -370,6 +434,7 @@ function renderFeed(now) {
     var t = el('span', 'grow', e.text)
     if (e.kind === 'mayday') t.style.color = 'var(--mayday)'
     if (e.kind === 'season') t.style.color = 'var(--warn)'
+    if (e.kind === 'trial') t.style.color = 'var(--gold)'
     li.appendChild(t)
     list.appendChild(li)
   })
@@ -724,6 +789,7 @@ function render() {
   renderStatus(now)
   renderTiles()
   renderMayday(now)
+  renderTrials(now)
   renderOnline()
   renderFeed(now)
   renderRace()

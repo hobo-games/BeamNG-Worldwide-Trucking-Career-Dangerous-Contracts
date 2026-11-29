@@ -25,10 +25,25 @@ M.SELL_SHARE = 0.75
 M.PARCEL_KG_PER_SLOT = 20
 -- How often, in seconds, the controller checks the trailer is still in the world and reads its damage.
 M.CHECK_SECONDS = 1
+-- Recover rig (Route tab): how long after one press before the next works.
+M.RECOVER_COOLDOWN_SECONDS = 30
+-- After Recover rig moves the truck, for this long its jump back to the road is not a teleport.
+M.RECOVER_GRACE_SECONDS = 15
 -- How long a trailer has to spawn after Buy or Bring out before it counts as failed.
 M.SPAWN_SECONDS = 5
 -- After the mod respawns the trailer, for this long a player the game put in it is put back in their car.
 M.RETURN_DRIVER_SECONDS = 10
+-- Settling, as for the car (workshop.SETTLE_SECONDS): a trailer put in the world drops onto its
+-- legs, and the hitch jolts it as it couples. Damage it picks up while it settles is not billed.
+-- From coming out (or a respawn) until it first hitches, up to HITCH_GRACE_SECONDS, it is settling;
+-- each time it hitches it settles for SETTLE_SECONDS more.
+M.SETTLE_SECONDS = 4
+M.HITCH_GRACE_SECONDS = 90
+-- A trailer that is bent more than this while it settles (a hard drop, or bouncing on the hitch)
+-- is mended where it stands, so a bent coupler cannot stop it hitching; at most MENDS times each
+-- time it comes out.
+M.MEND_DAMAGE = 500
+M.MENDS = 2
 -- A haulier taking the trailer to the base, or bringing it out from there, away from the base: a
 -- flat fee plus a little per km between the player and the base (the same as Shipping).
 M.HAUL_FEE, M.HAUL_PER_KM = 100, 0.02
@@ -64,23 +79,34 @@ M.FOR_SALE = {
   { id = 'dryvan/earth_freight_28ft_boxes', name = 'Dry van 28 ft', fit = 'Boxes', hitch = 'fifthwheel', room = '8 XL boxes', maxKg = 9600 },
   { id = 'flatbed/earth_freight_53ft_boxes', name = 'Flatbed 53 ft', fit = 'Boxes', hitch = 'fifthwheel', room = '32 XL boxes', maxKg = 19700 },
   { id = 'dryvan/earth_freight_53ft_boxes', name = 'Dry van 53 ft', fit = 'Boxes', hitch = 'fifthwheel', room = '32 XL boxes', maxKg = 22400 },
-  { id = 'eu_trailers/tanker3a', name = 'EU tanker, 3 axle', hitch = 'fifthwheel', room = '22,500 L tank', maxKg = 22500 },
+  -- The game's EU tankers are drawbar trailers (a turntable front axle and an A-frame with a towing
+  -- eye), not semi trailers: they hitch to a rigid truck's pintle hook or towing jaw, never a fifth wheel.
+  { id = 'eu_trailers/tanker2a', name = 'EU tanker, 2 axle', hitch = 'pintle', room = '16,800 L tank', maxKg = 16800 },
+  { id = 'eu_trailers/tanker3a', name = 'EU tanker, 3 axle', hitch = 'pintle', room = '22,500 L tank', maxKg = 22500 },
 }
 local forSale = {}
 for _, entry in ipairs(M.FOR_SALE) do forSale[entry.id] = entry end
 
 -- What each hitch is called on a card.
-M.HITCHES = { ball = 'ball hitch', gooseneck = 'gooseneck hitch', fifthwheel = 'fifth wheel' }
+M.HITCHES = { ball = 'ball hitch', gooseneck = 'gooseneck hitch', fifthwheel = 'fifth wheel', pintle = 'drawbar hitch' }
+
+-- Words in a part's name that mean a drawbar hitch: a pintle hook or a towing jaw on a rigid truck.
+local DRAWBAR_WORDS = { 'pintle', 'drawbar', 'drawbeam', 'towing_jaw', 'tow_jaw', 'ringfeder' }
 
 -- The hitches a car has, from its fitted parts (a parts snapshot): a set of ball, gooseneck,
--- fifthwheel. Read from the part names, so a car with an oddly named hitch may show none.
+-- fifthwheel, pintle (drawbar). Read from the part names, so a car with an oddly named hitch may show none.
 function M.hitches(snapshot)
   local found = {}
   for _, part in pairs(type(snapshot) == 'table' and type(snapshot.parts) == 'table' and snapshot.parts or {}) do
     local text = type(part) == 'string' and part:lower() or ''
+    local drawbar = false
+    for _, word in ipairs(DRAWBAR_WORDS) do
+      if text:find(word, 1, true) then drawbar = true; break end
+    end
     if text:find('fifthwheel', 1, true) or text:find('fifth_wheel', 1, true) then found.fifthwheel = true
     elseif text:find('gooseneck', 1, true) then found.gooseneck = true
-    elseif text:find('hitch', 1, true) and not text:find('pintle', 1, true) then found.ball = true end
+    elseif drawbar then found.pintle = true
+    elseif text:find('hitch', 1, true) then found.ball = true end
   end
   return found
 end
@@ -185,7 +211,8 @@ end
 -- The share of the trailer's load that rests on the hitch, by the hitch it uses: the load sits
 -- just ahead of the axles, close to the 60/40 rule (60% ahead of the axles, 40% behind). Too
 -- little weight on the hitch makes a trailer sway and jackknife; too much lifts the car's front.
-M.HITCH_SHARE = { ball = 0.12, gooseneck = 0.2, fifthwheel = 0.2 }
+-- A drawbar trailer has none: its own front axle carries its front, so its load is spread evenly.
+M.HITCH_SHARE = { ball = 0.12, gooseneck = 0.2, fifthwheel = 0.2, pintle = nil }
 
 -- The hitch a trailer for sale uses, by its model and .pc path; nil when not listed.
 function M.hitchOf(model, config)
@@ -209,8 +236,11 @@ end
 function M.attach(c)
   -- The controller keeps:
   --   self.trailer: the trailer owned, as saved: { model, config, name, paid, damage, stored }
-  --   self.trailerOut: { id, at, spawned, hitched, damage, space } while it is in the world
+  --   self.trailerOut: { id, at, spawned, hitched, damage, space } while it is in the world, and
+  --     while it settles: settleUntil, settleFrom, settleCarried, baseline, awaitingHitch, mends
   --   self.foreignTrailer: the id of a trailer the player towed that is not theirs
+  --   self.trailerReturning: true while a trailer that fell out of the world (or came off for Recover
+  --     rig) waits to come back behind the car, with its load, once the car stands still
 
   -- The trailers for sale, read once.
   function c:trailerCatalogue()
@@ -330,6 +360,9 @@ function M.attach(c)
       return false
     end
     self.trailerOut = { id = id, at = self.clock, spawned = true, hitched = false, damage = 0 }
+    -- It drops onto its legs, then the player backs up and it couples: settling until it hitches.
+    self.trailerOut.awaitingHitch = true
+    self:settleTrailer(self.trailerOut, M.HITCH_GRACE_SECONDS)
     self:readTrailerSpace()
     t.stored, t.at = false, nil
     self.appliedWeight = nil
@@ -346,6 +379,58 @@ function M.attach(c)
     self.appliedWeight = nil
   end
 
+  -- Starts (or extends) the trailer's settling for seconds (SETTLE_SECONDS by default). With keep
+  -- (it hitched), the damage billed now stays as it is; without (it came out or respawned), it
+  -- starts from none, as the game shows a new trailer.
+  function c:settleTrailer(out, seconds, keep)
+    local now = self.clock or 0
+    local untilAt = now + (seconds or M.SETTLE_SECONDS)
+    out.settleUntil = math.max(untilAt, out.settleUntil or untilAt)
+    out.settleFrom = now
+    out.settleCarried = keep and (out.damage or 0) or 0
+  end
+
+  -- Puts the game's damage reading of the trailer into out.damage. While it settles, the damage
+  -- on top of what it carried in is taken as how it stands (out.baseline), not as damage.
+  function c:readTrailerDamage(out, raw)
+    if not finite(raw) then return end
+    if out.settleUntil and (self.clock or 0) < out.settleUntil then
+      out.baseline = math.max(0, raw - (out.settleCarried or 0))
+    end
+    out.damage = math.max(0, raw - (out.baseline or 0))
+  end
+
+  -- A trailer bent while settling (dropped hard, or bounced on the hitch) can have a bent coupler
+  -- that will not hold, and it bounces on the hitch picking up more damage. Once it has settled
+  -- (or, while waiting to hitch, once it has dropped onto its legs) and the car is standing still,
+  -- it is mended where it stands, for free, and asked to hitch again. Returns true once mended.
+  function c:mendTrailer(out)
+    local t = self.trailer
+    if not t or not out or (out.baseline or 0) <= M.MEND_DAMAGE or (out.mends or 0) >= M.MENDS then return false end
+    local now = self.clock or 0
+    local settled = out.settleUntil == nil or now >= out.settleUntil
+    if not settled and not (out.awaitingHitch and now - (out.settleFrom or now) >= M.SETTLE_SECONDS) then return false end
+    if self.hire or self.onFoot or not self.garage.repair then return false end
+    if self.odometer and self.odometer.stopped and not self.odometer:stopped() then return false end
+    out.mends = (out.mends or 0) + 1
+    -- What it is billed for stays owed; the respawn keeps its parts and its load's setting.
+    t.damage = self:trailerDamage()
+    if t.damage <= 0 then t.damage = nil end
+    out.damage = 0
+    local ok, why, detail = self.garage:repair(nil, out.id)
+    if not ok then
+      self.diag:event('trailer_mend_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'W')
+      return false
+    end
+    self.diag:event('trailer_mended', string.format('#%s %.0f damage', tostring(out.id), out.baseline or 0))
+    out.baseline = nil
+    self:settleTrailer(out, out.awaitingHitch and M.HITCH_GRACE_SECONDS or M.SETTLE_SECONDS)
+    out.returnDriverUntil = now + M.RETURN_DRIVER_SECONDS
+    if self.ownedParts and self.garage.enter then self.garage:enter(self.ownedParts.id) end
+    if self.garage.hitch then self.garage:hitch(out.id) end
+    return true
+  end
+
   -- Trailer parts cannot be changed: a trailer is sold with its cargo boxes or tanks fitted, and
   -- other parts make it handle and load wrongly. The game's own parts menu can still respawn it
   -- with other parts (the player can switch into it), so after any respawn we did not ask for, its
@@ -359,8 +444,16 @@ function M.attach(c)
   -- After a respawn of the trailer: one the mod did not ask for to fill its Load Volume (the
   -- game's Vehicle Config, the parts put back below) can leave that setting at another amount, so
   -- it is asked for again, and the load's weight is put back on.
+  -- A respawn leaves it as new: the damage it was billed for stays owed, and it settles again.
   local function trailerRespawned(self, out)
     if out.loadVolumeRespawn then out.loadVolumeRespawn = nil else out.loadVolumeAsked = nil end
+    local t = self.trailer
+    if t and (out.damage or 0) > 0 then
+      t.damage = self:trailerDamage()
+      if t.damage <= 0 then t.damage = nil end
+    end
+    out.damage, out.baseline = 0, nil
+    self:settleTrailer(out)
     if self.load then self:applyWeight(true) end
   end
 
@@ -478,6 +571,87 @@ function M.attach(c)
   -- How much of the job is in the trailer: 0 when none.
   local function inTrailer(self)
     return self.load and self.load.trailerUnits or 0
+  end
+
+  -- Takes the trailer out of the world without storing it: the damage it has stays owed, and it
+  -- comes back behind the car (returnTrailer) once the car stands still.
+  local function unhook(self, out)
+    local t = self.trailer
+    t.damage = self:trailerDamage()
+    if t.damage <= 0 then t.damage = nil end
+    if self.garage.exists and self.garage:exists(out.id) and self.garage.removeVehicle then self.garage:removeVehicle(out.id) end
+    self.trailerOut, self.appliedWeight, self.trailerReturning = nil, nil, true
+  end
+
+  -- Brings a trailer that is coming back (unhook) out behind the car, with its load, once the car
+  -- is the player's own, settled and standing still. If it cannot come out, it goes to the base (or
+  -- depot) and bringing it out from there is free.
+  local function returnTrailer(self, t)
+    if t.stored then self.trailerReturning = nil; return end
+    if self.state ~= 'READY' or not self.arrived or not self.ownedParts or self.respawned or self.partsCheckDue
+      or self.hire or self.onFoot then return end
+    local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
+    if not vehicle or vehicle.id ~= self.ownedParts.id then return end
+    if self.settleUntil and (self.clock or 0) < self.settleUntil then return end
+    if self.odometer and self.odometer.stopped and not self.odometer:stopped() then return end
+    self.trailerReturning = nil
+    if self:spawnTrailer() then
+      self:applyWeight(true)
+      self:showFlash('delivered', 'TRAILER BACK', 'Your trailer is behind you' .. (inTrailer(self) > 0 and ' with its load' or '')
+        .. ': back up to it slowly and it hitches itself.')
+      return
+    end
+    t.stored, t.at = true, fallbackPlace(self)
+    self.trailerComesFree = true
+    self:showFlash('cancelled', 'TRAILER', 'Your trailer could not come out behind you. Bring it out on the Garage tab: it is free this time.')
+  end
+
+  -- Why Recover rig cannot be used now, or nil.
+  function c:recoverProblem()
+    if not self.profile or self.error or self.state ~= 'READY' or not self.arrived or not self.garage or not self.garage.toRoad then
+      return 'Recover rig is unavailable right now.'
+    end
+    if self.hire then return self:awayText() end
+    if self.onFoot then return 'Get back in your truck first.' end
+    if self.stranded or self.booking then return 'Finish your relocation first.' end
+    if self.pendingCar or self.pendingParts then return 'Pay for or undo the bill on the Garage tab first.' end
+    if self.insurancePending then return 'Your insurance claim is going through.' end
+    if self.desertLoad and self:desertLoad() then return 'There are no roads out here to put you back on.' end
+    if self.awayFromJob and self:awayFromJob() then return 'Go back to your job first.' end
+    local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
+    if not self.ownedParts or not vehicle or vehicle.id ~= self.ownedParts.id then return 'Get in your own truck first.' end
+    local wait = self.recoveredAt and M.RECOVER_COOLDOWN_SECONDS - ((self.clock or 0) - self.recoveredAt)
+    if wait and wait > 0 then return 'Wait ' .. math.ceil(wait) .. ' seconds before recovering again.' end
+    return nil
+  end
+
+  -- Recover rig: for a truck that fell through the ground or got stuck. The truck goes back to the
+  -- road it was last on (the game's own "teleport to last road"), for free, keeping its job, damage
+  -- and fuel. A hitched trailer, or one with part of the job in it, comes off first and comes back
+  -- behind the truck with its load once it stands still on the road.
+  function c:recoverRig()
+    local problem = self:recoverProblem()
+    if problem then
+      self.recoverFeedback = problem
+      return false
+    end
+    local ok, why, detail = self.garage:toRoad()
+    if not ok then
+      self.recoverFeedback = 'Could not find a road to put your truck on. Try again in a moment.'
+      self.diag:event('recover_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'W')
+      return false
+    end
+    self.recoveredAt = self.clock or 0
+    self.recoverUntil = self.recoveredAt + M.RECOVER_GRACE_SECONDS
+    -- Its drop onto the road is not damage (workshop.lua).
+    if self.startSettle then self:startSettle(true, M.RECOVER_GRACE_SECONDS) end
+    local out = self.trailerOut
+    local trailer = out and (out.hitched or inTrailer(self) > 0)
+    if trailer then unhook(self, out) end
+    self.recoverFeedback = 'Your truck is back on the road.' .. (trailer
+      and ' Stay stopped for a moment and your trailer comes back behind you.' or '')
+    self.diag:event('recovered', trailer and 'with trailer' or 'truck')
+    return true
   end
 
   -- Why the trailer out cannot go to place ('base' or 'depot') now, or nil.
@@ -717,6 +891,11 @@ function M.attach(c)
       if out.hitched ~= attached then
         out.hitched = attached
         self.appliedWeight = nil
+        -- The hitch jolts it as it couples: it settles from here, keeping the damage it has.
+        if attached then
+          if out.awaitingHitch then out.awaitingHitch, out.settleUntil = nil, nil end
+          self:settleTrailer(out, M.SETTLE_SECONDS, true)
+        end
         if attached then self.trailerFeedback = nil end
         self.diag:event(attached and 'trailer_hitched' or 'trailer_unhitched', tostring(other))
       end
@@ -732,11 +911,18 @@ function M.attach(c)
     if not t or not self.garage then return end
     self:watchTrailerParts()
     local out = self.trailerOut
+    if not out and self.trailerReturning then
+      returnTrailer(self, t)
+      return
+    end
     if not out then
       if t.stored or self.trailerRestored or self.state ~= 'READY' or not self.arrived or not self.ownedParts
         or self.respawned or self.partsCheckDue or self.hire or self.onFoot then return end
       local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
       if not vehicle or vehicle.id ~= self.ownedParts.id then return end
+      -- Not while the car is still settling in (dropping onto its springs, or Earth putting it
+      -- down as the terrain loads): the trailer comes out behind it once it stands where it stays.
+      if self.settleUntil and (self.clock or 0) < self.settleUntil then return end
       -- A trailer saved out comes back behind the car, once; if it cannot, it is stored.
       self.trailerRestored = true
       if self:spawnTrailer() then self:applyWeight()
@@ -746,26 +932,35 @@ function M.attach(c)
     if self.clock - (out.checkedAt or -math.huge) < M.CHECK_SECONDS then return end
     out.checkedAt = self.clock
     if self.garage.exists and not self.garage:exists(out.id) then
-      -- Gone from the world (destroyed, or the map let go of it): it goes back to the garage, and a
-      -- load in it is lost as if it had been stored.
-      local lost = ''
+      -- Gone from the world (it fell through the ground as Earth streamed it, or the map let go of
+      -- it). With part of the job in it, that is not the player's doing: the job is kept, and the
+      -- trailer comes back behind the car with its load once the car stands still. Empty, it goes
+      -- back to the garage, for free.
       if inTrailer(self) > 0 then
-        local fee = self:dropJob('trailer_lost')
-        lost = ' The load in it is lost' .. (fee > 0 and (', which cost ' .. dollars(fee)) or '') .. '.'
+        unhook(self, out)
+        self.diag:event('trailer_lost', 'returning #' .. tostring(out.id), 'W')
+        self:showFlash('cancelled', 'TRAILER LOST', 'Your trailer fell out of the world, but your job is kept. Stop on the road'
+          .. ' and it comes back behind you with its load. If your truck fell too, press Recover rig on the Route tab.')
+        return
       end
       local place = fallbackPlace(self)
       stow(self, 'lost', place)
       self:showFlash('cancelled', 'TRAILER LOST', 'Your trailer was taken ' .. (place == 'base' and 'to your base' or 'to the depot')
-        .. '. Bring it out on the Garage tab.' .. lost)
+        .. '. Bring it out on the Garage tab.')
       return
     end
     local inspected = self.garage:inspect(out.id)
-    if inspected and finite(inspected.damage) then out.damage = inspected.damage end
+    if inspected then self:readTrailerDamage(out, inspected.damage) end
+    self:mendTrailer(out)
   end
 
   -- A teleport leaves the trailer behind, so it is taken to the base (or the depot), for free.
   -- Relocating drops the job anyway, and a dangerous contract only ever loads the car.
   function c:trailerTeleported()
+    if not self.trailerOut and self.trailerReturning and self.trailer and not self.trailer.stored then
+      self.trailerReturning = nil
+      self.trailer.stored, self.trailer.at = true, fallbackPlace(self)
+    end
     if not self.trailerOut then return '' end
     local place = fallbackPlace(self)
     stow(self, 'teleport', place)
@@ -812,7 +1007,7 @@ function M.attach(c)
     if not self.garage.setLoadVolume then return false end
     local t = self.trailer
     local inspected = self.garage.inspect and self.garage:inspect(out.id)
-    if inspected and finite(inspected.damage) then out.damage = inspected.damage end
+    if inspected then self:readTrailerDamage(out, inspected.damage) end
     local ok, why, detail = self.garage:setLoadVolume(out.id, setting.name, litres)
     if not ok then
       self.diag:event('trailer_load_volume_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'W')
@@ -822,7 +1017,9 @@ function M.attach(c)
       t.damage = self:trailerDamage()
       if t.damage <= 0 then t.damage = nil end
     end
-    out.damage, out.loadVolumeAsked, out.loadVolumeRespawn = 0, litres, true
+    out.damage, out.baseline, out.loadVolumeAsked, out.loadVolumeRespawn = 0, nil, litres, true
+    -- The respawned trailer, with its load, drops onto its legs and couples again: it settles.
+    self:settleTrailer(out)
     out.returnDriverUntil = (self.clock or 0) + M.RETURN_DRIVER_SECONDS
     if self.ownedParts and self.garage.enter then self.garage:enter(self.ownedParts.id) end
     if self.garage.hitch then self.garage:hitch(out.id) end
@@ -883,7 +1080,7 @@ function M.attach(c)
         out = out ~= nil, hitched = out and out.hitched or false,
         repair = repair > 0 and repair or nil, owed = self:trailerRepairPrice(),
         sale = M.salePrice(t.paid, repair), space = out and out.space or nil,
-        loaded = inTrailer(self) > 0,
+        loaded = inTrailer(self) > 0, returning = self.trailerReturning == true and not out,
       }
       local free = not self.hire
       if out then

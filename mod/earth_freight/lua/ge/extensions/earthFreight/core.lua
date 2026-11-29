@@ -36,6 +36,7 @@ local magnate = require('earthFreight/magnate')
 local fuelruns = require('earthFreight/fuelruns')
 local thief = require('earthFreight/thief')
 local thiefCar = require('earthFreight/thiefCar')
+local raiderCar = require('earthFreight/raiderCar')
 local emp = require('earthFreight/emp')
 local roadRobber = require('earthFreight/roadRobber')
 local adminRobber = require('earthFreight/adminRobber')
@@ -46,6 +47,7 @@ local freightDepots = require('earthFreight/freightDepots')
 local freightEntrance = require('earthFreight/freightEntrance')
 local freightCatalog = require('earthFreight/freightCatalog')
 local roadLengths = require('earthFreight/roadLengths')
+local trialWorld = require('earthFreight/timeTrial/world')
 local M = {}
 -- Money a new game starts with.
 local STARTING_MONEY = 6000 -- the radiator the starter car needs, fuel, and room for a few cargo boxes
@@ -178,6 +180,8 @@ function M.new(deps)
     aircraft = deps.aircraft,
     -- The base thief's car (thiefCar.lua); without it a thief can't be chased.
     thiefCar = deps.thiefCar,
+    -- The special delivery's Raider cars (raiderCar.lua); without them there are no Raiders.
+    raiderCar = deps.raiderCar,
     -- Finds the road nearest a town's pickup point (pickupWorld.lua); without it each town's pickup
     -- point stays at the town's own point.
     pickupWorld = deps.pickupWorld,
@@ -198,6 +202,8 @@ function M.new(deps)
     -- The game's HUD layouts: the one that's up (current) and adding the HUD to it (add); without them the player is
     -- given the steps to add the HUD themselves.
     layouts = deps.layouts,
+    -- The game side of a time trial run (timeTrial/world.lua); without it there are no Time Trials.
+    trialWorld = deps.trialWorld,
     punctureDamage = 0, owedDamage = 0, refuelSerial = 0,
   }
   workshop.attach(c)
@@ -216,6 +222,7 @@ function M.new(deps)
     c.freight = freightDepots.new(c.adapter, deps.freightScene, function(event, text) c.diag:event(event, text) end,
       deps.freightCatalog, function(stop) return c:pickupSpot(stop) end)
   end
+  contracts.desertRun.attach(c)
 
   function c:transition(nextState, reason)
     if self.state == nextState and self.reason == reason then return end
@@ -308,6 +315,7 @@ function M.new(deps)
       if t then self.spareTrailers[#self.spareTrailers + 1] = t end
     end
     self.trailerOut, self.trailerRestored, self.foreignTrailer, self.trailersOpen = nil, nil, nil, false
+    self.trailerReturning, self.recoveredAt, self.recoverUntil, self.recoverFeedback = nil, nil, nil, nil
     self.trailerFeedback, self.storeArmed, self.sellArmed, self.spareSellArmed = nil, false, false, nil
     -- The home owned; like money, a home bought since the last Save is not kept.
     self.property = self.profile and copy(self.profile.property) or nil
@@ -319,6 +327,11 @@ function M.new(deps)
     self.robbersOffSaved = self.profile and self.profile.robbersOff or nil
     -- The play counted towards the hourly base thief (thief.lua).
     self.thiefClock = self.profile and copy(self.profile.thiefClock) or nil
+    -- A Raider's EMP message still open (desertRun.lua): shown again after a reload.
+    self.raiderCaught = self.profile and copy(self.profile.raiderCaught) or nil
+    self.desertDone = self.profile and copy(self.profile.desertDone) or nil
+    -- When the desert's dangerous contract was last delivered (special.lua's RUNS_PER_DAY).
+    self.specialRuns = self.profile and copy(self.profile.specialRuns) or nil
     -- On a server, the corp the player is a member of (its yard keeps their second trailer).
     self.corp = self.profile and copy(self.profile.corp) or nil
     self.homeFeedback, self.homeCard, self.corpSeen, self.leaveArmed, self.corpAskedAt = nil, nil, nil, nil, nil
@@ -456,10 +469,17 @@ function M.new(deps)
       self:answerRobAsk(self.mp.robAsk)
     elseif event == 'wwtcRob' then
       self:robNews(self.mp.rob)
+    elseif event == 'wwtcTrials' then
+      self:trialsReceived()
+    elseif event == 'wwtcTrialResult' then
+      self:trialAnswered(self.mp.trialResult)
     end
     if event == 'wwtcSaveNow' then self:saveForRestart() end
     if event == 'wwtcSaved' and self.mp.saveError then
-      self.feedback = 'The server did not keep your last save (' .. self.mp.saveError .. '). Press Save to try again.'
+      -- The server's checks on the special delivery (special.lua) say what was wrong in words.
+      local why = contracts.special.REFUSED[self.mp.saveError]
+      self.feedback = why and ('The server did not keep your last save: ' .. why .. '.')
+        or ('The server did not keep your last save (' .. self.mp.saveError .. '). Press Save to try again.')
       self.diag:event('multiplayer_save_refused', self.mp.saveError, 'W')
     end
   end
@@ -487,10 +507,12 @@ function M.new(deps)
   -- who got the mod from it) sees nothing of the mod at all, so while BeamNG.Earth is loaded and the HUD hasn't been
   -- on screen this level, the game is asked to add it: after HUD_HINT_SECONDS (online, once the career is in, so the
   -- join has settled), a pop-up asks whether to add the HUD to the layout that's up, and one press of Add the HUD puts
-  -- it there (BeamNG's own ui_appLayouts, as the HUD Apps menu does). It asks once a game for each layout. Without
-  -- that (an older BeamNG, or Not now), a smaller pop-up gives the steps every HUD_HINT_REPEAT_SECONDS until the HUD
-  -- is on screen. Once it has shown, nothing more that level.
-  M.HUD_HINT_SECONDS, M.HUD_HINT_REPEAT_SECONDS, M.HUD_ASK_WAIT_SECONDS = 15, 120, 60
+  -- it there (BeamNG's own ui_appLayouts, as the HUD Apps menu does). Without that (an older BeamNG, or no layout to
+  -- add it to), a pop-up gives the steps instead, with an OK button. Either pop-up shows once, ever: HUD_HINT_FILE
+  -- remembers it, so a player who keeps the mod but drives .Earth without the HUD isn't asked again (MPG, 27 Nov: the
+  -- old steps pop-up came back every couple of minutes).
+  M.HUD_HINT_SECONDS = 15
+  M.HUD_HINT_FILE = '/settings/earthFreight/hudhint.json'
   M.HUD_APP = 'TruckingCareerDC'
   M.HUD_APP_NAME = 'Worldwide Trucking HUD'
   -- Where the HUD goes on the layout: the same as app.json's css, where + Add to layout in the HUD Apps menu puts it.
@@ -512,7 +534,7 @@ function M.new(deps)
       .. 'where you like and press Save.' .. (extra or '')
   end
   M.HUD_HINT_OTHER = ' Each layout has its own apps, so a HUD added to another layout does not show on this one.'
-  M.HUD_HINT_STOPS = ' This reminder stops as soon as the HUD is on screen.'
+  M.HUD_HINT_STOPS = ' This reminder only shows once.'
   M.HUD_HINT_TEXT = hudHint('.Earth', M.HUD_HINT_STOPS)
   M.HUD_HINT_TEXT_SERVER = hudHint('BeamMP', ' Added it in single player already? The server uses the BeamMP layout, '
     .. 'so it needs adding there too.' .. M.HUD_HINT_STOPS)
@@ -544,18 +566,38 @@ function M.new(deps)
       title = M.HUD_ASK_TITLE,
       text = 'Worldwide Trucking needs its HUD on screen, and it isn\'t on your ' .. (title and ('<b>' .. title .. '</b> ') or '')
         .. 'layout yet.<br><br>Press <b>Add the HUD</b> and it appears straight away. You can move it later in Esc > '
-        .. 'System > HUD Apps.',
+        .. 'System > HUD Apps.<br><br>This only asks once. To add it later yourself: Esc > System > HUD Apps, edit '
+        .. 'the layout, + Add app and pick "' .. M.HUD_APP_NAME .. '".',
       buttons = {
-        { label = 'Not now', luaCallback = string.format(call, 'false'), isCancel = true },
+        { label = 'No thanks', luaCallback = string.format(call, 'false'), isCancel = true },
         { label = 'Add the HUD', luaCallback = string.format(call, 'true'), default = true, isConfirm = true },
       },
     })
     return ok
   end
-  -- Add the HUD (yes): puts the HUD on the layout that's up and has the game show it. Not now (no): the steps pop-up
-  -- carries on instead. True when the HUD was added.
+  -- The steps, when the HUD can't be added for the player: the game's own dialog with one OK button (a corner pop-up
+  -- if the dialog can't be shown).
+  function c:showHudSteps(layout)
+    local text = self:hudHintText(layout)
+    local ok = self.trigger and pcall(self.trigger, 'showConfirmationDialog', {
+      title = M.HUD_HINT_TITLE, text = text,
+      buttons = { { label = 'OK', luaCallback = 'if earthFreight_core then earthFreight_core.addHud(false) end',
+        isCancel = true, default = true, isConfirm = true } },
+    })
+    if not ok then self:toast('info', M.HUD_HINT_TITLE, text, 30) end
+  end
+  -- The HUD pop-up has shown: never again, on any level or after a restart.
+  function c:hudHintShown()
+    self.hudHintDone = true
+    if not deps.io then return end
+    pcall(function()
+      deps.io.mkdir('/settings/earthFreight')
+      deps.io.write(M.HUD_HINT_FILE, { shown = true })
+    end)
+  end
+  -- Add the HUD (yes): puts the HUD on the layout that's up and has the game show it. No thanks (no): nothing more.
+  -- True when the HUD was added.
   function c:addHud(yes)
-    self.hudAsking = nil
     if not yes then
       self.diag:event('hud_add', 'not_now')
       return false
@@ -577,27 +619,22 @@ function M.new(deps)
   end
   function c:hintHud(sample, dt)
     local earth = type(sample) == 'table' and (sample.valid or sample.reason == 'vehicle_required')
-    if self.hudSeen or not earth then return end
-    -- The add pop-up is up: wait for an answer (a pop-up closed some other way is taken as Not now after a while).
-    if self.hudAsking and self.clock - self.hudAsking < M.HUD_ASK_WAIT_SECONDS then return end
+    if self.hudSeen or not earth or self.error then return end
     -- Online, not before the career is in: the join has settled by then, and a HUD built during it can upset BeamMP's.
     if self.mp and (not self.mp:ready() or self.loadStatus == 'mp_waiting') then return end
+    -- Counted for the server's reminders (reportHud) even once the pop-up has had its one showing.
     self.hudMissingFor = (self.hudMissingFor or 0) + dt
-    local due = M.HUD_HINT_SECONDS + (self.hudHints or 0) * M.HUD_HINT_REPEAT_SECONDS
-    if self.hudMissingFor < due then return end
-    self.hudHints = (self.hudHints or 0) + 1
+    if self.hudHintDone or self.hudMissingFor < M.HUD_HINT_SECONDS then return end
     local layout = self:hudLayout()
     -- On the layout already: it is on its way to the screen (or the game's menus are open), nothing to tell.
     if layout and layout.has then return end
-    self.hudAsked = self.hudAsked or {}
-    if layout and not self.hudAsked[layout.filename] and self:askToAddHud(layout) then
-      self.hudAsked[layout.filename] = true
-      self.hudAsking = self.clock
+    self:hudHintShown()
+    if layout and self:askToAddHud(layout) then
       self.diag:event('hud_ask', self:layoutTitle(layout) or '?')
       return
     end
-    self:toast('info', M.HUD_HINT_TITLE, self:hudHintText(layout), 30)
-    self.diag:event('hud_hint', tostring(self.hudHints))
+    self:showHudSteps(layout)
+    self.diag:event('hud_hint', 'shown')
   end
   -- Online: tells the server whether the HUD is on screen (off once it has been missing for HUD_HINT_SECONDS), each
   -- time that changes, so the server's chat reminders go only to players without it.
@@ -747,7 +784,7 @@ function M.new(deps)
   function c:endMission()
     if self.freight then self.freight:clear() end
     self.whereSent, self.whereAt = nil, nil
-    self.hudSeen, self.hudHints, self.hudMissingFor, self.hudAsking, self.hudSent = nil, nil, nil, nil, nil
+    self.hudSeen, self.hudMissingFor, self.hudSent = nil, nil, nil
     self.mayday, self.maydayRun, self.maydayClaim, self.maydayFeedback = nil, nil, nil, nil
     self.finding = nil
     self.turf, self.turfKey, self.turfPending, self.turfCheckedAt = nil, nil, nil, nil
@@ -1006,8 +1043,9 @@ function M.new(deps)
       return
     end
     if jump then
-      -- The insurance claim's or tow's move back to the road is not a teleport.
-      local insured = self.insuredUntil and self.clock <= self.insuredUntil
+      -- The insurance claim's, tow's or Recover rig's move back to the road is not a teleport.
+      local insured = (self.insuredUntil and self.clock <= self.insuredUntil)
+        or (self.recoverUntil and self.clock <= self.recoverUntil)
       if jump > odometer.SHORT_HOP_METRES and not insured then self:teleported(before, sample)
       elseif jump > mayday.HOP_METRES and not insured then self:endMaydayRun('hop') end
       return
@@ -1050,6 +1088,16 @@ function M.new(deps)
     if self.startSettle then self:startSettle(true, workshop.LANDING_SETTLE_SECONDS) end
     -- And can leave the free camera on: the car's own camera back (camera.lua).
     self:cameraSettle(camera.LONG_CHECKS, true)
+    -- Back from the desert after giving up a special delivery (abandonJob): where the job was taken, not a teleport.
+    local back = self.specialReturn
+    if back then
+      self.specialReturn = nil
+      local away = location.distance(to, back)
+      if away and away <= contracts.START_RADIUS then
+        self.diag:event('special_returned', coordinates(to))
+        return
+      end
+    end
     -- To the base to chase a thief, or back again: the job and any Mayday Rescue run are held, not lost (thief.lua).
     local b = self.booking
     if b and (b.thief or b.thiefReturn) then
@@ -1071,6 +1119,18 @@ function M.new(deps)
     if section and contracts.atStart(to, section) then
       self.load.started, self.load.drivenKm, self.stranded = true, 0, nil
       self.contractTeleportAt = nil
+      -- The special delivery: no roads and no GPS, just the arrow north to the shed. The tank is filled once the car
+      -- reports it (fuelReading).
+      if section.special then
+        self.load.emps = contracts.special.EMP_CHARGES
+        self:showFlash('delivered', 'DANGEROUS CONTRACT: THE SHED IN THE DESERT', section.summary
+          .. ' No roads: follow the arrow on the Route tab and stop within ' .. contracts.FINISH_RADIUS
+          .. ' m of the shed. Your tank is filled. Fail to make the drop and you lose the lot.')
+        self.diag:event('special_started', section.id)
+        self:reportDesert('set off', self.load.cost)
+        self:saveNowOrSoon('the dangerous contract')
+        return
+      end
       local gps = self:gpsToFinish(section)
       self:showFlash('delivered', 'DANGEROUS CONTRACT: ' .. section.name:upper(), section.summary
         .. (gps and ' The GPS is set to the finish.' or ' Follow the arrow on the Route tab to the finish.')
@@ -1545,7 +1605,7 @@ function M.new(deps)
     end
   end
 
-  -- Money from the server (a Mayday Rescue win): added once (by id), told in a toast, and saved, which tells the
+  -- Money from the server (a Mayday Rescue win, or Time Trials prizes): added once (by id), told in a toast, and saved, which tells the
   -- server it's paid. Waits until the career is in and the player is on the road.
   function c:watchReward()
     local r = self.mp and self.mp.reward
@@ -1556,7 +1616,14 @@ function M.new(deps)
     if r.amount > 0 then
       self:addMoney(r.amount)
       self:cashSound()
-      self:toast('info', 'Mayday Rescue', dollars(r.amount) .. ' for reaching the scene first.')
+      -- What the server says it's for: a Mayday Rescue win, last week's Time Trials prizes, or both.
+      if r.why == 'trials' then
+        self:toast('info', 'Time Trials prize', dollars(r.amount) .. ' for your places on last week\'s Time Trials.')
+      elseif r.why == 'prizes' then
+        self:toast('info', 'Server prizes', dollars(r.amount) .. ' for Mayday Rescue and last week\'s Time Trials.')
+      else
+        self:toast('info', 'Mayday Rescue', dollars(r.amount) .. ' for reaching the scene first.')
+      end
       self.diag:event('reward', string.format('#%d %d %s', r.id, r.amount, tostring(r.why)))
     end
     self:autoSaveSoon('your reward')
@@ -1870,18 +1937,24 @@ function M.new(deps)
     local progression = self.profile and self.profile.progression
     local seed, now = progression and progression.jobsDone or 0, self.now()
     local freight = not self.mp and self.freight
-    if not freight or not freight:hasLocations() then
-      return jobs.board(place, seed, self.needs, now, self.jobDistance)
+    if not place or not freight or not freight:hasLocations() then
+      return self:withSpecialJobs(place, jobs.board(place, seed, self.needs, now, self.jobDistance))
     end
     local cache = self.freightBoards
     local key = table.concat({place.id, self.jobDistance or 'any', seed, math.floor(now / jobs.SHORTAGE_SECONDS),
       freight.revision, #places.list}, ':')
-    if cache[key] then return cache[key] end
+    if cache[key] then return self:withSpecialJobs(place, cache[key]) end
     if #cache >= 32 then cache = {}; self.freightBoards = cache end
     local board = jobs.board(freight:context(place), seed, self.needs, now, self.jobDistance,
       function(origin, band) return freight:candidates(origin, band) end)
+    if place.type ~= 'business' then
+      -- Keep the native town offers, including shortage priority and special routes.
+      local townJobs = jobs.board(place, seed, self.needs, now, self.jobDistance)
+      for _, job in ipairs(board) do townJobs[#townJobs + 1] = job end
+      board = townJobs
+    end
     cache[#cache + 1], cache[key] = key, board
-    return board
+    return self:withSpecialJobs(place, board)
   end
 
   function c:boardOrigin(here, current)
@@ -1971,6 +2044,36 @@ function M.new(deps)
     return job and self:routeFreightOffer(job) or false
   end
 
+  function c:withSpecialJobs(place, list)
+    -- The special delivery's two cards (special.lua), while it is shown to this player.
+    if place and place.type ~= 'business' and self:specialShown() then
+      local combined = {}
+      for _, job in ipairs(list) do combined[#combined + 1] = job end
+      list = combined
+      for _, job in ipairs(contracts.special.jobs(place)) do list[#list + 1] = job end
+    end
+    return list
+  end
+
+  -- Whether the special delivery is shown: to the server's admins online, or with its switch in config.json in single
+  -- player, until contracts.special.OPEN shows it to everyone.
+  function c:specialShown()
+    local online = self.mp ~= nil
+    return contracts.special.visible(online, online and self.mp.state == 'server' and self.mp.admin ~= nil,
+      self.configuration and self.configuration.specialDelivery)
+  end
+
+  -- Why the desert's dangerous contract can't be taken yet (RUNS_PER_DAY done in the last day), or nil.
+  function c:specialWait()
+    local _, opensAt = contracts.special.recentRuns(self.specialRuns, self.now())
+    if not opensAt then return nil end
+    local minutes = math.max(1, math.ceil((opensAt - self.now()) / 60))
+    local h, m = math.floor(minutes / 60), minutes % 60
+    -- MadMerick (27 Nov): said plainly on the card, as a countdown.
+    return 'Time to next precursor drop: ' .. (h > 0 and (h .. ' h ') or '') .. m .. ' min. You can make '
+      .. contracts.special.RUNS_PER_DAY .. ' successful runs every 24 hours, and you have made them.'
+  end
+
   -- The Distance filter: 'short', 'medium' or 'long' sends every town job that far; anything else
   -- shows the usual mix. The HUD keeps the choice and sends it again when it opens.
   function c:setJobDistance(distance)
@@ -2003,6 +2106,11 @@ function M.new(deps)
     -- A hitched trailer adds its room to the car's. A dangerous contract only loads the car: its
     -- teleport to the start leaves the trailer behind.
     local units, slots, kg, inTrailer = trailers.fits(self:space(), not job.contract and self:trailerSpace() or nil, good)
+    -- The special delivery: no more than its cap buys (special.lua's MAX_COST).
+    if job.special and units > contracts.special.maxUnits(good) then
+      units = contracts.special.maxUnits(good)
+      slots, kg = units * good.slots, units * good.kg
+    end
     -- Ends inside the player's base circle pay more (magnate.lua).
     local quote = job.fuelRun and fuelruns.quote(job, units, self:baseShareFunction())
       or jobs.quote(job, units, self.needs, self.now(), self:baseShareFunction())
@@ -2065,7 +2173,7 @@ function M.new(deps)
       problem = 'Not enough cargo space or payload for ' .. good.name:lower() .. ': one unit takes ' .. good.slots
         .. (good.slots == 1 and ' slot' or ' slots') .. ' and ' .. string.format('%g', good.kg) .. ' kg. Fit a cargo box in the parts menu.'
     end
-    if not problem and job.contract and not self:canAfford(contracts.FEE) then
+    if not problem and job.contract and not job.special and not self:canAfford(contracts.FEE) then
       problem = 'Not enough money. The relocation to the start of a dangerous contract costs ' .. dollars(contracts.FEE) .. '.'
     end
     if problem then
@@ -2087,6 +2195,21 @@ function M.new(deps)
     if job.origin then
       self.diag:event('freight_quote_locked', string.format('%s | %d%% | estimate %.3f km | road %.3f km | %d units | $%d',
         job.id, share, job.km, quote.roadKm or 0, units, pay))
+    end
+    -- The special delivery's load is bought here: paid for in full, and the shed pays its multiple of that.
+    if job.special then
+      local wait = self:specialWait()
+      if wait then
+        self.tradeFeedback = wait
+        return false
+      end
+      quote.cost = contracts.special.cost(good, units)
+      pay = contracts.special.pay(quote.cost)
+      if not self:canAfford(quote.cost) then
+        self.tradeFeedback = 'Not enough money: that much ' .. good.name:lower() .. ' costs ' .. dollars(quote.cost)
+          .. '. Take less with the Load slider.'
+        return false
+      end
     end
     quote.units, quote.slots, quote.kg, quote.pay = units, units * good.slots, units * good.kg, pay
     self.load = { good = good.id, units = quote.units, slots = quote.slots, kg = quote.kg, pay = quote.pay,
@@ -2398,8 +2521,16 @@ function M.new(deps)
   -- Takes a dangerous contract: pays the relocation and asks Earth to teleport the car to the start.
   function c:takeContract(job, good, quote)
     local section = contracts.get(job.contract)
-    self:spend(contracts.FEE, 'contract')
-    self.load.contract, self.load.started, self.load.fee = section.id, false, contracts.FEE
+    if section.special then
+      -- The special delivery: the load is bought with the player's own money, and Give up brings them back here.
+      local sample = self.lastSample
+      self:spend(quote.cost, 'special')
+      self.load.contract, self.load.started, self.load.cost = section.id, false, quote.cost
+      self.load.back = sample and location.valid(sample) and { latitude = sample.latitude, longitude = sample.longitude } or nil
+    else
+      self:spend(contracts.FEE, 'contract')
+      self.load.contract, self.load.started, self.load.fee = section.id, false, contracts.FEE
+    end
     self:applyWeight()
     self.diag:event('job_taken', string.format('%s x%d %s -> contract %s for %d', good.id, quote.units, job.from, section.id, quote.pay))
     -- Saved before the teleport starts, while the car is still in town: the fee is paid, so the job must be kept.
@@ -2484,7 +2615,7 @@ function M.new(deps)
     if not self.load or not place then return 'You have no job to deliver.' end
     if place.id ~= self.load.to then return nil end
     if self.load.destination or self.load.business then return self:businessProblem() end
-    local pickupProblem = self:pickupProblem(place, true)
+    local pickupProblem = self:pickupProblem(place, true, self.load.fuelRun and self:fuelTownSpot(place) or nil)
     if pickupProblem then return pickupProblem end
     local trailerProblem = self:trailerDeliveryProblem()
     if trailerProblem then return trailerProblem end
@@ -2507,6 +2638,9 @@ function M.new(deps)
     local section = load.contract and contracts.get(load.contract)
     if section and not load.started then return 'Teleport to the start of ' .. section.name .. ' first.' end
     local away = location.distance(sample, load.drop)
+    if section and section.special and (not away or away > contracts.FINISH_RADIUS) then
+      return 'Follow the arrow to the shed and stop within ' .. contracts.FINISH_RADIUS .. ' m of it.'
+    end
     if section and (not away or away > contracts.FINISH_RADIUS) then
       return 'Drive to the finish and stop within ' .. contracts.FINISH_RADIUS .. ' m of it.'
     end
@@ -2540,7 +2674,8 @@ function M.new(deps)
     self:addMoney(load.pay)
     self:cashSound()
     -- A delivered dangerous contract's road is counted for the career page (it stays on the boards).
-    if load.contract then
+    local specialLoad = load.cost ~= nil and load.contract ~= nil
+    if load.contract and not specialLoad then
       local progression = self.profile.progression
       progression.contractsDone = progression.contractsDone or {}
       local listed = false
@@ -2559,6 +2694,21 @@ function M.new(deps)
     local section = load.contract and contracts.get(load.contract)
     -- An off-road drop counts for the turf of the town it was taken in, at both ends.
     local town = not load.beacon and not section and places.get(load.from) or nil
+    if specialLoad then
+      -- Counted towards RUNS_PER_DAY: only the latest few are kept.
+      local recent = contracts.special.recentRuns(self.specialRuns, self.now())
+      recent[#recent + 1] = math.floor(self.now())
+      while #recent > contracts.special.RUNS_PER_DAY do table.remove(recent, 1) end
+      self.specialRuns = recent
+      -- Kept off the server's feed while the special delivery is hidden (contracts.special.OPEN).
+      if contracts.special.OPEN then self:reportDelivery('special', good, load.units, nil, section.name, load.pay, nil, nil, load.rockets) end
+      -- The message with a Close button, which takes the player back (desertRun.lua).
+      self:desertDelivered(load, refund)
+      self.tradeFeedback = nil
+      self:saveNowOrSoon('your delivery')
+      self.diag:event('job_delivered', 'special for ' .. load.pay)
+      return true
+    end
     self:reportDelivery(load.beacon and 'beacon' or (section and 'contract' or 'drop'), not load.beacon and good or nil,
       load.units, nil, section and section.name or nil, load.pay, townEnds(town, town), load.toll, load.rockets)
     if load.beacon then
@@ -2592,6 +2742,7 @@ function M.new(deps)
       problem = self:businessProblem()
     else
       place = self:here()
+      if not (self.load and self.load.fuelRun) then place = self:freightTownHere(place) end
       problem = self:tradeProblem(place)
       if not problem and not self.load then problem = 'You have no job to deliver.' end
       if not problem and place.id ~= self.load.to then problem = 'This job goes to ' .. places.get(self.load.to).name .. '.' end
@@ -2605,7 +2756,8 @@ function M.new(deps)
     self:loseRocketPay(load)
     self:addMoney(load.pay)
     self:cashSound()
-    jobs.delivered(self.needs, place, good, self.now())
+    local economicTown = places.economicTown(place)
+    if economicTown then jobs.delivered(self.needs, economicTown, good, self.now()) end
     self:finishJob()
     local from = load.origin or places.get(load.from)
     self:reportDelivery('job', good, load.units, from and from.name or nil, place.name, load.pay, townEnds(from, place), load.toll, load.rockets)
@@ -2638,6 +2790,14 @@ function M.new(deps)
   -- A dangerous contract abandoned before its start gives back the relocation fee first.
   function c:dropJob(why)
     local load = self.load
+    -- The special delivery: given up or lost on the way, the load and its cost are gone, with no abandon fee on top.
+    -- Before its start (still where it was bought) the cost is paid back.
+    if load.cost and load.contract then
+      if not load.started then self:addMoney(load.cost) end
+      self.diag:event('job_abandoned', tostring(why) .. ':special:' .. load.good .. ':' .. (load.started and load.cost or 0))
+      self:finishJob()
+      return 0
+    end
     if why == 'abandoned' and load.contract and not load.started and (load.fee or 0) > 0 then self:addMoney(load.fee) end
     local fee = math.min(jobs.ABANDON_FEE, self.profile.progression.balance)
     if fee > 0 then self:spend(fee, 'abandon') end
@@ -2649,6 +2809,8 @@ function M.new(deps)
   -- Abandons the job anywhere, for the abandon fee. Asks once first.
   function c:abandonJob()
     if not self.load or not self.profile or self.error then return false end
+    local load = self.load
+    if load.cost and load.contract then return self:giveUpSpecial() end
     if not self.abandonArmed then
       self.abandonArmed = true
       local refund = self.load.contract and not self.load.started and (self.load.fee or 0) > 0
@@ -2659,6 +2821,43 @@ function M.new(deps)
     local fee = self:dropJob('abandoned')
     self.tradeFeedback = 'Job abandoned' .. (fee > 0 and (' for ' .. dollars(fee)) or '') .. '.'
     return true
+  end
+
+  -- Give up on the special delivery: the load and what it cost are lost, and the player is taken back to where they
+  -- took it. Asks once first. Before the start, the cost is paid back instead.
+  function c:giveUpSpecial()
+    local load = self.load
+    if not self.abandonArmed then
+      self.abandonArmed = true
+      self.tradeFeedback = load.started
+        and ('Press Confirm give up to give up the dangerous contract. You lose the load and the ' .. dollars(load.cost)
+          .. ' you paid for it, and you are taken back to where you took it.')
+        or ('Press Confirm give up to cancel the dangerous contract. Your ' .. dollars(load.cost) .. ' is paid back.')
+      return false
+    end
+    self:dropJob('abandoned')
+    if not load.started then
+      self.tradeFeedback = 'Dangerous contract cancelled. Your ' .. dollars(load.cost) .. ' is paid back.'
+      self:saveNowOrSoon('the cancelled dangerous contract')
+      return true
+    end
+    self.tradeFeedback = 'You gave up the dangerous contract and lost the load.'
+    self:reportDesert('gave up', load.cost)
+    self:returnFromDesert(load.back)
+    self:saveNowOrSoon('the dangerous contract')
+    return true
+  end
+
+  -- After a lost special delivery: Earth takes the player back to where they took it (back).
+  function c:returnFromDesert(back)
+    if not (back and self.adapter.teleport and not self.hire) then return false end
+    local ok, why = self.adapter:teleport(back, 'Worldwide Trucking: back from the desert')
+    self.diag:event('special_return', ok and coordinates(back) or tostring(why), ok and 'I' or 'W')
+    if ok then
+      self.specialReturn = location.copy(back)
+      self.tradeFeedback = (self.tradeFeedback or '') .. ' Taking you back to where you took it.'
+    end
+    return ok
   end
 
   -- Why the beacon's package cannot be picked up now, or nil when it can.
@@ -2820,6 +3019,16 @@ function M.new(deps)
     -- A reading taken before a respawn's restore has gone in would undo it.
     if self.fuel and self.fuel.restore then return end
     litres = math.min(litres, capacity)
+    -- The special delivery starts with a full tank (special.lua), free, once.
+    local load = self.load
+    if load and load.cost and load.started and not load.fuelled and self.fuelTank then
+      load.fuelled = true
+      if litres < capacity - fuel.FULL_MARGIN_LITRES then
+        local ok, why = self.fuelTank:set(capacity, 0)
+        self.specialFuelAt = ok and self.clock or nil
+        self.diag:event('special_fuelled', ok and string.format('%.1f L to %.1f L', litres, capacity) or tostring(why), ok and 'I' or 'W')
+      end
+    end
     local before = self.fuel
     -- A Refuel the car answered before its tanks showed the change: charged once a reading shows it.
     local pending = self.refuelPending
@@ -2830,7 +3039,8 @@ function M.new(deps)
         and litres > before.litres + fuel.PUMP_MARGIN_LITRES then
       if self.pump then
         litres = self:chargePumpFill(vehicleId, before.litres, litres)
-      elseif not self.pendingCar and self.ownedParts and self.ownedParts.id == vehicleId then
+      elseif not self.pendingCar and self.ownedParts and self.ownedParts.id == vehicleId
+          and not (self.specialFuelAt and self.clock - self.specialFuelAt < contracts.special.FILL_SECONDS) then
         -- Away from a pump the tank only rises when the game resets the car (a relocation, a tow,
         -- Insert or the recovery menu), which fills it: put back, free and quietly, as the damage is.
         local ok, why = self.fuelTank:set(before.litres, 0)
@@ -3004,6 +3214,7 @@ function M.new(deps)
     self:watchMayday()
     self:watchThief(dt)
     self:watchRobber(dt)
+    self:watchRaiders(dt)
     self:watchAdminDrive()
     self:watchNametags()
     self:watchFind()
@@ -3014,6 +3225,7 @@ function M.new(deps)
     self:reportWhere(sample)
     self:provideVehicle()
     self:watchHire()
+    self:watchTrial()
     self:watchBeacon(dt)
     self:watchParts()
     self:watchRockets()
@@ -3055,9 +3267,10 @@ function M.new(deps)
 
   -- A place's dots, one per good: how much it pays to deliver that good there now.
   function c:dots(place, now)
+    local town = places.economicTown(place)
     local out = {}
     for _, good in ipairs(goods.carried()) do
-      local level = jobs.shortage(place, good, now) and 'sweet' or jobs.level(jobs.need(place, good, self.needs, now))
+      local level = town and (jobs.shortage(town, good, now) and 'sweet' or jobs.level(jobs.need(town, good, self.needs, now)))
       out[#out + 1] = { id = good.id, name = good.name, level = level }
     end
     return out
@@ -3108,7 +3321,14 @@ function M.new(deps)
         gps = (section and self.gpsContract == section.id or not job.drop and not section and self.gpsTown == to.id) or nil,
         size = not job.drop and to.size or nil, drop = job.drop ~= nil and not section or nil,
         contract = section and { id = section.id, name = section.name, region = section.region, summary = section.summary,
-          fee = contracts.FEE, pays = section.pay } or nil,
+          fee = not section.special and contracts.FEE or nil, pays = section.pay,
+          -- The special delivery: what a unit of its load costs, and the multiple the shed pays.
+          special = section.special or nil, unitPrice = section.special and contracts.special.unitPrice(good) or nil,
+          times = section.special and contracts.special.PAY_TIMES or nil, cost = section.special and q.cost or nil,
+          wait = section.special and self:specialWait() or nil,
+          -- Why its Take job is off for want of money: the price of one unit.
+          short = section.special and not self:canAfford(contracts.special.unitPrice(good))
+            and ('You need ' .. dollars(contracts.special.unitPrice(good)) .. ' to buy even one unit.') or nil } or nil,
         direction = job.drop and not section and location.compassPoint(location.bearing(place, job.drop)) or nil,
         -- The measured road where there is one (byRoad), else the estimate; measuring while Earth plans it.
         distanceMetres = (q.roadKm or job.km) * 1000, byRoad = q.roadKm ~= nil or nil,
@@ -3121,7 +3341,8 @@ function M.new(deps)
         -- What the player's base adds, as a percentage of the pay without it.
         basePercent = q.baseBonus and math.floor(q.baseBonus / (q.road - q.baseBonus) * 100 + 0.5) or nil, outside = job.outside, long = job.long,
         tollTo = q.toll and q.toll.owner or nil, tollPercent = q.toll and math.floor(magnate.TOLL * 100 + 0.5) or nil,
-        allowed = canTake and q.units > 0 and (not section or self:canAfford(contracts.FEE)) }
+        allowed = canTake and q.units > 0 and not (section and section.special and self:specialWait())
+          and (not section or self:canAfford(section.special and contracts.special.unitPrice(good) or contracts.FEE)) }
     end
     return out, pickupProblem, pickupMetres, pickupDoor
   end
@@ -3380,6 +3601,7 @@ function M.new(deps)
         to = section and section.name or 'off-road drop', beacon = self.load.beacon or nil,
         insurance = self.load.beacon and beacons.INSURANCE_FEE or nil,
         contract = section and { name = section.name, region = section.region, summary = section.summary,
+          special = section.special or nil, cost = self.load.cost,
           started = self.load.started == true, start = location.copy(section.start),
           startMetres = current and location.distance(current, section.start) or nil,
           teleportAllowed = not self.load.started and self.adapter.teleport ~= nil and not teleporting,
@@ -3432,6 +3654,8 @@ function M.new(deps)
       shortages = anchor and self:shortagesNear(anchor, now) or {},
       fuelRuns = self:fuelRunsView(current),
       abandonAllowed = self.load ~= nil, abandonArmed = self.abandonArmed, abandonFee = jobs.ABANDON_FEE,
+      -- The special delivery is given up instead: its load and cost are lost, with no fee.
+      giveUp = self.load and self.load.cost and self.load.contract and { started = self.load.started == true, cost = self.load.cost } or nil,
     }
   end
 
@@ -3555,13 +3779,20 @@ function M.new(deps)
       baseMap = self:baseMapView(),
       radio = self:radioView(),
       sightseeing = self:sightseeingView(current),
+      trials = self:trialsView(current),
       gpsAllowed = self.adapter.setDestination ~= nil and self.state == 'READY' and self.arrived and not self.hire,
       gpsFeedback = self.gpsFeedback,
-      abandonAllowed = trade.abandonAllowed, abandonArmed = trade.abandonArmed, abandonFee = trade.abandonFee,
+      abandonAllowed = trade.abandonAllowed, abandonArmed = trade.abandonArmed, abandonFee = trade.abandonFee, giveUp = trade.giveUp,
+      -- Recover rig, on the Route tab (trailers.lua).
+      recover = (self.state == 'READY' and self.arrived and not self.hire)
+        and { problem = self:recoverProblem(), feedback = self.recoverFeedback } or nil,
+      -- The special delivery's Raiders and rounds (desertRun.lua).
+      desert = self:desertView(),
+      raiderCaught = self:raiderCaughtView(), desertDone = self:desertDoneView(),
       tradeFeedback = self.tradeFeedback,
       fuelFeedback = self.fuelFeedback,
       flash = flashShown and { kind = self.flash.kind, title = self.flash.title, text = self.flash.text } or nil,
-      repairQuoteAllowed = active and self.garage ~= nil and not self.hire and not self.onFoot,
+      repairQuoteAllowed = active and self.garage ~= nil and not self.hire and not self.onFoot and not (self.desertLoad and self:desertLoad()),
       repairQuote = quote and quote.cost or nil,
       repairOwed = self.owedDamage > 0 and pricing.repairCost(self.owedDamage, self:carValueOf(self.ownedParts and self.ownedParts.id)) or nil,
       repairAllowed = quote ~= nil and not self.pendingParts and not self.pendingCar and not self.onFoot,
@@ -3630,7 +3861,7 @@ function M.new(deps)
   -- and whether this game is online (some help sections are for online play only).
   function c:rulesView()
     local percent = function(share) return math.floor(share * 100 + 0.5) .. '%' end
-    return {
+    local rules = {
       online = self.mp ~= nil and self.mp.state == 'server',
       -- What robbers and thieves take is kept off the help page on purpose (MadMerick): the alerts show the amount.
       robberMinKm = math.floor(roadRobber.MIN_JOB_METRES / 1000 + 0.5),
@@ -3640,6 +3871,7 @@ function M.new(deps)
       startSlots = fleet.START_SLOTS, baseSlots = fleet.BASE_SLOTS, boughtSlots = fleet.BOUGHT_SLOTS,
       slotPrice = dollars(fleet.SLOT_PRICE), driveFee = dollars(fleet.SWAP_FEE), sellShare = percent(pricing.CAR_TRADE_IN_SHARE),
       towRange = workshop.TOW_RANGE, insuranceMin = dollars(workshop.INSURANCE_FEE), debtShare = percent(workshop.DEBT_SHARE),
+      recoverSeconds = trailers.RECOVER_COOLDOWN_SECONDS,
       abandonFee = dollars(jobs.ABANDON_FEE), longHaulMinKm = jobs.LONG_HAUL[1], longHaulMaxKm = jobs.LONG_HAUL[2],
       heliFee = dollars(heli.HIRE_FEE), heliCrash = dollars(heli.CRASH_FEE),
       beaconPay = dollars(beacons.PAY), beaconInsurance = dollars(beacons.INSURANCE_FEE),
@@ -3648,7 +3880,19 @@ function M.new(deps)
       fuelRunMinKm = fuelruns.MIN_KM, fuelRunMaxKm = fuelruns.MAX_KM, townFuelTimes = fuel.TOWN_PRICE_TIMES,
       toll = percent(magnate.TOLL),
       pickupMetres = pickups.RADIUS, freightVehicleMetres = freightDepots.VEHICLE_RADIUS, freightMinMetres = jobs.FREIGHT_MIN_METRES,
+      -- The Shed in the Desert (special.lua, desertRun.lua).
+      desertKm = contracts.special.KM, desertPayTimes = contracts.special.PAY_TIMES, desertEmps = contracts.special.EMP_CHARGES,
+      desertRuns = contracts.special.RUNS_PER_DAY, desertMaxCost = dollars(contracts.special.MAX_COST),
+      desertMaxPay = dollars(contracts.special.MAX_COST * contracts.special.PAY_TIMES), raiderEmpKmh = contracts.desertRun.RAIDER_EMP_KMH,
+      raiderEmpMetres = contracts.desertRun.RAIDER_EMP_METRES, raiderEmpCloseKm = contracts.desertRun.RAIDER_EMP_ANY_SPEED_KM,
+      raiderStallSeconds = contracts.desertRun.STALL_SECONDS,
+      desertPerKg = dollars(contracts.special.PRICE_PER_KG), desertCrateKg = goods.get('precursors').kg,
+      desertCratePrice = dollars(contracts.special.unitPrice(goods.get('precursors'))),
+      desertLitrePrice = string.format('$%.2f', contracts.special.unitPrice(goods.get('precursors_fluid')) / goods.get('precursors_fluid').litres),
     }
+    -- Time Trials (trialRuns.lua).
+    for k, v in pairs(self:trialRules()) do rules[k] = v end
+    return rules
   end
 
   -- On a server, while it hasn't confirmed the last save: what to tell the player, in place of the save line.
@@ -3704,7 +3948,8 @@ function M.new(deps)
       return false
     end
     if self.hire then
-      self.feedback = self.hire.sightseeing and 'Press Return to your job before saving: Save keeps your car, not the sightseeing car.'
+      self.feedback = self.hire.trial and 'Press Back to my car on the Time Trials tab before saving: Save keeps your car, not the race car.'
+        or self.hire.sightseeing and 'Press Return to your job before saving: Save keeps your car, not the sightseeing car.'
         or 'Press Back to my car on the Heli tab before saving: Save keeps your car, not the helicopter.'
       self.diag:event('manual_save_rejected', 'heli', 'W')
       return false
@@ -3752,12 +3997,17 @@ function M.new(deps)
       load = copy(self.load), offer = copy(self.offer), playerName = self.playerName, needs = self:savedNeeds(),
       commissionId = self.profile.commissionId, rewardId = self.profile.rewardId, extraCarSlot = self.extraCarSlot or nil,
       robbersOff = self.robbersOffSaved or nil,
-      thiefClock = self:savedThiefClock(),
+      thiefClock = self:savedThiefClock(), raiderCaught = copy(self.raiderCaught), desertDone = copy(self.desertDone),
+      specialRuns = self.specialRuns and #self.specialRuns > 0 and copy(self.specialRuns) or nil,
       trailer = self:savedTrailer(), spareTrailers = self:savedSpareTrailers(),
       property = copy(self.property), corp = not self.property and copy(self.corp) or nil,
       storedCars = self.storedCars and #self.storedCars > 0 and copy(self.storedCars) or nil,
       beacon = self.beacon and { pickup = location.copy(self.beacon.pickup), drop = location.copy(self.beacon.drop),
         line = self.beacon.line, left = math.ceil(self.beacon.left) } or nil,
+      -- The race car (with what it is worth, for a server's leaderboard) and the weekly times (trialRuns.lua).
+      raceCar = self.profile.raceCar and { model = self.profile.raceCar.model, vars = copy(self.profile.raceCar.vars),
+        paints = copy(self.profile.raceCar.paints), worth = self:raceCarPrice() } or nil,
+      trials = copy(self.profile.trials),
     })
     if not saved then
       -- Nothing is lost: the last save is untouched and the session carries on, so Save can be tried again.
@@ -3921,6 +4171,11 @@ function M.new(deps)
     end
   end
 
+  -- The HUD pop-up shows once, ever (hintHud).
+  if deps.io then
+    local ok, saved = pcall(function() return deps.io.exists(M.HUD_HINT_FILE) and deps.io.read(M.HUD_HINT_FILE) end)
+    c.hudHintDone = ok and type(saved) == 'table' and saved.shown == true or nil
+  end
   c:reload()
   -- Street View carries on from last time, so a tab left open picks the truck up again.
   if c.streetView and deps.io then
@@ -4052,11 +4307,11 @@ end
 local function ensure()
   if not active then
     active = M.new({ io = gameIO(), adapter = earthAdapter.new(), garage = garage.new(),
-      punctures = punctures.new(), cargo = cargo.new(), fuel = fuel.new(), aircraft = aircraft.new(), thiefCar = thiefCar.new(), pickupWorld = pickupWorld.new(),
+      punctures = punctures.new(), cargo = cargo.new(), fuel = fuel.new(), aircraft = aircraft.new(), thiefCar = thiefCar.new(), raiderCar = raiderCar.new(), pickupWorld = pickupWorld.new(),
       freightScene = freightEntrance, freightCatalog = freightCatalog.new(),
       log = rawget(_G, 'log'), camera = gameCamera(),
       streetView = streetView.new(), openUrl = gameOpenUrl, multiplayer = gameMultiplayer(), nametagsOff = gameNametagsOff, layout = gameLayout,
-      layouts = gameLayouts(),
+      layouts = gameLayouts(), trialWorld = trialWorld.new(),
       paused = gamePaused, trigger = function(event, payload) if guihooks then guihooks.trigger(event, payload) end end })
   end
   return active
@@ -4099,11 +4354,22 @@ end
 -- A mod turned on or off: BeamMP swapping the player's own copy for a server's, or back. The player's own copy turned
 -- off in a session is turned back on when it ends, and the copy mounted now runs its own code (modswap.lua).
 function M.onModActivated() pcall(modswap.check, 'a mod turned on', true) end
+-- A mod turned off: checked again next frame too, when the game has surely taken its files away. The player turning
+-- the trucking mod off outside a server leaves no copy mounted, and its code stops then (modswap.lua's offCheck).
+local offCheckDue = false
 function M.onModDeactivated(mod)
   pcall(modswap.onModDeactivated, mod)
   pcall(modswap.check, 'a mod turned off', true)
+  offCheckDue = true
+  local ok, stopped = pcall(modswap.offCheck, 'the trucking mod turned off')
+  if ok and stopped then offCheckDue = false end
 end
 function M.onPreRender(dtReal)
+  if offCheckDue then
+    offCheckDue = false
+    local ok, stopped = pcall(modswap.offCheck, 'the trucking mod turned off')
+    if ok and stopped then return end
+  end
   return safely(function() ensure():tick(dtReal) end)
 end
 function M.save() return safely(function() return ensure():manualSave() end) end
@@ -4203,14 +4469,6 @@ function M.takeJob(job, share)
   local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
   return safely(function() return ensure():takeJob(id(job, 112), s) end)
 end
-function M.freightHudStatus(status)
-  local detail = id(status, 125)
-  if not detail then return end
-  return safely(function()
-    local c = ensure()
-    if c.freight and not c.mp then c.diag:event('freight_hud_status', detail) end
-  end)
-end
 function M.freightBoardOpened(key)
   local boardId = id(key, 32)
   if not boardId then return end
@@ -4241,6 +4499,7 @@ function M.noBusiness(key)
   return safely(function() return ensure():noBusiness(key) end)
 end
 function M.abandonJob() return safely(function() return ensure():abandonJob() end) end
+function M.recoverRig() return safely(function() return ensure():recoverRig() end) end
 function M.claimInsurance() return safely(function() return ensure():claimInsurance() end) end
 function M.towHere() return safely(function() return ensure():towHere() end) end
 function M.payTow() return safely(function() return ensure():payTow() end) end
@@ -4250,6 +4509,18 @@ function M.refuel() return safely(function() return ensure():refuel() end) end
 function M.hireHeli() return safely(function() return ensure():hireHeli() end) end
 function M.backToCar() return safely(function() return ensure():backToCar(false) end) end
 function M.goSightseeing() return safely(function() return ensure():goSightseeing() end) end
+-- Time Trials (trialRuns.lua).
+function M.buyRaceCar() return safely(function() return ensure():buyRaceCar() end) end
+function M.raceTrack(track) return safely(function() return ensure():raceTrack(id(track)) end) end
+function M.trialStart() return safely(function() return ensure():trialStart() end) end
+function M.trialAbort() return safely(function() return ensure():trialAbort() end) end
+function M.trialAgain() return safely(function() return ensure():trialAgain() end) end
+function M.trialRepair() return safely(function() return ensure():trialRepair() end) end
+function M.trialBack() return safely(function() return ensure():trialBack() end) end
+-- The time trial's timing runs on the simulation's time step, so pausing and slow motion don't change a time.
+function M.onUpdate(dtReal, dtSim) return safely(function() if active and active.trial then active:trialUpdate(dtReal, dtSim) end end) end
+function M.onBeamNGEarthRebased(info) return safely(function() if active then active:trialRebased(info) end end) end
+function M.onBeamNGEarthTeleported() return safely(function() if active then active:trialTeleported() end end) end
 function M.returnToJob() return safely(function() return ensure():returnToJob() end) end
 -- A heli load's answer: what it weighs once its mass is set.
 function M.pickUpBeacon() return safely(function() return ensure():pickUpBeacon() end) end
@@ -4284,6 +4555,10 @@ function M.thiefChase(index)
   return safely(function() return ensure():thiefChase(index) end)
 end
 function M.empThief() return safely(function() return ensure():empThief() end) end
+-- The special delivery: a Raider's driver reporting a problem from inside its car.
+function M.closeRaiderCaught() return safely(function() return ensure():closeRaiderCaught() end) end
+function M.closeDesertDone() return safely(function() return ensure():closeDesertDone() end) end
+function M.raiderProblem(vehicleId, why) return safely(function() return ensure():raiderProblem(vehicleId, why) end) end
 function M.empHotkey() return safely(function() return ensure():empHotkey() end) end
 function M.thiefLetGo() return safely(function() return ensure():thiefLetGo() end) end
 function M.thiefGoBack() return safely(function() return ensure():thiefGoBack() end) end
@@ -4322,7 +4597,14 @@ function M.tanksRead(vehicleId, litres)
   return safely(function() if active then active:tanksRead(vehicleId, litres) end end)
 end
 function M.onVehicleSpawned(vehicleId) return safely(function() if active then active:vehicleSpawned(vehicleId) end end) end
-function M.onVehicleResetted(vehicleId) return safely(function() if active then active:vehicleReset(vehicleId) end end) end
+function M.onVehicleResetted(vehicleId)
+  return safely(function()
+    if active then
+      active:vehicleReset(vehicleId)
+      active:trialVehicleReset(vehicleId)
+    end
+  end)
+end
 function M.reload() return safely(function() ensure():reload() end) end
 -- The game's traffic police (gameplay_police) hook this when a pursuit starts, ends or catches someone.
 function M.onPursuitAction(vehicleId, action, data)

@@ -29,8 +29,12 @@ function F.save(generation, lat, lon)
     resume = F.position(lat, lon), progression = { balance = 0, totalDistanceKm = 0 }, vehicle = { model = 'pickup' },
   }
 end
+-- The HUD pop-up's one showing (core.lua's hintHud) is taken as had, so it writes nothing in the other tests. Its own
+-- tests set the file to false: not had yet.
+F.HUD_HINT_FILE = '/settings/earthFreight/hudhint.json'
 function F.io(files)
   local io = { files = files or {}, writes = 0, directories = 0 }
+  if io.files[F.HUD_HINT_FILE] == nil then io.files[F.HUD_HINT_FILE] = { shown = true } end
   io.exists = function(path)
     if io.existsFails then error('permission denied') end
     return io.files[path] ~= nil
@@ -224,6 +228,7 @@ function F.garage()
     if self.trailers[target] then
       if type(config) == 'table' then self.trailers[target].fitted = F.copy(config.parts)
       elseif type(config) == 'string' then self.trailers[target].fitted = { deck = 'flatbed_deck' } end
+      self.trailers[target].damage = 0 -- a respawn leaves it as new
       self.trailerRepairs = self.trailerRepairs + 1
       return true
     end
@@ -286,6 +291,7 @@ function F.controller(options)
     streetView = options.streetView, openUrl = options.openUrl, multiplayer = options.multiplayer,
     nametagsOff = options.nametagsOff, pickupWorld = options.pickupWorld, layout = options.layout, layouts = options.layouts,
     freightScene = options.freightScene, freightCatalog = options.freightCatalog,
+    trialWorld = options.trialWorld,
     trigger = function(name, view) events[#events + 1] = { name = name, data = F.copy(view) } end,
     log = function(level, tag, message) logs[#logs + 1] = message end })
   -- Damage set in a test is a crash, not the car settling after a spawn: no settle time unless asked for.
@@ -319,5 +325,35 @@ function F.drive(c, a, to)
   end
   a.pose = F.copy(to); c:tick(2)
   c:tick(0.6); c:tick(0.6)
+end
+-- Stand-in for a time trial's game side (timeTrial/world.lua): a flat world around a point, the car where a test puts
+-- it (game metres: x east, y north), what was set down, held still and drawn.
+function F.trialWorld(lat0, lon0)
+  local geoMod = require('earthFreight/timeTrial/geo')
+  local frame = geoMod.flatFrame(lat0, lon0, 0)
+  local w = { carNow = nil, placed = 0, frozen = false, draws = 0, gpsSet = {}, epoch = 0, ready = true }
+  w.geo = {
+    toGame = function(lat, lon, alt) local x, y, z = frame.toGame(lat, lon, alt); return { x = x, y = y, z = z } end,
+    toGeo = function(p) return frame.toGeo(p.x, p.y, p.z) end,
+    originEpoch = function() return w.epoch end,
+    ready = function() return w.ready end,
+    rebasing = function() return false end,
+    onRebased = function() w.epoch = w.epoch + 1 end,
+    headingToGame = function(lat, lon, alt, heading)
+      local r = math.rad(heading or 0)
+      return { x = math.sin(r), y = math.cos(r), z = 0 }
+    end,
+  }
+  -- The car at a route point (lat, lon, alt), stopped unless speed is given.
+  function w:at(point, speed)
+    self.carNow = { id = 1, pos = self.geo.toGame(point.lat, point.lon, point.alt), speed = speed or 0, dir = { x = 0, y = 1 } }
+  end
+  function w:car() return self.carNow end
+  function w:placeAtStart() self.placed = self.placed + 1; return true end
+  function w:freeze(on) self.frozen = on and true or false end
+  function w:refreeze() end
+  function w:draw() self.draws = self.draws + 1 end
+  function w:gps(point) self.gpsSet[#self.gpsSet + 1] = point or false end
+  return w
 end
 return F

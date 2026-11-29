@@ -176,6 +176,27 @@ function M.at(point)
   return best, bestDistance
 end
 
+-- Business freight shares the economy only when its geographic pin is inside a town.
+-- Keep results for recently seen IDs even when a catalog tile is evicted.
+local economicTowns, economicOrder, economicSlot = {}, {}, 1
+function M.economicTown(place)
+  if not place or place.type ~= 'business' then return place end
+  local entry = economicTowns[place.id]
+  if entry and entry.latitude == place.latitude and entry.longitude == place.longitude then
+    return entry.town
+  end
+  M.ensure(place)
+  local town = M.at(place)
+  if not entry then
+    local old = economicOrder[economicSlot]
+    if old then economicTowns[old] = nil end
+    economicOrder[economicSlot] = place.id
+    economicSlot = economicSlot % 1024 + 1
+  end
+  economicTowns[place.id] = { latitude = place.latitude, longitude = place.longitude, town = town }
+  return town
+end
+
 local function byDistance(a, b)
   if a.metres ~= b.metres then return a.metres < b.metres end
   return a.place.id < b.place.id
