@@ -1,44 +1,49 @@
 {
-  "earthFreight_delivery_flag": {
-    "name": "earthFreight_delivery_flag",
-    "mapTo": "earthFreight_delivery_flag",
+  "earthFreight_delivery_flag_v2": {
+    "name": "earthFreight_delivery_flag_v2",
+    "mapTo": "earthFreight_delivery_flag_v2",
     "class": "Material",
     "version": 1.5,
     "activeLayers": 1,
     "Stages": [
       {
-        "baseColorMap": "/art/shapes/earthFreight/delivery_flag.color.png",
+        "baseColorMap": "/art/shapes/earthFreight/delivery_flag_v2.color.png",
         "roughnessFactor": 0.85
       }
     ]
   },
-  "earthFreight_delivery_flag_pole": {
-    "name": "earthFreight_delivery_flag_pole",
-    "mapTo": "earthFreight_delivery_flag_pole",
+  "earthFreight_delivery_flag_v2_pole": {
+    "name": "earthFreight_delivery_flag_v2_pole",
+    "mapTo": "earthFreight_delivery_flag_v2_pole",
     "class": "Material",
     "version": 1.5,
     "activeLayers": 1,
     "Stages": [
       {
         "baseColorFactor": [
-          0.12,
-          0.12,
-          0.12,
+          0.025,
+          0.025,
+          0.025,
           1
         ],
         "roughnessFactor": 0.65
       }
     ]
   },
-  "earthFreight_delivery_flag_sleeve": {
-    "name": "earthFreight_delivery_flag_sleeve",
-    "mapTo": "earthFreight_delivery_flag_sleeve",
+  "earthFreight_delivery_flag_v2_trim": {
+    "name": "earthFreight_delivery_flag_v2_trim",
+    "mapTo": "earthFreight_delivery_flag_v2_trim",
     "class": "Material",
     "version": 1.5,
     "activeLayers": 1,
     "Stages": [
       {
-        "baseColorMap": "/art/shapes/earthFreight/delivery_flag_sleeve.color.png",
+        "baseColorFactor": [
+          1,
+          0.862745,
+          0,
+          1
+        ],
         "roughnessFactor": 0.85
       }
     ]

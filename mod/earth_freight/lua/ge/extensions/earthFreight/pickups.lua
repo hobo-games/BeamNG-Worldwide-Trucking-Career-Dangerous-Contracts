@@ -218,7 +218,8 @@ function M.attach(c)
     if not place or not current or self.load and not freight then return nil end
     local sample = self.lastSample
     local heading = sample and (freight and self.onFoot and sample.cameraHeading or sample.heading) or self.heading
-    local spot = freight and self.onFoot and freight:pickupPoint(place) or self:pickupSpot(place)
+    local spot = freight and (self.onFoot and freight:pickupPoint(place) or freight:accessPoint(place))
+      or self:pickupSpot(place)
     local view = M.compass(current, spot, heading)
     if not view then return nil end
     view.name, view.radiusMetres = place.name, M.RADIUS
@@ -258,9 +259,9 @@ function M.attach(c)
     if not view then return nil end
     view.name = load.business and load.business.name or town.name .. (town.type == 'business' and '' or ' drop-off point')
     if town.type == 'business' and self.freight and not self.mp then
-      local inZone, metres, placed, radius = self.freight:proximity(town, current, self.onFoot)
+      local inZone, metres, placed, radius = self.freight:proximity(town, current, self.onFoot, nil, true)
       view.door, view.inZone, view.radiusMetres = placed, inZone, radius
-      if self.onFoot and metres then view.distanceMetres = metres end
+      if metres then view.distanceMetres = metres end
     else
       view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
       view.inZone = view.distanceMetres <= view.radiusMetres

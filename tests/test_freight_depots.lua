@@ -96,9 +96,9 @@ local stale = footprints
 reset()
 stale({ complete = true, buildings = { {} } })
 T.eq(placed, 0, 'a stale footprint cannot spawn after a rebase')
-F.drive(c, a, location.destination(atDepot, 0, 51))
+F.drive(c, a, location.destination(atDepot, 0, 63))
 T.check(not c:takeJob(job.id), 'vehicle pickup is blocked beyond 50 metres')
-F.drive(c, a, location.destination(atDepot, 0, 49))
+F.drive(c, a, location.destination(atDepot, 0, 61))
 T.check(freightOffer().allowed, 'vehicle pickup within 50 metres is available even while checking for a door')
 footprints({ complete = true, buildings = {} })
 T.check(freightOffer().allowed, 'a missing facade falls back to the business pickup')
@@ -360,5 +360,29 @@ testedSign:delete()
 unwantedCollision, deleted = true, false
 T.eq(entrance.showSign(signSite), nil, 'a changed world ray rejects a collidable prop')
 T.check(deleted, 'a prop that fails the collision check is removed')
+
+-- A stand can be placed beside a road away from the supplier's catalog pin.
+local access = location.destination(atDepot, 90, 70)
+local roadsideStop = places.business(string.rep('d', 32), 'Roadside receiver', atDepot.latitude, atDepot.longitude, 'warehouse')
+local roadAdapter = F.adapter()
+function roadAdapter:watchEntranceFrame() return function() end end
+function roadAdapter:entranceFrame() return 0, 0, { x = 0, y = 0, z = 0 } end
+function roadAdapter:entranceGeo() return access end
+local roadsideScene = {
+  signSite = function() return { access = { x = 1 } } end,
+  showSign = function() return { delete = function() end } end,
+}
+local depots = require('earthFreight/freightDepots').new(roadAdapter, roadsideScene, function() end)
+depots:update(atDepot, nil, 1, nil, roadsideStop)
+T.near(location.distance(access, depots:accessPoint(roadsideStop)), 0, 0.01, 'GPS uses resolved shoulder')
+T.check(depots:proximity(roadsideStop, access, false), 'cab can collect at the shoulder')
+T.check(not depots:proximity(roadsideStop, atDepot, false), 'new pickups follow the resolved shoulder')
+T.check(depots:proximity(roadsideStop, atDepot, false, nil, true), 'accepted deliveries retain the saved pin')
+local withoutCatalog = F.controller({ freightScene = {} })
+local board = withoutCatalog:board(roadsideStop)
+T.check(#board > 0, 'a saved business can use ordinary fallback before catalog discovery')
+for _, offer in ipairs(board) do
+  T.check(offer.origin == roadsideStop and offer.destination ~= nil, 'business board never emits native town-only rows')
+end
 
 T.done('Freight depots')

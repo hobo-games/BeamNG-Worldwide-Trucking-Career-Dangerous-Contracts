@@ -146,6 +146,8 @@ class InstalledHooksTest(unittest.TestCase):
         self.assertEqual(state['load']['goodId'], job['goodId'])
         self.assertIsNone(state['fuelRuns'], 'a resumed load suppresses dedicated fuel offers')
         self.assertIsNone(state['town']['pickup'], 'a resumed load suppresses the town pickup')
+        self.assertTrue(self.core.gpsToDelivery())
+        self.assertEqual(self.lua.eval('fakeEarth.gps[#fakeEarth.gps].name'), state['load']['to'])
         self.lua.execute("""
           local places = require('earthFreight/places')
           require('fixtures').drive({ tick = function(_, dt) earthFreight_core.onPreRender(dt) end },
@@ -156,6 +158,15 @@ class InstalledHooksTest(unittest.TestCase):
         self.assertIsNone(state['load'])
         self.assertIsNotNone(state['fuelRuns'], 'native fuel discovery resumes after delivery')
         self.assertIsNotNone(state['town']['pickup'], 'native town pickup returns after delivery')
+        next_job = next(j for j in state['town']['jobs'].values() if j['allowed'])
+        self.assertTrue(self.core.takeJob(next_job['id']))
+        self.assertFalse(self.core.abandonJob(), 'confirmation preserves the load')
+        self.assertIsNotNone(self.core.getState()['load'])
+        self.assertTrue(self.core.abandonJob())
+        state = self.core.getState()
+        self.assertIsNone(state['load'])
+        self.assertIsNotNone(state['fuelRuns'], 'native fuel discovery resumes after abandonment')
+        self.assertIsNotNone(state['town']['pickup'], 'native town pickup returns after abandonment')
 
     def take_business_job_through_hud(self, on_foot):
         self.lua.globals().walkToAccept = on_foot

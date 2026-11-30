@@ -4,6 +4,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 ## Coming next
 
+- **Find your active delivery from Dispatch.** The Town page names the destination and can put the delivery back on GPS. Freight flags use a fresh texture and separate fabric and pole materials.
+
 - **Freight doors and roadside pickup points.** The walk-up prompt opens the shared board when an insurance offer is visible. Businesses can share one entrance, and the delivery prompt prioritises the active destination there. Town pickup flags move to a clear roadside location when Earth can resolve one.
 
 - **Take jobs directly from the Town tab.** When you reach a business or town pickup, the row buttons show which offers you can take. At a freight door, the walk-up prompt opens the shared board or completes the delivery.

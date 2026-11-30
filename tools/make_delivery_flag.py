@@ -1,4 +1,4 @@
-"""Generate the shared delivery flag atlas and the stock pole's yellow sleeve."""
+"""Generate the shared delivery flag atlas."""
 
 import argparse
 from pathlib import Path
@@ -38,13 +38,9 @@ def main():
     draw = ImageDraw.Draw(fabric)
     for word, box in WORDS:
         paint_word(draw, args.font, word, box)
-    fabric.save(ASSETS / "delivery_flag.color.png")
-
-    sleeve = Image.new("RGB", (256, 16), YELLOW)
-    # The derived mesh uses U = clamp(x * 4, 0, 1). The sleeve starts just
-    # outside the straight support's 4.3 cm maximum positive x coordinate.
-    ImageDraw.Draw(sleeve).rectangle((0, 0, 47, 15), fill=(38, 38, 36))
-    sleeve.save(ASSETS / "delivery_flag_sleeve.color.png")
+    # Keep the existing placement and design in normalized UV space. The
+    # power-of-two asset prevents odd dimensions during TextureCooker import.
+    fabric.resize((1024, 512), Image.Resampling.LANCZOS).save(ASSETS / "delivery_flag_v2.color.png")
 
 
 if __name__ == "__main__":

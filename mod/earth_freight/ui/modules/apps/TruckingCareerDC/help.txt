@@ -66,6 +66,7 @@ Yellow DELIVERIES HERE flags mark freight pickups. Stop within {freightVehicleMe
 Nearby on the Route page lists towns and businesses. Select GPS beside a business to route to its pickup. The distance filter also sets the board's delivery range.
 Business jobs use compatible cargo and a minimum of {freightMinMetres} m straight-line separation. Businesses inside a town share that town's demand and shortage bonuses.
 Finish or abandon your current contract before taking another job or loading a dedicated fuel run.
+If you lose the route, use GPS to delivery on the Town page to restore it.
 
 # fuel | Fuel runs and tankers
 Fuel runs are long hauls of fuel, {fuelRunMinKm} to {fuelRunMaxKm} km, from a depot in a quiet regional town out to a country petrol station. The further you go, the more they pay.

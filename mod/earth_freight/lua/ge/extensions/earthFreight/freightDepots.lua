@@ -107,7 +107,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
     return nearest and nearest.town
   end
 
-  function d:proximity(stop, current, onFoot, live)
+  function d:proximity(stop, current, onFoot, live, accepted)
     local marker = markers[stop.id]
     local hit = marker and marker.entrance and marker.entrance.hit
     local metres, radius
@@ -122,7 +122,9 @@ function M.new(adapter, scene, report, catalog, townPickup)
       end
       radius = M.WALK_RADIUS
     else
-      metres, radius = location.distance(current, stop), M.VEHICLE_RADIUS
+      metres, radius = location.distance(current, self:accessPoint(stop)), M.VEHICLE_RADIUS
+      -- A saved delivery keeps its original pin valid if new scenery resolves a different approach.
+      if accepted then metres = math.min(metres or math.huge, location.distance(current, stop) or math.huge) end
     end
     return (not onFoot or hit ~= nil) and metres ~= nil and metres <= radius, metres, hit ~= nil, radius
   end
@@ -151,7 +153,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
     return point or stop, point
   end
 
-  function d:compass(current, heading)
+  function d:compass(current, heading, onFoot)
     if not current or (next(self.towns) == nil and not localTown and not catalog) then return nil end
     local best, seen = nil, {}
     -- Discovery covers 3 km around each town, so any pickup within 3 km is linked to a town within 6 km.
@@ -159,6 +161,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
       for _, depot in ipairs(self:depots(town.id) or {}) do
         seen[depot.id] = true
         local point, door = self:pickupPoint(depot)
+        if not onFoot then point = self:accessPoint(depot) end
         local view = pickups.compass(current, point, heading)
         if view and view.distanceMetres <= SEARCH_RADIUS and (not best or view.distanceMetres < best.distanceMetres
             or view.distanceMetres == best.distanceMetres and depot.id < best.id) then
@@ -170,6 +173,7 @@ function M.new(adapter, scene, report, catalog, townPickup)
     for _, row in ipairs(self:catalogNearby(current, 'approach')) do
       if not seen[row.place.id] then
         local point, door = self:pickupPoint(row.place)
+        if not onFoot then point = self:accessPoint(row.place) end
         local view = pickups.compass(current, point, heading)
         if view and (not best or view.distanceMetres < best.distanceMetres) then
           view.id, view.name, view.catalog, view.door = row.place.id, row.place.name, true, door ~= nil

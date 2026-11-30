@@ -724,6 +724,7 @@
         <div ng-if="data.load.destination" class="ef-sec">
           <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('dropoff')" aria-expanded="{{isOpen('dropoff')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('dropoff') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Drop-off: <span ng-if="data.load.business">{{data.load.business.name}}, </span>{{data.load.to}}</div><span class="ef-sum">coordinates, if the GPS is missing</span></div></div>
           <div ng-if="isOpen('dropoff')" class="ef-sb">
+            <button type="button" ng-click="gpsToDelivery()" ng-disabled="!data.gpsAllowed" style="margin-bottom:4px;">GPS to delivery</button>
             <div style="display:flex;gap:6px;">
               <input aria-label="Drop-off coordinates (latitude, longitude)" type="text" readonly ng-value="coordinates(data.load.destination)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
               <button type="button" aria-label="Copy drop-off coordinates" ng-click="copyCoordinates(data.load.destination)">Copy</button>
@@ -832,7 +833,11 @@
         </div>
       </div>
       <div ng-if="tab === 'town'">
-        <div ng-if="data.load" role="status" style="color:#f2c94c;">Finish or abandon the current delivery to take a job or load a fuel run.</div>
+        <div ng-if="data.load" style="margin:8px 0;">
+          <div role="status" style="color:#f2c94c;">Active delivery to <b>{{data.load.to}}</b>. Finish or abandon it to take another job or load a fuel run.</div>
+          <button type="button" ng-if="!data.load.drop" ng-disabled="!data.gpsAllowed" ng-click="gpsToDelivery()">GPS to delivery</button>
+          <button type="button" ng-click="openDesk('route')">Delivery details</button>
+        </div>
         <div ng-if="!data.load && !data.town && !boardButton(data) && !data.fuelRuns.hub" style="color:#c9d6d2;">Stop at a town or freight pickup to take jobs. The Route page lists nearby stops.</div>
         <div ng-if="boardButton(data)" class="ef-jobsboard" style="margin:8px 0;padding:10px 12px;border:2px solid #6fcf97;border-radius:8px;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="flex:1;min-width:0;"><span style="font-size:11px;font-weight:bold;letter-spacing:3px;color:#7fbfa6;">JOBS BOARD</span> <b style="color:#6fcf97;">&middot; you're at the {{boardName(data)}} pickup</b></div><button type="button" class="ef-q" ng-click="help('depot')" title="How this works" aria-label="How the jobs board works">?</button></div>
@@ -899,7 +904,7 @@
             <div style="flex:1;min-width:180px;"><span style="color:#f2c94c;font-weight:bold;">Only your boot: {{data.space.slots}} slots.</span> Fit Cargo Load boxes for bigger loads and bigger pay. The rear seat slot is the best place to start.</div>
             <button type="button" ng-click="openPartsMenu()" ng-disabled="data.garageLocked" ng-style="{opacity: data.garageLocked ? 0.5 : 1}" style="flex:none;padding:5px 10px;background:#f2c94c;color:#0c1318;font-weight:bold;border:1px solid #f2c94c;border-radius:4px;">Buy parts</button>
           </div>
-          <div ng-if="!(boardButton(data) && boardTown(data))" style="margin:8px 0;">
+          <div ng-if="!data.load && !(boardButton(data) && boardTown(data))" style="margin:8px 0;">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#c9d6d2;" role="group" aria-label="Distance">
               <span style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#f2f6f5;">Jobs</span>
               <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" aria-pressed="{{jobDistance() === o.id}}" title="{{o.id === 'short' ? 'Up to 8 km' : (o.id === 'medium' ? '8 to 13 km' : (o.id === 'long' ? '13 to 300 km' : 'Any distance'))}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold',borderColor:'#a7e5c9'} : {}" style="padding:1px 7px;border:1px solid #568d7a;border-radius:4px;">{{o.label}}</button>

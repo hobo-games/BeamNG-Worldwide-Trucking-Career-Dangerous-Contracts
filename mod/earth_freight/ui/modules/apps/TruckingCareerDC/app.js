@@ -653,6 +653,10 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var p = scope.data && scope.data.town && scope.data.town.pickup
         if (p && p.gpsAllowed) core('gpsToPickup()')
       }
+      scope.gpsToDelivery = function () {
+        var d = scope.data
+        if (d && d.gpsAllowed && d.load && !d.load.drop) core('gpsToDelivery()')
+      }
       fit()
       scope.openIntro = function (d) {
         if (scope.closeHelp) scope.closeHelp()

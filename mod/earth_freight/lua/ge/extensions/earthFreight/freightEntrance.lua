@@ -3,7 +3,6 @@ local pickupWorld = require('earthFreight/pickupWorld')
 local freightFlagShape = require('earthFreight/freightFlagShape')
 local M = {}
 local roadside = pickupWorld.new()
-local signShape = '/art/shapes/earthFreight/delivery_flag.dae'
 local signMaterials = '/art/shapes/earthFreight/main.materials.json'
 local stockLogged
 local asset = {
@@ -426,9 +425,9 @@ function M.showSign(site, existing)
   transform:setColumn(2, vec3(z.x, z.y, z.z))
   transform:setPosition(vec3(p.x, p.y, p.z))
   if existing then existing:setTransform(transform); return existing end
-  local shape = stock or signShape
+  local shape = stock or freightFlagShape.fallbackPath
   if not FS or not FS:fileExists(shape) then return nil end
-  if loadJsonMaterialsFile and not scenetree.findObject('earthFreight_delivery_flag') then
+  if loadJsonMaterialsFile and not scenetree.findObject('earthFreight_delivery_flag_v2') then
     loadJsonMaterialsFile(signMaterials)
   end
   local function probe(along, height)
@@ -463,7 +462,7 @@ function M.showSign(site, existing)
   end
   if stock and not stockLogged then
     stockLogged = true
-    if log then log('I', 'earthFreight', 'freight_flag: Johnson Valley mesh placed with isolated materials and collision disabled') end
+    if log then log('I', 'earthFreight', 'freight_flag: ' .. shape .. ' placed with isolated v2 materials and collision disabled') end
   end
   return sign
 end

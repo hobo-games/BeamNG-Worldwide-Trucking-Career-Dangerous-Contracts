@@ -1960,7 +1960,9 @@ function M.new(deps)
     local progression = self.profile and self.profile.progression
     local seed, now = progression and progression.jobsDone or 0, self.now()
     local freight = not self.mp and self.freight
-    if not place or not freight or not freight:hasLocations() then
+    -- A saved business may still be the active stop before live data is available.
+    if place and place.type == 'business' and not freight then return {} end
+    if not place or not freight or (place.type ~= 'business' and not freight:hasLocations()) then
       return self:withSpecialJobs(place, jobs.board(place, seed, self.needs, now, self.jobDistance))
     end
     local cache = self.freightBoards
@@ -2006,10 +2008,12 @@ function M.new(deps)
   end
 
   function c:freightInteractionProblem(place, stop, delivering)
-    local close, metres, door, radius = self.freight:proximity(stop, self.lastSample, self.onFoot)
+    local close, metres, door, radius = self.freight:proximity(stop, self.lastSample, self.onFoot, nil, delivering)
     local problem = self:tradeProblem(place, self.onFoot and door)
     if not problem and self.onFoot then
-      if not self.ownedParts or (location.distance(self.footCar, stop) or math.huge) > pickupLogic.freight.VEHICLE_RADIUS then
+      local parked = location.distance(self.footCar, self.freight:accessPoint(stop))
+      if delivering then parked = math.min(parked or math.huge, location.distance(self.footCar, stop) or math.huge) end
+      if not self.ownedParts or (parked or math.huge) > pickupLogic.freight.VEHICLE_RADIUS then
         problem = 'Park your truck within ' .. pickupLogic.freight.VEHICLE_RADIUS .. ' m of the business first.'
       elseif not close then
         problem = 'Walk up to the freight door at ' .. stop.name .. '.'
@@ -2290,9 +2294,11 @@ function M.new(deps)
   end
 
   -- Sets the GPS to the job's drop-off: its business when it has one, else its town's pickup point.
-  function c:gpsToJob()
+  function c:gpsToJob(requested)
     local load = self.load
-    if not load or load.drop or not self.configuration.autoGps or not self.adapter.setDestination then return false end
+    if not load or load.drop or (not requested and not self.configuration.autoGps)
+        or not self.adapter.setDestination then return false end
+    if requested and (self.state ~= 'READY' or not self.arrived or self.hire or self:awayFromJob()) then return false end
     local town = load.destination or places.get(load.to)
     local spot, access = self:jobDropSpot(true)
     local name = load.business and (load.business.name .. ', ' .. town.name) or town.name
@@ -3548,7 +3554,7 @@ function M.new(deps)
     local sample = self.lastSample
     local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading)
     local freightCompass = self.freight and not self.mp and not self.load and not self.hire
-      and self.freight:compass(current, heading or self.heading) or nil
+      and self.freight:compass(current, heading or self.heading, self.onFoot) or nil
     local nearbyRows = {}
     if current then
       local freight = not self.mp and self.freight
@@ -4539,6 +4545,7 @@ function M.gpsToDepot() return safely(function() return ensure():gpsToDepot() en
 function M.gpsToRun(job) return safely(function() return ensure():gpsToRun(id(job)) end) end
 function M.teleportToDepot() return safely(function() return ensure():teleportToDepot() end) end
 function M.deliverJob() return safely(function() return ensure():deliver() end) end
+function M.gpsToDelivery() return safely(function() return ensure():gpsToJob(true) end) end
 -- The HUD's answer about a real business for the job's town (see business.lua). The key, kind and
 -- coordinates are checked here; the name comes percent-encoded and is decoded and checked by the controller.
 local function businessKey(key) return type(key) == 'string' and #key <= 200 and not key:find('[^%w_:%-]') end
