@@ -212,7 +212,7 @@ function M.attach(c)
     end
   end
 
-  -- The current board's pickup point, for the Town tab, jobs board and minimised strip.
+  -- The current pickup point for the Town page and dash.
   function c:pickupView(place, current)
     local freight = place and place.type == 'business' and not self.mp and self.freight
     if not place or not current or self.load and not freight then return nil end

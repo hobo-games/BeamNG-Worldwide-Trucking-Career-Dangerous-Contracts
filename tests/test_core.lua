@@ -3314,6 +3314,31 @@ do
 end
 
 
+-- Mayday Rescue: Earth putting the car down on an edge (it reads a few hundred metres off for a moment) is not a hop
+-- that ends the run, but a real hop later is.
+do
+  local c, _, a = F.controller()
+  local mayday = require('earthFreight/mayday')
+  c:tick(0.1); c:tick(0.6)
+  local edge = F.copy(a.pose)
+  c.maydayRun = { round = 1, edge = 's', at = c.clock }
+  c.landing = { latitude = edge.latitude, longitude = edge.longitude, at = c.clock, mayday = true }
+  a.pose = location.destination(edge, 160, 475); c:tick(0.1)
+  T.check(c.maydayRun ~= nil, 'a jump by the landing spot just after landing keeps the run')
+  a.pose = F.copy(edge); c:tick(0.1)
+  T.check(c.maydayRun ~= nil, 'and so does the jump back')
+  c:tick(mayday.SETTLE_SECONDS + 1)
+  a.pose = location.destination(edge, 0, 450); c:tick(0.1)
+  T.eq(c.maydayRun, nil, 'once the car is down, a hop ends the run')
+  T.check(c.maydayFeedback:find('jumped ahead', 1, true), 'told why')
+  -- Straight after landing, a hop well away from the landing spot still ends it.
+  a.pose = F.copy(edge); c:tick(0.1); c:tick(0.6)
+  c.maydayRun = { round = 1, edge = 's', at = c.clock }
+  c.landing = { latitude = edge.latitude, longitude = edge.longitude, at = c.clock, mayday = true }
+  a.pose = location.destination(edge, 0, 1500); c:tick(0.1)
+  T.eq(c.maydayRun, nil, 'a hop far from the landing spot ends the run even just after landing')
+end
+
 T.done('Earth Freight controller')
 
 -- On foot, a teleport takes only the walker: the player is taken back to the car, and getting back in is no teleport.

@@ -362,6 +362,8 @@ function M.validate(s)
     raceCar = plainConfig({ model = r.model, vars = r.vars, paints = r.paints })
     if not raceCar or (r.worth ~= nil and not integer(r.worth, 0)) then return nil, 'invalid_identity' end
     raceCar.worth = r.worth
+    -- Road or Rally tyres (trials.TYRES); anything else is forgotten, and Road is used.
+    raceCar.tyres = (r.tyres == 'road' or r.tyres == 'rally') and r.tyres or nil
   end
   -- The weekly Time Trials times (trialRuns.lua): this week's best and medals for each track, and each track's record.
   local trialTimes = nil
@@ -384,7 +386,16 @@ function M.validate(s)
     end
     local best, medals, records = times(t.best), times(t.medals, true), times(t.records)
     if not best or not medals or not records then return nil, 'invalid_identity' end
-    trialTimes = { week = t.week, best = best, medals = medals, records = records }
+    -- Each record's checkpoint times, for the gap to it during a run. One that doesn't add up is dropped.
+    local splits, n = {}, 0
+    for id, list in pairs(type(t.splits) == 'table' and t.splits or {}) do
+      local ok = records[id] ~= nil and type(list) == 'table' and #list >= 1 and #list <= 64 and n < 64
+      for i = 1, ok and #list or 0 do
+        ok = ok and location.finite(list[i]) and list[i] >= 0 and list[i] <= 86400 and (i == 1 or list[i] >= list[i - 1])
+      end
+      if ok then splits[id], n = list, n + 1 end
+    end
+    trialTimes = { week = t.week, best = best, medals = medals, records = records, splits = splits }
   end
   local cargo = nil
   if s.load ~= nil then

@@ -1,38 +1,118 @@
-<div class="bngApp" ng-style="hud.minimised || intro.open ? {height:'auto',overflow:'visible',padding:'0',background:'none',border:'none',pointerEvents:'none'} : {height:'100%',overflow:'auto',padding:'12px 14px',background:'rgba(12,19,24,.9)',border:'1px solid #568d7a',pointerEvents:'auto'}" style="width:100%;box-sizing:border-box;color:#f2f6f5;font:14px/1.4 sans-serif;border-radius:8px;">
-  <style>@keyframes efArrive { 0%, 100% { background: rgba(12,19,24,.9); border-color: #568d7a; color: #f2f6f5 } 50% { background: #f2c94c; border-color: #f2c94c; color: #0c1318 } } .ef-arrive { animation: efArrive 1s ease-in-out infinite }
+<div class="bngApp" style="width:100%;height:auto;overflow:visible;padding:0;background:none;border:none;pointer-events:none;box-sizing:border-box;color:#f2f6f5;font:14px/1.4 sans-serif;border-radius:8px;">
+  <style>.ef-race { position: fixed; left: 0; right: 0; pointer-events: none; z-index: 2147483640; display: flex; flex-direction: column; align-items: center; font-family: 'Segoe UI', Roboto, Arial, sans-serif; text-shadow: 0 1px 3px rgba(0,0,0,.7) }
+    .ef-race-clock { background: rgba(8,10,12,.88); border-top: 3px solid #f2c94c; border-radius: 2px; padding: 6px 28px 8px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.5) }
+    .ef-race-time { font-size: 40px; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums; color: #fff; line-height: 1.05 }
+    .ef-race-bar { height: 3px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 5px } .ef-race-bar > div { height: 100%; background: #f2c94c }
+    .ef-light { width: 36px; height: 36px; border-radius: 50%; background: #16181a; border: 3px solid #000; box-shadow: inset 0 0 6px rgba(0,0,0,.9) }
+    .ef-light.on { background: #e10600; box-shadow: 0 0 12px rgba(225,6,0,.75) }
+    .ef-light.go { background: #00b74a; box-shadow: 0 0 12px rgba(0,183,74,.75) }
+    @keyframes efGo { 0% { transform: translateY(4px); opacity: 0 } 12% { transform: none; opacity: 1 } 75% { opacity: 1 } 100% { opacity: 0 } } .ef-go { animation: efGo 1.5s ease-out forwards }
+    @keyframes efPop { 0% { transform: translateY(-8px); opacity: 0 } 15% { transform: none; opacity: 1 } 80% { opacity: 1 } 100% { opacity: 0 } } .ef-pop { animation: efPop 3s ease-out forwards }
+    @keyframes efPopIn { 0% { transform: scale(1.25) } 100% { transform: none } } .ef-pop-in { animation: efPopIn .35s ease-out }
+    @keyframes efFlag { 0% { transform: scaleX(0) } 100% { transform: scaleX(1) } } .ef-flag-in { animation: efFlag .45s ease-out }
+    .ef-chequer { background-color: #fff; background-image: linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%), linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%); background-size: 12px 12px; background-position: 0 0, 6px 6px; height: 12px }
+    @keyframes efArrive { 0%, 100% { background: rgba(12,19,24,.9); border-color: #568d7a; color: #f2f6f5 } 50% { background: #f2c94c; border-color: #f2c94c; color: #0c1318 } } .ef-arrive { animation: efArrive 1s ease-in-out infinite }
     .ef-sec { border-top: 1px solid rgba(86,141,122,.35) } .ef-sh { display: flex; align-items: center; gap: 8px; padding: 6px 0 }
     .ef-hit { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer } .ef-ar { flex: none; width: 10px; font-size: 10px; color: #a7e5c9 }
     .ef-t { flex: none; font-weight: bold; color: #a7e5c9 } .ef-need .ef-t { color: #f2c94c } .ef-bad .ef-t { color: #eb5757 }
     .ef-sum { flex: 1; min-width: 0; text-align: right; font-size: 12px; color: #c9d6d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     .ef-sb { padding: 0 0 8px 18px } .ef-link { padding: 0; background: none; border: none; color: #a7e5c9; font-size: 12px; text-decoration: underline; cursor: pointer }
     .ef-strip { display: block; max-width: 440px; pointer-events: auto; padding: 5px 12px; background: rgba(12,19,24,.9); color: #f2f6f5; text-align: left; font: 14px/1.35 sans-serif; border: 1px solid #568d7a; border-radius: 8px; cursor: pointer }
-    .ef-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .ef-line { overflow-wrap: anywhere }
     .ef-coffee { flex: none; white-space: nowrap; padding: 1px 8px; font-size: 12px; color: #c9ad5f; background: none; border: 1px solid rgba(201,173,95,.55); border-radius: 4px; cursor: pointer }
     .ef-coffee:hover { color: #f2c94c; border-color: #f2c94c }
     .ef-q { flex: none; display: inline-block; width: 17px; height: 17px; padding: 0; margin-left: 2px; border-radius: 50%; border: 1px solid #a7e5c9; background: none; color: #a7e5c9; font: bold 11px/15px sans-serif; text-align: center; vertical-align: middle; cursor: pointer }
     .ef-q:hover { background: #a7e5c9; color: #0c1318 }
-    .ef-gps { background:#eee; color:#0c1318; border:1px solid #568d7a; border-radius:4px; cursor:pointer }
-    .ef-gps:disabled { opacity:.5; cursor:default }
     .ef-chip { padding: 3px 10px; background: none; border: 1px solid #568d7a; border-radius: 12px; color: #c9d6d2; font-size: 13px; cursor: pointer }
     .ef-chip:hover { border-color: #a7e5c9 } .ef-chip-on { background: #a7e5c9; color: #0c1318; font-weight: bold; border-color: #a7e5c9 }
     @keyframes efHelpGlow { 0%, 100% { box-shadow: 0 0 0 rgba(242,201,76,0) } 50% { box-shadow: 0 0 10px rgba(242,201,76,.9) } } .ef-help-new { background: #f2c94c !important; color: #0c1318 !important; border-color: #f2c94c !important; animation: efHelpGlow 1.6s ease-in-out infinite }
-    .ef-mayday { box-sizing: border-box; padding: 8px 10px; border: 2px solid #eb5757; border-radius: 6px; background: rgba(12,19,24,.94); color: #f2f6f5; font: 13px/1.4 sans-serif; text-align: left; box-shadow: 0 0 18px rgba(235,87,87,.35) }</style>
-  <button type="button" ng-if="hud.minimised && !intro.open" ng-click="setMinimised(false)" ng-class="{'ef-arrive': atDestination(data)}" ng-style="hudAlert(data) === 'bad' ? {borderColor:'#eb5757'} : {}" class="ef-strip" title="{{atDestination(data) ? 'You are there: open the HUD to deliver' : 'Open the Worldwide Trucking HUD'}}">
-    <div class="ef-line" style="display:flex;align-items:center;gap:10px;">
-      <span ng-if="data.balance != null" style="flex:none;font-size:22px;font-weight:900;">${{data.balance | number:0}}</span>
-      <span ng-if="data.balance == null" style="font-weight:bold;letter-spacing:1px;">Worldwide Trucking</span>
-      <span ng-if="data.balance != null && (trip(data) || flashBad(data) || data.fuel || pickupStrip(data))" aria-hidden="true" style="flex:none;width:1px;height:20px;background:#568d7a;"></span>
-      <span ng-if="flashBad(data)" class="ef-line" style="font-weight:bold;color:#eb5757;">{{data.flash.title}}</span>
-      <span ng-if="!flashBad(data) && atDestination(data)" class="ef-line" style="font-weight:bold;">{{data.beacon && data.beacon.pickUpAllowed ? 'PICK IT UP' : 'DELIVER HERE'}}<span ng-if="trip(data)"> &middot; ${{trip(data).pay | number:0}}</span></span>
-      <span ng-if="!flashBad(data) && !atDestination(data) && trip(data)" class="ef-line"><span ng-if="data.load.point.arrow != null && !data.load.point.inZone" aria-hidden="true" ng-style="arrowStyle(data.load.point)" style="display:inline-block;margin-right:3px;color:#f2c94c;">&#8593;</span><b ng-style="{color: trip(data).danger ? '#eb5757' : '#f2f6f5'}"><span ng-if="data.load.point.arrow == null" aria-hidden="true">&rarr; </span>{{trip(data).to}}</b><span ng-if="trip(data).metres != null" style="color:#c9d6d2;"> {{distance(trip(data).metres)}}<span ng-if="trip(data).letters"> {{trip(data).letters}}</span></span> <b style="color:#6fcf97;">${{trip(data).pay | number:0}}</b></span>
-      <span ng-if="!flashBad(data) && !atDestination(data) && !trip(data) && pickupStrip(data)" class="ef-line" title="{{data.freightCompass.name || 'The town pickup point'}}"><span ng-if="data.freightCompass.arrow != null" aria-hidden="true" ng-style="arrowStyle(data.freightCompass)" style="display:inline-block;margin-right:3px;color:#a7e5c9;">&#8593;</span><b style="color:#a7e5c9;">{{data.freightCompass ? (data.freightCompass.door ? 'Freight door' : 'Freight pickup') : 'Pickup'}}</b> <span style="color:#c9d6d2;">{{distance(pickupStrip(data).distanceMetres)}}<span ng-if="pickupStrip(data).letters"> {{pickupStrip(data).letters}}</span></span></span>
-      <span ng-if="!flashBad(data) && !atDestination(data) && !trip(data) && !pickupStrip(data) && data.fuel" style="flex:none;color:#c9d6d2;" title="Fuel in the tank"><span aria-hidden="true" style="display:inline-block;width:40px;height:7px;border-radius:4px;background:#33423f;vertical-align:middle;overflow:hidden;"><span ng-style="fuelStyle(data.fuel)" style="display:block;height:100%;"></span></span> {{data.fuel.litres | number:0}} L</span>
-      <span ng-if="hudAlert(data) && !atDestination(data)" ng-style="{color: hudAlert(data) === 'waiting' ? '#f2c94c' : '#eb5757'}" aria-label="needs attention" style="flex:none;">&#9679;</span>
+    .ef-mayday { box-sizing: border-box; padding: 8px 10px; border: 2px solid #eb5757; border-radius: 6px; background: rgba(12,19,24,.94); color: #f2f6f5; font: 13px/1.4 sans-serif; text-align: left; box-shadow: 0 0 18px rgba(235,87,87,.35) }
+    .ef-dash { display: block; box-sizing: border-box; max-width: 440px; pointer-events: auto; padding: 6px 10px; background: rgba(12,19,24,.92); color: #f2f6f5; font: 14px/1.35 sans-serif; border: 1px solid #568d7a; border-radius: 8px }
+    .ef-dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid rgba(86,141,122,.35) }
+    .ef-dhead .ef-coffee { margin-left: auto; padding: 1px 6px; font-size: 11px }
+    .ef-dtitle { flex: 1 1 auto; font-size: 15px; font-weight: 900; font-style: italic; letter-spacing: 1px; line-height: 1.2; color: #f2c94c }
+    .ef-dby { white-space: nowrap; font-size: 11px; letter-spacing: 0; color: #c9ad5f }
+    .ef-dbtn.ef-desk-btn { padding: 3px 20px; font-size: 17px; font-weight: 900; letter-spacing: 1px; background: #a7e5c9; border: 2px solid #a7e5c9; color: #0c1318; border-radius: 6px; box-shadow: 0 0 10px rgba(167,229,201,.45) }
+    .ef-dbtn.ef-desk-btn:hover { background: #c4f0dc; border-color: #c4f0dc }
+    .ef-dline { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(86,141,122,.35); cursor: pointer }
+    .ef-dbtn { flex: none; padding: 1px 8px; font-size: 13px; border: 1px solid #568d7a; border-radius: 4px; cursor: pointer }
+    .ef-corner > div { box-sizing: border-box; max-width: 440px; margin: 6px 0 0 !important; background: rgba(12,19,24,.94); color: #f2f6f5; font: 13px/1.4 sans-serif; pointer-events: auto }
+    .ef-toast { position: fixed; left: 50%; top: 9%; transform: translateX(-50%); z-index: 2147483645; width: 460px; max-width: 92vw; box-sizing: border-box; padding: 12px 18px; background: rgba(12,19,24,.96); border: 2px solid #6fcf97; border-radius: 12px; text-align: center; pointer-events: none; box-shadow: 0 6px 24px rgba(0,0,0,.6) }
+    .ef-rail { flex: none; width: 176px; display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-right: 1px solid rgba(86,141,122,.5); overflow-y: auto }
+    .ef-rail > button { display: block; width: 100%; text-align: left; padding: 8px 16px; background: none; border: none; border-radius: 0; color: #c9d6d2; font: bold 15px sans-serif; cursor: pointer }
+    .ef-rail > button:hover { background: rgba(86,141,122,.18) } .ef-rail > button.ef-on { background: rgba(86,141,122,.35); color: #f2f6f5; box-shadow: inset 3px 0 #a7e5c9 }
+    .ef-panel { flex: 1; min-height: 0; overflow: auto; padding: 10px 18px 16px }
+    .ef-p-garage > div, .ef-p-route > div { column-count: 2; column-gap: 24px } .ef-p-garage .ef-sec, .ef-p-route .ef-sec, .ef-p-garage > div > div, .ef-p-route > div > div { break-inside: avoid }
+    .ef-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }</style>
+  <div ng-if="!intro.open" class="ef-dash" ng-class="{'ef-arrive': atDestination(data)}" ng-style="hudAlert(data) === 'bad' ? {borderColor:'#eb5757'} : {}">
+    <div class="ef-dhead">
+      <span class="ef-dtitle">A TRUCKING CAREER <span class="ef-dby">by MM</span></span>
+      <button type="button" ng-click="copySupport()" class="ef-coffee" title="Copies ko-fi.com/madmerick so you can paste it into your web browser. This mod will always be free to play.">{{hud.supportCopied ? 'Ko-fi link copied' : 'Buy MadMerick a coffee'}}</button>
     </div>
-    <div ng-if="data.where" class="ef-line" style="font-size:14px;color:#c9d6d2;"><b style="color:#f2f6f5;">{{data.where.title}}</b><span ng-if="data.where.area"> &middot; {{data.where.area}}</span><span ng-if="data.where.street" style="color:#a7e5c9;"> &middot; {{data.where.street}}</span></div>
-    <div ng-if="data.where && data.turf" class="ef-line" style="font-size:13px;font-weight:bold;" ng-style="{color: (data.turf.mine || data.turf.corp) ? '#6fcf97' : '#f2994a'}"><span ng-if="data.turf.mine">Your turf &middot; up to +{{data.turf.percent}}% pay</span><span ng-if="data.turf.corp">Your corp's turf &middot; up to +{{data.turf.percent}}% pay</span><span ng-if="!data.turf.mine && !data.turf.corp">{{data.turf.owner || 'Another trucker'}}'s turf &middot; {{data.turf.toll}}% toll on deliveries here</span></div>
-  </button>
-  <div ng-if="hud.minimised && !intro.open && thiefCard(data)" role="alert" class="ef-mayday" ng-style="robberyGood(data.thief) ? {borderColor:'#6fcf97'} : {}" style="max-width:440px;margin-top:6px;pointer-events:auto;">
+    <div ng-if="hud.supportCopied" role="status" style="font-size:12px;color:#c9ad5f;margin-bottom:4px;">Paste it into your web browser. Thank you!</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;">
+      <span ng-if="data.balance != null" title="Your money" style="flex:none;font-size:22px;font-weight:900;">${{data.balance | number:0}}</span>
+      <span ng-if="data.fuel" title="Fuel in the tank" style="flex:none;font-size:12px;color:#c9d6d2;"><span aria-hidden="true" style="display:inline-block;width:40px;height:7px;border-radius:4px;background:#33423f;vertical-align:middle;overflow:hidden;"><span ng-style="fuelStyle(data.fuel)" style="display:block;height:100%;"></span></span> {{data.fuel.litres | number:0}} L</span>
+      <span ng-if="data.vehicle.model" class="ef-line" style="flex:1 1 90px;min-width:0;font-size:12px;color:#c9d6d2;" title="The car you're in">{{data.vehicle.model}}</span>
+      <span style="flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;">
+      <button type="button" ng-if="unsaved(data) && data.saveAllowed" ng-click="save()" title="Keep your money and progress now. The game also saves itself after a delivery, a purchase, a repair or a relocation." class="ef-dbtn" style="background:none;border-color:#f2c94c;color:#f2c94c;font-weight:bold;">Save</button>
+      <button type="button" ng-if="stuckButton(data)" ng-click="toggleStuck()" aria-pressed="{{stuckCard(data)}}" title="Fell through the ground or stuck? Recover rig, or tow your car to you" class="ef-dbtn">Stuck?</button>
+      <button type="button" ng-click="help()" ng-class="{'ef-help-new': !helpState.seen}" title="How to play: every part of the game explained" aria-label="Help: how to play" class="ef-dbtn">?</button>
+      <button type="button" ng-click="openDesk()" title="Open Dispatch: jobs, garage, travel, your base and races" class="ef-dbtn ef-desk-btn">Dispatch<span ng-if="hudAlert(data) && !atDestination(data)" ng-style="{color: hudAlert(data) === 'waiting' ? '#8a6d00' : '#b3261e'}" aria-label="needs attention"> &#9679;</span></button>
+      </span>
+    </div>
+    <div ng-if="atDestination(data)" class="ef-dline ef-line" style="font-weight:bold;font-size:15px;">{{data.beacon && data.beacon.pickUpAllowed ? 'PICK IT UP' : 'DELIVER HERE'}}<span ng-if="trip(data)"> &middot; ${{trip(data).pay | number:0}}</span> <span style="font-weight:normal;font-size:12px;">&middot; press the button in the middle of the screen</span></div>
+    <div ng-if="!atDestination(data) && data.load && !data.sightseeing.on" class="ef-dline" role="button" tabindex="0" ng-click="openDesk('route')" title="Your job: open the Route page for the drop-off, nearby towns and Abandon">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div ng-if="dashArrow(data)" aria-hidden="true" title="Straight up is the way you're facing" ng-style="arrowStyle(dashArrow(data))" style="flex:none;width:30px;height:30px;color:#f2c94c;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
+        <div style="flex:1;min-width:0;">
+          <div class="ef-line" style="font-size:15px;font-weight:bold;" ng-style="{color: trip(data).danger ? '#eb5757' : '#f2f6f5'}">&rarr; {{trip(data).to}}<span ng-if="trip(data).metres != null" title="{{data.load.drop ? 'Distance left to the spot, in a straight line' : 'Distance left by road, roughly: straight line × 1.3'}}" style="color:#f2f6f5;"> &middot; <span ng-if="!data.load.drop && !atShop(data)">&asymp;</span>{{distance(trip(data).metres)}}<span ng-if="data.load.direction" style="font-weight:normal;color:#c9d6d2;"> {{data.load.direction}}</span></span></div>
+          <div class="ef-line" style="font-size:12px;color:#c9d6d2;"><span ng-if="data.load.beacon" style="color:#eb5757;">A package, no questions</span><span ng-if="!data.load.beacon && !data.load.litres">{{data.load.units}} {{data.load.good | lowercase}}</span><span ng-if="!data.load.beacon && data.load.litres">{{data.load.litres | number:0}} L of {{data.load.good | lowercase}}</span> &middot; {{data.load.kg | number:0}} kg &middot; from {{data.load.from}}<span ng-if="data.load.fuelRun" style="color:#f2994a;"> &middot; fuel run</span></div>
+        </div>
+        <div title="Paid on delivery" style="flex:none;font-size:18px;font-weight:900;color:#6fcf97;">${{data.load.pay | number:0}}</div>
+      </div>
+      <div ng-if="data.load.rockets" style="font-size:12px;font-weight:bold;color:#eb5757;">JATO rockets were fitted on this job, so it pays nothing.</div>
+      <div ng-if="data.load.business && !data.load.business.near" class="ef-line" style="font-size:12px;color:#c9d6d2;">{{data.load.business.kind}} in {{data.load.to}} &middot; stop within {{data.load.business.radiusMetres}} m of the spot out front</div>
+      <div ng-if="data.load.business.near && !data.load.business.inZone" role="status" style="font-size:13px;font-weight:bold;color:#f2c94c;">{{data.load.business.distanceMetres | number:0}} m to {{data.load.business.name}} &middot; pull up out front</div>
+      <div ng-if="data.load.business.inZone" style="font-size:13px;font-weight:bold;color:#6fcf97;">At {{data.load.business.name}}</div>
+      <div ng-if="data.load.business.inZone && data.load.business.delivery.problem" style="font-size:12px;color:#c9d6d2;">{{data.load.business.delivery.problem}}</div>
+      <div ng-if="data.load.point.near && !data.load.point.inZone" role="status" style="font-size:13px;font-weight:bold;color:#f2c94c;">{{data.load.point.distanceMetres | number:0}} m to the {{data.load.to}} drop-off point &middot; stop within {{data.load.point.radiusMetres}} m</div>
+      <div ng-if="data.load.point.inZone" style="font-size:13px;font-weight:bold;color:#6fcf97;">At the {{data.load.to}} drop-off point</div>
+    </div>
+    <div ng-if="!atDestination(data) && !data.load && pickupStrip(data)" class="ef-dline" role="button" tabindex="0" ng-click="openDesk('town')" title="The town's pickup point, where jobs are taken" style="display:flex;align-items:center;gap:8px;">
+      <div ng-if="pickupStrip(data).arrow != null" aria-hidden="true" ng-style="arrowStyle(pickupStrip(data))" style="flex:none;width:28px;height:28px;color:#a7e5c9;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
+      <div style="flex:1;min-width:0;"><div class="ef-line"><b style="color:#a7e5c9;">{{data.freightCompass.name || data.town.name}} pickup point</b> <span style="color:#c9d6d2;">{{distance(pickupStrip(data).distanceMetres)}}<span ng-if="pickupStrip(data).letters"> {{pickupStrip(data).letters}}</span></span></div><div class="ef-line" style="font-size:12px;color:#c9d6d2;">Next: stop within {{pickupStrip(data).radiusMetres}} m of it to open the jobs board</div></div>
+    </div>
+    <div ng-if="!atDestination(data) && !data.load && boardButton(data)" class="ef-dline ef-line" role="button" tabindex="0" ng-click="openBoard()" title="Open the jobs board on Dispatch"><b style="color:#6fcf97;">At the {{boardName(data)}} pickup</b> <span style="font-size:12px;color:#c9d6d2;">&middot; {{data.stopped ? 'press here for the jobs board' : 'stop and the jobs board opens'}}</span></div>
+    <div ng-if="!atDestination(data) && !data.load && !pickupStrip(data) && !boardButton(data) && data.where" class="ef-dline" role="button" tabindex="0" ng-click="openDesk('route')" title="Where you are: open the Route page for the towns nearby">
+      <div class="ef-line" style="color:#c9d6d2;"><b style="color:#f2f6f5;">{{data.where.title}}</b><span ng-if="data.where.area"> &middot; {{data.where.area}}</span><span ng-if="data.region && data.region.boost > 1.05" style="color:#f2c94c;"> &middot; rough &times;{{data.region.boost | number:1}}</span></div>
+      <div ng-if="data.where.street" class="ef-line" style="font-size:12px;color:#a7e5c9;" title="The road you are on, from BeamNG.Earth">{{data.where.street}}</div>
+      <div ng-if="data.turf" class="ef-line" style="font-size:12px;font-weight:bold;" ng-style="{color: (data.turf.mine || data.turf.corp) ? '#6fcf97' : '#f2994a'}"><span ng-if="data.turf.mine">Your turf &middot; up to +{{data.turf.percent}}% pay</span><span ng-if="data.turf.corp">Your corp's turf &middot; up to +{{data.turf.percent}}% pay</span><span ng-if="!data.turf.mine && !data.turf.corp">{{data.turf.owner || 'Another trucker'}}'s turf &middot; {{data.turf.toll}}% toll on deliveries here</span></div>
+      <div ng-if="!data.town && data.nearbyRows.length" class="ef-line" style="font-size:12px;color:#c9d6d2;">Next: drive into a town for jobs. Nearest: {{data.nearbyRows[0].name}}, {{km(data.nearbyRows[0].distanceMetres)}} km {{data.nearbyRows[0].direction}}</div>
+    </div>
+    <div ng-if="dashAlert(data)" class="ef-dline ef-line" tabindex="0" ng-click="openDesk(dashAlert(data).tab)" ng-attr-role="{{dashAlert(data).alert ? 'alert' : 'status'}}" ng-style="{color: dashAlert(data).color}" style="font-size:13px;"><b>{{dashAlert(data).title}}</b> {{dashAlert(data).text}}</div>
+  </div>
+  <div ng-if="!intro.open" class="ef-corner">
+    <div ng-if="stuckCard(data)" style="margin:0 0 8px;padding:8px 10px;border:2px solid #f2c94c;border-radius:6px;font-size:13px;">
+      <div style="display:flex;align-items:baseline;gap:8px;"><b style="flex:1;color:#f2c94c;">{{data.tow.onFoot ? 'Tow your car to you' : 'Stuck?'}}</b><button type="button" ng-if="!data.tow.onFoot" ng-click="toggleStuck()" aria-label="Close" style="flex:none;padding:0 6px;">&#10005;</button></div>
+      <div ng-if="!data.tow.onFoot && data.recover" style="margin-top:4px;">
+        <button type="button" ng-click="recoverRig()" ng-disabled="data.recover.problem" style="padding:4px 10px;">Recover rig</button>
+        <span style="color:#c9d6d2;"> Back on the last road, free. You keep your job.</span>
+        <div ng-if="data.recover.problem" style="font-size:12px;color:#c9d6d2;">{{data.recover.problem}}</div>
+        <div role="status" ng-if="data.recover.feedback">{{data.recover.feedback}}</div>
+      </div>
+      <div ng-if="!data.tow.onFoot && data.tow" style="margin-top:6px;">
+        <button type="button" ng-click="getOut()" ng-disabled="!data.tow.getOutAllowed" style="padding:4px 10px;">Get out</button>
+        <span style="color:#c9d6d2;"> then walk to a flat spot within {{data.tow.range}} m and tow your car to you.</span>
+      </div>
+      <div ng-if="data.tow.onFoot">
+        <div ng-if="data.tow.distance != null" style="margin-top:2px;">Your car is {{data.tow.distance}} m away<span ng-if="data.tow.distance > data.tow.range">. Walk back to within {{data.tow.range}} m</span>.</div>
+        <div ng-if="data.tow.problem && data.tow.distance == null" style="margin-top:2px;color:#f2c94c;">{{data.tow.problem}}</div>
+        <button type="button" ng-click="towHere()" ng-disabled="!data.tow.allowed" ng-style="data.tow.armed ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="margin-top:4px;padding:4px 10px;">{{data.tow.armed ? 'Confirm tow' : 'Tow car here'}}</button>
+        <span style="color:#c9d6d2;"> Your car is put down in front of you. You keep your job.</span>
+      </div>
+    </div>
+  <div ng-if="thiefCard(data)" role="alert" class="ef-mayday" ng-style="robberyGood(data.thief) ? {borderColor:'#6fcf97'} : {}" style="max-width:440px;margin-top:6px;pointer-events:auto;">
     <div style="display:flex;align-items:center;gap:8px;">
       <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; {{thiefTitle(data.thief)}}</div>
       <div ng-if="data.thief.secondsLeft != null" title="Time left to give chase" style="flex:none;font-weight:bold;font-size:15px;color:#f2c94c;">{{clock(data.thief.secondsLeft)}}</div>
@@ -59,7 +139,7 @@
     <div ng-if="data.thief.phase === 'chasing'" class="ef-thief-tip" style="margin-top:4px;color:#8fa39d;font-size:12px;">Tip: set a key for Fire EMP in Options &gt; Controls &gt; Bindings.</div>
     <div ng-if="data.thief.phase === 'chasing' && data.thief.emp.feedback" role="status" style="margin-top:3px;color:#f2c94c;">{{data.thief.emp.feedback}}</div>
   </div>
-  <div ng-if="hud.minimised && !intro.open && data.admin.drive" role="alert" class="ef-mayday" style="max-width:440px;margin-top:6px;pointer-events:auto;">
+  <div ng-if="data.admin.drive" role="alert" class="ef-mayday" style="max-width:440px;margin-top:6px;pointer-events:auto;">
     <div style="display:flex;align-items:baseline;gap:8px;"><div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; YOU ARE THE ROBBER</div><div ng-if="data.admin.drive.secondsLeft != null" title="Time left to strike" style="flex:none;font-weight:bold;font-size:15px;color:#f2c94c;">{{clock(data.admin.drive.secondsLeft)}}</div></div>
     <div style="margin-top:2px;font-size:13px;">
       <span ng-if="data.admin.drive.stage === 'asking' || data.admin.drive.stage === 'leaving' || data.admin.drive.stage === 'going'">Getting you onto the road ahead of <b>{{data.admin.drive.name}}</b>. The terrain takes a few seconds to load.</span>
@@ -72,7 +152,7 @@
     <button type="button" ng-if="data.admin.drive.stopAllowed" ng-click="adminStop()" style="margin-top:8px;padding:5px 12px;border:1px solid #8fa39d;border-radius:4px;background:transparent;color:#c9d6d2;">Stop and go back to my car</button>
     <div ng-if="data.admin.feedback" role="status" style="margin-top:4px;font-size:13px;color:#c9d6d2;">{{data.admin.feedback}}</div>
   </div>
-  <div ng-if="hud.minimised && !intro.open && maydayCard(data)" role="alert" class="ef-mayday" style="max-width:440px;margin-top:6px;pointer-events:auto;">
+  <div ng-if="maydayCard(data)" role="alert" class="ef-mayday" style="max-width:440px;margin-top:6px;pointer-events:auto;">
     <div style="display:flex;align-items:center;gap:8px;">
       <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; MAYDAY RESCUE</div>
       <div ng-if="data.mayday.secondsLeft != null" title="When this call moves on to somewhere else" style="flex:none;color:#c9d6d2;">moves on in {{until(data.mayday.secondsLeft)}}</div>
@@ -85,6 +165,271 @@
     <div style="margin-top:7px;display:flex;gap:8px;">
       <button type="button" ng-click="openMaydayCard()" style="padding:4px 14px;border:1px solid #eb5757;border-radius:4px;background:#eb5757;color:#0c1318;font-weight:bold;">Open Mayday Rescue</button>
       <button type="button" ng-click="closeMaydayCard()" style="padding:4px 14px;border:1px solid #568d7a;border-radius:4px;">Not now</button>
+    </div>
+  </div>
+    <div ng-if="data.away" role="status" style="margin:8px 0;padding:8px 10px;border:2px solid #f2c94c;border-radius:6px;background:rgba(242,201,76,.06);font-size:13px;">
+      <div style="display:flex;align-items:baseline;gap:8px;">
+        <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#f2c94c;">WHILE YOU WERE AWAY</div>
+        <div ng-if="data.away.since != null" style="flex:none;color:#c9d6d2;">{{until(data.away.since)}}</div>
+      </div>
+      <div ng-if="data.away.tolls" style="margin-top:4px;"><b style="color:#6fcf97;">${{data.away.tolls.amount | number:0}}</b> in turf tolls from {{data.away.tolls.jobs}} {{data.away.tolls.jobs === 1 ? 'delivery' : 'deliveries'}}<span ng-if="data.away.tolls.from.length">: <span ng-repeat="f in data.away.tolls.from">{{f.name}} ${{f.amount | number:0}}{{$last ? '' : ', '}}</span><span ng-if="data.away.tolls.others"> and {{data.away.tolls.others}} more</span></span>. It's added to your money.</div>
+      <div ng-repeat="line in data.away.news" style="margin-top:4px;">{{line}}</div>
+      <div ng-if="data.away.place" style="margin-top:4px;">You're <b>{{ordinal(data.away.place)}}</b><span ng-if="data.away.of"> of {{data.away.of}}</span> on the season leaderboard<span ng-if="data.away.was && data.away.was > data.away.place" style="color:#6fcf97;">, up from {{ordinal(data.away.was)}}</span><span ng-if="data.away.was && data.away.was < data.away.place" style="color:#f2994a;">, down from {{ordinal(data.away.was)}}</span>.</div>
+      <div ng-if="data.mayday.open && !maydayCard(data)" style="margin-top:4px;">Mayday Rescue: a call is out near {{data.mayday.name}}. First to the scene gets ${{data.mayday.reward | number:0}}. See the Mayday Rescue tab.</div>
+      <div ng-if="!data.away.tolls && !data.away.news" style="margin-top:4px;color:#c9d6d2;">No tolls or corp news this time.</div>
+      <button type="button" ng-click="dismissAway()" style="margin-top:6px;padding:4px 14px;border:1px solid #f2c94c;border-radius:4px;">Got it</button>
+    </div>
+    <div ng-if="data.mode === 'start' && data.startHereAllowed" style="margin:8px 0;padding:10px;border:2px solid #a7e5c9;border-radius:6px;">
+      <div style="font-weight:bold;color:#a7e5c9;">Choose where you start</div>
+      <div style="margin-top:2px;font-size:13px;">Where you are now becomes your start. A new game brings you back here, or you can choose somewhere else then.</div>
+      <button type="button" ng-click="startHere()" ng-disabled="!data.startHereAllowed" style="margin-top:6px;padding:7px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">Start here</button>
+    </div>
+    <div ng-if="data.resume" style="margin:8px 0;padding:10px;border:2px solid #a7e5c9;border-radius:6px;">
+      <div style="font-weight:bold;color:#a7e5c9;">{{data.mode === 'start' ? 'Or go back to ' + (data.startTown || 'your start') : 'Go back to your last save'}}</div>
+      <button type="button" ng-click="teleportToResume()" ng-disabled="!data.teleportAllowed" ng-style="{opacity: data.teleportAllowed ? 1 : 0.5}" style="margin-top:6px;padding:7px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">{{data.mode === 'start' ? 'Teleport to ' + (data.startTown || 'your start') : 'Teleport to last save'}}</button>
+      <div ng-if="data.teleportFeedback" role="status" style="margin-top:4px;font-size:13px;color:#c9d6d2;">{{data.teleportFeedback}}</div>
+      <label style="display:block;margin-top:6px;">Or copy the coordinates into the BeamNG.Earth map.
+        <div style="display:flex;gap:6px;margin-top:4px;">
+          <input aria-label="Coordinates to go to (latitude, longitude)" type="text" readonly ng-value="coordinates(data.resume)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
+          <button type="button" aria-label="Copy coordinates" ng-click="copyCoordinates(data.resume)" ng-disabled="!coordinates(data.resume)">Copy</button>
+        </div>
+      </label>
+      <div ng-if="data.resumeDistanceMetres != null" style="margin-top:4px;">You are {{km(data.resumeDistanceMetres)}} km away.<span ng-if="data.resumeDistanceMetres < 5000"> Close by? You can drive there instead: the spot counts once you are within {{data.resumeRadiusMetres}} m of it.</span></div>
+    </div>
+    <div ng-if="data.sightseeing.on && !data.admin.drive" style="margin:8px 0 0;padding:10px;border:2px solid #a7e5c9;border-radius:6px;">
+      <div style="font-weight:bold;letter-spacing:1px;font-size:15px;color:#a7e5c9;">SIGHTSEEING</div>
+      <div style="margin-top:2px;font-size:13px;">Your game is saved. Teleport anywhere with the BeamNG.Earth map and look around with Street View. Nothing costs money while you are sightseeing.</div>
+      <div ng-if="data.sightseeing.car.distanceMetres > 50" style="margin-top:4px;font-size:13px;color:#c9d6d2;">Your truck is {{km(data.sightseeing.car.distanceMetres)}} km {{data.sightseeing.car.direction}}, waiting with your job.</div>
+      <button type="button" ng-click="returnToJob()" ng-disabled="!data.sightseeing.returnAllowed" ng-style="{opacity: data.sightseeing.returnAllowed ? 1 : 0.6}" style="margin-top:8px;padding:7px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">{{data.sightseeing.returnAllowed ? 'Return to your job' : 'Returning to your job...'}}</button>
+      <div ng-if="data.sightseeing.feedback" role="status" style="margin-top:4px;font-size:13px;color:#c9d6d2;">{{data.sightseeing.feedback}}</div>
+      <div ng-if="data.streetView" style="margin-top:8px;">
+        <button type="button" ng-click="openStreetView()" style="padding:5px 10px;border:1px solid #568d7a;border-radius:4px;">{{data.streetView.on ? 'Open Street View again' : 'Turn on Street View'}}</button>
+        <div ng-if="data.streetView.feedback" role="status" style="margin-top:4px;font-size:12px;color:#c9d6d2;overflow-wrap:anywhere;">{{data.streetView.feedback}}</div>
+        <div ng-if="data.streetView.on && data.streetView.url" style="display:flex;gap:6px;margin-top:4px;font-size:12px;">
+          <input aria-label="Street View address" type="text" readonly ng-value="data.streetView.url" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;font-size:12px;" />
+          <button type="button" aria-label="Copy the Street View address" ng-click="copyStreetView()">Copy</button>
+        </div>
+      </div>
+    </div>
+    <div ng-if="data.rockets && !data.sightseeing.on" role="alert" style="margin:8px 0 0;padding:7px 10px;border:2px solid #eb5757;border-radius:6px;font-size:13px;"><b style="color:#eb5757;">JATO rockets are not allowed online.</b> While they are fitted you can't take jobs, and a job you are on pays nothing. Remove them in the parts menu.</div>
+        <div ng-if="data.heli.hired" style="margin:0 0 8px;padding:6px 10px;border:1px solid #f2c94c;border-radius:6px;color:#f2c94c;"><b>Heli hired.</b> Your car waits<span ng-if="data.heli.hired.car.distanceMetres != null && !data.heli.hired.car.near"> {{km(data.heli.hired.car.distanceMetres)}} km {{data.heli.hired.car.direction}}</span>.
+          <div style="margin-top:4px;"><button type="button" ng-click="backToCar()" ng-disabled="!data.heli.hired.backAllowed" ng-style="data.heli.hired.backArmed ? {background:'#eb5757',color:'#0c1318',fontWeight:'bold',borderColor:'#eb5757'} : {}" style="padding:4px 10px;">{{data.heli.hired.backArmed ? 'Confirm: back to my car' : 'Back to my car'}}</button></div></div>
+        <div ng-if="data.stranded" style="margin:0 0 8px;padding:10px;border:1px solid #eb5757;border-radius:6px;">
+          <div style="font-weight:bold;color:#eb5757;">Relocation not paid</div>
+          <div style="font-size:13px;">Deliveries and driving do not count until you pay for this relocation in the pop-up, or go back to where you left from.</div>
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <input aria-label="Coordinates to go back to (latitude, longitude)" type="text" readonly ng-value="coordinates(data.stranded)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
+            <button type="button" aria-label="Copy coordinates to go back to" ng-click="copyCoordinates(data.stranded)">Copy</button>
+          </div>
+          <div ng-if="data.stranded.distanceMetres != null" style="margin-top:4px;">You are {{km(data.stranded.distanceMetres)}} km away.</div>
+        </div>
+        <div ng-if="data.beacon" style="margin:0 0 8px;padding:10px;border:2px solid #eb5757;border-radius:6px;">
+          <div style="font-weight:bold;color:#eb5757;">Don't ask questions &middot; ${{data.beacon.pay | number:0}}</div>
+          <div style="font-size:13px;">{{data.beacon.line}} No weight, no questions. Pick it up, then take it {{km(data.beacon.dropMetres)}} km off road.</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+            <div ng-if="data.beacon.arrow != null && !data.beacon.inZone" aria-hidden="true" ng-style="arrowStyle(data.beacon)" style="width:44px;height:44px;line-height:44px;text-align:center;font-size:34px;color:#eb5757;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
+            <div style="flex:1;min-width:0;">
+              <div ng-if="!data.beacon.inZone && data.beacon.distanceMetres != null" style="font-size:18px;font-weight:bold;">Beacon <span ng-if="data.beacon.distanceMetres >= 1000">{{km(data.beacon.distanceMetres)}} km</span><span ng-if="data.beacon.distanceMetres < 1000">{{data.beacon.distanceMetres | number:0}} m</span><span ng-if="data.beacon.direction"> {{data.beacon.direction}}</span></div>
+              <div ng-if="data.beacon.inZone" style="font-size:18px;font-weight:bold;color:#6fcf97;">At the beacon</div>
+              <div style="font-size:12px;color:#c9d6d2;">Goes quiet in {{clock(data.beacon.secondsLeft)}}. No GPS: follow the arrow and stop within {{data.beacon.radiusMetres}} m. A crash loses it, and an insurance claim costs at least ${{data.beacon.insurance | number:0}}.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <input aria-label="Beacon coordinates (latitude, longitude)" type="text" readonly ng-value="coordinates(data.beacon.pickup)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
+            <button type="button" aria-label="Copy beacon coordinates" ng-click="copyCoordinates(data.beacon.pickup)">Copy</button>
+          </div>
+          <div ng-if="data.beacon.problem && data.beacon.inZone" style="margin-top:4px;color:#c9d6d2;">{{data.beacon.problem}}</div>
+          <button ng-if="data.beacon.inZone" type="button" ng-click="pickUpBeacon()" ng-disabled="!data.beacon.pickUpAllowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Pick it up</button>
+          <button type="button" ng-click="ignoreBeacon()" ng-style="data.beacon.ignoreArmed ? {background:'#eb5757',color:'#0c1318',fontWeight:'bold',borderColor:'#eb5757'} : {}" style="margin-top:6px;padding:5px 10px;">{{data.beacon.ignoreArmed ? 'Confirm ignore' : 'Ignore beacon'}}</button>
+        </div>
+        <div ng-if="data.load.contract && !data.load.contract.started" style="margin:0 0 8px;padding:10px;border:1px solid #eb5757;border-radius:6px;">
+          <div ng-if="!data.load.contract.special" style="font-weight:bold;color:#eb5757;">Dangerous contract: {{data.load.contract.name}}</div>
+          <div ng-if="!data.load.contract.special" style="font-size:13px;">Your relocation to the start is paid. Teleport there, then drive the section to the finish with your load.</div>
+          <div ng-if="data.load.contract.special" style="font-weight:bold;color:#f2994a;">Dangerous contract: {{data.load.contract.name}}</div>
+          <div ng-if="data.load.contract.special" style="font-size:13px;">You paid ${{data.load.contract.cost | number:0}} for the load. Teleport to the start in the {{data.load.contract.region}}, then follow the arrow north to the shed.</div>
+          <button type="button" ng-click="teleportToContract()" ng-disabled="!data.load.contract.teleportAllowed" style="margin-top:6px;padding:7px 12px;background:#f2c94c;color:#0c1318;font-weight:bold;border:1px solid #f2c94c;border-radius:4px;">Teleport to the start</button>
+          <div ng-if="data.load.contract.teleporting" style="margin-top:4px;color:#c9d6d2;">Teleporting. The terrain takes a few seconds to load.</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <input aria-label="Start coordinates (latitude, longitude)" type="text" readonly ng-value="coordinates(data.load.contract.start)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
+            <button type="button" aria-label="Copy start coordinates" ng-click="copyCoordinates(data.load.contract.start)">Copy</button>
+          </div>
+        </div>
+        <div ng-if="data.mayday.running" style="margin:0 0 8px;padding:10px;border:1px solid #eb5757;border-radius:6px;">
+          <div style="font-weight:bold;color:#eb5757;">Mayday Rescue: near {{data.mayday.name}}</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+            <div ng-if="data.mayday.arrow != null" aria-hidden="true" ng-style="arrowStyle(data.mayday)" style="width:44px;height:44px;line-height:44px;text-align:center;font-size:34px;color:#eb5757;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
+            <div style="flex:1;min-width:0;">
+              <div ng-if="data.mayday.distanceMetres != null" style="font-size:18px;font-weight:bold;">{{distance(data.mayday.distanceMetres)}}<span ng-if="data.mayday.direction"> {{data.mayday.direction}}</span></div>
+              <div ng-if="data.mayday.place" style="font-size:13px;font-weight:bold;color:#f2c94c;">You're {{data.mayday.place}} of {{data.mayday.field}}</div>
+              <div style="font-size:12px;color:#c9d6d2;">No GPS: head off road and follow the arrow to the scene. First within {{data.mayday.winMetres}} m wins ${{data.mayday.reward | number:0}}.</div>
+            </div>
+          </div>
+        </div>
+        <div ng-if="data.load.drop && (!data.load.contract || data.load.contract.started)" style="margin:0 0 8px;padding:10px;border:1px solid #f2c94c;border-radius:6px;">
+          <div ng-if="!data.load.contract && !data.load.beacon" style="font-weight:bold;color:#f2c94c;">Off-road drop</div>
+          <div ng-if="data.load.beacon" style="font-weight:bold;color:#eb5757;">Don't ask questions</div>
+          <div ng-if="data.load.contract && !data.load.contract.special" style="font-weight:bold;color:#eb5757;">Dangerous contract: {{data.load.contract.name}}</div>
+          <div ng-if="data.load.contract.special" style="font-weight:bold;color:#f2994a;">Dangerous contract: {{data.load.contract.name}}</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+            <div ng-if="data.load.drop.arrow != null" aria-hidden="true" ng-style="arrowStyle(data.load.drop)" style="width:44px;height:44px;line-height:44px;text-align:center;font-size:34px;color:#f2c94c;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
+            <div style="flex:1;min-width:0;">
+              <div ng-if="!data.load.drop.inZone" style="font-size:18px;font-weight:bold;"><span ng-if="data.load.drop.distanceMetres >= 1000">{{km(data.load.drop.distanceMetres)}} km</span><span ng-if="data.load.drop.distanceMetres < 1000">{{data.load.drop.distanceMetres | number:0}} m</span><span ng-if="data.load.direction"> {{data.load.direction}}</span></div>
+              <div ng-if="data.load.drop.inZone" style="font-size:18px;font-weight:bold;color:#6fcf97;">{{data.load.contract ? (data.load.contract.special ? 'At the shed' : 'At the finish') : 'In the drop zone'}}</div>
+              <div ng-if="data.load.contract.special" style="font-size:12px;color:#c9d6d2;">No roads: follow the arrow across the dunes to the shed. Stop within {{data.load.drop.radiusMetres}} m of it to deliver. Fail to make the drop and you lose the lot.</div>
+              <div ng-if="data.load.contract && !data.load.contract.special" style="font-size:12px;color:#c9d6d2;">Follow the road and the arrow to the finish. Stop within {{data.load.drop.radiusMetres}} m of it to deliver. A crash ends the contract.</div>
+              <div ng-if="!data.load.contract" style="font-size:12px;color:#c9d6d2;">No GPS route: head off road and follow the arrow. Stop within {{data.load.drop.radiusMetres}} m of the spot to deliver.<span ng-if="data.load.beacon"> A crash loses it, and an insurance claim costs at least ${{data.load.insurance | number:0}}.</span></div>
+            </div>
+          </div>
+          <div ng-if="data.load.drop.delivery.problem && data.load.drop.inZone" style="margin-top:4px;color:#c9d6d2;">{{data.load.drop.delivery.problem}}</div>
+          <button ng-if="data.load.drop.inZone" type="button" ng-click="deliverJob()" ng-disabled="!data.load.drop.delivery.allowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Deliver ${{data.load.pay | number:0}}</button>
+        </div>
+        <div ng-if="data.desert" style="margin:8px 0;padding:8px 10px;border:1px solid #f2c94c;border-radius:6px;font-size:13px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="flex:1;min-width:0;"><b style="color:#f2c94c;">Raiders</b> <span style="color:#c9d6d2;">{{data.desert.up}} of {{data.desert.max}} out</span></div>
+            <div><b>{{data.desert.charges}}</b> <span style="color:#c9d6d2;">of {{data.desert.totalCharges}} EMP charges left</span></div>
+          </div>
+          <div role="status" ng-if="data.desert.line" style="margin-top:4px;">{{data.desert.line}}</div>
+          <div ng-if="data.desert.emp" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;">
+            <button type="button" ng-click="empRaider()" ng-disabled="!data.desert.emp.ready || data.desert.charges <= 0" ng-style="empStyle(data.desert.emp)" title="Fires the EMP at the nearest Raider. Every press uses a charge, hit or miss, and it then takes 20 seconds to charge" style="padding:4px 14px;border-radius:4px;color:#0c1318;font-weight:bold;white-space:nowrap;">{{data.desert.charges > 0 ? empLabel(data.desert.emp) : 'NO CHARGES LEFT'}}</button>
+            <span style="font-size:12px;color:#8fa39d;">or the Fire EMP key</span>
+          </div>
+          <div ng-if="data.desert.noRepairs" style="margin-top:4px;font-size:12px;color:#c9d6d2;">No repairs or insurance on this run.</div>
+          <div role="status" ng-if="data.desert.emp.feedback" style="margin-top:4px;color:#c9d6d2;">{{data.desert.emp.feedback}}</div>
+        </div>
+    <div ng-if="data.trials.run">
+          <div ng-if="data.trials.run" style="margin:0 0 8px;padding:10px;border:2px solid #f2c94c;border-radius:8px;background:rgba(242,201,76,.06);">
+            <div style="display:flex;align-items:baseline;gap:6px;">
+              <b style="flex:1;color:#f2c94c;">{{data.trials.run.track}}<span ng-if="data.trials.run.review" style="font-weight:normal;font-size:12px;"> &middot; player track, no prize</span><span ng-if="data.trials.run.circuit" style="font-weight:normal;font-size:12px;"> &middot; one lap</span></b>
+              <span style="font-size:20px;font-weight:bold;font-variant-numeric:tabular-nums;">{{lapTime(data.trials.run.time)}}</span>
+            </div>
+            <div style="font-size:13px;margin-top:2px;" role="status">
+              <span ng-if="data.trials.run.stage !== 'ready'">Taking you to the start&hellip;</span>
+              <span ng-if="data.trials.run.stage === 'ready' && data.trials.run.state === 'approach'">At the start. Stop on the green start line and press Start.</span>
+              <span ng-if="data.trials.run.state === 'staged'">Get ready&hellip; <b ng-if="data.trials.run.countdown">{{data.trials.run.countdown}}</b></span>
+              <span ng-if="data.trials.run.state === 'running'">Checkpoint {{data.trials.run.next}} of {{data.trials.run.total}}<span ng-if="data.trials.run.nextMetres != null"> &middot; {{data.trials.run.nextMetres | number:0}} m</span><span ng-if="data.trials.run.resets"> &middot; {{data.trials.run.resets}} {{data.trials.run.resets === 1 ? 'reset' : 'resets'}}</span></span>
+              <span ng-if="data.trials.run.state === 'cancelled'">Run stopped.</span>
+            </div>
+            <div ng-if="data.trials.run.state === 'finished' && data.trials.run.result" style="margin-top:4px;font-size:13px;">
+              <div><b>Finished in {{lapTime(data.trials.run.result.time)}}</b><span ng-if="data.trials.run.result.resets"> with {{data.trials.run.result.resets}} {{data.trials.run.result.resets === 1 ? 'reset' : 'resets'}}</span>.<span ng-if="data.trials.run.result.best" style="color:#6fcf97;"> Your best this week!</span></div>
+              <div ng-if="data.trials.run.result.place" style="color:#f2c94c;">You are {{ordinal(data.trials.run.result.place)}} on {{data.trials.run.result.review ? 'this track\'s times' : 'this week\'s board'}}.</div>
+              <div ng-if="data.trials.run.result.sent && !data.trials.run.result.place && !data.trials.run.result.refused && !data.trials.run.result.note" style="color:#c9d6d2;">Sending your time to the server&hellip;</div>
+              <div ng-if="data.trials.run.result.note" style="color:#c9d6d2;">{{data.trials.run.result.note}}</div>
+              <div ng-if="data.trials.run.result.refused" style="color:#eb5757;">The server didn't count it: {{data.trials.run.result.refused}}.</div>
+            </div>
+            <div ng-if="data.trials.run.feedback" role="status" style="margin-top:4px;font-size:12px;color:#c9d6d2;">{{data.trials.run.feedback}}</div>
+            <div ng-if="data.trials.run.state === 'approach' && data.trials.run.stage === 'ready' && data.trials.run.startProblem" style="margin-top:4px;font-size:12px;color:#c9d6d2;">{{data.trials.run.startProblem}}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <button type="button" ng-if="data.trials.run.state === 'approach'" ng-click="trialStart()" ng-disabled="!data.trials.run.startAllowed" ng-style="{opacity: data.trials.run.startAllowed ? 1 : 0.5}" style="padding:6px 14px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Start</button>
+              <button type="button" ng-if="data.trials.run.stopAllowed" ng-click="trialAbort()" style="padding:6px 12px;">Stop run</button>
+              <button type="button" ng-click="trialAgain()" ng-disabled="!data.trials.run.againAllowed" ng-style="{opacity: data.trials.run.againAllowed ? 1 : 0.5}" title="Back to the start for a new run" style="padding:6px 12px;">{{data.trials.run.stopAllowed ? 'Restart' : (data.trials.run.state === 'approach' ? 'Back to the start' : 'Run again')}}</button>
+              <button type="button" ng-if="data.trials.run.repairAllowed && (data.trials.run.damaged || data.trials.run.startProblem)" ng-click="trialRepair()" style="padding:6px 12px;">Repair for free</button>
+              <button type="button" ng-if="!data.trials.run.stopAllowed" ng-click="trialBack()" style="padding:6px 12px;">Back to my car</button>
+            </div>
+            <div ng-if="data.trials.car.owned && !data.trials.run.stopAllowed"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;"><span style="font-size:12px;color:#c9d6d2;">Tyres:</span><button type="button" ng-repeat="t in data.trials.car.tyreChoices track by t.id" ng-click="setRaceTyres(t)" ng-disabled="!data.trials.car.tyresAllowed" aria-pressed="{{data.trials.car.tyres === t.id}}" title="{{t.about}}" ng-style="data.trials.car.tyres === t.id ? {background:'#f2c94c',color:'#0c1318',borderColor:'#f2c94c',fontWeight:'bold'} : {opacity: data.trials.car.tyresAllowed ? 1 : 0.5}" style="padding:4px 12px;">{{t.name}}</button><span style="font-size:11px;color:#7d8b88;" ng-repeat="t in data.trials.car.tyreChoices" ng-if="data.trials.car.tyres === t.id">{{t.about}}</span></div></div>
+            <div ng-if="data.trials.run.stopAllowed" style="margin-top:4px;font-size:12px;color:#c9d6d2;">On {{data.trials.run.tyres}} tyres.</div>
+            <div ng-if="data.trials.run.ghost" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;"><span style="font-size:12px;color:#c9d6d2;">Ghost:</span><button type="button" ng-repeat="g in ghostChoices track by g.id" ng-click="trialGhost(g.id)" ng-disabled="!data.trials.run.ghost.changeAllowed" ng-style="data.trials.run.ghost.choice === g.id ? {background:'#a7e5c9',color:'#0c1318',borderColor:'#a7e5c9'} : {}" style="padding:3px 8px;">{{g.name}}</button><span style="font-size:11px;color:#7d8b88;">{{ghostNote(data.trials.run.ghost)}}</span></div>
+          </div>
+    </div>
+  </div>
+  <div ng-if="data.trials.run.pickTyres && data.trials.inCar" class="ef-race ef-pits" style="top:96px;">
+    <div class="ef-flag-in" style="pointer-events:auto;width:560px;max-width:92vw;background:rgba(10,14,18,.95);border:2px solid #f2c94c;border-radius:12px;overflow:hidden;box-shadow:0 12px 50px rgba(0,0,0,.85);text-shadow:none;">
+      <div style="padding:8px 18px;background:#f2c94c;color:#0c1318;display:flex;align-items:baseline;gap:10px;">
+        <span style="font-size:22px;font-weight:900;font-style:italic;letter-spacing:4px;">PIT PREP</span>
+        <span style="flex:1;min-width:0;text-align:right;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{data.trials.run.track}}</span>
+      </div>
+      <div style="padding:10px 18px 14px;">
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;color:#c9d6d2;"><span ng-if="raceStartTrack()">{{raceStartTrack().circuit ? 'Circuit, one lap' : 'Sprint'}} &middot; {{raceStartTrack().km | number:1}} km &middot; </span>{{data.trials.run.total}} checkpoints &middot; Your best: <b ng-style="{color: raceStartTrack().best != null ? '#f2c94c' : '#7d8b88'}">{{raceStartTrack().best != null ? lapTime(raceStartTrack().best) : 'none yet'}}</b><span ng-if="raceStartTrack().place"> ({{ordinal(raceStartTrack().place)}} this week)</span></div>
+        <div style="margin-top:8px;font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7e5c9;">BEST TIMES THIS WEEK</div>
+        <table ng-if="raceStartTrack().board && raceStartTrack().board.length" style="width:100%;border-collapse:collapse;font-size:14px;margin-top:2px;">
+          <tr ng-repeat="e in raceStartTrack().board | limitTo:5" ng-style="e.you ? {background:'rgba(111,207,151,.12)'} : {}">
+            <td style="padding:2px 4px;width:40px;font-weight:900;" ng-style="{color: e.place === 1 ? '#f2c94c' : (e.place === 2 ? '#d6dde0' : (e.place === 3 ? '#d08b4a' : '#c9d6d2'))}">{{ordinal(e.place) | uppercase}}</td>
+            <td style="padding:2px 4px;">{{e.you ? 'You' : e.name}}</td>
+            <td style="padding:2px 4px;text-align:right;font-weight:bold;font-variant-numeric:tabular-nums;">{{lapTime(e.time)}}</td>
+          </tr>
+        </table>
+        <div ng-if="raceStartTrack().board && !raceStartTrack().board.length" style="font-size:13px;color:#7d8b88;margin-top:2px;">No times yet. Be the first.</div>
+          </div>
+          <img ng-if="data.trials.car.picture" ng-src="{{data.trials.car.picture}}" alt="" style="flex:none;display:block;width:220px;height:123px;object-fit:cover;border-radius:6px;border:1px solid #33423f;background:#1c2326;">
+        </div>
+        <div ng-if="data.trials.run.review" style="margin-top:4px;font-size:12px;color:#f2c94c;">A review run: your time decides whether the track goes in the pool.</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+          <button type="button" ng-click="tuneRaceCar()" style="flex:none;padding:8px 16px;font-weight:bold;">Tune the car</button>
+          <span style="font-size:12px;color:#c9d6d2;">Free, as often as you like. Tune first, then pick your tyres to go to the line.</span>
+        </div>
+        <div ng-if="data.trials.run.ghost" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;"><span style="font-size:12px;color:#c9d6d2;">Ghost:</span><button type="button" ng-repeat="g in ghostChoices track by g.id" ng-click="trialGhost(g.id)" ng-disabled="!data.trials.run.ghost.changeAllowed" ng-style="data.trials.run.ghost.choice === g.id ? {background:'#a7e5c9',color:'#0c1318',borderColor:'#a7e5c9'} : {}" style="padding:3px 8px;">{{g.name}}</button><span style="font-size:11px;color:#7d8b88;">{{ghostNote(data.trials.run.ghost)}}</span></div>
+        <div style="margin-top:12px;font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7e5c9;">PICK YOUR TYRES</div>
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button type="button" ng-repeat="t in data.trials.car.tyreChoices track by t.id" ng-click="setRaceTyres(t)" ng-disabled="!data.trials.car.tyresAllowed" ng-style="data.trials.car.tyres === t.id ? {borderColor:'#f2c94c'} : {}" style="flex:1;display:flex;align-items:center;gap:10px;padding:8px;text-align:left;border:2px solid #568d7a;border-radius:8px;background:rgba(255,255,255,.04);color:#f2f6f5;cursor:pointer;">
+            <span style="flex:1;min-width:0;">
+              <span style="display:block;font-size:22px;font-weight:900;font-style:italic;letter-spacing:2px;">{{t.name | uppercase}}</span>
+              <span style="display:block;font-size:12px;color:#c9d6d2;">{{t.about}}</span>
+              <span ng-if="data.trials.car.tyres === t.id" style="display:block;font-size:11px;color:#f2c94c;margin-top:2px;">On the car now</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="data.trials.builder.open && !data.trials.builder.testing && data.trials.inCar && raceFx.show" class="ef-race" style="top:96px;">
+    <div class="ef-race-clock ef-builder-bar" style="pointer-events:auto;padding:6px 16px 8px;text-shadow:none;max-width:92vw;">
+      <div style="font-size:12px;font-weight:bold;letter-spacing:3px;color:#f2c94c;text-transform:uppercase;">Making {{data.trials.builder.type === 'circuit' ? 'a circuit' : 'a sprint'}}<span ng-if="data.trials.builder.name">: {{data.trials.builder.name}}</span></div>
+      <div style="font-size:16px;font-weight:900;color:#fff;">{{data.trials.builder.count}} {{data.trials.builder.count === 1 ? 'gate' : 'gates'}}<span ng-if="data.trials.builder.km"> &middot; {{data.trials.builder.km | number:1}} km</span><span ng-if="data.trials.builder.picked" style="color:#f2c94c;"> &middot; gate {{data.trials.builder.picked}} picked</span></div>
+      <div ng-if="data.trials.builder.feedback" role="status" style="font-size:12px;color:#f2c94c;margin-top:2px;">{{data.trials.builder.feedback}}</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;">
+        <button type="button" ng-click="builderDo(data.trials.builder.picked ? 'builderMoveHere' : 'builderDrop')" style="padding:6px 14px;background:#f2c94c;color:#0c1318;font-weight:bold;border:1px solid #f2c94c;border-radius:4px;">{{data.trials.builder.picked ? 'Move here' : 'Drop gate'}}</button>
+        <button type="button" ng-if="data.trials.builder.picked" ng-click="builderSelect(null)" style="padding:5px 10px;">Unpick</button>
+        <button type="button" ng-click="builderDo('builderUndo')" ng-disabled="!data.trials.builder.canUndo" ng-style="{opacity: data.trials.builder.canUndo ? 1 : 0.5}" style="padding:5px 10px;">Undo</button>
+        <button type="button" ng-click="builderDo('builderTest')" ng-disabled="data.trials.builder.problem" ng-style="{opacity: data.trials.builder.problem ? 0.5 : 1}" style="padding:5px 10px;">Test run</button>
+        <button type="button" ng-click="builderDo('builderSend')" ng-disabled="!data.trials.builder.sendAllowed" ng-style="{opacity: data.trials.builder.sendAllowed ? 1 : 0.5}" style="padding:5px 10px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">Send to server</button>
+      </div>
+      <div style="font-size:11px;color:#c9d6d2;margin-top:4px;">{{data.trials.builder.problem || (data.trials.builder.tested ? 'Tested. Ready to send.' : 'Ready for a test run.')}} Width, order and delete are on the Time Trials tab.</div>
+    </div>
+  </div>
+  <div ng-if="data.trials.run && data.trials.inCar && raceFx.show" aria-hidden="true">
+    <div ng-if="data.trials.run.state === 'running' || data.trials.run.state === 'staged'" class="ef-race" style="top:96px;">
+      <div class="ef-race-clock">
+        <div style="font-size:12px;font-weight:bold;letter-spacing:3px;color:#f2c94c;text-transform:uppercase;">{{data.trials.run.track}}</div>
+        <div class="ef-race-time">{{lapTime(data.trials.run.time)}}</div>
+        <div style="font-size:14px;font-weight:bold;color:#dfe8e6;letter-spacing:1px;">CHECKPOINT {{data.trials.run.next}} / {{data.trials.run.total}}<span ng-if="data.trials.run.nextMetres != null" style="color:#f2c94c;"> &middot; {{data.trials.run.nextMetres | number:0}} m</span><span ng-if="data.trials.run.resets" style="color:#eb5757;"> &middot; {{data.trials.run.resets}} RESET{{data.trials.run.resets === 1 ? '' : 'S'}}</span></div>
+        <div class="ef-race-bar"><div ng-style="{width: (100 * ((data.trials.run.next || 1) - 1) / (data.trials.run.total || 1)) + '%'}"></div></div>
+      </div>
+      <div ng-if="data.trials.run.state === 'running'" ng-class="{'ef-pop-in': raceFx.now < raceFx.deltaUntil}" ng-style="{color: data.trials.run.delta == null ? '#c9d6d2' : (data.trials.run.delta <= 0 ? '#3bff8a' : '#ff5a5a'), borderColor: data.trials.run.delta == null ? '#3a4a4f' : (data.trials.run.delta <= 0 ? '#3bff8a' : '#ff5a5a')}" style="margin-top:8px;font-weight:900;font-variant-numeric:tabular-nums;background:rgba(10,14,18,.85);padding:2px 16px;border:2px solid;border-radius:8px;text-align:center;">
+        <span ng-if="data.trials.run.delta != null" style="font-size:30px;">{{data.trials.run.delta <= 0 ? '&minus;' : '+'}}{{lapTime(data.trials.run.delta < 0 ? -data.trials.run.delta : data.trials.run.delta)}}</span>
+        <span ng-if="data.trials.run.delta == null" style="font-size:20px;">{{data.trials.run.vsBest ? '&plusmn;0.000' : 'NO BEST YET'}}</span>
+        <span ng-if="data.trials.run.delta != null || data.trials.run.vsBest" style="font-size:11px;letter-spacing:2px;color:#c9d6d2;"> {{vsLabel(data.trials.run)}}</span>
+      </div>
+    </div>
+    <div ng-if="data.trials.run.state === 'staged' || (raceFx.now < raceFx.goUntil && data.trials.run.state === 'running')" class="ef-race" style="top:30%;">
+      <div style="display:flex;gap:10px;padding:10px 14px;background:#050607;border:1px solid #2a2d30;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.7);">
+        <div ng-repeat="n in [1, 2, 3]" class="ef-light" ng-class="{on: data.trials.run.state === 'staged' && data.trials.run.countdown && n <= 4 - data.trials.run.countdown, go: data.trials.run.state === 'running'}"></div>
+      </div>
+      <div ng-if="data.trials.run.state === 'staged'" style="margin-top:10px;font-size:18px;font-weight:700;letter-spacing:6px;color:#fff;">{{data.trials.run.countdown ? data.trials.run.countdown : 'GET READY'}}</div>
+      <div ng-if="data.trials.run.state === 'running'" class="ef-go" style="margin-top:10px;padding:2px 22px 4px 36px;font-size:40px;font-weight:800;letter-spacing:14px;color:#fff;background:rgba(8,10,12,.85);border-bottom:3px solid #00b74a;border-radius:2px;">GO!</div>
+    </div>
+    <div ng-if="data.trials.run.state === 'approach' && data.trials.run.stage === 'ready' && !data.trials.run.pickTyres" class="ef-race" style="top:96px;">
+      <div class="ef-race-clock" style="padding:6px 22px;">
+        <div style="font-size:12px;font-weight:bold;letter-spacing:3px;color:#f2c94c;text-transform:uppercase;">{{data.trials.run.track}}</div>
+        <div style="font-size:18px;font-weight:900;letter-spacing:2px;color:#fff;">{{data.trials.run.startAllowed ? 'ON THE LINE: PRESS START' : 'STOP IN THE GREEN BOX'}}</div>
+      </div>
+    </div>
+    <div ng-if="data.trials.run.state === 'finished' && data.trials.run.result && raceFx.now < raceFx.finishUntil" class="ef-race" style="top:22%;">
+      <div class="ef-flag-in" style="width:560px;max-width:92vw;background:rgba(8,10,12,.92);border-radius:2px;overflow:hidden;box-shadow:0 12px 50px rgba(0,0,0,.85);text-align:center;">
+        <div class="ef-chequer"></div>
+        <div style="padding:10px 20px 14px;">
+          <div style="font-size:28px;font-weight:800;letter-spacing:14px;color:#fff;padding-left:14px;">FINISH</div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:3px;color:#9aa6a3;text-transform:uppercase;">{{data.trials.run.track}}</div>
+          <div style="font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1;margin-top:6px;">{{lapTime(data.trials.run.result.time)}}</div>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:6px;">
+            <span ng-if="data.trials.run.result.place" ng-style="{background: data.trials.run.result.place === 1 ? '#f2c94c' : (data.trials.run.result.place === 2 ? '#d6dde0' : (data.trials.run.result.place === 3 ? '#d08b4a' : '#568d7a'))}" style="padding:3px 10px;border-radius:2px;color:#0c1318;font-size:16px;font-weight:800;">{{ordinal(data.trials.run.result.place) | uppercase}}<span style="font-size:11px;font-weight:700;letter-spacing:1px;"> {{data.trials.run.result.review ? 'ON THIS TRACK' : 'THIS WEEK'}}</span></span>
+            <span ng-if="data.trials.run.result.best" style="padding:3px 10px;border-radius:2px;background:#00b74a;color:#fff;font-size:16px;font-weight:800;letter-spacing:1px;">NEW BEST</span>
+            <span ng-if="data.trials.run.result.delta != null" ng-style="{color: data.trials.run.result.delta <= 0 ? '#2fdc7a' : '#ff5a5a'}" style="padding:3px 10px;border-radius:2px;background:rgba(255,255,255,.08);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;">{{data.trials.run.result.delta <= 0 ? '&minus;' : '+'}}{{lapTime(data.trials.run.result.delta < 0 ? -data.trials.run.result.delta : data.trials.run.result.delta)}} <span style="font-size:11px;letter-spacing:1px;">VS BEST</span></span>
+          </div>
+          <div ng-if="data.trials.run.result.resets" style="margin-top:6px;font-size:14px;color:#eb5757;font-weight:bold;">{{data.trials.run.result.resets}} RESET{{data.trials.run.result.resets === 1 ? '' : 'S'}}</div>
+        </div>
+        <div class="ef-chequer"></div>
+      </div>
     </div>
   </div>
   <div class="ef-start" ng-show="intro.open" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(4,8,10,.6);color:#f2f6f5;font:15px/1.45 sans-serif;pointer-events:auto;">
@@ -274,72 +619,13 @@
     </div>
   </div>
   <div class="ef-board" style="color:#f2f6f5;font:15px/1.45 sans-serif;">
-    <div ng-if="(boardButton(data) || doorDelivery(data)) && !board.open && !intro.open" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;text-align:center;">
-      <button type="button" ng-if="boardButton(data)" ng-click="openBoard()" style="padding:10px 22px;font-size:18px;font-weight:bold;background:#a7e5c9;color:#0c1318;border:2px solid #0c1318;border-radius:8px;box-shadow:0 0 18px rgba(0,0,0,.7);">&#128203; Open jobs board</button>
-      <button type="button" ng-if="doorDelivery(data)" ng-click="deliverJob()" style="margin-left:8px;padding:10px 22px;font-size:18px;font-weight:bold;background:#a7e5c9;color:#0c1318;border:2px solid #0c1318;border-radius:8px;">Complete delivery</button>
-      <div style="margin-top:4px;font-size:13px;text-shadow:0 0 4px #000;">{{boardName(data)}}</div>
+    <div ng-if="bigAction(data) && !desk.open && !intro.open" style="position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;text-align:center;">
+      <button type="button" ng-click="runBigAction()" ng-disabled="!bigAction(data).allowed" ng-class="{'ef-arrive': bigAction(data).allowed}" ng-style="{opacity: bigAction(data).allowed ? 1 : 0.6}" style="padding:10px 26px;font-size:18px;font-weight:bold;background:#6fcf97;color:#0c1318;border:2px solid #0c1318;border-radius:8px;box-shadow:0 0 18px rgba(0,0,0,.7);">{{bigAction(data).label}}</button>
+      <div ng-if="bigAction(data).sub" style="margin-top:4px;font-size:13px;text-shadow:0 0 4px #000;">{{bigAction(data).sub}}</div>
     </div>
-    <div ng-if="board.open && boardButton(data) && !intro.open" ng-click="boardBackdrop($event)" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(4,8,10,.6);pointer-events:auto;">
-      <div role="dialog" aria-label="Jobs board" style="width:960px;max-width:94vw;height:640px;max-height:92vh;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(12,19,24,.97);border:3px solid #568d7a;border-radius:12px;box-shadow:0 0 40px rgba(0,0,0,.8);overflow:hidden;">
-        <div style="display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid rgba(86,141,122,.5);">
-          <div style="flex:1;min-width:0;"><div style="font-size:11px;font-weight:bold;letter-spacing:3px;color:#7fbfa6;">JOBS BOARD</div><div style="font-size:26px;font-weight:900;line-height:1.1;">{{boardName(data) | uppercase}}</div></div>
-          <button type="button" ng-click="help('depot')" title="How this works" aria-label="How the jobs board works" style="flex:none;padding:2px 10px;border:1px solid #568d7a;border-radius:4px;font-weight:bold;">?</button>
-          <button type="button" ng-click="closeBoard()" aria-label="Close the jobs board" title="Close" style="flex:none;padding:2px 10px;border:1px solid #568d7a;border-radius:4px;">&#10005;</button>
-        </div>
-        <div style="flex:1;min-height:0;overflow:auto;padding:12px 20px;">
-          <p role="status" ng-if="data.tradeFeedback" style="margin:0 0 8px;color:#f2c94c;">{{data.tradeFeedback}}</p>
-          <div ng-if="boardTown(data)">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#c9d6d2;" role="group" aria-label="Distance">
-              <span style="flex:1;min-width:0;font-size:18px;font-weight:bold;color:#a7e5c9;">Jobs from {{data.town.name}}</span>
-              <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" aria-pressed="{{jobDistance() === o.id}}" title="{{o.id === 'short' ? 'Up to 8 km' : (o.id === 'medium' ? '8 to 13 km' : (o.id === 'long' ? '13 to 300 km' : 'Any distance'))}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold',borderColor:'#a7e5c9'} : {}" style="padding:1px 7px;border:1px solid #568d7a;border-radius:4px;">{{o.label}}</button>
-            </div>
-            <div ng-if="data.town.takeProblem" style="margin-top:4px;color:#f2c94c;">{{data.town.takeProblem}}</div>
-            <div ng-if="data.load" style="margin-top:4px;color:#f2c94c;">Deliver or abandon your current job before taking another.</div>
-            <div ng-if="hasOutside(data.town.jobs)" style="margin-top:4px;font-size:13px;color:#f2c94c;">Jobs marked "nearest" go to destinations outside the selected distance range.</div>
-            <div ng-repeat="j in data.town.jobs track by $index" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(86,141,122,.3);">
-              <div style="flex:1;min-width:0;">
-                <div ng-if="j.contract && j.contract.special"><span style="padding:0 4px;border-radius:3px;background:#f2994a;color:#0c1318;font-size:11px;font-weight:bold;">DANGEROUS CONTRACT</span> <b>{{j.good}}</b> to {{j.to}} <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km north, no roads</span></div>
-                <div ng-if="j.contract && !j.contract.special"><span style="padding:0 4px;border-radius:3px;background:#eb5757;color:#0c1318;font-size:11px;font-weight:bold;">DANGEROUS CONTRACT</span> <b>{{j.good}}</b> over {{j.to}} <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km</span></div>
-                <div ng-if="!j.drop && !j.contract"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span> <span ng-if="j.long" style="padding:0 4px;border-radius:3px;background:#56ccf2;color:#0c1318;font-size:11px;font-weight:bold;">LONG HAUL</span> <b>{{j.good}}</b> &rarr; {{j.to}} <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km</span><span ng-if="j.outside" style="color:#f2c94c;font-size:13px;"> &middot; nearest</span></div>
-                <div ng-if="j.drop"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span> <b>{{j.good}}</b>, off-road drop <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km {{j.direction}}, no roads: follow the arrow on the Route tab</span></div>
-                <div ng-if="j.contract && j.contract.special" style="font-size:13px;color:#c9d6d2;">{{j.contract.region}}. {{j.contract.summary}} You buy the load with your own money: <b style="color:#f2994a;">${{taken(j).units * j.contract.unitPrice | number:0}}</b> for this much. Reach the shed and it pays {{j.contract.times}} times that. Fail to make the drop and you lose the lot. You are moved to the start with a full tank.</div>
-                <div ng-if="j.contract && j.contract.special && j.contract.wait" role="status" style="font-size:13px;font-weight:bold;color:#f2c94c;">{{j.contract.wait}}</div>
-                <div ng-if="j.contract && j.contract.special && !j.contract.wait && j.contract.short" role="status" style="font-size:13px;font-weight:bold;color:#f2c94c;">{{j.contract.short}}</div>
-                <div ng-if="j.contract && !j.contract.special" style="font-size:13px;color:#c9d6d2;">{{j.contract.region}}. {{j.contract.summary}} Pays {{j.contract.pays}} times a normal job. You pay ${{j.contract.fee | number:0}} to be relocated to the start; a crash ends it.</div>
-                <div style="font-size:13px;color:#c9d6d2;"><span ng-if="j.units > 0 && !j.fluid">{{taken(j).units}} {{j.good | lowercase}}, {{taken(j).kg | number:0}} kg</span><span ng-if="j.units > 0 && j.fluid">{{taken(j).units * j.unitLitres | number:0}} L, {{taken(j).kg | number:0}} kg</span><span ng-if="j.units === 0" style="color:#eb5757;"><span ng-if="j.fluid">Needs a tank</span><span ng-if="!j.fluid">Needs {{j.unitSlots}} {{j.unitSlots === 1 ? 'slot' : 'slots'}} and {{j.unitKg | number}} kg: fit a cargo box</span></span><span ng-if="j.shortage" style="color:#f2c94c;"> &middot; shortage &times;2</span><span ng-if="j.jackpot" style="color:#f2c94c;"> &middot; jackpot &times;{{j.jackpot | number:1}}</span><span ng-if="j.road && !j.drop && !j.contract"> &middot; rough road &times;{{j.road | number:1}}</span><span ng-if="j.road && j.drop"> &middot; steep ground &times;{{j.road | number:1}}</span><span ng-if="j.basePercent" style="color:#6fcf97;"> &middot; base bonus +{{j.basePercent}}%</span><span ng-if="j.tollTo" style="color:#f2994a;"> &middot; drop-off in {{j.tollTo}}'s turf: {{j.tollPercent}}% toll</span></div>
-                <div ng-if="j.depot.problem" style="color:#f2c94c;font-size:13px;">{{j.depot.problem}}</div>
-                <div ng-if="j.units > 1" style="display:flex;align-items:center;gap:8px;margin-top:2px;font-size:13px;color:#c9d6d2;">
-                  <span style="flex:none;width:70px;">Load {{shareOf(j)}}%</span>
-                  <input type="range" min="10" max="100" step="10" ng-model="shares[j.id]" ng-init="shares[j.id] = shareOf(j)" ng-disabled="!j.allowed" aria-label="How much of the {{j.good | lowercase}} to take" style="flex:1;min-width:0;max-width:320px;">
-                </div>
-              </div>
-              <div ng-if="j.units > 0" ng-style="{color: dotColor(j.level)}" style="flex:none;font-size:18px;font-weight:bold;text-align:right;" title="Usually ${{j.base | number:0}} for a full load">${{taken(j).pay | number:0}}</div>
-              <button class="ef-gps" type="button" ng-if="!j.drop && !(j.contract && j.contract.special)" ng-click="j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))" ng-disabled="!data.gpsAllowed" ng-style="j.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" title="See where {{j.contract ? 'the start of ' + j.to + ' is' : 'the route to ' + j.to + ' goes'}} and measure the road before you take the job" style="flex:none;padding:3px 8px;font-size:13px;">GPS</button>
-              <button type="button" ng-click="takeJob(j)" ng-disabled="!j.allowed" title="{{!j.allowed && j.contract && (j.contract.wait || j.contract.short) || ''}}" style="flex:none;padding:6px 14px;font-weight:bold;" ng-style="j.allowed ? {background:'#a7e5c9',color:'#0c1318',borderColor:'#a7e5c9'} : {}">Take job</button>
-            </div>
-            <div ng-if="!data.town.jobs.length" style="margin-top:4px;color:#c9d6d2;">No jobs from {{data.town.name}} at this distance. Try another distance.</div>
-          </div>
-          <div ng-if="boardFuel(data)" ng-style="{marginTop: boardTown(data) ? '14px' : '0'}">
-            <div style="font-size:18px;font-weight:bold;color:#f2994a;">Fuel runs from <span ng-if="data.fuelRuns.depot">{{data.fuelRuns.depot.name}}, </span>{{data.fuelRuns.hub.name}}</div>
-            <div ng-if="data.fuelRuns.problem" style="margin-top:4px;color:#f2c94c;">{{data.fuelRuns.problem}}</div>
-            <div ng-repeat="r in data.fuelRuns.runs track by r.id" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(86,141,122,.3);">
-              <div style="flex:1;min-width:0;">
-                <div><b>Fuel</b> &rarr; <span ng-if="r.station">{{r.station}}, </span>{{r.to}} <span style="color:#7d8b88;font-size:13px;">{{km(r.distanceMetres)}} km</span></div>
-                <div style="font-size:13px;color:#c9d6d2;"><span ng-if="r.units > 0">{{taken(r).units * r.unitLitres | number:0}} L, {{taken(r).kg | number:0}} kg</span><span ng-if="r.units === 0" style="color:#eb5757;">Needs a tanker</span><span ng-if="r.region"> &middot; {{r.region}}</span><span ng-if="r.road"> &middot; rough road &times;{{r.road | number:1}}</span><span ng-if="r.basePercent" style="color:#6fcf97;"> &middot; base bonus +{{r.basePercent}}%</span><span ng-if="r.tollTo" style="color:#f2994a;"> &middot; {{r.tollTo}}'s turf: 20% toll</span></div>
-                <div ng-if="r.units > 1" style="display:flex;align-items:center;gap:8px;margin-top:2px;font-size:13px;color:#c9d6d2;">
-                  <span style="flex:none;width:70px;">Load {{shareOf(r)}}%</span>
-                  <input type="range" min="10" max="100" step="10" ng-model="shares[r.id]" ng-init="shares[r.id] = shareOf(r)" aria-label="How much fuel to take to {{r.to}}" style="flex:1;min-width:0;max-width:320px;">
-                </div>
-              </div>
-              <div ng-if="r.units > 0" style="flex:none;font-size:18px;font-weight:bold;color:#f2994a;">${{taken(r).pay | number:0}}</div>
-              <button class="ef-gps" type="button" ng-click="gpsToRun(r)" ng-disabled="!data.gpsAllowed" ng-style="r.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" title="See the whole run: the depot, then the station" style="flex:none;padding:3px 8px;font-size:13px;">GPS</button>
-              <button type="button" ng-click="takeFuelRun(r)" ng-disabled="!r.allowed" style="flex:none;padding:6px 14px;font-weight:bold;" ng-style="r.allowed ? {background:'#f2994a',color:'#0c1318',borderColor:'#f2994a'} : {}">Load</button>
-            </div>
-            <div ng-if="!data.fuelRuns.runs.length && data.fuelRuns.finding" style="margin-top:4px;color:#c9d6d2;">Finding petrol stations in the country towns around {{data.fuelRuns.hub.name}}...</div>
-            <div ng-if="!data.fuelRuns.runs.length && !data.fuelRuns.finding" style="margin-top:4px;color:#c9d6d2;">No country towns with a petrol station {{data.fuelRuns.minKm}} to {{data.fuelRuns.maxKm}} km from {{data.fuelRuns.hub.name}}.</div>
-          </div>
-        </div>
-      </div>
+    <div ng-if="notice(data).flash && !intro.open" ng-attr-role="{{notice(data).alert ? 'alert' : 'status'}}" class="ef-toast" ng-style="{borderColor: notice(data).color}">
+      <div ng-style="{color: notice(data).color}" style="font-size:20px;font-weight:900;letter-spacing:.5px;">{{notice(data).title}}</div>
+      <div ng-if="notice(data).text" style="margin-top:2px;">{{notice(data).text}}</div>
     </div>
   </div>
   <div class="ef-help" ng-show="helpOpen()" ng-click="helpBackdrop($event)" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(4,8,10,.6);color:#f2f6f5;font:15px/1.45 sans-serif;pointer-events:auto;">
@@ -385,20 +671,23 @@
       </div>
     </div>
   </div>
-  <div ng-if="!hud.minimised && !intro.open">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div style="flex:1;font-size:11px;font-weight:bold;letter-spacing:2px;color:#7d8b88;">WORLDWIDE TRUCKING</div>
-      <button type="button" ng-click="openIntro()" title="Your name, how to play and new game" style="padding:1px 9px;border:1px solid #568d7a;border-radius:4px;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{data.playerName || 'Profile'}}</button>
-      <button type="button" ng-click="help()" ng-class="{'ef-help-new': !helpState.seen}" title="How to play: every part of the game explained" aria-label="Help: how to play" style="padding:1px 9px;border:1px solid #568d7a;border-radius:4px;font-weight:bold;">?</button>
-      <button type="button" ng-click="setMinimised(true)" title="Minimise to a small strip with your money, job and where you are" aria-label="Minimise" style="padding:1px 9px;border:1px solid #568d7a;border-radius:4px;">&#8211;</button>
+  <div class="ef-desk" ng-show="desk.open && !intro.open" ng-click="deskBackdrop($event)" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;background:rgba(4,8,10,.5);color:#f2f6f5;font:14px/1.4 sans-serif;pointer-events:auto;">
+   <div role="dialog" aria-label="Dispatch" style="width:1100px;max-width:96vw;min-height:480px;max-height:92vh;display:flex;box-sizing:border-box;background:rgba(12,19,24,.97);border:2px solid #568d7a;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);overflow:hidden;">
+    <div class="ef-rail" role="tablist" aria-label="Dispatch pages">
+      <div style="padding:2px 16px 10px;font-size:11px;font-weight:bold;letter-spacing:2px;color:#7d8b88;">WORLDWIDE TRUCKING</div>
+      <button type="button" role="tab" ng-repeat="p in pages" ng-if="pageShown(p)" ng-click="setPage(p)" aria-selected="{{pageOf(tab) === p.id}}" ng-class="{'ef-on': pageOf(tab) === p.id}">{{p.label}}<span ng-if="pageAlert(p)" style="color:#f2c94c;" aria-label="needs attention"> &#9679;</span></button>
+      <div style="flex:1;"></div>
+      <button type="button" ng-click="help(helpFor(tab))" ng-class="{'ef-help-new': !helpState.seen}" title="How to play: every part of the game explained">Help</button>
+      <div style="padding:8px 16px 0;font-size:12px;color:#7d8b88;border-top:1px solid rgba(86,141,122,.35);margin-top:6px;">
+        <button type="button" ng-click="openIntro()" title="Your name, how to play and new game" class="ef-link" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;">{{data.playerName || 'Profile'}} &middot; new game</button>
+        <div style="margin-top:6px;">This mod will always be free to play</div>
+        <button type="button" ng-click="copySupport()" class="ef-coffee" style="margin-top:4px;" title="Copies ko-fi.com/madmerick so you can paste it into your web browser">{{hud.supportCopied ? 'Ko-fi link copied' : 'Buy MadMerick a coffee'}}</button>
+        <div ng-if="hud.supportCopied" role="status" style="margin-top:2px;">Paste it into your web browser. Thank you!</div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-top:3px;">
-      <div style="flex:1;min-width:0;font-size:12px;color:#7d8b88;">This mod will always be free to play</div>
-      <button type="button" ng-click="copySupport()" class="ef-coffee" title="Copies ko-fi.com/madmerick so you can paste it into your web browser">{{hud.supportCopied ? 'Ko-fi link copied' : 'Buy MadMerick a coffee'}}</button>
-    </div>
-    <div ng-if="hud.supportCopied" role="status" style="font-size:12px;color:#7d8b88;text-align:right;">Paste it into your web browser. Thank you!</div>
-
-    <div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 18px 8px;border-bottom:1px solid rgba(86,141,122,.5);">
+        <div style="flex:1;min-width:0;">
     <div ng-if="data.where" style="margin-top:4px;">
       <div title="Where you are" style="font-size:20px;font-weight:bold;line-height:1.2;overflow-wrap:anywhere;">{{data.where.title}}</div>
       <div style="color:#c9d6d2;">{{data.where.area}}<span ng-if="data.region && data.region.boost > 1.05" title="Rough roads: jobs here pay this much more than on flat, busy ground" style="color:#f2c94c;font-weight:bold;"> &middot; rough roads &times;{{data.region.boost | number:1}}</span></div>
@@ -409,234 +698,31 @@
       <div ng-if="data.land" title="The land race: the first base to cover this much of Earth's land with its corp wins the season" style="font-size:12px;color:#c9d6d2;overflow-wrap:anywhere;">Land race<span ng-if="data.land.percent != null"> &middot; <b style="color:#a7e5c9;">{{data.land.who}} {{data.land.percent | number:1}}%</b> of Earth</span><span ng-if="data.land.leader"> &middot; {{data.land.leader}} leads with {{data.land.leaderLand | number:1}}%</span> &middot; {{data.land.win}}% wins<span ng-if="data.land.daysLeft"> &middot; {{data.land.daysLeft}} {{data.land.daysLeft === 1 ? 'day' : 'days'}} left</span></div>
     </div>
     <div ng-if="!data.where" style="margin-top:2px;color:#c9d6d2;">{{data.here ? 'In ' + data.here.name : 'A world freight economy for BeamNG.Earth'}}<span ng-if="data.region" title="Rough roads: jobs here pay this much more than on flat, busy ground"> &middot; {{data.region.name}} <span ng-style="{color: data.region.boost > 1.05 ? '#f2c94c' : '#c9d6d2', fontWeight: data.region.boost > 1.05 ? 'bold' : 'normal'}">&times;{{data.region.boost | number:1}}</span></span></div>
-    <div ng-if="notice(data)" ng-attr-role="{{notice(data).alert ? 'alert' : 'status'}}" ng-style="{borderColor: notice(data).color, color: notice(data).color}" style="margin:8px 0;padding:6px 10px;border:2px solid;border-radius:6px;background:rgba(0,0,0,.35);">
-      <div style="font-weight:bold;letter-spacing:1px;font-size:15px;">{{notice(data).title}}</div>
-      <div ng-if="notice(data).text" style="color:#f2f6f5;">{{notice(data).text}}</div>
-    </div>
-    <div style="display:flex;align-items:flex-end;gap:8px;margin-top:8px;">
-      <div title="Your money" style="flex:1;min-width:0;font-size:32px;font-weight:900;line-height:1;letter-spacing:.5px;">${{data.balance | number:0}}</div>
-      <div style="flex:none;text-align:right;">
-        <button type="button" ng-click="save()" ng-disabled="!data.saveAllowed" ng-style="unsaved(data) && data.saveAllowed ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="padding:4px 14px;border:1px solid #568d7a;border-radius:4px;">Save</button>
-        <div ng-if="data.unsavedBalance > 0" style="font-size:12px;font-weight:bold;color:#f2c94c;">${{data.unsavedBalance | number:0}} unsaved</div>
-        <div ng-if="!(data.unsavedBalance > 0) && data.unsavedSpending > 0" style="font-size:12px;font-weight:bold;color:#f2c94c;">${{data.unsavedSpending | number:0}} spent</div>
-      </div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:6px;font-size:13px;color:#c9d6d2;">
-      <span ng-if="data.fuel" title="Fuel in the tank"><span aria-hidden="true" style="display:inline-block;width:46px;height:7px;border-radius:4px;background:#33423f;vertical-align:middle;overflow:hidden;"><span ng-style="fuelStyle(data.fuel)" style="display:block;height:100%;"></span></span> {{data.fuel.litres | number:0}}/{{data.fuel.capacity | number:0}} L</span>
-      <span ng-if="data.vehicle">{{data.vehicle.model || 'Your car'}}</span>
-      <span title="Driven in this game">{{data.totalDistanceKm | number:1}} km</span>
-      <span ng-if="data.streetView.on && !data.sightseeing.on" style="margin-left:auto;white-space:nowrap;"><button type="button" ng-click="setTab('streetview')" title="Street View is following your truck in your web browser. Open the Street View tab." style="padding:1px 8px;font-size:12px;color:#6fcf97;border:1px solid #6fcf97;border-radius:4px;"><span aria-hidden="true">&#9679;</span> Street View on</button></span>
-    </div>
-    <div ng-if="data.saveFeedback" style="margin-top:2px;color:#c9d6d2;font-size:12px;">{{data.saveFeedback}}</div>
-    <div ng-if="data.freightCompass" style="display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 8px;border:1px solid #568d7a;border-radius:6px;">
-      <div ng-if="data.freightCompass.arrow != null" aria-hidden="true" title="Straight up is the way you're facing" ng-style="arrowStyle(data.freightCompass)" style="flex:none;width:30px;height:30px;color:#a7e5c9;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
-      <div style="flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere;">
-        <b style="color:#a7e5c9;">{{data.freightCompass.door ? 'Freight door' : 'Freight pickup'}}</b> {{distance(data.freightCompass.distanceMetres)}} <span ng-if="data.freightCompass.letters" style="color:#c9d6d2;">{{data.freightCompass.letters}}</span>
-        <div>{{data.freightCompass.name}}</div>
-      </div>
-      <button class="ef-gps" type="button" ng-click="data.freightCompass.catalog ? gpsToFreightCatalog(data.freightCompass.id) : gpsToFreight(data.freightCompass.town, data.freightCompass.id)" ng-disabled="!data.gpsAllowed" aria-label="Route to {{data.freightCompass.name}}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
-    </div>
-    <div ng-if="thiefCard(data)" role="alert" class="ef-mayday" ng-style="robberyGood(data.thief) ? {borderColor:'#6fcf97'} : {}" style="margin:8px 0;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; {{thiefTitle(data.thief)}}</div>
-        <div ng-if="data.thief.secondsLeft != null" title="Time left to give chase" style="flex:none;font-weight:bold;font-size:15px;color:#f2c94c;">{{clock(data.thief.secondsLeft)}}</div>
         </div>
-      <div ng-if="robberyMoney(data.thief)" class="ef-money" ng-style="{color: robberyMoney(data.thief).good ? '#6fcf97' : '#eb5757'}" style="margin-top:4px;font-weight:bold;font-size:22px;letter-spacing:0.5px;">{{robberyMoney(data.thief).text}}</div>
-      <div ng-if="data.thief.phase === 'stolen'" style="margin-top:4px;">A thief took <b style="color:#eb5757;">${{data.thief.amount | number:0}}</b> from your base. Chase takes you there for free<span ng-if="data.thief.cars">, in the car you're in or one of your parked cars (your truck is parked with your job in it until you go back)</span>. Stop them with the EMP and you get it back, plus <b style="color:#6fcf97;">${{data.thief.bounty | number:0}}</b> from their trunk.</div>
-      <div ng-if="data.thief.phase === 'swapping'" style="margin-top:4px;">Your chase car is on its way. Then it's off to your base.</div>
-    <div ng-if="data.thief.phase === 'travelling'" style="margin-top:4px;">On your way to your base. The terrain takes a few seconds to load.</div>
-      <div ng-if="data.thief.phase === 'settling' && data.thief.settleLeft == null" style="margin-top:4px;">Arriving at your base. The countdown starts once you're there and the terrain has loaded.</div>
-    <div ng-if="data.thief.phase === 'settling' && data.thief.settleLeft != null" style="margin-top:4px;">Back at your base. Get ready: the thief makes a run for it in <b>{{data.thief.settleLeft | number:0}} s</b>.</div>
-      <div ng-if="data.thief.phase === 'chasing'" style="margin-top:4px;display:flex;align-items:center;gap:10px;"><div ng-if="data.thief.arrow != null" aria-hidden="true" title="Where the thief is: straight up is the way you're facing" ng-style="arrowStyle(data.thief)" style="flex:none;width:44px;height:44px;color:#eb5757;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div><div style="flex:1;min-width:0;"><span ng-if="data.thief.road">A robber took <b style="color:#eb5757;">${{data.thief.amount | number:0}}</b><span ng-if="data.thief.engineBackIn > 0"> and your engine is out for {{data.thief.engineBackIn}} s</span>. </span>The {{data.thief.road ? 'robber' : 'thief'}} is <b ng-style="{color: data.thief.empInRange ? '#6fcf97' : '#f2f6f5'}">{{data.thief.distanceMetres != null ? distance(data.thief.distanceMetres) : '...'}}</b> away. Get within {{data.thief.empMetres}} m and hit the EMP<span ng-if="data.thief.road"> for your money back plus <b style="color:#6fcf97;">${{data.thief.bounty | number:0}}</b> from their trunk</span>. If they get {{data.thief.escapeMetres}} m clear, they escape with the money.</div></div>
-      <div ng-if="data.thief.held && data.thief.phase !== 'stolen'" style="margin-top:3px;color:#c9d6d2;">Your <span ng-if="data.thief.held.job">job</span><span ng-if="!data.thief.held.job">spot</span> is held<span ng-if="data.thief.held.truck">, and your truck is parked with it</span>. You can go back once the chase is over.</div>
-      <div ng-if="data.thief.phase === 'return'" style="margin-top:4px;">The chase is over. <span ng-if="data.thief.job">Your job is waiting where you left it, with its cargo and the distance you'd driven.</span><span ng-if="!data.thief.job">Back to your job takes you to where you were.</span><span ng-if="data.thief.truck"> Your truck is swapped back in for you.</span><span ng-if="data.thief.trailer"> Your trailer comes out behind you.</span> The trip back is free.</div>
-      <div ng-if="data.thief.problem" style="margin-top:3px;color:#c9d6d2;">{{data.thief.problem}}</div>
-    <div ng-if="!data.thief.problem && data.thief.carProblem" style="margin-top:3px;color:#c9d6d2;">{{data.thief.carProblem}}</div>
-      <div ng-if="data.thief.feedback" style="margin-top:3px;color:#f2c94c;">{{data.thief.feedback}}</div>
-      <div ng-if="data.thief.phase === 'stolen' || data.thief.phase === 'chasing' || data.thief.phase === 'return'" style="margin-top:7px;display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" ng-if="data.thief.phase === 'stolen'" ng-click="thiefChase()" ng-disabled="!data.thief.chaseAllowed" style="padding:4px 14px;border:1px solid #eb5757;border-radius:4px;background:#eb5757;color:#0c1318;font-weight:bold;">Chase<span ng-if="data.thief.cars && data.thief.driving"> in your {{data.thief.driving}}</span></button>
-      <button type="button" ng-if="data.thief.phase === 'stolen'" ng-repeat="car in data.thief.cars track by car.index" ng-click="thiefChaseIn(car)" ng-disabled="!data.thief.chaseAllowed || !car.allowed" title="Free: your truck is parked in this car's slot with your job, and swapped back in when you go back" style="padding:4px 14px;border:1px solid #eb5757;border-radius:4px;background:transparent;color:#eb5757;font-weight:bold;">Chase in your {{car.name}}</button>
-        <button type="button" ng-if="data.thief.phase === 'stolen'" ng-click="thiefLetGo()" title="Don't chase: the thief keeps the money" style="padding:4px 14px;border:1px solid #8fa39d;border-radius:4px;background:transparent;color:#c9d6d2;">Let them go</button>
-        <button type="button" ng-if="data.thief.phase === 'return'" ng-click="thiefGoBack()" ng-disabled="!data.thief.returnAllowed || data.thief.travelling" style="padding:4px 14px;border:1px solid #6fcf97;border-radius:4px;background:#6fcf97;color:#0c1318;font-weight:bold;">Back to your job</button>
-        <button type="button" ng-if="data.thief.phase === 'chasing'" ng-click="empThief()" ng-disabled="data.thief.emp && !data.thief.emp.ready" ng-style="empStyle(data.thief.emp)" title="Every press fires the EMP and it then takes 20 seconds to charge" style="padding:4px 14px;border-radius:4px;color:#0c1318;font-weight:bold;white-space:nowrap;">{{empLabel(data.thief.emp)}}</button>
-      </div>
-      <div ng-if="data.thief.phase === 'chasing'" class="ef-thief-tip" style="margin-top:4px;color:#8fa39d;font-size:12px;">Tip: set a key for Fire EMP in Options &gt; Controls &gt; Bindings.</div>
-    <div ng-if="data.thief.phase === 'chasing' && data.thief.emp.feedback" role="status" style="margin-top:3px;color:#f2c94c;">{{data.thief.emp.feedback}}</div>
-    </div>
-    <div ng-if="maydayCard(data)" role="alert" class="ef-mayday" style="margin:8px 0;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; MAYDAY RESCUE</div>
-        <div ng-if="data.mayday.secondsLeft != null" title="When this call moves on to somewhere else" style="flex:none;color:#c9d6d2;">moves on in {{until(data.mayday.secondsLeft)}}</div>
-        <button type="button" ng-click="closeMaydayCard()" title="Close. The Mayday Rescue tab still has the call." aria-label="Close" style="flex:none;padding:0 7px;border:1px solid #568d7a;border-radius:4px;">&#10005;</button>
-      </div>
-      <div style="margin-top:3px;font-weight:bold;font-size:14px;">Near {{data.mayday.name}}<span ng-if="data.mayday.region">, {{data.mayday.region}}</span></div>
-      <div ng-if="data.mayday.story" style="color:#c9d6d2;">{{data.mayday.story}}</div>
-      <div style="margin-top:4px;">First to the scene gets <b style="color:#6fcf97;">${{data.mayday.reward | number:0}}</b>.<span ng-if="data.mayday.distanceMetres != null"> You're {{distance(data.mayday.distanceMetres)}} away.</span><span ng-if="data.mayday.racers" style="color:#f2c94c;"> {{data.mayday.racers}} {{data.mayday.racers === 1 ? 'trucker has' : 'truckers have'}} set off.</span></div>
-      <div ng-if="data.mayday.problem" style="margin-top:3px;color:#c9d6d2;">{{data.mayday.problem}}</div>
-      <div style="margin-top:7px;display:flex;gap:8px;">
-        <button type="button" ng-click="openMaydayCard()" style="padding:4px 14px;border:1px solid #eb5757;border-radius:4px;background:#eb5757;color:#0c1318;font-weight:bold;">Open Mayday Rescue</button>
-        <button type="button" ng-click="closeMaydayCard()" style="padding:4px 14px;border:1px solid #568d7a;border-radius:4px;">Not now</button>
-      </div>
-    </div>
-    <div ng-if="data.away" role="status" style="margin:8px 0;padding:8px 10px;border:2px solid #f2c94c;border-radius:6px;background:rgba(242,201,76,.06);font-size:13px;">
-      <div style="display:flex;align-items:baseline;gap:8px;">
-        <div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#f2c94c;">WHILE YOU WERE AWAY</div>
-        <div ng-if="data.away.since != null" style="flex:none;color:#c9d6d2;">{{until(data.away.since)}}</div>
-      </div>
-      <div ng-if="data.away.tolls" style="margin-top:4px;"><b style="color:#6fcf97;">${{data.away.tolls.amount | number:0}}</b> in turf tolls from {{data.away.tolls.jobs}} {{data.away.tolls.jobs === 1 ? 'delivery' : 'deliveries'}}<span ng-if="data.away.tolls.from.length">: <span ng-repeat="f in data.away.tolls.from">{{f.name}} ${{f.amount | number:0}}{{$last ? '' : ', '}}</span><span ng-if="data.away.tolls.others"> and {{data.away.tolls.others}} more</span></span>. It's added to your money.</div>
-      <div ng-repeat="line in data.away.news" style="margin-top:4px;">{{line}}</div>
-      <div ng-if="data.away.place" style="margin-top:4px;">You're <b>{{ordinal(data.away.place)}}</b><span ng-if="data.away.of"> of {{data.away.of}}</span> on the season leaderboard<span ng-if="data.away.was && data.away.was > data.away.place" style="color:#6fcf97;">, up from {{ordinal(data.away.was)}}</span><span ng-if="data.away.was && data.away.was < data.away.place" style="color:#f2994a;">, down from {{ordinal(data.away.was)}}</span>.</div>
-      <div ng-if="data.mayday.open && !maydayCard(data)" style="margin-top:4px;">Mayday Rescue: a call is out near {{data.mayday.name}}. First to the scene gets ${{data.mayday.reward | number:0}}. See the Mayday Rescue tab.</div>
-      <div ng-if="!data.away.tolls && !data.away.news" style="margin-top:4px;color:#c9d6d2;">No tolls or corp news this time.</div>
-      <button type="button" ng-click="dismissAway()" style="margin-top:6px;padding:4px 14px;border:1px solid #f2c94c;border-radius:4px;">Got it</button>
-    </div>
-    <div ng-if="data.mode === 'start' && data.startHereAllowed" style="margin:8px 0;padding:10px;border:2px solid #a7e5c9;border-radius:6px;">
-      <div style="font-weight:bold;color:#a7e5c9;">Choose where you start</div>
-      <div style="margin-top:2px;font-size:13px;">Where you are now becomes your start. A new game brings you back here, or you can choose somewhere else then.</div>
-      <button type="button" ng-click="startHere()" ng-disabled="!data.startHereAllowed" style="margin-top:6px;padding:7px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">Start here</button>
-    </div>
-    <div ng-if="data.resume" style="margin:8px 0;padding:10px;border:2px solid #a7e5c9;border-radius:6px;">
-      <div style="font-weight:bold;color:#a7e5c9;">{{data.mode === 'start' ? 'Or go back to ' + (data.startTown || 'your start') : 'Go back to your last save'}}</div>
-      <button type="button" ng-click="teleportToResume()" ng-disabled="!data.teleportAllowed" ng-style="{opacity: data.teleportAllowed ? 1 : 0.5}" style="margin-top:6px;padding:7px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">{{data.mode === 'start' ? 'Teleport to ' + (data.startTown || 'your start') : 'Teleport to last save'}}</button>
-      <div ng-if="data.teleportFeedback" role="status" style="margin-top:4px;font-size:13px;color:#c9d6d2;">{{data.teleportFeedback}}</div>
-      <label style="display:block;margin-top:6px;">Or copy the coordinates into the BeamNG.Earth map.
-        <div style="display:flex;gap:6px;margin-top:4px;">
-          <input aria-label="Coordinates to go to (latitude, longitude)" type="text" readonly ng-value="coordinates(data.resume)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
-          <button type="button" aria-label="Copy coordinates" ng-click="copyCoordinates(data.resume)" ng-disabled="!coordinates(data.resume)">Copy</button>
-        </div>
-      </label>
-      <div ng-if="data.resumeDistanceMetres != null" style="margin-top:4px;">You are {{km(data.resumeDistanceMetres)}} km away.<span ng-if="data.resumeDistanceMetres < 5000"> Close by? You can drive there instead: the spot counts once you are within {{data.resumeRadiusMetres}} m of it.</span></div>
-    </div>
-    <div ng-if="data.admin.drive" role="alert" class="ef-mayday" style="margin:8px 0;">
-      <div style="display:flex;align-items:baseline;gap:8px;"><div style="flex:1;min-width:0;font-weight:bold;letter-spacing:1px;font-size:15px;color:#eb5757;">&#9888; YOU ARE THE ROBBER</div><div ng-if="data.admin.drive.secondsLeft != null" title="Time left to strike" style="flex:none;font-weight:bold;font-size:15px;color:#f2c94c;">{{clock(data.admin.drive.secondsLeft)}}</div></div>
-      <div style="margin-top:2px;font-size:13px;">
-        <span ng-if="data.admin.drive.stage === 'asking' || data.admin.drive.stage === 'leaving' || data.admin.drive.stage === 'going'">Getting you onto the road ahead of <b>{{data.admin.drive.name}}</b>. The terrain takes a few seconds to load.</span>
-        <span ng-if="data.admin.drive.stage === 'ready' && !data.admin.drive.struck"><b>{{data.admin.drive.name}}</b> is coming up behind you in your lane. You drive: get within {{data.admin.drive.strikeMetres}} m and fire your EMP to take the money. Every press takes 20 seconds to charge again. They don't know it's you.</span>
-        <span ng-if="data.admin.drive.stage === 'ready' && data.admin.drive.struck">You robbed <b>{{data.admin.drive.name}}</b>. Get {{data.admin.drive.escapeMetres}} m clear before their EMP catches you, or they find out it was you.</span>
-        <span ng-if="data.admin.drive.stage === 'caught'"><b>{{data.admin.drive.name}}</b> caught you, and now they know it was you. Back to your car in a moment.</span>
-        <span ng-if="data.admin.drive.stage === 'back'">Taking you back to your car, with its job.</span>
-      </div>
-      <div ng-if="data.admin.drive.emp" style="margin-top:8px;"><button type="button" ng-click="adminEmp()" ng-disabled="!data.admin.drive.emp.ready" ng-style="empStyle(data.admin.drive.emp)" title="Fire your EMP: it hits within 15 m, and every press takes 20 seconds to charge" style="padding:6px 16px;border-radius:4px;color:#0c1318;font-weight:bold;white-space:nowrap;">{{data.admin.drive.emp.ready ? 'FIRE EMP' : 'EMP charging ' + data.admin.drive.emp.chargeLeft + ' s'}}</button> <span style="font-size:12px;color:#8fa39d;">or the Fire EMP key</span></div>
-      <button type="button" ng-if="data.admin.drive.stopAllowed" ng-click="adminStop()" style="margin-top:8px;padding:5px 12px;border:1px solid #8fa39d;border-radius:4px;background:transparent;color:#c9d6d2;">Stop and go back to my car</button>
-      <div ng-if="data.admin.feedback" role="status" style="margin-top:4px;font-size:13px;color:#c9d6d2;">{{data.admin.feedback}}</div>
-    </div>
-    <div ng-if="data.sightseeing.on && !data.admin.drive" style="margin:8px 0 0;padding:10px;border:2px solid #a7e5c9;border-radius:6px;">
-      <div style="font-weight:bold;letter-spacing:1px;font-size:15px;color:#a7e5c9;">SIGHTSEEING</div>
-      <div style="margin-top:2px;font-size:13px;">Your game is saved. Teleport anywhere with the BeamNG.Earth map and look around with Street View. Nothing costs money while you are sightseeing.</div>
-      <div ng-if="data.sightseeing.car.distanceMetres > 50" style="margin-top:4px;font-size:13px;color:#c9d6d2;">Your truck is {{km(data.sightseeing.car.distanceMetres)}} km {{data.sightseeing.car.direction}}, waiting with your job.</div>
-      <button type="button" ng-click="returnToJob()" ng-disabled="!data.sightseeing.returnAllowed" ng-style="{opacity: data.sightseeing.returnAllowed ? 1 : 0.6}" style="margin-top:8px;padding:7px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">{{data.sightseeing.returnAllowed ? 'Return to your job' : 'Returning to your job...'}}</button>
-      <div ng-if="data.sightseeing.feedback" role="status" style="margin-top:4px;font-size:13px;color:#c9d6d2;">{{data.sightseeing.feedback}}</div>
-      <div ng-if="data.streetView" style="margin-top:8px;">
-        <button type="button" ng-click="openStreetView()" style="padding:5px 10px;border:1px solid #568d7a;border-radius:4px;">{{data.streetView.on ? 'Open Street View again' : 'Turn on Street View'}}</button>
-        <div ng-if="data.streetView.feedback" role="status" style="margin-top:4px;font-size:12px;color:#c9d6d2;overflow-wrap:anywhere;">{{data.streetView.feedback}}</div>
-        <div ng-if="data.streetView.on && data.streetView.url" style="display:flex;gap:6px;margin-top:4px;font-size:12px;">
-          <input aria-label="Street View address" type="text" readonly ng-value="data.streetView.url" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;font-size:12px;" />
-          <button type="button" aria-label="Copy the Street View address" ng-click="copyStreetView()">Copy</button>
+        <div style="flex:none;text-align:right;">
+          <div title="Your money" style="font-size:24px;font-weight:900;line-height:1.1;">${{data.balance | number:0}}</div>
+          <div style="margin-top:4px;display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+            <span ng-if="data.unsavedBalance > 0" style="font-size:12px;font-weight:bold;color:#f2c94c;">${{data.unsavedBalance | number:0}} unsaved</span>
+            <span ng-if="!(data.unsavedBalance > 0) && data.unsavedSpending > 0" style="font-size:12px;font-weight:bold;color:#f2c94c;">${{data.unsavedSpending | number:0}} spent</span>
+            <button type="button" ng-click="save()" ng-disabled="!data.saveAllowed" ng-style="unsaved(data) && data.saveAllowed ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="padding:2px 12px;border:1px solid #568d7a;border-radius:4px;">Save</button>
+            <button type="button" ng-click="help(helpFor(tab))" title="How this page works" aria-label="How this page works" style="padding:2px 10px;border:1px solid #568d7a;border-radius:4px;font-weight:bold;">?</button>
+            <button type="button" ng-click="closeDesk()" aria-label="Close Dispatch" title="Close" style="padding:2px 10px;border:1px solid #568d7a;border-radius:4px;">&#10005;</button>
+          </div>
+          <div style="margin-top:3px;font-size:12px;color:#c9d6d2;"><span ng-if="data.vehicle">{{data.vehicle.model || 'Your car'}} &middot; </span><span title="Driven in this game">{{data.totalDistanceKm | number:1}} km driven</span></div>
+          <div ng-if="data.streetView.on && !data.sightseeing.on" style="margin-top:3px;"><button type="button" ng-click="setTab('streetview')" title="Street View is following your truck in your web browser. Open the Street View page." style="padding:1px 8px;font-size:12px;color:#6fcf97;border:1px solid #6fcf97;border-radius:4px;"><span aria-hidden="true">&#9679;</span> Street View on</button></div>
         </div>
       </div>
-    </div>
-    <div ng-if="data.rockets && !data.sightseeing.on" role="alert" style="margin:8px 0 0;padding:7px 10px;border:2px solid #eb5757;border-radius:6px;font-size:13px;"><b style="color:#eb5757;">JATO rockets are not allowed online.</b> While they are fitted you can't take jobs, and a job you are on pays nothing. Remove them in the parts menu.</div>
-    <div ng-if="data.load && !data.sightseeing.on" style="margin:8px 0 0;padding:7px 10px;border:2px solid #f2c94c;border-radius:6px;">
-      <div style="display:flex;align-items:baseline;gap:8px;">
-        <div ng-if="data.load.point.arrow != null && !data.load.point.inZone" aria-hidden="true" title="Direction to the drop-off. Straight up is the way you're facing." ng-style="arrowStyle(data.load.point)" style="flex:none;width:28px;height:28px;color:#f2c94c;">
-          <svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg>
-        </div>
-        <div style="flex:1;min-width:0;font-size:16px;font-weight:bold;overflow-wrap:anywhere;" ng-style="{color: trip(data).danger ? '#eb5757' : '#f2f6f5'}">&rarr; {{trip(data).to}}</div>
-        <div title="Paid on delivery" style="flex:none;font-size:18px;font-weight:900;color:#6fcf97;">${{data.load.pay | number:0}}</div>
+      <div ng-if="data.saveFeedback" style="padding:4px 18px 0;color:#c9d6d2;font-size:12px;">{{data.saveFeedback}}</div>
+      <div ng-if="pageTabs(pageOf(tab)).length > 1 && !data.sightseeing.on" role="group" aria-label="Views" style="display:flex;flex-wrap:wrap;gap:5px;padding:8px 18px 0;">
+        <button type="button" ng-repeat="t in pageTabs(pageOf(tab))" ng-click="setTab(t.id)" aria-pressed="{{tab === t.id}}" class="ef-chip" ng-class="{'ef-chip-on': tab === t.id}">{{t.label}}<span ng-if="tabAlert(t.id)" aria-label="needs attention"> &#9679;</span></button>
       </div>
-      <div ng-if="trip(data).metres != null" title="{{data.load.drop ? 'Distance left to the spot, in a straight line' : 'Distance left by road, roughly: straight line × 1.3'}}" style="margin:2px 0 1px;line-height:1;"><span ng-if="!data.load.drop && !atShop(data)" style="font-size:18px;font-weight:bold;color:#c9d6d2;">&asymp;</span> <span style="font-size:28px;font-weight:900;">{{distance(trip(data).metres)}}</span><span ng-if="data.load.direction" style="font-size:15px;color:#c9d6d2;"> {{data.load.direction}}</span></div>
-      <div style="font-size:12px;color:#c9d6d2;"><span ng-if="data.load.beacon" style="color:#eb5757;">A package, no questions</span><span ng-if="!data.load.beacon && !data.load.litres">{{data.load.units}} {{data.load.good | lowercase}}</span><span ng-if="!data.load.beacon && data.load.litres">{{data.load.litres | number:0}} L of {{data.load.good | lowercase}}</span> &middot; {{data.load.kg | number:0}} kg &middot; from {{data.load.from}} &middot; driven {{data.load.drivenKm | number:1}} km</div>
-      <div ng-if="data.load.rockets" style="margin-top:2px;font-size:12px;font-weight:bold;color:#eb5757;">JATO rockets were fitted on this job, so it pays nothing.</div>
-      <div ng-if="data.load.fuelRun" style="margin-top:2px;font-size:12px;color:#f2994a;">Fuel run from {{data.load.fuelRun.from}}</div>
-      <div ng-if="data.load.business" style="margin-top:2px;font-size:12px;color:#c9d6d2;">{{data.load.business.kind}} &middot; <span ng-if="data.onFoot && data.load.business.door">Walk up to the freight door.</span><span ng-if="!data.onFoot || !data.load.business.door">Stop within {{data.load.business.radiusMetres}} m of the business.</span></div>
-      <div ng-if="data.load.business.inZone && data.load.business.delivery.problem" style="margin-top:2px;font-size:12px;color:#c9d6d2;">{{data.load.business.delivery.problem}}</div>
-      <div ng-if="data.load.point.near" style="margin-top:4px;display:flex;align-items:center;gap:8px;">
-        <div ng-if="!data.load.point.inZone" role="status" style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#f2c94c;">{{data.load.point.distanceMetres | number:0}} m to {{data.load.point.name}} &middot; {{data.onFoot && data.load.point.door ? "walk up to the freight door" : "stop within " + data.load.point.radiusMetres + " m"}}</div>
-        <div ng-if="data.load.point.inZone" style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#6fcf97;">At {{data.load.point.name}}</div>
-      </div>
-      <button ng-if="data.load.business.inZone && (!data.onFoot || !data.load.business.door)" type="button" ng-click="deliverJob()" ng-disabled="!data.load.business.delivery.allowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Deliver ${{data.load.pay | number:0}}</button>
-    </div>
-    <div role="tablist" ng-if="!data.sightseeing.on" style="margin-top:10px;padding-bottom:6px;border-bottom:1px solid #568d7a;">
-      <div ng-repeat="row in tabRows" style="display:flex;gap:4px;" ng-style="$first ? {} : {marginTop:'4px'}">
-        <button type="button" role="tab" ng-repeat="t in row" ng-if="tabShown(t.id)" ng-click="setTab(t.id)" aria-selected="{{tab === t.id}}" ng-style="tab === t.id ? {background:'#568d7a',color:'#0c1318',fontWeight:'bold'} : {}" style="flex:1;min-width:0;padding:4px 2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #568d7a;border-radius:6px;">{{t.label}}<span ng-if="tabAlert(t.id)" style="color:#f2c94c;" aria-label="needs attention"> &#9679;</span></button>
-      </div>
-    </div>
-    <div role="tabpanel" ng-if="!data.sightseeing.on" style="padding-top:8px;">
+      <div ng-if="data.sightseeing.on" style="padding:16px 18px;color:#c9d6d2;">You're sightseeing. Press Return to your job on the card under your dash to come back to your truck, its job and the rest of Dispatch.</div>
+      <div class="ef-panel" role="tabpanel" ng-if="!data.sightseeing.on" ng-class="'ef-p-' + tab">
       <div ng-if="tab === 'route'">
-        <div ng-if="data.heli.hired" style="margin:0 0 8px;padding:6px 10px;border:1px solid #f2c94c;border-radius:6px;color:#f2c94c;"><b>Heli hired.</b> Your car waits<span ng-if="data.heli.hired.car.distanceMetres != null && !data.heli.hired.car.near"> {{km(data.heli.hired.car.distanceMetres)}} km {{data.heli.hired.car.direction}}</span>. Back to my car is on the Heli tab.</div>
-        <div ng-if="data.stranded" style="margin:0 0 8px;padding:10px;border:1px solid #eb5757;border-radius:6px;">
-          <div style="font-weight:bold;color:#eb5757;">Relocation not paid</div>
-          <div style="font-size:13px;">Deliveries and driving do not count until you pay for this relocation in the pop-up, or go back to where you left from.</div>
-          <div style="display:flex;gap:6px;margin-top:4px;">
-            <input aria-label="Coordinates to go back to (latitude, longitude)" type="text" readonly ng-value="coordinates(data.stranded)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
-            <button type="button" aria-label="Copy coordinates to go back to" ng-click="copyCoordinates(data.stranded)">Copy</button>
-          </div>
-          <div ng-if="data.stranded.distanceMetres != null" style="margin-top:4px;">You are {{km(data.stranded.distanceMetres)}} km away.</div>
-        </div>
-        <div ng-if="data.beacon" style="margin:0 0 8px;padding:10px;border:2px solid #eb5757;border-radius:6px;">
-          <div style="font-weight:bold;color:#eb5757;">Don't ask questions &middot; ${{data.beacon.pay | number:0}}</div>
-          <div style="font-size:13px;">{{data.beacon.line}} No weight, no questions. Pick it up, then take it {{km(data.beacon.dropMetres)}} km off road.</div>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
-            <div ng-if="data.beacon.arrow != null && !data.beacon.inZone" aria-hidden="true" ng-style="arrowStyle(data.beacon)" style="width:44px;height:44px;line-height:44px;text-align:center;font-size:34px;color:#eb5757;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
-            <div style="flex:1;min-width:0;">
-              <div ng-if="!data.beacon.inZone && data.beacon.distanceMetres != null" style="font-size:18px;font-weight:bold;">Beacon <span ng-if="data.beacon.distanceMetres >= 1000">{{km(data.beacon.distanceMetres)}} km</span><span ng-if="data.beacon.distanceMetres < 1000">{{data.beacon.distanceMetres | number:0}} m</span><span ng-if="data.beacon.direction"> {{data.beacon.direction}}</span></div>
-              <div ng-if="data.beacon.inZone" style="font-size:18px;font-weight:bold;color:#6fcf97;">At the beacon</div>
-              <div style="font-size:12px;color:#c9d6d2;">Goes quiet in {{clock(data.beacon.secondsLeft)}}. No GPS: follow the arrow and stop within {{data.beacon.radiusMetres}} m. A crash loses it, and an insurance claim costs at least ${{data.beacon.insurance | number:0}}.</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;margin-top:4px;">
-            <input aria-label="Beacon coordinates (latitude, longitude)" type="text" readonly ng-value="coordinates(data.beacon.pickup)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
-            <button type="button" aria-label="Copy beacon coordinates" ng-click="copyCoordinates(data.beacon.pickup)">Copy</button>
-          </div>
-          <div ng-if="data.beacon.problem && data.beacon.inZone" style="margin-top:4px;color:#c9d6d2;">{{data.beacon.problem}}</div>
-          <button ng-if="data.beacon.inZone" type="button" ng-click="pickUpBeacon()" ng-disabled="!data.beacon.pickUpAllowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Pick it up</button>
-          <button type="button" ng-click="ignoreBeacon()" ng-style="data.beacon.ignoreArmed ? {background:'#eb5757',color:'#0c1318',fontWeight:'bold',borderColor:'#eb5757'} : {}" style="margin-top:6px;padding:5px 10px;">{{data.beacon.ignoreArmed ? 'Confirm ignore' : 'Ignore beacon'}}</button>
-        </div>
-        <div ng-if="data.load.contract && !data.load.contract.started" style="margin:0 0 8px;padding:10px;border:1px solid #eb5757;border-radius:6px;">
-          <div ng-if="!data.load.contract.special" style="font-weight:bold;color:#eb5757;">Dangerous contract: {{data.load.contract.name}}</div>
-          <div ng-if="!data.load.contract.special" style="font-size:13px;">Your relocation to the start is paid. Teleport there, then drive the section to the finish with your load.</div>
-          <div ng-if="data.load.contract.special" style="font-weight:bold;color:#f2994a;">Dangerous contract: {{data.load.contract.name}}</div>
-          <div ng-if="data.load.contract.special" style="font-size:13px;">You paid ${{data.load.contract.cost | number:0}} for the load. Teleport to the start in the {{data.load.contract.region}}, then follow the arrow north to the shed.</div>
-          <button type="button" ng-click="teleportToContract()" ng-disabled="!data.load.contract.teleportAllowed" style="margin-top:6px;padding:7px 12px;background:#f2c94c;color:#0c1318;font-weight:bold;border:1px solid #f2c94c;border-radius:4px;">Teleport to the start</button>
-          <div ng-if="data.load.contract.teleporting" style="margin-top:4px;color:#c9d6d2;">Teleporting. The terrain takes a few seconds to load.</div>
-          <div style="display:flex;gap:6px;margin-top:6px;">
-            <input aria-label="Start coordinates (latitude, longitude)" type="text" readonly ng-value="coordinates(data.load.contract.start)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
-            <button type="button" aria-label="Copy start coordinates" ng-click="copyCoordinates(data.load.contract.start)">Copy</button>
-          </div>
-        </div>
-        <div ng-if="data.mayday.running" style="margin:0 0 8px;padding:10px;border:1px solid #eb5757;border-radius:6px;">
-          <div style="font-weight:bold;color:#eb5757;">Mayday Rescue: near {{data.mayday.name}}</div>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
-            <div ng-if="data.mayday.arrow != null" aria-hidden="true" ng-style="arrowStyle(data.mayday)" style="width:44px;height:44px;line-height:44px;text-align:center;font-size:34px;color:#eb5757;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
-            <div style="flex:1;min-width:0;">
-              <div ng-if="data.mayday.distanceMetres != null" style="font-size:18px;font-weight:bold;">{{distance(data.mayday.distanceMetres)}}<span ng-if="data.mayday.direction"> {{data.mayday.direction}}</span></div>
-              <div ng-if="data.mayday.place" style="font-size:13px;font-weight:bold;color:#f2c94c;">You're {{data.mayday.place}} of {{data.mayday.field}}</div>
-              <div style="font-size:12px;color:#c9d6d2;">No GPS: head off road and follow the arrow to the scene. First within {{data.mayday.winMetres}} m wins ${{data.mayday.reward | number:0}}.</div>
-            </div>
-          </div>
-        </div>
-        <div ng-if="data.load.drop && (!data.load.contract || data.load.contract.started)" style="margin:0 0 8px;padding:10px;border:1px solid #f2c94c;border-radius:6px;">
-          <div ng-if="!data.load.contract && !data.load.beacon" style="font-weight:bold;color:#f2c94c;">Off-road drop</div>
-          <div ng-if="data.load.beacon" style="font-weight:bold;color:#eb5757;">Don't ask questions</div>
-          <div ng-if="data.load.contract && !data.load.contract.special" style="font-weight:bold;color:#eb5757;">Dangerous contract: {{data.load.contract.name}}</div>
-          <div ng-if="data.load.contract.special" style="font-weight:bold;color:#f2994a;">Dangerous contract: {{data.load.contract.name}}</div>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
-            <div ng-if="data.load.drop.arrow != null" aria-hidden="true" ng-style="arrowStyle(data.load.drop)" style="width:44px;height:44px;line-height:44px;text-align:center;font-size:34px;color:#f2c94c;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
-            <div style="flex:1;min-width:0;">
-              <div ng-if="!data.load.drop.inZone" style="font-size:18px;font-weight:bold;"><span ng-if="data.load.drop.distanceMetres >= 1000">{{km(data.load.drop.distanceMetres)}} km</span><span ng-if="data.load.drop.distanceMetres < 1000">{{data.load.drop.distanceMetres | number:0}} m</span><span ng-if="data.load.direction"> {{data.load.direction}}</span></div>
-              <div ng-if="data.load.drop.inZone" style="font-size:18px;font-weight:bold;color:#6fcf97;">{{data.load.contract ? (data.load.contract.special ? 'At the shed' : 'At the finish') : 'In the drop zone'}}</div>
-              <div ng-if="data.load.contract.special" style="font-size:12px;color:#c9d6d2;">No roads: follow the arrow across the dunes to the shed. Stop within {{data.load.drop.radiusMetres}} m of it to deliver. Fail to make the drop and you lose the lot.</div>
-              <div ng-if="data.load.contract && !data.load.contract.special" style="font-size:12px;color:#c9d6d2;">Follow the road and the arrow to the finish. Stop within {{data.load.drop.radiusMetres}} m of it to deliver. A crash ends the contract.</div>
-              <div ng-if="!data.load.contract" style="font-size:12px;color:#c9d6d2;">No GPS route: head off road and follow the arrow. Stop within {{data.load.drop.radiusMetres}} m of the spot to deliver.<span ng-if="data.load.beacon"> A crash loses it, and an insurance claim costs at least ${{data.load.insurance | number:0}}.</span></div>
-            </div>
-          </div>
-          <div ng-if="data.load.drop.delivery.problem && data.load.drop.inZone" style="margin-top:4px;color:#c9d6d2;">{{data.load.drop.delivery.problem}}</div>
-          <button ng-if="data.load.drop.inZone" type="button" ng-click="deliverJob()" ng-disabled="!data.load.drop.delivery.allowed" style="margin-top:6px;padding:7px 12px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Deliver ${{data.load.pay | number:0}}</button>
-        </div>
         <div ng-repeat="s in data.shortages" role="alert" style="margin:0 0 6px;padding:4px 8px;border:1px solid #f2c94c;border-radius:6px;color:#f2c94c;font-size:13px;" title="Towns nearby have the job"><b>Shortage:</b> {{s.town}} pays &times;{{s.pays}} for {{s.good | lowercase}} &middot; {{clock(s.secondsLeft)}}<span ng-if="s.distanceMetres > 0"> &middot; &asymp; {{km(s.distanceMetres)}} km</span></div>
         <div ng-if="data.bestJob" style="margin:0 0 6px;font-size:13px;color:#6fcf97;">Best job in {{data.bestJob.from}}: {{data.bestJob.good | lowercase}} to {{data.bestJob.to}}, &asymp; {{km(data.bestJob.distanceMetres)}} km, ${{data.bestJob.pay | number:0}}</div>
         <div ng-if="data.load.destination" class="ef-sec">
-          <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('dropoff')" aria-expanded="{{isOpen('dropoff')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('dropoff') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Drop-off: {{data.load.business.name || data.load.to}}</div><span class="ef-sum">coordinates, if the GPS is missing</span></div></div>
+          <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('dropoff')" aria-expanded="{{isOpen('dropoff')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('dropoff') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Drop-off: <span ng-if="data.load.business">{{data.load.business.name}}, </span>{{data.load.to}}</div><span class="ef-sum">coordinates, if the GPS is missing</span></div></div>
           <div ng-if="isOpen('dropoff')" class="ef-sb">
             <div style="display:flex;gap:6px;">
               <input aria-label="Drop-off coordinates (latitude, longitude)" type="text" readonly ng-value="coordinates(data.load.destination)" style="box-sizing:border-box;width:100%;min-width:0;flex:1;user-select:text;" />
@@ -699,6 +785,16 @@
             <div role="status" ng-if="data.recover.feedback" style="margin-top:4px;">{{data.recover.feedback}}</div>
           </div>
         </div>
+        <p role="status" ng-if="data.gpsFeedback" style="margin:6px 0;">{{data.gpsFeedback}}</p>
+        <div ng-if="data.recover" class="ef-sec">
+          <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('recover')" aria-expanded="{{isOpen('recover')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('recover') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t" style="color:#c9d6d2;">Recover rig</div><span class="ef-sum">fell through the ground?</span></div></div>
+          <div ng-if="isOpen('recover')" class="ef-sb">
+            <button type="button" ng-click="recoverRig()" ng-disabled="data.recover.problem" style="padding:5px 10px;">Recover rig</button>
+            <span style="font-size:12px;color:#c9d6d2;"> Puts your truck back on the last road it was on, for free. You keep your job, and your trailer comes back behind you with its load. <button type="button" class="ef-q" ng-click="help('route')" title="How this works" aria-label="How this works">?</button></span>
+            <div ng-if="data.recover.problem" style="margin-top:4px;font-size:12px;color:#c9d6d2;">{{data.recover.problem}}</div>
+            <div role="status" ng-if="data.recover.feedback" style="margin-top:4px;">{{data.recover.feedback}}</div>
+          </div>
+        </div>
         <div ng-if="data.abandonAllowed && data.giveUp" class="ef-sec">
           <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('abandon')" aria-expanded="{{isOpen('abandon', data.abandonArmed)}}"><span class="ef-ar" aria-hidden="true">{{isOpen('abandon', data.abandonArmed) ? '&#9660;' : '&#9654;'}}</span><div class="ef-t" style="color:#c9d6d2;">Give up</div><span class="ef-sum">{{data.giveUp.started ? 'lose the load' : 'get your money back'}}</span></div></div>
           <div ng-if="isOpen('abandon', data.abandonArmed)" class="ef-sb">
@@ -736,7 +832,60 @@
         </div>
       </div>
       <div ng-if="tab === 'town'">
-        <div ng-if="!data.town" style="color:#c9d6d2;">Drive into a town and stop to take jobs and deliver. The Route tab lists the places nearby.</div>
+        <div ng-if="data.load" role="status" style="color:#f2c94c;">Finish or abandon the current delivery to take a job or load a fuel run.</div>
+        <div ng-if="!data.load && !data.town && !boardButton(data) && !data.fuelRuns.hub" style="color:#c9d6d2;">Stop at a town or freight pickup to take jobs. The Route page lists nearby stops.</div>
+        <div ng-if="boardButton(data)" class="ef-jobsboard" style="margin:8px 0;padding:10px 12px;border:2px solid #6fcf97;border-radius:8px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="flex:1;min-width:0;"><span style="font-size:11px;font-weight:bold;letter-spacing:3px;color:#7fbfa6;">JOBS BOARD</span> <b style="color:#6fcf97;">&middot; you're at the {{boardName(data)}} pickup</b></div><button type="button" class="ef-q" ng-click="help('depot')" title="How this works" aria-label="How the jobs board works">?</button></div>
+          <p role="status" ng-if="data.tradeFeedback" style="margin:0 0 8px;color:#f2c94c;">{{data.tradeFeedback}}</p>
+          <div ng-if="boardTown(data)">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#c9d6d2;" role="group" aria-label="Distance">
+              <span style="flex:1;min-width:0;font-size:18px;font-weight:bold;color:#a7e5c9;">Jobs from {{data.town.name}}</span>
+              <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" aria-pressed="{{jobDistance() === o.id}}" title="{{o.id === 'short' ? 'Up to 8 km' : (o.id === 'medium' ? '8 to 13 km' : (o.id === 'long' ? '13 to 300 km' : 'Any distance'))}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold',borderColor:'#a7e5c9'} : {}" style="padding:1px 7px;border:1px solid #568d7a;border-radius:4px;">{{o.label}}</button>
+            </div>
+            <div ng-if="data.town.takeProblem" style="margin-top:4px;color:#f2c94c;">{{data.town.takeProblem}}</div>
+            <div ng-if="hasOutside(data.town.jobs)" style="margin-top:4px;font-size:13px;color:#f2c94c;">No towns that far from {{data.town.name}}, so the jobs marked "nearest" go to the closest towns instead.</div>
+            <div ng-repeat="j in data.town.jobs track by $index" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(86,141,122,.3);">
+              <div style="flex:1;min-width:0;">
+                <div ng-if="j.contract && j.contract.special"><span style="padding:0 4px;border-radius:3px;background:#f2994a;color:#0c1318;font-size:11px;font-weight:bold;">DANGEROUS CONTRACT</span> <b>{{j.good}}</b> to {{j.to}} <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km north, no roads</span></div>
+                <div ng-if="j.contract && !j.contract.special"><span style="padding:0 4px;border-radius:3px;background:#eb5757;color:#0c1318;font-size:11px;font-weight:bold;">DANGEROUS CONTRACT</span> <b>{{j.good}}</b> over {{j.to}} <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km</span></div>
+                <div ng-if="!j.drop && !j.contract"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span> <span ng-if="j.long" style="padding:0 4px;border-radius:3px;background:#56ccf2;color:#0c1318;font-size:11px;font-weight:bold;">LONG HAUL</span> <b>{{j.good}}</b> &rarr; {{j.to}} <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km</span><span ng-if="j.outside" style="color:#f2c94c;font-size:13px;"> &middot; nearest</span></div>
+                <div ng-if="j.drop"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:9px;height:9px;border-radius:5px;"></span> <b>{{j.good}}</b>, off-road drop <span style="color:#7d8b88;font-size:13px;">{{km(j.distanceMetres)}} km {{j.direction}}, no roads: follow the arrow on the Route tab</span></div>
+                <div ng-if="j.contract && j.contract.special" style="font-size:13px;color:#c9d6d2;">{{j.contract.region}}. {{j.contract.summary}} You buy the load with your own money: <b style="color:#f2994a;">${{taken(j).units * j.contract.unitPrice | number:0}}</b> for this much. Reach the shed and it pays {{j.contract.times}} times that. Fail to make the drop and you lose the lot. You are moved to the start with a full tank.</div>
+                <div ng-if="j.contract && j.contract.special && j.contract.wait" role="status" style="font-size:13px;font-weight:bold;color:#f2c94c;">{{j.contract.wait}}</div>
+                <div ng-if="j.contract && j.contract.special && !j.contract.wait && j.contract.short" role="status" style="font-size:13px;font-weight:bold;color:#f2c94c;">{{j.contract.short}}</div>
+                <div ng-if="j.contract && !j.contract.special" style="font-size:13px;color:#c9d6d2;">{{j.contract.region}}. {{j.contract.summary}} Pays {{j.contract.pays}} times a normal job. You pay ${{j.contract.fee | number:0}} to be relocated to the start; a crash ends it.</div>
+                <div style="font-size:13px;color:#c9d6d2;"><span ng-if="j.units > 0 && !j.fluid">{{taken(j).units}} {{j.good | lowercase}}, {{taken(j).kg | number:0}} kg</span><span ng-if="j.units > 0 && j.fluid">{{taken(j).units * j.unitLitres | number:0}} L, {{taken(j).kg | number:0}} kg</span><span ng-if="j.units === 0" style="color:#eb5757;"><span ng-if="j.fluid">Needs a tank</span><span ng-if="!j.fluid">Needs {{j.unitSlots}} {{j.unitSlots === 1 ? 'slot' : 'slots'}} and {{j.unitKg | number}} kg: fit a cargo box</span></span><span ng-if="j.shortage" style="color:#f2c94c;"> &middot; shortage &times;2</span><span ng-if="j.jackpot" style="color:#f2c94c;"> &middot; jackpot &times;{{j.jackpot | number:1}}</span><span ng-if="j.road && !j.drop && !j.contract"> &middot; rough road &times;{{j.road | number:1}}</span><span ng-if="j.road && j.drop"> &middot; steep ground &times;{{j.road | number:1}}</span><span ng-if="j.basePercent" style="color:#6fcf97;"> &middot; base bonus +{{j.basePercent}}%</span><span ng-if="j.tollTo" style="color:#f2994a;"> &middot; drop-off in {{j.tollTo}}'s turf: {{j.tollPercent}}% toll</span></div>
+                <div ng-if="j.units > 1" style="display:flex;align-items:center;gap:8px;margin-top:2px;font-size:13px;color:#c9d6d2;">
+                  <span style="flex:none;width:70px;">Load {{shareOf(j)}}%</span>
+                  <input type="range" min="10" max="100" step="10" ng-model="shares[j.id]" ng-init="shares[j.id] = shareOf(j)" ng-disabled="!j.allowed" aria-label="How much of the {{j.good | lowercase}} to take" style="flex:1;min-width:0;max-width:320px;">
+                </div>
+              </div>
+              <div ng-if="j.units > 0" ng-style="{color: dotColor(j.level)}" style="flex:none;font-size:18px;font-weight:bold;text-align:right;" title="Usually ${{j.base | number:0}} for a full load">${{taken(j).pay | number:0}}</div>
+              <button type="button" ng-if="!j.drop && !(j.contract && j.contract.special)" ng-click="j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))" ng-disabled="!data.gpsAllowed" ng-style="j.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" title="See where {{j.contract ? 'the start of ' + j.to + ' is' : 'the route to ' + j.to + ' goes'}} and measure the road before you take the job" style="flex:none;padding:3px 8px;font-size:13px;">GPS</button>
+              <button type="button" ng-click="takeJob(j)" ng-disabled="!j.allowed" title="{{!j.allowed && j.contract && (j.contract.wait || j.contract.short) || ''}}" style="flex:none;padding:6px 14px;font-weight:bold;" ng-style="j.allowed ? {background:'#a7e5c9',color:'#0c1318',borderColor:'#a7e5c9'} : {}">Take job</button>
+            </div>
+            <div ng-if="!data.town.jobs.length" style="margin-top:4px;color:#c9d6d2;">No jobs from {{data.town.name}} at this distance. Try another distance.</div>
+          </div>
+          <div ng-if="boardFuel(data)" ng-style="{marginTop: boardTown(data) ? '14px' : '0'}">
+            <div style="font-size:18px;font-weight:bold;color:#f2994a;">Fuel runs from <span ng-if="data.fuelRuns.depot">{{data.fuelRuns.depot.name}}, </span>{{data.fuelRuns.hub.name}}</div>
+            <div ng-if="data.fuelRuns.problem" style="margin-top:4px;color:#f2c94c;">{{data.fuelRuns.problem}}</div>
+            <div ng-repeat="r in data.fuelRuns.runs track by r.id" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(86,141,122,.3);">
+              <div style="flex:1;min-width:0;">
+                <div><b>Fuel</b> &rarr; <span ng-if="r.station">{{r.station}}, </span>{{r.to}} <span style="color:#7d8b88;font-size:13px;">{{km(r.distanceMetres)}} km</span></div>
+                <div style="font-size:13px;color:#c9d6d2;"><span ng-if="r.units > 0">{{taken(r).units * r.unitLitres | number:0}} L, {{taken(r).kg | number:0}} kg</span><span ng-if="r.units === 0" style="color:#eb5757;">Needs a tanker</span><span ng-if="r.region"> &middot; {{r.region}}</span><span ng-if="r.road"> &middot; rough road &times;{{r.road | number:1}}</span><span ng-if="r.basePercent" style="color:#6fcf97;"> &middot; base bonus +{{r.basePercent}}%</span><span ng-if="r.tollTo" style="color:#f2994a;"> &middot; {{r.tollTo}}'s turf: 20% toll</span></div>
+                <div ng-if="r.units > 1" style="display:flex;align-items:center;gap:8px;margin-top:2px;font-size:13px;color:#c9d6d2;">
+                  <span style="flex:none;width:70px;">Load {{shareOf(r)}}%</span>
+                  <input type="range" min="10" max="100" step="10" ng-model="shares[r.id]" ng-init="shares[r.id] = shareOf(r)" aria-label="How much fuel to take to {{r.to}}" style="flex:1;min-width:0;max-width:320px;">
+                </div>
+              </div>
+              <div ng-if="r.units > 0" style="flex:none;font-size:18px;font-weight:bold;color:#f2994a;">${{taken(r).pay | number:0}}</div>
+              <button type="button" ng-click="gpsToRun(r)" ng-disabled="!data.gpsAllowed" ng-style="r.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" title="See the whole run: the depot, then the station" style="flex:none;padding:3px 8px;font-size:13px;">GPS</button>
+              <button type="button" ng-click="takeFuelRun(r)" ng-disabled="!r.allowed" style="flex:none;padding:6px 14px;font-weight:bold;" ng-style="r.allowed ? {background:'#f2994a',color:'#0c1318',borderColor:'#f2994a'} : {}">Load</button>
+            </div>
+            <div ng-if="!data.fuelRuns.runs.length && data.fuelRuns.finding" style="margin-top:4px;color:#c9d6d2;">Finding petrol stations in the country towns around {{data.fuelRuns.hub.name}}...</div>
+            <div ng-if="!data.fuelRuns.runs.length && !data.fuelRuns.finding" style="margin-top:4px;color:#c9d6d2;">No country towns with a petrol station {{data.fuelRuns.minKm}} to {{data.fuelRuns.maxKm}} km from {{data.fuelRuns.hub.name}}.</div>
+          </div>
+        </div>
         <div ng-if="data.town">
           <div style="font-weight:bold;color:#a7e5c9;">{{data.town.name}} <span style="color:#7d8b88;font-weight:normal;font-size:12px;">{{data.town.size}}</span> <span ng-if="data.town.boost > 1.02" style="color:#f2c94c;font-size:12px;">{{data.town.region}}: rough roads &times;{{data.town.boost | number:1}} pay</span></div>
           <div ng-if="data.town.character" style="font-size:12px;color:#c9d6d2;">{{data.town.character}}</div>
@@ -750,19 +899,18 @@
             <div style="flex:1;min-width:180px;"><span style="color:#f2c94c;font-weight:bold;">Only your boot: {{data.space.slots}} slots.</span> Fit Cargo Load boxes for bigger loads and bigger pay. The rear seat slot is the best place to start.</div>
             <button type="button" ng-click="openPartsMenu()" ng-disabled="data.garageLocked" ng-style="{opacity: data.garageLocked ? 0.5 : 1}" style="flex:none;padding:5px 10px;background:#f2c94c;color:#0c1318;font-weight:bold;border:1px solid #f2c94c;border-radius:4px;">Buy parts</button>
           </div>
-          <div style="margin:8px 0;">
+          <div ng-if="!(boardButton(data) && boardTown(data))" style="margin:8px 0;">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#c9d6d2;" role="group" aria-label="Distance">
               <span style="flex:1;min-width:0;font-size:14px;font-weight:bold;color:#f2f6f5;">Jobs</span>
               <button type="button" ng-repeat="o in distances" ng-click="setJobDistance(o.id)" aria-pressed="{{jobDistance() === o.id}}" title="{{o.id === 'short' ? 'Up to 8 km' : (o.id === 'medium' ? '8 to 13 km' : (o.id === 'long' ? '13 to 300 km' : 'Any distance'))}}" ng-style="jobDistance() === o.id ? {background:'#a7e5c9',color:'#0c1318',fontWeight:'bold',borderColor:'#a7e5c9'} : {}" style="padding:1px 7px;border:1px solid #568d7a;border-radius:4px;">{{o.label}}</button>
             </div>
             <div ng-if="data.load" style="font-size:12px;color:#c9d6d2;">Deliver or abandon your job to take another.</div>
-            <div ng-if="data.town.takeProblem && !data.load" role="status" style="color:#f2c94c;font-size:13px;">{{data.town.takeProblem}}</div>
             <div ng-if="data.town.pickup && !data.town.pickup.inZone" style="display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 8px;border:1px solid #a7e5c9;border-radius:6px;">
               <div ng-if="data.town.pickup.arrow != null" aria-hidden="true" title="Where the pickup point is: straight up is the way you're facing" ng-style="arrowStyle(data.town.pickup)" style="flex:none;width:36px;height:36px;color:#a7e5c9;"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;"><polygon points="12,1 18.5,22.5 12,17.5 5.5,22.5" fill="currentColor" stroke="#0c1318" stroke-width="1.2" stroke-linejoin="round" /><circle cx="12" cy="14" r="1.6" fill="#0c1318" /></svg></div>
-              <div style="flex:1;min-width:0;font-size:13px;"><b style="color:#a7e5c9;">Pickup point</b> {{distance(data.town.pickup.distanceMetres)}}<span ng-if="data.town.pickup.direction" style="color:#c9d6d2;"> {{data.town.pickup.direction}}</span><div style="font-size:12px;color:#c9d6d2;">{{data.onFoot && data.town.business ? 'Walk up to the freight door.' : 'Stop within ' + data.town.pickup.radiusMetres + ' m of it to take a job.'}} <button type="button" class="ef-q" ng-click="help('depot')" title="How this works" aria-label="How this works">?</button></div></div>
-              <button class="ef-gps" type="button" ng-click="gpsToPickup()" ng-disabled="!data.town.pickup.gpsAllowed" aria-label="Set the GPS to the pickup point" title="Route to the pickup point" ng-style="data.town.pickup.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
+              <div style="flex:1;min-width:0;font-size:13px;"><b style="color:#a7e5c9;">Pickup point</b> {{distance(data.town.pickup.distanceMetres)}}<span ng-if="data.town.pickup.direction" style="color:#c9d6d2;"> {{data.town.pickup.direction}}</span><div style="font-size:12px;color:#c9d6d2;">Stop within {{data.town.pickup.radiusMetres}} m of it and the jobs board opens here. <button type="button" class="ef-q" ng-click="help('depot')" title="How this works" aria-label="How this works">?</button></div></div>
+              <button type="button" ng-click="gpsToPickup()" ng-disabled="!data.town.pickup.gpsAllowed" aria-label="Set the GPS to the pickup point" title="Route to the pickup point" ng-style="data.town.pickup.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
             </div>
-            <div ng-if="data.town.pickup.inZone" style="margin:6px 0;font-size:13px;font-weight:bold;color:#6fcf97;">At the {{data.town.name}} pickup point<div ng-if="boardButton(data)" style="font-weight:normal;font-size:12px;color:#c9d6d2;">Press Open jobs board in the middle of the screen to take a job.</div><div ng-if="!boardButton(data) && !data.load" style="font-weight:normal;font-size:12px;color:#f2c94c;">{{data.town.takeProblem || 'The jobs board opens once this is sorted.'}}</div></div>
+            <div ng-if="data.town.pickup.inZone" style="margin:6px 0;font-size:13px;font-weight:bold;color:#6fcf97;">At the {{data.town.name}} pickup point<div ng-if="!boardButton(data) && !data.load" style="font-weight:normal;font-size:12px;color:#f2c94c;">{{data.town.takeProblem || 'The jobs board opens once this is sorted.'}}</div></div>
             <div ng-if="hasOutside(data.town.jobs)" style="font-size:12px;color:#f2c94c;">No towns that far from {{data.town.name}}, so the jobs marked "nearest" go to the closest towns instead.</div>
             <div ng-if="data.beacon" style="padding:5px 0;border-bottom:1px solid rgba(86,141,122,.3);font-size:13px;"><span style="color:#eb5757;font-weight:bold;">Don't ask questions</span> &middot; ${{data.beacon.pay | number:0}} <span style="color:#7d8b88;font-size:12px;">beacon {{km(data.beacon.distanceMetres)}} km {{data.beacon.direction}}, quiet in {{clock(data.beacon.secondsLeft)}}. Follow it on the Route tab.</span></div>
             <div ng-repeat="j in data.town.jobs track by $index" ng-style="jobOpen(j.id) ? {background:'rgba(167,229,201,.06)'} : {}" style="padding:4px 0;border-bottom:1px solid rgba(86,141,122,.3);">
@@ -774,12 +922,11 @@
                   <div ng-if="j.contract && !j.contract.special"><span style="padding:0 4px;border-radius:3px;background:#eb5757;color:#0c1318;font-size:10px;font-weight:bold;">DANGEROUS CONTRACT</span> <b>{{j.good}}</b> over {{j.to}} <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km</span></div>
                   <div ng-if="!j.drop && !j.contract"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:8px;height:8px;border-radius:4px;"></span> <span ng-if="j.long" style="padding:0 4px;border-radius:3px;background:#56ccf2;color:#0c1318;font-size:10px;font-weight:bold;">LONG HAUL</span> <b>{{j.good}}</b> &rarr; {{j.to}} <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km</span><span ng-if="j.outside" style="color:#f2c94c;font-size:12px;"> &middot; nearest</span></div>
                   <div ng-if="j.drop"><span ng-style="{background: dotColor(j.level)}" style="display:inline-block;width:8px;height:8px;border-radius:4px;"></span> <b>{{j.good}}</b>, off-road drop <span style="color:#7d8b88;font-size:12px;">{{km(j.distanceMetres)}} km {{j.direction}}</span></div>
-                  <div ng-if="j.depot" style="font-size:12px;color:#a7e5c9;">Pickup at {{j.depot.name}} <span ng-if="j.depot.distanceMetres != null">&middot; {{distance(j.depot.distanceMetres)}}</span></div>
                   <div ng-if="j.contract && j.contract.special && j.contract.wait" role="status" style="font-size:12px;font-weight:bold;color:#f2c94c;">{{j.contract.wait}}</div>
                   <div ng-if="j.units === 0" style="font-size:12px;color:#eb5757;"><span ng-if="j.fluid">Needs a tank</span><span ng-if="!j.fluid">Needs {{j.unitSlots}} {{j.unitSlots === 1 ? 'slot' : 'slots'}} and {{j.unitKg | number}} kg: fit a cargo box</span></div>
                 </div>
               </div>
-              <div ng-if="j.units > 0" ng-style="{color: dotColor(j.level)}" style="flex:none;font-weight:bold;text-align:right;" title="Usually ${{j.base | number:0}} for a full load">${{taken(j).pay | number:0}}</div>
+              <div ng-if="j.units > 0" ng-style="{color: dotColor(j.level)}" style="flex:none;font-weight:bold;text-align:right;" title="Usually ${{j.base | number:0}} for a full load. Take it at the pickup point">${{j.pay | number:0}}</div>
              </div>
              <div ng-if="jobOpen(j.id)" style="padding:2px 0 2px 18px;font-size:12px;color:#c9d6d2;">
               <div ng-if="j.contract && j.contract.special">{{j.contract.region}}. {{j.contract.summary}} You buy the load: ${{j.contract.cost | number:0}} for a full one, and the shed pays {{j.contract.times}} times that. Fail to make the drop and you lose the lot.</div>
@@ -787,22 +934,21 @@
               <div ng-if="j.drop">No roads: follow the arrow on the Route tab.</div>
               <div><span ng-if="j.units > 0 && !j.fluid">{{j.units}} {{j.good | lowercase}}, {{j.units * j.unitKg | number:0}} kg</span><span ng-if="j.units > 0 && j.fluid">{{j.units * j.unitLitres | number:0}} L, {{j.units * j.unitKg | number:0}} kg</span><span ng-if="j.shortage" style="color:#f2c94c;"> &middot; shortage &times;2</span><span ng-if="j.jackpot" style="color:#f2c94c;"> &middot; jackpot &times;{{j.jackpot | number:1}}</span><span ng-if="j.road && !j.drop && !j.contract"> &middot; rough road &times;{{j.road | number:1}}</span><span ng-if="j.road && j.drop"> &middot; steep ground &times;{{j.road | number:1}}</span><span ng-if="j.basePercent" style="color:#6fcf97;"> &middot; base bonus +{{j.basePercent}}%</span><span ng-if="j.tollTo" style="color:#f2994a;"> &middot; drop-off in {{j.tollTo}}'s turf: {{j.tollPercent}}% toll</span></div>
               <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
-               <button class="ef-gps" type="button" ng-if="j.depot && !data.town.pickup.inZone" ng-click="gpsToFreightJob(j.id)" ng-disabled="!data.gpsAllowed" title="Set GPS to {{j.depot.name}}" style="flex:none;padding:2px 6px;font-size:12px;">Pickup GPS</button>
-               <span style="flex:1;">Take it on the jobs board at the pickup point.</span>
-               <button class="ef-gps" type="button" ng-if="!j.drop && !(j.contract && j.contract.special)" aria-label="Set the GPS to {{j.contract ? 'the start of ' + j.to : j.to}} to see the route" title="See where {{j.contract ? 'the start of ' + j.to + ' is' : 'the route to ' + j.to + ' goes'}} before you take the job" ng-click="j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))" ng-disabled="!data.gpsAllowed" ng-style="j.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
+               <span style="flex:1;">Stop at the pickup point and the jobs board opens here, to take it.</span>
+               <button type="button" ng-if="!j.drop && !(j.contract && j.contract.special)" aria-label="Set the GPS to {{j.contract ? 'the start of ' + j.to : j.to}} to see the route" title="See where {{j.contract ? 'the start of ' + j.to + ' is' : 'the route to ' + j.to + ' goes'}} before you take the job" ng-click="j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))" ng-disabled="!data.gpsAllowed" ng-style="j.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
               </div>
              </div>
             </div>
           </div>
         </div>
-        <div ng-if="data.fuelRuns && !data.load" class="ef-sec" style="margin-top:8px;">
+        <div ng-if="data.fuelRuns && !data.load && !(boardButton(data) && boardFuel(data))" class="ef-sec" style="margin-top:8px;">
           <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('fuelruns')" aria-expanded="{{isOpen('fuelruns', data.fuelRuns.atDepot)}}"><span class="ef-ar" aria-hidden="true">{{isOpen('fuelruns', data.fuelRuns.atDepot) ? '&#9660;' : '&#9654;'}}</span><div class="ef-t" style="color:#f2994a;">Fuel runs</div><span class="ef-sum"><span ng-if="data.fuelRuns.hub">from {{data.fuelRuns.hub.name}}<span ng-if="!data.fuelRuns.atDepot && data.fuelRuns.distanceMetres != null">, {{km(data.fuelRuns.distanceMetres)}} km {{data.fuelRuns.direction}}</span></span><span ng-if="!data.fuelRuns.hub">no depot near</span></span></div></div>
           <div ng-if="isOpen('fuelruns', data.fuelRuns.atDepot)" class="ef-sb" style="font-size:13px;">
             <div style="font-size:12px;color:#c9d6d2;">Long hauls of fuel, {{data.fuelRuns.minKm}} to {{data.fuelRuns.maxKm}} km, paying more the further you go. <button type="button" class="ef-q" ng-click="help('fuel')" title="How this works" aria-label="How this works">?</button></div>
             <div ng-if="!data.fuelRuns.hub" style="margin-top:4px;color:#f2c94c;">No fuel depot within {{data.fuelRuns.reachKm}} km. Head out of the city towards a regional town.</div>
             <div ng-if="data.fuelRuns.hub" style="display:flex;align-items:center;gap:6px;margin-top:4px;">
               <div style="flex:1;min-width:0;"><b>Depot:</b> <span ng-if="data.fuelRuns.depot">{{data.fuelRuns.depot.name}} ({{data.fuelRuns.depot.kind | lowercase}}), </span>{{data.fuelRuns.hub.name}}<span ng-if="!data.fuelRuns.depot" style="color:#7d8b88;"> town centre</span><span ng-if="data.fuelRuns.atDepot" style="color:#6fcf97;font-weight:bold;"> &middot; you are here</span></div>
-              <button class="ef-gps" type="button" ng-if="!data.fuelRuns.atDepot" aria-label="Set the GPS to the fuel depot in {{data.fuelRuns.hub.name}}" title="See the route to the depot" ng-click="gpsToDepot()" ng-disabled="!data.gpsAllowed" ng-style="data.fuelRuns.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:1px 5px;font-size:12px;">GPS</button>
+              <button type="button" ng-if="!data.fuelRuns.atDepot" aria-label="Set the GPS to the fuel depot in {{data.fuelRuns.hub.name}}" title="See the route to the depot" ng-click="gpsToDepot()" ng-disabled="!data.gpsAllowed" ng-style="data.fuelRuns.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:1px 5px;font-size:12px;">GPS</button>
               <button type="button" ng-if="!data.fuelRuns.atDepot" aria-label="Teleport to the fuel depot in {{data.fuelRuns.hub.name}}" title="Free: go straight to the depot to start a run" ng-click="teleportToDepot()" ng-disabled="!data.fuelRuns.teleportAllowed || data.fuelRuns.teleporting" style="flex:none;padding:1px 5px;font-size:12px;background:#f2994a;color:#0c1318;font-weight:bold;border:1px solid #f2994a;">Teleport</button>
             </div>
             <div ng-if="data.fuelRuns.teleporting" style="margin-top:2px;font-size:12px;color:#c9d6d2;">Teleporting. The terrain takes a few seconds to load.</div>
@@ -812,15 +958,14 @@
                 <div style="font-size:12px;color:#c9d6d2;"><span ng-if="r.units > 0">{{r.units * r.unitLitres | number:0}} L, {{r.units * r.unitKg | number:0}} kg</span><span ng-if="r.units === 0" style="color:#eb5757;">Needs a tanker</span><span ng-if="r.region"> &middot; {{r.region}}</span><span ng-if="r.road"> &middot; rough road &times;{{r.road | number:1}}</span><span ng-if="r.basePercent" style="color:#6fcf97;"> &middot; base bonus +{{r.basePercent}}%</span><span ng-if="r.tollTo" style="color:#f2994a;"> &middot; {{r.tollTo}}'s turf: 20% toll</span></div>
               </div>
               <div ng-if="r.units > 0" style="flex:none;font-weight:bold;color:#f2994a;">${{r.pay | number:0}}</div>
-              <button class="ef-gps" type="button" aria-label="Set the GPS to show the run to {{r.to}}" title="See the whole run: the depot, then the station" ng-click="gpsToRun(r)" ng-disabled="!data.gpsAllowed" ng-style="r.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
+              <button type="button" aria-label="Set the GPS to show the run to {{r.to}}" title="See the whole run: the depot, then the station" ng-click="gpsToRun(r)" ng-disabled="!data.gpsAllowed" ng-style="r.gps ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="flex:none;padding:2px 6px;font-size:12px;">GPS</button>
             </div>
             <div ng-if="data.fuelRuns.hub && !data.fuelRuns.runs.length && data.fuelRuns.finding" style="margin-top:4px;color:#c9d6d2;">Finding petrol stations in the country towns around {{data.fuelRuns.hub.name}}...</div>
             <div ng-if="data.fuelRuns.hub && !data.fuelRuns.runs.length && !data.fuelRuns.finding" style="margin-top:4px;color:#c9d6d2;">No country towns with a petrol station {{data.fuelRuns.minKm}} to {{data.fuelRuns.maxKm}} km from {{data.fuelRuns.hub.name}}.</div>
-            <div ng-if="data.fuelRuns.runs.length && !boardFuel(data)" style="margin-top:4px;font-size:12px;color:#c9d6d2;">Load them on the jobs board: stop at the depot and press Open jobs board.</div>
-            <div ng-if="data.fuelRuns.runs.length && boardFuel(data) && boardButton(data)" style="margin-top:4px;font-size:12px;color:#6fcf97;">Press Open jobs board in the middle of the screen to load one.</div>
+            <div ng-if="data.fuelRuns.runs.length && !boardFuel(data)" style="margin-top:4px;font-size:12px;color:#c9d6d2;">Stop at the depot to load one: the jobs board opens here.</div>
           </div>
         </div>
-        <p role="status" ng-if="data.tradeFeedback" style="margin:6px 0;">{{data.tradeFeedback}}</p>
+        <p role="status" ng-if="data.tradeFeedback && !boardButton(data)" style="margin:6px 0;">{{data.tradeFeedback}}</p>
         <p role="status" ng-if="data.gpsFeedback" style="margin:6px 0;">{{data.gpsFeedback}}</p>
       </div>
       <div ng-if="tab === 'garage'">
@@ -1416,77 +1561,141 @@
             <span style="flex:1;color:#c9d6d2;"><b style="color:#f2f6f5;">This week's tracks</b><span ng-if="data.trials.endsIn != null"> &middot; new tracks in {{weekLeft(data.trials.endsIn)}}</span></span>
             <button type="button" class="ef-q" ng-click="help('trials')" title="How this works" aria-label="How Time Trials work">?</button>
           </div>
-          <div ng-if="!data.trials.car.owned" style="margin:0 0 8px;padding:10px;border:1px solid #568d7a;border-radius:6px;">
-            <div style="font-size:13px;"><b>The race car: {{data.trials.car.name}}</b></div>
-            <div style="font-size:12px;color:#c9d6d2;margin-top:2px;">Everyone races the same car. Buy it once and it's yours: tuning, paint and repairs are free.</div>
-            <button type="button" ng-click="buyRaceCar()" ng-disabled="!data.trials.car.buyAllowed" ng-style="data.trials.car.armed ? {background:'#f2c94c',color:'#0c1318',fontWeight:'bold',borderColor:'#f2c94c'} : {opacity: data.trials.car.buyAllowed ? 1 : 0.5}" style="margin-top:6px;padding:7px 12px;">{{data.trials.car.armed ? 'Confirm purchase' : 'Buy the race car'}}<span ng-if="!data.trials.car.armed"> &middot; ${{data.trials.car.price | number:0}}</span></button>
-            <div ng-if="data.trials.car.buyProblem" style="margin-top:4px;font-size:12px;color:#c9d6d2;">{{data.trials.car.buyProblem}}</div>
+          <div ng-if="data.trials.paused" role="status" style="margin:0 0 6px;padding:8px 10px;border:1px solid #f2c94c;border-radius:6px;background:rgba(242,201,76,.08);font-size:13px;color:#f2c94c;">{{data.trials.paused}}</div>
+          <div ng-if="data.trials.onlineOnly && !data.trials.paused" role="status" style="margin:0 0 6px;padding:8px 10px;border:1px solid #f2c94c;border-radius:6px;background:rgba(242,201,76,.08);font-size:13px;color:#f2c94c;">{{data.trials.onlineOnly}}</div>
+          <div ng-if="data.trials.car.owned && !data.trials.run" style="margin:0 0 6px;font-size:12px;color:#c9d6d2;">Your race car, free for everyone: {{data.trials.car.name}}. Pick its tyres, then a track to drive it there.
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;"><span style="font-size:12px;color:#c9d6d2;">Tyres:</span><button type="button" ng-repeat="t in data.trials.car.tyreChoices track by t.id" ng-click="setRaceTyres(t)" ng-disabled="!data.trials.car.tyresAllowed" aria-pressed="{{data.trials.car.tyres === t.id}}" title="{{t.about}}" ng-style="data.trials.car.tyres === t.id ? {background:'#f2c94c',color:'#0c1318',borderColor:'#f2c94c',fontWeight:'bold'} : {opacity: data.trials.car.tyresAllowed ? 1 : 0.5}" style="padding:4px 12px;">{{t.name}}</button><span style="font-size:11px;color:#7d8b88;" ng-repeat="t in data.trials.car.tyreChoices" ng-if="data.trials.car.tyres === t.id">{{t.about}}</span></div>
           </div>
-          <div ng-if="data.trials.car.owned && !data.trials.run" style="margin:0 0 6px;font-size:12px;color:#c9d6d2;">Your race car: {{data.trials.car.name}}. Pick a track to drive it there.</div>
           <div ng-if="data.trials.online && data.trials.prizes" style="margin:0 0 6px;font-size:12px;color:#c9d6d2;">When the week ends, the best three times on each track win <b style="color:#f2c94c;">${{data.trials.prizes[0] | number:0}}</b>, ${{data.trials.prizes[1] | number:0}} and ${{data.trials.prizes[2] | number:0}}.</div>
           <div ng-if="data.trials.waiting" style="margin:0 0 6px;font-size:12px;color:#c9d6d2;">Waiting for the server's boards&hellip;</div>
 
-          <div ng-if="data.trials.run" style="margin:0 0 8px;padding:10px;border:2px solid #f2c94c;border-radius:8px;background:rgba(242,201,76,.06);">
-            <div style="display:flex;align-items:baseline;gap:6px;">
-              <b style="flex:1;color:#f2c94c;">{{data.trials.run.track}}<span ng-if="data.trials.run.circuit" style="font-weight:normal;font-size:12px;"> &middot; one lap</span></b>
-              <span style="font-size:20px;font-weight:bold;font-variant-numeric:tabular-nums;">{{lapTime(data.trials.run.time)}}</span>
-            </div>
-            <div style="font-size:13px;margin-top:2px;" role="status">
-              <span ng-if="data.trials.run.stage !== 'ready'">Taking you to the start&hellip;</span>
-              <span ng-if="data.trials.run.stage === 'ready' && data.trials.run.state === 'approach'">At the start. Stop inside the green box and press Start.</span>
-              <span ng-if="data.trials.run.state === 'staged'">Get ready&hellip; <b ng-if="data.trials.run.countdown">{{data.trials.run.countdown}}</b></span>
-              <span ng-if="data.trials.run.state === 'running'">Checkpoint {{data.trials.run.next}} of {{data.trials.run.total}}<span ng-if="data.trials.run.nextMetres != null"> &middot; {{data.trials.run.nextMetres | number:0}} m</span><span ng-if="data.trials.run.resets"> &middot; {{data.trials.run.resets}} {{data.trials.run.resets === 1 ? 'reset' : 'resets'}}</span></span>
-              <span ng-if="data.trials.run.state === 'cancelled'">Run stopped.</span>
-            </div>
-            <div ng-if="data.trials.run.state === 'finished' && data.trials.run.result" style="margin-top:4px;font-size:13px;">
-              <div><b>Finished in {{lapTime(data.trials.run.result.time)}}</b><span ng-if="data.trials.run.result.resets"> with {{data.trials.run.result.resets}} {{data.trials.run.result.resets === 1 ? 'reset' : 'resets'}}</span>.<span ng-if="data.trials.run.result.best" style="color:#6fcf97;"> Your best this week!</span></div>
-              <div ng-if="data.trials.run.result.medals" style="color:#f2c94c;">{{data.trials.run.result.medals}}: ${{data.trials.run.result.pay | number:0}}</div>
-              <div ng-if="data.trials.run.result.place" style="color:#f2c94c;">You are {{ordinal(data.trials.run.result.place)}} on this week's board.</div>
-              <div ng-if="data.trials.run.result.sent && !data.trials.run.result.place && !data.trials.run.result.refused && !data.trials.run.result.note" style="color:#c9d6d2;">Sending your time to the server&hellip;</div>
-              <div ng-if="data.trials.run.result.note" style="color:#c9d6d2;">{{data.trials.run.result.note}}</div>
-              <div ng-if="data.trials.run.result.refused" style="color:#eb5757;">The server didn't count it: {{data.trials.run.result.refused}}.</div>
-            </div>
-            <div ng-if="data.trials.run.feedback" role="status" style="margin-top:4px;font-size:12px;color:#c9d6d2;">{{data.trials.run.feedback}}</div>
-            <div ng-if="data.trials.run.state === 'approach' && data.trials.run.stage === 'ready' && data.trials.run.startProblem" style="margin-top:4px;font-size:12px;color:#c9d6d2;">{{data.trials.run.startProblem}}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-              <button type="button" ng-if="data.trials.run.state === 'approach'" ng-click="trialStart()" ng-disabled="!data.trials.run.startAllowed" ng-style="{opacity: data.trials.run.startAllowed ? 1 : 0.5}" style="padding:6px 14px;background:#6fcf97;color:#0c1318;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Start</button>
-              <button type="button" ng-if="data.trials.run.stopAllowed" ng-click="trialAbort()" style="padding:6px 12px;">Stop run</button>
-              <button type="button" ng-if="data.trials.run.state === 'finished' || data.trials.run.state === 'cancelled'" ng-click="trialAgain()" ng-disabled="!data.trials.run.againAllowed" style="padding:6px 12px;">Run again</button>
-              <button type="button" ng-if="data.trials.run.repairAllowed && (data.trials.run.damaged || data.trials.run.startProblem)" ng-click="trialRepair()" style="padding:6px 12px;">Repair for free</button>
-              <button type="button" ng-if="!data.trials.run.stopAllowed" ng-click="trialBack()" style="padding:6px 12px;">Back to my car</button>
-            </div>
-          </div>
           <div ng-if="!data.trials.run && data.trials.inCar" style="margin:0 0 8px;"><button type="button" ng-click="trialBack()" style="padding:6px 12px;">Back to my car</button></div>
 
-          <div ng-repeat="tr in data.trials.tracks track by tr.id" style="margin:0 0 6px;padding:8px 10px;border:1px solid #33423f;border-radius:6px;" ng-style="tr.here ? {borderColor:'#f2c94c'} : {}">
-            <div style="display:flex;align-items:baseline;gap:6px;font-size:13px;">
-              <b style="flex:1;min-width:0;">{{tr.name}}</b>
-              <span style="flex:none;font-size:12px;color:#7d8b88;">{{tr.circuit ? 'Circuit, one lap' : 'Sprint'}} &middot; {{tr.km | number:1}} km</span>
-            </div>
-            <div style="font-size:12px;color:#c9d6d2;margin-top:2px;">Your best this week: <b>{{tr.best != null ? lapTime(tr.best) : 'none yet'}}</b><span ng-if="tr.place"> &middot; {{ordinal(tr.place)}} on the board</span><span ng-if="tr.record"> &middot; your record {{lapTime(tr.record)}}</span></div>
-            <div ng-if="tr.medals" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:3px;font-size:12px;">
-              <span ng-repeat="m in tr.medals" ng-style="{color: m.won ? '#f2c94c' : '#7d8b88'}">{{m.won ? '&#9733;' : '&#9734;'}} {{m.name}} {{clock(m.seconds)}} &middot; ${{m.pay | number:0}}</span>
-            </div>
-            <table ng-if="tr.board && tr.board.length" style="width:100%;border-collapse:collapse;font-size:12px;margin-top:3px;">
+          <div ng-if="trialsProblem(data.trials)" style="margin:0 0 6px;font-size:13px;color:#f2c94c;">{{trialsProblem(data.trials)}}</div>
+          <div class="ef-tracks">
+          <div ng-repeat="tr in data.trials.tracks track by tr.id" style="display:flex;flex-direction:column;padding:8px 10px;border:1px solid #33423f;border-radius:6px;" ng-style="tr.here ? {borderColor:'#f2c94c'} : {}">
+            <b style="font-size:14px;">{{tr.name}}</b>
+            <span style="font-size:12px;color:#7d8b88;">{{tr.circuit ? 'Circuit, one lap' : 'Sprint'}} &middot; {{tr.km | number:1}} km</span>
+            <div style="margin-top:6px;font-size:12px;color:#c9d6d2;">Your best this week</div>
+            <div style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;" ng-style="{color: tr.best != null ? '#f2c94c' : '#7d8b88'}">{{tr.best != null ? lapTime(tr.best) : 'none yet'}}</div>
+            <div ng-if="tr.place" style="font-size:12px;color:#c9d6d2;">{{ordinal(tr.place)}} on this week's board</div>
+            <table ng-if="tr.board && tr.board.length" style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;border-top:1px solid #33423f;">
               <tr ng-repeat="e in tr.board | limitTo:3" ng-style="e.you ? {background:'rgba(111,207,151,.1)'} : {}">
                 <td style="padding:1px 2px;width:28px;color:#f2c94c;">{{ordinal(e.place)}}</td>
                 <td style="padding:1px 2px;">{{e.you ? 'You' : e.name}}</td>
                 <td style="padding:1px 2px;text-align:right;font-variant-numeric:tabular-nums;">{{lapTime(e.time)}}</td>
               </tr>
             </table>
-            <div ng-if="tr.board && !tr.board.length" style="font-size:12px;color:#7d8b88;margin-top:3px;">No times yet. Be the first.</div>
-            <div style="display:flex;align-items:center;gap:6px;margin-top:6px;" ng-if="!tr.here">
-              <button type="button" ng-click="raceTrack(tr)" ng-disabled="!tr.raceAllowed" ng-style="{opacity: tr.raceAllowed ? 1 : 0.5}" style="padding:5px 12px;">Race this track</button>
-              <span ng-if="tr.problem" style="font-size:12px;color:#7d8b88;">{{tr.problem}}</span>
+            <div ng-if="tr.board && !tr.board.length" style="font-size:12px;color:#7d8b88;margin-top:6px;">No times yet. Be the first.</div>
+            <div style="flex:1;"></div>
+            <div style="margin-top:8px;" ng-if="!tr.here">
+              <button type="button" ng-click="raceTrack(tr)" ng-disabled="!tr.raceAllowed" ng-style="{opacity: tr.raceAllowed ? 1 : 0.5}" style="width:100%;padding:5px 12px;">Race this track</button>
+              <div ng-if="tr.problem && tr.problem !== trialsProblem(data.trials)" style="margin-top:2px;font-size:12px;color:#7d8b88;">{{tr.problem}}</div>
+            </div>
+          </div>
+          </div>
+
+          <div ng-if="data.trials.builder" class="ef-sec" style="margin-top:6px;">
+            <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('builder')" aria-expanded="{{isOpen('builder')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('builder') || data.trials.builder.open ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Make a track</div><span class="ef-sum">{{data.trials.builder.open ? (data.trials.builder.count + ' gates' + (data.trials.builder.km ? ' &middot; ' + (data.trials.builder.km | number:1) + ' km' : '')) : ''}}</span></div><button type="button" class="ef-q" ng-click="help('builder')" title="How this works" aria-label="How making a track works">?</button></div>
+            <div ng-if="isOpen('builder') || data.trials.builder.open" class="ef-sb" style="font-size:13px;">
+              <div ng-if="!data.trials.builder.open">
+                <div style="font-size:12px;color:#c9d6d2;">Drive the route in the race car and drop gates as you go. They snap to the road.</div>
+                <div ng-if="data.trials.builder.problem" style="margin-top:4px;font-size:12px;color:#7d8b88;">{{data.trials.builder.problem}}</div>
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                  <button type="button" ng-click="builderStart('sprint')" ng-disabled="!data.trials.builder.allowed" ng-style="{opacity: data.trials.builder.allowed ? 1 : 0.5}" style="padding:5px 12px;">Make a sprint</button>
+                  <button type="button" ng-click="builderStart('circuit')" ng-disabled="!data.trials.builder.allowed" ng-style="{opacity: data.trials.builder.allowed ? 1 : 0.5}" style="padding:5px 12px;">Make a circuit</button>
+                </div>
+              </div>
+              <div ng-if="data.trials.builder.open">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <input type="text" aria-label="Track name" ng-model="build.name" ng-blur="typing(false); builderName()" ng-focus="typing(true)" maxlength="40" placeholder="{{data.trials.builder.name || 'Name your track'}}" autocomplete="off" style="box-sizing:border-box;flex:1;min-width:0;" />
+                  <button type="button" ng-click="builderType('sprint')" ng-style="data.trials.builder.type === 'sprint' ? {background:'#a7e5c9',color:'#0c1318'} : {}" style="padding:4px 8px;">Sprint</button>
+                  <button type="button" ng-click="builderType('circuit')" ng-style="data.trials.builder.type === 'circuit' ? {background:'#a7e5c9',color:'#0c1318'} : {}" style="padding:4px 8px;">Circuit</button>
+                </div>
+                <div ng-if="data.trials.builder.feedback" role="status" style="margin-top:4px;font-size:12px;color:#f2c94c;">{{data.trials.builder.feedback}}</div>
+                <div ng-if="!data.trials.builder.testing" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+                  <button type="button" ng-click="builderDo(data.trials.builder.picked ? 'builderMoveHere' : 'builderDrop')" ng-disabled="!data.trials.builder.inCar" style="padding:6px 14px;background:#f2c94c;color:#0c1318;font-weight:bold;border:1px solid #f2c94c;border-radius:4px;">{{data.trials.builder.picked ? 'Move here' : 'Drop gate'}}</button>
+                  <button type="button" ng-click="builderDo('builderUndo')" ng-disabled="!data.trials.builder.canUndo" ng-style="{opacity: data.trials.builder.canUndo ? 1 : 0.5}" style="padding:5px 10px;">Undo</button>
+                  <button type="button" ng-click="builderDo('builderTest')" ng-disabled="data.trials.builder.problem" ng-style="{opacity: data.trials.builder.problem ? 0.5 : 1}" style="padding:5px 10px;">Test run</button>
+                  <button type="button" ng-click="builderDo('builderSend')" ng-disabled="!data.trials.builder.sendAllowed" ng-style="{opacity: data.trials.builder.sendAllowed ? 1 : 0.5}" style="padding:5px 10px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">Send to server</button>
+                  <button type="button" ng-click="builderDo('builderQuit')" style="padding:5px 10px;">Throw away</button>
+                </div>
+                <div ng-if="data.trials.builder.testing" style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+                  <span style="flex:1;font-size:12px;color:#c9d6d2;">Test run: race it like a real run. Your time stays here.</span>
+                  <button type="button" ng-click="builderDo('builderBack')" style="padding:5px 10px;">Back to building</button>
+                  <button type="button" ng-if="data.trials.builder.sendAllowed" ng-click="builderDo('builderSend')" style="padding:5px 10px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">Send to server</button>
+                </div>
+                <div style="margin-top:4px;font-size:12px;color:#c9d6d2;">
+                  <span ng-if="data.trials.builder.problem">{{data.trials.builder.problem}}</span>
+                  <span ng-if="!data.trials.builder.problem && !data.trials.builder.tested">Ready for a test run.</span>
+                  <span ng-if="data.trials.builder.testResult && !data.trials.builder.testResult.ok" style="color:#eb5757;"> {{data.trials.builder.testResult.why}}</span>
+                  <span ng-if="data.trials.builder.tested" style="color:#6fcf97;">Tested in {{lapTime(data.trials.builder.testResult.time)}}. <span ng-if="data.trials.builder.sendProblem">{{data.trials.builder.sendProblem}}</span><span ng-if="!data.trials.builder.sendProblem">Ready to send.</span></span>
+                </div>
+                <div ng-repeat="g in data.trials.builder.gates track by g.index" style="display:flex;align-items:center;gap:4px;margin-top:4px;padding-top:4px;border-top:1px solid #2b3b3f;font-size:12px;" ng-style="g.picked ? {color:'#f2c94c'} : {}">
+                  <span style="flex:1;"><b>{{g.start ? 'Start' : (g.finish ? 'Finish' : ('Gate ' + g.index))}}</b> &middot; {{g.width}} m<span ng-if="!g.snapped" style="color:#7d8b88;"> &middot; not on a road</span></span>
+                  <button type="button" ng-click="builderWidth(g, -2)" aria-label="Narrower" style="padding:1px 6px;">&minus;</button>
+                  <button type="button" ng-click="builderWidth(g, 2)" aria-label="Wider" style="padding:1px 6px;">+</button>
+                  <button type="button" ng-click="builderReorder(g.index, -1)" ng-disabled="$first" aria-label="Earlier" style="padding:1px 6px;">&#9650;</button>
+                  <button type="button" ng-click="builderReorder(g.index, 1)" ng-disabled="$last" aria-label="Later" style="padding:1px 6px;">&#9660;</button>
+                  <button type="button" ng-click="builderSelect(g.index)" style="padding:1px 8px;">{{g.picked ? 'Unpick' : 'Pick'}}</button>
+                  <button type="button" ng-click="builderDelete(g.index)" style="padding:1px 8px;">Delete</button>
+                </div>
+              </div>
             </div>
           </div>
 
+          <div ng-if="data.trials.community" class="ef-sec" style="margin-top:6px;">
+            <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('playertracks')" aria-expanded="{{isOpen('playertracks')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('playertracks') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Player tracks</div><span class="ef-sum">{{data.trials.community.waiting ? 'waiting' : (data.trials.community.tracks.length + ' to try')}}</span></div><button type="button" class="ef-q" ng-click="help('trackmaker')" title="How this works" aria-label="How player tracks work">?</button></div>
+            <div ng-if="isOpen('playertracks')" class="ef-sb" style="font-size:13px;">
+              <div style="font-size:12px;color:#c9d6d2;">Tracks players made. Race one for fun (no prize), then give it stars. The admin picks which go in the weekly prize pick.</div>
+              <div ng-if="data.trials.community.waiting" style="margin-top:4px;color:#c9d6d2;">Waiting for the server&hellip;</div>
+              <div ng-if="!data.trials.community.waiting && !data.trials.community.tracks.length" style="margin-top:4px;color:#c9d6d2;">No player tracks yet.</div>
+              <div ng-if="data.trials.community.tracks.length && !data.trials.community.tracks[0].raceAllowed && data.trials.community.tracks[0].problem" style="margin-top:4px;font-size:12px;color:#7d8b88;">{{data.trials.community.tracks[0].problem}}</div>
+              <div ng-repeat="t in data.trials.community.tracks track by t.id" style="margin-top:6px;padding-top:6px;border-top:1px solid #2b3b3f;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="flex:1;"><b ng-style="t.here ? {color:'#f2c94c'} : {}">{{t.name}}</b> <span style="font-size:12px;color:#c9d6d2;">by {{t.yours ? 'you' : t.by}} &middot; {{t.km | number:1}} km<span ng-if="t.circuit"> &middot; one lap</span></span></div>
+                  <span ng-if="t.pick" style="font-size:11px;font-weight:bold;color:#0c1318;background:#f2c94c;border-radius:3px;padding:1px 5px;">Weekly pick</span>
+                  <button type="button" ng-click="reviewTrack(t)" ng-disabled="!t.raceAllowed" ng-style="{opacity: t.raceAllowed ? 1 : 0.5}" style="padding:4px 10px;">Race</button>
+                </div>
+                <div style="font-size:12px;color:#c9d6d2;margin-top:2px;"><span ng-if="t.votes" style="color:#f2c94c;">&#9733; {{t.stars | number:1}}</span><span ng-if="t.votes"> ({{t.votes}} {{t.votes === 1 ? 'vote' : 'votes'}})</span><span ng-if="!t.votes">No stars yet</span><span ng-if="t.top.length"> &middot; Best: <span ng-repeat="e in t.top">{{$first ? '' : ', '}}{{e.you ? 'You' : e.name}} {{lapTime(e.time)}}</span></span><span ng-if="t.best"> &middot; Yours {{lapTime(t.best)}}</span></div>
+                <div ng-if="t.canRate" style="font-size:12px;color:#c9d6d2;">Your stars: <button type="button" ng-repeat="n in [1, 2, 3, 4, 5]" ng-click="rateTrack(t, n)" aria-label="{{n}} {{n === 1 ? 'star' : 'stars'}}" ng-style="{color: t.rated >= n ? '#f2c94c' : '#7d8b88'}" style="background:none;border:none;font-size:17px;padding:0 1px;cursor:pointer;">&#9733;</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div ng-if="data.trials.admin" class="ef-sec" style="margin-top:6px;">
+            <div class="ef-sh"><div class="ef-hit" role="button" tabindex="0" ng-click="toggle('trialadmin')" aria-expanded="{{isOpen('trialadmin')}}"><span class="ef-ar" aria-hidden="true">{{isOpen('trialadmin') ? '&#9660;' : '&#9654;'}}</span><div class="ef-t">Track pool (admin)</div><span class="ef-sum">{{data.trials.admin.pool}} in the pick &middot; next week {{data.trials.admin.next.chosen ? 'picked by you' : 'random'}}</span></div><button type="button" class="ef-q" ng-click="help('trialadmin')" title="How this works" aria-label="How the track pool works">?</button></div>
+            <div ng-if="isOpen('trialadmin')" class="ef-sb" style="font-size:13px;">
+              <div style="font-size:12px;color:#c9d6d2;">Only admins see this. The pick changes start next week. To change this week now, use This week on a track below.</div>
+              <div style="margin-top:6px;"><b>This week</b> <span style="font-size:12px;color:#c9d6d2;">({{data.trials.admin.onWeek}} of at most {{data.trials.admin.weekMax}} tracks)</span></div>
+              <div style="font-size:12px;color:#c9d6d2;">On this week adds a track now, with no times yet; its best three are paid at the week's end like the others. Off this week clears its times and it pays no prizes.<span ng-if="data.trials.admin.paused"> Not while Time Trials are paused.</span></div>
+              <div style="margin-top:6px;"><b>Next week's tracks</b> <span style="font-size:12px;color:#c9d6d2;">({{data.trials.admin.next.chosen ? 'picked by you' : 'the random pick'}})</span></div>
+              <div style="font-size:12px;color:#f2c94c;"><span ng-repeat="t in data.trials.admin.next.tracks">{{$first ? '' : ', '}}{{t.name}}</span></div>
+              <div ng-if="data.trials.admin.next.chosen" style="font-size:12px;color:#7d8b88;">Random pick would be: <span ng-repeat="t in data.trials.admin.next.auto">{{$first ? '' : ', '}}{{t.name}}</span></div>
+              <div style="font-size:12px;color:#c9d6d2;margin-top:4px;">To choose them yourself, press Next week on three tracks below, then Set next week. Chosen: {{adminNext.ids.length}} of 3.</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+                <button type="button" ng-click="trialNext()" ng-disabled="data.trials.admin.sending || adminNext.ids.length !== 3" ng-style="{opacity: adminNext.ids.length === 3 ? 1 : 0.5}" style="padding:5px 12px;background:#a7e5c9;color:#0c1318;font-weight:bold;border:1px solid #a7e5c9;border-radius:4px;">Set next week</button>
+                <button type="button" ng-if="data.trials.admin.next.chosen" ng-click="trialPool('auto')" ng-disabled="data.trials.admin.sending" style="padding:5px 10px;">Use the random pick</button>
+              </div>
+              <div style="margin-top:8px;"><b>Every track</b> <span style="font-size:12px;color:#c9d6d2;">(the random pick chooses from those in the pick)</span></div>
+              <div ng-repeat="t in data.trials.admin.tracks track by t.id" style="display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:4px;border-top:1px solid #2b3b3f;">
+                <div style="flex:1;font-size:12px;"><b style="font-size:13px;">{{t.name}}</b> <span style="color:#c9d6d2;">{{t.made ? ('by ' + (t.by || 'a trucker')) : 'built in'}} &middot; {{t.km | number:1}} km<span ng-if="t.circuit"> &middot; lap</span><span ng-if="t.made"> &middot; <span ng-if="t.votes" style="color:#f2c94c;">&#9733; {{t.stars | number:1}} ({{t.votes}})</span><span ng-if="!t.votes">no stars</span> &middot; {{t.raced}} raced</span></span>
+                  <span ng-if="t.on" style="color:#f2c94c;"> &middot; on this week ({{t.times}} {{t.times === 1 ? 'time' : 'times'}})</span></div>
+                <span style="font-size:11px;" ng-style="{color: t.nextWeek ? '#6fcf97' : '#7d8b88'}">{{t.nextWeek ? 'In the pick' : 'Out'}}</span>
+                <button type="button" ng-click="adminPick(t)" aria-pressed="{{adminPicked(t)}}" ng-style="adminPicked(t) ? {background:'#f2c94c',color:'#0c1318',borderColor:'#f2c94c'} : {}" style="padding:3px 8px;">Next week</button>
+                <button type="button" ng-if="t.on" ng-click="trialPool('off', t)" ng-disabled="data.trials.admin.sending" ng-style="t.offArmed ? {background:'#eb5757',color:'#0c1318',borderColor:'#eb5757'} : {}" title="Take it off this week now" style="padding:3px 8px;">{{t.offArmed ? 'Confirm' : 'Off this week'}}</button>
+                <button type="button" ng-if="!t.on" ng-click="trialPool('on', t)" ng-disabled="data.trials.admin.sending || data.trials.admin.paused || data.trials.admin.weekFull" ng-style="{opacity: (data.trials.admin.paused || data.trials.admin.weekFull) ? 0.5 : 1}" title="Put it on this week now" style="padding:3px 8px;">On this week</button>
+                <button type="button" ng-click="trialPool(t.nextWeek ? 'drop' : 'add', t)" ng-disabled="data.trials.admin.sending" style="padding:3px 8px;">{{t.nextWeek ? 'Take out' : 'Put in'}}</button>
+                <button type="button" ng-if="t.made && !t.on" ng-click="trialPool('delete', t)" ng-disabled="data.trials.admin.sending" ng-style="t.deleteArmed ? {background:'#eb5757',color:'#0c1318',borderColor:'#eb5757'} : {}" style="padding:3px 8px;">{{t.deleteArmed ? 'Confirm' : 'Delete'}}</button>
+              </div>
+              <div ng-if="data.trials.admin.feedback" role="status" style="margin-top:4px;font-size:12px;color:#f2c94c;">{{data.trials.admin.feedback}}</div>
+            </div>
+          </div>
           <div ng-if="data.trials.lastWeek" style="margin-top:6px;font-size:12px;color:#c9d6d2;">
             <b>Last week's winners</b>
             <div ng-repeat="w in data.trials.lastWeek">{{w.name}}: <span ng-repeat="e in w.winners">{{$first ? '' : ', '}}{{ordinal(e.place)}} {{e.you ? 'You' : e.name}} {{lapTime(e.time)}}<span ng-if="e.prize"> (${{e.prize | number:0}})</span></span><span ng-if="!w.winners.length">nobody raced</span></div>
           </div>
           <div ng-if="data.trials.feedback" role="status" style="margin-top:4px;color:#c9d6d2;">{{data.trials.feedback}}</div>
-          <div style="margin-top:8px;font-size:11px;color:#7d8b88;">Timing by Time Trials for BeamNG.Earth by logicbox (WillTheConker), included with permission.</div>
         </div>
       </div>
       <div ng-if="tab === 'heli'">
@@ -1541,7 +1750,8 @@
         </div>
         <div ng-if="data.heli.feedback" role="status" style="margin-top:4px;color:#c9d6d2;">{{data.heli.feedback}}</div>
       </div>
+      </div>
     </div>
-    </div>
+   </div>
   </div>
 </div>

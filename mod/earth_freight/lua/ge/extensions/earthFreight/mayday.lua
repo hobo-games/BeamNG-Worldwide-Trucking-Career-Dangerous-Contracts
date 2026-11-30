@@ -23,6 +23,9 @@ M.INSIDE_MARGIN_METRES = 1000
 -- A jump of the car further than this (and not a teleport the game already deals with) ends a run. BeamNG's own
 -- recover button moves the car a few metres back, which is fine.
 M.HOP_METRES = 300
+-- For this long after landing on an edge, the car jumping about near the landing spot is Earth still putting it down
+-- (the terrain loading), not a hop.
+M.SETTLE_SECONDS = 20
 -- How often a game on a run tells the server how far it is from the scene, for the standings.
 M.POS_SECONDS = 10
 -- How long the game waits for the server to answer "I'm at the scene" before asking again.

@@ -138,9 +138,24 @@ class InstalledHooksTest(unittest.TestCase):
         self.core.onExtensionUnloaded()
         self.core.onExtensionLoaded()
         self.arrive()
+        for _ in range(12):
+            self.core.onPreRender(0.5)
         state = self.core.getState()
         self.assertEqual(state['mode'], 'resume')
+        self.assertTrue(state['arrived'])
         self.assertEqual(state['load']['goodId'], job['goodId'])
+        self.assertIsNone(state['fuelRuns'], 'a resumed load suppresses dedicated fuel offers')
+        self.assertIsNone(state['town']['pickup'], 'a resumed load suppresses the town pickup')
+        self.lua.execute("""
+          local places = require('earthFreight/places')
+          require('fixtures').drive({ tick = function(_, dt) earthFreight_core.onPreRender(dt) end },
+            fakeEarth, places.get(...))
+        """, job['toId'])
+        self.assertTrue(self.core.deliverJob(), self.core.getState()['tradeFeedback'])
+        state = self.core.getState()
+        self.assertIsNone(state['load'])
+        self.assertIsNotNone(state['fuelRuns'], 'native fuel discovery resumes after delivery')
+        self.assertIsNotNone(state['town']['pickup'], 'native town pickup returns after delivery')
 
     def take_business_job_through_hud(self, on_foot):
         self.lua.globals().walkToAccept = on_foot
@@ -196,7 +211,7 @@ class InstalledHooksTest(unittest.TestCase):
         self.assertTrue(any(job['fluid'] and not job['allowed'] for job in state['town']['jobs'].values()))
         self.assertEqual(state['onFoot'], on_foot)
         row = next(job for job in state['town']['jobs'].values() if job['allowed'])
-        payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot')}
+        payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot', 'stopped')}
         if on_foot:
             payload['insurance'] = {'allowed': False, 'pending': False}
         payload['town'] = self.from_lua(state['town'])
@@ -218,15 +233,17 @@ class InstalledHooksTest(unittest.TestCase):
             if (button.includes('ng-disabled=') && run(/ng-disabled="([^"]+)"/)) throw Error('disabled')
             run(/ng-click="([^"]+)"/)
           }
-          const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
-          if (!a.scope.boardButton(state)) throw Error('no native interaction at this pickup')
-          click(board, /<button[^>]*ng-click="openBoard\(\)"[^>]*>/, { data: state })
-          if (!a.scope.board.open || a.scope.boardName(state) !== state.town.name) throw Error('wrong board')
+          const board = html.slice(html.indexOf('class="ef-jobsboard"'), html.indexOf("tab === 'garage'"))
+          if (!a.scope.boardButton(state) || !a.scope.desk.open || a.scope.tab !== 'town' ||
+              a.scope.boardName(state) !== state.town.name) throw Error(JSON.stringify({
+                problem: state.town.takeProblem, open: a.scope.desk.open, tab: a.scope.tab, pickup: state.town.pickup
+              }))
           click(board, /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: row })
           process.stdout.write(JSON.stringify(a.commands.filter(s => /\.(takeJob|freightBoardOpened)\(/.test(s))))
         """
         run = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
-                             input=json.dumps(payload), capture_output=True, text=True, check=True)
+                             input=json.dumps(payload), capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
         *opened, take = json.loads(run.stdout)
         self.assertEqual(len(opened), 1)
         self.assertIn(origin, opened[0])

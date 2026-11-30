@@ -544,7 +544,7 @@ function M.attach(c)
       win = r.win, leader = r.leader, leaderLand = r.leaderLand, daysLeft = left and math.max(1, math.ceil(left / 86400)) or nil }
   end
 
-  -- The Land Race and Leaderboard tab on a server: the land race (each corp holding land, most first, the player's own
+  -- The Land Race tab on a server: the land race (each corp holding land, most first, the player's own
   -- marked), the season leaderboard the server sends (wwtcBoard) and the last season's winner. nil off a server, so a
   -- single player game never asks the internet for any of it.
   function c:standingsView()

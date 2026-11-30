@@ -6,5 +6,13 @@
     "onDown": "if earthFreight_core and earthFreight_core.empHotkey then earthFreight_core.empHotkey() end",
     "title": "Fire EMP",
     "desc": "Fires the EMP at the base thief during a chase, or at the nearest Raider on the dangerous contract. It reaches 15 m."
+  },
+  "earthFreightDropGate": {
+    "cat": "gameplay",
+    "order": 2,
+    "ctx": "tlua",
+    "onDown": "if earthFreight_core and earthFreight_core.builderDropKey then earthFreight_core.builderDropKey() end",
+    "title": "Drop gate (Time Trials track builder)",
+    "desc": "While making a Time Trials track, drops a gate where your car is, on the road. With a gate picked, moves it here."
   }
 }

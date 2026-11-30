@@ -1,0 +1,17 @@
+{
+  "Config Type":"Factory",
+  "Configuration":"Race2ndKit",
+  "Population":150,
+  "Value":69000,
+  "Years":{
+    "max":1989,
+    "min":1987
+  },
+  "defaultMultiPaintSetup":{
+    "name":"race2ndkit Multi Paint Setup",
+    "paint1":"Black",
+    "paint2":"Black",
+    "paint3":"Black"
+  },
+  "vehicleSelectorSubGroup":"vehiclesData.etki.2400_A.vehicleSelectorSubGroup"
+}

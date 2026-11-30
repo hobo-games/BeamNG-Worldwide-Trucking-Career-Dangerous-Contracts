@@ -72,6 +72,23 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(thumbnail[:3], b'\xff\xd8\xff')
         self.assertIn(b"'" + (prefix + 'earth_freight_starter.pc').encode() + b"'", workshop)
 
+    def test_race_car_configs_are_packaged(self):
+        prefix = 'vehicles/etki/'
+        with ZipFile(self.output) as archive:
+            trials = archive.read('lua/ge/extensions/earthFreight/trials.lua').decode()
+            configs = {}
+            for key in ('earth_freight_racecar_road', 'earth_freight_racecar_rally'):
+                self.assertIn("'" + prefix + key + ".pc'", trials)
+                configs[key] = json.loads(archive.read(prefix + key + '.pc'))
+                info = json.loads(archive.read(prefix + 'info_' + key + '.json'))
+                self.assertEqual(configs[key]['model'], 'etki')
+                self.assertGreater(info['Value'], 0)
+                self.assertEqual(archive.read(prefix + key + '.jpg')[:3], b'\xff\xd8\xff')
+        road, rally = configs['earth_freight_racecar_road']['parts'], configs['earth_freight_racecar_rally']['parts']
+        self.assertIn('sport', road['tire_F_15x7']); self.assertIn('rally', rally['tire_F_15x7'])
+        # The same engine in both kits.
+        self.assertEqual(road['etki_engine'], rally['etki_engine'])
+
     def test_trailers_for_sale_are_packaged(self):
         with ZipFile(self.output) as archive:
             trailers = archive.read('lua/ge/extensions/earthFreight/trailers.lua').decode()

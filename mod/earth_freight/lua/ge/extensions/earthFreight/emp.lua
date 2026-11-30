@@ -90,7 +90,7 @@ function M.attach(c)
   end
 
   -- The Fire EMP hotkey (Options > Controls > Bindings, no key by default). Does nothing unless there is something to
-  -- fire at; when it doesn't hit it says why in a pop-up too, since the HUD may be minimised.
+  -- fire at; when it doesn't hit it says why in a pop-up too, since the desk may be closed.
   function c:empHotkey()
     -- Driving the admin robber (adminRobber.lua): the key fires his EMP at the player.
     local a = self.adminDrive

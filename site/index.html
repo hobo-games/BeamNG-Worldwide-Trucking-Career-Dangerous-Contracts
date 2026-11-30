@@ -6,41 +6,53 @@
 <title>Worldwide Trucking Server</title>
 <meta name="description" content="What's happening on MadMerick's Worldwide Trucking Career multiplayer server for BeamNG.Earth: who's driving, Mayday Rescue, deliveries and the season leaderboard.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@500;600;700&display=swap">
 <style>
   :root {
     --bg: #0c1318; --panel: #121c22; --line: #24343c; --text: #f2f6f5; --muted: #9fb0ac; --faint: #6f7f7b;
     --accent: #a7e5c9; --green: #6fcf97; --mayday: #eb5757; --warn: #f2c94c; --red: #eb5757; --gold: #f2c94c;
-    --tag: rgba(14, 16, 20, .9); --head: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    --tag: rgba(14, 16, 20, .9); --coffee: #c9ad5f; --edge: #568d7a; --hud: rgba(12, 19, 24, .92);
+    /* The HUD's own look: the game's plain sans-serif, heavy and slanted for titles. */
+    --font: Arial, 'Helvetica Neue', Helvetica, sans-serif; --head: var(--font);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Barlow, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); }
   a { color: var(--accent); }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
-  /* The Magnate update banner: the hillside shot with the update's title, and the game's dark title card over it. */
-  .hero { position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; background: #10181d url(magnate.jpg) center 62% / cover no-repeat; }
-  .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 10, 14, .55) 0%, rgba(6, 10, 14, .15) 45%, rgba(6, 10, 14, .55) 100%); }
+  /* The Magnate update banner: MadMerick's in-game shot of a tanker at sunset with the update's title, and below it the
+     HUD's own title panel (black panel, gold slanted "A TRUCKING CAREER by MM", the coffee button and a mint button like
+     Dispatch) with the world map of everyone's bases, to show the career is worldwide. */
+  .hero { --shot: calc((min(100vw, 1100px) - 32px) / 2.478); position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; padding-bottom: 18px; background: #10181d url(tanker.jpg) center top / 100% auto no-repeat; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6, 10, 14, .7) 0%, rgba(6, 10, 14, .25) 45%, rgba(6, 10, 14, 0) 70%) top / 100% var(--shot) no-repeat, linear-gradient(180deg, rgba(6, 10, 14, .35) 0%, rgba(6, 10, 14, 0) 40%, rgba(6, 10, 14, .4) 85%, #10181d 100%) top / 100% var(--shot) no-repeat; }
   .hero > * { position: relative; }
-  .magnate { padding: 22px 24px 120px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(0, 0, 0, .45); }
-  .kicker { font: 700 15px/1.2 var(--head); letter-spacing: 6px; text-transform: uppercase; color: var(--gold); }
-  .magnate h2 { margin: 2px 0 4px; font: 900 clamp(40px, 8vw, 74px)/.9 var(--head); letter-spacing: 1px; text-transform: uppercase; }
+  .magnate { box-sizing: border-box; min-height: calc(var(--shot) - 40px); padding: 22px 24px 20px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .4), 0 0 18px rgba(0, 0, 0, .5); }
+  .kicker { font: 700 14px/1.2 var(--head); letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+  .magnate h2 { margin: 4px 0 6px; font: italic 900 clamp(34px, 7vw, 66px)/1 var(--head); letter-spacing: 1px; text-transform: uppercase; }
   .magnate h2 span, .gold { color: var(--gold); }
   .magnate p { margin: 0; font-weight: 700; font-size: 16px; max-width: 640px; }
-  .card { margin: 0 0 0 auto; width: min(100%, 640px); padding: 14px 20px 16px; border-top-left-radius: 10px; border-top: 1px solid rgba(255, 255, 255, .08);
-    background: repeating-linear-gradient(135deg, #131b21 0 14px, #10171c 14px 28px); }
-  .card .kicker { font-size: 12px; letter-spacing: 5px; color: var(--accent); opacity: .8; }
-  .card h1 { margin: 0; font: 900 clamp(30px, 5.4vw, 46px)/1 var(--head); text-transform: uppercase; letter-spacing: .5px; }
-  .card h1 span { color: var(--accent); }
-  .card .contracts { font: 700 15px/1.4 var(--head); letter-spacing: 5px; text-transform: uppercase; color: var(--red); }
-  .card .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
-  .road { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; font: 700 13px/1 var(--head); letter-spacing: 2px; color: var(--gold); }
+  .card { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 0 18px; padding: 12px 16px 14px; background: var(--hud); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
+  .card .main { flex: 1 1 340px; min-width: 0; }
+  .card .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(86, 141, 122, .35); }
+  .card h1 { flex: 1 1 auto; margin: 0; font: italic 900 clamp(23px, 3vw, 27px)/1.1 var(--head); letter-spacing: 1px; color: var(--gold); }
+  .card h1 small { font-size: .42em; letter-spacing: 0; color: var(--coffee); white-space: nowrap; }
+  .coffee { flex: none; padding: 3px 10px; font-size: 13px; color: var(--coffee); text-decoration: none; border: 1px solid rgba(201, 173, 95, .55); border-radius: 4px; white-space: nowrap; }
+  .coffee:hover { color: var(--gold); border-color: var(--gold); }
+  .card .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+  .card .grow { flex-basis: 100%; }
+  .world { flex: 0 1 300px; margin: 0; }
+  .world img { display: block; width: 100%; height: auto; aspect-ratio: 675 / 430; border: 1px solid var(--edge); border-radius: 6px; }
+  .world figcaption { margin-top: 4px; font-size: 13px; color: #c9d6d2; }
+  .ww { margin-top: 10px; font-size: 14px; color: #c9d6d2; }
+  .ww b { display: block; font: italic 900 22px/1.1 var(--head); letter-spacing: 2px; color: var(--accent); }
+  .road { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; font: 700 12px/1 var(--head); letter-spacing: 2px; color: var(--gold); }
   .road i { flex: 1; border-top: 2px dashed rgba(242, 201, 76, .55); position: relative; }
   .road i::after { content: ''; position: absolute; right: -2px; top: -6px; border: 5px solid transparent; border-left: 8px solid var(--gold); }
-  .card .sub { color: var(--muted); font-size: 13px; }
-  @media (max-width: 560px) { .magnate { padding: 18px 16px 70px; } .kicker { letter-spacing: 4px; } .card { border-top-left-radius: 0; padding: 12px 16px 14px; } }
+  .card .sub { color: #c9d6d2; font-size: 13px; }
+  .go { flex: none; padding: 4px 20px; font: 900 17px/1.3 var(--head); letter-spacing: 1px; color: #0c1318; text-decoration: none; background: var(--accent); border: 2px solid var(--accent); border-radius: 6px; box-shadow: 0 0 10px rgba(167, 229, 201, .45); }
+  .go:hover { background: #c4f0dc; border-color: #c4f0dc; }
+  /* On a phone the shot is a taller band, cropped to the tanker. */
+  @media (max-width: 560px) { .hero { --shot: 340px; background-position: 47% 0; background-size: auto 340px; }
+    .magnate { padding: 18px 16px 20px; } .kicker { letter-spacing: 3px; } .card { margin: 0 10px; padding: 10px 12px 12px; } .world { flex-basis: 100%; } .hero { padding-bottom: 10px; } }
   .grow { flex: 1; min-width: 200px; }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
@@ -111,7 +123,7 @@
   #map.far .base-tag { display: none; }
   .leaflet-container { font: inherit; background: #1b2226; }
   .turf { filter: drop-shadow(0 0 3px rgba(242, 201, 76, .7)); }
-  .leaflet-tooltip.base-tag { background: var(--tag); color: #fff; border: 1.5px solid var(--gold); border-radius: 6px; padding: 3px 9px; font: 700 13px/1.4 Barlow, system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0, 0, 0, .4); white-space: nowrap; }
+  .leaflet-tooltip.base-tag { background: var(--tag); color: #fff; border: 1.5px solid var(--gold); border-radius: 6px; padding: 3px 9px; font: 700 13px/1.4 var(--font); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); white-space: nowrap; }
   .leaflet-tooltip.base-tag::before { border-top-color: var(--gold); }
   .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85); }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); }
@@ -126,17 +138,26 @@
       <p>Buy a base. Get rich. Watch your turf grow and push your rivals' borders back.</p>
     </div>
     <div class="card">
-      <div class="kicker">BeamNG</div>
-      <h1>Worldwide <span>Trucking</span> Career</h1>
-      <div class="contracts">Dangerous contracts</div>
+      <div class="main">
+      <div class="head">
+        <h1>A TRUCKING CAREER <small>by MM</small></h1>
+        <a class="coffee" href="https://ko-fi.com/madmerick" target="_blank" rel="noopener" title="This mod will always be free to play.">Buy MadMerick a coffee</a>
+      </div>
+      <div class="ww"><b>WORLDWIDE</b> Truck anywhere on the real Earth, from Alaska to Australia.</div>
       <div class="row">
         <span class="sub">Start in a rust bucket. Finish in a semi.</span>
         <span class="road">RUST BUCKET <i></i> RIG</span>
       </div>
       <div class="row">
         <div class="grow"><b id="server-name">A WW Trucking Career | MadMerick</b><div class="sub">MadMerick's BeamNG.Earth multiplayer trucking server</div></div>
-        <span class="pill" id="status"><span class="dot"></span><span id="status-text">Loading&hellip;</span></span>
+        <span class="pill" id="status" style="margin-right:auto"><span class="dot"></span><span id="status-text">Loading&hellip;</span></span>
+        <a class="go" href="#join">How to join</a>
       </div>
+      </div>
+      <figure class="world">
+        <img src="world.jpg" alt="The world map in the game, with every player's base glowing on it, from the Americas and Europe to Asia and Australia" width="675" height="430">
+        <figcaption>Every circle is a player's base.</figcaption>
+      </figure>
     </div>
   </div>
 
@@ -203,7 +224,7 @@
         </table></div>
         <p class="note">Ranked by wealth: cash plus what your truck, your trailer and its parts, and your base of operations are worth, as of your last save.</p>
       </section>
-      <section>
+      <section id="join">
         <h2>How to join</h2>
         <ol class="steps">
           <li>Install <b>BeamNG.drive</b> and <a href="https://beammp.com">BeamMP</a>, and sign in to BeamMP. Signed-in players keep their career on any PC.</li>
@@ -341,7 +362,7 @@ function renderMayday(now) {
 }
 
 // Time Trials: this week's three tracks with their top three times, what they pay and when the week ends, and last
-// week's winners. Timing by Time Trials for BeamNG.Earth by logicbox.
+// week's winners. While Time Trials are being rebuilt the server says so (paused).
 function lapTime(seconds) {
   var n = num(seconds)
   if (n === null || n < 0) return '–'
@@ -354,6 +375,7 @@ function renderTrials(now) {
   clear(body)
   var t = stats && stats.trials
   var tracks = t && Array.isArray(t.tracks) ? t.tracks.slice(0, 6) : []
+  if (t && t.paused) { body.className = 'empty'; body.textContent = 'Time Trials are being rebuilt. Races and prizes are back soon.'; return }
   if (!tracks.length) { body.className = 'empty'; body.textContent = 'No tracks this week yet.'; return }
   body.className = ''
   var prizes = t && Array.isArray(t.prizes) ? t.prizes : []
@@ -390,7 +412,6 @@ function renderTrials(now) {
     })
     body.appendChild(past)
   }
-  body.appendChild(el('div', 'small muted', 'Timing by Time Trials for BeamNG.Earth by logicbox.'))
 }
 
 function renderTiles() {

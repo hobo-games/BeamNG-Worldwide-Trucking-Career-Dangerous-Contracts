@@ -1,32 +1,39 @@
--- Weekly Time Trials: the rules. Every week (Monday 00:00 Sydney time to the next) three of the tracks in
--- timeTrial/tracks.lua are raced, in one race car everyone buys once. Online the server keeps a board for each track
--- and pays its top three when the week ends; in single player each track has gold, silver and bronze times that pay
--- once a week. The timing is Time Trials for BeamNG.Earth's (timeTrial/session.lua, by logicbox). Pure maths; no game
--- globals. The server plugin has its own copy of the week and the pick: a test checks the two agree.
+-- Weekly Time Trials: the rules. Every week (Monday 00:00 Sydney time to the next) three tracks are raced, in one
+-- race car everyone has. Time Trials are online only: the server keeps a board for each track and pays its top three
+-- when the week ends. Pure maths; no game globals. The server plugin has its own copy of the week and the pick: a test checks the two agree.
 local M = {}
 
-M.TRACKS = require('earthFreight/timeTrial/tracks')
+-- Set to a line for the tab to pause Time Trials (no run can start, and the tab says why). nil: they're on.
+M.PAUSED = nil
+
+-- The built-in tracks: none until the new ones come with the rebuild. Tracks players made come from the server
+-- (M.register).
+M.TRACKS = {}
 M.BY_ID = {}
 for _, t in ipairs(M.TRACKS) do M.BY_ID[t.id] = t end
 
--- The race car: one config for everyone, bought once on the Time Trials tab for the game's Value of it. Its tuning and
--- paint are free and kept with it; its parts are the config's and can't be changed. For now the sightseeing Moonhawk
--- (MadMerick, 29 Nov 2026), until a race car of his own.
-M.RACE_CAR = { model = 'moonhawk', config = 'vehicles/moonhawk/earth_freight_sightseeing.pc', name = 'Moonhawk Sightseeing' }
+-- The race car: MadMerick's ETK I-Series, the same for everyone, bought once on the Time Trials tab for the game's Value
+-- of it. Before each run the player picks its tyres: Road (MadMerick's race kit on sport tyres) or Rally (his rally
+-- kit on rally tyres, with rally suspension and lights), each its own config. Its tuning and paint are free and kept with it; its parts are the config's and can't
+-- be changed. config is the Road one, for its price.
+M.RACE_CAR = { model = 'etki', config = 'vehicles/etki/earth_freight_racecar_road.pc', name = 'ETK I-Series race car' }
+M.TYRES = {
+  road = { id = 'road', name = 'Road', about = 'race kit on sport tyres, for tarmac', config = 'vehicles/etki/earth_freight_racecar_road.pc' },
+  rally = { id = 'rally', name = 'Rally', about = 'rally kit on rally tyres, for gravel and dirt', config = 'vehicles/etki/earth_freight_racecar_rally.pc' },
+}
+M.TYRE_ORDER = { 'road', 'rally' }
+-- The config for a tyre choice (Road when it isn't one).
+function M.raceConfig(tyres) return (M.TYRES[tyres] or M.TYRES.road).config end
+-- The tyre choice a config is, or nil.
+function M.tyresOf(config)
+  for _, id in ipairs(M.TYRE_ORDER) do if M.TYRES[id].config == config then return id end end
+end
 -- Its price when the game can't read the config's Value.
-M.RACE_CAR_PRICE = 56000
 -- How many tracks each week.
 M.PER_WEEK = 3
 -- Online: what 1st, 2nd and 3rd on each track are paid when the week ends (the server's own setting is the one paid).
 M.PRIZES = { 500000, 250000, 100000 }
--- Single player: each track's medals, as an average speed over its length, and what each pays, once a week.
-M.MEDALS = {
-  { id = 'gold', name = 'Gold', kmh = 80, pay = 50000 },
-  { id = 'silver', name = 'Silver', kmh = 65, pay = 25000 },
-  { id = 'bronze', name = 'Bronze', kmh = 50, pay = 10000 },
-}
--- Online, a run with a reset doesn't count for the board. A reset still adds this to the clock, as in single player.
-M.RESET_PENALTY = 5
+-- A run with a reset doesn't count for the board.
 -- A section between checkpoints faster than this on average, in a straight line, isn't believed.
 M.MAX_KMH = 300
 -- The car must be within this of the start to stage there after a teleport, and is set down on the line.
@@ -149,10 +156,21 @@ function M.sections(track)
   return out
 end
 
+-- Each section's metres for the speed check: along the road the track's maker drove (track.road) where the track has
+-- it, else the straight line.
+function M.checkMetres(track)
+  local out = M.sections(track)
+  local road = type(track.road) == 'table' and #track.road == #out and track.road or nil
+  if road then
+    for i, m in ipairs(out) do out[i] = math.max(m, road[i]) end
+  end
+  return out
+end
+
 -- Whether a run's time and splits (since GO, one per checkpoint after the start, the last being the finish) could
 -- have been driven: true, or false and why ('splits' or 'too_fast').
 function M.believable(track, time, splits)
-  local sections = M.sections(track)
+  local sections = M.checkMetres(track)
   if type(time) ~= 'number' or time <= 0 or type(splits) ~= 'table' or #splits ~= #sections then return false, 'splits' end
   local before = 0
   for i, s in ipairs(splits) do
@@ -164,22 +182,89 @@ function M.believable(track, time, splits)
   return true
 end
 
--- A track's medal times in seconds: { { id, name, seconds, pay } } best first.
-function M.medalTimes(track)
-  local out = {}
-  for i, m in ipairs(M.MEDALS) do
-    out[i] = { id = m.id, name = m.name, pay = m.pay, seconds = math.floor(track.length / (m.kmh / 3.6) + 0.5) }
-  end
-  return out
+-- Tracks players made (Player tracks, playerTracks.lua): sent by the server with the week's tracks and raced online
+-- like the built-in ones. The server checks them the same way when they're made, and keeps them.
+M.MIN_WIDTH, M.MAX_WIDTH, M.DEFAULT_WIDTH = 3, 60, 12
+M.MAX_CHECKPOINTS = 40
+M.CIRCUIT_MIN = 3
+M.MIN_METRES, M.MAX_METRES = 1000, 60000
+-- A section's road can be at most this many times its straight line (plus 500 m).
+M.ROAD_TIMES = 5
+M.NAME_MAX = 40
+-- How many tracks a player can send the server a week, unless the server says otherwise (admins have no limit).
+M.SUBMITS_PER_WEEK = 5
+
+-- A track's name, tidied: letters, digits, spaces and a few marks, at most NAME_MAX characters. nil when nothing's left.
+function M.trackName(text)
+  if type(text) ~= 'string' then return nil end
+  local name = text:gsub("[^%w%s%.,'!%(%)%-\128-\255]", ''):gsub('%s+', ' '):gsub('^ ', ''):gsub(' $', '')
+  if #name > M.NAME_MAX then name = name:sub(1, M.NAME_MAX):gsub('[\128-\191]+$', ''):gsub('[\192-\255]$', ''):gsub(' $', '') end
+  return name ~= '' and name or nil
 end
 
--- The medals a time wins: the best one and every one below it, best first.
-function M.medalsFor(track, seconds)
+local function number(v, low, high)
+  return type(v) == 'number' and v == v and v >= low and v <= high
+end
+
+-- A made track checked: { id, name, type, length, checkpoints = { { lat, lon, alt, heading, width } }, road, made = true },
+-- or nil and why. The length is the straight lines between its checkpoints (and back to the start on a circuit). road
+-- (optional, from the track builder) is the metres driven along each section when it was made: kept when each is at
+-- least its straight line, and at most ROAD_TIMES that plus 500 m.
+function M.checkTrack(d)
+  if type(d) ~= 'table' then return nil, 'not a track' end
+  if type(d.id) ~= 'string' or not d.id:match('^[a-z0-9_]+$') or #d.id > 32 then return nil, 'id' end
+  local name = M.trackName(d.name)
+  if not name then return nil, 'Give the track a name.' end
+  local circuit = d.type == 'circuit'
+  if d.type ~= 'circuit' and d.type ~= 'sprint' then return nil, 'Pick sprint or circuit.' end
+  local cps = type(d.checkpoints) == 'table' and d.checkpoints or {}
+  if #cps < 2 then return nil, 'A track needs a start and at least one more checkpoint.' end
+  if circuit and #cps < M.CIRCUIT_MIN then return nil, 'A circuit needs at least ' .. M.CIRCUIT_MIN .. ' checkpoints.' end
+  if #cps > M.MAX_CHECKPOINTS then return nil, 'At most ' .. M.MAX_CHECKPOINTS .. ' checkpoints.' end
   local out = {}
-  for _, m in ipairs(M.medalTimes(track)) do
-    if seconds <= m.seconds then out[#out + 1] = m end
+  for i, c in ipairs(cps) do
+    if type(c) ~= 'table' or not number(c.lat, -90, 90) or not number(c.lon, -180, 180) or not number(c.alt, -500, 9000)
+        or not number(c.heading, 0, 360) or not number(c.width, M.MIN_WIDTH, M.MAX_WIDTH) then
+      return nil, 'Checkpoint ' .. i .. ' is not a place.'
+    end
+    out[i] = { lat = c.lat, lon = c.lon, alt = c.alt, heading = c.heading, width = c.width }
   end
-  return out
+  local track = { id = d.id, name = name, type = circuit and 'circuit' or 'sprint', checkpoints = out, made = true }
+  local length = 0
+  for i, m in ipairs(M.sections(track)) do
+    if m < 20 then return nil, 'Checkpoints ' .. i .. ' and ' .. (i % #out + 1) .. ' are too close together.' end
+    length = length + m
+  end
+  if length < M.MIN_METRES then return nil, 'Too short: a track must be at least ' .. M.MIN_METRES / 1000 .. ' km.' end
+  if length > M.MAX_METRES then return nil, 'Too long: at most ' .. M.MAX_METRES / 1000 .. ' km.' end
+  track.length = math.floor(length + 0.5)
+  local straight = M.sections(track)
+  if type(d.road) == 'table' and #d.road == #straight then
+    local road = {}
+    for i, m in ipairs(straight) do
+      local r = d.road[i]
+      if not number(r, m * 0.98, m * M.ROAD_TIMES + 500) then road = nil; break end
+      road[i] = math.floor(math.max(r, m) + 0.5)
+    end
+    track.road = road
+  end
+  return track
+end
+
+-- The server's made tracks (a list of track tables): each one that checks out is kept by its id, as long as it isn't
+-- one of the built-in ids. Returns how many.
+function M.register(defs)
+  local n = 0
+  if type(defs) ~= 'table' then return n end
+  for i = 1, math.min(#defs, 10) do
+    local d = defs[i]
+    local existing = type(d) == 'table' and M.BY_ID[d.id]
+    if not (existing and not existing.made) then
+      local t = M.checkTrack(d)
+      if t then M.BY_ID[t.id] = t; n = n + 1 end
+    end
+  end
+  return n
 end
 
 -- '3:12.408', or '48.020' under a minute.

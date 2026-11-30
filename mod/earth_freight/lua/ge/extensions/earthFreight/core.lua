@@ -36,18 +36,17 @@ local magnate = require('earthFreight/magnate')
 local fuelruns = require('earthFreight/fuelruns')
 local thief = require('earthFreight/thief')
 local thiefCar = require('earthFreight/thiefCar')
+local trialWorld = require('earthFreight/trialWorld')
 local raiderCar = require('earthFreight/raiderCar')
 local emp = require('earthFreight/emp')
 local roadRobber = require('earthFreight/roadRobber')
 local adminRobber = require('earthFreight/adminRobber')
 local heli = require('earthFreight/heli')
-local pickups = require('earthFreight/pickups')
+local pickupLogic = { town = require('earthFreight/pickups'), freight = require('earthFreight/freightDepots') }
 local pickupWorld = require('earthFreight/pickupWorld')
-local freightDepots = require('earthFreight/freightDepots')
 local freightEntrance = require('earthFreight/freightEntrance')
 local freightCatalog = require('earthFreight/freightCatalog')
 local roadLengths = require('earthFreight/roadLengths')
-local trialWorld = require('earthFreight/timeTrial/world')
 local M = {}
 -- Money a new game starts with.
 local STARTING_MONEY = 6000 -- the radiator the starter car needs, fuel, and room for a few cargo boxes
@@ -88,6 +87,9 @@ local STREET_VIEW_FILE = '/settings/earthFreight/streetview.json'
 local BUSINESS_FILE = '/settings/earthFreight/businesses.json'
 -- The road lengths measured between towns by Earth's GPS (see roadLengths.lua).
 local ROADS_FILE = '/settings/earthFreight/roads.json'
+-- Time Trials ghosts kept on this PC: the player's fastest path on each track, and which ghost they race.
+local GHOSTS_FILE = '/settings/earthFreight/ghosts.json'
+M.GHOSTS_FILE = GHOSTS_FILE
 M.ROADS_FILE = ROADS_FILE
 M.AUTOSAVE_SECONDS, M.TIMED_SAVE_SECONDS = AUTOSAVE_SECONDS, TIMED_SAVE_SECONDS
 -- A puncture's tyre repair, as damage points, so every repair quote and bill includes it. Like
@@ -202,7 +204,7 @@ function M.new(deps)
     -- The game's HUD layouts: the one that's up (current) and adding the HUD to it (add); without them the player is
     -- given the steps to add the HUD themselves.
     layouts = deps.layouts,
-    -- The game side of a time trial run (timeTrial/world.lua); without it there are no Time Trials.
+    -- The game side of a time trial run; without it there are no Time Trials (none while they are being rebuilt).
     trialWorld = deps.trialWorld,
     punctureDamage = 0, owedDamage = 0, refuelSerial = 0,
   }
@@ -217,9 +219,9 @@ function M.new(deps)
   emp.attach(c)
   roadRobber.attach(c)
   adminRobber.attach(c)
-  pickups.attach(c)
+  pickupLogic.town.attach(c)
   if deps.freightScene then
-    c.freight = freightDepots.new(c.adapter, deps.freightScene, function(event, text) c.diag:event(event, text) end,
+    c.freight = pickupLogic.freight.new(c.adapter, deps.freightScene, function(event, text) c.diag:event(event, text) end,
       deps.freightCatalog, function(stop) return c:pickupSpot(stop) end)
   end
   contracts.desertRun.attach(c)
@@ -473,6 +475,16 @@ function M.new(deps)
       self:trialsReceived()
     elseif event == 'wwtcTrialResult' then
       self:trialAnswered(self.mp.trialResult)
+    elseif event == 'wwtcCommunity' then
+      self:communityReceived()
+    elseif event == 'wwtcTrackDef' then
+      self:trackDefReceived(self.mp.trackDef)
+    elseif event == 'wwtcTrackAdded' then
+      self:builderAnswered(self.mp.trackAdded)
+    elseif event == 'wwtcTrialAdmin' then
+      self:trialAdminReceived()
+    elseif event == 'wwtcTrialGhost' then
+      self:trialGhostReceived(self.mp.trialGhost)
     end
     if event == 'wwtcSaveNow' then self:saveForRestart() end
     if event == 'wwtcSaved' and self.mp.saveError then
@@ -1047,7 +1059,7 @@ function M.new(deps)
       local insured = (self.insuredUntil and self.clock <= self.insuredUntil)
         or (self.recoverUntil and self.clock <= self.recoverUntil)
       if jump > odometer.SHORT_HOP_METRES and not insured then self:teleported(before, sample)
-      elseif jump > mayday.HOP_METRES and not insured then self:endMaydayRun('hop') end
+      elseif jump > mayday.HOP_METRES and not insured and not self:maydaySettling(before, sample) then self:endMaydayRun('hop') end
       return
     end
     -- Landing at a booking is seen from where the car is, not only from a jump: while Earth loads the
@@ -1186,6 +1198,7 @@ function M.new(deps)
       return
     end
     if b.mayday then
+      self.landing.mayday = true
       local call = self:maydayCall()
       if call and call.state == 'open' and call.round == b.mayday.round then
         self:startMaydayRun(call, b.mayday.edge)
@@ -1462,6 +1475,16 @@ function M.new(deps)
     if not destination or destination.id == 'mayday' or not mayday.inside(call, destination) then return nil end
     return 'Mayday Rescue is on near ' .. call.spot.name .. ': nobody can relocate inside its circle. Use the edge'
       .. ' buttons on the Mayday Rescue tab, or pick somewhere outside it.'
+  end
+
+  -- Earth still putting the car down on the edge it just landed on: the terrain loads and the car can be read a few
+  -- hundred metres off for a moment, then back. Not a hop, as long as it stays by the landing spot (within twice the
+  -- landing's reach: a landing can count from up to LAND_METRES out, and the odd reading lands on the other side).
+  function c:maydaySettling(from, to)
+    local l = self.landing
+    if not (l and l.mayday and self.clock - l.at <= mayday.SETTLE_SECONDS) then return false end
+    local near = function(p) local d = p and location.distance(p, l); return d ~= nil and d <= 2 * mayday.LAND_METRES end
+    return near(from) and near(to)
   end
 
   -- A run starts: on an edge of the circle, now. The server hears of it, which starts its clock.
@@ -1924,7 +1947,7 @@ function M.new(deps)
   end
 
   -- Why taking a job at this place is not possible now, or nil when it is: in the car, stopped
-  -- within pickups.RADIUS of the town's pickup point (pickups.lua).
+  -- within pickupLogic.town.RADIUS of the town's pickup point (pickups.lua).
   function c:takeProblem(place)
     local problem = self:tradeProblem(place)
     if problem then return problem end
@@ -1986,8 +2009,8 @@ function M.new(deps)
     local close, metres, door, radius = self.freight:proximity(stop, self.lastSample, self.onFoot)
     local problem = self:tradeProblem(place, self.onFoot and door)
     if not problem and self.onFoot then
-      if not self.ownedParts or (location.distance(self.footCar, stop) or math.huge) > freightDepots.VEHICLE_RADIUS then
-        problem = 'Park your truck within ' .. freightDepots.VEHICLE_RADIUS .. ' m of the business first.'
+      if not self.ownedParts or (location.distance(self.footCar, stop) or math.huge) > pickupLogic.freight.VEHICLE_RADIUS then
+        problem = 'Park your truck within ' .. pickupLogic.freight.VEHICLE_RADIUS .. ' m of the business first.'
       elseif not close then
         problem = 'Walk up to the freight door at ' .. stop.name .. '.'
       end
@@ -2285,6 +2308,19 @@ function M.new(deps)
     return ok == true
   end
 
+  -- The Time Trials ghosts file (trialRuns.lua): read once, written when a new best path is kept or the choice changes.
+  function c:ghostFile(write)
+    if not deps.io then return nil end
+    if write then
+      return pcall(function()
+        deps.io.mkdir('/settings/earthFreight')
+        deps.io.write(GHOSTS_FILE, write)
+      end)
+    end
+    local ok, value = pcall(function() return deps.io.exists(GHOSTS_FILE) and deps.io.read(GHOSTS_FILE) end)
+    return ok and type(value) == 'table' and value or nil
+  end
+
   -- The road lengths measured so far, read from their file the first time.
   function c:roadList()
     if not self.roadPairs then
@@ -2497,7 +2533,7 @@ function M.new(deps)
       if problem then return problem end
     else
       if self.onFoot then return ON_FOOT end
-      local radius = stop.type == 'town' and pickups.RADIUS or business.RADIUS
+      local radius = stop.type == 'town' and pickupLogic.town.RADIUS or business.RADIUS
       local away = location.distance(sample, stop)
       if stop.access then away = math.min(away or math.huge, location.distance(sample, stop.access) or math.huge) end
       if not away or away > radius then
@@ -3357,7 +3393,7 @@ function M.new(deps)
       to = best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
   end
 
-  -- Where the car is, by name, for the top of the HUD and the minimised strip. Earth's names come
+  -- Where the car is, by name, for the dash and the top of the desk. Earth's names come
   -- first (its status bar's street, town, state and country); the mod's own towns fill in whatever
   -- Earth has not got. In a town, it is the town the Town tab trades in.
   function c:whereView(current, place, anchor)
@@ -3642,6 +3678,19 @@ function M.new(deps)
     end
     -- A job that had JATO rockets fitted pays nothing (rockets.lua).
     if loadView and self.load.rockets then loadView.pay, loadView.rockets = 0, true end
+    local fuelRuns = self:fuelRunsView(current)
+    if not self.mp and self.freight then
+      local pickupState = pickup and pickup.inZone and (town.takeProblem or 'in range') or 'outside pickup'
+      local fuelState = not fuelRuns and 'unavailable' or not fuelRuns.hub and 'no hub'
+        or string.format('%s %s %d offers%s', fuelRuns.hub.id, fuelRuns.atDepot and 'at depot' or 'away',
+          #fuelRuns.runs, fuelRuns.finding and ' finding stations' or '')
+      local context = table.concat({ self.onFoot and 'foot' or 'cab', place and place.id or 'no town',
+        self.load and 'active load' or pickupState, fuelState }, ' | ')
+      if self.dispatchContext ~= context then
+        self.dispatchContext = context
+        self.diag:event('dispatch_context', context)
+      end
+    end
     return {
       here = place and { id = place.id, name = place.name, size = place.size } or nil,
       -- The region you are in, from the nearest place, and what its roads add to a job's pay.
@@ -3652,7 +3701,7 @@ function M.new(deps)
       town = town, load = loadView,
       bestJob = not self.load and place and self:bestJob(place, town and town.jobs) or nil,
       shortages = anchor and self:shortagesNear(anchor, now) or {},
-      fuelRuns = self:fuelRunsView(current),
+      fuelRuns = fuelRuns,
       abandonAllowed = self.load ~= nil, abandonArmed = self.abandonArmed, abandonFee = jobs.ABANDON_FEE,
       -- The special delivery is given up instead: its load and cost are lost, with no fee.
       giveUp = self.load and self.load.cost and self.load.contract and { started = self.load.started == true, cost = self.load.cost } or nil,
@@ -3772,7 +3821,7 @@ function M.new(deps)
       turf = self.turf or nil,
       -- The land race on a server: the share of Earth's land the player's corp holds, and who leads.
       land = self:landView(),
-      -- The Land Race and Leaderboard tab's race and season leaderboard, on a server only.
+      -- The Land Race tab's race and season leaderboard, on a server only.
       standings = self:standingsView(),
       shortages = trade.shortages, fuelRuns = trade.fuelRuns,
       streetView = self:streetViewView(),
@@ -3780,6 +3829,8 @@ function M.new(deps)
       radio = self:radioView(),
       sightseeing = self:sightseeingView(current),
       trials = self:trialsView(current),
+      -- Whether the truck is stopped, so the HUD can open the jobs board once the player stops at a pickup point.
+      stopped = self.odometer ~= nil and self.odometer:stopped() or false,
       gpsAllowed = self.adapter.setDestination ~= nil and self.state == 'READY' and self.arrived and not self.hire,
       gpsFeedback = self.gpsFeedback,
       abandonAllowed = trade.abandonAllowed, abandonArmed = trade.abandonArmed, abandonFee = trade.abandonFee, giveUp = trade.giveUp,
@@ -3879,7 +3930,7 @@ function M.new(deps)
       relocatePerKm = string.format('$%.2f', shipping.FEE_PER_KM), offerKm = math.floor(shipping.OFFER_RADIUS_METRES / 1000),
       fuelRunMinKm = fuelruns.MIN_KM, fuelRunMaxKm = fuelruns.MAX_KM, townFuelTimes = fuel.TOWN_PRICE_TIMES,
       toll = percent(magnate.TOLL),
-      pickupMetres = pickups.RADIUS, freightVehicleMetres = freightDepots.VEHICLE_RADIUS, freightMinMetres = jobs.FREIGHT_MIN_METRES,
+      pickupMetres = pickupLogic.town.RADIUS, freightVehicleMetres = pickupLogic.freight.VEHICLE_RADIUS, freightMinMetres = jobs.FREIGHT_MIN_METRES,
       -- The Shed in the Desert (special.lua, desertRun.lua).
       desertKm = contracts.special.KM, desertPayTimes = contracts.special.PAY_TIMES, desertEmps = contracts.special.EMP_CHARGES,
       desertRuns = contracts.special.RUNS_PER_DAY, desertMaxCost = dollars(contracts.special.MAX_COST),
@@ -4005,8 +4056,9 @@ function M.new(deps)
       beacon = self.beacon and { pickup = location.copy(self.beacon.pickup), drop = location.copy(self.beacon.drop),
         line = self.beacon.line, left = math.ceil(self.beacon.left) } or nil,
       -- The race car (with what it is worth, for a server's leaderboard) and the weekly times (trialRuns.lua).
-      raceCar = self.profile.raceCar and { model = self.profile.raceCar.model, vars = copy(self.profile.raceCar.vars),
-        paints = copy(self.profile.raceCar.paints), worth = self:raceCarPrice() } or nil,
+      raceCar = self.profile.raceCar and { model = self.profile.raceCar.model, tyres = self.profile.raceCar.tyres,
+        vars = copy(self.profile.raceCar.vars),
+        paints = copy(self.profile.raceCar.paints) } or nil,
       trials = copy(self.profile.trials),
     })
     if not saved then
@@ -4306,12 +4358,13 @@ end
 
 local function ensure()
   if not active then
-    active = M.new({ io = gameIO(), adapter = earthAdapter.new(), garage = garage.new(),
+    local adapter = earthAdapter.new()
+    active = M.new({ io = gameIO(), adapter = adapter, garage = garage.new(), trialWorld = trialWorld.new(adapter),
       punctures = punctures.new(), cargo = cargo.new(), fuel = fuel.new(), aircraft = aircraft.new(), thiefCar = thiefCar.new(), raiderCar = raiderCar.new(), pickupWorld = pickupWorld.new(),
       freightScene = freightEntrance, freightCatalog = freightCatalog.new(),
       log = rawget(_G, 'log'), camera = gameCamera(),
       streetView = streetView.new(), openUrl = gameOpenUrl, multiplayer = gameMultiplayer(), nametagsOff = gameNametagsOff, layout = gameLayout,
-      layouts = gameLayouts(), trialWorld = trialWorld.new(),
+      layouts = gameLayouts(),
       paused = gamePaused, trigger = function(event, payload) if guihooks then guihooks.trigger(event, payload) end end })
   end
   return active
@@ -4510,15 +4563,89 @@ function M.hireHeli() return safely(function() return ensure():hireHeli() end) e
 function M.backToCar() return safely(function() return ensure():backToCar(false) end) end
 function M.goSightseeing() return safely(function() return ensure():goSightseeing() end) end
 -- Time Trials (trialRuns.lua).
-function M.buyRaceCar() return safely(function() return ensure():buyRaceCar() end) end
 function M.raceTrack(track) return safely(function() return ensure():raceTrack(id(track)) end) end
+function M.setRaceTyres(kind)
+  if kind ~= 'road' and kind ~= 'rally' then return false end
+  return safely(function() return ensure():setRaceTyres(kind) end)
+end
+-- Player tracks (playerTracks.lua): a review run on one, and stars for one.
+function M.reviewTrack(track) return safely(function() return ensure():reviewTrack(id(track)) end) end
+function M.rateTrack(track, stars)
+  if type(stars) ~= 'number' then return false end
+  return safely(function() return ensure():rateTrack(id(track), stars) end)
+end
+-- The Time Trials admin card (trialAdmin.lua): add, drop, delete or auto, and next week's tracks by hand.
+function M.trialPool(action, track)
+  if type(action) ~= 'string' then return false end
+  return safely(function() return ensure():trialPool(action, id(track)) end)
+end
+function M.trialNext(a, b, c)
+  return safely(function() return ensure():trialNext({ id(a), id(b), id(c) }) end)
+end
 function M.trialStart() return safely(function() return ensure():trialStart() end) end
+-- The ghost to race: 'off', 'mine' (your best) or 'week' (this week's fastest).
+function M.trialGhost(choice)
+  if choice ~= 'off' and choice ~= 'mine' and choice ~= 'week' then return false end
+  return safely(function() return ensure():trialGhost(choice) end)
+end
 function M.trialAbort() return safely(function() return ensure():trialAbort() end) end
 function M.trialAgain() return safely(function() return ensure():trialAgain() end) end
 function M.trialRepair() return safely(function() return ensure():trialRepair() end) end
 function M.trialBack() return safely(function() return ensure():trialBack() end) end
+-- Make a track (trialBuilder.lua).
+local function whole(v, low, high)
+  return type(v) == 'number' and v == math.floor(v) and v >= low and v <= high and v or nil
+end
+function M.builderStart(kind)
+  if kind ~= 'sprint' and kind ~= 'circuit' then kind = 'sprint' end
+  return safely(function() return ensure():builderStart(kind) end)
+end
+function M.builderDrop() return safely(function() return ensure():builderDrop() end) end
+function M.builderSelect(i)
+  if i ~= nil and not whole(i, 1, 99) then return false end
+  return safely(function() return ensure():builderSelect(i) end)
+end
+function M.builderMoveHere() return safely(function() return ensure():builderMoveHere() end) end
+function M.builderDelete(i)
+  if not whole(i, 1, 99) then return false end
+  return safely(function() return ensure():builderDelete(i) end)
+end
+function M.builderReorder(i, by)
+  if not whole(i, 1, 99) or (by ~= -1 and by ~= 1) then return false end
+  return safely(function() return ensure():builderReorder(i, by) end)
+end
+function M.builderWidth(i, metres)
+  if not whole(i, 1, 99) or type(metres) ~= 'number' then return false end
+  return safely(function() return ensure():builderWidth(i, metres) end)
+end
+function M.builderType(kind)
+  if kind ~= 'sprint' and kind ~= 'circuit' then return false end
+  return safely(function() return ensure():builderType(kind) end)
+end
+function M.builderName(text)
+  if type(text) ~= 'string' or #text > 120 then return false end
+  return safely(function() return ensure():builderName(text) end)
+end
+function M.builderUndo() return safely(function() return ensure():builderUndo() end) end
+function M.builderTest() return safely(function() return ensure():builderTest() end) end
+function M.builderBack() return safely(function() return ensure():builderBack() end) end
+function M.builderSend() return safely(function() return ensure():builderSend() end) end
+function M.builderQuit() return safely(function() return ensure():builderQuit() end) end
+-- The Drop gate key (its binding in core/input/actions/earthFreight.json).
+function M.builderDropKey()
+  return safely(function()
+    local c = ensure()
+    if c.builder then return c:builderDrop() end
+    return false
+  end)
+end
 -- The time trial's timing runs on the simulation's time step, so pausing and slow motion don't change a time.
-function M.onUpdate(dtReal, dtSim) return safely(function() if active and active.trial then active:trialUpdate(dtReal, dtSim) end end) end
+function M.onUpdate(dtReal, dtSim)
+  return safely(function()
+    if active and active.trial then active:trialUpdate(dtReal, dtSim)
+    elseif active and active.builder then active:builderUpdate(dtReal, dtSim) end
+  end)
+end
 function M.onBeamNGEarthRebased(info) return safely(function() if active then active:trialRebased(info) end end) end
 function M.onBeamNGEarthTeleported() return safely(function() if active then active:trialTeleported() end end) end
 function M.returnToJob() return safely(function() return ensure():returnToJob() end) end

@@ -1,8 +1,8 @@
-// The HUD's help page: press ? at the top of the HUD. This file is all of its text.
+// The help page: press ? on the dash or the desk. This file is all of its text.
 //
 // How to edit it:
 // - A line starting with # starts a section:  # id | Title   (add  | online  for a section that is only for online play).
-//   Keep the ids as they are: the small ? buttons on the HUD open the section with that id.
+//   Keep the ids as they are: the small ? buttons on the dash and desk open the section with that id.
 // - Every other line is one point in that section. Keep each one short.
 // - Words in {braces} are filled in by the game with its real numbers, such as {basePrice}, so they
 //   stay right when a price changes. The list of names is in rulesView in core.lua (Time Trials' are in trialRules
@@ -12,14 +12,23 @@
 
 # start | Getting started
 Choose where you start: open the BeamNG.Earth map, find anywhere on Earth, such as your home town, and teleport there. Then press Start here: your starter car is waiting.
-Fit a radiator first: the starter car needs one. Press Buy parts on the Garage tab, fit one and pay there.
+Fit a radiator first: the starter car needs one. Press Dispatch on the dash, then Buy parts on the Garage page, fit one and pay there.
 Then fit cargo boxes: the starter car only has its boot, which takes 2 slots. In Buy parts, put Cargo Load boxes in the rear seat slot to start. More boxes carry bigger loads, and bigger loads pay more.
-Drive to a town's pickup point near its middle: the needle on the Town tab points the way. Stop within {pickupMetres} m of it and press Open jobs board, then Take job. It fills your car.
-Follow the GPS to the drop-off, stop there and press Deliver to get paid in full.
+Drive to a town's pickup point near its middle: the needle on the dash points the way. Stop within {pickupMetres} m of it and the jobs board opens on Dispatch. Pick a job and press Take job: it fills your car.
+Follow the GPS to the drop-off, stop there and press the big Deliver button in the middle of the screen to get paid in full.
 The game saves itself when you stop after a delivery, a purchase, a repair or a relocation. Press Save to keep anything else.
 
+# hud | The dash and Dispatch
+The dash in the top corner shows your money, fuel and car, and while you have a job, where it goes, how far, which way and what it pays.
+Its bottom line shows the one thing waiting for you, such as a bill, low fuel, a trailer that isn't hitched or a booking. Press it to go there.
+Stuck? on the dash opens Recover rig and the tow right under the dash, so you don't need Dispatch for them.
+When you can deliver, pick up a beacon or start a race, a big button shows in the middle of the screen. Press it.
+Robbers, Mayday calls, beacons and other news show as cards under the dash, and short news shows as a note at the top of the screen.
+Press Dispatch on the dash to open it: every page of the game, down its side. Jobs, Relocate and Extras have tabs along the top. Time Trials and Land Race have their own pages, and Mayday Rescue gets one while a call is out.
+A dot on the Dispatch button means a page has something for you. Close Dispatch with ✕ or a click outside it.
+
 # jobs | Jobs and pay
-Every town's jobs are listed on its Town tab, so you can see what each town has and wants. Take an offer on the jobs board when you reach the pickup point. Each job shows where it goes, how far and what it pays.
+Every town's jobs are listed on its Town tab, so you can see what each town has and wants. You take them on the jobs board at its pickup point. Each job shows where it goes, how far and what it pays.
 Green pay is better than usual, red is worse. A shortage pays double, and a jackpot pays even more.
 Short jobs are up to 8 km, medium 8 to 13 km and long 13 to 300 km. Pick one with the buttons next to Jobs.
 Every board also has a long haul of parts or bricks to a town {longHaulMinKm} to {longHaulMaxKm} km away, for bigger pay.
@@ -31,37 +40,36 @@ Measured roads are remembered, so the board shows the real distance next time to
 Pay only goes up when a road is measured: a job never pays less than the board showed.
 
 # depot | Pickup points and the jobs board
-Every town has a pickup point near its middle, on the nearest road. Stop your truck within {pickupMetres} m of it and an Open jobs board button shows in the middle of the screen.
-A garage bill or an unpaid relocation hides the button until you settle it. A crash doesn't: you can still take a job with a damaged car.
-Press it to open the jobs board: the town's jobs, off-road drops and dangerous contracts, with a Load slider and GPS on each. Press Take job and the board closes. It never opens by itself.
-In single player, look for yellow DELIVERIES HERE flags at businesses and town pickup points. Stop within {freightVehicleMetres} m of the business to collect or deliver from the truck. You can also walk up to a freight door and click the prompt. Park the truck within the same business radius if you are collecting or delivering on foot.
-The Town tab lists offers before you drive there. Use Open jobs board at the pickup point to take one.
-The button goes away when you drive off or take a job. Online it's all on your own screen, like the Town tab.
-In town, a needle on the Town tab points to the pickup point and says how far it is. Press GPS next to it for a route there. The minimised HUD shows the distance too.
-A job with no real business to go to is delivered at its town's pickup point: stop within {pickupMetres} m and press Deliver. The job card counts down the metres and shows a needle when you're close.
+Every town has a pickup point near its middle, on the nearest road. Stop your truck within {pickupMetres} m of it and Dispatch opens on the Town page with the jobs board at the top.
+The board has the town's jobs, off-road drops and dangerous contracts, with a Load slider and GPS on each. Press Take job and Dispatch closes so you can drive.
+Closed it? Press the "At the pickup" line on the dash to open it again. It opens by itself once each time you stop there.
+A garage bill or an unpaid relocation hides the board until you settle it. A crash doesn't: you can still take a job with a damaged car.
+The jobs board is the only place to take a job. Away from the pickup point the Town page still lists every town's jobs, so you can see what each one has and wants before you drive there.
+Online it's all on your own screen, like the rest of Dispatch.
+In town, a needle on the Town tab points to the pickup point and says how far it is. Press GPS next to it for a route there. The dash shows the distance too.
+A job with no real business to go to is delivered at its town's pickup point: stop within {pickupMetres} m and press Deliver. The dash counts down the metres and shows a needle when you're close.
 Jobs that go to a real shop, yard or warehouse are delivered there, as before. Fuel runs still end at a real petrol station.
 The pickup point moves onto the nearest road a few seconds after you get close to a town, once its roads have loaded. Everyone playing online has the same pickup point in a town.
 
 # route | On the road
 The GPS is set when you take a job. If it goes missing, copy the drop-off coordinates on the Route tab into the BeamNG.Earth map.
-The job card's compass points straight to the drop-off at the town pickup point or the destination business. As you get close, it shows the exact distance left.
-Nearby on the Route tab lists towns and freight pickups together, closest first. Use Short for up to 8 km, Medium for over 8 to 13 km, or Long for over 13 to 300 km. Any shows the closest locations within the search area. The same filter sets delivery ranges on the Town board. Hollow dots mean demand information is unavailable.
-Select a business in Nearby to browse its offers and set GPS. At the business, press Open jobs board to see cargo, prices and routes. From a freight door you can browse while carrying a load. Deliver or abandon the current job before taking another.
-The HUD compass guides you to the closest discovered freight pickup. Driving GPS uses the roadside access point when available. On foot, the destination compass points to the door once it appears.
-Freight jobs show their delivery business before you collect the load. When the search finds no suitable business, the offer shows the destination town's pickup point.
-Businesses inside a town share its demand and shortage bonuses. Outside town, ordinary freight has no town demand bonus. Use Delivery GPS to check the road. If routing takes too long, the board's estimate sets the pay when you collect.
-Save from the truck after collecting a freight job. When you resume, the Route tab still points to the delivery address you accepted.
-With the freight catalog, you can set GPS to a business before visiting its area. When you arrive, look for its offer or door.
-Freight jobs use named delivery sites in the selected range when available, including short runs between stops in the same town. New runs involving businesses span at least {freightMinMetres} m in a straight line. Freight depots and warehouses come first, followed by other suitable stops. A town pickup point can take the delivery if the freight board finds no suitable site.
-Where Earth finds no local freight depot, the mod looks for other suitable stops, including shops, hotels, industrial sites and places of worship. In remote areas it also checks farther out in the map data Earth already has.
-Some jobs have no road at the end: follow the arrow on the Route tab and stop close to the spot.
+Nearby on the Route tab lists the closest towns. Their dots show what each one pays well for, and GPS takes you there.
+Some jobs have no road at the end: follow the needle on the dash and stop close to the spot.
+The dash keeps a needle turning toward your job or the town's pickup point, and the cards under it point to a heli beacon or a Mayday run.
 Abandoning a job costs {abandonFee}. Teleporting with a job on board cancels it for the same fee.
-Fell through the ground, or stuck? Press Recover rig on the Route tab. Your truck goes back to the last road it was on, for free, and keeps its job. You can use it every {recoverSeconds} seconds.
+Fell through the ground, or stuck? Press Stuck? on the dash, then Recover rig. Your truck goes back to the last road it was on, for free, and keeps its job. You can use it every {recoverSeconds} seconds.
 If your trailer falls out of the world with part of your job in it, the job is kept. Stop on the road and the trailer comes back behind you with its load.
+
+
+# freight | Business freight
+Yellow DELIVERIES HERE flags mark freight pickups. Stop within {freightVehicleMetres} m, or park within that distance and walk up to the freight door. Dispatch opens the same jobs board for either approach.
+Nearby on the Route page lists towns and businesses. Select GPS beside a business to route to its pickup. The distance filter also sets the board's delivery range.
+Business jobs use compatible cargo and a minimum of {freightMinMetres} m straight-line separation. Businesses inside a town share that town's demand and shortage bonuses.
+Finish or abandon your current contract before taking another job or loading a dedicated fuel run.
 
 # fuel | Fuel runs and tankers
 Fuel runs are long hauls of fuel, {fuelRunMinKm} to {fuelRunMaxKm} km, from a depot in a quiet regional town out to a country petrol station. The further you go, the more they pay.
-You'll find them on the Town tab. Teleport takes you to the depot for free. Stop at the fuel terminal, or at the town's pickup point where there is no terminal, and press Open jobs board to load one. The Town tab lists them so you can see where they go.
+You'll find them on the Town tab. Teleport takes you to the depot for free. Stop at the fuel terminal, or at the town's pickup point where there is no terminal, and the jobs board opens on Dispatch to load one. The Town tab lists them so you can see where they go.
 They need a tank. Fit a Cargo Load fluid tank with Buy parts, or tow a tanker trailer. A tank also lets you take water jobs.
 
 # car | Your car, parts and cargo
@@ -83,7 +91,7 @@ Trailers come with their boxes or tanks fitted. For more room, buy a bigger trai
 
 # repair | Repairs, towing, insurance and fuel
 Press Get repair quote on the Garage tab, then Repair to pay and fix it. Repairs at your base are {baseRepairOff} off.
-Stuck? Press Get out, walk to a clear, flat spot within {towRange} m of your car and press Tow car here. You keep your job. Towing doesn't fix damage.
+Stuck? Press Stuck? on the dash, then Get out. Walk to a clear, flat spot within {towRange} m of your car and press Tow car here, which stays under the dash while you're on foot. You keep your job. Towing doesn't fix damage.
 After a serious crash you can claim insurance: your car is fixed and put back on the road, but the job is lost. A claim costs at least {insuranceMin}, and more the richer you are.
 If you're short, what you owe comes out of your next deliveries, {debtShare} of each, and buying is off until it's paid.
 Fuel is cheapest at a petrol station: drive slowly up to a pump. Refuelling anywhere else costs {townFuelTimes} times the pump price.
@@ -154,18 +162,41 @@ The season leaderboard ranks everyone by what they're worth.
 Follow the race on the live server page, on your phone or a second screen. Its address is at the top of this page.
 
 # trials | Time Trials
-Each week three tracks are open on the Time Trials tab, at least one of them a circuit. They change every Monday at midnight, Sydney time.
-Everyone races the same car, the {raceCar}. Buy it once on the tab for {raceCarPrice}. Its tuning, paint and repairs are free, but its parts can't be changed.
-Press Race this track. The game saves, parks your truck and takes you to the start in the race car. Stop inside the green box and press Start.
-Drive through every checkpoint in order. A circuit is one lap from a standing start. Each reset adds {trialPenalty} seconds to your time.
-In single player, each track has Gold, Silver and Bronze times. Beat one to win {medalGold}, {medalSilver} or {medalBronze}, once a week on each track.
-Run again takes you back to the start. Back to my car puts you back in your truck where you left it.
-Timing comes from Time Trials for BeamNG.Earth by logicbox (WillTheConker), included with permission.
+Time Trials are online only. In single player the tab says so.
+Your race car, the {raceCar}, stays yours, with its tuning and paint. Your best times stay in your save.
+Each week three tracks are open on the Time Trials tab, changing every Monday at midnight, Sydney time. Everyone races the same free race car, as a Road car (race kit on sport tyres) or a Rally car (rally kit on rally tyres).
+The pit prep screen opens every time you go to a start: from the track list, Run again, Restart or Stop. Pick your tyres there to close it.
+A run starts from standing: stop on the green start line, get ready (engine on), press Start, and go at GO. Start holds the car where it is for the countdown without resetting it. Drive through the gates in order, the right way. A circuit is one lap, back through the start.
+Race a ghost: a small see-through ball that drives the route. It turns green while you're gaining on it and red while you're losing time, and fades out as you get close so it never blocks your view. Pick it on the pit prep screen or the run card before you start: My best (your fastest clean run on this PC) or Week's best (the fastest time on this week's board). Off shows no ball.
+With a ghost, the gap at the top of the screen is live all the way round, not only at the gates: green when you're ahead of it, red when you're behind.
 
 # trialprizes | Time Trial prizes | online
 Online, every track has a board for the week. You hold one spot on it: your best time.
 When the week ends, 1st on each track wins {trialFirst}, 2nd {trialSecond} and 3rd {trialThird}, added to your wealth. 3rd is only paid when at least three truckers raced it.
-A run with a reset doesn't count for the board. New top three times show on the live server page.
+A run with a reset doesn't count for the board or as your best. Your best this week is your time on the board. New top three times show on the live server page.
+
+# trackmaker | Player tracks | online
+Player tracks lists the tracks players have sent to the server, with who made each one, its stars and its best times. The server keeps them all.
+Racing them comes back with the Time Trials rebuild. To make your own, use Make a track on the Time Trials tab.
+Once you finish a run on a track, give it 1 to 5 stars. You can change your stars, but not rate your own track.
+The server's admin decides which player tracks go in the weekly prize pick, helped by the stars. Those show Weekly pick.
+Admins do this on the Track pool (admin) card on the Time Trials tab, or in chat with !tttracks, !ttadd, !ttdrop and !ttdelete and a track's id.
+
+# builder | Make a track | online
+Press Make a sprint or Make a circuit on the Time Trials tab. The race car comes out where you are, for free.
+Drive the route and press Drop gate at each point: the first is the start line. Gates snap to the road under you and face the way you're going. You can also set a key for Drop gate in Options > Controls. While you drive, Drop gate, Undo, Test run and Send also sit at the top of the screen, so you don't have to open the tab.
+Every gate shows in the world as you build. Pick one to move it (drive to the new spot and press Move here), delete it, change its width or move it up or down the order. Undo takes back the last change.
+A track needs a name, 2 to {trackGates} gates (3 for a circuit), at least 20 m between gates, and 1 to 60 km in all.
+Before you can send it, finish one test run on it with no resets. It plays just like a real run, sounds and all. Send to server turns on as soon as it passes. Change the track and you test it again.
+Send to server puts it on Player tracks for everyone. You can send {trackSubmits} a week.
+
+# trialadmin | Track pool (admin) | online
+Only the server's admins see the Track pool card on the Time Trials tab. Changes to the pick start next week.
+To change this week now, press On this week on a track. It starts with no times, and its best three are paid at the week's end like the others. A week can have up to {trialWeekMax} tracks.
+Off this week takes a track off now. It asks twice, because its times are cleared and it pays no prizes. Everyone on the server is told in chat. One track always stays on.
+Every track is listed with who made it, its stars and how many raced it. Put in adds a track to the pick the weekly tracks are chosen from, and Take out removes it. At least 3 always stay in.
+Delete removes a player track for good. It asks twice, and a track that's on this week can't be deleted.
+To pick next week's tracks yourself, press Next week on three tracks, then Set next week. Leave it and next week gets the random pick. Use the random pick undoes your choice.
 
 # extras | Street View, sightseeing and radio
 Street View and the radio open in your web browser and follow your truck. Play BeamNG in Borderless or Windowed mode to switch with Alt+Tab.

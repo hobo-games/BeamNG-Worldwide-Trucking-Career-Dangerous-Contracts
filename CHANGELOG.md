@@ -12,7 +12,141 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Freight pickups use Dispatch.** Stop at a town or business pickup to open its jobs board. At a fuel depot, dedicated tanker runs are listed on the same Town page. Finish your current delivery to take another.
+
 - **Use the jobs board at freight pickups.** Stop at a pickup point or walk up to a freight door, then press Open jobs board. Business deliveries inside town limits use that town?s demand and shortage bonuses. Yellow delivery flags have larger, borderless lettering.
+## Build 332 · 30 Nov 2026
+
+- **Time Trials, Land Race and Mayday Rescue now have their own pages down the side of Dispatch**, so you no longer have to open Race and pick them from the buttons along the top. The Mayday Rescue page shows up, with a gold dot, while a call is out. The Travel page is now called Relocate. Saves still work.
+
+## Build 331 · 30 Nov 2026
+
+- **Fixed: clean Time Trials runs being refused for a reset you never did.** Another player's car or traffic resetting during your run was counted as your reset, so the server didn't put the time on the board. Now only your own race car's resets count.
+- **Fixed: "Your best this week" on the Time Trials tab could disagree with the board.** A run with a reset was shown as your best, even though it doesn't count for the board. Online, the tab now shows your time on the server's board, so it always matches where you stand. Saves still work.
+- **New race cars for Time Trials.** MadMerick built new Road and Rally versions of the ETK race car. Road now has a race body kit, roll cage and race suspension, and Rally has an off-road body kit, rally suspension, a skid plate and hood lights. Picking Road or Rally on the pit prep screen now changes the whole car, not just the tyres. You get the new versions automatically. Saves still work.
+- **The Time Trials start lights and finish banner look more like real racing.** The start lights are smaller and flatter, GO is a plain panel instead of a big green cartoon word, the clock has square corners, and the finish banner has a finer chequered flag with the time in white. Saves still work.
+
+## Build 330 · 30 Nov 2026
+
+- **Starting a Mayday Rescue run from an edge no longer ends it straight away.** While the terrain loaded, the game could read your car a few hundred metres off for a split second and say "Your car jumped ahead, so your Mayday Rescue run is over", which also took the guide arrow and your place in the standings off the Route tab. Landing on an edge now always starts the run properly. A real jump later in the run still ends it. Saves still work.
+
+## Build 329 · 30 Nov 2026
+
+- **The server's live page now shows that the career is worldwide.** Its title panel has a big "WORLDWIDE" line and the game's world map with every player's base glowing on it, from the Americas to Australia. Nothing changes in the game itself, and saves still work.
+
+## Build 328 · 30 Nov 2026
+
+- **The server's live page now has the same look as the HUD.** Its title panel is the HUD's black panel with the gold slanted "A TRUCKING CAREER by MM", a "Buy MadMerick a coffee" button and a mint "How to join" button, and the whole page uses the HUD's lettering. The banner behind it is now a real in-game shot of a tanker on a desert road at sunset. Nothing changes in the game itself, and saves still work.
+
+## Build 327 · 30 Nov 2026
+
+- **The Time Trials ghost ball is smaller and shows how you're doing.** It turns green while you're gaining on it and red while you're losing time, and fades out as you catch up to it so it never blocks your view. It waits half a second before changing colour, so it doesn't flicker. Saves still work.
+
+## Build 326 · 30 Nov 2026
+
+- **The small HUD no longer cuts off text or buttons at its right edge.** Long place names, the road you're on, the next-town hint and job details now wrap onto a second line instead of ending in "...", and when the top row is full the Save, Stuck?, ? and Desk buttons move down to their own line on the right, so you can always see and press all of them. Saves still work.
+- **The HUD has its title back.** **A TRUCKING CAREER by MM** now sits across the top of the HUD in gold, in the same bold slanted lettering as the Time Trials pit prep screen, with the **Buy MadMerick a coffee** button beside it. Pressing the button copies MadMerick's Ko-fi link for you to paste into your web browser. It doesn't open anything, and the mod stays free.
+- **The Desk button is now called Dispatch, and it's the biggest button on the HUD**, since it opens everything else: jobs, the garage, travel, your base and races. Save is now a gold outline instead of a solid gold button, so Dispatch stands out. The help page now says Dispatch too.
+
+## Build 325 · 30 Nov 2026
+
+- **The pit prep screen now opens before every Time Trials run**, not only the first one. Run again, Restart and Stop all bring it back, so you can change tyres, ghost or tune before each go. Saves still work.
+
+## Build 324 · 30 Nov 2026
+
+- **Race a ghost in Time Trials.** A see-through blue ball drives the route as your best run did, or as the week's fastest did. Pick Off, My best or Week's best on the pit prep screen or the run card. With a ghost, the gap to it at the top of the screen updates all the way round instead of only at the gates. Your best runs are kept on your PC, and the server keeps the week's fastest. The server needs its update too. Saves still work.
+
+## Build 323 · 30 Nov 2026
+
+- **Pressing Start in Time Trials no longer resets your car.** It's held where you stopped on the green start line for the countdown, so your engine, ignition and anything else you set up stay as they are.
+
+## Build 322 · 29 Nov 2026
+
+- The Time Trials sounds (the beep on each start light, lights out at GO, and the finish sounds) now play the same way as the Mayday Rescue alert, which you do hear in game. If one still doesn't play, the game's log file now says which one and why.
+- **Time Trials are back on.** Online, you can race this week's tracks for the weekly prizes again, and every player can make tracks with Make a track, not just admins. There are no built-in tracks: the server's admins put players' tracks on each week. The server needs its update too. Saves still work.
+
+## Build 321 · 29 Nov 2026
+
+- **Make a track's buttons are now on screen while you drive.** Drop gate, Undo, Test run and Send to server sit at the top of the screen as you build, with the gate count and length, so you don't have to open the Time Trials tab for each gate.
+- **Send to server shows straight after a passed test run.** You no longer have to press Back to building first.
+- A test run now plays the finish sounds like a real run: the new-best sound on your first clean test or a faster one, and the slower sound when you're slower than your best test.
+- **Admins can change this week's Time Trials tracks during the week.** In the Track pool card, On this week puts a track on now. It starts with no times and pays its best three at the week's end like the others. A week can have up to 6 tracks. Off this week takes a track off now, after asking twice. Its times are cleared, it pays no prizes, and everyone on the server is told in chat. The server needs its update too. Saves still work.
+
+## Build 320 · 29 Nov 2026
+
+- **You can now make your own Time Trials tracks in game.** On the Time Trials tab, open **Make a track**, pick a sprint or a circuit and drive the race car along your route, pressing **Drop gate** wherever you want one. Gates snap onto the road and size to it. You can pick a gate to move it, widen it, swap its order or delete it, and **Undo** takes back the last change. Before **Send to server** turns on, you must drive one clean test run with no resets. The game also measures how far you drove between gates, so the server can tell a real time from a cheat on a winding road. Drop gate is a key you can set under Options, Controls. While Time Trials are paused, only server admins can make tracks. Saves still work.
+
+## Build 319 · 29 Nov 2026
+
+- **Time Trials gates now use BeamNG's own race markers**, the coloured columns its built-in races use: green for the start, red for the next gate, blue for the finish, with the gate after the next one shown too. They stay on the road when BeamNG.Earth moves the world as you drive. The car is held still on the start line for the countdown. Time Trials are still paused until the track builder is ready, so you won't see this yet. Saves still work.
+
+## Build 318 · 29 Nov 2026
+
+- **Time Trials have a new timer of our own.** It tracks the gates by place on Earth rather than by position in the game world, so when BeamNG.Earth moves the world under you as you drive, a run carries on. Every gate's time is exact to the millisecond, at any frame rate. Time Trials are still paused while the gate markers and track builder are made, so you can't race yet.
+- **Time Trials are now online only.** Single player no longer has them, and its Gold, Silver and Bronze medals are gone. The Time Trials tab says so in single player.
+- A reset during a run no longer adds 5 seconds. You can still finish the run, but that time doesn't go on the board. A reset in the countdown still stops the run.
+- Saves still work. You don't need to do anything.
+
+## Build 317 · 29 Nov 2026
+
+- **Time Trials are paused while they're rebuilt.** The timing, checkpoints, tracks and track maker came from another mod, and they're gone from this one. Time Trials will come back with their own, all made for this mod. Until then the Time Trials tab says it's being rebuilt, no runs can start, and no weekly prizes are paid.
+- Your race car stays yours, with its tuning and paint, and your best times and medals stay in your save. Online, Player tracks are still listed with their stars and best times, and the server keeps them for when racing comes back. Make a track is gone until the new track maker arrives.
+- Saves still work. You don't need to do anything.
+
+## Build 316 · 29 Nov 2026
+
+- **The Time Trials race car is now free for everyone.** Every career has the ETK I-Series straight away, so you can pick a track on the Time Trials tab and race without buying anything. Its tuning, paint, repairs and tyres stay free. If you already bought it, you keep it with its tuning and paint, but the money isn't paid back. The race car no longer counts towards what your career is worth on the server leaderboard. Saves still work.
+
+## Build 315 · 29 Nov 2026
+
+- **A new Pit prep screen when you arrive at a time trial's start.** It shows the track, your best time, the top five times on it this week (or the medal times offline), and a picture of the race car. It has a **Tune the car** button that opens the game's tuning menu for free. Picking **Road** or **Rally** tyres closes it and sends you to the line. Back to the start and Restart don't show it again. The Desk and the help page now close by themselves when the Pit prep screen opens and when the start lights begin. You can open them again if you need to. Saves still work.
+
+## Build 314 · 29 Nov 2026
+
+- **The Time Trials race car is now MadMerick's ETK I-Series, with Road or Rally tyres.** Before each run, pick **Road** (sport tyres, for tarmac) or **Rally** (rally tyres, for gravel and dirt) on the Time Trials tab. Between runs you can change them at the start, and the car is set up again for free. It costs $69,000. If you already own the Moonhawk race car, it becomes the new car for free, but its old tuning and paint don't carry over. Online boards accept times from either set of tyres. Saves still work.
+
+## Build 313 · 29 Nov 2026
+
+- **The jobs board is now on the desk.** Stop at a town's pickup point or a fuel depot and the desk opens by itself on the Town page, with the jobs board at the top: every job with its Load slider, GPS and Take job. There is no Open jobs board button any more. Take a job and the desk closes so you can drive. If you close it, press the "At the pickup" line on the dash to open it again. Saves still work.
+
+## Build 312 · 29 Nov 2026
+
+- **Fixed: Back to the start in Time Trials could put the car under the map.** When you were within 200 m of the start, for example after going off the road, the car was set down at the height it was at instead of on the road. It now always lands on the ground at the start.
+- **The Time Trials race timer sits lower on the screen**, so BeamNG.Earth's place name and messages at the top no longer cover it. Saves still work.
+
+## Build 311 · 29 Nov 2026
+
+- **Time Trial runs now look like a race.** Start lights count down in the middle of the screen with a beep for each light, then turn green with a big **GO!** and "lights out and away we go". A large race timer sits at the top with the checkpoint you're on and the distance to the next one. Under it, the gap to your best run stays on the whole time: green when you're ahead and red when you're behind, updated at every checkpoint. The finish banner shows the gap too. When you cross the line, a chequered **FINISH** banner shows your time, your place and **NEW BEST** when you beat it. Set your first time on a track or beat your best and the pit wall cheers. Finish slower and you'll hear about that too. Saves still work.
+
+## Build 310 · 29 Nov 2026
+
+- **Server admins get a Track pool card on the Time Trials tab.** It lists every track with its stars and how many raced it. Press **Put in** or **Take out** to change which tracks the weekly pick chooses from, or **Delete** to remove a player track. Under **Next week's tracks** an admin can choose next week's three tracks. If they don't, the tracks are picked at random as before. Other players don't see the card, and their saves still work.
+
+## Build 309 · 29 Nov 2026
+
+- **Everyone on the server can now make Time Trials tracks.** On the Time Trials tab, open **Make a track**. Drive the road, press **Add the start**, then **Add checkpoint** at each checkpoint and at the finish. Give the track a name, tick **Circuit** for a lap, and press **Send to the server**. You can send up to 5 tracks a week. It's based on the route maker in Time Trials for BeamNG.Earth by logicbox.
+- **New Player tracks list on the Time Trials tab.** Every track players made is there, with who made it, its length, its stars and its best times. Press **Race** to try one for fun. These runs win no prize and don't count for the weekly boards. Once you finish a run on a track, you can give it 1 to 5 stars. You can't rate your own track.
+- The server's admin decides which player tracks go in the weekly prize pick, helped by the stars. Those tracks show **Weekly pick** and are raced for the same prizes as the built-in ones. Saves still work.
+- **New Restart button during a Time Trials run.** If you go off the road, press **Restart** and the race car goes straight back to the start for a new run. After **Stop run**, the button says **Back to the start**. Before, you had to go back to your truck and into Time Trials again.
+
+## Build 308 · 29 Nov 2026
+
+- **New Stuck? button on the dash.** It opens Recover rig and the tow right under the dash, so you don't need to open the desk when you fall through the ground or get stuck. Once you get out, the tow card stays up with how far away your car is and the Tow car here button.
+- **Back to my car is now on the heli card under the dash**, as well as on the Heli page.
+- The dash's bottom line now also warns you about a trailer with your load that isn't hitched, a trailer on its way back, low fuel, a tow fee or insurance debt you owe, and, online, truckers asking to join your corp. Press it to go to the right page. Saves still work.
+
+## Build 307 · 29 Nov 2026
+
+- **A new, smaller HUD: a dash in the corner and a desk in the middle.** The dash is all you see while you drive: your money, fuel and car, and while you have a job, where it goes, how far, a needle pointing the way and what it pays. Its bottom line shows the one thing waiting for you, such as a bill or a booking, and takes you there when you press it.
+- **Press Desk on the dash to open everything else** in a big window in the middle of the screen. Its pages run down the side: Jobs (Town and Route), Travel (Relocate and Heli), Garage, Base, Race (Time Trials, Land Race and Mayday Rescue) and Extras (Street View and Radio). A dot on the Desk button means a page has something for you. Close it with ✕ or a click outside it.
+- **Deliver, Pick it up and Start are now one big button in the middle of the screen** when you can use them, so you no longer look for them in a tab.
+- Robbers, Mayday calls, beacons, a stranded truck and a Time Trial run show as cards under the dash, and short news shows as a note at the top of the screen. The Minimise button is gone, since the dash is already small. The turning arrows stay: the dash points to your job and the pickup point, and the cards under it to a beacon or a Mayday run.
+- The Time Trials page shows its three tracks side by side, each with your best time this week, the medals and the top three.
+- The help page has a new part, The dash and the desk. Saves still work, and you don't need to do anything.
+
+## Build 306 · 29 Nov 2026
+
+- **The minimised HUD now shows a turning arrow.** You no longer need the full HUD open to follow the arrow to an off-road drop, the Shed in the Desert, a Mayday scene, a heli beacon, a town's drop-off point or its pickup point. The small strip turns an arrow toward the place it already names. Only one fits, so if two are live the most urgent shows: a Mayday run first, then a waiting beacon, then your job, then the pickup point. A normal road job shows its arrow once you're close to the drop-off, like the full HUD does. Saves still work. Thanks to Hobo for the idea.
 
 ## Build 305 · 29 Nov 2026
 

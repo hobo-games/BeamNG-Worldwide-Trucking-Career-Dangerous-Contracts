@@ -373,6 +373,36 @@ function M.new(deps)
       if not d then return false end
       self.trialsRaw = d
       return true
+    elseif event == 'wwtcTrackAdded' then
+      -- The server's answer to trackAdd (a player's new Time Trials track): { ok, why, id, name }.
+      local d = decode(data)
+      if not d then return false end
+      self.trackAdded = d
+      return true
+    elseif event == 'wwtcCommunity' then
+      -- Player tracks (checked by playerTracks.cleanCommunity in core.lua).
+      local d = decode(data)
+      if not d then return false end
+      self.communityRaw = d
+      return true
+    elseif event == 'wwtcTrialAdmin' then
+      -- Admins only: the Time Trials admin card (checked by trialAdmin.clean in core.lua).
+      local d = decode(data)
+      if not d then return false end
+      self.trialAdminRaw = d
+      return true
+    elseif event == 'wwtcTrackDef' then
+      -- The server's answer to trackGet: { id, def } with a Player track's checkpoints.
+      local d = decode(data)
+      if not d then return false end
+      self.trackDef = d
+      return true
+    elseif event == 'wwtcTrialGhost' then
+      -- The server's answer to trialGhostGet: { track, week, name, time, path } (checked by trialRuns in core.lua).
+      local d = decode(data)
+      if not d then return false end
+      self.trialGhost = d
+      return true
     elseif event == 'wwtcTrialResult' then
       -- The server's answer to trialDone: { track, ok, why, place }.
       local d = decode(data)
@@ -407,7 +437,7 @@ function M.new(deps)
       self.race = M.cleanRace(d.race, self.now)
       return true
     elseif event == 'wwtcBoard' then
-      -- The season's leaderboard, for the Land Race and Leaderboard tab.
+      -- The season's leaderboard, for the Land Race tab.
       local d = decode(data)
       local board = M.cleanBoard(d)
       if not board then return false end
@@ -562,6 +592,15 @@ function M.new(deps)
   -- parts }), for the week's board.
   function s:trialGo(t) return shipEvent('wwtcTrialGo', t) end
   function s:trialDone(t) return shipEvent('wwtcTrialDone', t) end
+  -- This week's fastest path on a track, for its ghost ({ week, track }); answered with wwtcTrialGhost.
+  function s:trialGhostGet(t) return shipEvent('wwtcTrialGhostGet', t) end
+  -- A player's new Time Trials track: { name, type, checkpoints = { { lat, lon, alt, heading, width } } }.
+  function s:trackAdd(t) return shipEvent('wwtcTrackAdd', t) end
+  -- Player tracks: a track's checkpoints, to race it, and the player's stars for one ({ id, stars }).
+  function s:trackGet(id) return shipEvent('wwtcTrackGet', { id = id }) end
+  function s:trackRate(t) return shipEvent('wwtcTrackRate', t) end
+  -- An admin's change to the weekly prize pick: { action = add | drop | delete | next | auto, id, tracks }.
+  function s:trialAdminDo(t) return shipEvent('wwtcTrialAdminDo', t) end
   -- The server page: where the player is (a town, never exact coordinates) and what they're doing, and each delivery.
   function s:where(t) return shipEvent('wwtcWhere', t) end
   -- Whether the trucking HUD is on screen: the server reminds a player without it how to add it, in chat, to them only.
@@ -659,7 +698,7 @@ function M.game()
     for _, event in ipairs({ 'wwtcServer', 'wwtcCareer', 'wwtcSaved', 'wwtcMayday', 'wwtcMaydayWon', 'wwtcReward', 'wwtcSaveNow',
         'wwtcPlayers', 'wwtcLocate', 'wwtcFound', 'wwtcBases', 'wwtcBaseClaimed', 'wwtcCommission', 'wwtcRejoined',
         'wwtcCorpDone', 'wwtcAway', 'wwtcOutpostDone', 'wwtcBoard', 'wwtcAdmin', 'wwtcAdminSpot', 'wwtcAdminState', 'wwtcRobAsk',
-        'wwtcRob', 'wwtcTrials', 'wwtcTrialResult' }) do
+        'wwtcRob', 'wwtcTrials', 'wwtcTrialResult', 'wwtcTrackAdded', 'wwtcCommunity', 'wwtcTrackDef', 'wwtcTrialAdmin', 'wwtcTrialGhost' }) do
       AddEventHandler(event, function(data) handler(event, data) end, 'earthFreight')
     end
     listening = true

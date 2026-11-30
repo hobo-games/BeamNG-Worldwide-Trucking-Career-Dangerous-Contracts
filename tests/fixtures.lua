@@ -326,34 +326,4 @@ function F.drive(c, a, to)
   a.pose = F.copy(to); c:tick(2)
   c:tick(0.6); c:tick(0.6)
 end
--- Stand-in for a time trial's game side (timeTrial/world.lua): a flat world around a point, the car where a test puts
--- it (game metres: x east, y north), what was set down, held still and drawn.
-function F.trialWorld(lat0, lon0)
-  local geoMod = require('earthFreight/timeTrial/geo')
-  local frame = geoMod.flatFrame(lat0, lon0, 0)
-  local w = { carNow = nil, placed = 0, frozen = false, draws = 0, gpsSet = {}, epoch = 0, ready = true }
-  w.geo = {
-    toGame = function(lat, lon, alt) local x, y, z = frame.toGame(lat, lon, alt); return { x = x, y = y, z = z } end,
-    toGeo = function(p) return frame.toGeo(p.x, p.y, p.z) end,
-    originEpoch = function() return w.epoch end,
-    ready = function() return w.ready end,
-    rebasing = function() return false end,
-    onRebased = function() w.epoch = w.epoch + 1 end,
-    headingToGame = function(lat, lon, alt, heading)
-      local r = math.rad(heading or 0)
-      return { x = math.sin(r), y = math.cos(r), z = 0 }
-    end,
-  }
-  -- The car at a route point (lat, lon, alt), stopped unless speed is given.
-  function w:at(point, speed)
-    self.carNow = { id = 1, pos = self.geo.toGame(point.lat, point.lon, point.alt), speed = speed or 0, dir = { x = 0, y = 1 } }
-  end
-  function w:car() return self.carNow end
-  function w:placeAtStart() self.placed = self.placed + 1; return true end
-  function w:freeze(on) self.frozen = on and true or false end
-  function w:refreeze() end
-  function w:draw() self.draws = self.draws + 1 end
-  function w:gps(point) self.gpsSet[#self.gpsSet + 1] = point or false end
-  return w
-end
 return F

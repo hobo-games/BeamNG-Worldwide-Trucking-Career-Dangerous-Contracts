@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import vm from 'node:vm'
 import test from 'node:test'
 
 import { app, fixed, help, html, source } from './hud_fixture.mjs'
+
+// The cards that hang under the dash, in the app's corner.
+const corner = html.slice(html.indexOf('class="ef-corner"'), html.indexOf('class="ef-start"'))
+// The desk: the big window in the middle of the screen, with every page.
+const desk = html.slice(html.indexOf('class="ef-desk"'))
+// The jobs board, at the top of the desk's Town page, and the rest of that page, which only lists jobs.
+const jobsBoard = html.slice(html.indexOf('class="ef-jobsboard"'), html.indexOf('<div ng-if="data.town">', html.indexOf('class="ef-jobsboard"')))
+const townList = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'")).replace(jobsBoard, '')
 
 test('app mounts and resynchronizes', () => {
   const a = app()
@@ -295,7 +304,7 @@ test('the Ko-fi link sits only at the bottom of the start page, opens the browse
   a.scope.openKofi()
   assert.equal(a.commands.at(-1), 'if openWebBrowser then openWebBrowser("https://ko-fi.com/madmerick") end setClipboard("https://ko-fi.com/madmerick")')
   assert.equal(a.scope.intro.kofiOpened, true)
-  const start = html.indexOf('class="ef-start"'), rest = html.indexOf('<div ng-if="!hud.minimised && !intro.open">', start)
+  const start = html.indexOf('class="ef-start"'), rest = html.indexOf('class="ef-relocate"', start)
   const at = html.indexOf('ng-click="openKofi()"')
   assert.ok(at > start && at < rest && at > html.indexOf('ng-click="newGame()"'), 'below Start over, on the start page')
   assert.equal(html.split('openKofi()').length, 2, 'nowhere else in the HUD')
@@ -427,7 +436,7 @@ test('a changed name lights up Save', () => {
 })
 test('With only the boot, the Town tab and the start steps say to fit cargo boxes', () => {
   const a = app()
-  const town = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'"))
+  const town = townList
   const hint = town.slice(town.indexOf('ng-if="data.space.boot"'), town.indexOf('aria-label="Distance"'))
   assert.ok(hint.includes('rear seat slot') && hint.includes('ng-click="openPartsMenu()"'), 'a boot-only hint with Buy parts')
   const radiator = a.scope.introSteps.findIndex(s => s.includes('radiator'))
@@ -447,59 +456,61 @@ test('Refuel sits on the Garage tab, and the Town tab has no cargo slots card', 
   assert.match(a.commands.at(-1), /menu\.vehicleconfig\.parts/)
   assert.match(a.commands.at(-2), /earthFreight_core\.partsMenuOpening\(\)/, 'Lua notes the camera before the menu opens')
 })
-test('the HUD minimises to a Worldwide Trucking button, and stays that way after a rebuild or a restart', () => {
-  const saved = {}
-  const storage = { getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v) } }
-  const a = app(storage)
-  assert.equal(a.scope.hud.minimised, false)
+test('the dash sits in the corner and the desk opens in the middle of the screen, closed after a rebuild or a restart', () => {
+  const a = app()
+  assert.equal(a.scope.desk.open, false, 'starts with only the dash')
   a.state({ state: 'READY', mode: 'free' })
-  a.scope.setMinimised(true)
-  assert.equal(a.scope.hud.minimised, true)
-  assert.equal(a.remount().scope.hud.minimised, true, 'kept when BeamNG rebuilds the app')
-  assert.equal(app(storage).scope.hud.minimised, true, 'kept after the game restarts')
-  a.scope.setMinimised(false)
-  assert.equal(app(storage).scope.hud.minimised, false)
-  assert.equal(app().scope.hud.minimised, false, 'starts open without storage')
-  assert.ok(html.includes('ng-if="hud.minimised && !intro.open" ng-click="setMinimised(false)"') && html.includes('>Worldwide Trucking<'))
-  assert.ok(html.includes('ng-click="setMinimised(true)"'), 'the header has a minimise button')
-  assert.ok(/ng-style="hud\.minimised \|\| intro\.open \? \{[^}]*\} : \{height:'100%'[^}]*background:'rgba/.test(html), 'the full HUD gets its look back when reopened')
-  assert.ok(html.indexOf('ng-click="setMinimised(true)"') > html.indexOf('<div ng-if="!hud.minimised && !intro.open">'), 'hidden while the start page is open')
+  a.scope.openDesk()
+  assert.equal(a.scope.desk.open, true)
+  assert.equal(a.remount().scope.desk.open, true, 'kept when BeamNG rebuilds the app, as when the parts menu closes')
+  a.scope.closeDesk()
+  assert.equal(a.scope.desk.open, false)
+  a.scope.openDesk('garage')
+  assert.equal(a.scope.tab, 'garage', 'opens on a tab')
+  a.scope.deskBackdrop({ target: 1, currentTarget: 2 }); assert.equal(a.scope.desk.open, true, 'a click inside keeps it open')
+  a.scope.deskBackdrop({ target: 1, currentTarget: 1 }); assert.equal(a.scope.desk.open, false, 'a click outside closes it')
+  assert.ok(html.includes('class="ef-dash"') && html.includes('ng-click="openDesk()"'), 'the dash has a Desk button')
+  assert.ok(desk.includes('ng-click="closeDesk()"') && desk.includes('ng-click="setPage(p)"'), 'the desk closes, and has its pages down the side')
+  assert.ok(html.indexOf('class="ef-dash"') < html.indexOf('class="ef-start"'), 'the dash is in the app box')
+  assert.ok(!html.includes('setMinimised') && !html.includes('hud.minimised'), 'no minimise any more')
 })
-test('a minimised HUD shrinks its box to the button, so no empty outline is left behind', () => {
+test('the app box always shrinks to the dash, so no empty outline is left behind', () => {
   const box = { style: { width: '380px', height: '620px' } }
   const a = app(undefined, [{ parentElement: box }])
-  a.scope.setMinimised(true)
-  assert.deepEqual(box.style, { width: 'auto', height: 'auto' }, 'shrinks to the button')
+  assert.deepEqual(box.style, { width: 'auto', height: 'auto' }, 'shrinks to the dash')
   a.remount()
   assert.deepEqual(box.style, { width: 'auto', height: 'auto' }, 'still small after BeamNG rebuilds the app')
-  a.scope.setMinimised(false)
-  assert.deepEqual(box.style, { width: '380px', height: '620px' }, 'the full size comes back on open')
-  a.scope.setMinimised(true); a.handlers.$destroy()
+  a.scope.openDesk()
+  assert.deepEqual(box.style, { width: 'auto', height: 'auto' }, 'the desk has its own window')
+  a.handlers.$destroy()
   assert.deepEqual(box.style, { width: '380px', height: '620px' }, 'a removed app hands its box back full size')
-  app().scope.setMinimised(true)
 })
-test('a minimised HUD lights its dot for anything waiting and opens only for what needs the player', () => {
+test('the dash lights its dot for anything waiting, and the desk opens only for a bill or a crash', () => {
   const a = app()
   a.state({ state: 'READY', mode: 'free' })
-  a.scope.setMinimised(true)
   assert.equal(a.scope.hudAlert(), '')
-  a.state({ state: 'READY', mode: 'free', shortages: [{ id: 'x' }] })
-  assert.equal(a.scope.hudAlert(), 'waiting'); assert.equal(a.scope.hud.minimised, true, 'a shortage only lights the dot')
+  a.state({ state: 'READY', mode: 'free', shortages: [{ id: 'x', town: 'Sallanches', pays: 2, good: 'Water', secondsLeft: 400 }] })
+  assert.equal(a.scope.hudAlert(), 'waiting'); assert.equal(a.scope.desk.open, false, 'a shortage only lights the dot')
+  assert.equal(a.scope.dashAlert().title, 'Shortage:', 'and shows on the dash'); assert.match(a.scope.dashAlert().text, /Sallanches pays/)
   a.state({ state: 'READY', mode: 'free', town: { jobs: [{ allowed: true }] } })
-  assert.equal(a.scope.hudAlert(), 'waiting'); assert.equal(a.scope.hud.minimised, true, 'arriving in a town only lights the dot')
+  assert.equal(a.scope.hudAlert(), 'waiting'); assert.equal(a.scope.desk.open, false, 'arriving in a town only lights the dot')
   a.state({ state: 'READY', mode: 'free', flash: { kind: 'cancelled', title: 'x', text: 'y' } })
-  assert.equal(a.scope.hudAlert(), 'bad'); assert.equal(a.scope.hud.minimised, true)
+  assert.equal(a.scope.hudAlert(), 'bad'); assert.equal(a.scope.desk.open, false)
+  assert.equal(a.scope.notice(a.scope.data).flash, true, 'news shows as a card in the middle of the screen')
   a.state({ state: 'READY', mode: 'free', insurance: { allowed: true } })
-  assert.equal(a.scope.hud.minimised, false, 'an insurance offer opens it'); assert.equal(a.scope.tab, 'garage')
-  for (const extra of [{ partsChange: {} }, { carChange: {} }, { stranded: {} }]) {
-    a.state({ state: 'READY', mode: 'free' }); a.scope.setMinimised(true)
+  assert.equal(a.scope.desk.open, true, 'an insurance offer opens it'); assert.equal(a.scope.tab, 'garage')
+  assert.equal(a.scope.dashAlert().tab, 'garage')
+  for (const extra of [{ partsChange: {} }, { carChange: {} }]) {
+    a.state({ state: 'READY', mode: 'free' }); a.scope.closeDesk()
     a.state({ state: 'READY', mode: 'free', ...extra })
-    assert.equal(a.scope.hud.minimised, false, Object.keys(extra)[0] + ' opens it')
+    assert.equal(a.scope.desk.open, true, Object.keys(extra)[0] + ' opens it')
   }
-  a.state({ state: 'READY', mode: 'free' }); a.scope.setMinimised(true)
+  a.state({ state: 'READY', mode: 'free' }); a.scope.closeDesk()
+  a.state({ state: 'READY', mode: 'free', stranded: {} })
+  assert.equal(a.scope.desk.open, false, 'stranded: its card shows under the dash instead')
+  assert.ok(corner.includes('ng-if="data.stranded"'), 'the stranded card is under the dash')
   a.state({ state: 'READY', mode: 'start' })
   assert.equal(a.scope.intro.open, true, 'the start page opens')
-  assert.equal(a.scope.hud.minimised, true, 'over a HUD that stays minimised for after')
 })
 test('the Garage tab card has Buy parts and Buy new car buttons, and no shortcut keys are shown', () => {
   const a = app()
@@ -608,8 +619,7 @@ test('the Heli tab hires, goes back to the car, and opens when a hire starts', (
   a.state({ state: 'READY', arrived: true, heli: { modPage: 'https://www.beamng.com/threads/x.1/' } })
   a.scope.openHeliMod()
   assert.ok(a.commands.some(c => c.includes('openWebBrowser("https://www.beamng.com/threads/x.1/")')), 'the mod page opens')
-  const route = html.slice(html.indexOf(`ng-if="tab === 'route'"`), html.indexOf(`ng-if="tab === 'town'"`))
-  assert.ok(route.includes('Heli hired.'), 'the Route tab says a heli is hired')
+  assert.ok(corner.includes('Heli hired.'), 'the card under the dash says a heli is hired')
 })
 
 test('a signal beacon shows in the middle of the screen, closes by itself, and is picked up or ignored', () => {
@@ -630,10 +640,12 @@ test('a signal beacon shows in the middle of the screen, closes by itself, and i
   assert.equal(a.commands.at(-1), fixed('pickUpBeacon()'))
   assert.equal(a.scope.tabAlert('route'), true, 'the Route tab is marked at the beacon')
   a.scope.ignoreBeacon(); assert.equal(a.commands.at(-1), fixed('ignoreBeacon()'))
-  const route = html.slice(html.indexOf(`ng-if="tab === 'route'"`), html.indexOf(`ng-if="tab === 'town'"`))
   for (const part of ['ng-click="pickUpBeacon()"', 'ng-click="ignoreBeacon()"', 'copyCoordinates(data.beacon.pickup)', "Don't ask questions"]) {
-    assert.ok(route.includes(part), part)
+    assert.ok(corner.includes(part), part)
   }
+  a.state({ state: 'READY', beacon: { inZone: true, pickUpAllowed: true, pay: 9000 } })
+  assert.equal(a.scope.bigAction().label, 'Pick it up \u00b7 $9,000', 'the big button in the middle picks it up')
+  a.scope.runBigAction(); assert.equal(a.commands.at(-1), fixed('pickUpBeacon()'))
 })
 test('the Distance filter sends its band to Lua, and is kept after a rebuild or a restart', () => {
   const saved = {}
@@ -716,10 +728,9 @@ test('a rebuilt HUD reads the latest saved filter, with a fallback when storage 
   assert.equal(b.remount().scope.jobDistance(), 'short', 'the in-memory choice still survives a rebuild')
 })
 
-test('arriving at the drop-off chimes once, and a minimised HUD button flashes until delivered', () => {
+test('arriving at the drop-off chimes once, the dash flashes and the big button delivers', () => {
   const a = app()
   a.state({ state: 'READY', mode: 'free', arrived: true })
-  a.scope.setMinimised(true)
   assert.equal(a.scope.chimes(), 0)
   a.state({ state: 'READY', mode: 'free', arrived: true, town: { jobs: [], delivery: { allowed: false, problem: 'Stop the car to deliver.' } } })
   assert.equal(a.scope.chimes(), 0, 'not while still moving')
@@ -727,7 +738,9 @@ test('arriving at the drop-off chimes once, and a minimised HUD button flashes u
   a.state(there)
   assert.equal(a.scope.chimes(), 1, 'stopped at the drop-off: one chime')
   assert.equal(a.scope.atDestination(), true, 'the button flashes')
-  assert.equal(a.scope.hud.minimised, true, 'and the HUD stays minimised')
+  assert.equal(a.scope.desk.open, false, 'and the desk stays closed')
+  assert.equal(a.scope.bigAction().label, 'Deliver \u00b7 $0', 'the big button in the middle of the screen delivers')
+  a.scope.runBigAction(); assert.equal(a.commands.at(-1), fixed('deliverJob()'))
   a.state(there); a.remount().state(there)
   assert.equal(a.scope.chimes(), 1, 'only once, even after the HUD is rebuilt')
   a.state({ state: 'READY', mode: 'free', arrived: true, town: { jobs: [] } })
@@ -737,7 +750,8 @@ test('arriving at the drop-off chimes once, and a minimised HUD button flashes u
   a.state({ state: 'READY', mode: 'free', arrived: true })
   a.state({ state: 'READY', mode: 'free', arrived: true, beacon: { pickUpAllowed: true } })
   assert.equal(a.scope.chimes(), 3, 'and a beacon ready to pick up')
-  assert.ok(html.includes(`ng-class="{'ef-arrive': atDestination(data)}"`) && html.includes('@keyframes efArrive'), 'the minimised button flashes')
+  assert.ok(html.includes(`ng-class="{'ef-arrive': atDestination(data)}"`) && html.includes('@keyframes efArrive'), 'the dash flashes')
+  assert.ok(html.includes('ng-click="runBigAction()"'), 'the big button')
 })
 test('the Nearby list shows each town\'s direction and sets the GPS only when Lua allows it', () => {
   const a = app()
@@ -759,79 +773,7 @@ test('each town job and dangerous contract has a GPS button to see where it goes
   assert.equal(a.commands.filter(c => c.includes('takeJob')).length, 0, 'without taking the job')
   a.scope.gpsToContract('death_road')
   assert.ok(a.commands.includes(fixed("gpsToContract('death_road')")), 'a dangerous contract sends its road')
-  assert.ok(html.includes('j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))') && html.includes('ng-if="!j.drop && !(j.contract && j.contract.special)" aria-label="Set the GPS'), 'shared routes use exact endpoints and off-road drops have no button')
-})
-
-test('freight GPS can select a named pickup from Nearby or from the board', () => {
-  const a = app()
-  a.state({ state: 'READY', arrived: true, gpsAllowed: true })
-  a.scope.gpsToFreight('gn1', "not a depot id")
-  assert.equal(a.commands.filter(c => c.includes('gpsToFreight')).length, 0)
-  a.scope.gpsToFreight('gn1', 'abc123')
-  a.scope.gpsToFreightJob('depot_abc123_parts_gn2')
-  assert.ok(a.commands.includes(fixed("gpsToFreight('gn1','abc123')")))
-  assert.ok(a.commands.includes(fixed("gpsToFreightJob('depot_abc123_parts_gn2')")))
-  assert.ok(html.includes('ng-click="gpsToFreightJob(j.id)"'))
-  a.scope.gpsToFreightDrop('depot_abc123_parts_gn2')
-  assert.ok(a.commands.includes(fixed("gpsToFreightDrop('depot_abc123_parts_gn2')")))
-})
-
-test('business doors and vehicle pickups open the shared jobs board', () => {
-  const boardNode = { tag: 'board', parentNode: null }
-  const holder = { querySelector: selector => selector === '.ef-board' ? boardNode : null }
-  const a = app(undefined, [holder])
-  const job = { id: 'depot_abc123_parts_gn2', to: 'Local Freight' }
-  const near = { state: 'READY', arrived: true, onFoot: true, insurance: { allowed: false, pending: false },
-    town: { id: 'abc123', name: 'Pickup Freight', business: true, jobs: [job],
-      pickup: { inZone: true, door: true, distanceMetres: 1 } } }
-  a.state(near)
-  assert.equal(a.scope.board.open, false, 'arriving at the door only shows the prompt')
-  assert.equal(a.scope.boardButton(a.scope.data), true, 'an informational insurance card leaves the native button available')
-  a.scope.openBoard()
-  assert.equal(a.scope.board.open, true)
-  assert.equal(a.scope.boardName(a.scope.data), 'Pickup Freight')
-  a.remount()
-  a.state(near)
-  assert.equal(a.scope.board.open, true, 'the board stays open through a HUD rebuild while at the door')
-  const away = { ...near, town: { ...near.town, pickup: { inZone: false, door: true } } }
-  a.state(away)
-  assert.equal(a.scope.board.open, false, 'walking away closes the board')
-  a.state({ ...near, onFoot: false, insurance: null })
-  a.scope.openBoard()
-  assert.equal(a.scope.board.open, true, 'the cab opens the same board')
-  a.state({ ...near, load: { business: { id: 'abc123', delivery: { allowed: true } } } })
-  assert.equal(a.scope.board.open, false, 'an accepted load closes the screen')
-  assert.equal(a.scope.doorDelivery(a.scope.data), true)
-  a.scope.deliverJob()
-  assert.equal(a.commands.at(-1), fixed('deliverJob()'))
-  a.scope.openBoard()
-  assert.equal(a.scope.board.open, true, 'the same board can be browsed with an active load')
-  a.state({ ...near, onFoot: false, load: {} })
-  assert.equal(a.scope.doorDelivery(a.scope.data), false, 'reentering removes the walk-up delivery action')
-  const town = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'"))
-  assert.ok(!town.includes('ng-click="takeJob(j)"'), 'the Town tab only browses offers')
-  assert.match(town, /ng-if="j.depot && !data.town.pickup.inZone"/)
-  assert.equal((html.match(/<button class="ef-gps"[^>]*ng-click="j.network/g) || []).length, 2)
-})
-
-test('Nearby shares the economic columns and routes business GPS by stable ID', () => {
-  const nearby = html.slice(html.indexOf('ng-if="data.nearbyRows"'), html.indexOf('ng-if="data.abandonAllowed"'))
-  assert.match(nearby, /p in data\.nearbyRows track by p\.id/)
-  assert.match(nearby, /g in p\.dots/)
-  assert.match(nearby, /g\.level \? \{background: dotColor\(g\.level\)\} : \{border:/)
-  assert.match(nearby, /demand unavailable/)
-  assert.match(nearby, /gpsToFreightCatalog\(p\.id\)/)
-})
-
-test('the HUD shows the closest freight pickup compass and routes to it', () => {
-  const a = app()
-  const freightCompass = { town: 'gn2', id: 'abc123', name: 'Local Freight', door: true, distanceMetres: 60, arrow: 220 }
-  a.state({ state: 'READY', arrived: true, gpsAllowed: true, freightCompass, town: { pickup: { distanceMetres: 500 } } })
-  assert.equal(a.scope.pickupStrip(a.scope.data), freightCompass)
-  assert.equal(a.scope.arrowStyle(freightCompass).transform, 'rotate(220deg)')
-  a.scope.gpsToFreight(freightCompass.town, freightCompass.id)
-  assert.ok(a.commands.includes(fixed("gpsToFreight('gn2','abc123')")))
-  assert.match(html, /arrowStyle\(data\.freightCompass\)/)
+  assert.ok(html.includes('ng-click="j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))"') && html.includes('ng-if="!j.drop && !(j.contract && j.contract.special)" aria-label="Set the GPS'), 'no button on off-road drops or the special delivery')
 })
 
 test('folding sections remember how the player left them, and open by themselves when they need the player', () => {
@@ -861,12 +803,10 @@ test('one town job at a time opens to show its details and GPS', () => {
   a.scope.toggleJob('bricks_gn1'); assert.equal(a.scope.jobOpen('bricks_gn1'), true)
   a.scope.toggleJob('parts_gn1'); assert.equal(a.scope.jobOpen('bricks_gn1'), false, 'opening another closes it')
   a.scope.toggleJob('parts_gn1'); assert.equal(a.scope.jobOpen('parts_gn1'), false, 'a second press closes it')
-  const town = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'"))
-  assert.ok(town.includes('ng-if="jobOpen(j.id)"'), 'a job opens on the Town tab')
-  assert.ok(!town.includes('ng-click="takeJob(j)"'), 'the Town tab only browses offers')
-  assert.ok(!town.includes('type="range"'), 'the load slider belongs on the jobs board')
+  assert.ok(townList.includes('ng-if="jobOpen(j.id)"'), 'a job opens on the Town tab')
+  assert.ok(!townList.includes('takeJob(') && !townList.includes('type="range"'), 'but is taken on the jobs board, not in the list')
 })
-test('the minimised strip shows money, the job and where you are', () => {
+test('the dash shows money, the job and where you are', () => {
   const a = app()
   assert.equal(a.scope.trip({}), null, 'no job')
   const t = a.scope.trip({ load: { to: 'Servoz', distanceMetres: 4900, direction: 'west', pay: 4490 } })
@@ -880,17 +820,33 @@ test('the minimised strip shows money, the job and where you are', () => {
   assert.equal(a.scope.fuelStyle({ litres: 30, capacity: 60 }).width, '50%')
   assert.equal(a.scope.fuelStyle({ litres: 5, capacity: 60 }).background, '#eb5757', 'red when nearly empty')
   assert.equal(a.scope.flashBad({ flash: { kind: 'puncture' } }), true); assert.equal(a.scope.flashBad({ flash: { kind: 'delivered' } }), false)
-  const strip = html.slice(html.indexOf('ng-if="hud.minimised && !intro.open"'), html.indexOf('class="ef-start"'))
-  for (const part of ['data.balance', 'trip(data).to', 'data.where.title', 'data.where.area', 'data.where.street', 'DELIVER HERE']) assert.ok(strip.includes(part), part)
+  const dash = html.slice(html.indexOf('class="ef-dash"'), html.indexOf('class="ef-corner"'))
+  for (const part of ['data.balance', 'fuelStyle(data.fuel)', 'trip(data).to', 'data.where.title', 'data.where.area', 'data.where.street', 'DELIVER HERE', 'dashAlert(data)']) assert.ok(dash.includes(part), part)
 })
 
-test('while on a job, the distance left shows big in the job card, almost as large as the money', () => {
-  const panels = html.indexOf('role="tabpanel"')
-  const card = html.slice(html.indexOf('<div ng-if="data.load && !data.sightseeing.on" style="margin:8px 0 0'), panels)
-  const big = card.indexOf('distance(trip(data).metres)')
-  assert.ok(big > 0, 'in the job card, above the tabs')
-  assert.ok(card.lastIndexOf('font-size:28px', big) > card.lastIndexOf('<div', big), 'in 28 px type, next to the 32 px money')
+test('the turning arrows: the dash and the cards under it point to the job, the pickup point, a beacon and a Mayday run', () => {
+  const dash = html.slice(html.indexOf('class="ef-dash"'), html.indexOf('class="ef-corner"'))
+  assert.ok(dash.includes('arrowStyle(dashArrow(data))'), 'the job, on the dash')
+  assert.ok(dash.includes('arrowStyle(pickupStrip(data))'), 'the pickup point, on the dash')
+  assert.ok(corner.includes('arrowStyle(data.beacon)'), 'a heli beacon, under the dash')
+  assert.ok(corner.includes('arrowStyle(data.mayday)'), 'a Mayday run, under the dash')
+  const a = app()
+  assert.equal(a.scope.dashArrow({ load: { drop: { arrow: 35 }, contract: { name: 'Desert', started: false } } }), null, 'not before a contract starts')
+  assert.equal(a.scope.dashArrow({ load: { drop: { arrow: 35 }, contract: { name: 'Desert', started: true } } }).arrow, 35, 'then to its finish')
+  assert.equal(a.scope.dashArrow({ load: { to: 'Servoz' } }), null, 'a road job far out has no needle, just the GPS')
+})
+
+test('while on a job, the dash shows where to, how far and the pay, with a needle close to the drop-off', () => {
+  const dash = html.slice(html.indexOf('class="ef-dash"'), html.indexOf('class="ef-corner"'))
+  const card = dash.slice(dash.indexOf('ng-if="!atDestination(data) && data.load'))
+  assert.ok(card.indexOf('distance(trip(data).metres)') > 0, 'the distance left')
   assert.ok(card.includes('ng-if="trip(data).metres != null"'), 'hidden until there is a distance, such as before a dangerous contract starts')
+  assert.ok(card.includes('data.load.pay') && card.includes('ng-style="arrowStyle(dashArrow(data))"'), 'the pay, and a needle')
+  const a = app()
+  assert.equal(a.scope.dashArrow({ load: { point: { near: true, arrow: 30 } } }).arrow, 30, 'to the drop-off point once close')
+  assert.equal(a.scope.dashArrow({ load: { drop: { arrow: 10 } } }).arrow, 10, 'or to an off-road spot')
+  assert.equal(a.scope.dashArrow({ load: { contract: { started: false }, drop: { arrow: 10 } } }), null, 'not before a contract starts')
+  assert.equal(a.scope.dashArrow({ load: {} }), null, 'nothing to point at on the road')
 })
 
 test('the start page opens in a big window in the middle of the screen, with the HUD hidden until Back to the road', () => {
@@ -901,33 +857,33 @@ test('the start page opens in a big window in the middle of the screen, with the
   assert.equal(startPage.parentNode, a.document.body, 'moved onto the page, out of the small app box')
   a.state({ state: 'READY', mode: 'resume', arrived: false, resume: {} })
   assert.equal(a.scope.intro.open, true)
-  assert.deepEqual(box.style, { width: 'auto', height: 'auto' }, 'the app box shrinks while it is open')
+  assert.deepEqual(box.style, { width: 'auto', height: 'auto' }, 'the app box stays small')
   a.scope.closeIntro()
-  assert.deepEqual(box.style, { width: '380px', height: '620px' }, 'and the HUD comes back')
+  assert.equal(a.scope.intro.open, false)
   a.scope.openIntro(); a.remount()
   assert.equal(a.document.body.children.filter(c => c === startPage).length, 1, 'a rebuilt app puts back the one page')
   a.handlers.$destroy()
   assert.equal(startPage.parentNode, null, 'a removed app takes its page away')
-  const page = html.slice(html.indexOf('class="ef-start"'), html.indexOf('<div ng-if="!hud.minimised && !intro.open">'))
+  const page = html.slice(html.indexOf('class="ef-start"'), html.indexOf('class="ef-relocate"'))
   assert.ok(page.includes('position:fixed') && page.includes('z-index:2147483646'), 'over the game, under the parts bill and beacon boxes')
   assert.ok(source.includes('z-index:2147483647'), 'which sit one higher')
   for (const part of ['YOUR TRUCK', 'data.car.preview', 'data.car.name', 'data.car.value', 'data.car.repair', 'data.space.slots', 'data.trailer.owned.name',
     'YOUR CAREER', 'data.career.jobsDone', 'data.career.contractsDone', 'climbAt(data.car.climb)', 'RUST BUCKET', 'Welcome back', 'ng-model="intro.name"',
     'ng-click="newGame()"', 'openMap() : closeIntro()', 'earth_freight_starter.jpg']) assert.ok(page.includes(part), part)
 })
-test('on a new game the page sends the player to the map and opens the HUD for Start here', () => {
+test('on a new game the page sends the player to the map, with Start here under the dash', () => {
   const a = app()
-  a.state({ state: 'READY', mode: 'free' }); a.scope.setMinimised(true)
+  a.state({ state: 'READY', mode: 'free' })
   a.state({ state: 'READY', mode: 'start', arrived: false, startHereAllowed: true })
   assert.equal(a.scope.intro.open, true)
   a.scope.openMap()
   assert.equal(a.scope.intro.open, false, 'Choose my start on the map closes the page')
-  assert.equal(a.scope.hud.minimised, false, 'and opens the HUD, where Start here is')
+  assert.ok(corner.includes('ng-click="startHere()"'), 'Start here is under the dash')
   assert.match(a.commands.at(-1), /freeroam_bigMapMode\.enterBigMap/, 'and opens the map, which on Earth is Earth\'s own')
   assert.ok(html.includes('ng-click="firstLaunch(data) ? openMap() : closeIntro()"'), 'from the big button on a new game')
   const b = app()
-  b.state({ state: 'READY', mode: 'free' }); b.scope.setMinimised(true); b.scope.openIntro(); b.scope.closeIntro()
-  assert.equal(b.scope.hud.minimised, true, 'Back to the road leaves a minimised HUD minimised')
+  b.state({ state: 'READY', mode: 'free' }); b.scope.openIntro(); b.scope.closeIntro()
+  assert.equal(b.scope.desk.open, false, 'Back to the road leaves the desk closed')
 })
 test('teleporting from the start page closes it, and a bill, insurance or being stranded closes it too', () => {
   const a = app()
@@ -955,10 +911,10 @@ test('sightseeing: Go sightseeing sits under Street View, and sightseeing swaps 
   const street = html.indexOf('ng-click="openStreetView()"')
   const go = html.indexOf('ng-click="goSightseeing()"')
   assert.ok(street > 0 && go > street, 'Go sightseeing comes after the Street View button')
-  const panel = html.slice(html.indexOf('<div ng-if="data.sightseeing.on && !data.admin.drive"'), html.indexOf('role="tablist"'))
-  assert.ok(panel.includes('ng-click="returnToJob()"'), 'Return to your job in the sightseeing panel')
-  assert.ok(html.includes('role="tablist" ng-if="!data.sightseeing.on"'), 'tabs hidden while sightseeing')
-  assert.ok(html.includes('role="tabpanel" ng-if="!data.sightseeing.on"'), 'tab panels hidden while sightseeing')
+  const panel = corner.slice(corner.indexOf('<div ng-if="data.sightseeing.on && !data.admin.drive"'))
+  assert.ok(panel.includes('ng-click="returnToJob()"'), 'Return to your job in the sightseeing card under the dash')
+  assert.ok(desk.includes('class="ef-panel" role="tabpanel" ng-if="!data.sightseeing.on"'), 'the desk pages hidden while sightseeing')
+  assert.ok(html.includes('ng-if="!atDestination(data) && data.load && !data.sightseeing.on"'), 'and the job on the dash')
   assert.ok(source.includes("core('goSightseeing()')") && source.includes("core('returnToJob()')"), 'both buttons call the game')
 })
 
@@ -1022,7 +978,7 @@ test('real businesses: the HUD picks one that suits the load, moves it to the ro
 })
 
 test('real businesses: the job card names the business, counts down the last metres and delivers there', () => {
-  assert.ok(html.includes('{{data.load.point.distanceMetres | number:0}} m to {{data.load.point.name}}'), 'shared countdown to the exact stop')
+  assert.ok(html.includes('{{data.load.business.distanceMetres | number:0}} m to {{data.load.business.name}}'), 'countdown')
   const a = app()
   a.state({ state: 'READY', load: { to: 'St Clair', pay: 900, distanceMetres: 5000, business: { name: 'Bunnings', near: true, distanceMetres: 120, inZone: false, delivery: { allowed: false } } } })
   assert.equal(a.scope.trip(a.scope.data).to, 'Bunnings, St Clair')
@@ -1039,25 +995,47 @@ test('Street View has its own tab with sightseeing, and the header only shows a 
   const panel = html.slice(html.indexOf(`ng-if="tab === 'streetview'"`), html.indexOf(`ng-if="tab === 'radio'"`))
   for (const part of ['openStreetView()', 'stopStreetView()', 'copyStreetView()', 'goSightseeing()', 'Turn on', 'Turn off', 'Open again'])
     assert.ok(panel.includes(part), part + ' on the Street View tab')
-  const header = html.slice(0, html.indexOf('<div ng-if="data.sightseeing.on && !data.admin.drive"'))
+  const header = desk.slice(0, desk.indexOf('class="ef-panel"'))
   for (const part of ['openStreetView()', 'copyStreetView()', 'goSightseeing()']) assert.ok(!header.includes(part), part + ' not in the header')
   assert.ok(header.includes(`ng-if="data.streetView.on && !data.sightseeing.on"`) && header.includes(`setTab('streetview')`), 'marker opens the tab')
-  // The tabs are hidden while sightseeing, so its panel keeps Street View to hand.
-  const seeing = html.slice(html.indexOf('<div ng-if="data.sightseeing.on && !data.admin.drive"'), html.indexOf('role="tablist"'))
+  // The desk's pages are hidden while sightseeing, so its card keeps Street View to hand.
+  const seeing = corner.slice(corner.indexOf('<div ng-if="data.sightseeing.on && !data.admin.drive"'))
   assert.ok(seeing.includes('openStreetView()') && seeing.includes('copyStreetView()'), 'Street View while sightseeing')
   a.scope.setTab('streetview'); assert.equal(a.scope.tab, 'streetview')
 })
 
-test('tabs sit in three rows: the job on top, the extras below, and the server events last', () => {
+test('the desk has its pages down its side, each with its tabs along the top, and Time Trials, Land Race and Mayday Rescue have their own', () => {
   const a = app()
-  assert.deepEqual(JSON.parse(JSON.stringify(a.scope.tabRows.map(r => r.map(t => t.id)))), [['route', 'town', 'garage', 'relocate'], ['heli', 'home', 'streetview', 'radio'], ['mayday', 'race', 'trials']])
-  assert.equal(a.scope.tabs.at(-2).label, 'Land Race and Leaderboard')
+  assert.deepEqual(JSON.parse(JSON.stringify(a.scope.pages.map(p => [p.label, p.tabs]))), [['Jobs', ['town', 'route']], ['Relocate', ['relocate', 'heli']],
+    ['Garage', ['garage']], ['Base', ['home']], ['Time Trials', ['trials']], ['Land Race', ['race']], ['Mayday Rescue', ['mayday']],
+    ['Extras', ['streetview', 'radio']]])
+  assert.equal(a.scope.tabs.at(-2).label, 'Land Race')
   assert.equal(a.scope.tabs.at(-1).label, 'Time Trials')
-  assert.ok(html.includes('ng-repeat="row in tabRows"') && html.includes('ng-repeat="t in row"'))
+  assert.ok(desk.includes('ng-repeat="p in pages"') && desk.includes('ng-repeat="t in pageTabs(pageOf(tab))"'))
+  a.state({ state: 'READY', arrived: true })
+  assert.deepEqual([...a.scope.pageTabs('jobs').map(t => t.id)], ['route'], 'out of town: no Town tab')
+  a.state({ state: 'READY', arrived: true, town: { jobs: [] } })
+  assert.deepEqual([...a.scope.pageTabs('jobs').map(t => t.id)], ['town', 'route'], 'in a town: Town first')
+  a.scope.setPage(a.scope.pages[1]); assert.equal(a.scope.tab, 'relocate', 'a page opens on its first tab')
+  a.scope.setTab('heli'); a.scope.setPage(a.scope.pages[2]); a.scope.setPage(a.scope.pages[1])
+  assert.equal(a.scope.tab, 'heli', 'or the one the player last had there')
+  a.scope.setPage(a.scope.pages[4]); assert.equal(a.scope.tab, 'trials', 'Time Trials is its own page')
+  a.scope.setPage(a.scope.pages[5]); assert.equal(a.scope.tab, 'race', 'and so is Land Race')
+  assert.equal(a.scope.pageShown(a.scope.pages[6]), false, 'no Mayday call: no Mayday Rescue page')
+  a.state({ state: 'READY', arrived: true, town: { jobs: [] }, mayday: { open: true, round: 3 } })
+  assert.equal(a.scope.pageShown(a.scope.pages[6]), true, 'a call out: the Mayday Rescue page shows')
+  assert.equal(a.scope.pageAlert(a.scope.pages[6]), true, 'marked until the player looks')
+  a.scope.setPage(a.scope.pages[6]); assert.equal(a.scope.tab, 'mayday')
+  a.state({ state: 'READY', arrived: true, town: { jobs: [] } })
+  assert.equal(a.scope.pageOf('heli'), 'travel')
+  assert.equal(a.scope.pageAlert(a.scope.pages[0]), false, 'no jobs: no mark')
+  a.state({ state: 'READY', arrived: true, town: { jobs: [{ allowed: true }] } })
+  assert.equal(a.scope.pageAlert(a.scope.pages[0]), true, 'a page is marked when one of its tabs is')
+  assert.equal(a.scope.helpFor('garage'), 'car')
 })
 test('Mayday Rescue: its tab shows only while a call is out, and the edge buttons send fixed commands', () => {
   const a = app()
-  assert.ok(html.includes('ng-if="tabShown(t.id)"'), 'tabs can hide')
+  assert.ok(source.includes('scope.tabShown(id)'), 'tabs can hide')
   a.state({ state: 'READY', arrived: true })
   assert.equal(a.scope.tabShown('mayday'), false, 'no call: no tab')
   assert.equal(a.scope.tabShown('route'), true, 'the others always show')
@@ -1067,10 +1045,11 @@ test('Mayday Rescue: its tab shows only while a call is out, and the edge button
   a.state({ state: 'READY', arrived: true, mayday: call })
   assert.equal(a.scope.tabShown('mayday'), true, 'a call: the tab shows')
   assert.equal(a.scope.tabAlert('mayday'), true, 'and is marked until the player looks')
-  a.scope.setTab('mayday')
+  a.scope.openDesk('mayday')
   assert.equal(a.scope.tabAlert('mayday'), false, 'looked at')
   a.state({ state: 'READY', arrived: true, mayday: { ...call, round: 5 } })
-  assert.equal(a.scope.tabAlert('mayday'), false, 'a new call while on the tab is seen')
+  assert.equal(a.scope.tabAlert('mayday'), false, 'a new call while reading the tab is seen')
+  assert.equal(a.scope.desk.open, true, 'and the desk stays open')
   a.scope.setTab('route')
   a.state({ state: 'READY', arrived: true, mayday: { ...call, round: 6 } })
   assert.equal(a.scope.tabAlert('mayday'), true, 'a new call elsewhere is marked')
@@ -1090,12 +1069,11 @@ test('Mayday Rescue: its tab shows only while a call is out, and the edge button
   for (const gone of ['shipDay', 'goToPort', 'takeContainer']) assert.ok(!html.includes(gone) && !source.includes(gone), gone + ' is gone')
   // The off-road drop's arrow points to the scene, on this tab and on the Route tab while on a run.
   assert.ok(panel.includes('arrowStyle(data.mayday)'), 'an arrow on the tab')
-  const route = html.slice(html.indexOf(`ng-if="tab === 'route'"`), html.indexOf(`ng-if="tab === 'town'"`))
-  assert.ok(route.includes('ng-if="data.mayday.running"') && route.includes('arrowStyle(data.mayday)'), 'and on the Route tab')
+  assert.ok(corner.includes('ng-if="data.mayday.running"') && corner.includes('arrowStyle(data.mayday)'), 'and under the dash')
   assert.equal(a.scope.arrowStyle({ arrow: 90 }).transform, 'rotate(90deg)')
 })
-test('Mayday Rescue card: shows for a new call even when minimised, plays the alert once, and stays closed after a restart', () => {
-  const saved = { 'earthFreight.hudMinimised': '1' }
+test('Mayday Rescue card: shows under the dash for a new call, plays the alert once, and stays closed after a restart', () => {
+  const saved = {}
   const storage = { getItem: k => saved[k] ?? null, setItem: (k, v) => { saved[k] = String(v) } }
   const played = []
   class Audio { constructor(src) { this.src = src } play() { played.push(this); return { catch() {} } } }
@@ -1105,7 +1083,7 @@ test('Mayday Rescue card: shows for a new call even when minimised, plays the al
   a.state({ state: 'READY', arrived: true })
   assert.equal(a.scope.maydayCard(), false, 'no call: no card')
   a.state({ state: 'READY', arrived: true, mayday: call })
-  assert.equal(a.scope.hud.minimised, true, 'the HUD stays minimised')
+  assert.equal(a.scope.desk.open, false, 'the desk stays closed')
   assert.equal(a.scope.maydayCard(), true, 'a new call: the card shows')
   assert.equal(a.scope.hudAlert(), 'mayday', 'and the strip gets a red dot')
   assert.equal(played.length, 1, 'the alert plays')
@@ -1126,9 +1104,74 @@ test('Mayday Rescue card: shows for a new call even when minimised, plays the al
   assert.equal(a.scope.maydayCard(), true, 'the next call: a new card')
   assert.equal(played.length, 2)
   a.scope.openMaydayCard()
-  assert.equal(a.scope.hud.minimised, false, 'Open Mayday Rescue opens the HUD')
+  assert.equal(a.scope.desk.open, true, 'Open Mayday Rescue opens the desk')
   assert.equal(a.scope.tab, 'mayday', 'on the Mayday Rescue tab')
   assert.equal(a.scope.maydayCard(), false, 'and the card goes')
+})
+test('Time Trials start sounds: a beep for each start light, then lights out at GO', () => {
+  const played = [], made = []
+  class Audio { constructor(src) { this.src = src; made.push(this) } load() {} play() { played.push(this.src.split('/').pop()); return { catch() {} } } }
+  const a = app(undefined, undefined, { Audio })
+  assert.ok(made.some(x => x.src.endsWith('/lights_beep.wav')) && made.some(x => x.src.endsWith('/lights_out.wav')), 'loaded as the HUD starts')
+  const at = run => a.state({ state: 'READY', arrived: true, trials: { inCar: true, tracks: [], run: { total: 5, next: 1, ...run } } })
+  at({ state: 'approach' }); at({ state: 'staged' })
+  assert.equal(played.length, 0, 'nothing before the first light')
+  at({ state: 'staged', countdown: 3 }); at({ state: 'staged', countdown: 3 }); at({ state: 'staged', countdown: 2 }); at({ state: 'staged', countdown: 1 })
+  assert.deepEqual([...played], ['lights_beep.wav', 'lights_beep.wav', 'lights_beep.wav'], 'one beep for each light')
+  at({ state: 'running' }); at({ state: 'running', time: 1 })
+  assert.deepEqual(played.slice(3), ['lights_out.wav'], 'and lights out once, at GO')
+  at({ state: 'staged', countdown: 3 }); at({ state: 'cancelled' }); at({ state: 'approach' })
+  assert.equal(played.length, 5, 'a stopped countdown plays no GO')
+  at({ state: 'running' }); at({ state: 'finished', result: { time: 60 } })
+  assert.equal(played.length, 5, 'nothing for a run that sets no time')
+  at({ state: 'running' }); at({ state: 'finished', result: { time: 60, first: true } })
+  assert.deepEqual(played.slice(5), ['new_best.wav'], 'the first time on a track: the cheer')
+  at({ state: 'running' }); at({ state: 'finished', result: { time: 59, best: true, delta: -1 } })
+  assert.deepEqual(played.slice(6), ['new_best.wav'], 'a new best: the cheer')
+  at({ state: 'running' }); at({ state: 'finished', result: { time: 62, delta: 2.5 } }); at({ state: 'finished', result: { time: 62, delta: 2.5 } })
+  assert.deepEqual(played.slice(7), ['slower.wav'], 'slower than the best: the funny one, once')
+  const beeps = made.filter(x => x.src.endsWith('/lights_beep.wav')).length
+  assert.ok(beeps >= 4, 'a new player for each beep, as the Mayday alert plays: ' + beeps)
+})
+test('a sound the game will not play is written to the game\'s log, with why', async () => {
+  class Audio { constructor(src) { this.src = src } load() {} play() { return Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' })) } }
+  const a = app(undefined, undefined, { Audio })
+  const at = run => a.state({ state: 'READY', arrived: true, trials: { inCar: true, tracks: [], run: { total: 5, next: 1, ...run } } })
+  at({ state: 'staged', countdown: 3 })
+  for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r))
+  const logged = a.commands.map(String).filter(c => c.includes('did not play'))
+  assert.equal(logged.length, 1, 'logged once')
+  assert.ok(logged[0].includes("log('W', 'earthFreight', 'HUD sound lights_beep.wav did not play: NotAllowedError')"), logged[0])
+})
+test('the desk and the help close by themselves for the pit prep screen and the start lights', () => {
+  const a = app()
+  const at = run => a.state({ state: 'READY', arrived: true, trials: { inCar: true, tracks: [], run: { total: 5, next: 1, ...run } } })
+  at({ state: 'approach', stage: 'going' })
+  a.scope.openDesk('trials'); a.scope.help('trials')
+  at({ state: 'approach', stage: 'ready', pickTyres: true })
+  assert.equal(a.scope.desk.open, false, 'the pit prep screen: the desk closes'); assert.equal(a.scope.helpOpen(), false, 'and the help')
+  a.scope.openDesk('trials'); a.scope.help('trials')
+  at({ state: 'approach', stage: 'ready' })
+  assert.equal(a.scope.desk.open, true, 'opened again after picking tyres, it stays open')
+  at({ state: 'staged' })
+  assert.equal(a.scope.desk.open, false, 'closed as the lights begin'); assert.equal(a.scope.helpOpen(), false, 'and the help too')
+  a.scope.openDesk('trials'); at({ state: 'staged', countdown: 2 })
+  assert.equal(a.scope.desk.open, true, 'opened again during the lights, it stays open')
+})
+test('the pit prep screen: the track, the tyres and a Tune button for the game\'s tuning menu', () => {
+  const a = app()
+  const track = { id: 'turini', name: 'Turini', km: 12.3, best: 400.5 }
+  const car = { owned: true, tyres: 'road', tyresAllowed: true, tyreChoices: [{ id: 'road', name: 'Road', about: 'a' }, { id: 'rally', name: 'Rally', about: 'b' }] }
+  a.state({ state: 'READY', arrived: true, trials: { inCar: true, car, tracks: [track, { id: 'x' }], run: { id: 'turini', total: 9, state: 'approach', stage: 'ready', pickTyres: true } } })
+  assert.equal(a.scope.raceStartTrack(), a.scope.data.trials.tracks[0], 'its row on the tab')
+  const overlay = html.indexOf('raceFx.show" aria-hidden="true"')
+  const pits = html.slice(html.indexOf('ef-pits'), overlay)
+  for (const bit of ['PIT PREP', 'tuneRaceCar()', 'setRaceTyres(t)', 'PICK YOUR TYRES', 'raceStartTrack().best', 'raceStartTrack().board | limitTo:5', 'ng-src="{{data.trials.car.picture}}"']) assert.ok(pits.includes(bit), bit)
+  assert.ok(html.indexOf('ef-pits') > 0 && html.indexOf('ef-pits') < overlay, 'outside the click-through race overlay')
+  a.scope.tuneRaceCar()
+  assert.ok(a.commands.some(c => String(c).includes('menu.vehicleconfig.tuning')), 'Tune opens the game\'s tuning menu')
+  a.state({ state: 'READY', arrived: true, trials: { inCar: true, car, tracks: [track], run: { id: 'turini', total: 9, state: 'running', stage: 'ready' } } })
+  const n = a.commands.length; a.scope.tuneRaceCar(); assert.equal(a.commands.length, n, 'not during a run')
 })
 test('EMP sound: plays once for each EMP the game counts, never for the count a fresh HUD first sees', () => {
   const played = [], made = []
@@ -1189,34 +1232,31 @@ test('EMP charged: plays when the EMP button goes from charging to ready, for th
   fresh.state(chase({ ready: true }))
   assert.equal(played.length, 2, 'a rebuilt HUD that first sees a ready EMP stays quiet')
 })
-test('A new Mayday call, base theft or robber hit scrolls the HUD to the top once, then leaves the player to scroll', () => {
-  const page = { scrollTop: 400, scrolls: [], scrollTo(o) { this.scrolls.push(o); this.scrollTop = o.top }, parentElement: null }
-  const a = app(undefined, [page])
+test('A new Mayday call, base theft or robber hit closes the desk, so its card under the dash is seen', () => {
+  const panel = { scrollTop: 400, scrolls: [], scrollTo(o) { this.scrolls.push(o); this.scrollTop = o.top } }
+  const deskPage = { querySelector: q => (q === '.ef-panel' ? panel : null) }
+  const a = app(undefined, [{ querySelector: q => (q === '.ef-desk' ? deskPage : null) }])
   const call = { round: 3, open: true, name: 'Gobi Desert', reward: 80000, edges: [], secondsLeft: 3600 }
-  a.state({ state: 'READY', arrived: true })
+  a.state({ state: 'READY', arrived: true }); a.scope.openDesk()
   a.state({ state: 'READY', arrived: true, mayday: call })
-  assert.equal(page.scrollTop, 0, 'a new Mayday call: back to the top')
-  assert.equal(page.scrolls[0].behavior, 'smooth', 'smoothly')
-  page.scrollTop = 400
+  assert.equal(a.scope.desk.open, false, 'a new Mayday call: the desk closes')
+  assert.equal(panel.scrollTop, 0, 'and its page goes back to the top')
+  assert.equal(panel.scrolls[0].behavior, 'smooth', 'smoothly')
+  a.scope.openDesk()
   a.state({ state: 'READY', arrived: true, mayday: call })
-  assert.equal(page.scrollTop, 400, 'the same call: the player can scroll down again')
+  assert.equal(a.scope.desk.open, true, 'the same call: the player can open it again')
   a.state({ state: 'READY', arrived: true, mayday: call, thief: { phase: 'stolen', amount: 1000 } })
-  assert.equal(page.scrollTop, 0, 'a thief at the base: to the top')
-  page.scrollTop = 300
+  assert.equal(a.scope.desk.open, false, 'a thief at the base: closed')
+  a.scope.openDesk()
   a.state({ state: 'READY', arrived: true, mayday: call, thief: { phase: 'stolen', amount: 1000 } })
-  assert.equal(page.scrollTop, 300, 'and only once')
+  assert.equal(a.scope.desk.open, true, 'and only once')
   a.state({ state: 'DRIVING', arrived: false, mayday: call })
   a.state({ state: 'DRIVING', arrived: false, mayday: call, thief: { road: true, phase: 'chasing', amount: 1000 } })
-  assert.equal(page.scrollTop, 0, 'a road robber\'s hit: to the top')
+  assert.equal(a.scope.desk.open, false, 'a road robber\'s hit: closed')
   assert.equal(a.scope.toTops(), 3)
-  const old = { scrollTop: 250 }
-  const b = app(undefined, [old])
-  b.state({ state: 'READY', arrived: true, mayday: call })
-  assert.equal(old.scrollTop, 0, 'without smooth scrolling it still jumps')
-  b.scope.setMinimised(true)
-  old.scrollTop = 250
+  const b = app()
   b.state({ state: 'READY', arrived: true, mayday: { ...call, round: 4 } })
-  assert.equal(old.scrollTop, 250, 'minimised: the card shows by itself, nothing scrolls')
+  assert.equal(b.scope.toTops(), 0, 'with the desk closed, the card shows by itself')
 })
 test('Mayday Rescue card: not for a won call, a run, or over the start page, and a minimised Mayday tab does not hide it', () => {
   const a = app()
@@ -1236,16 +1276,14 @@ test('Mayday Rescue card: not for a won call, a run, or over the start page, and
   assert.equal(a.scope.maydayCard(), true, 'then shows')
   assert.equal(a.scope.maydayAlerts(), 1, 'without Audio the chime stands in')
   assert.equal(a.scope.chimes(), 1)
-  // Left on the Mayday tab and minimised, a new call still gets its card.
-  a.scope.setTab('mayday'); a.scope.setMinimised(true)
+  // Left on the Mayday tab with the desk closed, a new call still gets its card.
+  a.scope.setTab('mayday')
   a.state({ state: 'READY', arrived: true, mayday: { ...call, round: 5 } })
-  assert.equal(a.scope.maydayCard(), true, 'minimised on the Mayday tab: still a card')
-  // Both places show it, and the away card's Mayday line makes way for it.
-  const strip = html.slice(html.indexOf('class="ef-strip"'), html.indexOf('class="ef-start"'))
-  assert.ok(strip.includes('ng-if="hud.minimised && !intro.open && maydayCard(data)"'), 'under the strip')
-  assert.ok(html.includes('ng-if="maydayCard(data)"'), 'in the open HUD')
+  assert.equal(a.scope.maydayCard(), true, 'desk closed on the Mayday tab: still a card')
+  // It hangs under the dash, and the away card's Mayday line makes way for it.
+  assert.ok(corner.includes('ng-if="maydayCard(data)"'), 'under the dash')
   for (const part of ['Open Mayday Rescue', 'Not now', 'closeMaydayCard()', 'openMaydayCard()', 'data.mayday.problem', 'until(data.mayday.secondsLeft)'])
-    assert.ok(strip.includes(part), part)
+    assert.ok(corner.includes(part), part)
   assert.ok(html.includes('data.mayday.open && !maydayCard(data)'), 'no double mention on the away card')
 })
 test('Relocate to a player: a Join button for each player, sent by number only, and the opt-out', () => {
@@ -1337,10 +1375,12 @@ test('the coffee line sits under the title and its Buy MadMerick a coffee button
   assert.equal(a.commands.length, count + 1, 'one command')
   assert.equal(a.commands.at(-1), 'setClipboard("https://ko-fi.com/madmerick")')
   assert.equal(a.scope.hud.supportCopied, true)
-  const main = html.indexOf('<div ng-if="!hud.minimised && !intro.open">'), title = html.indexOf('WORLDWIDE TRUCKING', main)
-  const at = html.indexOf('ng-click="copySupport()"'), where = html.indexOf('data.where.title', main)
-  assert.ok(title < at && at < where, 'under the title, above where you are')
-  assert.equal(html.split('copySupport()').length, 2, 'once')
+  const rail = desk.slice(desk.indexOf('ng-repeat="p in pages"'), desk.indexOf('class="ef-panel"'))
+  assert.ok(rail.indexOf('openIntro()') < rail.indexOf('ng-click="copySupport()"'), 'at the foot of the desk\'s side, under the profile')
+  const dash = html.slice(html.indexOf('class="ef-dash"'), html.indexOf('class="ef-corner"'))
+  const head = dash.slice(dash.indexOf('class="ef-dhead"'), dash.indexOf('</div>', dash.indexOf('class="ef-dhead"')))
+  assert.ok(head.includes('A TRUCKING CAREER') && head.includes('ng-click="copySupport()"'), 'in the HUD\'s title bar, beside the mod\'s name')
+  assert.equal(html.split('copySupport()').length, 3, 'on the HUD and the desk, nowhere else')
   for (const part of ['This mod will always be free to play', 'Buy MadMerick a coffee', 'Ko-fi link copied', 'Paste it into your web browser. Thank you!']) assert.ok(html.includes(part), part)
 })
 test('Radio tab: opens the radio page in the browser, shows what it plays, and copies only its address', () => {
@@ -1386,20 +1426,26 @@ test('every list of rows with a button keeps its rows between updates', () => {
   assert.deepEqual(missing, [])
 })
 
-test('Time Trials tab: buys the race car, races a track and runs the run buttons only when Lua allows them', () => {
+test('Time Trials tab: the free race car, races a track and runs the run buttons only when Lua allows them', () => {
   const a = app()
   const panel = html.slice(html.indexOf(`ng-if="tab === 'trials'"`), html.indexOf(`ng-if="tab === 'heli'"`))
-  for (const part of ['buyRaceCar()', 'raceTrack(tr)', 'trialStart()', 'trialAbort()', 'trialAgain()', 'trialRepair()', 'trialBack()',
-    "help('trials')", 'logicbox', 'Last week', 'Race this track'])
+  assert.ok(!html.includes('buyRaceCar'), 'nothing to buy: the race car is free')
+  for (const part of ['raceTrack(tr)', 'trialBack()', "help('trials')", 'Last week', 'Race this track', 'data.trials.paused'])
     assert.ok(panel.includes(part), part + ' on the Time Trials tab')
+  // No other mod's code or credit, and none of its track maker: Make a track is our own builder.
+  for (const part of ['logicbox', 'WillTheConker', 'Time Trials for BeamNG.Earth', 'makerAdd()'])
+    assert.ok(!html.includes(part), part + ' is gone')
+  for (const part of ['Make a track', "builderStart('sprint')", "builderDo('builderTest')", "builderDo('builderSend')"])
+    assert.ok(panel.includes(part), part + ' on the Time Trials tab')
+  // A run's buttons hang under the dash, where the player is looking while they drive.
+  const runCard = corner.slice(corner.indexOf('ng-if="data.trials.run"'))
+  for (const part of ['trialStart()', 'trialAbort()', 'trialAgain()', 'trialRepair()', 'trialBack()']) assert.ok(runCard.includes(part), part + ' on the run card')
   const track = { id: 'pikes', name: 'Pikes Peak', km: 19.9, raceAllowed: false }
-  const trials = { car: { name: 'Moonhawk Sightseeing', owned: false, price: 56000, buyAllowed: false }, tracks: [track] }
+  const trials = { car: { name: 'ETK I-Series race car', owned: true }, tracks: [track] }
   a.state({ state: 'READY', trials })
   let count = a.commands.length
-  a.scope.buyRaceCar(); a.scope.raceTrack(track); a.scope.trialStart(); a.scope.trialAbort(); a.scope.trialAgain(); a.scope.trialRepair(); a.scope.trialBack()
+  a.scope.raceTrack(track); a.scope.trialStart(); a.scope.trialAbort(); a.scope.trialAgain(); a.scope.trialRepair(); a.scope.trialBack()
   assert.equal(a.commands.length, count, 'nothing allowed, nothing sent')
-  a.state({ state: 'READY', trials: { ...trials, car: { ...trials.car, buyAllowed: true } } })
-  a.scope.buyRaceCar(); assert.equal(a.commands.at(-1), fixed('buyRaceCar()'))
   a.scope.raceTrack({ ...track, raceAllowed: true }); assert.equal(a.commands.at(-1), fixed('raceTrack("pikes")'))
   count = a.commands.length
   a.scope.raceTrack({ id: 'x") os.exit() ("', raceAllowed: true }); assert.equal(a.commands.length, count, 'only plain track ids')
@@ -1413,6 +1459,66 @@ test('Time Trials tab: buys the race car, races a track and runs the run buttons
   a.scope.trialAbort(); assert.equal(a.commands.length, count, 'no stop before the run starts')
   a.state({ state: 'READY', trials: { ...trials, inCar: true, run: { ...run, state: 'running', stopAllowed: true } } })
   a.scope.trialAbort(); assert.equal(a.commands.at(-1), fixed('trialAbort()'))
+  // Player tracks: Race and stars only when Lua allows them, and only for a player track's id.
+  for (const part of ['Player tracks', 'reviewTrack(t)', 'rateTrack(t, n)', 'Weekly pick', 'no prize'])
+    assert.ok(panel.includes(part), part + ' on Player tracks')
+  const rows = [{ id: 'c5', raceAllowed: true, canRate: true }, { id: 'c6', raceAllowed: false }, { id: 'turini', raceAllowed: true, canRate: true }]
+  a.state({ state: 'READY', trials: { ...trials, community: { tracks: rows } } })
+  a.scope.reviewTrack(rows[0]); assert.equal(a.commands.at(-1), fixed('reviewTrack("c5")'))
+  a.scope.rateTrack(rows[0], 4); assert.equal(a.commands.at(-1), fixed('rateTrack("c5", 4)'))
+  count = a.commands.length
+  a.scope.reviewTrack(rows[1]); a.scope.reviewTrack(rows[2]); a.scope.rateTrack(rows[1], 3); a.scope.rateTrack(rows[2], 3)
+  a.scope.rateTrack(rows[0], 9); a.scope.rateTrack(rows[0], '1); os.exit(')
+  assert.equal(a.commands.length, count, 'nothing else is sent')
+  // The admin card: only with Lua's admin view, and only track ids go into the calls.
+  for (const part of ['Track pool (admin)', 'trialNext()', "trialPool('auto')", "help('trialadmin')", 'Use the random pick', 'adminPick(t)'])
+    assert.ok(panel.includes(part), part + ' on the admin card')
+  count = a.commands.length
+  a.scope.trialPool('add', { id: 'c5' }); a.scope.trialNext()
+  assert.equal(a.commands.length, count, 'no admin card, nothing sent')
+  const admin = { tracks: [{ id: 'c5' }, { id: 'pikes' }, { id: 'bosch' }], next: { tracks: [{ id: 'pikes' }, { id: 'bosch' }, { id: 'turini' }] } }
+  a.state({ state: 'READY', trials: { ...trials, admin } })
+  assert.deepEqual([...a.scope.adminNext.ids], ['pikes', 'bosch', 'turini'], 'the boxes show next week\'s tracks')
+  a.scope.trialPool('drop', { id: 'pikes' }); assert.equal(a.commands.at(-1), fixed('trialPool("drop", "pikes")'))
+  a.scope.trialPool('auto'); assert.equal(a.commands.at(-1), fixed('trialPool("auto")'))
+  a.scope.trialPool('on', { id: 'c5' }); assert.equal(a.commands.at(-1), fixed('trialPool("on", "c5")'), 'On this week')
+  a.scope.trialPool('off', { id: 'pikes' }); assert.equal(a.commands.at(-1), fixed('trialPool("off", "pikes")'), 'Off this week')
+  a.scope.adminPick({ id: 'c5' })
+  assert.deepEqual([...a.scope.adminNext.ids], ['c5'], 'the first Next week press starts a new choice')
+  a.scope.adminPick({ id: 'pikes' }); a.scope.adminPick({ id: 'turini' }); a.scope.adminPick({ id: 'turini' })
+  assert.deepEqual([...a.scope.adminNext.ids], ['c5', 'pikes'], 'a second press unpicks it')
+  a.scope.adminPick({ id: 'bosch' }); a.scope.adminPick({ id: 'turini' })
+  assert.deepEqual([...a.scope.adminNext.ids], ['c5', 'pikes', 'bosch'], 'three at most')
+  assert.equal(a.scope.adminPicked({ id: 'pikes' }), true)
+  a.state({ state: 'READY', trials: { ...trials, admin } })
+  assert.deepEqual([...a.scope.adminNext.ids], ['c5', 'pikes', 'bosch'], 'the admin\'s choice is kept while they pick')
+  a.scope.trialNext(); assert.equal(a.commands.at(-1), fixed('trialNext("c5", "pikes", "bosch")'))
+  count = a.commands.length
+  a.scope.trialPool('add', { id: 'x"); os.exit(' }); a.scope.trialPool('nuke', { id: 'c5' })
+  a.scope.adminNext.ids = ['c5', 'pikes', '"); os.exit("']; a.scope.trialNext()
+  assert.equal(a.commands.length, count, 'nothing else is sent')
+  // Road or Rally tyres, only when Lua allows them.
+  assert.ok(html.includes('setRaceTyres(t)'), 'tyre buttons')
+  count = a.commands.length
+  a.state({ state: 'READY', trials: { ...trials, car: { owned: true, tyres: 'road' } } })
+  a.scope.setRaceTyres({ id: 'rally' })
+  assert.equal(a.commands.length, count, 'not while Lua says no')
+  a.state({ state: 'READY', trials: { ...trials, car: { owned: true, tyres: 'road', tyresAllowed: true } } })
+  a.scope.setRaceTyres({ id: 'rally' }); assert.equal(a.commands.at(-1), fixed('setRaceTyres("rally")'))
+  count = a.commands.length
+  a.scope.setRaceTyres({ id: '"); os.exit("' })
+  assert.equal(a.commands.length, count, 'only Road or Rally')
+  // The race look: GO! when the lights go green, the gap at a checkpoint, and the finish banner, each for a moment.
+  for (const part of ['ef-light', 'GO!', 'FINISH', 'NEW BEST', 'ef-chequer', 'VS BEST', 'NO BEST YET']) assert.ok(html.includes(part), part + ' on screen')
+  const runAt = r => a.state({ state: 'READY', trials: { ...trials, inCar: true, run: { total: 10, ...r } } })
+  runAt({ state: 'staged', countdown: 1, next: 1 })
+  assert.ok(!(a.scope.raceFx.now < a.scope.raceFx.goUntil), 'no GO! during the countdown')
+  runAt({ state: 'running', next: 1 })
+  assert.ok(a.scope.raceFx.now < a.scope.raceFx.goUntil, 'GO! when it starts')
+  runAt({ state: 'running', next: 2, delta: 0.75 })
+  assert.ok(a.scope.raceFx.now < a.scope.raceFx.deltaUntil, 'the gap pops when it changes')
+  runAt({ state: 'finished', next: 10, result: { time: 99 } })
+  assert.ok(a.scope.raceFx.now < a.scope.raceFx.finishUntil, 'the finish banner')
   assert.equal(a.scope.lapTime(48.02), '48.020'); assert.equal(a.scope.lapTime(192.408), '3:12.408'); assert.equal(a.scope.lapTime(null), '--')
   assert.equal(a.scope.weekLeft(3 * 86400 + 4 * 3600 + 60), '3 days 4 h'); assert.equal(a.scope.weekLeft(5 * 3600 + 12 * 60), '5 h 12 min')
 })
@@ -1506,7 +1612,7 @@ test('Base thief and road robber: a theft or a hit rings the Mayday alert once, 
   assert.equal(played.length, 2, 'a rebuilt HUD stays quiet')
   assert.equal(a.scope.thiefCard(), true, 'but shows the card')
 })
-test('Robbery cards: the money in big letters, how it ended, and the admin robber card when minimised', () => {
+test('Robbery cards: the money in big letters, how it ended, and the admin robber card under the dash', () => {
   const a = app()
   const big = () => { const m = a.scope.robberyMoney(a.scope.data.thief); return m && { good: m.good, text: m.text } }
   a.state({ state: 'READY', arrived: true, thief: { phase: 'stolen', amount: 1000, bounty: 5000 } })
@@ -1528,7 +1634,7 @@ test('Robbery cards: the money in big letters, how it ended, and the admin robbe
   assert.deepEqual(big(), { good: true, text: '+$6,000 WON BACK' }, 'and on the way back')
   a.state({ state: 'READY', arrived: true, thief: { phase: 'return', returnAllowed: true } })
   assert.equal(big(), null, 'nothing to say: no line')
-  for (const part of ['class="ef-money"', '&#9888; YOU ARE THE ROBBER', 'hud.minimised && !intro.open && data.admin.drive']) assert.ok(html.includes(part), part)
+  for (const part of ['class="ef-money"', '&#9888; YOU ARE THE ROBBER', 'ng-if="data.admin.drive"']) assert.ok(corner.includes(part), part)
   a.state({ state: 'READY', arrived: true, admin: { drive: { stage: 'ready', name: 'Sam' } } })
   assert.equal(a.scope.hudAlert(), 'bad', 'the admin robber: a red dot on the strip')
 })
@@ -1579,6 +1685,38 @@ test('Base thief: the card shows while a theft is on, and Chase and EMP send fix
 
 // The help page: one big window with every part of the game, its text in help.txt.
 const helpApp = (storage) => app(storage || null, null, { fetch: url => Promise.resolve({ ok: true, text: () => Promise.resolve(help) }), Promise })
+test('Make a track: buttons reach Lua only when it allows them, and a track name never breaks out of its quotes', () => {
+  const a = app()
+  a.state({ state: 'READY', trials: { car: { owned: true }, tracks: [], builder: { open: false, allowed: false, problem: 'No' } } })
+  let n = a.commands.length
+  a.scope.builderStart('sprint')
+  assert.equal(a.commands.length, n, 'Make a sprint does nothing when Lua says no')
+  a.state({ state: 'READY', trials: { car: { owned: true }, tracks: [], builder: { open: false, allowed: true } } })
+  a.scope.builderStart('circuit')
+  assert.ok(String(a.commands[a.commands.length - 1]).includes('builderStart("circuit")'), 'Make a circuit')
+  a.state({ state: 'READY', trials: { car: { owned: true }, tracks: [], builder: { open: true, type: 'sprint', gates: [{ index: 1, width: 12 }], count: 1, inCar: true } } })
+  n = a.commands.length
+  a.scope.builderDo('builderDrop'); a.scope.builderDo('os.exit')
+  assert.equal(a.commands.length, n + 1, 'Drop gate, and nothing that is not a builder button')
+  assert.ok(String(a.commands[a.commands.length - 1]).includes('builderDrop()'), 'Drop gate')
+  assert.equal(a.scope.cleanTrackName('Col "de" Turini\\ end') , 'Col de Turini end', 'quotes and backslashes are dropped')
+  a.scope.build.name = 'My "Hill") os.exit() --'
+  a.scope.builderName()
+  const sent = String(a.commands[a.commands.length - 1])
+  assert.ok(sent.includes('builderName("My Hill) os.exit() --")'), 'the name goes as one string: ' + sent)
+  a.scope.builderWidth({ index: 1, width: 12 }, 2)
+  assert.ok(String(a.commands[a.commands.length - 1]).includes('builderWidth(1, 14)'), 'wider')
+  n = a.commands.length
+  a.scope.builderDelete('1); os.exit(')
+  assert.equal(a.commands.length, n, 'only gate numbers')
+  // On the screen while driving, outside the panel: the builder's main buttons, like the race clock.
+  const bar = html.slice(html.indexOf('ef-builder-bar'), html.indexOf('ng-if="data.trials.run && data.trials.inCar && raceFx.show"'))
+  for (const part of ["builderDo(data.trials.builder.picked ? 'builderMoveHere' : 'builderDrop')", "builderDo('builderUndo')", "builderDo('builderTest')", "builderDo('builderSend')"])
+    assert.ok(bar.includes(part), part + ' on the screen while building')
+  // Send straight after a test run, next to Back to building.
+  const testRow = html.slice(html.indexOf('Test run: race it like a real run.'), html.indexOf('Test run: race it like a real run.') + 900)
+  assert.ok(testRow.includes("builderDo('builderSend')"), 'Send on the test run row')
+})
 const settle = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)) }
 test('Help page: help.txt is read into sections, and every small ? opens a section that exists', async () => {
   const a = helpApp()
@@ -1588,7 +1726,7 @@ test('Help page: help.txt is read into sections, and every small ? opens a secti
   assert.equal(new Set(ids).size, ids.length, 'no two sections share an id')
   assert.ok(sections.every(s => s.title && s.lines.length), 'every section has a title and points')
   assert.ok(sections.every(s => s.lines.every(l => !l.startsWith('//'))), 'notes are not shown')
-  assert.deepEqual([...sections.filter(s => s.online).map(s => s.id)], ['mayday', 'online', 'trialprizes'], 'online-only sections are marked')
+  assert.deepEqual([...sections.filter(s => s.online).map(s => s.id)], ['mayday', 'online', 'trialprizes', 'trackmaker', 'builder', 'trialadmin'], 'online-only sections are marked')
   const used = [...html.matchAll(/help\('(\w+)'\)/g)].map(m => m[1])
   assert.ok(used.length >= 10, 'small ? buttons across the HUD')
   for (const id of used) assert.ok(ids.includes(id), "help('" + id + "') has a section")
@@ -1667,46 +1805,52 @@ test('Help page: cannot be read, says so and tries again next time', async () =>
 })
 test('Fuel runs sit on the Town tab, not the Route tab', () => {
   const route = html.slice(html.indexOf("tab === 'route'"), html.indexOf("tab === 'town'"))
-  const town = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'"))
   assert.ok(!route.includes('data.fuelRuns'), 'not on Route')
-  for (const part of ['ng-click="teleportToDepot()"', 'ng-click="gpsToDepot()"', 'ng-click="gpsToRun(r)"']) assert.ok(town.includes(part), part + ' on Town')
-  assert.ok(!town.includes('takeFuelRun('), 'loaded on the jobs board, not the Town tab')
+  for (const part of ['ng-click="teleportToDepot()"', 'ng-click="gpsToDepot()"', 'ng-click="gpsToRun(r)"']) assert.ok(townList.includes(part), part + ' on Town')
+  assert.ok(!townList.includes('takeFuelRun('), 'loaded on the jobs board, not from the list')
 })
 
-test('Open jobs board shows on the screen at a pickup point or fuel depot, and opens the big jobs board only when pressed', () => {
-  const board = html.slice(html.indexOf('class="ef-board"'), html.indexOf('class="ef-help"'))
-  for (const part of ['ng-click="openBoard()"', 'Open jobs board', 'ng-click="takeJob(j)"', 'ng-click="takeFuelRun(r)"', 'ng-click="closeBoard()"',
-    'type="range"', 'gpsToContract(j.contract.id)', 'ng-click="gpsToRun(r)"', 'data.town.takeProblem', 'data.fuelRuns.problem']) {
-    assert.ok(board.includes(part), part + ' on the jobs board')
+test('the jobs board is on the desk\'s Town page, and opens there by itself once each time the player stops at a pickup point', () => {
+  assert.ok(html.indexOf("tab === 'town'") < html.indexOf('class="ef-jobsboard"') && html.indexOf('class="ef-jobsboard"') < html.indexOf("tab === 'garage'"), 'on the Town page')
+  assert.ok(html.includes('<div ng-if="boardButton(data)" class="ef-jobsboard"'), 'only at a pickup point or depot, with nothing in the way')
+  for (const part of ['ng-click="takeJob(j)"', 'ng-click="takeFuelRun(r)"', 'type="range"', 'gpsToContract(j.contract.id)',
+    'ng-click="gpsToRun(r)"', 'data.town.takeProblem', 'data.fuelRuns.problem', "help('depot')"]) {
+    assert.ok(jobsBoard.includes(part), part + ' on the jobs board')
   }
+  assert.ok(!html.includes('Open jobs board') && !html.includes('closeBoard()'), 'no separate button or window')
+  assert.ok(html.includes('ng-click="openBoard()"'), 'the dash\'s pickup line opens it again')
   const a = app()
   const town = { id: 'gn1', name: 'Penrith', jobs: [{ id: 'food_gn1', allowed: true }], pickup: { inZone: false, distanceMetres: 120 } }
-  a.state({ state: 'READY', arrived: true, town })
+  a.state({ state: 'READY', arrived: true, town, stopped: true })
   assert.equal(a.scope.boardButton(a.scope.data), false, 'not away from the pickup point')
-  a.scope.openBoard(); assert.equal(a.scope.board.open, false, 'and it does not open')
+  a.scope.openBoard(); assert.equal(a.scope.desk.open, false, 'and it does not open')
   const at = { ...town, pickup: { inZone: true, distanceMetres: 10 } }
-  a.state({ state: 'READY', arrived: true, town: at })
+  a.state({ state: 'READY', arrived: true, town: at, stopped: false })
   assert.equal(a.scope.boardButton(a.scope.data), true, 'at the pickup point')
-  assert.equal(a.scope.board.open, false, 'it never opens by itself')
+  assert.equal(a.scope.desk.open, false, 'not while still rolling')
+  a.state({ state: 'READY', arrived: true, town: at, stopped: true })
+  assert.equal(a.scope.desk.open, true, 'stopped: the desk opens')
+  assert.equal(a.scope.tab, 'town', 'on the Town page')
   assert.equal(a.scope.boardName(a.scope.data), 'Penrith')
-  a.scope.openBoard(); assert.equal(a.scope.board.open, true, 'pressed: the board opens')
-  a.scope.closeBoard(); assert.equal(a.scope.board.open, false, 'and closes')
-  a.scope.openBoard()
-  a.state({ state: 'READY', arrived: true, town: at, load: { to: 'Blaxland' } })
-  assert.equal(a.scope.board.open, false, 'taking a job closes it')
-  assert.equal(a.scope.boardButton(a.scope.data), false, 'and the button goes while on a job')
-  a.state({ state: 'READY', arrived: true, town: at }); a.scope.openBoard()
-  a.state({ state: 'READY', arrived: true, town })
-  assert.equal(a.scope.board.open, false, 'driving off closes it')
+  a.scope.closeDesk()
+  a.state({ state: 'READY', arrived: true, town: at, stopped: true })
+  assert.equal(a.scope.desk.open, false, 'closed, it stays closed for this stop')
+  a.scope.openBoard(); assert.equal(a.scope.desk.open, true, 'the dash line opens it again')
+  a.state({ state: 'READY', arrived: true, town: at, stopped: true, load: { to: 'Blaxland' } })
+  assert.equal(a.scope.desk.open, false, 'taking a job closes the desk')
+  assert.equal(a.scope.boardButton(a.scope.data), false, 'and no board while on a job')
+  a.state({ state: 'READY', arrived: true, town, stopped: false })
+  a.state({ state: 'READY', arrived: true, town: at, stopped: true })
+  assert.equal(a.scope.desk.open, true, 'driving off and back: it opens again')
+  a.scope.closeDesk()
   a.state({ state: 'READY', arrived: true, town: at, partsChange: {} })
   assert.equal(a.scope.boardButton(a.scope.data), false, 'not over a bill')
   a.state({ state: 'READY', arrived: true, town: at, stranded: { distanceMetres: 900 } })
   assert.equal(a.scope.boardButton(a.scope.data), false, 'or while stranded')
   a.state({ state: 'READY', arrived: true, town: at, insurance: { fee: 1000, allowed: true } })
   assert.equal(a.scope.boardButton(a.scope.data), true, 'but an insurance offer after a crash leaves it: jobs can still be taken')
-  const inZone = html.slice(html.indexOf('ng-if="data.town.pickup.inZone"'))
-  assert.ok(inZone.slice(0, 700).includes('ng-if="boardButton(data)"') && inZone.slice(0, 700).includes('data.town.takeProblem'),
-    'the Town tab only says to press Open jobs board while the button shows, and says why not otherwise')
+  const inZone = townList.slice(townList.indexOf('ng-if="data.town.pickup.inZone"'))
+  assert.ok(inZone.slice(0, 700).includes('data.town.takeProblem'), 'the Town list says why no board when it is hidden')
   // A fuel depot: its runs on the same board, with the same button.
   const fuelRuns = { hub: { id: 'gn2', name: 'Orange' }, depot: { name: 'Caltex Terminal' }, atDepot: true, runs: [{ id: 'fuel_gn2_1', allowed: true }] }
   a.state({ state: 'READY', arrived: true, town, fuelRuns })
@@ -1715,7 +1859,10 @@ test('Open jobs board shows on the screen at a pickup point or fuel depot, and o
   assert.equal(a.scope.boardName(a.scope.data), 'Caltex Terminal, Orange')
   a.state({ state: 'READY', arrived: true, town, fuelRuns: { ...fuelRuns, atDepot: false } })
   assert.equal(a.scope.boardButton(a.scope.data), false, 'not away from it')
-  // Moved onto the page body like the help page, and taken off again when the HUD goes.
+  const b0 = app()
+  b0.state({ state: 'READY', arrived: true, fuelRuns })
+  assert.deepEqual([...b0.scope.pageTabs('jobs').map(t => t.id)], ['town', 'route'], 'a depot with no town still gets the Town page for its board')
+  // The big button and pop-ups are moved onto the page body like the help page, and taken off again when the HUD goes.
   const holder = { querySelector: sel => (sel === '.ef-board' ? { tag: 'board', parentNode: null } : null) }
   const b = app(undefined, [holder])
   assert.ok(b.document.body.children.some(c => c.tag === 'board'), 'on the page body')
@@ -1746,16 +1893,13 @@ test('Pickup point: the Town tab points to it with a needle and a GPS button, an
 })
 
 test('Drop-off point: close to it, the job card and the strip count the exact metres down, with a needle', () => {
-  assert.match(html, /ng-style="arrowStyle\(data\.load\.point\)"/)
+  assert.ok(html.includes('ng-style="arrowStyle(dashArrow(data))"'), 'the needle on the dash')
   const a = app()
   a.state({ state: 'READY', load: { to: 'St Clair', pay: 900, distanceMetres: 4000, direction: 'north', point: { near: false, distanceMetres: 3000 } } })
   assert.equal(a.scope.trip(a.scope.data).metres, 4000, 'far off: the road estimate')
   a.state({ state: 'READY', load: { to: 'St Clair', pay: 900, distanceMetres: 400, direction: 'north', point: { near: true, distanceMetres: 310, arrow: 10 } } })
   assert.equal(a.scope.trip(a.scope.data).metres, 310, 'close: straight to the point')
-  const business = { name: 'Freight Depot', near: true, distanceMetres: 21, delivery: { allowed: true } }
-  a.state({ state: 'READY', load: { to: 'St Clair', business, point: { near: true, distanceMetres: 21, arrow: 180 } } })
-  assert.equal(a.scope.trip(a.scope.data).metres, 21, 'business countdown uses the actual stop')
-  assert.equal(a.scope.atDestination(a.scope.data), true, 'business delivery lights the minimised HUD')
+  assert.equal(a.scope.dashArrow(a.scope.data).arrow, 10, 'and the needle points at it')
 })
 
 test('Relocate: the big map opens only when allowed, and the pop-up pays or goes back only when Lua allows it', () => {
@@ -1792,4 +1936,93 @@ test('Relocate backup: pasted coordinates teleport or copy, and the on-foot pop-
   assert.equal(a.commands.at(-1), fixed('goBackToCar()'))
   assert.ok(html.includes('ng-if="data.footAway && !data.relocateHere"') && html.includes('copyCoordinates(data.footAway)'), 'the on-foot pop-up with Copy')
   assert.ok(html.includes('copyCoordinates(data.relocateHere)'), 'the pay pop-up shows where you left, with Copy')
+})
+
+test('Stuck? on the dash: Recover rig and the tow under the dash, and the tow card stays up on foot', () => {
+  const a = app()
+  a.state({ state: 'READY', arrived: true })
+  assert.equal(a.scope.stuckButton(), false, 'nothing to offer: no button')
+  const tow = { range: 50, getOutAllowed: true, allowed: false }
+  a.state({ state: 'READY', arrived: true, recover: {}, tow })
+  assert.equal(a.scope.stuckButton(), true)
+  assert.equal(a.scope.stuckCard(), false, 'closed until pressed')
+  a.scope.toggleStuck(); assert.equal(a.scope.stuckCard(), true, 'Stuck? opens it')
+  a.scope.toggleStuck(); assert.equal(a.scope.stuckCard(), false, 'and closes it')
+  a.state({ state: 'READY', arrived: true, recover: {}, tow: { ...tow, onFoot: true, distance: 32, allowed: true } })
+  assert.equal(a.scope.stuckCard(), true, 'on foot it shows by itself')
+  let count = a.commands.length
+  a.scope.towHere(); assert.equal(a.commands.length, count + 1, 'Tow car here works from the card')
+  for (const part of ['ng-if="stuckCard(data)"', 'recoverRig()', 'getOut()', 'towHere()', 'data.tow.distance', 'Confirm tow']) assert.ok(corner.includes(part), part + ' under the dash')
+  assert.ok(html.slice(html.indexOf('class="ef-dash"'), html.indexOf('class="ef-corner"')).includes('ng-click="toggleStuck()"'), 'the button on the dash')
+})
+
+test('the heli card under the dash has Back to my car', () => {
+  const heli = corner.slice(corner.indexOf('ng-if="data.heli.hired"'))
+  assert.ok(heli.slice(0, 900).includes('ng-click="backToCar()"') && heli.slice(0, 900).includes('Confirm: back to my car'))
+})
+
+test('the dash line also tells of a loose trailer, low fuel, a tow fee, insurance debt and corp requests', () => {
+  const a = app()
+  const line = d => { a.state({ state: 'READY', arrived: true, ...d }); const n = a.scope.dashAlert(); return n && [n.title, n.tab] }
+  assert.deepEqual(line({ trailer: { owned: { out: true, hitched: false, loaded: true } } }), ['Trailer not hitched.', 'garage'])
+  assert.equal(line({ trailer: { owned: { out: true, hitched: false, loaded: false } } }), null, 'an empty one left behind is fine')
+  assert.deepEqual(line({ trailer: { owned: { returning: true } } }), ['Trailer coming back.', 'garage'])
+  assert.deepEqual(line({ fuel: { litres: 5, capacity: 60 } }), ['Low fuel.', 'garage'])
+  assert.equal(line({ fuel: { litres: 30, capacity: 60 } }), null)
+  assert.deepEqual(line({ tow: { owed: 250 } }), ['Tow fee owed:', 'garage'])
+  assert.deepEqual(line({ insuranceDebt: { owed: 9000 } }), ['Insurance debt:', 'garage'])
+  assert.deepEqual(line({ home: { owned: { corp: { requests: [{ id: 1 }, { id: 2 }] } } } }), ['2 truckers', 'home'])
+  assert.equal(a.scope.tabAlert('home'), true, 'and the Base page gets a dot')
+  a.state({ state: 'READY', arrived: true, tow: { owed: 250 } })
+  assert.equal(a.scope.tabAlert('garage'), true, 'a tow fee marks the Garage page')
+})
+test('Ghost: Off, My best or Week\'s best, only between runs, and the gap says who it is to', () => {
+  const a = app()
+  const at = (run) => a.state({ state: 'READY', arrived: true, trials: { inCar: true, tracks: [], run: { total: 5, next: 1, ...run } } })
+  at({ state: 'approach', ghost: { choice: 'mine', changeAllowed: true, mine: true, mineTime: 61.5 } })
+  const n = a.commands.length
+  a.scope.trialGhost('week'); a.scope.trialGhost('os.exit')
+  assert.equal(a.commands.length, n + 1, 'one of the three, nothing else')
+  assert.ok(String(a.commands.at(-1)).includes('trialGhost("week")'), 'Week\'s best')
+  assert.match(a.scope.ghostNote(a.scope.data.trials.run.ghost), /Your best, 1:01\.500/)
+  at({ state: 'running', ghost: { choice: 'week', changeAllowed: false, week: true, racing: 'week', name: 'Ann', weekName: 'Ann', weekTime: 60 } })
+  a.scope.trialGhost('off')
+  assert.equal(a.commands.length, n + 1, 'not during a run')
+  assert.equal(a.scope.vsLabel(a.scope.data.trials.run), 'VS ANN', 'the gap is to the leader')
+  assert.equal(a.scope.vsLabel({ ghost: { racing: 'mine' } }), 'VS BEST')
+  for (const where of ['ef-pits', 'data.trials.run.stopAllowed']) assert.ok(html.includes('ng-click="trialGhost(g.id)"'), where)
+  assert.equal(html.split('ng-click="trialGhost(g.id)"').length - 1, 2, 'on the pit prep screen and the run card')
+})
+
+
+test('fuel-only depot keeps the Town jobs board after opening and after a HUD rebuild', () => {
+  const a = app()
+  const hub = { id: 'gn2', name: 'Regional hub' }
+  const runs = [{ id: 'fuelrun_gn3', allowed: true }]
+  const away = { state: 'READY', arrived: true, stopped: true, fuelRuns: { hub, runs, atDepot: false } }
+  a.state(away)
+  assert.deepEqual([...a.scope.pageTabs('jobs').map(t => t.id)], ['town', 'route'], 'depot preview is reachable outside towns')
+  const at = { ...away, fuelRuns: { hub, runs, atDepot: true } }
+  a.state(at)
+  assert.equal(a.scope.desk.open, true)
+  assert.equal(a.scope.tab, 'town', 'the fuel-only depot opens Town, even without a town payload')
+  a.remount().state(at)
+  assert.equal(a.scope.tab, 'town')
+  a.scope.takeFuelRun(runs[0])
+  assert.ok(a.commands.includes(fixed("takeFuelRun('fuelrun_gn3', 100)")))
+})
+
+test('an active freight load blocks the shared board and eligible foot access returns on completion', () => {
+  const a = app()
+  const town = { id: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', name: 'Shared freight door', business: true,
+    pickup: { inZone: true, door: true }, jobs: [{ id: 'parts_gn1', allowed: true }] }
+  const foot = { state: 'READY', arrived: true, onFoot: true, stopped: false, town }
+  a.state({ ...foot, load: { to: town.name, business: { id: town.id, inZone: true, delivery: { allowed: true } } } })
+  assert.equal(a.scope.boardButton(a.scope.data), false)
+  assert.equal(a.scope.bigAction(a.scope.data).kind, 'deliver', 'the native delivery action is available')
+  a.state({ ...foot, town: { ...town, takeProblem: 'Park closer first.' } })
+  assert.equal(a.scope.boardButton(a.scope.data), false)
+  a.state(foot)
+  assert.equal(a.scope.desk.open, true, 'walking to an eligible door uses the native Dispatch board')
+  assert.equal(a.scope.boardName(foot), town.name)
 })

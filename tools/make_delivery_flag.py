@@ -40,10 +40,10 @@ def main():
         paint_word(draw, args.font, word, box)
     fabric.save(ASSETS / "delivery_flag.color.png")
 
-    sleeve = Image.new("RGB", (256, 4), YELLOW)
+    sleeve = Image.new("RGB", (256, 16), YELLOW)
     # The derived mesh uses U = clamp(x * 4, 0, 1). The sleeve starts just
     # outside the straight support's 4.3 cm maximum positive x coordinate.
-    ImageDraw.Draw(sleeve).rectangle((0, 0, 47, 3), fill=(38, 38, 36))
+    ImageDraw.Draw(sleeve).rectangle((0, 0, 47, 15), fill=(38, 38, 36))
     sleeve.save(ASSETS / "delivery_flag_sleeve.color.png")
 
 

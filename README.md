@@ -33,7 +33,7 @@ A freight career for [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth),
 - **Help page.** Press **?** at the top of the HUD for a How to play window that explains every part of the game, with the live server page and the Discord invite at the top. Small **?** buttons on the HUD's tabs open it at the right section.
 - **Street View window.** On the HUD's **Street View** tab, press **Turn on** to follow your truck in Google Street View in your web browser, updated every 10 seconds (or every 6 or 20, in the page's Settings). Handy on a second screen.
 - **Go sightseeing.** Save, swap your truck for a free Moonhawk, teleport anywhere on Earth to look around, then press **Return to your job** to get your truck and job back.
-- **Weekly Time Trials.** Three real-world tracks each week, raced in one race car everyone buys once. Online, the best three times on each track win $500,000, $250,000 and $100,000 when the week ends; in single player, beat the Gold, Silver or Bronze time. Timing by [Time Trials for BeamNG.Earth](https://github.com/logicbox/time-trials-for-beamng-earth) by logicbox.
+- **Weekly Time Trials (online).** Real-world tracks made by players with the in-game track builder, raced each week in one free race car. The best three times on each track win $500,000, $250,000 and $100,000 when the week ends.
 - **Heli flights.** Hire a Bell 407 for $1,000 and search for **'dont ask questions'** jobs. Needs the [Revamped Bell 407](https://www.beamng.com/threads/revamped-bell-407-with-weapons.98195/) mod by stefan750.
 
 ## Install
@@ -112,7 +112,6 @@ The catalog keeps freight and industrial facilities, a sample of up to three man
 ### Credits
 
 [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth) by TecnaGamer, the real-world map this career runs on. The [Revamped Bell 407](https://www.beamng.com/threads/revamped-bell-407-with-weapons.98195/) by stefan750 (based on DrowsySam's Bell 407), used for heli flights and not included in this mod.
-[Time Trials for BeamNG.Earth](https://github.com/logicbox/time-trials-for-beamng-earth) by logicbox (WillTheConker), whose timing, checkpoints and six tracks run the Time Trials tab. Included with the author's permission, under its MIT licence (`mod/earth_freight/LICENSE-time-trials.txt`).
 Place data © [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`cities500`, every place over 500 people). Elevation for the region pay boost: [Mapzen terrain tiles](https://registry.opendata.aws/terrain-tiles/) on AWS (SRTM, GMTED and other sources).
 
 </details>
