@@ -1,0 +1,15 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+2b70017c7c844a7f9f6f60f60c6c02af	13.53047	2.13139	5	Ema Transport.
+888df99169a746429f1e87d64511fde3	13.51670	2.11667	5	Kandaji International - Logistics
+96eebb2f78554e30a720c79e10fa092d	12.04589	0.36766	9	Ets Talba Sarl
+a4b073318ca04c9fa0d6338d5e8cfa49	13.51780	2.11495	9	Falabi Shop
+b05c7b70ef414f5a8ae5437e700f7976	13.52240	2.08956	5	Skytrans-Niger
+b33a048b847740849e2db7a1b8c97e48	13.51154	2.11187	9	Comptoir Nigérien du Papier
+bbfade69b06b40c7a8d7577a0863348f	13.51299	2.12561	3	Sté Galerie PRO
+bde98bb36e00408aab49b806cb2c6b37	13.51804	2.13019	9	Global Securité Sarl
+cde90247927b4b1a9ad9bdd4732ad155	13.54149	2.08357	5	DALA Express
+dd484a3832f94400979654a2dd9c7e92	12.06220	0.35778	5	Autobouge
+eb824327098342f083d7cdfd5e0a0f79	13.51281	2.11921	5	Global Logistics SARL
+f292e454a9d047389fe94625694fb9d4	13.54084	2.08816	5	As-Logistics
+]=]

@@ -1,0 +1,214 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+01d2d9f0df0c44588034e87f0cffb6cf	21.33522	103.90535	9	Điện Máy Phúc Nhung
+028dafe6009c4f23818867840840a2ff	21.72774	104.89783	3	Gạch Ốp Lát Thiết Bị Vệ Sinh Hưng Phát
+067b75da2a6b4f3797ff899eebcf936d	22.46644	103.98809	5	HekouExpress
+06a2152ccf8f4b31bf0e75bcdc77d8cb	22.34150	104.10335	3	Tổng Kho Máy Uốn Sắt Xây Dựng - 0865.118.928
+07b21e813fdc43e6b1f6942cd43bcac2	22.51360	104.04204	3	Công Ty TNHH MTV Công Phương
+0a38d34e451f47d8bb10d1c240126537	21.73187	104.95975	9	Như Quỳnh Phong Thuỷ
+0be78e6ad42e487fab2c4c5f8f5098cb	22.48027	103.97620	3	Chống Thấm Lào Cai - VLXD Lào Cai
+0c5ea4c7b98a4bbe919735d3935a4e8e	22.82815	104.95655	9	Cơ Sở Sản Xuất Vàng Đậu Hagi Hà Giang
+0d37dbf933dd449f9d5e258b85447d4b	20.13596	100.06117	9	ท่าทราย ธนะวงศ์กรุ๊ป ดอยหลวง
+0ebfc9af1adb46f6b98d4028905a1386	22.49579	103.96260	9	XĂNG DẦU TOÀN PHÁT - Lào Cai
+0f48d4d39605464d95aefca05dc6d4c8	20.68918	101.99321	5	PSV Express ODX ພູນສະຫວັດ ຂົນສົ່ງດ່ວນສາຂາອຸດົມໄຊ-ຫນອງແມງດາ
+1039addeffd54f00850b02c31712913b	22.41669	104.80083	3	Hà Giang Home - Nội Thất & Vật Liệu Xây Dựng Hoàn Thiện
+11a6dd6b91f84f7bb302c04b23cae57f	20.31367	100.06955	5	เชียงแสนชิปปิ้งเซอร์วิส
+13714985f4b145d9988adef1c605333c	22.47633	103.97502	5	Shipper Bình An
+15a75a7034fc42a5b7f29e08054ffd9d	20.29567	100.22307	9	โรงน้ำแข็ง พีแอนด์ดีน้ำดื่ม
+1604eb5a630f4af5a1324c8e622cf96a	22.49851	103.96428	5	Công Ty Cp Thương Mại Xuất Nhập Khẩu Minh Khai
+16bd46c7fc45417aaa4a10771f3a0590	20.86438	104.59627	3	Tổng Kho Gạch Ốp Lát Mộc Châu
+175c9a12014f432e8e220c13aff8066a	20.28606	100.08853	5	Kerry Express
+197b30bff2a9457e88417d9bc742541e	20.85161	104.61709	5	Ship 9999 MỘC ChÂU
+19bb68badc2f42e8ba0a44bf1d3e2925	22.45638	103.98819	3	Công Ty Năng Lượng Tiến Thành Lào Cai
+1aa8f856b6534f60add70fc2ad7f06e1	22.52419	104.29631	3	Cửa Hàng Vật Tư Điện - Nước Tuấn Cảnh
+1aff57b3166c4d398cf70618741d8a36	20.23447	100.40706	5	เกวรี เชียงของ
+1b9a4482bbb74f269c0b88b73b871b64	20.03494	100.11533	3	ร้าน อมรพัฒนา วัสดุก่อสร้าง
+1bf28f77ad23402ab1af74706e35ab35	20.09509	100.02596	5	บริษัท เกษตรกรรมสมบรูณ์แบบ จำกัด
+1cda864f853d430bbe99bf9dd3c7bf02	21.70317	104.99665	9	D - Code Inc
+1d1019f62aa24c10bd466c0fac3e8009	21.37292	103.02472	9	HOÀI DIỆN Gạch Ốp Lát Và Thiết Bị Vệ Sinh
+1efc94faf349480ea294b9c539bc04d1	21.69603	104.87534	9	Máy Đóng Gói Tiến Linh
+1fae839a2b0741fe96368082b4815543	21.24767	103.85246	9	VÀNg BẠC Thu HiỀN
+22e15d91eb2440d3a99a35e5f2da611c	22.42410	104.02871	3	Vật liệu xây dựng Minh Long
+2409cd2bd33b47f08269900bfb9077f1	20.23436	100.40673	3	ร้านดีโฮม วัสดุก่อสร้าง
+24b197d284984bd5a2af031ae41b761e	20.47853	103.95435	9	Yordxam Pure Drinking Water Factory
+24c2cb8ad19440e8842bb27681bb4d38	22.37936	104.24250	3	Thiết Bị Máy Xây Dựng An Phát
+24ead85b204746b48fc8843bdb37d5cc	21.91432	104.65430	9	Xưởng Nội Thất Tháp Hạnh
+25494f8de6fa4ddbbf8116a08eda6fd2	21.09428	103.71782	3	Hoa Sen Home - Sông Mã
+26075c7ff0f44a1097d9e294103e4203	21.41606	103.76412	3	Hoa Sen Home Lai Châu
+28de03b63671477f8e2aefeb143d18ea	22.49951	103.96810	9	Thu Mua Bạc Uy Tín Lào Cai
+290cdac2f3494fa8bd8c786c5563cfb7	22.47645	103.97572	3	Dai Ly Da Op Lat Cao Cap Minh Phat
+29368f6db1094d868223ef3b5c70dc9b	22.48938	103.97610	5	Nhà xe khánh đằng tuyến giao thuỷ- nam định- lào cai sa pa
+2afcdfdf1ec1425aa70c1cdd8acc78d4	22.36778	104.08087	3	Đại Lý VLXD Điện Nước Hoàng Nam Khu Tái Định Cư Bến ĐềnĐT 0983859218
+2caa95b39afd4b1e85c12be95db064df	21.18360	104.11836	3	Cửa Hàng Vật Liệu Xây Dựng Quân Hằng
+2e953a7def484521a31ed1a04c6dbe10	22.50393	103.94982	3	Cơ Sở Nhôm Kính Thành Quân
+306b44b916934379b5a4c4f3b57aab14	22.49354	103.96835	5	MINH AN Express - Giao dịch, vận chuyển hàng Trung Quốc
+31721786691f4fc5a8432e6470e7c28d	21.72967	104.91960	3	Cơ Sở Nhôm Kính Công Dũng
+322623bbd95444b6bf77bc3516ffa1c9	21.86163	103.82815	9	Thuỷ Điện Bản Chát
+322c0b3cf9184b869da4727691d44b47	20.84119	104.61003	3	HTX Xây Dựng 102
+33e68b1ce3fb497ab7961a49ad0a4089	22.62533	104.94951	3	Công Ty Tôn Thép Quang Vinh Hà Giang
+355fab81bf4d418684b9d6b42e2fbb74	20.10446	100.50427	3	เวียงแก่น เมทัลชีท
+371ed268229a4907b33aa121ee29e355	21.71635	104.91041	3	Lê Công - Cửa Thép
+37d2c44b39604a6d857de9e8128ebb39	22.48226	103.97276	5	Taxi tải lào cai / vận tải Minh khôi( Dv lái xe thuê , hộ )
+392d93e44ddb4ddf92143754720e7e82	21.85629	103.34131	3	VLXD An Vy
+396548a43dfd477ca426b8137f089308	20.97656	103.82923	3	Đại lý vật tư nông nghiệp Tú Thảo
+3a558cf6d775444d811d618a0dffe731	22.47198	103.98034	9	Dầu Nhớt Mobil Lào Cai - Phương Bắc
+3b194d92d13c438aa3131d3bfaf25ac9	21.72775	104.90211	5	Tuyển Dụng Viettel Post Lào Cai
+3cb00685c7de43b9bb81aca95a58bc84	20.29064	100.08828	3	มิตรอารีย์
+41a6c37355ad48808d3b2ba2468b6957	22.52674	104.84047	9	Nhà máy chè Tân Lập
+4213b18b541649f1a19bc4425ab5ccb9	22.81835	104.98633	9	Xưởng Cơ Khí Việt Cường
+426b12389ff241299c72c7e4420cf79d	20.24541	100.41161	3	รัชญาการค้า
+42dcca6b22754815a0f82a1c403a0ee1	22.34150	104.10335	3	Máy Đầm Thước Official
+43f47a703d574a908d8d966840e58f7d	22.50941	103.95206	5	Hoàng Gia Logistics
+4458c1bd39ec4e40b3a61dd585c6844f	22.40914	104.02223	3	Hoa sen home - Tp Lào Cai
+488dad33e63747d380f046efe80d9d21	22.39805	103.45747	3	Tổng Kho Gỗ Nhựa Hoàng Gia
+4a8f6ab53398413aba3ea2d939e34480	22.32268	104.18373	5	Chuyển Phát Nhanh Best Express Bảo Thắng, Bảo Yên, Văn Bàn, Sapa - Lào Cai
+4ae420b8843e44d5bb25ca6b6a786126	21.69840	104.87383	9	QuẾ SẠCh VĂN YÊN
+4c250b04e88a43be9d5852ca49a0647e	20.25668	100.09811	5	ท่าปศุสัตว์ เชียงแสน
+4d2cfd7f347946f8a47ad39f5d0b7391	22.11169	104.76604	9	Tổng Kho Đá Phong Thuỷ Toàn Quốc
+4edcc8434b18422caefee47392b5a7d4	21.87975	104.67328	5	Dịch Vụ Xe Du Lịch Tại Văn Yên - Đức Nam 0982 575 497
+51aa9fde364d4268873101fd2fab3b53	20.19370	100.40565	9	โรงน้ำแข็งพยอม เชียงของ
+522d99c35f554febae88e512a0ebce7a	21.39844	103.02258	5	Phở Bò Nam Dương
+527157d261d64c448415ca3a537bc9aa	21.27258	103.98376	3	Gạch ốp lát Hoàng Cương
+532d7b95c76b45a0ba428d69b2dcab74	22.43451	104.01615	5	Dịch Vụ Lái Xe Hộ Minh Long Lào Cai
+54157a72c7eb47e5aed93ab65bf89139	20.11726	100.10177	5	Kex Partner สาขา ประภาวรินทร์บิวตี้ช็อป
+55afbd82523a42c490a156579aec426d	21.27764	103.97849	9	Huyndai Sơn La
+5816372492e04f8a8fa538a262d4e57a	22.33924	104.20971	3	Xây Dựng 360
+586fed28595f40659b4d6bc34d193f22	22.48756	103.96812	5	SuperShip
+58a3aca15ba24fbe8a8cc3e7b3df538a	21.67785	104.88647	9	Đá Phong Thủy Yên Bái Phúc Hải
+59cb536bd7be437b9aeb331d5c85eb7b	21.20884	104.11089	3	VLXD Khánh Thành
+5a165b93199b4288b2c29d6c978386fb	21.58493	103.41271	3	Hoa Sen Home - Tuần Giáo
+5b891933eef849e78e0b3c0f33102dbe	20.26451	100.40632	5	DHL Chiang Khong
+5ba07e474a45456e9c3ace44626785f9	20.01052	100.05517	9	โรงกลึงเวียงเชียงรุ้งการช่าง
+5bd51f6e9c3346f6ab660ceef3d2eca9	22.39372	103.45780	3	Công Ty Thống Nhất Lai Châu
+5be5906a309e48609c4cc0b1494d93d7	22.31837	104.18686	9	Vàng bạc Hiệu Thảo Phố Lu
+5c19e269263e45e38b350561cd39c591	21.21285	101.70625	9	云南全汽德商贸有限公司
+5c48d5db2d8642b78ef791b793e441f3	21.32682	103.91716	3	Cửa Hàng Xi Măng Bỉm Sơn
+5f21f91d587f4686b7bff87ff5dd089a	21.94955	104.77309	9	Cây xăng 34 - Tân Nguyên
+5f628a7171e547e3943d766311726de0	21.33226	103.91171	5	Viettel Post Sơn La
+6074585e1bd643d69798ed1a31cef0f6	21.72113	104.89523	3	Tiệm Khung Nhôm Kính Trường Giang
+6383881b8a8d4c31abf1563efb7a3d7f	20.21788	100.14191	3	พิทักษ์วัสดุ
+64447e9781864d8baab1c8c4f456dae9	24.89640	100.40260	5	美淘淘（深圳）集运有限公司
+649475f2bba64ba581c6d49b551d2a8f	21.39730	103.02138	5	Công Ty Xuân Long Điện Biên
+65b398c6a5504c0a8294f6cccc01d177	21.39780	103.02307	9	Xí Nghiệp Dịch Vụ Điện Lực Điện Biên
+66091b84d7de4742ba578c1d0220c279	22.40384	104.02364	3	Nhôm Kính Lào Cai
+668ef6d452d84a8080e36f162cff16d7	21.45184	103.15139	3	Cửa Hàng Điện Nước Đồng Thuyên
+6756a23c9a4848749f7f775eb5945ab4	21.39685	103.04992	3	Đá Ốp Lát Lam Sơn - TP Điện Biên Phủ
+68ccd304913e48da84b4c11065d8531b	20.25663	100.40590	9	ร้านทองอุ่ยอุทัยเชียงของ
+6910797d029d4a22b9071a17d852c0cf	21.71511	104.90535	9	Bảo hộ lao động Yên Bái
+6951606f4ee644e09a1894a0548f0912	22.83229	104.99106	3	Cửa Hàng Sắt Linh Làn
+6a4b6a502c434afda2008858d873dac6	22.38339	103.46774	3	Đại Lý Thiết Bị Vệ Sinh Lai Châu - VLXD Thanh Vân
+6b9ca9613f9a4fcf82a7f46f70e3677c	22.81996	104.98635	9	NHÀ PHÂN PHỐI: Dũng Huyền (Thiết bị vệ sinh-nhà tắm-vật tư điện nước)
+6bc49bd9d274459aac99a0134cf2040b	22.40751	104.81269	9	KỆ HÀNG, KỆ SIÊU THỊ GIÁ RẺ - Tuấn Hồng
+6d9eaeaf1c5b4676ae76db88f5c47110	22.38741	103.48687	9	Đông trùng hạ thảo an ngân
+6fb3c80f08e544d481f6667784812164	20.00879	100.02499	3	หจก. เพิ่มทรัพย์ไพบูลย์
+703c0da56bd147619caba866d9d0ffea	21.29938	103.94448	9	Công ty TNHH MTV Petrolimex Sơn La
+71b99050b0714a67af2ad136ccee22dc	20.82990	104.70377	9	Hòa Chinh nhôm kính
+727b27eed42c42f8bc7c03301a44b5be	21.93293	104.62971	9	Nhà máy sắn văn yên
+75983cebb23541f6b3645251a870d7e2	21.40707	104.79887	9	Nhà Máy Giấy Văn Chấn
+76f3b83285ed44d19f3d5eb2412848fb	20.26225	100.18834	3	ร้านบ้านแซววัสดุก่อสร้าง
+787d7e79075849dfaffbeaf6e6f8ad47	21.72627	104.89117	5	Vận tải, ghép hàng, Yên Bái.
+7a0e4cfd8e4942da8cc656881e60b632	21.50172	104.76314	9	Co So Nhom Kinh Cung Luong
+7a5eb8340ec14cc3bf8b38e870c65018	21.33144	103.91259	5	Xe Đạp Điện Hà Hường
+7a7673ccc4c74b448bae64be6bb4705d	20.39235	100.08055	9	Green Water
+7a7ac2d5063b45e2a09707b387a71ed4	21.41606	103.76412	9	Shop Hồng Nhung
+7ae3bc64dc264bd08d481b0f6a6a1d76	21.70177	104.87693	9	Vật Liệu Điện Thúy Tiến - Công ty TNHH XD TM Hoàng Anh
+7c7ffe8ac30d45dfb83f1f458835ddb1	22.39260	104.83271	3	Ton Thep Hung Lan
+7dbf6cc3032f44bc865ac78316c613ef	21.40468	103.02942	3	Tổng Kho Thiết Bị Xây Dựng Hoan - Thắm
+7e5a194cf2a045f6b8cf57d99b84fb71	21.00265	101.40719	5	ອານຸສິດສາຂາ 4 ແຍກໂພນ
+80650a0f37b546ca8a577927be9097a3	22.50132	103.96683	9	Thu Mua Bạc Uy Tín Tại Lào Cai
+821197fea0504d8e8cfa2917cf4ed793	20.28002	100.08667	5	บริษัท ซินหยวน เทรดดิ้ง
+83bd3af987b3443087931b5fde131d0a	22.48639	103.98461	5	Cảng cạn ICD Lào Cai
+84799ef4d3264d9d98030a8ff792ff91	20.00124	100.34351	3	นิคม วัสดุก่อสร้าง
+87a92e50879b4be18137746db6a40ba1	21.60069	104.51051	3	DNTN Trường Lê
+88c824877c034641a3429c52f6afa975	20.84403	104.66557	9	Tư Vấn Thi Công Lắp Đặt Thiết Bị Công Nghiệp Gia Đình ITECH
+88cbacc1549f4c4baf2dc6e6df3dd5ec	21.70184	104.88075	5	Gà Yên Bái
+8908486cfbb8499cb17b3848eb9a82ea	21.75579	104.82798	9	Công ty Cơ khí 83 - 83MEC
+89537f864d6f452fb48d25077b57ca01	21.68509	104.94651	9	Kcn Phía Nam Yen Bái
+8ab37584341e490a84bb9cf1155d86b5	22.11309	104.77027	9	Cửa Hàng Đá Quý Hoan Nhuỵ
+8cf755d5b4fe4b9099084bde14c9b54f	21.32060	103.91496	5	Doanh Nghiệp Tư Nhân Sâm Thoa
+8d8b0c7bb10d4339b3de1818a06626d8	21.94730	104.61403	3	Con Kê Bê Tông Thuỳ Dương 18
+8df4ddb1eb994ae8ade30cbb72a0fce1	22.12467	104.71097	3	Cửa Hàng Vlxd Quang Minh
+8df8db8ccf2746159eafc127ee4a8466	22.68050	104.97272	9	Xưởng ép Hoa Phúc
+8fc70eb4e4914b65b1fc11e32913d2bc	21.95013	104.61381	3	Vật Liệu Xây Dựng Dũng Thảo
+916f54675ef647f8833c424276bad19f	22.10000	104.70000	9	Đá QUÝ LỤC YÊN YÊN BÁI
+91b533fbb1614e9c9ce6f6798aa94a2c	22.66871	104.98271	3	Nhà máy đá Việt Long - Hà Giang
+91e292e430294505b5173c478f9cf3bc	22.41690	104.81558	5	Chuyển Phát Nhanh J&T Bắc Quang
+92effa54a70d47939368c324aa30f485	21.42714	103.76008	9	Vàng Bạc Hoàng Long
+9399e7d0de2c457fb9d645521ea48b48	22.23594	104.47868	3	Hoa Sen Home - Bảo Yên
+93af56ce13d54c37a56c1b3f4e072318	22.66764	104.98375	9	Điện lực vị Xuyên- tỉnh Hà Giang
+96106cc446d542f196b96ba6e1074c78	21.31070	103.92723	3	Cửa Hàng Trần Thạch Cao Minh Thùy
+965525c6ccd244e2ac3e8b8af05f55e7	21.88525	104.68239	3	Showroom Trần Anh
+971191ab19144051a3efa6023ea5e117	22.80093	104.98243	3	Cua Hang VLXD Quang Hung 468
+97120af896184b7282693f9dcce5d125	20.11525	100.09716	3	ร้านนิภา วัสดุภัณฑ์
+983ac5a2e64543d1943468e1a0ead36b	21.69695	104.85995	3	Cơ Sở Nhôm Kính Hinh Toàn
+9a8d5cc53c4142c599dca79e7e37f3b6	21.25001	103.97156	3	Vlxd Thanh Tung Sơn La
+9d4c3c79fb8a40b3a4adbdb81706c8d5	20.29714	100.22419	3	หจก. เอ็ม บี ซีเมนต์ บล็อก
+9f0734b782ba47f997588276c8486a70	22.33969	104.10941	3	Cơ khí Xuân Thu
+9fff0dc590fd41ab8ab33bb89b081862	20.31628	100.06955	9	ร้าน คอมเซอร์วิส
+a2247e2592194755a5710726f10b6b54	20.21273	100.14024	3	หนองป่าก่อไม้แบบเช่า
+a404021aacaf467eb460c4f22fe3ffb5	20.21632	100.42803	5	วีระนันท์ เชียงราย
+a426a19ce6ee4f89bf93e7a2d86fd5cb	21.38677	103.01110	3	Sơn Maydos Điện Biên
+a5ac282df1a84b9688a2567c1d8b8381	20.25322	100.40734	5	เลมอนอินเตอร์เทรด
+a63ea640a3b944589abe70d604a68d2b	22.49186	103.97716	5	Văn phòng xe Phúc Xuyên - 80 Phan Đình Phùng
+a651c0e84e8c4a6cb04a6b05e75bb254	20.28005	100.08658	5	บริษัท สยามริเวอร์ฟู้ด จำกัด
+a657c969de33454790fa0b609dac5f31	21.33076	103.91002	9	Công Ty Cổ Phần Cơ Điện 26
+a680c525dfd54366b63f19501e7416a0	22.33673	103.82477	12	Muong Hoa Station
+a6f75d26a6244604afce983ea8f07be6	20.27863	100.07039	5	Piriyakul Designs
+a76944a6fdb64d0989508945a476a7b5	20.41677	104.04997	9	Samneua City Market - ຕະຫລາດເມືອງຊຳ
+a8c801f161fe4f6d8fb8711af8e746a5	21.71497	104.90316	3	Cửa Hàng Thiết Bị Vệ Sinh Thu Oanh
+aa38257a2ce64b4ca7aebb24928f8b04	21.70557	104.88084	9	May chiến thắng yên bái
+ad9396b8bbf5434ba77a754c6eb7e215	22.54565	103.30130	9	Công Ty TNHH MTV Petrolimex Lai Châu
+ada5a59bec424d47b83174e77fb1ff1d	20.03693	100.28714	3	ช. รวมช่างคอนกรีต
+add0dd753702413e969cea07b4cde94a	21.18960	101.68647	9	云南全汽德商贸有限公司
+ae0a7764012a4c7f82bccb20d3b11ea5	20.24642	100.41172	9	ชุมแสงชัย โฮมมาร์ท
+ae504731aad74bfbb77d8af3de470acf	22.62733	104.96011	12	Cầu Mực Việt Lâm. Km27
+b1c935b462ae448cb92b4e75780d4b05	22.50210	103.96461	9	Trầm Hương Lào Cai
+b53fbc4773884a54afcb644efe19149a	20.91290	101.75984	5	PSV Express - ພູນສະຫວັດ ຂົນສົ່ງດ່ວນ ສາຂານາໝໍ້ ແຂວງອຸດົມໄຊ
+b7f465ec33644712ab5778050eb75690	22.66432	104.98662	3	CH Thiết Bị Nước Bình Ngoan
+b868a0827d38419db031fc652e5a0825	21.35072	103.00897	3	Gạch Ốp Lát Điện Biên
+b874b09d8d1f44bfbfa83bbc1cd2a9e6	21.31323	103.92373	3	Cửa Hàng Thạch Cao Minh Thuỳ
+b97d94481e2849f29bc9493edf65faf8	20.85457	104.61800	9	Helena gems
+ba9a767e60d94e03b04a7fc0be73d077	21.37796	103.01597	9	Trung Tâm Sửa Chữa Bảo Hành
+baaf5455701d4656a124d14fb0edf998	20.14716	100.50682	9	สถานีบ่มใบยาม่วงเจริญ
+bcd847bcc23b423391a65239e50918d8	21.91068	104.80889	9	Đá Quý Trương Mới km 28 Yên Bái Lục Yên
+bcf8e11fbe4147edb38ddd308df1ad38	22.41684	104.80036	9	Cơ sở Bún Sạch Hương Việt
+bd731ec757154211be9b96d471b1b6cc	20.03645	100.28813	3	ช.รวมช่าง เมทัลชีท
+c5d3fc0fe8aa4003bab885ef48a0e1e1	21.69906	104.87532	3	Cơ Sở Sàn Gỗ Trung Chuyên
+c6a0af2b6b894a1a889ea95d0737d381	21.36172	103.80131	9	Shop Hồng Nhung
+c71c7ddfbabc4115b6604a5ff8e15a98	22.50131	103.96669	9	Hoàn Huế Silver
+c8fe1d09fa904dfd8a10cd5d275acb5d	20.13389	100.38734	9	โรงน้ำแข็ง ทรัพย์สุบรรณ
+ca6f07d7d30b4be79f745069045d30c8	20.83363	104.69414	9	Công Ty Chè Mộc Châu
+ca9692ba440d44a19a4c3cacb8f6f997	21.59467	104.76410	3	Điện Máy Minh Liên - Hưng Khánh
+cba698c03be844c78d26c2848a90b596	22.50399	103.96923	5	Việt Hiếu Logistics
+cbe80cdfae2f4f0ab7e7699390f518a0	21.60625	104.91133	3	Cửa hàng vật liệu Tôn Sắt Nam Huyền
+cc72eafaf6894444b36c6ee072ce8e65	22.33747	104.87221	3	Cửa Hàng Kim Khí Tổng Hợp Quang Kỳ
+cccfc17d6e914d19a2dbd57d182e22e3	21.45407	104.97074	9	Xưởng Cán Tôn Luân Lịch Lương Sơn
+ce2c3d82bbfb4b3e978e47b59ec32375	22.39847	103.44694	9	Bảo hộ lao động Lai Châu
+ce505a824d3c4ccd97d2611093a21645	22.80369	104.97912	5	Cẩu và vận chuyển Hà Giang
+ce7f6d26fbb548c3a1994419c9392a45	21.32786	103.91397	5	Branch Viettel Post Son La
+ce8f51c87ef542a1b24060c0d54b2d1b	20.21038	100.40658	9	โกดังไข่ไก่
+d033b4add76e4434b370d3a3fa06ce05	21.89896	104.70883	5	Xưởng Ép Gạch Bê Tông Hài Trình
+d1c6430bd84e41ca9e46231962b2003b	21.28950	103.96305	5	Nhà xe THUỶ KHỞI
+d3afe05d6c2d4cd48f024353abbe1e4c	22.44066	104.00884	5	ViettelPost Lào Cai
+d45280a87ea243e0828324a1bab2b683	22.49298	103.97695	5	Dakifa Logistics
+dd205f26bfd34bdfbcbe0827bae096a4	20.23703	100.40812	3	ร้านคลังเหล็ก
+ded2d80861cc49b4803a468844a1e81e	22.48111	103.96738	5	Xe Tải Chở Hàng Giá Rẻ Lào Cai
+df95991adb3548ac93ff685278ec65fe	20.19779	100.40695	5	ส.รุ่งทิวา เชียงของ
+dfc4cd55c73549cbb8bd6004dd3158ba	20.14848	100.41282	9	กลุ่มสตรีทอผ้าศรีดอนชัย
+e0994b3cab2f46fd8bf032820539de20	21.23888	104.63175	3	Hoa Sen Home - Phù Yên
+e31d7bfbc30d446b8c9c00b9e5ed5c86	24.88430	102.83242	5	DSV
+e39bd6e39973437098b5631096ccfb87	22.40065	103.45096	3	Sơn Maydos Lai Châu
+ef3124204c2d4961a788ae2b0f3f3e4a	20.93727	103.59924	9	Vàng Bạc Điện Thoại Tiến Đông
+efaea6d1480643d89eb3cc0cf90bb3a4	22.08962	104.25454	9	Hàng sắt Cường Ngọc
+efbbc6741c08408c818dcd1d9033fc35	21.50683	104.01783	3	Viethomegroup - Tổng Kho Tây Bắc Hotline 02103 67 67 67
+f0d0be3c2259471faeac33df4df96bc5	20.27706	100.07873	9	B-Sling
+f12b3c014a734d8986e8b45aad1e86d0	22.22623	104.48404	9	Tôn Hoa Sen Bảo Yên
+f26d1fc7f358403191dc618e94e6878e	21.42701	103.75985	9	Trang Sức Hồng Nhung
+f33ace42613f44b8ada9d1906a87d92a	21.32332	103.91711	5	Go Ship ViỆT Nam
+f4276d3e31824cc487eebdee7f4ea32c	21.69910	104.87792	3	Cửa Hàng Gạch Hương Dần
+f5959ef5ae9743618cd087bd86c30b15	22.98388	101.83276	5	Rith ChatOne
+f6b93c48d72a419892cee5ed9c0c2100	22.33924	104.20971	3	MÁY UỐN SẮT Hồng Sơn
+f75bcff509ff4c9c84194650e3c37af5	21.45479	103.67702	3	Công ty cổ phần Khau Cả
+f7ccb08d968e40558b0d6db2f31250b1	20.69246	101.99835	3	ຮ້ານສີຈະເລີນ ວັດສະດຸກໍ່ສ້າງ
+fa2b650393334f96b3031ef533617bbe	20.07882	100.51030	9	สมจิตร์สังฆภัณฑ์
+]=]

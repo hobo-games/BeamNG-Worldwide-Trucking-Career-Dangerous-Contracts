@@ -1,0 +1,18 @@
+Bundled freight catalog data
+
+Source: Overture Maps Foundation, Places release 2026-10-21.0.
+https://docs.overturemaps.org/blog/2026/10/21/release-notes/
+Per-source attribution: https://docs.overturemaps.org/attribution/#places
+
+The catalog retains qualifying freight, industrial and sparse commercial records from the Places exports,
+keeps the GERS ID, display name, category and coordinates, rounds coordinates to five
+decimal places and groups the records into 5-degree tiles. Catalog
+transformation: 2026-11-26.
+
+Places includes data contributed under CDLA-Permissive-2.0. See the
+accompanying agreement. Data from AllThePlaces is available under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/).
+
+Copyright 2024 Foursquare Labs, Inc. All rights reserved.
+Foursquare data was transformed to the Overture schema upstream. See the
+accompanying Apache License 2.0 and Foursquare notice.

@@ -45,6 +45,7 @@ M.LONG_HAUL = { 20, 60 }
 M.LONG_KM = 300
 M.FILTERS = { short = M.BANDS[1], medium = M.BANDS[2], long = { M.BANDS[3][1], M.LONG_KM } }
 M.DISTANCES = { short = 1, medium = 2, long = 3 }
+M.FREIGHT_TARGET, M.FREIGHT_LIMIT, M.FREIGHT_MIN_METRES = 5, 6, 250
 -- Town need: a seeded start between NEED_LOW and NEED_HIGH, plus CHARACTER_BONUS for the good the
 -- town is known for, less what deliveries took. Always between MIN_NEED and MAX_NEED. The start
 -- leans a little above the base, so most towns have something worth carrying and red is rare
@@ -131,6 +132,7 @@ end
 -- What a town is known for: cities want parts, and other towns are seeded as building towns
 -- (bricks), farming towns (water) or neither. Returns the kind and the good, or nil.
 function M.character(place)
+  if place.type == 'business' then return nil end
   if place.size == 'city' then return 'city', 'parts' end
   local h = hash01(place.id .. ':character')
   if h < 0.3 then return 'building', 'bricks' end
@@ -142,6 +144,7 @@ local function clampNeed(n) return math.max(M.MIN_NEED, math.min(M.MAX_NEED, n))
 
 -- The town's need for a good before any deliveries.
 function M.baseNeed(place, good)
+  if not place then return 1 end
   local _, known = M.character(place)
   return clampNeed(M.NEED_LOW + (M.NEED_HIGH - M.NEED_LOW) * hash01(place.id .. ':' .. good.id .. ':need')
     + (known == good.id and M.CHARACTER_BONUS or 0))
@@ -151,7 +154,7 @@ local function needKey(place, good) return place.id .. ':' .. good.id end
 
 -- How much of a town's need for a good recent deliveries still take away, now.
 function M.saturation(needs, place, good, now)
-  local entry = needs and needs[needKey(place, good)]
+  local entry = place and needs and needs[needKey(place, good)]
   if not entry then return 0 end
   local age = math.max(0, (now or 0) - entry.at)
   return entry.drop * 0.5 ^ (age / M.NEED_HALF_LIFE)
@@ -173,6 +176,7 @@ end
 
 -- Whether a town is short of a good now, and the seconds the shortage has left.
 function M.shortage(place, good, now)
+  if not place then return false end
   local window = math.floor((now or 0) / M.SHORTAGE_SECONDS)
   if hash01(place.id .. ':' .. good.id .. ':short:' .. window) >= M.SHORTAGE_CHANCE then return false end
   return true, (window + 1) * M.SHORTAGE_SECONDS - now
@@ -212,7 +216,7 @@ end
 -- magnate.lua): that share of each end's multiplier is added on top of the usual capped bonus, and
 -- the quote's baseBonus is how much it added to road.
 function M.quote(job, units, needs, now, shareAt)
-  local good, from, to = goods.get(job.good), places.get(job.from), places.get(job.to)
+  local good, from, to = goods.get(job.good), job.origin or places.get(job.from), job.destination or places.get(job.to)
   -- The special delivery pays special.PAY_TIMES what its load cost (special.lua).
   if job.contract and contracts.get(job.contract).special then
     local cost = special.cost(good, units)
@@ -234,9 +238,10 @@ function M.quote(job, units, needs, now, shareAt)
       factor = factor, need = 1, road = road, baseBonus = extra > 0 and extra or nil, shortage = false, jackpot = job.jackpot,
       level = job.jackpot and 'sweet' or 'normal' }
   end
-  local need = M.need(to, good, needs, now)
+  local town = places.economicTown(to)
+  local need = M.need(town, good, needs, now)
   if job.decent then need = math.max(1, need) end
-  local short = M.shortage(to, good, now)
+  local short = M.shortage(town, good, now)
   local factor = math.min(M.MAX_BONUS, need * (short and M.SHORTAGE_PAY or 1) * (job.jackpot or 1))
   local extra = M.baseExtra(shareAt, from, to)
   local road = M.roadBonus(from, to) + extra
@@ -303,7 +308,47 @@ end
 -- least one job is decent: if none pays its base rate, the best one is raised to it. distance is
 -- the Distance filter (see DISTANCES): its band holds every town job, and a job that had to go
 -- outside it, for want of towns that far, is marked outside.
-function M.board(from, seed, needs, now, distance)
+function M.freightDistanceAllowed(from, to, estimatedMetres)
+  if from.type ~= 'business' and to.type ~= 'business' then return true end
+  local metres = estimatedMetres and estimatedMetres / places.ROAD_FACTOR or location.distance(from, to)
+  -- Leave room for the rounding error of a point projected exactly to the threshold.
+  return metres and metres + 1e-6 >= M.FREIGHT_MIN_METRES
+end
+
+function M.board(from, seed, needs, now, distance, candidates)
+  if candidates then
+    local out, cargo = {}, goods.carried()
+    local bands = M.FILTERS[distance] and { distance } or { 'short', 'medium', 'long' }
+    seed = tostring(seed or 0)
+    for _, name in ipairs(bands) do
+      local band = M.FILTERS[name]
+      local picked, seen = {}, {}
+      for _, d in ipairs(candidates(from, band)) do
+        if d.place.id ~= from.id and not seen[d.place.id] and d.km > band[1] and d.km <= band[2]
+            and M.freightDistanceAllowed(from, d.place) then
+          seen[d.place.id] = true
+          picked[#picked + 1] = d
+          if #picked == M.FREIGHT_LIMIT then break end
+        end
+      end
+      local offset = math.floor(hash01(from.id .. ':' .. seed .. ':' .. name) * #cargo)
+      local best, factor
+      for i, d in ipairs(picked) do
+        for n = 1, #picked == 1 and #cargo or 2 do
+          local index = #picked == 1 and n or ((offset + i - 1) % 2) + (n - 1) * 2 + 1
+          local good = cargo[index]
+          local offer = job(from, d, good, seed)
+          offer.id = 'route_' .. from.id .. '_' .. offer.id
+          offer.origin, offer.destination = from, d.place
+          out[#out + 1] = offer
+          local f = M.quote(offer, 1, needs, now).factor
+          if not factor or f > factor then best, factor = offer, f end
+        end
+      end
+      if best and factor < 1 then best.decent = true end
+    end
+    return out
+  end
   local only = M.FILTERS[distance]
   local reach = only and only[2] or (not M.CONTRACTS and M.LONG_HAUL[2]) or M.MAX_KM
   local list = M.destinations(from, math.max(M.MAX_KM, reach))

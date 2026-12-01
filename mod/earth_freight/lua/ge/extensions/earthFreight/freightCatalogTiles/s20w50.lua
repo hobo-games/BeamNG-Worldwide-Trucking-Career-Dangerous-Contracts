@@ -1,0 +1,1277 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0014a712c5a942e6a1ea460d40a570d1	-16.66911	-49.32272	9	RODOBEM
+001d05dac6a44af1bad7901d91a57c0b	-17.98929	-46.90587	9	Eletrozema
+0039a224029244dbb9871f3ca13cc093	-17.20752	-46.87243	9	Minas Indústria e Caldeiraria
+00450d3f9f544761a449762de1b9eef2	-15.89490	-48.05257	9	Ra Casa Das Portas AutomÁTicas
+005f2343fc4740ef8705bdf91a40346f	-16.77584	-49.30536	5	Az Assessoria & RepresentaÇÕEs
+005fb196c3e9402ab08c52f18190b9e5	-19.77420	-47.92735	9	Ibranox
+0061dc27c1c343e5916293b0b20feafe	-18.89877	-48.26773	9	Daiwa do Brasil
+007dc5be318a42d69fc59e5684e5001e	-16.63937	-49.24335	9	Brasif Máquinas
+0086da994cbb4328afb9539da0f63512	-18.62071	-46.50085	9	Sercom Serralheria
+009340d5522e4084a7e9664e6f2e7707	-15.81928	-48.10884	9	Vidroloja
+009823c14f484c9eaf14cff87f4d8a44	-18.95511	-46.99412	3	A Tropical Materiais para Construção
+0098b58596d74dac94c0640f983b1278	-19.76014	-47.98931	9	Serralheria Morumbi
+00a3d480aa7b40e98de7ab28fccf3d04	-16.71898	-49.34486	9	Fieza Solucoes Industriais
+00afba1376e9443eaa9d04a048543ecb	-15.53599	-47.32090	3	Materiais de Construção So Lajes
+00bbb8349b9a41fda9a3057257633d08	-16.70271	-49.32319	9	Cartonagem Almeida Castro
+00bbd7eb847241d982a001b2778d164f	-16.34182	-48.91849	9	Teknopar
+00c547060c2d4212a21ee4811dac617b	-16.67950	-49.30701	9	AgroColheitaBrasil
+00c98a7a32d44609a0ed3a9cb3d07364	-16.62365	-49.22262	9	Gelo Goiás
+00df6b76589c4dc09f1fe7938fd6a1bb	-15.77969	-47.92973	3	Pecol Materiais de Construcao
+00eeb9a192c0447b81c16cff4e701020	-18.87947	-48.26910	9	ReR Usinagem e Manutenção
+00f5befaa93243ac9054a437686eefcf	-16.67163	-49.28992	9	GRC Têxtil
+0119c796504b485684e92e22f5eeb418	-15.80307	-47.96583	9	Pinheiro Ferragens
+0121694852bd462892f837fdbda6c3f2	-19.76382	-47.98976	3	Multiforte Materiais para Construção
+013118eddd844fd99122f9c11a4dd8e6	-15.69911	-47.88031	9	Cimento Tocantins
+0146a3ed89ed4171b2f6e6bd481d2e58	-19.57844	-46.93501	9	TORNEARIA Santo Antônio
+014e171dc49b4ce699fd2d8655a16fe5	-15.80199	-47.95203	3	Home Center Rezende - DF
+016fb30634ee487cab63aa191c098133	-15.81702	-48.02017	9	Vidrocenter Vidros Temperados
+017cfe67f78c479ca96a3a3ea0f922c7	-16.50300	-49.42646	3	Araguaia Construção e Ferragens
+018ab2954df94f1697796dd5f52c1481	-16.48559	-49.30918	3	Dicasa
+019e437a9797455e99f844f072124e03	-19.77468	-47.94461	9	Sevimol Ferro e Aço
+01ab8146231041219cb64d4ab75f3a3e	-18.63157	-46.49726	9	Hs SoluÇÕEs HidrÁUlicas - Kit E Bombas HidrÁUlicas
+01bbf67d00db4c84b746e2085b97359d	-15.79610	-48.15032	9	Paredes Betel
+01cb86582f9c41f4b2d835686c2600a8	-16.00400	-47.99077	3	Ribeiro Materiais para Construção
+01d04ab137b1445bacaba596d403815d	-16.37760	-48.96298	3	Madeli Materiais para Construção
+01de973db83848cf9fad2b8f7b847b99	-15.16032	-49.80437	9	Moinho Braga
+021c9488536a4a84ac5413fd2d5b6919	-18.90304	-48.29484	9	Portugal Alimentos
+023cecbb637d4fd18174a90f7cf948ff	-18.15968	-47.95419	3	Rede da Construção
+02468987db6645b2af8543c46d37bc67	-15.30803	-49.59383	3	Comatel
+0255ecc972604ef187b102a11563194f	-16.73045	-49.24791	5	Movimento Logística
+02587f681aa14811b420710ccba80b04	-15.80453	-48.09118	9	fox churrasqueiras
+029d024f1a6c40208877f54f54374db0	-16.74939	-49.32887	3	Nacional Telhas
+029d602fedfd4f5abfff3841dcdea24a	-16.70849	-49.34917	9	Cooperativa de Matérias Recicláveis Goiânia Viva
+02ca6d2f9c714e30bf7d33b08b85026e	-15.93316	-48.16928	9	Maqcenter
+02d15bc18da6409fb210c736a734e78a	-19.03742	-46.15174	9	Tapecaria Dois Irmãos
+02d16f8511284c18b5d57f4619694f16	-16.80015	-49.30948	3	Imperial Forros PVC
+02dc258e82ab4a9db8623551c251b06e	-19.72634	-47.91309	3	Materilar
+02ef08ca9b6a43debe0ac2e7a12e5efb	-19.58006	-46.93449	9	Nobrinox Metais Nobres
+02f7198a111243538b6b61e9c71396a9	-18.18065	-47.93842	9	Ferruccio Carrocerias
+02fe0f8443b640edbf7f1d8b4967a9fe	-16.83536	-49.36874	9	Premium Confecções
+03267fe2d90749fd994b3efccc1e0903	-15.79262	-48.14894	9	Etitec Indústria
+032c6b1752354c08a46c7c2ac8d3a994	-17.30812	-49.02928	3	Depósito Margil
+0341257fe0494abdad1ba8bb915b6c18	-16.32115	-48.95786	9	Espaço Moda Casa
+0368f598c9dd4cbc9a481dab70574de2	-16.76590	-49.24484	5	Mylog Logística
+039910beb68a4e4bbd7fce79c52c762e	-15.75388	-49.33264	9	Betral Joias
+039ac212017e440994e8bd22fcbbbd5e	-16.71312	-49.10758	9	Larco Petróleo Base: Goiás
+03a14c466c824ed9ac59277d41498e4b	-16.67726	-49.30720	3	Rodrigo Tintas PIO XII
+03a61f7e0a3d4559bcd58c91f0bf1337	-19.69992	-47.65035	9	Magnesita
+03bf879a7fd8412ca778b26c21574b23	-16.65088	-49.33424	9	Nathusa Transformadores
+03f2a45d786345559996c171c1075b07	-15.71100	-47.87430	9	Serralheria Metal Vargas
+0419a5b157b745a2b82dc74cb8cfbc39	-18.88859	-48.25373	3	eletrogeraes_com_varej_de_mat_
+0420dd8a510445cda51b43b8d136a181	-16.35995	-49.49496	3	Mc Distribuidora de Materiais Elétricos
+042fc9c5655b4223b7418278f78b3580	-18.94307	-47.00055	9	Bernardão Materiais para Construção
+04b33debedc5460b92a4c77cb41a3615	-18.17678	-47.95419	3	Expansão Material para Construção
+04d30e45a19942d197ba22831e02cbb0	-15.61899	-47.63748	3	Lojas Clientes
+04dcde8dfa0d419595c1f6367e7cbe8f	-18.86766	-48.87242	5	Carona Uberlândia
+04e147e280384f649e8986bd7d7cc0b6	-16.02769	-47.97800	9	Nobre Inovações em alumínio
+04f12ccd76ca4f08920c472681c4e32d	-15.54801	-47.33625	13	Atacadão - Formosa
+04fb5d46081347b58aea5d5762260912	-16.71392	-49.24066	3	Hydrofer Material para Construção
+051d0422b4344425b4a26434babaa787	-19.78470	-45.68338	3	Vidraçaria Megavidros e Esquadrias
+052bef4d5913411ab47ef64bc553affc	-16.74955	-49.28890	9	Casa Park Telhas de Concreto
+053838f4debe4e10898a7d2fca9cc66e	-16.73558	-49.34392	3	Embac AcÚStica
+05520bc9b861423d824833a954657632	-18.47203	-47.19778	9	Madeireira Pica-Pau
+055d5253535d4a7d855fe57a8ab27dc2	-18.90336	-48.26658	9	Brindes e Cia
+055fd93191dc43bd8c5d7b62f2556d76	-18.59742	-46.49110	3	BMC Pisos e Acabamentos
+05656edd96e643fa8f4bbc1e32e1738a	-18.92346	-48.27121	3	Casa Dexco Uberlândia
+0571bdb4ce364cffb4690edc6616379a	-16.27952	-48.93836	9	Refrigeração Esquimó
+0582dd175ea444269d53dc2bd5617254	-18.88158	-48.26460	9	NISARTE Instalações Comerciais
+0590eb62e7e74815ae457fd6b39041bf	-19.96492	-47.89276	9	Mosaic Unidade II
+05c798956e384428bea48b9c84db7e92	-16.80718	-49.32949	3	Comercial São José Materiais Para Construção
+05cd3f83a98c40eca43d274630641da3	-19.31543	-46.04930	3	Ferreira e Dias
+05f3cf7f5f144792be204ec2711420fd	-18.65277	-48.20110	9	Ebba
+05f8bc7fccba416aad838aa6d2ff78f3	-16.71936	-49.25785	9	Elétrica Fidelis
+0617c32d84b94dd9a3df476080339294	-16.68254	-49.32232	3	Portas Wegner
+061d28f9fa1443ba88c6a5db8fbc47a1	-16.72487	-49.27052	9	WDTA Automação Ltda
+0621d2dca9ff496c9407646ecb22e2d3	-18.98442	-49.43967	9	Esquadro Móveis Planejados
+0629898900994afa995029bf80c33e9a	-16.31135	-48.94368	3	Hidroluz
+062df0bb16c440b38cf096cfaa2bc829	-16.40696	-48.97752	3	Premoteck Artefatos de Cimento e Transportes
+065bda256ae747ee974265a4beef6a95	-18.21581	-49.73617	9	rmmotos_
+06baeed7b80248edb04fa8325c57cb49	-16.72711	-49.24663	3	PlacoCenter Goiânia
+06c0a7acd32d4e5f8d46f5390d531934	-18.39526	-49.20079	3	Madereira Santa Maria
+06c6f0ebc12f4be7b37c0b7e4b48e8b6	-18.60984	-46.51319	9	Brazcar Veículos Especiais
+06cfd1372f194d6c8f12bd3eca55d16f	-17.73362	-49.11545	3	Comercial Romano
+06e1dcc02cf046a28971f7fceb9a22bd	-19.86880	-47.43160	9	Frangão Ferragens
+06e23a4b46d04521b1a7941d9f9f26f6	-16.29086	-48.95423	3	Casa da Ferragem
+06f546f27bb44ae09634f0ececb4430a	-15.96987	-48.02624	9	SAAFE
+07081948bc5346dc8608f2e54b7dce8a	-15.89562	-48.14984	9	Seara Alimentos
+072c856bf93a47ae83c6250645d6935a	-16.34138	-48.92223	9	BHM Service
+073954da29b448f89cc15e584facb486	-17.74578	-48.62591	9	Fábrica de Boias
+073cb2eab7dc42fcb6c4736eb7f15df4	-16.48069	-49.09207	9	MF Car Auto Parts
+07629d73dd674337bf57d3eb0371ad26	-18.57119	-46.50066	9	Casa do Serralheiro
+0784bc5461934bc99742a5b93fddb78b	-16.63669	-49.27842	3	Planeta Cores Tintas
+078d7d3e17814c8387bd421f43086b43	-18.91113	-48.26646	9	Relojoaria leal
+079a0eac50c9482f90732a19067e6664	-19.59066	-46.92383	9	RL Brindes
+079e1357880f451f9d2280a164b670c5	-15.78113	-47.98780	9	Fisioterapia domiciliar
+07a941b5fca84e858f955d9ab1d75214	-18.58415	-46.51861	3	Show Room Acabamentos
+07adc27359e04f5392709cf101615354	-18.94043	-48.18563	5	Konita Brasil
+07ceee1010ee4d06891ff2ee3a375dcd	-16.63874	-49.41152	9	Bella Sombra Ombrelones
+07d95a39a9c64156858c836de42e60a3	-19.00776	-45.95987	3	Di Materiais de Construção - Novo Horizonte
+07d9f51651494e5bb4299cf80f4ba11b	-15.80141	-48.05489	3	Dinâmica Tintas
+07dd53b8d9994ade9d0d46ac93d9c9ad	-18.64384	-48.19788	9	Flamante
+07edb6260bbf4b929ac1f8f6e5d06ac2	-18.98058	-49.45139	3	Madeireira Colombo
+07f0c44c15894b4ca14a995150f97396	-16.67915	-49.25647	5	Elvisfretes
+08388e1c0919443ba083559e73fd2a23	-15.86134	-48.07321	3	Gravia - Loja Samambaia
+08640a6ab15547c5b49c65a7fdbb1e48	-18.87043	-48.87020	9	Pré-Moldado Boa Vista
+087913b672c8417585ede5094ef1de0b	-16.35141	-46.89377	3	Lages Forte
+0888e2a25d7c443fa9ea30fd9285be71	-15.77842	-47.92864	12	Viacao Sao Cristovao
+08b2d671c91c4ba186c036fa556bd875	-16.02259	-49.80634	3	Tudaço
+08b7fadd1ec447f78fed8d501646508a	-18.39925	-49.20087	9	Sermon Corte e Dobra de Chapas
+08ba6a85dfd64366b337ed31c6823924	-17.84160	-46.52133	3	Rimaco Materiais de Construção
+08e6a538b0e74a978436d1585a72d294	-16.05624	-47.99288	9	José Alberto de Moura
+08fbe995b89f4a71aed89415405ce24e	-17.29398	-49.02204	3	Norte Distribuidora de Cimentos e Materiais de Construção
+092f7bf7c02046369826bc05b5797ad5	-16.00466	-47.99422	9	Diamante folheados ofc
+0931f44a04254fcaab462ed53031d194	-15.80308	-47.96355	3	Espaço Smart
+09454cff960d4cdaa282d132aaaf020b	-15.80599	-48.12919	3	Eletrica e Hidraulica Martins
+096b7e9df6b049b9bbc49752b30342ac	-16.73286	-49.36445	3	Ferragista e Materiais de Construcao JK
+098fcf3bcfde478b834d9664186da4dd	-19.60400	-46.94838	3	Murilo Calhas
+099433c6e19d4465b9248c8530cdc4e4	-16.62659	-49.35196	3	Sebba
+0996079c905144fb8b5a714a9fa69b54	-15.79923	-47.95088	9	Mecânica Platino Ltda
+09aeb2909b4a4ee7b7266e323e5cd037	-18.59571	-46.52326	3	Alumibox
+09b45a29eefd4a6a9102bff98b3bf704	-18.90047	-48.26095	5	Nutrafeeds
+09b99c2c5090420eb8ff25de5b07e284	-15.79613	-47.98152	9	Conceito Esquadrias e Vidros
+09cdb0f16b2f4ebcba03183b3928fa8c	-18.97369	-47.00662	9	Inovação - Estruturas Metálicas e Serralheria
+09fc66b607f747d0bb9855dd53345e09	-16.69771	-49.09094	3	Rezende Materiais para Construção
+0a0abd562e4b4b67b4fc6796cc9b9954	-19.87709	-47.44143	9	Serraria e Carpintaria Mad Marques
+0a169b8727914d4dbd13c4c46f20707b	-18.90960	-48.30861	9	Global Inox Industria E Comercio
+0a2a10b533874e4ca40c5e9aa7fcef0b	-15.82313	-47.90075	9	Arte Design
+0a368a8276d8419ca73388141801799c	-15.79153	-48.03495	3	FB AREIA E BRITA
+0a42ab29b2cd4c12ab5554e51b73cae6	-17.21776	-46.87968	3	Designer Acabamentos Materiais de Construcao
+0a5e634e488248dfb8950e3f22a3e1dd	-18.89189	-48.29828	5	Lava Jato Dom Luis
+0a67d188715f4f17986727dbba57c27b	-18.40839	-49.20222	9	Serralheira LM
+0a752bcd75c5492eaf555a2735bbc172	-16.31227	-48.95852	3	Depósito Maracanã
+0a8f9ec50ad0443a820ee402279b3b4d	-16.71808	-49.25112	3	Eletro Jorge - Materiais Elétricos
+0aa4edbd3cd646c7bfce31e0b904e592	-16.66306	-49.30612	5	Transpress Transporte Expresso
+0aed7789be924c8d8ac3d24a039e8ab5	-16.80397	-49.26151	9	Indústria Alimentícia Liane
+0afc63f80e8f451c83f463f32e6e9f1c	-16.81565	-49.21919	9	Brasportas
+0b0b29072e5640e8bad0260d48591bd9	-19.14989	-45.45831	3	Comercial Império
+0b15b8af62604792b2662c61ead7fbeb	-19.74272	-45.25960	9	Madeireira Souza e Vaz
+0b1813c5d0fb4be1a3dd4c05e2cedd90	-16.63756	-49.51550	3	Construvitor Materiais para Construção
+0b2646d84c8b4de2bd901329f38020aa	-17.71137	-48.16179	9	União Gás Ipameri
+0b27269d6adf4c49949e1674bb53f8e3	-19.30611	-47.53271	9	Grupo HortSoy
+0b2da3b9c266419db6e6675597db6ae4	-15.82117	-47.95644	9	Ignite Motorcycles
+0b3a20335f034064b8d21e6e24cc27d6	-15.83030	-48.05337	3	Polar Tintas
+0b52b50dc7a04884a5d68300e6d92cab	-18.89468	-48.30833	9	Alternativa Esquadrias
+0b87a22e35724bfebca5ab6909d3a03c	-18.58600	-46.51230	9	Aviamentos e Utilidades Feira das Máquinas
+0bc1dad516d84a90b06a47043b7ca72f	-19.96211	-47.89401	9	Fertilizantes Heringer
+0bcc9f6278b74a7db5b22e2312929e76	-18.20706	-45.22785	3	Requinte Acabamentos / Três Marias - MG
+0c0a2efb2d614a2bb14384b5ab9e5140	-19.57938	-46.93369	3	Depósito Guimarães
+0c0d01b827cf4fb8aac83a0edaec11cc	-16.64592	-49.48422	9	JR Locação de Equipamentos
+0c54f08102de4d13bafa6a70b294a5f6	-18.25482	-45.22683	9	Biobrasa
+0c5a6f662303409c95c0cf9d8f9daf94	-18.16825	-47.92187	3	Brasmix Engenharia de Concreto
+0c5dc9499a9844a9ab6bb167ac948bc4	-15.54480	-47.32882	4	Fitness4all
+0c6435387cf84d31b3c6feafb793c405	-18.64421	-48.18161	3	Tintas MC Araguari
+0c78a4000c7b41f49c9fbe9861e53a60	-18.90723	-48.25279	3	Nova Aliança Materiais P/ Construção
+0c83495c6c79420195ecd2bebaea8bab	-16.79516	-49.25638	5	Movah Group
+0ca6bc45e5494ec185eceb3cacf0342e	-16.37642	-46.88679	9	Só Aço
+0cc367c41283491bb8ad022b6652ebdf	-15.87591	-48.01466	5	Ecoema Logística
+0cf14b1369f4408ba81f2d7ed331f7c9	-15.29459	-49.59524	5	Valteir Junior Transportes E Terraplenagem Ltda
+0d05f77074d442d397c3251371fe29e1	-16.38356	-46.89916	9	Transportadora 2000
+0d23e193f2b545c7a71f47221772e066	-18.59918	-46.51515	9	Volkswagen
+0d33b7fc7eda471abb3eaf439a04fbb8	-17.20947	-46.87530	3	FilmCar Som & Acessórios
+0d44b5e4c6eb43f6b928d7e9a48fc789	-16.82318	-49.27424	3	Eletro Oliveira
+0d6e8e8bb0a14b029f364d726ca316c9	-18.95261	-49.45374	9	Extincêndio
+0d7f47e792594fafa16e4bf9d2eb000f	-18.59548	-46.51480	3	Abc da Construção Patos de Minas
+0d81d1a1100d45768a93be7cb39beac7	-18.97330	-49.46281	9	Eletrosom
+0db2890b7760401b84ee67746a901c64	-16.02546	-49.78637	9	Eletrônica Vitec
+0ddb0605cd5a42b2b4c389bf7c2cae12	-18.93808	-46.98646	9	Agrocafé Irrigação
+0dfa3cc05ed740079d70266a7df2bbbc	-16.40128	-48.92586	9	Alisul Alimentos
+0dfa9ba838634762967a2ba49d0b8686	-18.40181	-49.21179	3	Paredes Betel Itumbiara
+0e2a133e661a4a2e9f1b4983e889178c	-19.75849	-47.90536	3	Construshop
+0e4cc8e6a5ef4dadbf23953c745ed747	-15.79509	-47.98600	5	Grupo Voetur
+0e67b23cab8344048bc1de16fe49b2ee	-18.72524	-47.50623	9	Polícia Militar - Monte Carmelo
+0e925261b7034212a16219f2cbcb6d07	-15.88404	-48.11391	3	Samaforte materiais de construção e acabamento
+0e964a29252c464ba0e197127bbfd9bd	-16.81061	-49.28065	9	O Rei do Piso
+0eb6cb6728344ae2832c81942b3e9ccd	-19.86348	-49.76898	3	Comlar
+0eea2a73ede14804bdb3f0107dbee21f	-19.60130	-46.94652	3	Abc da Construção Araxá
+0eebfe8a464f448fb0ebd178838ee2b9	-15.55992	-47.31913	9	Nativa Agricola
+0f2888c5465b49e595f9c824c2aae4ba	-19.45964	-45.59933	3	Constril Material de Construcao
+0f71b66d00de4eccb3e1369964f07f77	-16.36897	-46.90199	9	Casa das Mangueiras e Conexoes
+0f79aedbf00f4ca2980b858db3dd4a18	-19.31576	-46.05536	9	BulkBrindes
+0f95a9f8903b4f6989a4254f24edff9d	-17.33777	-49.92548	5	Máster transportes
+0fd58f0ef68b4e23b9a88024dfbf282c	-18.60089	-48.69450	3	Casanova Materiais para Construcao
+0ff0ff7825be48808bedfea8fc08c738	-16.69061	-49.10848	3	Shopping das Obras
+1001abcdb61b428ebac4aea823cf7af2	-16.08379	-48.50136	3	Shopping Do Porcelanato
+101064ca73074d27aa895eea5285da21	-16.82426	-49.70352	3	Osmar Materiais Elétricos e Ferragista
+1025d26d7db44f2aaedde4b37f5f688e	-16.76990	-47.61772	9	Freitag Performance
+105df763857d4c719bbc82393e4a3746	-16.69621	-49.27484	5	Rs Mudanças e Transportes
+10744bf40e284b37bd4aa011dd634f47	-17.13604	-49.99420	9	Denusa Destilaria Nova Uniao
+108f96bb36a24332b9a5e88d16eb5b5a	-17.74262	-46.17658	3	Cazza Acabamentos
+1098e966cb0543c28306a2456d84a002	-17.31404	-48.27884	9	Loja Real
+10c23b3f1f734106a126f7890250d47c	-15.45995	-47.62489	5	Carlos Saraiva Importação e Comércio
+10eb1393e31840c684a740bde237015c	-15.83341	-47.83051	5	CCR Comercial e Importadora
+110958b49b8a4e49a5eea560a0cfedba	-16.37928	-46.88525	5	Vidros unai
+111cf743e65b488890806cc88b002eb7	-19.77042	-47.92696	5	Transportadora mais rapido
+1149484fb42a4adf83a85abfaf4fb25a	-16.66816	-49.17984	9	Gaiolas Advance
+1153ac06e5d543f6926ffe24d6c43a32	-16.14908	-47.94559	3	Obra Fácil Materiais para Construção e Acabamentos
+1154daf99a3041b49fc36c73552b1af4	-16.05960	-47.98238	3	Golden Telhas DF
+115b19be73de41fb8ae34de6bbadfb97	-18.88779	-48.25326	3	Pinta Mundi Tintas
+116ee799773c49deb7e1dff97fd86b0e	-16.40515	-48.93169	9	Pontes Construtivos Metálicos
+116f5f05582e462d965fcfd30fa0ac92	-18.94268	-48.30280	9	HW comunicação visual
+117f487a5a3240ada12ef08eeceb5582	-16.64574	-49.50481	9	Eletro Metalúrgica Prisma
+1196b00c9c484392aedc49c4a64eed3e	-18.87862	-48.30218	8	Uberjato Jateamento e Pinturas Industriais
+11c46aa17f044267ad244792a50172c7	-18.91435	-48.32506	9	Troia Calhas, Rufos e Ferragens
+11ffbecb22b44b3781f00c6d0d0db54d	-15.80131	-48.12234	3	Construcel Materiais de Construção
+121275573f934e8f9c325db9a0308d70	-16.40837	-48.92170	9	GSE Automotiva
+12330503356c47fc98e71469f46cdeb4	-19.15489	-45.45757	9	Madeireira e Serraria Gamba
+125134d40e0a408896971c8e990b43ff	-16.46680	-49.94707	3	Bom Preço Materiais para Construção em Anicuns
+1274f3b255e34e5587860b4a8ccda080	-15.79217	-47.84575	9	Studio Lena Vieira
+12c41ffb3e1f46aaa87ebba713b4f7e9	-18.95583	-48.23273	3	Lamonier Distribuidora de Material de Construção
+12c43b1ff00940da99605fc871c990dd	-19.21632	-45.00028	9	MBM Eletromotores e Serviços Elétricos
+12ccfa86c5384d628a6c79e26ec83f21	-18.64285	-48.17614	9	Guindastes Araguari
+12f3b91f850e4dfaaf6d76e1247f1f71	-17.71295	-48.15889	9	FerroAço
+1307aec68dd8446ba0d9cd2b21a4c7b1	-16.09438	-47.98192	3	Atacadão do Piso
+131d42fde1a64bbeb70c8ebd093771ff	-16.03127	-48.06773	12	Estrada de Ferro Noroeste do Brasil
+1346a47d7f614d7b9a3b51578b480195	-15.45100	-47.61470	3	Conexão eletrica e hidraulica
+134cbb9767104d21abe8be8fbe70f4f5	-15.65940	-47.78937	9	Indeletra
+13556509751b4fb1baa3c9f715628d7e	-18.66124	-48.20546	3	Constrular Ferragista
+13da04c39d2347ef832fd59ce07a2dbb	-16.68959	-49.10891	3	Tudaço Senador Canedo
+13ff5a3052d04f49ba837e1b59a2847c	-18.77822	-46.38623	9	Raro's Alimentos
+14001b7bf7714b29a0aad2991f0887d3	-18.39599	-49.20275	3	Dois Irmãos Materiais para Construção
+140f2f1063c345269f3ecb2ed73e19df	-19.58111	-46.94699	3	Construmix Araxá
+141ff98c2a5c43bf98f69e592057879e	-16.66854	-49.30361	13	Kalunga
+145725d7e9cf4c5f9fd8c311f75d27d2	-18.92048	-48.25418	5	Sollo Transportes
+146bd78a671945b6bc394de2f76a986d	-15.32688	-49.11742	3	Ponto Quatro Acabamentos
+1488681f2b2a402e953780ab09906ca7	-16.01075	-49.80144	9	Premier Alimentos
+14a0642dcc1244f48162879cb3584af2	-18.91094	-48.18691	3	Loja Dunando
+14a98b91e4904c2190021d101a482cc0	-19.75672	-45.26640	9	Delícias da Dri
+14e1b8795db54df18da0ef14dff1b498	-15.81435	-47.88992	9	Opto
+152a6fc6f5df4077b65267a7ff3250ef	-19.04506	-47.91712	9	Serralheria silva
+154b2c18a70d443ea4e5a78bac0f2b18	-16.72329	-49.32193	5	Fretes Santiago
+156bb48d43ba4fda820cb0b4d000dbf3	-15.75765	-47.89384	3	Fercon Construção e Utilidades
+1570e1796a7740449823ce8f7dfc90f7	-16.35181	-46.88458	9	Serralheria Do Marrom
+158c41cbd3cf4192a66eb2fa29973e10	-16.70289	-49.23393	5	GCI Trading
+159232daa94945a194ca5fab25344086	-19.61732	-46.93560	9	Kasa dos cartuchos
+159e2baf90304e3fa3fd2b5bb6109866	-19.11223	-46.68022	9	GA agronegócios
+15b79526313f4a57982cc4325dd7e8f3	-15.55982	-47.32390	9	Binatural
+16018ee95f6e482b8f0ac4c613e1dfc5	-18.97391	-49.47185	3	Semacol Madeireira e Materiais para Construção
+16029c64242e4aa8b68173b292a41d7b	-19.54250	-49.49107	9	Rações Agroverde
+163e68b79b5b4f3f8455ab4b2eeeda2f	-15.56702	-47.33375	9	Geladinho Gourmet Água na boca
+166a69f801994985b3c856558c0b5a42	-18.86680	-48.27181	5	CASEMG Uberlândia Mg
+16780a9d7611477ca9481ed8e6337f2f	-16.65852	-49.19579	9	Lima Ferragista
+16cc22a627294f5da6d96d0989c57ebc	-18.73255	-47.69869	9	Serralheria Rodrigues Estrela do Sul
+1730c2e95bba4b02af0a26ab5fb55acd	-15.73282	-48.26778	5	Mudi Log Mudanças E Transporte
+173a121bd24942feb53c86c80a7a5342	-16.49042	-49.09800	9	Tecnometal Tanques
+176fa3e18ef742f4b6a56d9508f21185	-16.35624	-46.89905	3	Noroeste Tintas
+17971b6ecf8745a0bf356258de84f477	-16.25116	-47.90948	3	Pré-Moldados Fogaça
+1814db5790ae4211ba2529b20e1d79c0	-15.90161	-47.77078	3	Ferragens Df
+1848bfef80094642b8f9d267b59fc72c	-16.64463	-49.31093	5	Logística Centro Oeste Sanches
+189ae2a5c5064e5a9cb91648287abe67	-15.90489	-47.76241	3	Casa de Madeiras Brasil
+193453ffa096453f9b45474bd641e8be	-19.87883	-45.00923	9	Minas Espuma
+197d1d9aff724723a004a8830507565f	-15.84081	-48.02215	5	Alex transportes e Mudanças
+1985ee3d980e46419dd591c46dc665ce	-18.40427	-49.20182	9	Maeda S.A. Agroindustrial
+19bb5874d4894e75b906cbf612270f37	-15.58953	-48.18462	9	Avetec Industria e Comercio de Alimentos
+19fd7b7c202645bdbbf9caa629585d8f	-18.14080	-47.91918	9	Catalão Borrachas
+1a0b404cd8714fc6b64fbf9c2d21fdf8	-18.61809	-46.50807	9	Setta Energy
+1a3b064499124c57a6ef40d40464ba76	-15.83803	-47.98659	3	Leroy Merlin
+1a5fe8a9f1ba4ea5ab7140113599ad85	-16.73541	-49.26419	5	Duas Rodas Logística
+1a6868b2467d4c7190f61cceea435dcc	-19.30055	-48.91342	3	Marmominas
+1a9d15132f9c4a56b050b66223e157c8	-18.15098	-47.93286	9	Lajes Oliveira
+1abdb053ad5441958b77e27b76d0672e	-16.59143	-49.39739	9	Sferarol Rolamentos
+1ac1ee4ae6414bf08785f0eefa844562	-18.41847	-49.22423	3	Tintas MC - Itumbiara
+1af3747c08b84a8fa7c1debea237d348	-19.83226	-47.42610	9	Arko Fertilizantes
+1afe97f986be4e30a9cd923cf96fe99c	-16.64445	-49.31836	5	Transportadora Do Valle
+1b32e9f8efc248668dc6ce5f127f6355	-17.74378	-48.59141	3	Madeireira Goiás
+1b7f8364deb54ef7becef9159ecc2cee	-17.73492	-49.11489	3	A Predial Material de Construção
+1b86e4e40353488abe04bbdaf527e185	-18.95684	-48.33178	3	Sul Comércio Ltda
+1bd877dfff424f3490fa7b549259a8b0	-15.72118	-47.88504	9	Pandora
+1bea51f5bb8c417b980f425b2273c3c8	-16.63566	-49.38842	5	Frete Flash frete e reboque, carreto, pequenas mudanças, em Goiânia e região metropolitana.
+1c0bff3730554db7b45dfbb6823485a6	-16.70059	-49.09678	3	Deposit Zeze
+1c115d6c3492420f8e09ff4d1b94c209	-19.34133	-45.24484	9	Serralheria Ribeiro
+1c11e18153db48ec94cd54fbf77783bf	-18.92916	-46.97240	3	Disk Areia do Lukinha
+1c3043b009374af89566d640c05804ac	-16.67257	-49.48823	3	Expansao Materiais de Construcao
+1c33a6278ec64661b28ca2189e50471e	-18.67284	-48.16566	9	Geza Ltda
+1c4b7aeeac7a434383060d65a0cbf3b5	-15.29933	-49.11994	9	EletroValle Máquinas Elétricas
+1c52a842edd54186b1d14096ae0ccb64	-19.32227	-46.05373	9	Celtre Comercial Elétrica Trevo
+1c81e6a7d2f0497ab062b1d29e1e4ed3	-16.02241	-49.80815	3	Maia Materiais de Construção
+1cc90841b49f4a98a21ab9996bcbbc5f	-16.26603	-47.91507	9	Madelliner Planejados
+1d10f012db1540578485ef54d12b4ca8	-16.77765	-47.62566	9	Neto Irrigação
+1d360667976d44f8855c9765f0d73fda	-15.84424	-48.11289	9	Tecelana Tecidos
+1d7f401966b04971979d1ba5e15d7868	-18.91634	-48.29978	5	Marimar Transportadora
+1da60b297a284547b77547bddb91dea9	-18.01502	-49.36681	3	Irmãos Soares
+1e28806a26b24ceeb9dce9a1a1c8bf77	-19.60932	-46.94024	9	Minas Mangueiras e Borrachas
+1e40f86749bb44a6b3066f903335596e	-18.63034	-46.49879	9	Eletropassos Painéis Elétricos
+1e4db576d4654f41bc3db8d80499c9d0	-15.34222	-49.11165	3	Madeireira São José
+1e600748943b4d49b408edc6b59b3682	-18.74357	-47.51534	9	Serraria Mademinas
+1e62c02eac664059a1360f8163c99784	-19.76653	-48.57207	9	Coopercitrus Cooperativa de Produtores Rurais.
+1e6a7278ee4b433d831aad9daceab262	-15.79671	-48.12098	9	Vip Elétrica e Hidráulica setor O
+1e745f866c46486085b01c776b3fca65	-16.61904	-49.20115	5	Braspress Transportes
+1e82f443e3a1453bbae2b503c7f67089	-16.66537	-49.31071	5	Express Rioverdense
+1e8423427b754d97b5e025ee22b8f5fc	-19.90282	-49.36700	9	2bes Pratas925
+1ec1277f32534267b3ef56f16fe93fc2	-15.86937	-48.03665	5	Transfoco Logistica integrada
+1ed7346409eb4c828d5b5dafdadc02df	-15.62939	-46.43112	5	MUNCK REFAZ Buritis
+1ed9984567274d039c503bb25c13ee1e	-16.94964	-49.27289	9	Mariza Água Mineral
+1edbc4f4a1ae45c2bddb919f4801c6c4	-18.68687	-49.58126	9	Termo Eletro
+1ee49a7d275a4b6ba98b40a59220f564	-18.96266	-46.99361	9	Confiança Veículos
+1efc0fa250fe4fdba6ec8767e309d9b9	-18.73697	-47.48665	9	Madeireira Carmelita
+1f64db1368bb4209a67e1515c81961b7	-15.63315	-47.64931	9	Isoleve Telhas Termoacústicas
+1f7e18425bc54e66ba49ff4fe13cf3a8	-16.25815	-47.96139	3	Goiásfio Materiais Eletricos
+1f7ea33dbb2348729aef50372c59d943	-19.15611	-45.45098	3	Construfácil
+1f8be4fecf784a9d8b17e352ec5d1046	-18.94375	-48.32423	4	Americanas
+1f9d9693915841ed8790585ade26ab1d	-16.94734	-48.58129	3	Lajes Imperial LTDA
+1fad64bf5c3541fc948fd1f6f3e1d8ea	-18.74006	-47.48882	9	Cerâmica Montreal Ltda
+1fb0f373906149f7ac7d6884291ecf40	-16.69314	-49.24755	5	Envios Rápidos Logística Internacional
+1fc689db5e57451e9d45a9ee52133632	-16.66542	-49.21616	3	Tintas Moreira
+1fd85c43bee64f599105a4eb008a5201	-16.61591	-49.21779	3	Rede da Construção
+201264a52f394c1c82bfbe362cc58e0c	-16.35798	-46.90538	9	Tado Máquinas
+20196e78277e4aadba1170222af1e69a	-16.64726	-49.49720	3	Tudaço Trindade
+20445cc84e5641da8bb1a427a04612da	-16.36235	-49.49669	9	Ferro e Aço Santa Lúcia
+20605ce27691425aa62cb70ba5acf657	-18.41330	-49.27532	9	Top Gelo JM
+2060b2ecd73b44e1a4b9f07b608d6327	-16.94940	-49.24614	9	COPAC - Indústria de Compactadores de Lixo
+207e3fd2494c46359dbd0bc683e7dcec	-18.32299	-49.23200	9	Stemac S.A. Grupos Geradores
+2087ccedf24a42a48bf0c7f402bb517e	-17.76163	-48.61341	3	ABC da Construção Caldas Novas
+20922a7b242348d9b715c80a9d845546	-18.88072	-48.30522	9	JBS Leathers Uberlandia
+20c875c6ca8043a0bbb4fa882fb3cf70	-16.08337	-46.55981	9	Protec - Segurança Eletrônica e Monitoramento 24 Horas
+20d47231bec9478c8d5ede80ea37cbcc	-16.37374	-49.49111	9	Cabos Fortt
+20d98b09a9234b80a8baaa43ce6df604	-18.97330	-49.45455	3	Gigantão dos Pisos - Loja de Materiais de Construção | Pisos | Porcelanatos | Argamassa | Pastilhas Piscina - Ituiutaba
+211a41591c9543ad9bdde1375db954e8	-18.91653	-48.19151	9	Adm do Brasil Ltda.
+218f0b8c99e94cb190c31e7b79674d45	-16.45894	-49.95861	3	Ratinho Materiais para Construcao
+21a75e5568024b3e87509387992752cf	-16.35883	-46.89893	3	Abc da Construção Unaí
+21e25f40f83d462fa947204f9a2dd04d	-16.25396	-47.96092	3	Constrular
+21faba8ccef44c6c94008c2e35d40b3b	-19.19532	-46.24041	3	JB Materiais de Construção
+22091b14caf743ad960bc9df66a7817a	-18.86806	-48.29359	5	Buritama Transportes
+221bf101d05c4039ab248d19b518149e	-16.57638	-49.39021	3	Madeireira Modelo Moveis Rustico
+224e269fc3244fb5b97b6ccd0b433b86	-18.64093	-48.18346	3	Joao de Barro Materiais Para Construcao
+2259419f42db405cad9beac3a9c35819	-19.78534	-45.66504	9	Alimentos Massalho
+226ef418f58e48a0880e6dd153fe1017	-18.40215	-49.20561	3	Telhas & Gourmet - Itumbiara Go
+2294bbce4a5747d597ca51b778f743ca	-16.70888	-49.23358	13	Atacadão - Goiania Flamboyant
+229abbd9990c4361a7676bd12688d2af	-15.62882	-46.42985	3	Construfacil Materiais de Construcao
+22b0dd0493484f6885305d4ffcd93e0a	-16.14339	-47.95046	9	Bombas Biró
+22c29ff6f018403597a32bd9d01585a0	-19.84454	-46.85033	9	Mineroduto - Mosaic Fertilizantes CMT
+22df55adc0594d0aabe759458e051546	-15.54653	-47.32606	3	Junior Tintas
+22fd2adf6fcb434db4b402283ea83773	-18.89499	-48.33113	3	3Ms Divisorias e Forro PVC
+237a803e63294fb1bae3ed13660ebd97	-18.91639	-48.18243	9	Serralheria Portal
+239c4970cf5443c3b502b425d9586ae0	-18.89013	-48.23571	3	Umuarama Materiais para Construção
+23ba7e2294444f28847d169cc3f80b38	-16.23438	-47.91294	9	Mais Forte
+23cc3829c8d542a2b92d46a04b4c736f	-17.73207	-48.63965	3	Sanfra Construagro
+23df084a59a14e65a3087abd263a2229	-19.90228	-49.36091	9	Asperbras Alimentos Lactos
+23e23c43c70a44cd9f2040fb8ee63780	-18.17046	-47.91649	5	Transtur Encomendas
+23f8cb601ec14f55a73b7fc78666d7aa	-18.90672	-48.29091	5	J C Frete
+241aa3d262d8403a930728294f48b505	-18.88421	-48.31151	9	Rivulis
+243bdced8690477ea7087d8f7591c34b	-16.76566	-49.34494	5	FRETE Garavelo e região
+24830c737861499aa5d4414acd015713	-18.01440	-49.36657	3	Distribuidora Noroeste Mat Par
+24eb8c17045d4597b1532870e566210e	-19.31622	-46.04999	3	Loja Goldlux São Gotardo - MG
+2546f574673a4ac0b643c0fc11b598be	-16.45201	-48.70003	9	Madeireira Materiais para Construção
+25699c560cf64d1280f12434ed2ee2e1	-18.62762	-46.49613	9	Manfil Trucks Hélio
+25b27eee39104c5796182babe08b1e36	-15.90401	-47.78340	9	Richard Calhas
+25cebf5ad91d46658b0859d97446c8da	-19.66003	-45.61378	9	Carvoaria CCP
+25f32648a5c843e49f13e6e4acbde8fa	-18.90685	-48.28279	5	Uniao Express - Encomendas e Cargas
+26208e81b27e428098e2bbdc507424d4	-19.37153	-46.13158	3	Constrular
+26cbe2cf77b2453a891cd7c6805c4c20	-18.33655	-45.83365	3	MN Materiais de Construção
+27015cd80f664653af9a38e166390984	-18.86792	-48.29307	5	Queiroz Transportes e Representações
+273568df251541c6b7e05c615319a238	-17.18014	-46.88439	9	Kinross Brasil Mineração
+27440a53495b4bafadff8933386e5e48	-16.02470	-49.78587	9	MR Lajes e Premoldados
+2772be68068e48659d184ed3647204a0	-18.72222	-47.49209	9	FM Serralheria
+27c3cca060ca4416aa65b637288293de	-15.76822	-48.26878	3	Isaac Sound
+27d423fe2b7140faa761c980345e3fc7	-18.92214	-48.27420	5	Fretes Tosta
+27e124071bde4b2e87236d693b0c3818	-18.58676	-48.69992	9	Tintas Megalux
+27f1902a74534487be10cf9a214e73ed	-16.81832	-49.31223	3	Abrigo Materiais para Construção
+2854daa15dbc41c4ab3094d2b02d31ac	-16.29108	-48.96875	9	Max Bombas
+28643853e0eb4151bc45e473022eed59	-16.01961	-48.07912	3	3G Materiais de Construção
+286ebe73f684421c9ff1b06edddcf637	-16.28886	-48.92995	9	Ateliê da Chelly
+287b8b20360a43f1b446ec4d8c06948c	-15.86325	-47.78647	9	VIVA LIVRE Brasília
+287f266bdbbb41cabfe964ea98353d9b	-15.79688	-48.14428	3	Master Atacadista Materiais para Construção
+28850ba265834a94bf50f30c01c50cc9	-18.01361	-49.35243	9	Elétrica Prado
+2899ef384f77421db9210ad2339a0087	-18.40871	-49.19741	5	TransVibra Transportes
+289fcf3cbdda47fdbd264f7793147680	-15.95436	-48.04961	3	Mercado Super Mix
+28b120462cd14e259dcb88403dc62448	-15.81459	-47.90836	5	Jadlog Brasilia
+28f64b7fe83b446ba375ccc313f7f0a8	-16.65969	-49.17669	3	Centro Sul Portas
+28fa14aa5db341e99d89de3a99c2c991	-17.83391	-46.51734	9	Dois Irmãos Materiais de Irrigação
+28febb1dd89b4837b82e9302d5d7bb9c	-18.86296	-48.29491	5	REC Transportes
+290a98e9ba7e4c7391eecc04ad4eaea8	-16.60967	-49.20305	5	Novomundo
+298e87d11ac94139b2b764d768f5970b	-15.29739	-45.62367	3	JM Tintas
+29d3d6ff81034f37870388de81dba0d4	-16.77117	-47.61518	9	Luciana santos joias e acessorios
+29f838689fd54e7e8e3890cdac816299	-17.32440	-48.26495	9	Olvego Óleos Vegetais de Goiás
+2a0ce419496a4effb10e1130384a70e4	-19.74294	-47.89639	3	Ideal Materiais para Construção
+2a18ac3a8c2349eabf78e61b0f4ad23e	-15.63547	-47.67558	3	Lajes Fortes
+2a3aaf800b2f452b9cb4a3bf00d8b647	-19.15410	-45.46029	9	Gv Pneus de Abaete
+2a69ddd8ab3b4e718e8712f89ba12138	-15.61540	-47.67532	9	Depósito Goiaz
+2a7268e19fc84df5a619984a31c3cb7b	-18.92716	-47.00047	3	Gmg Premoldados
+2b0522579e7144a1a1dc2e6abf8f51f2	-15.66067	-48.19702	3	Madeireira São José
+2b0dba0cc6ae4fcaa72eb62454f93538	-15.91143	-48.07598	9	Serralheria Arte e Aço Inox
+2b42dcf4c7c14fc5aa075f3cf2dd6416	-16.64884	-49.41723	9	Fábrica Coca-Cola Bandeirantes
+2b590ce63a914a30b3175d478004cc01	-19.69406	-46.16230	9	Lanny confecções
+2b63336e364047f9b5d72fbfb8a57a7e	-16.58915	-49.33650	9	Serralheria Stillo
+2b9d19c48ec947179ad45eb64c07aa8d	-16.71739	-49.10703	9	JB AÇO
+2c0f7ea51b374221a75403546806508a	-19.77090	-47.88699	9	Ezatta Equipamentos Inteligentes
+2c3f0b51f1d942dab06a5536d477aca8	-15.89958	-47.78106	3	Obralar
+2c445b4446854cffb6f6466eab65588a	-16.53459	-49.40915	9	Gyntel
+2c6eb4e9c076428c8d0df58abc042153	-15.79820	-47.94854	3	Apex Engenharia
+2cc0656a76dd4419917ade27ba1a5993	-15.90395	-48.05477	9	Serralheria Mafrense
+2daa996c7c7a4afa9df217aef1392388	-17.76465	-48.60765	3	Construforte - Materiais para construção
+2db7104bcc9048c2bf950e942f2716cf	-16.56479	-45.98664	3	Lili Materiais de Construção
+2dc47a49fb934f8aa6fdd018dc843466	-16.66499	-49.24342	5	Inácio fretes e mudanças
+2dddd912baed4580917a40c6ad3d3a12	-15.89754	-47.78562	3	Disk Material de Construção
+2dea8e14eba04b53af6bfa1c7e26aea5	-19.78467	-45.69261	9	Fabrica de alambiques soberano
+2ded9647e15243199ecf7077b7b9329a	-19.91006	-48.69802	3	Dias Materiais Para Acabamento
+2e1ef9de80f54d10808f652c5522d041	-18.93926	-46.99269	9	Plaspel Embalagens
+2e51d3457d914a3ebeed8cc1d6abc84d	-18.89984	-48.24361	4	Transcontinentallog
+2e7425e7684742df98cac31fdef6c8f8	-18.94309	-47.00185	9	Mercadão dos Parafusos Ltda
+2e88c4c2551f441b94de4eccfbcf956d	-16.63761	-49.31442	5	Atual Cargas
+2ed35e0b3be9455fb44ae9e4b88ce181	-16.37305	-46.90290	3	Cisco Materiais para Construcoes
+2ef7c2f5e9324ac9a1505466f6af0dd5	-16.75337	-49.43297	9	MECAT Filtrações Industriais
+2f1703003e6a4c13a14098e4322e1131	-16.39662	-48.11006	9	Areia Centro-Oeste
+2f1b0dc4821940c5814c3a3ce8674c96	-15.77754	-48.76581	3	Construnil Materiais Para Construção
+2f1d1b67f3aa437e8428fe8ad5a1c85c	-15.15343	-49.80245	9	Solar Colchões
+2f4e0fb494544fa78450ad8f16966b59	-19.60673	-46.94505	9	Mapel Segurança Contra Incêndio
+2f515752bc694660bab8180dad88c193	-16.36631	-49.49411	3	Eletro Padrão Inhumas
+2f88ebe3096d43caada3057a814a51e8	-16.71739	-49.08772	3	II irmãos materiais para construção
+2fde8378d7a14adc87be81526b7dae9a	-18.87282	-48.88213	3	Vilelão - Madeireira e Materiais para Construção
+2fe8e71c01da4ec8bc1d04444aa5bd35	-19.00570	-46.30932	3	Cotta Materiais para Construcao
+2feac9c9f6d5498ab4b5a74cf772aa08	-15.75938	-48.29491	9	Andaimes GMS
+301c067c61c540998dcbe64c16d3f076	-15.78743	-48.28897	3	Lima Materiais para Construção
+302cbbee9ced412bb094e41b77f8568e	-19.77098	-47.88476	3	Residencial 2000
+30bc0a5c3af04220a4b70b292bbdf075	-16.70510	-49.12759	9	Usimak
+30f80e7496f64154a6198f723f0a25db	-16.96592	-49.22727	3	Casa das Cores Tintas e Revestimentos
+3138a213276d4dadaa7cc15df5425368	-16.74244	-48.51455	3	FM Home Center
+3159b0ee6da549e184c60a83ac1e2f15	-15.74736	-49.33871	5	Distribuidora São Miguel
+31a209d972c1400ca831b83575203428	-19.72745	-47.88591	9	Irmaos Ferreira Materiais para Construcao
+31b11f3d68224731a77e20473be43413	-16.72160	-49.09875	9	Volt Geradores
+31b22bb11c01440ca412ea65b4c9c122	-16.58075	-49.25564	9	Usina Xavantes
+31b4f916854b4723a8e1124f7bd521f6	-16.68884	-49.26534	5	Gmm Transportes
+31cfb3525f31449cb1ac800010e2b193	-15.80474	-47.95306	5	Transzilli Brasília
+31e3904bc8ea4fd4affec4094bf96090	-17.41355	-49.81201	3	Construbras Rio Verde
+3226b9efaf224bcd9131723961776ea9	-18.87469	-48.27594	5	Sul Minas Logística
+323816399ab347d58bcbb2e06849cf59	-18.65215	-48.19825	3	Comarco
+3238a0afd6b6437baadff141cf62f45b	-17.22602	-46.87700	3	Delta Forro e Box
+324da370d8b94219b1d0735e340d1b6c	-19.59743	-46.93671	3	Luidar Tintas Araxá
+32598087fdd4459bae3ebe71e39060d7	-16.04264	-47.97476	5	Andrade Cavaletti Logística
+32694728ca4e453da9c165983baeaab8	-16.80290	-49.32877	9	Ferragista FerraFuso
+32d89c727ef247b2af91df2eb175c0db	-16.69646	-49.19179	9	SEMPRE EPI
+32eec4e99f874abfa32f27df6ec266b2	-19.00171	-46.31478	9	Eletro Zico
+330c0d1fc9d94bcc98b83876f322cd23	-15.71943	-47.88526	13	Kalunga
+330ff52c698d4ee9bbcfb12d3337c8b0	-18.93979	-47.00057	3	Nova Griff do Piso e Piscinas em Patricinio-MG
+339da2f7544441d28731e0ec93cf3e64	-19.79025	-45.68072	3	Paulera Materiais de Construção
+34341df300a042bfab6bddea287c0ceb	-15.74881	-48.26211	3	Madeireira Dom Bosco
+347016abd92140e4ab7f8e5ea0d60de9	-19.92142	-48.37735	9	Multserralheria
+34a07f41b8db4afa9231daef0ebdd2da	-18.49229	-49.47310	3	Madeireira J Belo
+34e3596c26aa4b0692efd6d6ed98e213	-18.37688	-46.03272	9	Acl Telecom
+34ebceaa4f7e4f6ca62283aeeb68b421	-19.74580	-47.89749	9	AUTOENVASE
+350dbbc6cae244e7bfdbeaaa6b460152	-16.66091	-48.60919	3	Lajes Silvânia
+350e04fcdd6544cdb907f41217ad5d2e	-16.64612	-49.30870	5	Filial Tecmar Goiania
+353dfe1357cd45ab96bb134619d39ff4	-15.67131	-47.64697	3	Mariana Casa e Construção
+353eac85d6094c0e8d4e5acbc83f56d9	-19.75937	-45.25994	5	Via Brasil Transportes Ltda
+35be8cb2c8a042bdb6ea8a7e3a65acdb	-19.90657	-48.69974	9	Casa dos Parafusos
+363392e4cf7b48c28d54c321ec38935d	-16.67198	-49.30776	5	Rápido Ipora Transportes
+363877813f5448f48fcce3b3235a075b	-16.30394	-48.97967	5	Royal Express Transportes
+364296519d9149118b19db6297c02a5e	-15.53168	-47.33316	3	Mundial Pedras e Superficies
+36590dfca9134c46ac86026d16c3c8fb	-18.21960	-49.73123	3	Portal Goiano
+366d5d9a86914d1fb10a0c3b33413e9b	-16.97279	-48.95864	9	Madeireira Perfil
+36a0b34533894ee4bc2a52f57d0e0758	-19.78364	-45.25969	9	Prodoeste Veiculos e Serv
+36b441645b5644f8970ab2e917c9bde8	-15.64676	-47.63992	9	Serralheria Beneditas e Reformas
+3752f500ea1a434289b9206c5bb5b6ab	-16.62081	-49.25786	5	Prime Soluções Logísticas - GOIÂNIA
+375d81b43c9245ba933ced4d48cf5539	-15.79143	-48.04128	9	Mundial Máquinas
+378a23f2bffe491eb0f70ff114a26729	-17.31518	-48.27892	3	Mazoarte Material de Construção LTDA
+37aa0822e1994cbca0f4727cc14ecb51	-17.52154	-49.44285	9	Torneadora Maxion
+37b199b40e5a444a8193e989dd90bc04	-16.57749	-49.39787	9	Mix Metal
+37c15411094e42d29c6a69c6563d695c	-16.25093	-47.92629	9	Eletronava Materiais Elétricos
+37f59833467148ddb37cff2c9c8f9d49	-18.59578	-46.49230	3	Cristo Rei Materiais de Construção
+386274b2e61b451b8ffb6d256e40fe5d	-16.82463	-49.21610	5	BRF SA Aparecida de Goiania Unit
+38706407a35949fd80bdd413a0700901	-16.36500	-49.49947	5	Andre' Cruz Despachante Assessoria de Tra nsito
+388ad861a440475da812748339527d98	-16.83187	-49.23910	5	Coopercargo Goiânia
+38973697389e40eb9c5c02ced8d89d55	-16.46270	-49.95640	3	Ferragista Anicuns
+39173ed7c225476f955fb54d7e3c2c27	-18.89745	-48.30124	5	WM transporte express
+3960525e21364984a70aed03f0238f12	-16.50320	-49.42661	3	Mais Tintas
+3974c8cc662744bb8abf4a8611d60272	-16.96921	-48.95084	3	Irmaos Soares Bela Vista de Goias
+3981c5decc454b32b44e58d1b89fab78	-16.80997	-49.32985	9	Ábaco Distribuidora
+39a848edcefd49b98c4068daf3d92940	-19.73183	-45.24698	3	Nobre Madeireira
+39cfb628d05d45548ce9b982471829de	-16.08430	-48.03452	3	Tudaço
+3a04234ac7f9412386b043d5a4c06707	-16.02436	-48.07284	3	Indaiá da Construção
+3a4cec2dca884c26b7dcc9cb5d77a471	-17.04347	-49.63455	3	Goias Materiais De Construcoes E Auto PeÇAs
+3a93e7a2bb36480e90b757a0469fec7b	-19.00049	-46.30798	9	Tornotec
+3ab0eb3329d746e8bfd1b790de5769b6	-16.84271	-49.54097	3	Depósito Ponto Certo
+3ab4d4f156694ded869736cb436d514c	-18.60019	-46.52494	3	Lajes Rocha
+3ac15cef95084c1ead3a50759aa655f9	-18.89565	-48.24850	5	HDL Logística Hospitalar Ltda.
+3ad29ea01e8f454a9ad0140f1a435a5d	-15.80836	-48.21510	3	Concre DF - Lajes e Concreto Usinado
+3ad81aeea35d452a988b53888346fa9f	-16.18500	-48.40647	3	Caxambu Construção
+3b55e2414dcf42128fd9fd5ad6c43581	-19.30475	-48.92287	3	Casa grande materiais de construção
+3b9032446a334aefb66900963be52c2d	-15.64852	-47.78529	3	Tudaço Sobradinho
+3ba1fabfeff14300b61bf751bf5bd525	-16.77001	-49.33099	5	WVS Transportes e Turismo
+3bb73327d2344d3f8c62c098b942adc7	-16.64003	-49.23840	5	RMV Logistica e Transportes
+3bd57b29ae0f462794446444a36be3ce	-18.87035	-48.29523	5	Mira Otm Transportes
+3c5ab1877bf64eb589744828f22c725a	-19.57102	-46.95235	5	Antunes Transportes Ltda.
+3cce5904d2bd4ed4bc8cf822313971bd	-18.84634	-46.79990	5	Despachante Guimarania
+3cd0c3ebb8214c66a77275d4a20cbf4e	-18.90875	-48.27223	5	Onlog Uberlândia
+3cd6dcfb2e5949ba96f6142c7d4bd18e	-19.77113	-48.57181	3	Raiz Materiais Eletricos
+3d5d85dccb554bcebccc723021ccdfc5	-18.97243	-47.00058	3	PatroMix
+3d6f2c49b63e4db8ae75742f6bc585ed	-16.37052	-46.90311	9	Femagril
+3d8d33347b9b47be89aecaf761cf119c	-15.21331	-48.98874	9	Jalles
+3e005cbba4084404a7ed1ac39553ed65	-17.03037	-48.29806	3	Construfácil
+3e117dcf38c848e5899a18ca997957b9	-16.55079	-49.26875	3	Tudaço Orlando de Morais
+3e177fb2f1594055a322b35e264fd6aa	-16.70693	-49.27865	5	Azul Cargo Goiânia
+3e2d7315c770489db93324dcd1766240	-19.30346	-48.90878	5	Posto Pratão Em Prata.mg
+3e3cf234482d4f87b6a8401075ea8220	-16.77471	-49.29732	5	FMT Fretes, Mudanças e Transportes
+3e61941170d3402cb619c7f8abf96091	-19.18993	-46.24998	9	Resende Confeccoes
+3e6ce8c96257482bbb55bcf8cb96a814	-19.32794	-45.23630	3	Casa Fonseca GMinas
+3eda9ef0293d4bc8886dffdf75c3f91a	-18.77392	-46.41112	9	Serralheria União
+3eed27927b4c4191939c5bafed915ecf	-17.22268	-46.85374	9	Depósito de Gás Jk
+3f17c9bca6ed4967be85357663632810	-16.97196	-48.95838	3	Leandro Madeireira
+3f1b7d155e7643a683cd6dc35849fba7	-16.78572	-49.24425	5	Em Goiania,vitoria Provedora E Logistica
+3f5a3a2dc7a943d2a77518f465e60417	-16.69140	-49.31485	5	Brasil Mudanças e Transportes
+3f85a1c488ca4ba3a1b760a116cd445e	-17.44113	-46.81981	9	Ponto Franco Indústria de Confecções LTDA.
+3fb203cf46ac437480f825734f457e14	-16.69338	-49.32646	5	Transportadora Cunha
+4034402d244a496d82ac4f443be28df7	-15.55566	-47.26925	9	Ipê Amarelo Boots
+40aa163dfe0844ec841a3fbdbe6e020d	-19.00278	-45.96204	9	Serralheria Eudes e Wellington
+40e054021fc541cbbca4fdbb8aa580b5	-15.66199	-47.79331	9	Mjn Serralheria Ltda
+413ccc4274644dc9aa376d727eba4c73	-18.58460	-46.49262	9	Lajes Califórnia
+41dcc32e3b0e4ba3bab1eb0c866fea45	-17.74850	-46.17330	9	GR Parafusos e Rolamentos
+41e41cd701724724b7b09e3c2df1e469	-19.86909	-47.44032	3	Locação Multicoisas
+41efc434e8c54a2e80fd59aefce7f53f	-19.22123	-45.00160	9	M F Maquinas
+41f68b2ec5b24dc0bb3f3e52a32bc5bf	-15.85189	-48.95771	9	Ateliê da Filigrana
+4206acb335b44cf6957fb32447ed0189	-16.82612	-49.21440	5	ITN Transportes
+4209cfc8b5964c16bb75713ed48b55a2	-18.21181	-49.74334	9	Link Parts
+42913a9900f5439cb529820cec4f9bf0	-17.83530	-46.52330	3	Construmax
+42b40da6eb584f98a403c9fb8c3cfe36	-18.97026	-48.35606	3	Comercial.Vicmar
+42d7fb54b57743ab8eaa6728290cf83f	-19.92070	-48.37582	3	Rossi Material para Construção
+42e1a0735e5a47809fbbeb523b0e2be7	-15.75994	-47.88030	3	Minha Terra Materiais de Construção
+43023548eb714fc59fc2978590d31965	-16.68924	-49.32024	13	Dluxhigiene
+431473a57a79452a86dea0c658bbd914	-16.36897	-49.50121	9	CLB Madeiras
+4343b9ed34634e14955293a0a9aee5fe	-19.15896	-45.44388	3	Macal Abaeté Ltda
+435c042023ad480fb1a14c2f91c72d1f	-16.14802	-47.95224	9	LUIZ Costura
+4360fec5f17b4df8a89061def77c654e	-16.03849	-49.79391	9	Torneadora Progresso
+436cf40dd436470ea22e0ca002b8ce1e	-18.35748	-49.21852	9	LDC - Unidade Itumbiara
+436dda76dc7344c1ad4e76c58e7ac30b	-15.87311	-48.01459	5	D3 Logística
+442772a441944f9c8f3767a2e6cbcc3d	-17.21247	-46.87171	9	Retífica Paracatu Ltda
+4443b69294364b30ace6aac152174a27	-18.99911	-46.31185	9	Café Carmense e Café 3 Porções
+445a5043a3ea46e59d83b572e0a2afef	-16.59786	-49.20539	3	Casa Almeida Materiais de Construcao
+447d8dd3785549afb0871507b49709ff	-18.95380	-46.99432	3	PréMoldados Patrocínio
+44a421245750457eb68251e6783fbbeb	-18.91188	-48.18633	9	China Gravações
+44aa8e86929c401e8996b0788e6bf2c2	-19.74976	-47.89596	3	MJ Barbosa Materiais para Construção
+44d695e789c94e0ba4475eec84ebfd55	-19.60827	-46.92537	3	Construmac Materiais de Construção
+44eee29a7ce54d50bfd0d070ab52415b	-19.69104	-46.16674	9	Estalagem Moto Serras
+452cd98eddd34ee78ed1e1c032e2862a	-19.30657	-46.04747	3	Fort Aquecedores
+453db144e5b94c8f8e4cb6b9010d12e8	-16.51737	-49.41695	9	Ferrovia Norte/sul - Goianira
+458cf83e746c4cdfa104316eefbe010e	-18.60279	-46.52131	3	Imper Patos
+45b6f10e4d4244fa93037f7f22eebb88	-16.97460	-49.77358	3	Preto e Idelvan Materiais para Construção
+46350e702e9848c4b977729427d99324	-19.74398	-47.44845	9	SCL Agro
+46a552236f2d4100b9ba0df48b0b3d83	-16.70799	-49.08683	3	JE Pingadeiras
+46b04ffed22441ff8e3f6cc4437c107e	-19.31143	-47.53087	9	Ribeiro Prado Materiais Elétricos
+46c5d8958bbe4fc28e0255e199c8bfd7	-18.39435	-49.28205	3	Real Telhas Brasil
+46e4f453b5c54bddb6141e1680ba29af	-16.66386	-49.26695	5	Primex Encomendas Expressas
+46e5d380b89544d49247a33680d303e1	-15.67747	-48.19554	3	O Moreirão
+46ec1eab376443989d9ed7756ed89def	-19.87420	-45.00249	9	Vera Cruz Comércio Atacadista de Aparas Sucatas e Reciclagem
+46f82a7224684e07bde74d04dced2237	-16.78542	-49.24203	5	Luft Agro
+473ced9a9cfc404ebd2f654d6c1d7874	-15.77594	-47.94115	12	Estação Rodoferroviária
+47450541b28e4129a6c7bedbe098c3b9	-16.59015	-49.89031	3	Cerâmica Monte Castelo
+477a9a48beef4ecd99907ccd74c0b1aa	-18.59214	-46.30771	9	Ferroeste Portões
+477f8e8085994d4585642e33fb01f687	-16.69209	-49.25765	5	ILG COMEX
+47f8bc49ab5b461e802e242b26d7d490	-18.91186	-48.30098	3	Almeida RC Distribuidora De pisos e porcelanatos.
+48553f4aef294a0c9e0f3b9cffd62a31	-19.87822	-45.01049	9	CEDEPI Indústria Ltda.
+4992b1e54cce4a8098429a6c7dc8397f	-19.79845	-45.68026	3	Casa Paim
+49a156cab3364a9d8a581262520f3a88	-18.94938	-49.46357	5	Nestle Ituiutaba
+49a38b610a3d4608a31a626ad120bf08	-16.39165	-49.47951	9	Polo Industrial - Inhumas
+49cd4a8a476b43f89af11d8898fbd0f3	-17.04582	-49.63000	9	Constrular Materiais de Construcao
+4a8b404107864cfc90c89ea46cec2614	-17.74942	-48.58503	9	Serra das Caldas Mineração
+4a8baa4cddb7482991f2e93a82fd19fd	-19.78527	-47.91952	5	Volpe Transportes
+4aad32cfc045421f87f4ac1d228e4417	-15.33063	-49.16206	9	Metais Caiçara Fundição São Geraldo
+4acf80240e924e6cb3807437c70eb900	-16.03380	-49.79515	3	Estrela Materiais de Construção
+4ae346909796444d9860c7ecc46e8ed3	-16.10025	-47.95140	3	Solar Tintas - Cidade Ocidental
+4b43cfa739bd4378ab8fd5552c8ec28b	-19.35436	-46.11695	9	Irricer IrrigaÇÃO
+4b43e433ec814fccabfd4ce082f5d8a4	-15.80102	-47.88403	9	Strong/RAM Divisórias e Portas Premium
+4ba7444d7568423094ecfdc31165ff08	-18.89669	-48.25999	6	Action Agenciamento de Cargas
+4bc9b2b04d0e4c6ca25d68addd8bed6c	-16.08968	-48.51250	3	So Telha
+4bd8792e06e143f7b566a02da8489756	-17.74373	-48.59378	9	Oficina de jóias
+4bee68e3fa2042228d10c3ea284ac32e	-16.65053	-49.32466	5	Brasilpress Transporte de Maquinas, Equipamentos e Implementos
+4bff407b11784d0699fb62a76368ede8	-15.56378	-49.94985	3	Dicasa.rededaconstrução
+4c0c01a03a824ee8b15edf4cbf4adb5e	-16.05147	-47.81555	9	Nova opção material construção jardim abc ociental
+4c9530d018dc44218a45f4b8dba02a00	-16.68013	-49.49224	3	Ferreira Materiais p/ Construção
+4c96f08397d84ae2a2d850c4101a2881	-18.67937	-48.16939	12	Patio De Triagem araguari
+4d300bd215bd4acf9037376438a9fe75	-15.31582	-49.57817	3	Irmãos Peixoto
+4d784dd3109946519dcaf5e0fa1d018f	-15.74465	-47.89772	3	Casa & Reparos
+4dcb24210f284d9d842f72edd00e6cb7	-18.69866	-47.49485	3	Comercial Frei Galvão
+4dd63a653da54a0e9843f342fabf31f8	-19.95044	-45.07558	9	Elfos Company
+4e24ee900622438885d22fb7efdfff17	-15.74086	-49.33025	9	Sua Prata Go
+4e6f8c2ecfc2488290c85041d63d0bbc	-15.85835	-48.95753	9	Ferragista Sousa
+4eebaf990ed741a294d43e430cb86a4f	-18.89581	-48.30948	3	Construcastro Material Construção
+4f152619038847c4af9b4c9d6c77a6b3	-17.72893	-49.11218	9	JR Equipamentos
+4f341aea2c3d42b2a2d2462644c1f188	-17.74585	-46.17309	3	Abc da Construção
+4f3f83a7d4b547088596346fad47eef7	-15.44411	-47.60192	3	iLogo Laser
+4f563720a56e438b9c2b257390956981	-15.83853	-48.01510	5	Achados no Brasil
+4f7b8120172d4c7dba0142e49a2fe5ef	-18.90060	-48.28864	5	Caixeta frete e mudanças
+4fe68058d8284af8a620acd1a47bda7e	-17.73393	-49.10229	9	CW Serralheria
+4feac80011314d08a72f6a9654e13dca	-18.86686	-48.27092	5	Expresso Nacional | Transporte de Carga
+4ff27a9cab8c4586be61335089d8c044	-16.75921	-49.25192	5	Dexbem
+5005457657b045c787f5ead2d56dc220	-19.92234	-48.37952	9	serralheria Marreta
+50179074022b4dd5850a5d8474c002a4	-19.76852	-48.00105	9	Fortt Maquinas
+503e61e75db24a789006e9000451b808	-18.16441	-47.88257	9	Copebrás Catalão - Terminal
+506b228baff14e8988d977deadab7b23	-18.59043	-49.19812	5	Itumbiara Goias
+5092c24822154fe2899e9dc31d86ecc9	-15.84219	-48.05667	5	Na Hora H Logística
+50b42830ef2644a8b70cc15d19956fdd	-19.77313	-47.93392	5	Polifertil Nutrição Importação e Exportação
+50c4ca0095804dc990f7180a6c33b609	-16.38192	-49.22954	3	Condominio Residencial Vale dos Sonhos
+50f7f2b85124438ca53e7c6979bfbf02	-18.63381	-48.20020	9	Bilhar Planalto
+515abcca093249e995fbae84e1fde4ff	-15.66668	-48.20190	9	Gesso & Gesso
+51945d3ec73d478c869103d168882914	-17.29519	-48.27211	3	Visa Materiais de Construção
+51a559d38e9648c8b4653970f14a2888	-16.78638	-49.23524	5	TDF
+51e91e88acf945f496448cc59871f3b1	-16.11047	-47.41641	3	Railoc
+520210ef09e0472b916cb98586d7df69	-15.83558	-48.08267	5	Rodoviária de Taguatinga
+52046c18cc734096a03609e63295db0a	-18.41491	-46.41767	3	Casa Do Eletricista
+520d23700ac94678a9e3d7329b67c355	-15.90323	-47.76850	9	Vidiotec Eletrônica
+52273164152c486c94b8678f95c4732e	-19.03497	-46.15453	3	Construterto
+5238a0061fd945879fd47491f1608704	-16.11047	-47.41641	3	Railoc
+5291e9a6475b47f78444bc32d7886443	-15.74026	-48.05782	3	aqui materiais de construção
+52972dad12954c96a7f11371aebfdce8	-17.74973	-48.62189	9	Itacaldas
+52a99878a4e24431aad8b3d648e8f5b3	-19.54268	-49.48997	9	Esquadrias Estrela
+52adda451dab4a3a86ceb02abb22e627	-18.59631	-49.19597	3	Madeireira Nimape
+532f9858b0dd4fe8a27b49a60e9beef7	-18.89589	-48.31972	5	Fretes e Mudanças Uberlândia - Lucas Castro
+53e9d13426fc471391531e52d9921bcf	-18.97693	-49.44487	5	Mini Frete Caetano
+5415112133d8469ca4115f33e88e0530	-16.64286	-49.31177	5	Sanches Solution
+54a5f9b08b6e4acd9f6dd7279bade81c	-16.64147	-49.30459	5	CW3 Translog
+551cd8076c564cdaae43c7f65deba959	-19.77487	-47.94416	5	Sertanejo Transportadora Gado
+553097ddd5d74dc2b13b76f6eb94f5cc	-16.82396	-49.22749	4	Ficha Sem Loja
+5543cf6439f946cf83717e788b1d3ba8	-16.50949	-49.02149	3	Ceára Show Pisos
+556964d7a251474d9a65a04e71d02922	-16.35965	-49.50061	3	Casa dos Materiais Elétricos
+55b2c9e914704e41b115c6a5e3bdd131	-16.63874	-49.24573	5	Planalto Encomendas Goiânia/GO
+55c8897e2f294680b20e50e18052b2d1	-17.74063	-46.17541	3	Achadinhos da cri
+55e482b2a5ea430587e2280beb8d82cc	-15.16326	-48.28292	3	Solar Tintas
+562d4bb97e804b35a68720c35b177f89	-15.79090	-47.88545	5	Tcia
+5648a22af8c444ed949a9acdc0e9c609	-16.39378	-48.95656	5	Granol
+564af4aa437143de861455d5ec605bd3	-16.58188	-49.25655	9	SE Xavantes 230KV
+564ea7c21e4041f68073096df5ac7578	-18.02077	-49.37525	9	Daniel Locar
+564f901f7d7248dabe6f10c28c77d788	-19.76096	-47.94977	13	Kalunga
+568fbfdb1425481db24ea1134c89db9a	-18.92068	-48.27734	5	Tecnologia no Transporte de Carga Lotação
+56a56a7d946449e397ff6c090ed9e129	-19.77802	-47.94172	5	Nova Era Transportes Uberaba
+56c58a41fc3041df81c42e251ba2cd68	-18.35453	-47.76855	9	Nawes
+56dc8a161b3a430db5c9fa1a91249598	-16.62397	-49.22267	5	Maex Brasil Transportes
+5792e96372a64981913b2a813a093067	-16.66771	-49.32106	5	Transcesar peças e serviços
+57e4824c7ac3489c9b29ace770db115a	-17.63814	-47.76917	9	Campo Alegre Diesel
+57e7784cf3b14608ba484b8c6dec93f2	-15.77716	-48.76675	9	Semeion
+585473b9e0d24a6ca5d247a170fb1d50	-16.50803	-49.42775	9	Carlinhos Locac o es
+58638b5f50fa4435aeb04df55dba50f8	-15.92351	-48.17255	9	Subestação De Samambaia -Brasília - Df
+5882362e5a4444868e41443746250f46	-19.48804	-46.54501	3	Morada Nova Acabamentos
+5888e9f66c7b42aca20989318645ec53	-17.83878	-46.52059	3	Construmugui
+58da0753d44545b9bf3f9582c46caf60	-17.98502	-45.60925	3	MC Materiais para Construção
+593a8ce6554742dd945bf97c9320823b	-16.02712	-48.06880	9	Ferragens Marinho
+595b63d6296b4510b6231ccc18c2d8b2	-18.59531	-46.49727	3	Construpatos materiais de construção
+5998218e24f54343bd7070cc0c088bb3	-17.29993	-49.02321	9	Indústria e Comércio de Café Imperial
+59b7d0bb20ce4f67ac98e794f4a7e9fd	-18.30442	-46.52726	9	Rações Presidente
+59cdff65b9dc44e4ae2d9664c24a444c	-15.51456	-47.75761	9	Transportadora Ponto Azul
+59fd3da0bded4cf99cac5f96afb4353d	-17.30544	-49.02152	9	Torneadora Alves
+5a24fcce14154cbf89e27f176ed54e57	-15.90053	-47.77864	3	Junio Carvalho
+5a6ede8c3552437ab1450bf2c44bfa8f	-19.97054	-47.77044	9	Delta Sucroenergia - Unidade Conquista de Minas
+5a83b5a497e84248bfe26525739492aa	-15.79553	-47.98672	5	Sonic Transportes
+5a8f639ef9bb44fa911216c4aa2a30c6	-16.54672	-49.26906	9	Serralheria
+5ae90baf62a74a908b403b97e719bc08	-17.71389	-48.63599	9	Fábrica de Boias
+5b3b6140d26d436bb2228c41e6bb653f	-16.68761	-49.26414	6	Action Agenciamento de Cargas - Goiânia
+5b5725ffc11b49ef996d307feff72064	-19.90321	-49.36717	3	Casa & Cores
+5c00040481da40abb2acf52aec18d029	-16.01242	-48.05401	9	JB Torneadora
+5c479469255347efa2250e8a0115cc49	-18.60497	-46.52162	3	Regis Materiais de Construção
+5c538493c781495abccfce322b27e565	-17.01136	-46.01810	3	Prenobre
+5c684cce2a5c40dc827d6aa9700588da	-17.14149	-49.99558	9	Casa Confiança de Tecidos
+5c68bfc7523a4d3692acdcd4f593dd8d	-18.87580	-48.29713	5	Rizza Transporte E Logistica
+5c75382709094f8db4ccf3af91ef86cb	-18.21898	-49.73329	3	Bom Jesus Materiais de Construcao
+5ccbe088ee2f4392a1e7d765a2e1ef3e	-16.63657	-49.23630	5	Guilder Comercial
+5cdb046430114816b509646c8eb3688b	-18.01587	-49.37068	9	Zebraço
+5ceabfea97264baab0a30e741af07936	-16.66126	-49.25590	5	clubeenvios
+5d49ee94ff9449eb985f4ac8730daa9d	-18.92424	-48.23433	5	RM Comex
+5d4d4f730fbf42089d75ef5f200e74dd	-18.97711	-49.47363	5	Jadlog Ituiutaba
+5dc5abcda7d54228a39c2503ea3db0b3	-17.29523	-49.02206	9	Hidrauflex Componentes Hidráulicos
+5dcb334e371e41189a03b0200c2dd579	-18.72443	-47.50778	9	Montevest Camisaria
+5dd07012542a4b9dbf4fc4fa1a0e450d	-16.64451	-49.30944	5	Mira Transportes - GoiÂNia
+5de7bd97f4dc4efdb109bd6f00ac0c04	-15.79098	-48.02534	9	Mhil Maq
+5e0df897ea2c4a6a9eab5feaa25e901a	-15.78811	-47.94117	3	T Tintas
+5e49dd5c571d49b1a25500a37aa30abc	-16.14693	-47.95096	3	FB Materiais para Construção LTDA
+5e70bfc3159c40b29e12da91ae65b94f	-15.30763	-49.11737	9	Agofer Comercio Ferros e Sucatas
+5ee1557dd2b040c7a3cce6aacf25f8ff	-19.97579	-49.67941	3	Imperial Materiais para Construção
+5f44f040e845433fa0c5b00658fab9b2	-16.60444	-49.20464	5	Cd Tramontina
+5f8e2502db164da6bee761adc5d0babe	-15.62231	-47.94516	3	Depósito Central
+5f91ff4832db40608925befe207891ce	-19.77181	-48.57051	3	Almeida Materiais para Construcao
+5fa4627634a94c5493759e1686af57ad	-16.47786	-48.85006	9	Sabão Oeste
+5fb5c9a2463546559b74027d704f8bee	-16.40630	-49.21918	3	Depósito do Fabinho
+5fdc23c9920e417b8f9fb6d163c010a7	-18.87764	-48.30530	8	Norte Fabricação Industrial
+5fe91b0b61084ba9bd133418da361815	-16.67171	-49.29536	5	Perola Distribuição E Logística Campinas Goiania
+60da5eb70d3e44a7a3f6587c6986dbb6	-15.31574	-49.57802	3	Marquinho Materiais de Construcao
+60db1f4c77df465ea89c079051bdd45a	-16.08892	-48.50175	9	Ultragaz Alexânia - WR Gás
+60ddf4b4c12d4166b7e76fe3b2f06a41	-15.79448	-48.05225	3	Casa Forte Material de Construção
+6113a72ffa73485eabb14775cec9dcc4	-16.97164	-48.95193	3	Comercial Leão Materiais de Construção
+613535e6665c49239f4d196ec96cdf35	-18.20804	-45.22537	9	Dismatec
+6172db134d7b4036b69896dad7758445	-16.70372	-49.09621	5	Azul Cargo Express
+61740984b22c4f0eb3bdb80c5fd2152f	-15.31518	-49.12089	9	Duetto Semijoias By MI
+6188d312e1a1401ba622e41247a8f0fd	-15.53829	-49.93478	9	A Passarela Tecidos
+61d8aac7aae54012bb554e3696bee69d	-18.99417	-46.32618	9	Monica bordados
+620e749e0dc245438afae9f7a95428d8	-16.35104	-48.95785	5	Rápido Goiás
+6284433754db49a38cea2b5da99f4d9e	-18.44613	-49.18822	9	Arapora Bioenergia
+62a3636c8e57425fa2d75fbbd6072ed9	-16.75063	-49.30407	5	Atlantic export Ltda
+632604719b4f4ba9b511a6253521c48f	-15.78355	-47.87857	5	Vagalume Records
+638986bac98042e8b812ae66d8c68f90	-16.78644	-49.24435	5	Vitlog Goiânia - HGY
+63a53d8bfd8046d8a1d1c99857cea322	-15.90309	-47.76806	5	Pimentinhas Baby e Kids
+63b1f7079d3b4892ae62b03a794965d5	-16.71725	-49.30477	5	B4 Comex
+63b7f195628c42deab87a945717b0b48	-15.81891	-47.83737	9	Grupo SKS
+63c86c1d9b9d418c86bce948ee999ad8	-19.15514	-45.45718	9	Flex Comunicação Visual
+63f57b36262f436c91052a3a7ea0bca7	-18.73045	-47.49253	3	Barracão Madeiras
+642b5849b5b44704903257fd55a185cf	-17.01786	-49.77756	9	InterCement - Cezarina/GO
+646972c3a5324b3baf8529a2d9e2698c	-16.37876	-49.48494	5	HR Transportes
+647086d0f34e4a4ca379f56f448ed04a	-18.88922	-48.23199	5	João fretes e mudanças
+655652ce2a5d46f9bf4ff0bceb5c8c12	-15.98557	-48.06113	3	Areneras Kunz Cantera
+65bc4c6414494289ab23075f1718925a	-16.65631	-49.25832	5	Hm Cargas E Encomendas
+6629a0fabccc44d4afd6618303408bb1	-15.84341	-48.05313	5	Qi LOG
+662d7d4dac934680ba828d84839d40d6	-16.00857	-49.79115	3	Construpark Materiais Para Construção
+66d500edb8d74fe182805f579e27cf5d	-16.70045	-49.26424	5	Soares Fretes e mudanças
+671ff710664d4a4999e72e9283d82ae1	-19.51261	-48.03966	9	TIUBE - Terminal Integrado Uberaba
+674c57efe17f4aee82a703bf5013a526	-15.87997	-47.82218	3	HODH - Gesso & Drywall
+67a3386bbe1b4a5d8103f697ed3d5f64	-19.76101	-47.94691	5	Uralog Logística
+67dc0a83a06d42f0aed36b107bf4e346	-16.28234	-48.92657	3	Rede Da Construcao - Faria Materiais
+6801604bbeef48aaacce3d998426e35f	-18.94432	-47.00447	5	Patrô Fretes
+68263940a8ee4430aa19d42baf7d32b3	-16.70622	-49.37335	5	DM Transportes
+685c6f97a94347e1be834f3b14b0526d	-16.69765	-49.09122	3	Heitor Tintas
+688bd4d38d914d10b292ed135fe05af3	-15.65067	-47.82395	9	Digital Mídia Comunicação Visual
+6911c6a3b2cb4ee7b1e2cfbeb0c46f79	-17.73611	-49.13114	3	Cores e Tons Tintas Ltda
+693038178c8c4bd7a94a14759474bf55	-16.40825	-49.22152	3	Depósito Gomes
+696e281b411d49918d242b0624a014cc	-16.97035	-48.96211	9	Torneadora Do Adiel
+6972a92fa89b4d258291b6b5cb886a49	-16.20543	-49.59750	9	Frigoind Frigorífico Goiás Industrial
+69771c0fb5f24ec1878ffd59a6488194	-16.80701	-49.92157	9	Moça Biju Palmeiras de Goiás
+6989b9673ef04ceca1a64dcc1ec40430	-17.73815	-46.18321	9	Serralheria Esplanada
+69a1eb63064a4a5d96d6bdd76e5747fd	-16.28649	-48.93655	3	Ferragista Agro Fonte
+69a53cd770d84d09a202cbb1ebbfa6ee	-15.95872	-48.05532	3	Construmix Materiais de Construcao
+69c63398c0ae4905ab70265c8c2d1682	-15.16877	-49.67294	3	Uhc Distribuidora Material De ConstruÇÃO
+69e756ce91314470aa4901ebc7d8d66b	-16.49233	-49.31493	9	Atos Utilidades
+69ee3d4b31e7452a975c76b34b2ef442	-15.16340	-49.79797	3	Construtora Rubiataba Materiais para Construção
+6add0057e2194409a47ed58cf1fdca9b	-18.89945	-48.30792	5	Rodofreitas Transporte
+6b0d6fcad04947fe9142494e1773e32c	-15.63736	-47.82253	9	Pkn Pratas
+6b44d905689a4f4e9194600545c297a1	-18.57268	-48.18758	9	Compostos do Brasil
+6b5bcd9aa64e4fd0958ed4e3dc206b70	-17.72051	-48.15703	3	WJ Materiais para Construção e Variedades
+6b7905605d0643bd846d872426fc58c7	-16.08824	-48.50491	3	Tudaço Alexânia
+6b95e2bd998243fb98d38db6c6f0a8b7	-18.88206	-48.23152	5	Souza Logistica
+6be4c55bc38b48429b62c9aa48cf8855	-16.09560	-49.33736	3	Comercial Lagoinha Mat Construção
+6c5eee453f2040338b08761bbfba9d03	-19.69830	-49.08107	3	20 Tao Materiais Para Construcao
+6c842cf2eaf74e6c9fdf567e0acdf643	-16.64041	-49.30304	5	Reis Transportes
+6ca2f582cb9648a3a478c5fc0e90f2a6	-19.16183	-47.67926	3	Konstrubella Materiais para Construcao
+6cc0a034a9a94effaabd178e842c18ec	-16.65828	-48.60974	9	Kanedo Construção
+6cd51f4fa3d54555a3d149be58c9228d	-15.94338	-48.27097	3	Gesso Rubi
+6d3c40e339de4dac85eaacb0be421370	-15.64433	-47.83502	3	Top da Construção
+6d64b8bf3c6841779a727bde4b2e2928	-15.79452	-47.98435	5	Transportadora RTL Cargas
+6d89b5a2b7aa45e3aaa7ad3bc695dfae	-18.01321	-49.36104	3	Start Luz Materiais Elétricos
+6dba92ba91bb47ee9c8c829acb38cbff	-16.70116	-49.10766	5	Mil logística e Transportes
+6de4c7dcfa0d4255ba8440b1993a17c8	-15.71228	-47.72845	9	Bracal - Brasil Areia
+6e8d8e1101ac438080d62a9db5f70cdb	-16.65719	-49.25482	5	D and M Express
+6ea3c8cce40c41e69ac16fa25f13d60e	-18.86765	-48.29737	5	Pg Log Transportes E LogÍStica.
+6f6281495cd54a0d9fb4f844badc9e24	-16.57406	-49.69549	3	FERRAGISTA Tend Tudo
+6f633296e73849d49480aaba0b3b471d	-15.16159	-48.28340	3	Globo Materiais de Construção
+6f87a891deef41fdb2a10c3d555b8a93	-17.70751	-46.08719	9	Serraria Cabral
+6fd8a260daf740ffac58f71b1037dba8	-16.70023	-49.10857	5	Transportadora Mundial
+70228874f33f49f295cfbde6624299df	-16.62072	-48.74862	3	Comercial Boa Nova Ltda
+7069d2c93e854882a05ecef1a8f744d4	-16.03280	-48.05674	9	Prime Colchões e Estofados
+7069fe3b9efd47ccb68d7548e008c3e3	-18.90300	-48.32590	5	Pequenos fretes udi
+70796db1d44f44dda7bb7795bc918b1e	-15.76582	-47.77851	3	Eletrolustres
+708eb9c3513f4bdfa870a8b4d2fcc001	-15.80117	-47.89406	5	Mais Carnes
+7092619d1604480d97ccdff66b92d235	-18.37842	-49.21175	5	Manfrin Transportes
+70b0818a3b514bedbfc0332794c0a36a	-15.29798	-45.63081	3	Eletrocasa
+70b638b642ff4c22988858c35b56cb3e	-19.92877	-48.38348	9	WMC Engenharia
+70d0c4506c42417f86813dba202ed662	-15.64457	-47.82529	3	Madeireira Mineira
+70e3d13036e844d79692bd19641af856	-18.56892	-46.47572	9	Vidrotec Esquadrias
+70f8c5bc39a34ff2bf3573dff5685c70	-18.13656	-48.08557	3	Casa Rural
+710eb85d44bf44a5b64598d0dd93385f	-16.82313	-49.26916	3	Irmãos Soares
+7126e8ac97a24b9e89bfe8e2e686064f	-19.74280	-45.26163	3	Construbom
+715de5e4e4c644cf9da4ca4d37cbcdd8	-16.84101	-49.40142	9	Shammah Sistemas Construtivos
+7171ea6b3db0404899aa2e3565c6ab24	-17.77362	-47.09433	3	Cristina Materiais de Construção
+7178a431df5348a38d47cfcd82668d95	-15.79400	-47.88253	5	Rodoviária de Brasília
+71911877f88d4ea3a36ff22d34ecde24	-17.70965	-48.14963	3	Imperio Materiais de Construcao
+71d20e2c9a2748e3bab28cb3c7c51656	-19.78325	-45.68140	9	Fábrica de Alambiques
+71d4a4293a3540d58a90e53a9a1139ab	-16.70148	-49.10735	5	American Transportes
+7248dae5660f4f568a6733212b910e62	-15.10452	-48.04503	9	_ucloset
+7260e89c72b9496c8f1f62b0d62a214e	-16.74035	-49.44530	9	Metal Valle
+72672252c556418e972cb67beaa21c59	-17.87428	-48.65017	9	Concreta Britas
+72855f3505664a9584967ab6d85423c8	-17.99767	-49.36271	9	Ritmo Maquinas e Implementos Agricolas
+7286542ebfe4403b97571b6a18a9a7bb	-15.16242	-49.80458	9	Olpe Colchões
+728f13dc235a4c1d830d6f79dbe9e63e	-16.46819	-49.95856	9	Federal Gás
+7293f9db31be40febaa5fab16c598d15	-15.16633	-48.29181	9	Torneagro
+72aec30c2f8a47cf96dbe5088e9a0b91	-15.47353	-47.59804	9	Eletrônica Progresso
+7321707fb3434b9bbaae9ed054290adc	-18.35193	-47.78322	3	Tizzo Ferragens e Variedades
+73dfe4fe2e0247a796d251c010a083e1	-16.63947	-49.50062	9	Serralheria Stillo
+742552c289964a3e866fbe662ca89831	-15.84511	-48.11287	5	Rapidoca
+74428193b56c4ed09b4895db06492ed2	-15.21636	-49.09889	9	Usina Goianésia
+74439ab36ce04b4fbeebbfb3bcc7fe99	-16.50729	-49.42763	3	Araguaia Material para Construcoes
+7455e4b236ad4fdcacdc0ce9371cca26	-15.65060	-47.79022	9	Temac Equipamentos
+74cf1d748f2241ffb60461e89f0937c3	-15.72670	-48.29471	9	pratasgrs
+74d43f5f4b24459098b9bedd0b97c91b	-15.63733	-47.84473	3	Casa Nova - Materiais p/construção
+74e25f3c90c4496e8a40a67c007efdb0	-16.78965	-49.25546	5	Lax Log
+7500da6150644bf4a1589fb346801fbf	-15.75471	-49.33196	3	Auto Chevolks Tintas
+770f14d07e3748faa20ae7a8acdca872	-18.88947	-48.27408	5	3G Log Transportes
+772f1608f52f4190a3729b83be42d78d	-16.72022	-49.35852	5	Adão Fretes
+773f9f05c30542b9bb2eb08ee9896707	-19.29980	-48.91143	9	Exata Usinagem
+77657e8266074874b1b7bd8b174a2687	-19.20096	-45.96154	9	Eletroligas Ltda
+77dcae1da17b485e9125113e5b1b996a	-19.74381	-45.28727	5	Socorro Rebocar LTDA
+77f61fb22d8d46b391a25250fe6b43d7	-15.76271	-49.63451	3	Depósito Alvorada
+7841af38f31e4c74a9ead4cefa5eecc9	-16.38591	-48.96193	5	GL Transportes e Logística
+786bfb5869fe40b39cdd5f3c88fa5e15	-18.26460	-48.14759	3	Construfaz
+788df1914d254c8d96105a7102ece78f	-19.90124	-47.92678	9	Usitecnica
+78960ab64f31454a8d7fee13d5bc88f7	-16.72035	-49.33200	5	MCL Transport and Removals
+78d79f5fadb442ec815e98b463ae2453	-18.49857	-49.47509	9	Gás Fonseca
+78f6d52856544aadaa0384240ad30c54	-16.10421	-47.93164	9	PKF Estruturas e Serviços
+79237c08030541aaae1d74c28bcb395e	-16.70431	-49.09597	9	JLS Locações
+79484a8ec5a14334af1397ecd6289ad5	-16.78213	-49.24009	5	Grupo Fokus
+79562ecbbc1d4117bb4b864c82323195	-15.94286	-48.26358	3	Lua e Sol
+796c749a84794a969d52e92ae6fd7e5b	-15.49108	-47.10494	9	Jorge Gaucho
+796d96bb0f9042c2a3a50203565cf012	-18.91578	-48.19246	3	Ediferro Materiais para Construção
+7972d71943e445e5bf9fe3875f612cbb	-15.91401	-48.06030	13	Natural Gás
+799c4342ac5e4433990dc95b5a70f11d	-16.81484	-49.24064	5	Transzilli
+79d9383a2f8c45e0a2b7ea15035705a6	-18.90730	-48.27405	5	ATT Comércio Importação e Exportação
+79e7699d9c9b445089365859c78397d4	-16.81446	-49.15219	3	Areia Goiás Mineração Ltda
+7a99718c7bc4497481b71077c374517b	-15.74512	-49.33075	3	Centro Oeste Material de Construção
+7abf451aae3a45b6a4f32b8c7d60fc13	-16.74337	-48.51441	9	Serralheria Mineira
+7ac61e9123114c19b56a71564d96e25e	-15.80366	-48.10115	5	TransOliveira
+7b3adb74ad4a4af3967847e9e74942bc	-18.42652	-49.18866	9	Tendas B & S - Estruturas Para Eventos
+7beb5a906a9240a5a9f514d65700564e	-15.58447	-47.87275	9	Fabrica Votorantim - Unidade Sobradinho
+7bfc81e23124466fb4b9c00f751ad6bf	-17.98482	-46.89960	9	LM Indústria Ltda
+7c2a9509bb3e43f3a23408e3a600c58f	-18.66554	-48.21241	3	Casa do Construtor de Araguari
+7c74ef17fbca4877901a1f6232f4f7cc	-18.88717	-48.24857	5	Fretes Avelar
+7ca44c39dc864971b76190773b6927bd	-16.12952	-48.43026	5	Práttica Logística
+7ccc9c2a8a204e8590af01f599427e19	-18.63652	-48.20602	9	Maq Pam Indústria e Comércio
+7cd66d2238624ba5a66835172b6f79be	-17.03795	-48.30933	9	Mel do Cerrado
+7cef0e52d0864bd98c415580aaa09afd	-15.79425	-47.98970	5	Accert Transporte e Logística
+7d02dc80f8304d7fbfff8fd473d2d0fa	-15.97385	-48.23433	9	Casa de Farinha
+7d15d7b25191476183c2358f7ccf32d4	-19.86534	-47.44689	3	MR Materiais para Construção
+7ddf2e794df4445091c9f4ed655776f7	-17.72262	-49.12855	9	Metalúrgica Castilho
+7e168b6adde844549ed3f9086c1ea0ce	-16.36929	-49.30269	9	Frigorífico união
+7f7d3bf39269415ab6965d05d84aa562	-19.94950	-45.16770	3	Decacil Depósito de Cal e Cimento
+7f97732243894e3fa4214128bf57cc5e	-15.90689	-47.95355	3	Gesso Nova Estética
+7fb365bd71ae4cab8e0e208c2dcf4bf3	-16.81015	-49.30080	5	Shopee Coletas
+7fdeec81110a4f75b07f747b36240102	-17.03867	-48.30566	9	Lu Máquinas e Confecções
+800fd7df1bfd42d9b180a70edf4cfd10	-18.96507	-48.22157	5	Evandro fretes
+805ba59d15214d3eb32438491a216410	-18.57428	-46.48369	9	jotagas ltda
+80e673454a004337be6f73fc792d8154	-17.51565	-49.44909	9	Dit Tecidos
+811373dd973545dbb75c0dbe944e43a4	-18.92123	-48.26272	13	Kalunga
+82e22d93dd6a4c9d90e4547043cb2356	-15.75567	-47.77178	3	Lajes Concremax
+82ee4c395062447da398a9bd602cbd8a	-15.43249	-47.58656	9	Weber Saint-Gobain
+8300c92783804567b951cd27418588c4	-17.75877	-48.58471	9	Fortegás
+835479252ea54aa6b1cb309cdd64da55	-15.86153	-48.95553	3	Serranna Casa & Construção
+8368a8d818cb4f42928e9fec58bf547d	-19.30391	-48.92280	3	Real Materiais de Construção
+8385ed0af3224a5c96cbc9fa4860dbb4	-18.85560	-48.29459	5	Lógica Logistica e Transporte
+83aa8fff68484afdbc5cea705a53a138	-16.71136	-49.23689	5	Vendal
+840002f07bd649b3a1ed06ae70af33c6	-16.37020	-49.31718	9	Oliveira Alianças
+8413fed17c9e47ef87a6a6ecfd8614ce	-15.79281	-47.98540	5	BRASPRESS
+841b37e63b0e46d39d9cff73827ad814	-16.76628	-47.61184	3	Izaias Materiais de Construção
+842794da776a4cbbabdcf2ef8d86406d	-15.90477	-47.77050	9	Malharia Brasil
+8445195a295841389a1506d33d94c87c	-15.43054	-47.56630	3	TUPI - Home Center
+84543e89cedc44c0b84506e161e23a32	-16.77332	-49.31101	5	Jd uniformes
+84b88f0cbf6e40a0a3846f7cf07be8bc	-17.72755	-49.11432	5	transportes & Encomendas
+8541eb10474c422f878b2baf6af7a3a2	-16.81514	-49.26508	3	Comercial Atalaia
+855c4878ec3846a486b559c983050717	-16.81540	-49.23560	5	Transportadora Gabriel
+8569ec70fa7b44fb93e19d4842c96e31	-15.71108	-48.28599	9	Liga Leve Soldas
+85d53728d9304042ad63e6d887c5ad4a	-18.90928	-48.29767	5	Sanchez Transportes Ltda
+85fc533490f84877aae4257961868f4d	-16.76509	-47.60381	3	Casa da Construção
+8638d96439b74da2bd59b808df4fb154	-16.56467	-45.98653	9	Serralheria Estrela do Sul
+8660ca945e5f400caf52f737cfcc5fb1	-16.01871	-49.80426	3	Depósito do Ratinho Materiais de Construção
+8673e32306b345dcabf45bdd36bc9fa8	-16.63812	-49.23918	5	JadLog Goiânia - Sta Genoveva
+86d1892dffa54b46935978b4ba41cbce	-16.36370	-49.50227	9	Pica Pau Parafusos
+86d95ada53e24285932ddf007564cf46	-19.66771	-48.30874	3	JS Materiais Eletricos e Hidraulicos
+86f84a42dce54f3391e916b4dcb0fa78	-17.31595	-48.27914	9	Retifica União Diesel
+872515ea04b148579db764ccd46f9b48	-18.98229	-48.39590	5	Comfrio Soluções Logísticas
+87ddbd6f2d7743a1bc22a22fd1931da1	-16.67105	-49.23644	5	Jr fretes e mudanças
+8813a8495fb44aa590a2786e00d5b646	-16.80449	-49.92667	3	Tudaço
+88675e86e7c0411e8bb68e134a623b7b	-16.78090	-47.62183	3	Tijolão Materiais de Construção
+88fe8b4197b14d93a2fefb17272c02e4	-15.79132	-48.28666	5	Mudi Log Mudanças E Transporte
+89101187d9ba407b905eefc9de5a5a1b	-19.00165	-46.31992	3	Inovar Telhas E Tijolos
+89278904897145db86e93df5a41affca	-18.62074	-46.56578	5	Rações Patense Patos De Minas
+8962e46d1fe64487ae45da5a19546a4c	-16.63247	-49.20144	5	GOBOR Transporte
+897fd9bceb514f5ea0802e7dced0ac95	-16.02429	-49.80536	9	Esquina do Quilo
+8992ff0825234db7a82cdca42ac6774f	-18.88535	-48.30747	5	Pan Service Transport and Leases
+8999e14f29f242beb3f5e2a66220205c	-16.69977	-49.09166	3	Ferragista Rocha
+89e1adbb69034d689c6d32849abb4030	-18.89661	-48.24347	5	MM Logística
+89f4bae4d3954f94a0dd514afc931a7f	-17.72463	-48.59649	3	Alfa material de construção
+8a09f4d6d4e14643b8f5fa739ff7b382	-16.04449	-47.96656	5	Transportes Serrana
+8a5cbde0bdc04faa95b4ab1077fff76e	-18.72427	-47.50086	3	Piso Artes
+8aa0bf56dea845eabfa8fb3591c23b91	-16.40844	-49.21351	9	Auto Mecânica Quatro Rodas
+8b33ed44bb104ebfb0c2c609862d1bce	-15.53838	-47.98828	3	Visual Gesso
+8b49424275d348e8aab3d126bd142c10	-15.85472	-48.96941	3	Renova Materiais de Construção
+8b53ccb89281497aad0c916a9452721d	-16.62895	-49.21434	13	Concessionária Do Bloco Central - Almoxarifado Ccr Aeroportos Gyn
+8b6ab72bb6614b508d9954c82e840996	-18.40465	-46.42548	9	Wd Serralheria
+8b9f8e3051ec4aa6a5e8b635669af4c8	-18.88471	-49.26126	9	Usina Triálcool
+8bf24835dd9a489ab06c03895bed1d13	-19.75310	-47.99311	5	Uberaba Serviços e Entregas
+8c3b3bd0cb3f405a968df091a727b302	-18.59275	-48.70233	3	Bito Materiais Para Construcao
+8c6ae43d95fb4bd1b2542e624970d86b	-18.20201	-47.96218	3	Concrefaz
+8c9ebfdce5704f48911123f73b49832f	-15.31426	-49.57402	9	Centro Oeste Gás Rialma
+8cb2374653334c10a9e2fb0d269f49c3	-16.75950	-49.31141	5	Aparecida Entulhos
+8cfb38d01f624473a36944b3d82cf9d2	-16.76356	-49.32743	5	Santa Edwiges Transportes
+8cffa0ebf22b4a2989b1beb68521db20	-16.99899	-46.00944	3	Toninho Vitor Materiais para Construcao
+8d04d0e28e8a41d4870c8bbf1ac64fc0	-16.40585	-49.21958	3	Tudaço Nerópolis
+8d129908f3ff46e38d7dd9f6adab7f28	-19.20493	-49.78448	3	Valentini Materiais para Construção
+8d8c01ca590b4813b0878843716b22c6	-19.32140	-46.05197	9	Alpa Diesel
+8db48a41de37473dabfb82a60818fd19	-15.80118	-47.92656	5	BSB Trading
+8de56a68d9f84b9cb6e7439fd6b6e8c2	-16.62203	-49.26385	5	JSL S.A.
+8df15561234643c7b9e82f20ce4bc7f0	-17.74386	-48.17594	5	Usina Da Caramuru
+8e3a983c7c164131ba98a35520e3d1b0	-16.51687	-49.02033	9	GVP Pallets
+8eb0b91af00b41298d95c3c9b507866f	-18.87339	-48.87767	9	Serralheria e Estruturas Metalicas 4 Irmaos
+8ec6c50b98c54f7fb814e4c9df7b151a	-15.56035	-49.94755	3	Ferragista Itapuranga Shopping da Construção
+8ed2f4739de045d5a3cd098f36c5440a	-19.87098	-45.00577	3	Camac Material de Construcao
+8f211b4a1c34415e8cabd07cc15ca103	-16.62030	-49.26057	5	Quick Logística
+8f3c8e0f80c14828bcaafd33a5a3b0fc	-18.90699	-48.28845	4	Aj Distribuidora
+8f54ffaf875d4532bc97c7a3d0ba3d23	-15.91907	-49.60292	3	Casa bella
+8f5ad8e9277445ae8f8ae0da6235ce1d	-16.67035	-49.31569	5	São Luiz Express
+8f7b80153f9a4e82b25bc017a6e75979	-16.74261	-49.27148	5	atlascargos
+8f9a72b25dca46e592794836383e21ac	-16.32960	-48.95494	5	Aero Import
+8feb0927dcf941a49c6c5c455c40e1a0	-16.63324	-49.27677	5	Expresso Marly
+8ff3b07036274726b4747b4304e564af	-16.33946	-49.50209	9	Serralheria Tigre
+8ffa24c2e8fa4ea9a35e5a3914ceacf9	-16.10591	-47.93197	8	ilhatecdesentupidora
+903871f0774041008c28f3c8c584984c	-15.65276	-47.79119	3	Fornecedora de Areia Bela Vista
+903cfff76d37411a82fcffa84baafd56	-18.43814	-49.18180	9	Serralheria Araporã
+905efd2aea054fc1a80e390ff032ef11	-18.92953	-48.24606	5	Wm fretes
+910dd0377aee4f1f83bddcd4595226f9	-17.74136	-48.17624	5	Usina Da Caramuru
+91277701ec0948c4b54ebd863588db08	-15.85130	-48.95551	3	Botica Caipira viveiro
+9127fb114b4447d08e739bed9c5c9577	-18.87633	-48.88998	9	Farinha Mineira
+9128ce523f0f40079d21457bed57dc0b	-18.89670	-48.24291	5	Mimex Importações e Exportações
+91358c9c7e5e460db4c9f08d031ecd0d	-16.70447	-49.26640	5	Envios Rápidos / Parceiro DHL Express
+9159150ab65148c1b35dd86f9dad301d	-19.86751	-47.44274	3	Zandonaide Materiais para Construcoes
+9164466118284dfea2d1c0db7317aa37	-15.15948	-49.79933	3	Tintas VL Ferragista
+9218f95cdb424005b956455c5bf6efef	-16.73644	-49.26643	13	Kalunga
+9296dbdce1364599a722d4e80a21d62c	-16.67647	-49.28483	5	Concept LogÍStica
+92c33a433be54b219e6aec42a7bc406a	-19.31313	-48.92410	5	Transpau
+933f36148db945f08906b2fcd5794345	-19.30091	-48.91462	9	Zema
+9445e0fe9a0243e897db7667e7f51070	-17.76913	-47.10131	9	Madeireira Imacebra
+944cdff86a714f5ca3317b0ad18bdcb9	-18.89002	-48.25918	5	Wr Fretes e Transportes Udia
+94d7ca163c254f8986e168bc5d961b3c	-16.27912	-48.98268	5	Rota 60 Express
+94f45cdfbff446998f61ae93322f6d33	-19.00098	-46.30145	9	Metal Estruturas Metálicas
+95a5df5d3b8c4c2f8ba505176eb3da9b	-16.64883	-49.33378	5	frete maxx
+95dac01c3d7f41fdb5ec5419afaade5b	-17.73470	-48.16215	3	Revest Já Pisos e Revestimentos - Ipameri
+9640ebeec9e34a1b95a79af3033c3aa6	-15.83550	-47.83408	3	Orla Materiais de Construção
+968037a21f0a461e9b963cd3d40ae809	-16.36093	-49.50254	3	Eletrica Mega Watts
+968279004fc546028858baa7b6a75792	-16.77989	-49.43079	9	CF Pré-Moldados
+9751690d29b04d748b4d40e1f7a8bf1b	-16.96419	-48.95915	9	Bv Soluções em Ferro e Aço
+97691df33d4240b5914a28efae9d87ef	-19.76238	-47.94581	5	Dacisa Express
+97ba8ee891324820bcdd5614459cecb3	-19.95050	-45.07545	9	Serralheria São Bento
+97dbd64edc0247a1b8ed219141d075ee	-18.91259	-48.19299	3	Ferragista Oliveira
+989c9f3b057547abad6514128d872b87	-15.79851	-48.05402	9	Império Gás VP
+99958e7efb6342d3ba3029bcf08f9350	-16.46330	-49.95124	5	São Luiz Express
+9a5813fbb04b48c4a5fa19a44310d0da	-19.73914	-45.24705	3	Casa Galdino
+9a626795938c4156b0275b5552d204b5	-15.33081	-49.57454	9	Kerry
+9af624b9f8be4e5db141b75cc81d077b	-16.86350	-49.40135	9	Aline Distribuidora Romance & Favorita
+9b4a1d16b2c2457bbee7d7328acd9b7e	-16.80557	-49.92392	3	L&L Materiais de Construção
+9b83770eb7af4a80872d2a2bd9435554	-15.79446	-48.77627	9	Fort Gas
+9c66fb656b1e4c5a84377d4288eefc6f	-15.34602	-49.72970	9	CRV Industrial
+9c79aafa4d7547b7a9aad7f82237d7d3	-15.84312	-48.12893	5	Ativats Transportes
+9cb630e3a3ba4f218b3644cec081a098	-18.89942	-48.25814	5	Safra Campos
+9cfed4f53bc241348f03b70bde1d438a	-17.75426	-46.17506	9	Ferromac Ferro e Aço LTDA
+9d2677b09ecc45cbb853d3cd89833858	-16.47967	-49.01029	9	Gvp Paletes e Embalagens Em Madeira Reflorestada
+9d7b934ece9d4d07aaf74e94fcabc963	-17.29720	-49.02025	9	SIAP Agronegocios
+9d7bc8398f8c4f839f5f15d4229b803c	-18.47718	-47.20150	9	JCA Locação de Equipamentos
+9d7d02e1afdd4735a99f678549ac12a8	-17.53845	-45.30023	9	Rota 365 Pecas.
+9d7df7f7316c4ac280879df2a9013dbd	-19.48828	-46.54563	3	Construmax
+9d931e37942b41a38108bb5a3045b30e	-19.29305	-48.90819	9	Tapecaria Xaxim
+9de6789f85de498daeae641a3c79417a	-16.63408	-49.22673	5	LATAM Cargo
+9e77afeef62444e88c24559f16a131fd	-18.21829	-45.98988	9	WD Agroindustrial
+9e86e276ef2342dda37f311bbeff466e	-15.74939	-47.77294	3	Kasa Top Materiais Para Construção
+9e8c68884f4f49538c5ebff90f96fa55	-16.71286	-49.11160	5	Cicopal Ind. Com. Prods. Alimenticios Ltda
+9f0c576f0498409d95a16b9f5f4a2d81	-18.72652	-47.49977	3	LM Materiais e Reparos
+9f4923f82cc7493196b9e35305cb902e	-17.29928	-49.03241	3	Construforte Ltda
+9f8466ac9b08419d845be19b566a1b9c	-15.93374	-49.26043	9	JRP Madeiras
+9ff59d897a4848cc9d02ab2ebe531784	-19.33147	-45.23982	9	Geriza Participações e Empreendimentos
+a013d9b26a7144a584a1074b08036fc9	-15.55340	-49.94757	3	Madforte
+a1699d43823840b48c7056880904e765	-16.71059	-49.24058	5	Versatto Logística
+a1fa7d0eebed4a4584056d6659578785	-16.68873	-49.08963	9	Ultragaz
+a2056d4d8d064691b2f349d159888705	-15.84417	-47.89751	3	FBK Interiores, Revestimentos e Finos Acabamentos
+a2518a5bbbef4b40b6d4c382ed986254	-15.74541	-47.75911	9	Finna Massa salgados
+a29b8cc054b048ba9e63ee90495bc998	-16.64045	-49.30432	5	Transportadora G5
+a2e1676147c54a3d9c64b3f3e4fca0a6	-18.22031	-49.74136	9	Posto De Molas Marrom Molas
+a3bcfb2684784551a3726d2a73cbe1f1	-19.57583	-45.30630	3	Construsavio Materiais de Construcao
+a44fa89e1ec34160974700721e931d71	-16.73026	-49.39427	5	Margil Transportes
+a4b585dafb8e453c802babb9574fa4a8	-15.73983	-47.89935	5	Fretes
+a5611f988c45442fa393263e893d0663	-16.62501	-49.23258	5	Braga Transporte
+a58de4f66ff048fd8c96c609bd8dbd64	-19.04046	-46.14549	3	Ed Casa Materiais de Construções
+a59685ea7c8e49e492e169d168c9c913	-15.17059	-49.66955	3	ConstruLemos
+a5b3773a0906461296039f381eb55319	-16.76412	-49.69259	3	Comercial Reis
+a5f2f24862c742259f4b69731d5258f8	-16.64511	-49.31619	5	NWF Transportes e Logística
+a6003678a3564370b768393f2637b96d	-15.78800	-47.97274	5	Santa Izabel Transport and Tourism
+a62031f76f444f68accccb24905d3c08	-15.92710	-48.10523	5	HTJL - Sistemas Integrados de Negócios e Serviços
+a655fe6b9a664a7296d46330c7778f92	-18.95491	-48.30172	5	fretes uberlândia e região
+a662190f8f6140d7bb0f82635d16d383	-16.66062	-49.33245	5	Carretas Globo
+a70065677154437b86093cec9027625d	-18.57100	-46.50830	13	Atacadão - Patos de Minas
+a73469af89d247d2bd6adef94ff1b655	-18.77506	-46.40286	9	Parafusos & Cia
+a78b7e7a94614c7a86b24e2a8876daa9	-19.00463	-45.96493	3	Construdallas Materiais de Construcao
+a7c2cbb4f46b45a08d10e0ac2b70fab5	-16.75799	-49.25042	8	Eletropox Pintura Eletrostatica
+a7cf5bc5275849d1b70c792e1bdbfb14	-16.90968	-48.16406	9	Irodat Promo
+a832b6be204f44189a9ac8ec442a660d	-15.87870	-47.99740	5	Log Express Transportes
+a83566eaaf3543ada29968c35eba298d	-15.74956	-48.32385	3	Extramix Concreto Usinado e Perfurac a o de Solo
+a93dad8821da48f4836021db3b0ca324	-18.99703	-46.30550	9	Café Carmense e Café 3 Porções
+a966f33fb33c420daa648adeae60097c	-18.90062	-48.25843	5	Vapt Vupt Transportes
+a996fbaaaebd44289700ff7b3386975b	-17.31508	-48.27892	3	Múltipla Distribuidora de Pvc
+a9ae5c90b94b400687f28b9293935f77	-19.76903	-47.91125	5	Cado transportes logística e fretes Uberaba MG
+aa043fe9204644f2962aa831ab21e4d1	-16.79820	-49.27420	5	MV Operador Logístico
+aa37505cae2e4f5885c3131c6f642194	-15.72312	-48.28900	5	GargoMaster Transporte
+aa4e2880dee14ca988c409058f32e70a	-16.42956	-49.22014	9	Metta Empilhadeiras
+aa5979936b844196a5f1ea878103d3e0	-18.96419	-48.06857	9	Ambev
+aa74e04989504fadb0136c99e4062e23	-15.34772	-49.72436	9	Rio Verde Nutrição Animal
+ac2b34250da34a29bbfd4453ec174835	-15.29866	-45.62814	3	Hidrauforte - Chapada Gaúcha MG
+ac75f26454db4b3eb5bbb5f9afeee338	-19.49706	-46.54820	3	Bem Bom Materiais de Construção
+ac8421aee8b04564a664e6d11c3adf2b	-16.58220	-49.89177	9	Casa do Varejão
+ad447ea5a4174365b5aa2a7981b16d67	-18.37781	-46.03127	3	Vamaco Varjão Materiais para Construção
+ad6cb4d6b000431390dccf02a9177f4b	-16.83020	-49.53884	3	Depósito Fernandes Atacadão da Construção
+ade1374881a447bfbb54723eedd201f2	-15.79324	-47.98720	5	Botafogo Transportes
+ade714c0a5794bf692582734988eb599	-16.72743	-49.30137	5	Fretes Goiânia | Fretes Rápidos e Transporte Urbano
+ae27ad2f57424ea09187c6f7b7df4b66	-15.29595	-49.42508	9	Mafcor Modas
+ae4d11b0505f4987b37076de8cb9dbff	-16.40904	-49.22368	9	Usimaq
+aee58d44561e4fd38c10c5f5a32de720	-15.76716	-47.93699	5	Auto Viação Goianésia
+af3a7bd3a5bd4d7a9c92d8737a619a6b	-18.63497	-46.49375	5	Grupo Formoso
+afaa62c8031840b2a54a05a97e84a5e6	-17.51701	-49.45072	3	Vicolp
+affc2c8e4fac4df5a07fc5bfc2a659a6	-17.99080	-46.89552	3	Madeireira Brasil Minas
+b018211cb4734484829865f0c55be568	-16.63343	-49.23695	5	Transportadora Manhic
+b05935d108494b118a1d6abade54278d	-16.46349	-49.95478	9	Zanattao Ferragista
+b0ef363fde944a85991dd8a412762291	-16.09954	-49.33638	3	Comercial Santana
+b113926aa57c45489e5a2daab6cf4e08	-18.92447	-48.24056	5	Gold Express
+b126f2b7ddc64c85b6368ba35bd3248f	-16.35723	-48.93212	5	Brejeiro Logística
+b15b952f989d4bb49d169fc4b8baade2	-16.66722	-49.20267	5	CTL Transportes Eireli
+b1628143832f49688ccfcd0129fe81cc	-18.37578	-49.21399	5	Transportes Mahler
+b1b47118f04144a6b54b1c4581d033e6	-18.47191	-47.20929	9	Coró Telas - telas e perfurações
+b20bb23731404921a1988312974437cf	-16.79738	-49.09073	9	Pedreira BRITEC
+b2287c3af12c4edba260ff65ce87bd16	-16.45889	-49.96250	9	Madeireira Santa Mi
+b229c36dadf4435180615c898de62a73	-16.75651	-49.43939	3	Ferragista Urzeda
+b23db4867cdf4089ae3a90d603e58d42	-15.15565	-49.79957	3	Forte Madeiras
+b34c9cea883645c791a55a1b821d1ce1	-18.94417	-48.31526	5	A Alianca Mototaxi
+b3613385605048a78d7c3e4c53042a7c	-16.56791	-45.98660	3	Maradona Materiais para Construcao
+b36291e6419f4ae0af5dfa06ac26aeea	-18.73433	-47.49727	3	Construforte
+b390dc465c3e4f81a90d88cad84342c5	-15.45570	-47.61043	3	Casa da Madeira
+b410ad9c140b4abbb556e4052fa4dc13	-18.19439	-45.24180	9	Nexa Resources
+b413a2b65be84d33b4e83beb759087d3	-19.22578	-45.01031	5	Slate Brazil Exportação Ltda
+b4a7511161ce43c1a6c8f8099c5f02b9	-16.57672	-49.69614	3	Comercial Novo Lar
+b4b7936a7d604f709604520b71b2286f	-16.97241	-49.77284	3	Denilson Materiais para Construção
+b4ee4b0d82c247a8847aab162c62c05a	-18.72596	-49.20516	3	Irmãos Ferro
+b538e4aa7bd34c09be46c00449264f52	-19.81583	-48.73210	9	Usina Coruripe - Campo Florido
+b583e99d5ca94b80a2676eb514bcf2d9	-15.16856	-48.28466	3	AC Materiais De Construção
+b5ae45f90efb4eddbf3360f4ca6681e2	-18.93329	-48.21928	5	Cocal Transportes
+b5c608af7e2f470795c0e5ff3ce6f3bc	-15.79097	-48.14899	5	Expresso JK
+b60a16ddde97415ba279cd39a2a6a6b2	-16.73160	-49.32586	5	Rápido Araguaia
+b61204f5d4fb49d4b8f052f824bcde93	-15.75378	-48.32994	3	Solução da Construção
+b66db1f4beff4f45a92547ad785e7b4a	-16.77259	-47.59445	3	ConstruMad Cristalina
+b698be6799ee485e9a388c1639cbe906	-15.51262	-49.67340	5	TransCargas
+b6d103a61eaf44609d94150670d3794f	-18.61286	-48.68575	9	Semensol Sementes Pastagem
+b6db884ff0724763b21aa5dec35c15dc	-15.84933	-48.12110	5	locações e pequenos fretes
+b7571cb95be74a05a54c58c23b07cd52	-16.80777	-49.26679	5	NAVE Logística
+b79e39efbcb049508399042886d09d54	-19.95974	-48.56620	9	Usina Santo Ângelo Ltda
+b7b8f23915f54f27b01eb4737c260e5d	-16.04020	-49.79241	3	Nacional Tintas Itaberaí
+b7cf07f2f0e047f6bf3ff6aeadc4d6c9	-16.81329	-49.91640	3	Tudaço
+b7d16342a92945d5b90c80afb1c49bfb	-19.46703	-45.60546	3	Indalar Materiais de Construção
+b80fa4cde9a74b7993a3a1b86cf243b7	-19.90822	-49.36807	9	Lili Personalizados
+b82005b60aac46a69461dec571ccfa02	-17.34163	-49.91836	9	Comercial Fernandes
+b8b56301625d4d8a843d2e5ea9d7c525	-17.72656	-49.80132	3	Tijolão Materiais para Construção
+b9888dcbaf4f477f92246f59b741e85f	-16.74708	-49.23997	5	GP Brasil Transportes
+b9f990e7df034ad69b3efbc728bff555	-16.35852	-48.96168	13	Kalunga
+badbacc88c144afa967f1b1f69fd0fa8	-16.90600	-49.44544	9	Salgados Piazinhos
+baf2263daaa14e5da9fbaacd6914a557	-15.49822	-49.69026	9	Raveli Tecidos
+bb05b43009124a468e6a49c0f2759b5f	-19.84211	-46.84765	9	Mineroduto - Mosaic Fertilizantes CMT
+bc74ae1f16264a56839e9a0c11d30d86	-19.76971	-48.58182	9	Artion Moveis Planejados
+bcb417ab4db44885a7f3a540b4e6fff1	-17.39514	-45.83418	3	REV Materiais de Construção
+bd3d4b4d00d34bb9b30e25c90d58c774	-19.97716	-47.88648	5	Comoauto
+bd4c44a2310f49e0b04f59b82ac9e6ac	-16.99884	-46.01006	9	Braga & Braga Materiais de Construção
+bd97cbc435504f1db0ee0462f45e07ed	-18.20298	-45.22452	9	Comercial Elétrica Almeida
+bdf40860e8bc4b12a4f7ff3b150e3eab	-16.08935	-48.50233	9	Artex
+be3fcb3a8ce44668b3ca7fd59c144e1d	-18.94377	-48.34640	5	Akar Soluções Logística Transporte
+be45a90466454c6794d36c9fc1f9b31e	-15.35740	-49.69747	9	BH Personalizados
+be82d813ca1e471f8ca618cf74a26961	-15.83800	-48.02440	5	Rede Express
+bec89a24f5df482ba581f0e74c324077	-19.89878	-49.36930	3	Construmais
+bedd26c9fd074e2f9d2d027b37cd3995	-19.31966	-47.53385	9	WM Serralheria
+bef486ddf95b4137af130dba17325e64	-18.88151	-48.24940	5	Saron Fretes
+bef5d98a34d341d293f1dd339c703314	-18.16614	-47.89706	5	Nutrion Gesso Agricola
+bf8f5e44997f41f19fc389faab594cbd	-15.63125	-46.43505	9	Bragas
+bfe0732b55c04a9199a4f02761d934a3	-16.70787	-49.31453	5	Terra Imports
+c018696666294c6190c36d3cfa3ab121	-15.74213	-49.32698	9	J.R. Ferro e Aço
+c0bee28e8e2446838072ce9dbdc58808	-16.80985	-49.33251	5	Frete e mudanças
+c0cd04ccef3e434385cf3bb00394e381	-19.50594	-46.54845	5	Draga Andrade
+c0d195dc616940358aeae9be3c018574	-16.81698	-49.91804	9	Ldn Montagem E Desmontagem Industrial
+c116a7d60d6b4237ad90a5708fc9545b	-15.76286	-47.78107	9	Serralheiria
+c156e6b46d194b47bed424b2d8f55418	-16.32908	-48.95661	5	Azul Cargo Express Centro Anápolis
+c161ac85195b49bc8b69990358e35b39	-15.68368	-48.19619	9	Distribuidora de Gas e Bebidas Sol Quente
+c33d6fe535a6449b8fbd2684becdf1d0	-19.16306	-47.68104	3	Comercial Rodoprev
+c34d523e57364dfd8a260e7bb07db4b4	-18.91902	-48.27832	5	Mudanças e fretes Vilela
+c354a5e0de324d2a8c8a0a1b3bcd98bc	-18.68295	-49.57062	5	Rodoviária de Capinópolis
+c36d54754e4d45d7b7508bef5296fd8b	-18.85057	-48.29403	5	Quick Logística - Uberlândia MG
+c39d853efc854eb8b6a702361133464a	-15.74123	-49.32725	3	JaraguÁ Tintas
+c3e7e82c59fe437ea1d15dc014f0f021	-18.94926	-46.67396	3	Cruzeiro da Fortaleza Materiais para Construção
+c427aa99e22849de867e57cae2666d29	-18.77597	-46.40106	3	Galpão da Construção
+c47680b0cdae4be6a83a27f18e32118c	-16.83048	-49.53894	3	Comercial Tres Irmãos
+c4b97ef153684f6498866df55965a65f	-19.73535	-47.92328	12	Ferrovia Centro Atlântica
+c51f578e10d94cc78b406f05fae201e0	-16.73208	-49.25117	5	Garagem Sul Da Rapido Araguaia
+c529b1e22c6d4059aab9a5bc788cc517	-18.35856	-47.77687	9	Construsan
+c5aa5ae06e5845a8a5854dde36abe7f9	-18.99872	-46.31023	5	Rodoviária
+c5fd7e6e28f74fed9bdaf8294f01a1e0	-18.71118	-45.15457	9	RR Serralheria
+c60bd9fc50114e8f9a04f4141372ea9b	-16.57303	-49.38370	3	Madeireira Itatiaia
+c6387a49e686430a970aefad091e4218	-15.32676	-49.12377	3	Betsaida Materiais de Construcao
+c6869fae3e43459db432bab28f817a4c	-18.73274	-48.37191	3	SOLID Revestimentos e Tijolos Ecológicos
+c707cb2772474605b8f0f5829b5d8f79	-15.86851	-47.96450	5	Genius Logística
+c73a420c34444772905b9cd5d9498c9a	-18.92295	-48.18354	5	Fer Alvarez
+c74b5937d0474169955e18e24e76c792	-15.86075	-48.95606	9	Lok mais
+c7cb0f6b2f064c1cbe4c46e660254144	-18.58127	-49.20394	3	Supercon Comércio de Materiais para Construção
+c7d457898b204dfcb3207666fec1e72c	-18.90830	-48.28394	5	Viação Uberlândia
+c7f35e9df9304efcb3d6aeb3e66b7651	-19.78528	-47.91884	5	Transportadora Emborcação
+c8f596262dfc445a94176bb50af4e43c	-18.69477	-48.16023	5	VLI - Terminal Integrador Araguari
+c91a2a23b1fd471aa7035022bd8fac5d	-16.34373	-48.89935	3	JMW Construções e Materiais
+c93e77da674044dab1c678909675fae1	-18.39902	-49.20418	5	MAPRA Transportes
+c98a601add474ac9897f6e05095e7609	-16.74643	-49.20441	5	AUTOBOAT
+c9fffef5fa5f444aaeb7f4215f8341ac	-16.80754	-49.92719	9	Samas Madeiras
+ca092f4572fa4beeabbfa2b9f4ac61cf	-16.64018	-49.31220	5	Carvalima Transportes
+ca12d40a776f4a0a8837ebfc4fbd4134	-18.77163	-46.39786	3	EXATA materiais elétricos
+ca12dffcda3a42168770ec918fdc9138	-16.63871	-49.30339	5	Satélite Norte
+ca2e7b056c8b4a1ea10e6c7a510ca0b2	-19.32331	-46.05440	5	Transportes Ferreira e Dias
+ca9ba57ab240497ba436c0928ae4f73b	-16.12581	-45.73759	3	Construjúnior
+caa522dab2814687b5e19caa8dfa3aef	-16.63920	-49.24578	5	Transportadora Serra Branca
+caa775fc13734b1398a88bf080dc9650	-15.16678	-48.28952	9	Inbrasfer
+caf4c28c793d41b7b0e1e0431c2d903a	-17.42513	-49.66301	9	Metal Art. Serralheria
+cafcdf54669c4cf2bdb102d12afd487f	-16.47113	-49.76054	3	Policenter Materiais p/ Construção
+cb00d7932bde47c6a7c3387e679eebb4	-15.35457	-49.70272	9	Biotêxtil Indústria e Comércio
+cb3c5cde3baa4f88b3d768f3dda15939	-18.90618	-48.28346	5	Ideia De Minas Transportes
+cc4bc1706b094c13bfbebdd5ecfa279e	-15.78478	-47.98814	13	Depósito Rosário
+ccc06d6461a34748b71579aa72413cc7	-18.74193	-47.68999	3	Inovar Materiais para Construção
+ccf8178f01804de394ab3b0a5e342328	-17.98974	-46.89685	3	Imacebra Acabamentos Vazante
+ccf9d61fb51746a1bd38dd6873921c3b	-16.64564	-49.51079	3	Tintas MakColor
+cd0fd3998c344b03b2f91f00df149f0c	-18.89611	-48.25177	1	Transportadora Barigui
+cdbca9d9a71b4040ac0a7371c54673f0	-18.89483	-48.29802	5	Maike Rafael fretes e mudanças
+ce0d2d45343e4d059c2decb1d27baeca	-17.20816	-46.87976	5	Jammix express
+ce28dbcb140447f0a63c8fe81c8914a4	-16.36538	-49.49732	3	Nova Morada Materiais para Construcao
+ce47867b470b4aafa37016d6551f9237	-17.98868	-46.90446	3	Sociedade Comercial
+cf309099f6b54598be85aaa520e225da	-16.64061	-49.30393	5	Transportadora LC
+cf34f22b74314436a18315429276b0fa	-18.92179	-48.27471	5	Frete
+cf8086b0b2bf439f82b759b6e0208e28	-18.29850	-45.06930	3	Abc Da Construção Três Marias
+cfc406aa563b453189d9572f9294a2f9	-16.34897	-48.89855	3	Villa Bella
+cfdcd1ecb023482c8d7965be66254c10	-19.77085	-48.57291	9	Coopercitrus Cooperativa de Produtores Rurais.
+cfe7f54b04a04299907198831bbddd24	-16.68330	-49.27704	5	Integra Online
+d03f0a763b51428a87fc1eb641bf9937	-16.75503	-48.52054	9	Borracharia Móvel - Vps Pneus
+d068035099284bd683794e93cefe2416	-16.74894	-49.34207	5	Corsoyan Trading
+d06e13485ff746b3bed82aaa42de263d	-17.63140	-47.77692	9	Agro Service
+d0c96f6938d846998893b0a18a236576	-18.17841	-46.81033	9	Serralheria Lagamar
+d0e74e7972d6479ab6d4a43145c67f9b	-19.75886	-47.90619	8	Tekpint Pintura Eletrostática
+d0ee1ead385840b8bfcc1a1e35b7a29a	-15.84159	-48.04387	5	Ronnam Mudanças
+d132cac556b94e279ff2193810294b89	-18.64063	-48.20212	3	Barracão Materiais de Construção
+d1412b05dad146a599ba499eac2257b8	-15.93938	-48.29244	9	Nutriforte nutrição animal
+d17aed9c01f94d57bf8042efee65b757	-16.73484	-49.29759	5	RodoBraza Transportes
+d193d31cd94e473a9512445103e855b3	-16.71321	-49.09936	5	Maia Despachante Bélico
+d24d4984f2f84a82aae3ac20a199a9a9	-18.17284	-46.81273	3	Construfort
+d25126f7572d4e328eb4bfa7da4ce359	-15.73281	-48.26758	5	Fretes e Mudanças Rodrigues
+d256459853bc4e398f7f4d44fcc6b698	-16.29464	-48.95931	5	Grupo Mega Box
+d2c485fa820a4f8a9db37f7e7d34d649	-18.91839	-48.28017	5	Soma R C Importação Exportação
+d351276e358548f98757a86ee1e145a0	-19.97925	-48.27310	5	Usina Delta. Conceição Das Alagoas Mg
+d35d23ce2b7a43e1afd4d27a3caf6522	-16.62098	-49.25831	5	TCL Transport and Logistics
+d3999ada221a429f82a556d2e6ba5716	-15.89068	-47.77858	3	Elétrica Lima
+d3a0b697d5424468b97b876ed93bfe2e	-19.50181	-46.55005	9	Agromais Peças e Serviços
+d4114c01da244f92bc915fea3f7d9e3d	-18.21744	-49.74062	3	Ceramica BR SUL
+d4540019c37440e9b22d191ef6f74efe	-16.06252	-47.82049	3	Mix fernandes
+d4560b000f864113bf4bc11e541ab485	-18.90218	-48.29435	5	Udi Fretes Express
+d51142bcb18f41549e103334d60ea2d3	-19.92573	-46.82081	9	Auto Peças e Mecânica Cometa
+d521ce7667e941538d1fa746ce572987	-18.19613	-47.94936	5	Transzero Catalão
+d57dc8cee35e4de1ae09d251546ba9d8	-17.80686	-48.76803	3	Construrio Materiais para Construção
+d5b07c21cef14480b6cebee580dd4705	-17.71357	-48.14496	9	Túlio Serralheiro
+d63a8a8ce2c447f1a2841e55ff1f0fd3	-19.21370	-49.78410	9	Ferraço Serralheria
+d6fc65ab41194ff39662828f9ed96d19	-16.66502	-49.20717	5	Maranata Logística
+d753997aa0294905b3c99d213bb770a5	-15.94289	-48.25794	9	DM Automotive Center
+d84a1057e41649d5aa1d7ddb291aafdd	-19.36583	-47.30244	9	Hidromak Pulverizadores
+d868a501665641e782b7b74412851ede	-16.05459	-49.60653	9	Alaor Moreira da Silva e Cia Ltda
+d8f23a98691d4f05bb3810afbc5c0d82	-19.69971	-46.17193	3	Teixeira Materiais de Construção
+d9835db0c2a04f14bb5c5eec545626c3	-15.86116	-48.03520	4	Ouro Gás
+d9d69f84ef244b86a3e8bdedb6e17536	-15.91670	-46.10822	3	Elétrica Pinheiro
+da3966639a5f42a7aa0d8aa8f123c4de	-16.74676	-48.51317	9	Cerâmica Wm
+da6b4b9e64624af9973848e8f5ab0d85	-18.91787	-48.29699	5	Sebastião Carlos Neto Express
+dace748e1b7c415e9e38bea296da0cd6	-15.80410	-46.92817	9	Construmil
+db01e45051f2478289d8cb953a12e393	-16.74756	-49.25502	5	AR Cargo
+db1a38428b754d19bd28053a09b20870	-19.30643	-48.90869	9	Faber-Castell
+db5de959785d4f148a21cab868397b9e	-17.05967	-46.18342	9	BEVAP Bioenergética Vale do Paracatu
+db62afba11b74f018513740f17ea9349	-19.97335	-49.21875	3	Casa Agrícola Materiais p/Construção.
+db6bdce0961f40ca82d49057f8438bcb	-16.73839	-49.23244	5	Netto transportes & mudanças
+dc362cd3d7554be4b63fa7880630f963	-17.03319	-48.30907	9	Lu Máquinas e Confecções
+dc8e7c90769947bda760ea92a98bbfeb	-18.63982	-48.21476	12	Ferrovia Centro Atlantica
+dc96cc21f86f46f690bb03e0901addd6	-16.66165	-49.26306	5	Transportadora Ativa Transportes Cargas
+dca02d192c8945f19b4823d9d529bc19	-16.76300	-49.25295	8	Tg Cores EletrostÁTica E Jateamento
+dcefc7c137d84099a04d2c9c632b98e9	-16.62195	-48.96786	9	Ferragista WS
+ddbabb03b549467e8382563322fec599	-16.96597	-49.22691	3	Comercial Rezende
+ddbc81f29cea4f65ae45c6c3683a62aa	-16.69275	-49.27756	5	fretes em Goiânia e região
+de54369a08894bbf8631609669b05652	-16.12042	-48.42642	9	Metalúrgica Dom Fernando Fábrica de Flutuante e Caixa D'água
+def17fca19da4df9870f8a7202e2b106	-16.35977	-49.50248	3	Mundial Tintas
+def6738fcdf74a0d9b4e682e6ed8c57d	-16.48170	-48.64300	9	Petrodiesel TRR
+df79ea110f7846b991cb6e228135c164	-19.26989	-48.12429	5	Terminal Integrador Uberaba
+dfcf12deb52a4c35b33f46b9ebba0c3a	-16.76023	-49.30973	5	Fretes Goiânia
+e09ecdb5b8be44b593c03ae3c92213a8	-16.74097	-49.23502	5	Alicante Comercio Importacao e Exportacao
+e1014eede21c45d59ff281eeff773bbc	-16.57686	-49.88406	9	Maalpe Joias e Semijoias
+e19a7cb697d24522b06762bf5e6a43dd	-15.97865	-47.68127	3	Cerâmica JMD Eireli
+e1b6908ff3ee465aa8914ed036c45a58	-16.71437	-49.27967	5	JadLog Av Goiás - Goiânia
+e1c095c8dbb84d36b2688fc85459b119	-19.89581	-49.37121	9	Implemagri Implementos e Máquinas Agrícolas
+e1f50e90a10a41fe8386dd93a9a3acef	-16.39688	-49.22292	9	Top Inox
+e25bb3ae9a9040cb8133f4789d5c1fd9	-16.72173	-49.29825	5	Madrid Operador Logístico
+e307dd1e6aea46ebb0f733a345cced1e	-18.47620	-47.19802	3	MEC
+e3872f0ca05c430c8b2ac689c87c909c	-15.78992	-47.98905	5	Atual Cargas
+e38e68b81851460f9326b3cd7c1cb0d4	-19.03497	-47.91956	9	Serralheria Nossa Senhora Da Abadia
+e39b47eefe4348d2acf7b273490a7a80	-16.74291	-48.46938	9	Cargill Agri'cola - Viano'polis GO
+e4096328df0c44ca91424e91ee7b2282	-16.46611	-49.75763	9	Casa Nova Distribuidora
+e421d909302a48fdb993cf0933a8fbcc	-18.91025	-48.33573	5	LGM Transportes
+e45465b9b1ca4a8f9f919e225abe98ae	-16.76878	-47.61705	5	Central de Cargas Douglas Ma'fia da batata
+e46e87617c4944bbb1a6dc02128df746	-16.37881	-49.32681	9	Metalúrgica DS Ltda
+e4cd7b773405494aac59a6577bf89e27	-15.62823	-46.42803	3	Construsouza
+e5a71c20ba8344e4af79877abb12d204	-15.87634	-48.00675	5	Quick Delivery - Soluções em Logística
+e66e5282e0854b8591a8717bdb80c8da	-17.31512	-48.27892	3	Gecasa Materiais Para a Construcao e Engenharia
+e6e25f1c7fc347db9d678d1d1a59a7d5	-18.68658	-49.58256	9	Cerâmica Rocha
+e754095ebb1f46cbb4bab8001a01a2ea	-15.50123	-49.68675	9	Central da Irrigação
+e7865f86d9a14754ab309557004d1068	-16.72097	-49.28747	5	Speed Boys Courrier - MotoBoy
+e7a8f3fd07e94471b23f3013dab04aa8	-16.37650	-46.90232	3	Cerâmica Barro Preto
+e88edb77f3614b3db8ff71f9601b7e70	-16.26931	-48.98382	5	VS transportes fretes e mudanças
+e8c8496def424f39b48972ba55f95efc	-16.82623	-49.22822	5	Favorite Transport
+e978b7f14883477b9b562f60d590bed2	-15.90462	-46.09505	5	TransAgro
+e9af9cce30c2458293ebb91eee239209	-19.91839	-48.37808	3	Construprata
+ea1e4ffce23d4d2ab7c50b0bbab68ce9	-16.65836	-49.27911	5	Pequenos Fretes - Goiânia
+ea4d5d291c4146adb099214b7482c49a	-16.71492	-49.33361	5	Elison Frete
+ea789351ed894480be39b37520354d56	-15.49632	-49.69135	9	DA Materiais para Construção
+ea9656c94b7a46e7aaef51e5b7e16439	-17.74334	-47.55791	9	Cargill Agri'cola - Catala o GO - Chapada
+ea9b027b6e174c5b8b3de5c4d4ef5e6e	-15.93957	-48.30422	3	Loja Nosso Lar
+eaf3c04d60b243098800b295efb7a308	-16.82109	-49.22072	5	Verdelog Logística e Transportes
+eb6d19b3fdf14a49bbd8f55cc5fdde2d	-15.78843	-48.01120	5	Misure Soluções Logísticas
+eb9b23c2ed2840278831fe2315985207	-16.40642	-49.22856	5	Alhesco LTDA
+ebc06732fae74cd1ade0d72e31570b80	-19.74265	-47.97932	5	Mantissa Transportes Ltda.
+ec06dd13c62f43ce8178711d55101704	-17.50720	-49.45843	9	Cantinho da Je
+ec188cce83a14994bcbd9f6957b4b081	-16.35647	-46.90761	3	Só Reparos Conceito - Unaí
+ec470906dead41a884fb6adb20127a81	-16.08402	-48.50717	9	Magrão Preparações
+ec5198471f404024a325946c98c91b26	-18.86421	-48.28836	5	Martins Integração Logística
+ec6589c5874a4bf5879ab326b88a4829	-18.91332	-47.41821	9	Planta de Fertilizante Liquido de Monte Carmelo - Yara
+ec65b06b9436442bae140cdb857ca16d	-16.97241	-49.77285	9	Companhia de Cimento Goiás Fax
+ecd5e0edee06477d8ae2f761a2a6082b	-15.84940	-47.97213	5	Pequeno Polegar Transporte
+ecd5fb0d8fed4e43aa20ce6349149bca	-16.69568	-49.32913	8	Jato de Areia Oeste
+ed182e9ec7a6424599d31b9c5bc88ba7	-16.69184	-49.23329	5	BUS Viagens
+ed87d6a2c9c1493b8b51f8133b94723b	-16.69078	-49.25476	5	Goiânia fretes
+eea05847802f4ba2814b054c3c53bc7a	-16.65431	-49.31725	5	KM Road Transport Cargo
+eebf307bb71a4619b8d691f6bd0e6820	-17.74531	-46.17937	5	Setor Sudoeste Distrito Federal Brasília
+eebfc84101dd4f7e94ac8c0d36bfe874	-16.75671	-49.34046	5	Transplex - Transportes Especializados
+eed3d8c7e12a42ec83c34dc71a1942e8	-15.45068	-47.60208	9	JK Distribuidora de Gás e Água
+eee584e2a3c64fd1a14259160e666a79	-17.98895	-46.90487	3	SL- Elétrica
+ef87bba4825f435d95c354a1fc7cf45e	-18.60408	-45.35244	9	Sousa Serralheria
+efcfbc778ab84a26a2e47a5de1e56a50	-15.81662	-48.21093	9	Temaq Locação de Maquinas
+efd33c1198c44e9a93189292f4a1454f	-18.64670	-48.19376	5	Despachante Brasil
+f01bcbd2d5774b10b0e0b5cb066b037d	-18.13452	-48.08587	9	Salgadinho Bom Gosto - Dona Joana
+f10fbca2e35c4989bee84bf3e276b34c	-19.76103	-48.56799	3	Almeida Materiais para Construção
+f10fc92d30ba44999cc161b5bdd032f8	-18.44196	-49.18760	3	Acofergo Tubos e Perfilados
+f14337c110d644cda30d2d3445a83a9c	-19.97465	-47.88750	9	Agronelli Agronegocios E Logistica
+f1e9b01ce31846ecabaa2fe629bdafd1	-17.68044	-49.98587	9	Usina Caçu
+f1ec4ddbbe5940ebaff84d3f70f4b29b	-18.84195	-46.79514	9	Madeireira Cedro Ltda
+f205f551d2c747c9b50bbb584871a314	-19.29866	-48.91436	3	Construprata
+f2855ae8331345ec9e4f3b33d3e8f79c	-15.79628	-47.98761	5	Vitlog Transportes Brasília - BSB
+f2e0319bc8364a549a6052b5c732e906	-15.94943	-48.31813	3	Soberana Materiais para Construção
+f2e4e8830e0e4e5fb86f19fd5b8091dc	-16.68345	-49.26651	5	Advance Soluções
+f3a19aabc4ff4f4aa53aefbcaaca7949	-16.04859	-49.60340	9	Bojos Goyaz
+f43657c2b8fe468a9a5f6af7b9dba07a	-18.88222	-48.30792	3	Ágil Pré-Moldados
+f4922da562a6479abd29d185867e74ed	-15.80929	-48.14333	13	Sol Nascente | Df | Fort Atacadista 175
+f4e162865a5e4417af29ecfbe6d39d78	-17.97873	-47.10938	3	ConstruSouza
+f52f7e5d861b4a3da4beffbe2864b7e0	-19.53334	-49.48137	3	Casa dos Pisos
+f53085071d7948778ff1c6506fe011d1	-16.58005	-49.69810	9	Íria Materiais de Construção
+f628e6f87dca4330aaa6ce768d115476	-17.45959	-45.19527	9	Rima Industrial S.A.
+f67c590538554498b6e7ec4ac532f477	-15.59518	-47.86195	3	Jota blocos premoldados
+f6990f04c74949c08748c37bb5b73975	-15.50578	-49.68101	3	A Construana
+f6c657868d5b4f2eb19dcbbab52f80d6	-16.75198	-49.27397	5	Transoliveira Goiânia
+f6e26ff275fd4e6d8656fd582f35a98b	-18.59253	-48.70775	3	Plastiforros
+f76dcf97dccb484ca66178e24b77d00d	-15.62256	-46.42012	9	Madeireira J Campos
+f77787162713416baea14d41b9eaa726	-16.80962	-49.21614	5	Andrade Cavaletti Logística
+f7b679d01b31484bb82af735e272b0d3	-16.03018	-49.09169	3	Nova Anápolis Revestimentos Cerâmicos
+f811393867ea492ebd73247947a0b46a	-18.20463	-47.96150	9	Comando
+f82e2270abec43d9af760788e9d86997	-17.98732	-46.90368	3	Equatorial Tintas
+f89ef488f56b44d4b470fc41693a0d2f	-17.30003	-49.02414	3	Piracanjuba Concretos e Materiais de Construcao
+f8b84d3aa5484564a1c7d4f502c7ac53	-18.85646	-48.27759	5	Brasfrigo
+f935f1129cd74bf498aece235a133817	-16.47813	-49.10125	9	Metalgráfica Palmira
+f9a35de26400428f9ec8aa4142370f95	-18.89827	-48.30034	5	Cardoso Fretes
+f9e7f62443ef4fc5b35ee56b51a65c3d	-19.88243	-45.00787	3	Regional cimentos
+fa224b617136473f88cfb1808c093073	-16.74192	-48.51716	3	Mineira Materiais para Construção
+fa36e0a02115490dba09df4c0f58f089	-18.41257	-46.43339	9	Rocha Componentes Ltda
+fad5f41d923e4d8598bfdb35a391886a	-18.77254	-46.41681	3	Premoldados 2 Irmãos
+fb21bf0ba2c8451bb736efa690863636	-19.00334	-46.30769	3	Ze Martins Materiais de Construcao e Acabamentos
+fb56a64a816841f5bf26bbf029972be1	-15.69864	-47.90880	3	Dicão - Casa da Construção
+fb5ec588d0874c068dcf204982f26cca	-16.76419	-49.36020	5	Fretes goiania
+fbd050b2025f4b95ab34b7c4a0c723e7	-16.70821	-49.23699	5	Borgno Transportes
+fc0cddd64faa4928babb551522ea335d	-19.73144	-47.98886	5	Brucar Transportes e Logistica
+fc5dab2f323d472e9329d31cdef2c900	-19.94537	-45.16505	3	Semacol
+fd7a9f614809420dbc2dd5cd994e9617	-16.91921	-49.44833	9	Vergalhão Boa Fibra
+fe8177d4beac40a6aa84f158917c1784	-16.66975	-49.28233	5	Sudoeste Transporte de Encomendas Urgentes
+feb22ec9b1e04ec9a5e6f714ca99ecd0	-15.31000	-49.62501	9	Café OuroAna
+fef6f4a691a542598d8217bd54da669c	-16.37290	-48.96522	5	VM Soluções Logísticas
+ff4cb38e0d8e492c9aaba83e721749fc	-18.77350	-46.40684	3	Ferragista Lagoense
+ffa823824471461dba11784c15fd74e3	-16.64114	-49.26840	5	Scooter Motors
+]=]

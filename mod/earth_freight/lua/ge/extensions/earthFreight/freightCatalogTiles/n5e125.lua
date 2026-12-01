@@ -1,0 +1,420 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0088b9341f0b42ba85b0f34dbb4caecf	7.09880	125.63984	5	J&T R. Castillo Sales Branch
+00eb2fc6fa924f1c9eaec54894cf350f	6.06377	125.15234	9	Maruching International Corporation
+013b32e10861497eb01053216f25d6ec	8.97941	125.33691	5	Nasipit SeaPort Terminal
+018474b6937b4b6c83c73574a9e21e84	7.12405	125.66108	5	Port of Davao Sasa Wharf
+01916e693fde43b0ba1e4e383d74eb46	7.09715	125.63056	9	Boyax Welding Works
+01e6d0014ba54f238c38ce325f979af6	8.69723	126.17800	3	Kamayo Sand and Gravel Trading
+01f7fae9fc524711b66e9e1066311c53	7.09662	125.61127	5	Solitaire Cargoworks and Customs Brokerage
+020c274789304fe580c9406c41e5174d	7.18227	125.46295	3	Calinan Glass Supply
+020f0a93363549d39deab3281aad4b24	7.08057	125.61286	9	Limatech
+032b3314526d4281bd5b824c19e5f7b3	7.08980	125.62068	9	Lloyd Ian Metal Fabrication Work
+0354d0de5c5c4b9ab33094a8e8fdea13	6.02596	125.14081	9	Cargill Oil Mills
+0392a0cedeed4606bb5fed3ab0118ecf	7.10419	125.60631	5	Accli
+043d96aa127d4e9d9bf32ea52e2b27ef	7.07943	125.60752	5	Ams Banana Exporter
+04933971be114df18cf6d0b17780aa9e	7.09196	125.59134	9	Rookies Fruit Preserves Corporation
+04f7695d3d9f476a9c076bb170390808	7.20695	125.64610	5	Ajmr Port Complex
+05129d3b4860402c959a00fa8f84c3b7	7.12211	125.62686	9	Holcim Clinic, Davao Plant Phil
+055d9ac2e6274a37b393f6db0782bc21	7.06581	125.61627	3	Edpar Metal Roofing
+056c9af949444ae5aac7f4d8bc54902a	6.74007	125.34588	9	Norphil Garments
+05779374bcdd4686b84af2bba89677ad	6.12427	125.19300	9	U-Bix
+057a22b650124115a3db7e2b5732c311	7.54970	125.12329	9	Industrial rental & sales
+05cabc1edfd44fc685eb8cfeb4f5db47	8.94741	125.54016	5	Air21
+05cd72da3f2f469fbd7e860896742964	8.04241	126.06221	5	LBC
+06a65676e332467f946c86a3fbcc92c3	8.94916	125.54412	9	MEVEC Corporation
+08a66f3f0ca743e0b52bc5614a1c3fec	7.22409	125.63465	9	Davao Concrete Poles Corporation
+098a97fb057f4dbdb09e479ce59c9be1	7.09091	125.61681	5	Northzer Motors and Allied Services
+0994d307e9a94398837acaa4e218b805	7.01328	125.49696	3	Unitop,toril , Davao City
+09aaa3ed04f344a190bb3db096c655b7	7.08206	125.61234	5	Ups Delbros International Express Limited
+0a25d84843a744ff993b69a70d857b4c	7.09802	125.63883	3	Diamond Hardware Republic - R. Castillo
+0a44809a4c2947b586254e7207b7b307	8.95295	125.55072	9	Surigao Ice Plant
+0a57c207594d47208abfe20c52a6a045	7.04435	125.49897	9	EJM Metal Works Inc.
+0b0943285dbe45d69a5d2c4ec04b0039	7.44816	125.80554	9	Comfy Helmet - Tagum
+0b1cf6b7c0994d868af2f4eeda90698c	6.76275	125.34286	3	RDB-BSP Construction
+0b52c4b4ff744019ae6958635368a5fb	6.73084	125.36222	5	RBJ Trucking Corporation
+0b98913c17304ef4a40a35944b250897	7.16162	125.64882	9	Trans-Island Plastics Industries, Inc.
+0bc23394fba246dab4b7bb2db47dafa3	9.77941	125.48353	9	Miko & Mika's Kakanin Sa Bilao
+0c2a8313e8fc4fd08f2f44ad36e46e6c	6.13414	125.18295	9	JSC Wood and Steel Works
+0d2a7c35dc44489aaae956f35bf4d178	6.74163	125.34774	5	Torregosa Trucking Services
+0e008f880aee47668ef4587b66c05475	9.79000	125.49640	9	RDC Fresh Eggs
+0e795045f69a4f20924507600f1955ee	7.12611	125.66149	5	CMGCOR Corporation
+0f253385e14749daacbf4a330a0b2517	7.06507	125.55806	9	HELI Forklift Sales and Services Mindanao - Davao Branch
+0f3efa7324f54855ba5682c545b9f5a4	9.78209	125.49942	9	Yuipco Security & Watchman Agency
+0f77da2ba2d44736a99439e4f323f0fe	7.46276	125.80847	9	Bagels Custom-made Jewelry
+107ce33deec247cb9c5c34c7cf53dc77	7.16763	125.60869	9	Industrial Carbon Technology Corporation
+10c359bf2df9418789dd581971088c8f	6.59607	125.34594	9	Double RD Store and Agrivet Supply
+10cb9446e53e4f24b402730e3a5819e5	9.82905	126.13798	9	Noah's Ice Trading
+10e0a76f97e64953bcf5ed6228018583	7.32878	125.70156	9	Everlasting Cement Fixing Inc
+111559df999046568ee196ab85bc18c8	6.09699	125.15386	5	Philippine Span Asia Carrier Corp. Gensan Branch
+11f962f97c53402782c1ed3ac05bb10a	8.97443	125.35079	9	Kuya's Special Balut and Penoy
+120e7571ec7c4595a8f8900d32b5759e	6.89550	126.00985	5	JRS Express Sub-Counter
+127cbdfc8e6548fa97eb0ff37ef48286	7.07735	125.61308	5	DSV
+12fbb72aaaa54cc6a346fe5e9a9baaae	6.95570	126.21534	9	KSM LPG and Accessories Trading
+13a2e38ebe24401c9bc0b49b14994a6d	8.15848	125.12369	5	JRS Express
+13f88e305fcc4b79a88586301c5d43d5	7.13982	125.65204	5	Arrow Navigation Logistics
+14167893fdc946bdb2059758e4c4dbf9	7.14596	125.70137	3	Abelis Sand and Gravel Trading
+15396ad37ad34246aff7a2cb7545bc6d	7.45240	125.79808	9	Sonrise MPC Garments
+164471d2ff1e4874931eaf8ae61f77d4	7.45908	125.78747	3	SureBlocks Concrete Products
+16720e600db341efa55de64065c92261	7.81994	125.79033	3	Laak Builders Hardware
+16a3cfdbb4c34a51981ca67a8f9ce858	7.13236	125.64184	5	Royal Cargo
+1726bd2c9c9e4552bfcec75917b19333	7.88814	125.07285	9	Bukidnon Gasul Center
+175a9a97f2ed4eb2ac90b6e4d61fddce	7.07856	125.61886	3	WV New Davao Goldstar Hardware
+17ad7147345448dbb37bd9e00a644d10	7.04127	125.57909	9	Marcon Stainless Steel
+17c40b39352b442fb6b0fe21a02fb866	7.11813	125.65501	5	Victors Freight International Corporation
+18179999602d4c65b62855d6559da4cc	8.94686	125.59292	9	Amtrak Cristalyn - Sales Executive Butuan
+18a0d35c5ee6413a9f5d8be334dc3f79	6.11904	125.17228	3	Alsares Hollow Blocks Factory
+18f5ae7ab2a94e6180819251d8424951	7.01183	125.09141	9	GS Ferrolino Construction and Supply
+191214a7fc4847f08c4c271d1b8acb2a	7.12226	125.65596	5	Fast Logistics
+1948acfc4bb94c5d906d0e8451fad74d	6.02407	125.13981	9	DFC Packaging Solutions
+19fae9f63ee540b8b5eed607c2694504	6.85722	125.16544	3	Cvr Construction Supply
+1a0d910e945e429cba12cfd4647cfcf7	7.10586	125.59115	9	DKL Heavy Equipment and Parts
+1ab2ce68d33a4c5bb313cec3ea7a0c8a	8.70794	125.75832	9	Taglatawan Public Market
+1ad89fe065b541768ebae5ca128d2a07	7.45653	125.81667	9	𝐆.𝐀.𝐊 Gown Rental Tagum & Events
+1b259c7e5e8d4280af982b54494c5afd	7.01854	125.49881	9	4J's Water Refilling Station
+1b601a3544aa4adf8279e88c91e9b0cd	7.28956	125.67571	9	AGIT
+1b8ec8b44e1749f3afcf59737cbdb09a	9.79109	125.49481	5	Port Site Pacemco
+1c5d038d068040aab8a5589ccb724a1d	9.77992	125.48476	3	RJ Paint Center and General Merchandise
+1ce6c09625264dd89b9081711bff40b4	7.70554	125.99157	9	Cy-Vin Glass and Aluminum Services
+1da6db1004d0464abd03257446f20f23	7.01635	125.16074	9	LUCKY PRIME Textile Trading Kidapawan
+1e9e51fcb0c7442ebae8b93a37db02cd	7.21635	125.41798	9	AHYA Coco Organic Food Manufacturing Corporation
+1f9c98fc34ca44a4a3e594266feb6483	6.13875	125.19988	5	Blando el Garaje
+1fc4266d4261489fa2ddeda667b72355	7.06674	125.61078	5	JRS Express
+202feb6d529c437a80f64ad4b5138ce6	6.12770	125.19462	3	Construction Supplies SALE
+2044536b6e134a558858c729e5d2ce02	9.57192	125.73158	5	Lbc Claver Branch
+2048be630a0148d9919f995a5e13807f	6.99564	125.08159	9	Suarez Furniture
+20660da86e394208a1ce5cf2e24bd870	6.12427	125.19300	9	U-Bix
+20ad8236240945d182e914812fb72b4a	6.99820	125.07698	3	Crossconnect Construction Supplies Trading
+217dba01f80d4a659125fc63106e655c	7.06411	125.61429	5	RL Care Cargo Express Forwarder
+225c22c746a446eb8027fda21f48add5	7.27509	125.67124	3	Bulakanon Timberwood Working Shop
+2288d471c0074b4ead1de52367dd1553	7.07199	125.49877	3	SAB Backyard Gamefarm
+22966751c63f46ebbd605fee81b04f83	7.10164	125.63421	13	Olympus Global Logistics - Davao
+234ba24a3b7f4fd191722e83224a2a71	7.06524	125.60601	5	Vcargo Service Center
+246d42f271e245599a6d67606d73dc91	7.21065	125.64506	5	SMovers Logistics Services
+269baf3f54f9484e86847f0ad14b4c7d	7.09341	125.61206	5	Orophil Shipping International Company
+26fbf7f3fa8a4bc797ad9f4a61e6c70d	8.87229	125.52518	5	Butuan Trucking Services - Butuan City
+28212b2796b34b288220bd37775c8120	6.73869	125.35709	5	FLASH HOME Digos City
+2862cbad8b4b4435af343f265f5c8f12	6.15179	125.16055	3	Metal Frameworks Enterprise
+28d435e239d74736a9062235221354f2	7.04018	125.52582	5	JMOT Trucking Services
+29e6f4c573244096b628d244b4c95a5f	7.12906	125.64351	5	Cebu Pacific Cargo Office
+2a417e4c796541519a9284ad5da84dea	6.10902	125.18725	5	Bayside Terminal and Transportation Services Inc
+2afeb9ce1f4e4b3db8197a3bbbc4fbb1	9.81553	125.45484	5	Montenrgro Shipping Lines At Surigao-Lipata Ferry Terminal
+2c3e00eeeefb4537bdb48e8dbfe960d3	9.07716	126.19432	5	J&T Express Tandag
+2c44a21950fb48a5888bc69f46b69d8d	7.12202	125.65609	5	Fastcargo Logistics
+2c770e1793014117abf7469c4dfc0704	7.59689	125.96682	3	Yuehan Construction Supply
+2c82a3037fcb4fd0a356d962a74ca7f4	7.63437	125.97573	9	VRD Limestone Industry
+2cce55560b6d4518a7d0f36a525c00c0	6.75953	125.37146	9	JKE Fuels
+2e40bfa1ea84448cbd60b131e6d962e9	7.31145	125.68500	9	The Crystal Site by Ijjy
+2e5f4cf03ac94fb2aff4bc924986e9a8	6.21889	125.06564	9	Darwin Glass Supply
+2e68ba8226b14dabb0e03f34476ab3ab	7.28942	125.67857	9	Aerofoam Manufacturing Corporation
+2f2ce2dcb5d443f6beccc23e800daf4b	7.08226	125.58222	3	S&E Building Solutions
+2f79402af2f94deaa74097547eed9cb2	6.75545	125.35584	9	AJCM Marketing
+2f867caa0f4944bea4eb775605013307	8.82688	125.10961	9	Palad Blacksmith shop
+2fa26315746846a4ae2279551efd5713	7.04899	125.58801	5	2GO SM Davao Express
+3032ad44445e45bcba723bdbfc974c8a	7.10307	125.63253	5	LBC Express
+30f0aca370014952a6401807d1bdc304	5.98317	125.07660	3	Darroca Construction Sup.
+317ad74f3ef84c4fb325e3eb9a335d9a	7.33899	125.60923	9	First Panabo Packaging Corporation
+3351f123306541f3bce13b732e978599	7.11054	125.51204	9	Jhunex STEEL fabrication and construction services
+34e632fa9a5544f89cb561548754e636	7.11879	125.65589	5	Three High Cargo Forwarder
+35258fec38f04a438a856f4044f78677	7.59505	125.97429	5	LBC Remit Express
+355ff6eed80e4c00a6e28727e2235a70	7.12032	125.65445	5	Dominion Transport
+35838e808ebe4e119bb39e6654412d28	8.97346	125.41212	9	Peryong's egg wholesaling
+3707af66dc504f779cd9587ca5172f2a	7.60987	125.65034	9	Bryan Yap Malla
+37660eb48129424b9c6a929daa2fd495	8.95276	125.53732	3	Wood N Steel Hardware Inc.
+378fb2cb32c84ba79050be2c2ba3d659	7.11106	125.44765	3	Bello Hollow Blocks
+3967bf45f22643fa83567f21c802e84a	7.89986	125.08937	9	GMD Enterprises Inc.
+39732597f4ad4592a9e2bdcaeb749596	6.11899	125.16679	5	Yellow Bus Lines
+3a5952b3e0cd4c348ee844044abf3804	7.00676	125.09241	3	Leydan Signs
+3aa422c92e2e4df8a0a5770b19b2c33d	7.07398	125.52562	3	Agustin Sand & Gravel Trading
+3bbb31272f774cce8d05ad3347e2c8f7	7.11079	125.51319	9	Davao Steel Fabrication
+3bc455c2414649d1af214f47e1538107	8.82356	125.09726	5	JRS Express
+3c24eea66e6045b9821e482565c8fc07	6.63984	125.34681	3	Yparraguire Lumber Trading
+3c62ebe1c5de4314bcb31e983bdb0f1c	7.92582	125.09418	3	Gleen Concrete Products
+3c834740d0d649b5b3ae522ad2e3dff1	7.09970	125.64061	5	F2 Logistics
+3c9bb828b9324a079c629a6c87dd0525	7.31052	125.68574	9	Manolette Bakeshop
+3e024e917e9143b9a0a876e07938897a	7.90708	125.09243	9	Aqua Valencia
+3e043f939cbe4b52b3131fec8744347c	7.08455	125.47390	9	4Z LPG Center
+3ef5550fcf384108acfb0ee2f6cec2ee	7.07735	125.60892	5	RAF International Forwarding Phils. Inc. - Davao Branch
+3f20289887a14d6c822edb8d1fda75ab	8.15470	125.12885	9	Luzonian Marketing
+3f2dedc7eb084f10b72a2c3c5c33d2e2	7.10215	125.63507	5	CTSI Logistics
+4014c13d820b424ea98969369a624414	7.08547	125.62281	5	MBDO Cargo Express Forwarding Services
+4192f99a362149efae31bbe840444689	6.12868	125.20194	9	Every Drop Counts
+42372b1bc12e4b618922ca5939fb4383	9.77749	125.46812	3	LVRO Construction and Supply
+446fc4c1ec86468ca085388bbd8c4821	6.22243	125.06242	9	Mariah's Food House
+45362a8fe4f34262a8d6e1085179c1e9	6.09312	125.15510	5	Southship Handlers
+456c9caa36824bb6bcfd85f34a2f04c6	7.12929	125.61897	5	LBC Express
+467232a62a584f51b53dab5b71856573	7.45764	125.80251	3	Mindanao BB Steel Corporation
+469c9aa626074176b2f1bc77bbd03133	7.06622	125.60496	5	ABest Express Davao City
+46a35d08140047c187b4f6ad839a9d2f	8.18406	126.33902	9	Tiger. Emission Testing Center
+46c18413ddab4ff2bbc08acf2aca4711	7.90224	125.09178	3	DJ Nipa Stick Dealer and Construction Materials
+4726dca4c27b4d43a97f2fdf4cbec1bc	8.13896	125.11547	9	Water Sky Refilling Station
+48cf339b4866444191cc39e4cf274418	7.08474	125.60892	5	EYE CARGO Logistics Inc
+49c488b4768c4b61b4bc8ddd5e43368a	7.12917	125.59382	3	Qmix Concrete 2Go
+4a7b9e65dd3d4c03b52f8a8715589b8f	8.14994	125.13085	8	Coatify
+4ac645729bd94ae4ad0561f7d385deff	6.13560	125.20329	5	SV Moving Lines Inc.
+4b9cc89d3a054a4fa2ce2478d0343251	7.44730	125.79455	3	8MM Marketing and Hardware
+4c322efb0ae8471f99b9971e72e12e10	7.09843	125.63944	5	DSV
+4d341c6f456f4e1a87e5ab9540ccb08b	7.20247	125.46300	5	Harbor Freight Express and Logistics
+4dbe9114c5bd4e36908ddc56b252ce8e	7.09961	125.63963	5	Seaquest Logistics
+4e1ed65a339f4ff790c64edf26eefc88	7.31710	125.67258	5	Davao International Container Terminal, Inc.
+4e69cc2d5dcb4d609433c35254b3190b	7.33559	125.70080	9	Precision Structural Specialists Corporation
+4e79cb37dbf846da9d26df7247a53cec	7.13052	125.66151	5	Sasa Wharf
+4e8aa3879f7443e7abf8e968f3edf906	7.15760	125.65652	3	DN Distribution Center
+4ec19cfab9a744c882349b66e6de8662	6.20237	125.06873	9	East Asia Integrated Livestock Inc.
+4f7beebd91714a5398ea08d4f8c3f3ac	7.07267	125.60698	5	DLGM Freight Services
+4f9d4c351ec74c1592965851cd00c895	8.96298	125.44220	9	Manapa ARB Community Cooperative
+50df110f760e4a1797ca466584cfb181	6.63982	125.34708	3	MMK Hardware and Construction Supply
+5101ecc176a0400db76999189a4ba26d	7.11365	125.61753	5	Narnian Trucking Services
+513cd940f41441f5a1542a3a513de27a	7.10856	125.65089	5	YM Cargo Transport Corporation
+51dc65b4ae4b427085cc5250b950915f	7.36260	125.70370	3	Masanguid Construction and Supply
+52222e5b11d642cd8db298ccd1ef45de	7.60355	125.96328	5	JnT Express Delivery Hub Nabunturan
+52c28129ee644362bdf2da7ea09c6584	8.13628	125.12592	9	Roots Electrical Supply
+52d027ca8a66463882546393d18ea317	7.09732	125.61510	5	Padyak Davao Prime Hub
+53220f0adcc448c1989af39049a2bbe4	9.23052	125.94302	9	Esperanza Farmers Marketing Cooperative
+533c2679920546c7a8ed5e6f4783c967	8.82452	125.09458	9	WDM Construction and Supplies
+535dc5643b154ca8acf5a384eb68cf4d	7.72993	125.10060	9	JSF General Merchandise
+537a7efaea7e4aa5bbca48ba1fb9d30d	7.08748	125.70617	9	Isla Glass Doors and Windows
+541bf801123f44afafc778a408658a37	8.71477	125.74701	3	Grace Ong Enterprises
+5436e3ea8dec44db8655a58fa58b5e7c	8.94285	125.51859	5	2GO Group
+55cbe559bf244503b0aeea4ec4e4dc78	8.91700	126.29624	9	Hafar's Food Products
+55dc8accc6b64590881c3eff5b1c4810	7.10238	125.64008	8	Republic Davao Powdercoat Corporation
+565bc509055547bb890cd61965a52844	7.13203	125.58594	3	Maxima Concrete Industries Inc.
+56ff53900c144a6e9e95fbb0862f4160	6.09603	125.15431	5	Port of General Santos
+57942b9fac154df8b35a1e53a530e766	7.16549	125.65655	5	FSTA Trucking
+583758ec35a746d8bf276fdcc7bfef92	7.20922	125.64556	5	Gothong Cargo Forwarder
+58d0320e4b8946e78a2a0b6fc94655bd	6.08977	125.15099	5	Southliner Trucking Services
+59d9d4aa929143d28faf05f70728a1c6	6.58781	125.40362	5	Flash Home Malalag
+5a389472aaec4f62a42e020b5b8f227c	8.98031	125.60711	9	Celebes Oil Mill
+5ad62437228640209cdd6ed3db469b08	8.51103	125.97330	9	CS Fabrication - San Francisco, Agusan del Sur Branch
+5af79679d6234e2a96a2c4d81ee26679	7.17054	125.65524	5	TEFASCO
+5d84275e91d94b0b92481fa24c75ccee	7.15404	125.65849	5	Greenstar Cargo Logistics Inc.
+5e19ca3f6aef4cc290daa74243fc1e34	8.82319	125.11262	9	Aquasure Purified Tube Ice Plant
+5eeed8773e334350b85c16e9113f92fa	6.73973	125.36152	3	MCS Wall Panel
+5f1c90a132c149969465adaa64f00ab7	9.93138	125.64987	9	Cabungaan, Cagdianao, Dinagat Islands
+60026274e6014e73979c9a82d18f8266	7.07030	125.60647	5	The Philippine Exporters Confederation
+6018f9ef26684e9498b053c650e80e96	9.78409	125.49808	3	Yuipco Integrated Services and Company
+6073f9bb0df14a0584e14f28cffd51e8	7.17631	125.54124	5	Mindanao Cargo Forwarder
+60f0dd0aab35453e81d546f8d86595f6	8.04403	126.06292	5	LBC
+611ea1a4815341948a1cb41831fb0916	6.11086	125.17930	5	AP Cargo General Santos Branch
+618c9f9123ed4c248ae2181a03f9ade5	7.04338	125.57444	5	Melsam Trucking Services
+63434ef31cef4c4883c7f2d5eaccbd65	8.36496	126.28205	9	Coronet Wood Industries, Inc.
+63a26ac58c164dda9006da2615b71f1c	7.60101	125.96275	9	Fire-Safe Fire Extinguisher Trading DDO Branch
+6599d1977aa64dc9b92249ceee264fc0	7.09733	125.61510	5	Cargo Van Containers Hubs
+65e2ca631eb9474797faada9df1daf23	6.41240	125.60219	3	RRJR hardware malita
+6618b4baa1c44bae9f61c648ced8b879	8.53025	125.95442	9	Villaver Construction Supply
+679fe69da4e945828ff40223ce351dd4	7.07605	125.61309	5	Libcap Super Express Messengerial & Cargo Forwarder
+67c8cc03edac4e50864ab6676ee229ee	7.11389	125.61422	5	Good Cargo Solutions, Inc.
+68bf1948f17b439292fdd1b44302786d	6.70528	125.21233	9	Yo Glass Installation Services
+6916f0c6939e4c489bdb29b468ec3817	7.33483	125.62000	5	Magic Eight Trucking Services
+6951ddddd0134b148e37562411eb6226	6.19945	125.08007	9	HSL Group INC.
+6a5fe9d3b5584d04aa8376634008636a	6.05100	125.27901	9	BMC and Son Aquafarms
+6a75efab1b914cadb614e939972e45cb	6.11429	125.16907	5	J&T Express Gensan
+6b47d0cb3e7b49edaa3af7af93f0813c	8.04015	125.15268	9	Mugna Leather Arts
+6b8901a08b364139b8f56341469a78e6	7.36278	125.70832	9	Davao Myriad Traders Co.
+6c8f5e70442c4a4eb17f8c18fdf3de8f	8.18096	126.35651	9	479 Lechonette
+6ca1c02307f34bac8fe5a906d5e28c19	7.09258	125.62055	5	Catsen Logistics
+6cd69fe72c11430c9b8a43d115a582b4	7.67346	126.08713	3	Jml Construction Supply
+6e22575476424f109a751df6b1c44286	6.65718	126.07769	9	GG Sports
+6e5a9848824f4691a3a7de667da668f8	7.10926	125.61463	5	First Imperial Cargo, Inc.,Davao Branch
+6f3eca19ff49439aac567648dcf0ad07	7.14447	125.89252	3	Athan Hardware & Construction Supply
+6ff05c1f25be474c873c24e7546357ec	7.08657	125.59057	8	Defy Customs Davao
+6ffc6129560344b091f296effb8e4f9c	7.12904	125.64351	5	John Gold Cargo Forwarder
+706ddcb17a96464ba4ba598cb8f25fd1	7.94562	125.10391	9	Bukidnon TIRE Specialist
+7127e6a5f8894f3aa059e9ec838f39f9	7.12383	125.66108	5	Frontmovers Logistics Company
+71ab14935818450e88712c81771e0485	7.13006	125.63932	5	First Imperial Cargo Inc.
+71f3052b84b346eaade19aab97b52d10	6.11366	125.16346	5	International Copra Export Corporation
+72132f06d9284f49b15b7deedfcf31fe	7.11446	125.60143	5	Transix Transport Inc
+723a1c684a544c26a2ef26223f10ac51	9.79093	125.49462	5	JRS Express
+7280098db8844b62827b7d99fec8a914	6.94179	126.26674	9	Ed Woodcrafts Inc.
+7403fe62bfe444749a87039d352fddee	9.78166	125.50002	9	4J SS FAB Surigao
+742289a41931456abf2c4d97d7f9a2e5	7.09830	125.62301	5	WDME Trucking Services
+748668cd49b5483e861fe13187ebfee7	7.09839	125.62165	5	T and N Warehouse Management Services
+7544e8484d634f3190c81d114668b1eb	9.07688	126.19736	5	JRS Express
+7593aa41074e4248876f36c6e92a215b	7.06659	125.60863	5	GPX Logistics
+75d0c7f29dc4467a9b7370ab98e5d841	7.13465	125.61019	3	Ready Blocks Corp.
+767e495ced5f4c088d0cda12157acc7a	7.09849	125.61499	5	Brightlink Southern Trade Corporation
+7689d0eb065d4c5eb4e01f7873e39e09	7.08229	125.61682	5	Allegiance Cargo Advantage
+77b98624cbfb428d822de9c1b125856c	7.43563	125.79935	3	Danimerh Construction and Supply
+78608986e657482194a404f7f92e8001	6.70494	125.21681	9	JL Rusiana Sand and Gravel Supply
+78bf3f4ea5244bd3b82cecff11236475	7.06579	125.60556	5	J&T Magallanes Branch
+78d3bd53904e4f3b997122dbf457347c	7.20345	125.64623	3	Megga Cement Davao
+79ba92c710444b9b9be72f01330ea715	8.01940	126.07313	9	Allen Stick and Trading
+79c797fcd4d247cb8380bd78520c9736	9.12225	125.53647	5	JRS Express
+7ad49cc71d8743c2a8af01ff7159d659	8.94105	125.53987	5	Aboitiz Express
+7ae4c1bbf8094ff8bae12d6476e3f26a	7.29724	125.67886	3	Nunki Coco Lumber
+7cbf9939a80b49839b37bfed99a6e741	7.20254	125.58813	9	SKZ Plastic Mfg. Corp - Davao Branch
+7d407036504849598846500acde00dca	6.75588	125.35575	5	Lbc Digos
+7de205abb13847d99bc8a66ae6c3767a	6.10691	125.14344	5	Philippine Exporters Confederation (PHILEXPORT) Region XII
+7f81f1e993e14e778d7423b76aa867e1	7.13992	125.60368	3	Ready Blocks Corp.
+80cce5d6ce0e475bb5ea6574f9f9571c	7.91294	125.09226	5	DHL Valencia Drop Center Branch
+8119fb6ce80b4f87955667d6738c7724	8.94513	125.53183	5	LBC
+814d71eb0b084f399fb72688d01b4169	9.71416	125.50318	9	Pacific Cement Philippines
+817164b186c246628e60a167dc158154	8.94498	125.54423	5	Northern Mindanao Export Trading
+81d7d71a5f6a4cef90ae8a796febf924	6.11363	125.18187	5	EFCanlas Cargo Forwarding
+8201630de2624b258ad122a42a7c0876	7.08371	125.62366	5	Starborne Logistics
+83134bb6dc3141a08222455be43f6dd2	6.11418	125.17668	5	Padyak Gensan
+83c5c1b8bde04426bcde9ee683d0d9ce	7.10915	125.50154	3	SAB Backyard Gamefarm
+84b20d92d5f74bdaa0e57325bd8ebcd6	6.12543	125.19413	5	Domingo Teng Fishing Industries
+85a89afc0f77411f9f20492ed4d0cc7f	7.13398	125.64385	5	MIASCOR Logistics
+875185f035304ab8863b9b7fe7006811	9.57585	125.57387	9	Percy Gasul Center-Barobo, SDS
+879f62ca1f48437f89ba863daccfd7be	6.74728	125.35860	5	FJRT Trucking Services
+87b98ddf3b2c41b0b557b735ca05d7f9	6.95540	126.21565	5	LBC
+87e8c2926b754669b715f46fca72f8d4	7.03184	125.04402	9	Lumbayan Rice Mill
+89a58c800ee8480499d59571f6ee3c46	8.45037	125.78625	9	Cc Lpg Supply
+8a16af14dafe42828b709d8e95243142	9.07555	126.19793	5	LBC Tandag
+8a2512ce241a4cff84aa405d80f4baed	7.58458	125.76633	3	Canfil Labor Contractor
+8ae6989fbc9f41dda873b4a4195fbc7e	7.81424	125.17549	9	Busco Sugar Milling Company
+8d325d75d5fd4e19ab0134037512a2dc	9.07661	126.19602	3	Basic Prime Construction Supply
+8d6a540d180f48af81ddf9b7eeb67fd5	6.99679	125.08181	5	CargoRUSH Trucking Services
+8d76cd5ce7c448a09867e541cb4f0a4f	7.05016	125.58796	5	LBC Express Incorporated
+8e295d89f8d548eaabb9cc476bdd73ee	6.98052	125.47989	9	Tri-Star Plastic
+8e2c0a62d05b40c9a498a6fa1543807b	9.75348	125.48257	5	Link Ri Logistics, Inc. - Surigao
+8f69497b066446dbb263d742b4910889	7.95142	125.10683	9	RS Lumber and Hardware
+8f6a63f029bd495a9a715af7fc29a231	7.05314	125.55450	3	Primo Construction Supply
+8f7ac78a174d4cd6aabbe7f91442cd2d	7.45401	125.79848	9	Optimus Prime Marketing
+8feafb4e68af45eebaa40030b2a06b14	7.11428	125.65012	5	Jtmf Trade and Logistics Services
+9002eba0469d42c493717803ec467785	9.57361	125.73340	3	RJB Enterprises
+906049e5d94e4f22b14c79e740cde111	7.90584	125.09037	9	Jg Heavy Equipment Parts Center
+90c05f4de5314f56a339d16ba6f6fce3	8.95560	125.57319	3	Union Galvasteel Corporation
+9130c0476e7e401991a6185c3eab8c7b	7.11307	125.65254	5	Three High Cargo Forwarder
+929c9cf011bb4a1aa3701c7f95d0cde5	7.10109	125.64210	5	Sea Road Davao
+939f4bb8ffcd48a3a17e1b762f5bbefd	7.08220	125.60231	5	JMUV Logistics
+941d4a95407f480ba60350ec87343528	7.11624	125.65420	5	NJ Carriers, Inc.
+9427ee028a9241bc9ad597777552f527	7.44890	125.89338	3	Rheyma Hardware
+9440b7e5e47a45eb954a172a0eeefb8d	7.12240	125.65412	5	A-GO Cargo Services.INC
+9444e3e569814287afbafe153850924a	8.95287	125.54226	5	Concord Arrastre and Stevedoring Corporation
+94ccb5ceae27459498262272b9c2d320	7.11682	125.65430	5	Global Brilliance Trucking Services
+962554168aee403396befe4d3d075cef	8.82414	125.10847	3	JPC Construction Supply
+9631fc65c9a842d2868844b38db5680a	8.95039	125.54059	5	DHL Philippine Services
+9654c7b1aab244fd8601a47cffca453f	7.07030	125.60647	5	Philippine Exporters Confederation
+968859fa8d2c442694e36a7e4ad2eba2	7.08179	125.61405	5	JRMT Resources Corporation
+970ed6b2bcdc4841baba7465adfe71e6	6.09492	125.15397	5	Solid Shipping Lines General Santos
+980ffbe107b643609639c3070b7d2d85	7.13434	125.61642	6	Snap Movers Logistics Services
+9865b52a7e7d46ea9ffd83fdd5a829d0	6.12381	125.21698	9	Balutan Sa Baluan
+996ddf9a642f44d49dbb6483f221ca06	6.11253	125.17460	5	glaukos trading corporation
+9a717a96844541efbe34ad0ea1806080	6.10725	125.14950	5	JY Enterprises Incorporated
+9a93e813743549d2a1c3794fbd962e3d	7.19304	125.45331	9	CSQ OKMAY Chainsaw Repair Shop
+9b3a29478060415689b1c0b9245e8165	7.09086	125.62457	5	Goldenpathway Logistics Services
+9dacd8f41f9f4727b7b41009117b7052	8.95203	125.53766	3	GD Steel Roof Trading
+9e2b301e71f54a378d3cc840d1e3839d	6.19082	125.22734	9	MKM Marketing
+9e9a87cd5e6d470285fbb740d9aa1f4d	7.30144	125.68099	5	JRS Express
+9f228e7e7745494d9cacbbb5ede38a96	7.39671	125.61009	5	Panabo Trucking Services
+9f3a5d331a3241cba2d6cf098bd1e319	8.18579	126.35464	9	HP Laser Craft
+9f59b10b352041a68119fdb581c84c4f	9.64461	125.52258	3	Paler Enterprises
+a0afb09abab3460ab3fe5a87f40b7bfc	8.82412	125.10209	9	Gingoog Electric Trading (G.E.T.)
+a0beba130fdc42abb6dc27ee771bd3fb	7.10853	125.61332	5	Book & Go Dvo
+a285fe7e1c3e4a4cb1f487e8fbd7f3ce	7.11541	125.65331	5	Maersk Line
+a3490db3d85a43fb95b95c6be844c652	9.78584	125.49106	5	4JM Cargo Delivery Services
+a4450bbf30134fdfafa29ada0492719d	7.09159	125.61064	5	LBC Express
+a48684254a6e48ce8591d3b331a92022	8.51768	125.96606	9	ART&SIGN
+a624fa25757a438a93b23582e9ffd62b	7.05845	125.56845	5	LBC Express
+a636f9c20aed4a39aff046be7896bb73	6.88833	125.45510	9	SEAOIL Phil. Inc. Depot Sta. Cruz, Davao
+a733c7b708314e0eb64b7d9098f2cd8f	7.09835	125.62294	5	RJ3 Cargo Forwarding
+a7f5a0dd8826404b999b69675c9d8db4	7.17084	125.65447	5	Solid Shipping Lines Corp.
+a8afb399f66c445dae9c08d75e694eac	6.59680	125.41300	5	Malalag Port,Malalag Davao del Sur
+a8db710de5534e8f9c9f09c12c0e6458	7.00788	125.50062	5	AM Cargo & Logistics Mgt.,Inc.
+a8efd583e5ef448683fc583970e830cc	7.08245	125.62158	5	Nisanho Logistics Corporation
+a93261d8c8ed40edb79b070557254abb	7.12314	125.66142	5	Frontmovers Express Company
+aaa1226bbcb84e708db737e46a5a76a8	8.96018	125.52225	5	Doongan Solid Transport Corporation
+ad5deb2d783c4a728cf173bcabefd758	8.52982	126.11974	5	Flash Express Barobo Branch
+ae34e0fdbd394885a4ee6060464b5f0c	7.45692	125.80233	3	FL Coco Lumber & Construction Supply
+ae5a8d20e5724e63b8a20296254a9ed3	7.46051	125.83170	8	Davnor Powder Coating Services
+b0928e8184934a94b71c9c81945a9648	6.11900	125.16967	5	AAI Worldwide Logistics
+b1af53f8b2194446a46775fda7731f4e	6.95206	126.21734	5	JRS Express
+b24ea1db08754841a9947af6353cf6e3	7.06795	125.61804	5	J&T Express Quezon Boulevard Branch
+b2d3c41c7b9f4a6ab2e057b6fe44da88	7.11796	125.62668	5	LDCA Marketing
+b311d2f0d0024e66b5121b3bf2b6ca1b	7.09845	125.62439	5	Gold Tree Import and Export
+b453486181ec44ba99b333dcd23755ab	7.08645	125.62811	5	Gold Lane Customs Brokerage
+b539521c154249ca96cc885ade549f65	7.10871	125.65047	5	S&B Trucking
+b54c00f7889947d58f21a5e6a8e8fae6	6.78632	125.21454	3	Gem-dragon Hardware and Construction Supplies
+b559b5e2a6034bdc9a07484622ccfc33	7.45340	125.79978	9	Tagum Junk Shop
+b5aa42fa55174d1596b7cd45f921f929	7.10328	125.61412	5	Mindanao Airport Services
+b5ff6a55ea34462194884af4aefccb04	7.13614	125.65563	5	Seaboard Logistics
+b61c427978674a198cb4160519bdd612	7.95560	125.10854	9	Civic Merchandising
+b6bfd0df8ab241ceb361f1081d13e7ef	7.10201	125.63296	5	Emr Courier Services Int'l Inc
+b863ffe874244477bdf5bc8fe4a671b5	6.09662	125.15524	5	Big Chief Trucking Services
+b88a8dac729b4abda5744da3233c63c9	7.14124	125.60186	5	PhilEx Davao City - North Hub
+b8ea5eacecbd431aa070d8fa563bc20d	9.78311	125.50112	5	2GO Surigao City
+b9b789a635f34b078dc967a1d41153b2	7.53095	125.62246	9	KrafTek
+b9bce60d37fd4f9cb61362a8f681527c	7.59803	125.83535	3	MGF Builders and Construction Supply
+b9dd758083954c509fd4232f31478cf8	7.81680	125.78584	5	FBJR Trucking Services
+ba19acf6dcf045e6a481adece23abd6c	7.18583	125.45233	3	ramil kalakat
+bac5512328df4bacbbb35487695ef9b3	7.31631	125.68489	3	Lariana Construction Supply
+bb84f119e1624742b90d7cd190f478c6	7.24509	125.05527	9	JAPAN TV Surplus Antipas
+bc71b805ad4d4d7ca81b309cab5cd8ec	7.57718	125.99630	9	Hollowblocks ni Amay
+bdaad3eeeac84186912a8f18256461c9	6.10906	125.17653	5	South Seas Cargo Forwarders
+bdb3c8482c31403c94c0bf251dc6ab8b	8.97326	125.34339	5	Lite Ferries - Nasipit
+be1c2b0b52cf451f9cef6c4b01ccb716	7.11179	125.45979	9	RealFind Trading
+c032ce2fa864428fb76ce424f66df87c	7.12246	125.65411	5	Arcb Dublin & Avergonzado Logistics & Allied Services Co.
+c0b178cd4a0d4d12bfefdb451073b338	7.31002	125.68048	5	J&t Express Panabo
+c21e200e6fba406f94ae8c56810d89e9	6.11279	125.17200	5	Philippine Ports Authority, General Santos City
+c2b9a746d17c4a8fb7da4e9ffe7731eb	7.08770	125.60945	5	Ben Line Agencies Philippines
+c38b403d9b114b98a0763f61d4276cda	7.72919	125.10099	5	LBC
+c397ac8ea33f4da78d5907b30fe7ad3f	6.77315	125.21674	9	CPRP Manufacturing Corporation
+c5a1557561b94044a578000a96917a4a	7.90978	125.09571	5	JRS Express
+c61fb38e79ed482484c4864997d75492	6.11240	125.16958	5	2go Express General Santos - Daproza Branch
+c63807b0f9d9426ead9dcd5732f9fc01	6.93014	125.46778	9	International Pipe Industries Corporation Davao Plant
+c73dd330cc7843cfa43f28c474cbe858	7.01184	125.08948	9	RN Electrical Supply
+c9d6d4292c3640bfb53cb9432b7f72c6	9.27231	125.90225	9	Nangka, Cabangahan Surigao Del Sur
+caa0468660c2407eb37daaf69759d1b1	7.30213	125.68095	5	LBC
+cb4ed6f4f32d456da6888fc458bb607b	8.93850	125.52591	5	Flash Express Butuan
+cbf25f7d6e874a4d81dee7011057c1a7	8.94592	125.54211	5	Air21
+cd99916f5c1643068e084abe85c343f1	7.12530	125.65104	5	Accli
+cdb97508ab4249e7a8e3359441fac1a6	7.93662	125.09572	9	GT Eco-Bricks Bukidnon
+ce08bb2b48bd4fd3be05fe87a072a40a	6.84097	125.17009	5	Carmela's Logistics Services
+ce8d3fe6094e421fade8209a01709a20	6.73985	125.33468	3	Tajale Sand and Gravel Supply
+cef860ce3db043d39c85dfed91f40b29	9.00320	125.61044	9	Cryogenic Gases Inc.
+cf97c65e468c4c49bd97821e641b453c	7.06213	125.59486	5	Johnny Air Davao
+d0647061c4e6416ba2ffdc84380aec7e	6.11338	125.16265	5	Yellow Bus Lines
+d2e6fa49a27b476eb64bb479a67c1284	6.11892	125.17053	5	Rafols Freight Services
+d31b77da584b4d6892f596e59cfea284	7.06115	125.59260	5	Aim One Manpower and Logistics
+d4f27c9f72114c1e8b256e7990e76d53	7.09734	125.61510	5	JRS Express Davao
+d5367ba822414ad8b775ba046d167caf	7.16195	125.63608	5	China to Davao by Leizi Logistics
+d589152337744fcd9a35ac5f297f422f	7.09849	125.61499	5	Fcs Cargo Services Davao Branch
+d5a81dda6b81455388633935e822ee47	7.01578	125.49783	5	LBC
+d7e9d37ab9ba47b6a701164ee2730291	6.96496	125.47608	9	Prifood Corporation
+d86087c37c8844f4bdd7ac16ea85fa2c	7.06744	125.60926	5	Global Brilliance Customs Brokerage
+d8b96cdccb604aa296ab926cafeb186b	6.08131	125.15780	5	At General Santos Port
+d97061869ce4482cbdf0c23f476a4104	9.78495	125.48771	5	South Seas Cargo Forwarders
+db550ffa68f54917851028406ba51f3e	6.09868	125.15257	5	Fiesta Cargo and Logistics Inc. Gensan Branch
+db7e90d9263240caa16f85009512835c	7.08215	125.61183	5	EMR Courier Services In't. Inc. - Davao Branch
+dba3c3735fe94068bfcd6377c6d8c689	7.07306	125.61300	5	ILoad Cargo Padala
+dcab0afc49e34482ad711286921194d1	9.79339	126.09178	5	Balay Karajaw
+dce1c70892844907a4c728e0c8dc8830	9.78805	125.49261	5	Air21
+dd33cea5579946409ea9608e6bd26a9b	7.04178	125.57137	5	Davao Twelve Stars Consumer Goods Trading
+de1b1cd8f86049f09dccec11b6c34df3	7.10708	125.64696	5	China Shipping Manila Agency
+de586a42ded34d38b6fe367876262c6b	7.55999	125.80945	9	Durian Anchor Bolts & Nuts Trading
+de5ca0db176641539a315caaf4c9495c	7.18899	125.44942	9	Davao Everflex Electrical & Glassware
+de814c8f45c74e2e89310d0c34f754e1	7.02041	125.49790	3	G.S. Paclar Construction and Supply
+de8dd1a8611c46b39b5d7c37784ac836	7.13739	125.58722	5	3S Alas Trucking Services
+e0fd8b498fa1430c843f7aa13bb4a24f	7.06625	125.60672	5	Davao Import Systems
+e2670f37345f4ad6a60faba4bb336009	7.12829	125.66240	5	Davao Integrated Port & Stevedoring Services Corp.
+e2a9bb716843434e8da7d7094cb9118b	6.95614	126.20065	9	mahok machine shop
+e2c1ad77f1ad4584a9dab5538092ae47	8.71004	125.74469	9	Rovan Metal Works Fabricator
+e38b375f1ebe4d6cacde369e7bd297db	6.99923	125.08408	3	Manof Steel Roof Trading
+e392aaca101c458caf8dad99b865a653	7.12218	125.62394	5	Bayad Center Countryville
+e3edec9d4ff74293bb26116fe07c576b	8.46106	125.96890	9	Weewang Jewels
+e4eeac3e166f4944b78075a594b771c8	7.08536	125.62155	5	J&T Express Davao
+e512271b0de5496099d8a4f4ebd4bc06	6.11585	125.18489	5	LIBCAP Super Express
+e57179ae69a24503bc170f6c56c6c78f	7.31788	125.67181	5	Lador and Sons
+e87425a463c744738e4b810c4054829f	6.08087	125.14525	5	Jhiegle's Freight Trucking Office
+e962ec1d91994996a3afadf2131513b6	7.07306	125.61300	5	Ben Line Agencies Philippines
+eaab9ad9966b4d0791d52b2f5e206ee1	7.08471	125.62195	5	Huashun International Logistics
+eacda01dd7a84b60ad4eece332fb8cd5	6.23466	125.08377	5	Greenland Engineering and Services
+ecacbabcdf344b85afbb6ede1c0e1505	7.13016	125.63903	5	AP Cargo
+ecd9f878f19c4856a48bfe136c7dffb2	8.95856	125.52747	8	Max Powders Garage
+edaa7a1dcf274dffbf68a435fa75879a	7.10547	125.64292	5	iJET Trans Forwarder
+f0876f5413f54c7685af5061436b8b52	7.08822	125.63644	8	Purple Powder Coating
+f3c70436956a475f90ff1c9c0fa72b9f	6.17599	125.20401	3	JMJ Sand and Gravel Trading
+f622b9923c93404dbe81ef5816dc248f	7.12870	125.64337	5	King Kargo Logistics
+f66aa3fb50ed41e8a3271c12641c9ed4	9.92916	125.65596	9	Cabungaan, Cagdianao, Dinagat Islands
+f7131efd752d40b4af78239204b0a2cd	7.11903	125.63291	5	Arrowgo-Logistics Inc. - Mindanao Regional Office
+f7bce63e7c034db9ae2a6580a6ca2fd3	7.12381	125.65450	5	JRII Trucking Services
+f911db9383a74df78ffd8c2350c81ba1	7.08730	125.60966	5	Good Cargo Solutions, Inc.
+f9ca151a2e9b4d3fa14ec3ad4209e64e	7.11134	125.63226	5	Emr Courier Services Int'l Inc
+fb93711ad8154f73bc1f80151c69acb8	7.09278	125.62135	5	Jades Cargo Services
+fe6baf45452b4acc8fc85218370841a5	7.90568	125.09313	3	RS Lumber & Hardware
+fe754a5db8634a26888d78df41b7dca5	7.11892	125.65481	5	2GO Express
+fefcd19ce98e4b8c88e799ce6106cedd	7.03546	125.49358	8	RJB Powder Coating
+ff42b5a327da48d0a0c61b277d2a9b2f	6.74204	125.33520	5	Cris Ann Trucking Services
+]=]

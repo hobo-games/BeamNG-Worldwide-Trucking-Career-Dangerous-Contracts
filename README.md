@@ -100,6 +100,15 @@ python tools/check_earth_versions.py C:\path\to\BeamNG.Earth   # checks the adap
 
 Every pull request adds a line for players under **Coming next** in [`CHANGELOG.md`](CHANGELOG.md); see [`CLAUDE.md`](CLAUDE.md). The design is in [`docs/DESIGN.md`](docs/DESIGN.md). The mod's Lua is in `mod/earth_freight/lua/ge/extensions/earthFreight/`, with `core.lua` tying it together. `docs/beamng-api/` is the BeamNG 0.39 API dump, searchable with `tools/api_lookup.py`.
 
+The standard package includes the checked-in Overture freight tiles. To refresh them, use the exact release's freight and commercial CSV exports with `id,name,latitude,longitude,category,taxonomy_primary` columns.
+
+```
+python tools/make_freight_catalog.py path/to/worldwide_freight_depots.csv mod/earth_freight/lua/ge/extensions/earthFreight/freightCatalogTiles --release 2026-10-21.0 --commercial path/to/worldwide_commercial_pickup_locations.csv tools/data/freight-local-overture-2026-10-21.0.csv
+python tools/package.py
+```
+
+The catalog keeps freight and industrial facilities, a sample of up to three manufacturers and three building suppliers per tenth-degree cell, and two verified Overture stops around Gangsha. The game loads tiles as needed and retains up to twelve parsed tiles or 75,000 records. See [the catalog notices](mod/earth_freight/freight-catalog/NOTICE.txt) for data attribution.
+
 ### Credits
 
 [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth) by TecnaGamer, the real-world map this career runs on. The [Revamped Bell 407](https://www.beamng.com/threads/revamped-bell-407-with-weapons.98195/) by stefan750 (based on DrowsySam's Bell 407), used for heli flights and not included in this mod.

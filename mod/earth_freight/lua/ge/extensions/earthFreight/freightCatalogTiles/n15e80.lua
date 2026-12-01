@@ -1,0 +1,534 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00485419cc45401ca05013806aea9e8a	16.30299	80.44184	9	Ambica Enterprises Guntur
+004da830af624a84b446abf60b931def	19.29423	82.72334	9	Indane - Purusattam Gramin Vitra
+0084f245273c4a6986a1a9a699a5af82	16.51651	80.61513	9	Sri Ganesh Traders
+00855b6601284ade9ab43ec0fb6c625e	17.69010	83.23371	9	Murugappa Group Company-Coramandal
+00a66d3f2b9a4a8e97a9eb6181dd0d14	15.41690	80.15298	9	Indane - Santhi
+0113387ac2ec4dfd90051644774bb9c3	18.11847	83.41794	9	Divyajewellers
+0169964af9594b2db78091c25dbed401	16.61930	80.93142	9	International Paper APPM
+018d7fb092e541f6a21d18028b1bf967	16.51359	80.61532	9	Shree Vijay Hosiery
+026dd978f4cf46baaa3777dc2e5d4e7d	18.10646	83.40231	9	EPSON AUTHORISED SERVICE CENTRE - DBA Technologies
+0278f19b4fc4456084bd57d7b59501cd	17.74549	83.32647	9	Lot Mobiles
+0290c3608aa14db69c883b1e28b23da8	17.54665	80.61714	9	Sri Vijaya Jewellers
+02ee3a10b79348f991822b640f69ba36	16.43463	80.99610	9	Srs_silver
+030f4aa002d04f6a8e40ae2074e39bc4	17.69852	83.17527	9	SRC Chemicals Private Limited
+032968d7cc03472fa8fb96aa70fac33c	16.51488	80.61441	9	Padmalaya Engineering Company
+035cebac5a5d4e34a54e87db4be25850	17.73408	83.31553	9	Narasimha Controllers
+04263f2d9f1c4a8cbd7a87e399440443	17.24080	82.33038	9	PicMart
+04976560a71f4e198f211a14cd327920	17.74394	83.29997	9	NSR Industries - HPCL Aggregator
+04adfd041c414767806fcc878002be35	15.52271	80.04681	9	Angel Industries
+04b56b8fbc8c4023ba0f9e19573a0c7e	16.90005	81.67470	5	Navata Road Transport
+04c6ec67fe3f48d8ba533c66a57d99bd	18.29737	83.89445	9	Classic Computers
+05aed16cc2da4d44b817567624cd69ba	17.78248	83.36854	9	Doors Factory
+05fd9964ce7a4668a8367cc1911e3f72	17.35922	82.54612	9	Lalithaa Jewellery Telugu
+05fe34d12a9d4aa5b1d948ff8e475354	17.71073	83.17626	3	HeyBuildex
+060335e9049644528d4df4fa10b9e50f	18.17507	83.45258	9	Nellimarla Jute Mills Pvt Ltd
+0622efc63db14e209ffb8e444c0af9a3	16.99979	81.77016	9	Sravani Steel Syndicate
+06556a7e199146e1a423dd773ec12a2f	19.33016	84.76219	9	Jay Durga Hydraulics
+065f6c6ca0b34633b1c3fba58fadd241	19.32623	84.76698	9	JK Tyre Steel Wheels, Adwitiya Auto Care
+067624710ade4a13919cd0717318cb0d	16.94793	82.23205	9	Ambica silver
+06b2071f4a3f427382b4f91fa52ad8ba	19.99884	81.59374	9	Shankar Gems And Jewellers
+06b48d5b0ac14cda87493df86ea6a6e6	17.71543	83.29923	9	Sri Satya Sai Textiles
+06de4d6f6196437b827df7b844987f24	16.59877	80.71443	9	ALEAP Industrial Estate Vijayawada Surampalli
+074f67e8a6e94e12920c3ff32c25609e	17.73894	83.26310	9	Ang Agro Foods
+078abc8972394921aa662c4cdb4fe9ce	17.73826	83.30333	3	Sri Vinayaka Enterprises
+07956937c32646e5a89936e22d5b7598	17.02449	81.77507	9	Andhra Paper Limited
+07bdab4aceda46bea0013e304ff01b64	17.68587	83.21276	9	Pavan Enterprises
+082bd8726e8f4589863116cefdcbd9ba	17.72692	83.30185	13	Expeditors
+08a639163f6f432da97c507d6126c513	16.30326	80.42854	9	Continental Tyres - Vidhatha Wheel Alignment
+08aefa0d4d1e43d888a288560dcd623a	17.68175	83.20644	3	Sri Chandana Traders Cement Shop
+08b71110244247f6be3236e1340868dc	15.95518	80.09366	9	Idupulapadu Cotton Mills Pvt Ltd Unit 2
+0a89dc9ae338457d9b1c5bed0a3370dd	16.24434	80.60734	3	Sri Sai Fal-G FlyAsh Bricks
+0ad038e65f7b4752bd512a2cdcd76923	17.62075	83.08027	9	Asian Paints Beautiful Homes Painting Service
+0b2d3ca60bc84bc99b6fb21972a5b041	17.69659	83.18787	9	Om Glass and Ply Industries
+0b82d9a038694d22a92c2cf359f11b91	18.28129	83.53003	9	Bharat Petroleum
+0b8ef6e5317c4287a0d510ca7f0fdb53	16.44988	81.69920	9	Monu collection
+0cb64469655746f3acca758d8dad2df0	16.53661	81.53002	9	Lot Mobiles
+0d3ea42660fa436ab6765f7de0568110	18.66059	82.87955	9	Sri Sai Gupteswar TVS
+0d800c8fc2da490f9c30d57371b168b6	15.53692	80.05112	13	KNR & Brothers Godown
+0dd86bce0271459880cc2548d1be2272	15.50916	80.03406	9	Universal Enterprises
+0e39b8f2b7bf44bb9e47f2b308b51851	17.54344	80.61908	9	Manyati
+0e500e4bfeb64828b432e1879c7a3ad2	16.94514	82.23609	9	Tyson 1grm Gold and Imitation Jewellery
+0e99c0ba467f46b49aa8b287da474dcd	18.44787	83.65404	9	Shubham Silver Palace
+0ef9ec8d964a427fad182b74dbf69512	17.71930	83.30829	5	Ganesh Forwarders
+0f92a85ddee344269016308c1772ddc5	16.28931	80.46048	9	Lot Mobiles
+0fcdaefc2a8b4f4ca51ade0993e5b4bc	19.38494	83.32918	12	Sikarpai Railway Station
+0fe53b905f7c40ee9184cdfdf5bb2660	19.08998	82.02325	3	Jai Laxmi Plywood
+10407b51da8647e8aed873db0d43cfbf	17.71684	83.30849	5	Sprint Exports Pvt. Ltd.
+10896deb1f29459cb08db6fc2ed8bd79	16.91767	82.20824	9	Sri Suryaprabha Commercial
+10ecb2ca42224f36a976af2f0e47b27f	19.37545	84.70623	9	Shree Premium Agarbatti
+11099299f3cf4a88943a6f453fe419f4	16.71683	81.10492	9	Satyanarayana Iron and Pipes
+1148f6dcda4b4a4aab7cb3ff68f29042	17.60901	83.12243	9	NPEC Vizag Factory
+11b5d4e269e54a7aad4b3356a77069bd	18.49071	83.28281	5	Navata Road Transport
+12679cebc88e4dcfa50431ab75db2ed8	16.75516	81.68701	9	Livpure Authorised Dealer - Sai Ganesh Enterprises
+12a4d6054e5345598dcc4bda30854b63	19.18841	83.11523	9	Craft Tech
+130aef28d0624b8d8d68c4e9c223f46f	18.27470	83.53433	9	Facor Alloys Limited
+1381902a0e7549e5ac7cf45c1dfd3334	17.00357	81.77146	9	Bhava Jewellers
+13edfaf7595e45309cbef0db23b789a8	16.50973	80.62459	5	Emu Lines
+14e5f8ea6ab9470a9f94d5fbbe0a47ae	17.00557	81.78729	9	Indane - Rohini Teja Gas Distributors
+1580f8e68cfb49568d6494636961c92f	16.32166	80.42209	9	Sri Jayalakshmi Spinning Mills
+15c5764f5f444338b2c6a586b7f4349a	19.08718	82.03123	9	Rajkamal Jewellers Jagdalpur
+1617540ac77e4b7eb99341cc04467618	17.73542	83.30452	3	Signature Interiors
+164267544ea24071b840f5da81328216	16.18271	81.12991	9	Yasasri Gold Plating Works
+16522f748bc84c02b19c3a7cc86585b1	17.73747	83.30603	3	Sri Devi Prasad Agencies
+165d99f4751b45b1b93e1456178e5dd1	16.49650	81.87990	9	Exide Care - Farmer Battery Works
+166f80bb0608470ba94fee0af80d00e3	16.98401	81.78350	5	World First International Couriers
+17229a9e34a14c30939a3c4e705634fa	19.07041	83.81475	3	TNR Tiles Gallery
+1758c9833cfb412c89e77b6e74181544	16.06289	80.93002	9	Indane - Srinivasa Thanay Gramin Vitr
+175bd52d78004917a625335ab6b050ac	18.85847	82.58342	3	Stone World Jeypore
+175fd198479043f2af4adec7f8f3aef0	19.56803	82.14566	9	Indane - Gayadhar Gramin Vitrak
+17c26b5825a4468ca927b12f14f1a2ae	16.58787	82.02045	3	Konaseema Super Gallery
+18809199ab6f4f72849ec34e868b8a13	16.29956	80.41986	9	Sirisha handmade jewellery
+191f2778947f41c2927e91cac3464610	16.53967	80.59657	3	Shankara Buildpro - Bhavanipuram
+19311419b2624e61bd5a9f5aaddce09f	16.14235	80.19768	9	Krishnaganga Spinning Mills
+1a11aa45886f42f9801519b8f1270e76	17.90380	83.44218	9	Indane - R S Agency
+1b0ff49341e64f8d8a7a0b9cb9da5466	16.54031	80.59885	9	Maruti enterprise
+1b456a6f94ca488aa6a790de3d326463	17.01386	81.80258	9	Avanti
+1b78adb4716d444ebad5d2c0a803eef0	17.74559	83.32961	5	Sri Aditya Logistics
+1b9cf6780bf149768b83e5a113b53117	16.42542	80.57560	9	Srisivakarthikeya Gold Traders
+1c2004337b484b7e93388196521e9c52	19.60931	81.69058	9	Priya steel
+1c8f36d4838546f089ec8e6430aa0556	17.63215	83.08465	9	Ebenezer Enterprises
+1ce6aa2aec184812a5dbd07e59586b9e	16.43320	80.99670	9	Padmavathi Jewellers
+1d70773ae33a496ba0e879d78888af5d	16.57786	82.01223	3	NR Traders
+1d896aa9770e4055ad8af3c360ed29c1	16.51927	81.72099	9	Indane - Palakol Gas Company
+1e4a2b4057964dfe998e5a19b6222839	17.96765	83.15318	9	Maa Mahamaya Industries
+1e8358341e8c4d729b568420396f374b	16.00942	80.62233	9	Nsl Textiles Ltd , Chandole
+1f44a6bf01634c5f9fbcb15751d0aa5d	16.48432	80.68375	9	Max
+1f562e81a28a4e40aa29e1413936ab51	16.99179	81.77528	9	Schneider Electric - Manyam Naveen electicals
+1fe79aa53d7046f096ad2aa3c9ef684c	17.72767	83.30247	5	SeaWorld Shipping
+20aa03d69a2c4f8a94db3a3d36bfd367	17.61775	82.89090	9	The Ramco Cements
+213dd732520847f7bb454ed898e2eaf8	16.71334	81.09337	9	Ruhi Enterprises
+215ec38330684b9599fefda9d2bd86b8	16.42255	80.99835	5	Express Eagle Couriers
+220116b2651445ce8d13cc016b3a2a01	17.21039	80.81272	9	The Singareni Collaries Company Ltd Sathupalli
+22098de76efe4716851a20cf720a8035	16.54852	80.68838	3	RAMAKRISHNA Granites & Marbles
+22365c40701543e5a84e797770c32f36	16.52128	80.59832	5	Shree Laxmi Venkateswara Lorry Transport
+22553337542e46d88202da526e37866a	16.83615	81.39802	9	HRJ Silica Ceramica Pvt Ltd
+22e09241f2064a1dbfa62d6c5a537952	16.99668	81.77148	9	EPSON CERTIFIED CHANNEL PARTNER - Sri Computer World
+22edc96e8a924763a278197a397c52fc	17.66046	83.21145	9	Sunita Engineering Solutions
+2386f00399af41269373da32b5283228	16.23660	80.64974	9	Lot Mobiles
+2394e013e33249d891bd7f94bbb81a11	17.69447	83.20054	3	Shankara Buildpro - Autonagar (Vishakapatnam)
+23fff0b5359442cca062b2899f907114	17.36046	82.54531	9	Shri Lakshmi Water Purifiers
+241cc13b13514e73bc975017adf606c2	19.31614	84.85282	9	SDUG
+24669ac728cf4237b921e5363035c6f7	16.49552	80.67344	3	Shankara Buildpro - Autonagar-II (Vijayawada)
+26129325cba4462192b68f3cc2827661	17.86447	83.19162	9	The Royal EV
+26fe8d4ed67e4411ad607b24c63e4447	15.85657	80.39440	9	Spilite Light Weight Bricks Industry
+27137d78da4b4928919cf652c59db3d9	16.25839	80.36601	9	MAYUR Polymers
+2762414f484b4bebbf87631c7e05221a	17.56179	80.62205	9	Skr jewellers
+27968ac1bc484c79bd82be1bf6ae2bac	16.75724	81.69034	3	Tiles Mart
+27d89cfdce3149029d7d876ee5ac0eff	16.20808	81.15472	9	Raveendra Gold Covering Works
+28bc49fa33c04c56ae146dd0afbed8f3	16.71811	81.11365	9	Vishwakarma Panchaloha
+28beec1c781d4c7e9db27d4e85e3f076	16.07656	80.84487	9	SRI SAI FURNITURES-Wakefit Authorised Dealer Store
+29b6b9ac5ae742e197a2a79e3c38dbb3	17.60398	80.00664	9	Delhi Steel Interior
+2a417f60185d411c98b67e2cb3a6f946	19.61239	84.66776	9	EPSON CERTIFIED CHANNEL PARTNER - Padhy Computer
+2a44dd5c10684943a31e5f0f28bd03a7	17.20222	80.83835	9	Sri Sarvaraya Sugars Ltd
+2a64686d4ae840e09fc9d07bcdf93876	16.46151	80.62341	9	Keerthi Jewellery
+2b2929d614de46f188c63bdfd3ef96b5	19.07629	82.03068	9	Kavya Jain Trading and Import Export
+2be8539f807443b183266a8ac39334c5	16.09000	80.16812	9	Lot Mobiles
+2c20559025294c21b7634dad7e16f9f6	18.76143	84.41999	9	Vijay Enterprises
+2c4f76fc04bd4093810576d1e64dda68	16.20768	81.15619	9	Vikas Plastics
+2c5e202dfa58468a80a1845a4d727ec0	16.24019	80.70843	3	Sri Tirumala Traders
+2c8cf74b12014f49bf5ea55cd0f72a76	19.30498	84.83965	9	Vredestein Tyres - Adwitiya Auto Care
+2ced36c5f0b745b581827add3be8ae53	17.24373	80.13958	9	Tavidisetty Hanumantha Rao and Sons
+2cf192535093445c8ebd3d6cb5761eac	15.50461	80.03135	9	Epson Certified Channel Partner - Virat Systems
+2d20d9bfb77d495db5660ad4bec3c269	16.98181	81.82571	9	Randson Iron & Steel
+2dceac23436a47bdb37d761ddd063f2d	16.18260	81.12870	3	Ganapathi Enterprises
+2de7a0cfb5ab4058a5164c0eabf51905	16.75208	81.68651	9	Bombay Dyeing
+2e115485e0114c1c8cf565e4f046887d	16.42669	81.66167	9	JaiAmbica Sanghvi Jewellers
+2ec2a1c0dd0c484fa1e9b311e5b20f72	18.94516	84.58382	9	Sri Venkateswara Traders
+2f54f82bfa474713a30fd45a7702892f	18.09932	83.13671	9	Bharat Petroleum
+3044db7ae2464ccdb1ff4a28cf1de921	16.21135	80.51969	9	Vijaya Saradhi Feeds
+30ec8e5489c5462d9ba481afd0eccba5	19.01027	81.88952	9	Indane - Rajur Gramin Vitrak
+32bb80701cd441a9a94327208013a38b	16.69372	81.08759	9	Kothuru jute mill
+33963441882f48b3abd1e57fca83b1bd	18.30868	83.56644	9	Lot Mobiles
+33ffe33e658848cd90f9abb5f064962c	17.01034	82.27874	9	Baker Hughes
+3413bfcc60a44f82bfe8ce5e107c4013	16.54059	80.58302	3	Sri Kanakaratnam Construction Needs
+341d19cc923441608d3e00d00167aadc	16.50689	80.67372	5	Bharat Motor Parcel Service
+344847130c444c0e920193b35184e88c	19.30976	84.87013	5	IRE port
+3465202dbc394d258a409a3fb7d39688	16.23158	80.65908	5	Garudavega international courier service-Tenali branch
+359b687ea2174a58bb3e89dc030abdd4	18.37384	83.90530	9	Sri Krishnaveni Ultralite Brick Industry
+35da91ab292a44bbba23d575597e09d0	17.60182	80.69980	9	Sri Venkateshwara Steels and Cements
+3695d13b745d409695824f94d116b5a1	16.53182	80.59574	9	Springfit Mattress Store - Mahalakshmi Agencies - Bhavanipuram
+369c9b0c677e431bbbd4705d1d4e749e	19.18419	83.41507	3	Sridevi Enterprises
+36a43c0a14cf4a7d95a5d349c289718a	17.72587	83.30224	5	Röhlig Logistics
+36c900f0bdae4523a64f4dfde3e2b963	16.51764	80.65041	5	Vijayawada Hyderabad Lorry Transport Company
+372c38be97a740b79413fb3ba2768f1e	18.29491	83.89373	9	Srikausikijewellers
+388fce81b6454771b9316f3d1abaadb8	16.49154	80.66589	9	Hazo Print Shoppy
+390d5597f7584e6384d7c26df1c56dac	16.75588	81.68069	9	BTALI
+3914932191ec4e48a5c9dbed666c31e2	16.22774	80.65317	3	Sri Tirumala Traders
+393d49b75af14d98b8ea7da18a6f5203	16.51197	80.67213	3	Greenway Building Materials India Private Limited
+394b7c74033444ee86188b0aa0f94dcb	17.70084	83.18855	9	Universal Enterprises
+395238121b844db2b3c3ef5975ba313c	17.74103	83.32825	5	Kranti Road Transport
+3974a66a8639487792cd99f178806e34	16.50625	80.64806	5	Fedex
+3a1c54d0a2504526bb6dd2db635e2d26	15.82303	80.35125	9	Lot Mobiles
+3a8a50f44bf546639f13aa589bd48cd1	16.50840	80.66875	3	Nugel Industries
+3bc1ed6a04bd4d55adb1ce8bf6803d2d	15.90627	80.66609	9	Indane - Sri Ratna
+3bc762eee41242b2ac94b4180ba2b295	16.42365	80.56681	9	Dhanalakshmi Chenetha Vastralayam
+3c08d024465e412c8719e014112f90a9	16.50950	80.77869	5	Vlodx Logistics OPC Private Limited.
+3c22936ff212456a8b83004e74a2bcb1	18.30781	83.89470	9	Naishitha Gold Buyers
+3cf9acf6307447fe97686e76ea2a4322	17.71579	83.30180	5	Buyent Shipping
+3d8366f505fd46239124d7ef1610e9b6	16.81974	81.52120	9	Sree Gruha Innovations
+3dd6ceb51ab040628383319c04905f48	16.05660	80.39810	9	Indane - Purna
+3e3752cdaac849d78ce6d439827eb4c3	16.94159	82.24196	5	DS Narayana and Company
+3f09cb1dfd5a4549af370daa4cd61d35	16.15981	80.58496	9	Indane - Tsundur
+3f995cec8e5a4eda857cdfac4c7d701a	16.54660	80.58479	5	MAT Parcel Service
+3fe4f582aabd44a8964f2bc3b19f861f	15.82909	80.18564	9	NSL Textiles Limited
+40623987cfa442a89bf513cbde372757	19.40066	84.57261	9	Patanjali Arogya Kendra
+40daba7ab2e7495c84e46c46ebefd5f8	16.47629	80.70602	9	Indane - Sri Vignaswara
+41193564379247aa83b5d82d4773294d	16.41950	80.57166	3	CNR Granites & Marbles
+4191a671a6d64bbe92743652c2197ed6	16.48343	80.68767	5	Airwaves International Couriers
+419a3d5ec8af43faa152864194cd3194	19.50468	83.30891	9	Indane - Hasini Harini Gramin Vitrak
+429456996615497b852aaea9b775042f	17.74260	83.33840	5	Blue Dart Express LTD.
+42a4b002fa9b43849daecede60c40ba9	16.87274	81.91796	9	Bharat Petroleum
+44621797830d4ee38043555dab9d106d	16.41169	80.21154	9	Sri Anantha Lakshmi Spinning Mills Pvt. Ltd.
+44e8a9868aee423c86f033b6693078be	16.08598	80.16562	9	Gulf Retail Shop - Ravi Oil Stores
+45440b9aa1344c08b3634ba2388005e5	18.14302	83.61852	9	Andhra Organics Ltd
+4551e6f46f2a4884a7116290affb45cb	15.61559	80.02329	9	Sri Venkateswara Agencies
+4572596ecc024fb9aa5ec7f08991c6fc	16.92361	81.86222	9	Sri Ramadas Paper Boards
+45b28a2821854312827a207cb4e856fe	16.28463	80.45499	9	Indian Engineering Works
+45bba9a294534b7e9386bfa5b6a220b9	16.48629	80.67310	5	AAGA
+45dfb98f5f1747b6bb77f697e720bdfb	17.24890	80.13523	9	Taro Pumps - Hanuman Agro Engineering & Electricals
+4606bd9cbc0a4e8f86573b7e8b1604a4	16.48048	80.70457	9	Avinash silver palace
+46a521e6a5494974b329e05a6c5ae605	18.30045	83.90642	9	Kiran Steels Srikakakulam
+47b5edc9ad634cbca7f1795c1d08b14d	16.43224	81.00606	9	sujji_collections_123
+486aba689a8a46f0b6c095e62189b8b3	16.81377	80.40021	9	Indane - Sunrise Gramin Vitarak
+486afce368584ff58396d5d9cd0dcd34	16.19618	81.15749	9	Syam fashion 1.gram wholesale jewelry in machilipatnam
+4a26f14c48834d1188b6c726683a9216	19.90596	83.16140	9	Subham sahu
+4ada068c86964328af375cb49c7a69e9	17.72300	83.31733	5	Hindustan Shipyard Ltd.
+4b11c162507a4cfc87629ee380c7063c	16.96055	82.04843	9	Indane - Sri Siva Ramannatata
+4b3606250259404086e2449784565e2d	15.96130	80.09239	9	Amaravathi Textiles
+4b3f361c223644f1bed066b6fb75aef8	19.07599	82.05160	9	Indane - Adawal Gramin Vitrak
+4b76896541e64ec0b729e7e6a182ac86	19.07153	83.81530	9	Ayyan polymer
+4b833861c71244d9ab5fa94ed1112df2	16.93714	80.99918	9	Indane - Geethika Gas Services
+4b8897d02a1c4b1087b4add9f57db444	16.52490	81.51205	9	Bindhu Aerators
+4d4a5c9d3a724a758262e5d18369a550	16.24021	80.62762	9	Sri Madhuri Jewellers SMJ
+4dbb66fafa644c2a9f761c89039904a6	17.23004	82.19887	9	SVRK Rice Mill
+4e0ae8d93f4c4a71b6dc732ac505ced0	18.77645	84.08788	9	ISR Complex
+4e2d4b908a254315a18da3229c4daca9	18.85851	82.58106	9	TAFE Massey Ferguson India - Modern Agencies
+4e5aa2911deb4286af4c912f70f936e4	16.30588	80.44080	3	Century Ply - Sairam Plywoods
+4ec822fef9784339bfc6a9f65c2d0462	19.61382	84.66666	9	Mohan Machinery
+4f1abfb0f0b743b2b646dcd9e70d611b	17.44559	82.50745	9	Sree LED
+4fa462a80e614642ade64738bd771e00	16.86754	81.92671	9	Sankas Jewellers
+50087b37724247ccbd93b2a5f05f95b1	19.43123	84.82595	9	Indane - Belagaon Gramin Vitrak
+5024c4f54e994902a71f9a36097a1d4c	19.49347	82.80630	6	Indane - Mahalaxmi
+514e2669565e4df7a6dec585c7b532d8	17.88902	83.37776	9	Vishal Gypsum Industries
+519f699ce0714b7696013fb6f2b52a0d	17.75520	83.21751	3	Interior Choice
+51d21d58a20b4770aafe1439be49923b	18.86592	82.57348	9	Bajaj Auto
+51dcd94d326d4b398e95b78817fb7c6e	16.70919	81.09126	9	Qontinus
+521a2248f65e4872b7ccc92b3f958ef9	16.23892	80.64423	9	Kr Jewellery
+5249cc1ca6334b079cde3b93799e2800	16.94773	81.40588	9	Dhanraj Electrical and Plumbing Works
+52c8ff622d7a468297ce7b3905b16de2	19.17563	83.41299	9	Tanveer Earth Movers - BULL Machine Pvt Ltd.
+52cfc503b8d44136afa2c83b0d413993	17.69678	83.29907	5	Visakha container terminal pvt ltd
+53470ca7581e487993bd800438b3184d	18.75458	84.41698	9	SPR Ice Factory
+53f250e1223545aabc8bfcb4ccecd94a	17.81597	83.20663	9	Satyam steels
+541bccebf846408eac85c7463908672e	19.30423	84.79456	3	Mahamayee Timber and Ply Board
+5420471f29d043babf8f754fb6a5fd8a	16.41693	80.45579	9	Ahad Traders
+5487d02a5a9d497bbf187351536b0a29	17.68954	83.00279	9	Lot Mobiles
+5496d59caec74b59891aa383968cd4fc	19.31247	84.80293	9	Sree Saikiran Agencies
+54b6ae92304046c78795f7461a65bc54	17.10036	80.05057	9	Keerthan Agencies
+54bc83b6b2924c589919e538d490fa08	17.24560	80.13828	9	Sri Laxmi Anand Jewellery Mart
+552eee94328148ceb22bf7fd77c86919	16.55748	82.02031	9	Raghu Ramayya Buildcon
+555f0cd4345f4d73b98e20f3eb46e5fc	17.55378	80.61528	5	The Professional Couriers Kothagudem
+5605f77f251546bbafdeaa4dcd6d71d5	18.29605	80.55415	9	Indane - Srimysamma Gramin Vitrk
+56e799804aea4bf7b2946597ff92dee3	16.51754	81.72080	9	Kamisetty Chandr Sekara Prasad Sanitary and Plumbing
+57a3f512c0264d78804f28355e4af36e	16.63544	80.95665	9	Indane - Maruti Gas Agency
+587343cd9f674fb78a7f35a2845fef1a	19.62229	83.51151	9	Indane - Gobardhan Gramin Vitrak
+587c10a77f734d27a61c71f9f6f7a1ee	17.72323	83.30890	5	SeaWorld Shipping
+587efa2553024f96b356af01c3786340	18.29639	83.88167	9	Ss Jewellery Mart
+58bdbfb1d0b2400dba7f320b21b1b5a7	17.04390	82.16568	3	Sri Aditya Developers
+590ccac49788462784669fddfcdfabf9	17.74586	83.26899	5	ICL Courier Service
+592919c7b3364cd8a8d3d05519a09d03	19.43456	82.56780	9	Subasini Fabrication
+595e06f846cb4ce2ae0027dee68f5f23	17.66528	80.81230	9	Indian Oil Corporation Ltd.
+59c25ae3695548108fd9b396a234857d	17.73656	83.30578	13	Deals India Online
+5b06bbcb13b24f9abd45faa3c66ddc6d	16.54271	80.59929	9	ARK Fabcon
+5bf0d930e1bb4b9dba241723270ba40e	16.22996	80.06202	9	Poojita Rice Mill
+5d14f432d5914b2d8eb557289eb626b9	17.10279	80.97715	9	Indane - Saravana Gramin Vitrak
+5d8763a3dc154d7c9040ec6c526c0a0e	17.00109	82.24813	9	Sri Surya Aparna Tarpaulin
+5e86d98d5cd5451bbd490e273b4ea296	16.29112	80.42568	5	Local Loader Transport Service
+5ed5016fccff49c4b004c7c0e3347225	18.11902	83.39488	9	Danish Textile
+5ef27a5844254f8db719eed69ca5e77e	19.55289	81.78223	9	Vijay Shree Jewellers Pvt. Ltd.
+5fe0460c9164496a8c5ab92518b0cc06	17.00347	81.77014	5	JDPS International courier service
+604e71a22b044b1cb96e112ee061cd78	16.99047	81.81149	9	SS Engineers Industrial Washers
+60dcc03afbdf4b18a82cd7305497ade3	16.60871	81.99054	9	Nagalakshmi coir industry
+6107b136f1f0438888bc3316de3a2ebd	16.63860	81.41978	9	Nayara Petrol Pump - Lakshman Filling Station
+61e9747e84e94a66b0254eb41ff8a125	19.10667	83.41300	12	Ladda Railway Station
+62f76e0a7b5941929307dc41e62f59e0	17.68720	83.18284	5	Navata Road Transport
+6331174c33db4c5bb6fd33a5272302db	19.31884	81.57246	9	Decoryle
+6387170e66d54202be61f19cf31a19f3	16.47682	80.70767	5	A1 Packers And Movers
+644d67789420484c9bb8431312cef4c5	16.50501	80.67972	5	Gati Cargo and Management Services
+6481873615ca44289220af6ffb4ffb6d	16.19619	81.14394	9	VNR Jewellery Manufacturers
+659444dcf71c4fc4a5e3f6dad3bdb7ad	16.54296	81.52525	9	Silpa Silvers
+66445d1879bc447bb133f0c13037d763	16.43418	80.99315	5	Gudivada world first international courier
+66acaeb490d74d89b02468f94e41f317	19.17136	83.41432	9	EPSON CERTIFIED CHANNEL PARTNER - New General Technologies
+68425341594e43e5b1c3e8f34f272ac9	17.73100	83.30643	5	Sri Ramadas Motor Transport
+6866e399a15a4417aa6838d75d135c53	16.31783	81.16592	9	Penumalli Rice Mill
+68bb1c09d7a24bcd9aa9bb05df77bd62	16.42868	80.99865	3	Sai Srinivasa Traders
+690e35e8131f4b77936093f340b45385	18.66082	82.85724	9	Avantika Steels & Furniture
+6a133d2dc62a4b40b87442c18730ad25	16.38375	80.50639	9	Alphatech Systems: Manufacturer of Vegetable Oil & Feed Mill Equipments
+6a5de2128402414185d51cc62a485df8	16.50070	80.67005	5	CostaDart International Couriers
+6a9817324c4a4825a59f5a664a372d58	19.08548	82.01562	3	JSK Build Mart
+6bab52c712a245178fb901aae61a2b91	18.11919	83.39378	9	Vibha Distributors
+6bf308cffda94a0398282fb0b9cf6871	16.90231	82.16839	9	Hari Enterprises
+6cd4bca728ea4d68a6f7dab377e47424	16.55709	80.82692	9	CARRIS PIPES AND TUBES PrivateLimited (AQUATECH)
+6dd413e6d94d4996bbd2fe6a9148a074	17.71275	83.29855	5	GATI Logistics
+6e24aea690614a728fd37c80393f520c	16.11760	80.18820	9	Akshaya Sahoo
+6f1d36f92c524553b6c61fe30199b79b	16.23660	80.05551	9	Sri Vijaya Lakshmi Silver Palace and Jewellery
+6f1e1aa809614d169d9b6e1b4ebe492c	17.82570	83.13882	9	Ultra Paver Tiles Pvt Ltd
+6f88a7be89c8433a975675694231ee60	16.12369	80.17287	9	Sri Dhanalakshmi Cotton and Rice Mills
+6f9f57d890e2484cbdd73820621b53a3	17.81778	83.20643	9	Lot mobiles
+6ff3da98a18c43cb9ef1ae83125bd0bb	19.18974	83.41596	9	Shanti JCB
+7026448031784ae5a12da72c31b25d9f	17.12486	80.21188	9	Sai Rajani Rice Mill
+705fdc3de8684a5fa5aba86d2527c0cc	16.51493	80.63131	5	ELBEX Express Courier Services
+707455585a08499ea5eb02e3908aedef	17.11402	82.25493	9	Sri Srinivasa Sprayers and Generals
+7117626a2ea24fedb049915ec69a2f3b	16.86257	81.92962	9	గాయత్రి జ్యుయలరీ వర్క్స్
+713182cdedf84a82b795240bff4864c9	16.53930	80.79992	9	Royal Enfield
+7150cee676744ee1b0d3481e80e8f952	17.23635	80.13776	3	Patel Timber and Tiles
+71513825878f49fe904551b56af8b941	16.71582	81.10419	9	ck steels
+7194e4b6babe4f449f70d47c3325695b	16.89712	81.66330	9	Maruti Suzuki Arena
+720048afcfef419b95db12bbad729368	17.72745	83.29974	5	VN Couriers & Logistics
+72069f8a2e9a40448e125bc0406cf438	18.30263	83.90935	9	TKRFilling Station
+720c5dcddc3346018269aaaf0558cbd8	19.48396	84.74461	9	Maa Shyamalai Godrej Store
+72e26f17737e4331936ae1173662c245	17.69362	83.20030	3	KHK Group
+73182e27e1254333aa64cfb72bdfead5	17.70549	83.17196	9	Sri Venkateswara Power Systems
+7537c78834a74983aabfe4d00f6c3eba	15.62400	80.02734	9	Indane - Vijaya Sri
+753d4128651040e1a580706a0c402af4	17.96289	83.16331	9	Gold Star Industries, Steel Exchange Of Ltd.
+75738a535dae40f1a4994173ba881c4e	15.68340	80.00884	9	Nikunj Export
+759f1a81cd3e4d71a24e8eefc60c93c0	18.12094	83.38865	3	BMDP Naidu Enterprises
+759f7937993a411a8d08df6f7facaa6a	18.57355	83.35906	9	Bajaj Finserv Gold Loan
+75c734877fae492b9c58e0770e7b6532	18.45157	83.65582	9	Sri Varalakshmi Jute Twine Mills Pvt Ltd
+75d45084f6b94a8886bcd0b86a4a4a0b	18.33371	83.89356	9	Tata Structura - Sri Harshitha Traders
+768d0fa8c3fc40a1813468567e34dbc2	18.45107	83.65037	3	GMB Tiles
+7714af3d3ecd40f6a2935425b5aef0c9	17.74091	83.24193	5	Wayzzag
+77754c57c0644807b1c784ba928cae5b	17.06437	81.54106	9	Paramesu Biotech Limited
+77eb3b7c5441408b8b04e0ba8dd31a72	17.53202	83.00451	9	Abhijeet Ferrotech Limited
+78115c153a774608b901f7ecbde95644	18.57356	83.35885	9	Aswini Textiles
+784221c5ba2d47eaabcfc7277ecd8981	16.42768	80.56625	9	Sri Veeranjaneya Steel and Cement Corporation
+78c0d48ca3194351a75de49def8bfe39	17.00658	81.76792	3	Santhi Pipes
+7943cfcd9b0d43f5881cb0477b200486	17.02248	81.78334	3	Rayudu Cement Shop
+79b6072de8854cf4a9f37e448b42a5a9	17.58913	83.15999	3	Vizag Steel Supplier
+79cf962255dc4628b459f2e10372f210	17.93045	83.42355	9	Kalyan Gems
+7ab569268cbd4bb581755d52768ae89d	17.51840	82.95877	9	Sundaram Alloys Ltd
+7b6fb27b69ed4e29b9f2fe35d03dea3a	17.11816	82.25622	9	Gitanjali Jewellers
+7bc109a11c5342dea29a55a4c73788d1	17.71259	83.09699	9	Vintage Technologies
+7bc5e0035cc943688aa586639303db0b	17.69024	82.99783	9	Instrumentation and Automation Solutions
+7cb19e3dd81f43dba7b769b2be9d7287	17.67914	83.18929	5	Ritwal Roadlines
+7e3509ef2fc549b5a493df7ee4a24760	17.72445	83.28197	5	Sri Sai Transports
+7e6ec146aad94a07adfd28d79c60a363	19.25055	84.76808	9	Indane - S K Aluminium Industries P Limited
+7f501785bb1f4e658d73c3b9725987ac	19.90596	83.16140	3	Utkal Tiles
+7f92be09ac6b4fd6837020cc5ea23d75	16.50821	80.70398	9	Chennupati Polymer1
+7fe1f81fa0b74e54a39d84576a04043d	17.30892	82.36494	9	Indane - Sindhu
+814e85b387b14b9abb09d31e3c6c4f7c	16.18200	80.24054	9	Nsl Textiles Edlapadu Andhra
+8189344af12d4c37a439fd090e7b28df	16.23436	80.04812	9	Hero MotoCorp
+81de4ebc023e42e58b4d2f5b27df4b3d	16.34734	80.78233	9	Indane - Rahul Gramin Vitrak
+82578570db674e539b847be24678d8f7	18.64625	81.39442	5	Dharmik International
+825785a51d724201a3b48e4320cfff45	16.75759	80.64116	9	Sri Swathi Silver Palace
+839be837cd9a4ca98c2e5d64b31afeaf	18.32816	80.42140	9	Eturnagaram Jhon deere
+83ad5c988ad44fd7afffe5a832dd1885	17.07316	82.11805	9	Shri Girija Alloy and Power
+8443be25ec9c424a8defd7678453cdb4	16.42910	81.00090	9	Anji Arts and Stickering
+850b8428a50240be878dec7b45353982	16.49095	80.70950	9	Ishq Designers
+853223b0493b4318972e4151003c2b19	16.81394	81.52699	5	TOHFL Freight
+8581ff447b704d168594a8a1d2824680	15.51493	80.02356	5	Sri Rama Packers & Movers
+85b3f55b02f148ffa317dc96699ddbc1	18.94169	84.58384	5	Sompeta DTDC
+8686fa37c42e4dfd949c4aebf0f7e90f	17.00042	82.24698	9	Decon Engineers
+86e4b69972b3475da12fd9903d82ed6f	19.81461	84.79117	9	Indane - Kanak Durga Gas
+874e194db66b4abb91b2215f4d080544	18.78172	83.42675	9	Lot Mobiles
+87699c4ed11149a6aa3e98e0c27098b1	17.11409	80.60897	9	Sai Srinivasa Electrical Agencies
+8772eff87778406d9032399aa9ea77b8	17.72597	83.31731	5	Megasea Shipping and Logistics Pvt. Ltd
+87baaf5e24f745dcb0a95c626e02234f	16.32100	81.26854	9	Bala Ganapathi Filling Station
+88ea7d00f2144cb1a69c5c6e6dfb2fa6	17.70039	83.17689	9	Farbe Industry
+88f3b13966a8413384f513a534e4377c	16.17379	81.09627	9	HYDER Jewellers
+89039c508f554ebebf06832256d309d7	17.23087	82.19489	9	Indane - Vaishnodevi
+89ff9e965ede426fa1fe9739d948ef43	16.52301	80.61124	10	Venkata Ramana Packers and Movers - Office/ House Shifting
+8b0888dc7e834d9dbae40effc32fe1ac	19.21892	84.74079	12	Golanthra Railway Station
+8b3cc490bb1345eca2fb4eaeef0ec898	17.81172	83.35620	9	Dhanalakshmi Enterprises
+8b3eff0aff6d453a82d48c9300739a14	17.79322	83.11980	3	Mukesh Traders
+8b78f0a9f37442e2bcd66f38c30f8911	18.42439	84.05060	9	Sadhu Jewellers Silver Shine Jewellery House
+8bea0c929b0e41c28a63c417d771ff1e	15.40711	80.13595	9	Rajupalem Rice Mill
+8c1e038be18041aba5d99e18bd90ed97	17.69966	83.29388	5	Marine Towers
+8d7eb2ba63c347198b3a2050b94452fa	17.11345	82.25768	9	TRENDS
+8dc6c04ac4a046c8919604daf9aac686	17.68203	82.99719	9	Maruti Suzuki Arena
+8ef8a2d1b71b4f84a2ef606b8ddca294	19.69226	84.04537	9	Indane - Kumudini Gramin Vitrak
+8f0f574ebd564a9188b0c153963a961c	17.74572	83.29710	10	Eagle Relocation India Packers
+8f4db03ac9de4f748ea4f2224e295bde	16.03641	80.00004	9	Ferozi lal Jain Saraf & Sons Jewellers Pvt Ltd.
+91181a1225204dd0a2a6a7ba3a1fdb22	17.68593	83.16614	5	Prix Global Couriers
+9129a4eb81204356a5613f9b0c42b077	17.05587	81.80281	9	Venkateswara Plastic Industries
+92e0cff363ab4339a276be4d69b0e898	16.10550	80.92974	9	Coastal Feeds
+942d9ee6415d4dc79f3867d4572032a7	16.41936	81.00648	9	Tata Structura - Sri Venkata Datta Steels
+943ab1b7ad4e47d891998a858434fb72	17.83843	83.35443	9	Himadri Ice Plant
+94e20f1b866f43f4842f28a3407c73cd	16.04005	80.84293	9	Navaraga File Work
+9518edd2af4f45ca8549d2281c5bb93d	18.10815	83.39669	9	Prakash Enterprises
+95f0374e7f5448adb6b3685b371c945a	17.73897	83.24727	12	Visakhapatnam Loco Shed
+96c6f6c323b04c4f844fa0dd5eeb6725	16.31356	80.42047	5	Telugu Logistics
+97a82be01c6c4d04832afe59c66d0d2e	18.29484	83.90015	9	Sri Ashapura Jewelleres
+97f7e05e447c4da69cec638c77ce0cd8	18.57165	83.34882	3	Naidu Steels & Building Materials
+9848d9eb852840c5b9e6a7caea235549	18.94305	84.58487	9	S V Jewellers
+993e5b7779ba46c39e4d3bc38ed2ce9b	16.75193	81.67715	5	Navata Road Transport
+9977184e04c24ad99b8055c52ff1ebeb	18.47930	83.50440	9	Indane - Srilakshmi Graminvitrak
+9a00b200401c432db1fd54c5267b9e6d	19.48449	84.75015	9	Sampark Jewellers
+9a149bc905284c3bbc81734a1147636f	15.72655	80.01676	5	Navata Road Transport(MDM)
+9a686e4829974969a531c794a72ae5b3	16.53365	80.59921	10	Agarwal Packers and Movers
+9ac54d6ee2024b0482eb08bc2f220666	16.80246	81.52475	3	VL Decoration Materials
+9baaeb59d88b45ac9666a9855c856653	15.88915	80.47331	9	Indane - Sri Shanmuka Gas Agency
+9c36d564251c461f93f4b5ca5c0bb48d	15.56808	80.05703	13	Keerthan Rural Godowns
+9c91d8c161d8492694450266fd511816	17.00984	81.79446	5	Sri Siri Packers and movers in rajahmundry
+9d0ac0fa7d7e456aa2eb408b70a38fd6	18.04772	83.32181	9	Kancharla Demullu Cement Shop
+9d3444288dae4162a2961c4901c347bd	16.30005	80.45004	12	Guntur
+9d656557005b4c24ae520416b931bd16	17.57238	83.09556	9	NTPC Power Plant
+9e6d8165a96a4efdaa3270e2d1f33e94	15.99782	80.02621	9	Indane - Hanuman
+9fa01f2d40ac45b8a81f566d262d2df3	17.72449	83.31194	5	Seaways Shipping and Logistics Limited
+a06c17b67a524a53aab91c4071f12fda	17.06812	82.09662	9	Sri Lalitha Enterprises Industries Pvt Ltd - Unit 2
+a0a6319b3ced4d54943f2dbdc50df9e3	16.57504	82.00381	9	Lot Mobiles (Amalapuram)
+a1f1d2894cdb4d8fbf3dfdb5ef69ffc9	19.31339	84.96917	5	Gopalpur Ports Limited
+a210a854668c46e481e722db8fb25dd7	16.37740	80.51661	9	Atom Motors
+a2b7c2fa7d924e988ae3d0e765b738c2	16.52227	80.68660	5	DTDC Express Limit
+a2bf7f248aa940b6bf030dbc96768d48	16.24100	80.64664	3	Raja Steel Corporation
+a3383e78634041b393e6af4050def3f1	18.94559	84.58424	3	Kamalabai Building Materials
+a3bb988ca5004f8f8457e3719393019f	18.67337	83.94973	9	SVRP Industries India Pvt Ltd
+a3dd72b3832d4d7e9951e7e87fc15d18	17.73779	83.29875	3	RV Stone Supply
+a41135c9fcfb4ac8833bbc022a500d50	19.09654	81.98692	9	Yashoda Steel and Aluminium Works
+a468803a969f4633a391627867be379b	17.73791	83.29558	5	Srivalli Shipping and Transport
+a474778884b442d1a578c85bc1c0745b	16.49709	80.66858	3	Century Ply - Sairam Plywoods
+a543f2724d954d5eb2052d9c8099d7b9	16.36896	80.84426	9	VijayaDurga Electricals
+a58710a5db7d45ba9f465f85f718f139	18.86885	82.57601	9	Sanjukta Saree Centre
+a754fc310c6b4c64bcd37f70a715af73	17.73631	83.31285	5	Fastway Domestic and International Couriers
+a812b5ab7b394f26859e7126ed856ed5	16.81049	81.52876	9	Eastman Batteries - Balaji Enterprises
+a8598decf8bd46909406ce5fbf711b76	17.73573	83.32210	5	DSV
+a8a6a946f629464b9eb7bfe79cd3d9f1	16.01795	80.83202	3	Lakshmi Durga Slabs and Tiles
+a8d7213333e14d749c77df9a43d27b25	17.50278	82.77306	9	Maha Cement
+aa6142670c5f4a6b8cb0779e21ae6ea2	16.30054	80.38565	9	Ramleela HP Gas Agency
+aa91ccd323c94a9cbbec9f7c61fec5ec	17.22416	80.61874	9	Talluri Textile Pvt. Ltd.
+ab771ef714464f95b5fe719e5ec37d9d	16.58398	82.15961	9	Indane - Abhaya
+ab99e75bfadb4aaaa801574af6cdb890	16.43540	80.99300	5	Krishna Enterprises
+abf9efa0a34543bb88efd882ccaa53a9	17.04120	81.82418	9	Sai Teja Earth Moving
+ac81a321977d4c009790af23b58323b2	17.10174	80.05010	9	Indane - Varnika Gramin Vitrak
+ac831df0545f4d209381d17f03e47bbf	17.20617	80.84367	9	Reliance Petroleum
+ac89fc3de43b48198b03f18d6b785f5c	17.90703	83.37036	3	Heybuildex
+ac912e6911ff4fd0809dd5280a2f1bd7	16.53829	80.59889	5	Andhra Gujrat Cargo Mover, Vijaywada
+ad17fd14d46a4be49b5f8503af553a79	15.50736	80.04803	3	Sri Lakshmi chenna kesava Doors and Windows
+ad70ea227f5942cdae0e5e17ddcbf446	18.42479	84.05078	9	Yangra Enterprises PVT. LTD.
+ad83de4c8dfd48b4b04cbc499f6bc4d7	16.91208	80.11653	9	Anoos Engineering Industries Pvt Ltd
+adc61524654b4431bff0b0b7a6054bca	16.64531	82.10811	9	Indane - Sree Santh
+ae0669120fcb46079cefdb98eb4644b3	18.51553	83.20605	5	Navata Road Transport
+ae7e9a1e1f524d55b6bc9425b063e69f	19.31679	84.79404	4	Jugal Trading Company
+afbe80cc1ab44e16962f5e573a3fe39d	16.80955	81.53137	9	Eastman Batteries - Sri Lakshmi Batteries And Power System
+b036b765c3b04f33a8ce0582d901656b	15.82494	80.35285	9	Lot Mobiles
+b09bc62bca9040fba79642a569c3b8f1	16.87049	80.72453	9	Indane - Paddammathalli Gramin
+b0b5ac9d1bdd4c69bbfa3bb633fdc094	19.62168	84.64485	9	Shree Raghunath Enterprises
+b0f2b02ff25447c08ed48e2d3701ee3e	17.69163	83.16475	3	Sai Sri Builders & Developers
+b134a1f1ed4b44d68d69e844b2d6ad21	17.60232	80.70190	9	Funky Boys
+b1c609261d6d47c8bd538eaa14109529	19.24981	83.41300	9	JK Paper Ltd.
+b2990a22789f4154b1cf7724a30c5ba8	17.92716	83.21331	9	Vagdevi Defence Academy
+b33bf7885a5044979ac5418211f68b00	16.47845	80.70091	5	Kranti Road Transport Pvt Ltd.
+b372af5fc1ef455cbef7a7fd2542b5a0	18.68742	84.43734	9	Indane - Ujjwal Gramin Vitrak
+b3d285801c1a478aacdc197a14c28b5e	16.43712	80.99499	3	Sai Srinivasa Agencies
+b3ee946850344cc29d435f4ed1c87d8d	16.58695	80.96810	9	Godrej Agrovet Ltd Aqua Feed Unit
+b444b20e9314462a85706b1a20eafe83	16.08743	80.17026	9	Metropolis Healthcare Limited
+b46e8fd43131450e86976e9b6062bf70	15.48119	80.04757	9	Royal Steel Traders
+b5a9d1d4bd0a476ab2d2bcffe50087f5	16.86016	81.82423	5	Kranti Road Transport
+b627f7fffeab43fab95bf95c93e3dab2	16.54772	80.57863	13	Viswesh Sales Corporation
+b682ac295a6347ac854de16e59ee376a	18.11165	83.14102	9	Sri Kanaka Maha Lakshmi Jewellers
+b697eee588854935a9ef4f969d014c8f	16.20051	81.16027	9	Vijaya Sai Jewellery
+b901ce7998134f94a6c0792027b4cd44	16.53964	80.58753	3	Raj Electricals
+b984c46e33ee4916a64d994be8eadc20	17.72719	83.31213	5	Inxpress Andhra Pradesh
+b9a60ad1f51d4340b7acd2410695c9dc	18.43612	80.50324	9	Sri Mahalakshmi Narasimha Rice Mill
+b9ae556002b542508d1467c8c6437b97	19.91062	83.16721	9	Arundhati Jewellers PV
+bae46f61b1f046d0bf6be49bad7f2350	17.82431	83.35643	6	Annapurna Packers & Movers Visakhapatnam
+bb1154469e87474d950ad3318345bb53	16.23513	80.39732	9	Srinivasa Agro Products
+bc0705ba8ebf4385918d793cf269a81b	19.43994	82.85099	9	Bansal traders
+bc7707ae841c4d709e84300748ac2747	16.66270	80.90625	9	Mohan Spintex India Limited
+bc85546bcfe9487096a62a9832ebf610	18.08326	83.38523	9	Reliance Petroleum
+bd0395694e2b46b0bb7bf8ad0bf3e995	16.99515	81.77377	5	First Flight Couriers Ltd
+bd540f0fbf6149e78f45fd531db07963	19.90813	83.16538	9	Tishya Creations
+bd9f9abd00634f83a7663c5a61db43cc	16.59889	81.03953	9	Sree Jewellers
+c0072d7b728f474cad876c9d3b727dec	17.71663	83.20391	3	Green Villas
+c126dc87c7824620bc03df456a9d7016	16.95682	82.25476	5	Kakinada Container Terminal Pvt Ltd
+c1652fc477aa4d96be0233232fea5828	17.71898	83.29027	5	SRB Express CARGO
+c1e1188e7f5846d781ea2930ced9f39a	18.57549	81.73473	9	Indane - Kukanar Gramin Vitrak
+c24dbceeb3d44d5a95d6db4e29f9ac53	16.08095	80.33146	9	Srinivasa Cotton and Oil Mills Pvt Ltd
+c24fc638c5054d96a5423f309cc7f69e	17.71033	83.30142	5	Bothra Shipping Services
+c2d5e171a629421a9ce576b38699b9f1	17.08218	82.09243	9	CLRK Industries Pvt Ltd
+c3ea8892c6954d47986d82c2b9504960	16.18779	80.34313	9	Vajra Safety
+c4ce85af9c55455abe5ad476a764ec8c	16.51136	80.65825	5	Fastruck
+c59eb1409153498da4b517e20d6a91c0	16.33119	80.93468	9	Rani Aqua feeds pvt ltd
+c5b4057dd59d48438b444be1ca49b789	18.60093	83.75654	9	SVS Balaji Traders
+c5b87bdcf99945fab2dd4df45e6dc297	15.49183	80.05128	9	Universal Enterprises
+c5f8369bb11d430c83a39ea4175003b5	16.49949	80.65607	5	Gati Cargo and Management Services
+c7101e0c0e8e4ea79b3b3e25abf155e8	18.77718	84.41237	9	Sri Bhaskara Modern Rice Mill
+c8f4f3ed477b4797a5ce933b596c98d4	17.72054	83.31690	5	Century Star
+c8f85a8bf253485ab27120cee152965c	18.11568	83.39772	5	Havya Logistics
+ca6212d09ca941608dc4805834c0e13b	17.05454	82.16592	9	Ambati Subbanna and Co., Oil Firm
+ca6f6a54675947c0991587904b8090cb	17.92702	82.89146	9	Indane - Modamamba Gramin Vitrak
+cb98c663c3814dc9b997beb3e98c600f	19.11037	84.68321	9	EPSON CERTIFIED CHANNEL PARTNER - I Solutions
+cbe7599a66a248939a90f04848c35d72	17.72020	83.26309	5	Sampath Vinayaka Express Couriers
+cbe7998c79024da3950f7c949240c836	15.86709	80.43403	9	Royale Marine Impex Pvt. Ltd. UNIT-II
+ce56effd4c554d74b374f00517ee2a42	16.99640	82.25945	3	SMV Traders
+cedc8923b4064d21a788ce2e5f6c09bc	17.91524	83.36613	3	Shubham Bricks
+cf223c290d754c0cad4958329fb2f111	16.43064	80.99097	5	Gudivada world first international courier
+cf345182641b4304a42e5cf68418564a	16.95696	82.24530	5	Sree Sai Prasanna Services
+cfcc1f8418584fff9b466185399e3899	16.04760	80.67919	9	Growmore UPVC Windows and Doors
+d06e4c50ebe34789a72cfcbea5f0e5ce	18.71130	82.85049	9	Rabindra Timber
+d0c941b3607a48e8b75884ba418f016a	16.90215	80.10369	9	Kakatiya Cement Sugar Industries
+d0eb930f7bf64ee7a212670c50abfc66	17.76462	83.22239	5	Keerthana Packers And Movers
+d196fdc92614434fa7543c0ae480a265	17.24624	80.15279	5	jampani pickles and Couriers khammam
+d1a00bdd41b245599610184e6b53f70c	15.51719	80.06984	3	JP Group's export
+d1de86a08a7c4df1b599d38ddb99124c	15.82838	80.19400	9	Bajaj Auto Limited
+d20b44bb66024e689666f6d2414f6cfb	17.52692	82.98272	9	Brandix Intimate India
+d2b4bb85c9dc4138b3b35cbbcd3c9fde	16.31185	80.42645	5	Aadhya overseas
+d37a51d945e1478eb35af2d919ea0247	16.83602	82.02899	9	Lot Mobiles
+d39e66002ada4360834c1048930ec33f	17.68100	83.19904	5	Delhivery Pvt Ltd
+d486d0ea77bf42fc99a98be79dcdab98	16.47275	81.83957	9	Indane - Krishna Balaji
+d489596a2d704dc0a15d20419d74ae74	16.65256	80.55012	9	K K Steel Industries
+d4aca0393df947a0af25fa814273f2e7	16.51695	80.62563	5	SR International Courier and Cargo
+d4b84ef32cdb4c52a4a8b6f7262e3223	16.29517	81.20334	9	Ganga Kalamkari
+d526d11feb954b259a0cefdecca408cd	16.77416	80.28626	9	vasavi jewellery
+d5e5eb17340a4214a50830728a4db24c	16.56131	80.83416	9	Aquatech Tanks - Carris Pipes And Tubes Private Limited
+d64293997d86422385881c01bd9a1409	16.74152	80.86724	9	Mohan Spintex India Limited
+d76fedd467804af3b16a68d6ac2c6cce	19.31185	84.78550	3	The Builders Mart
+d843a00db02743b39001a9194b08fcdf	18.88115	82.55289	5	Leixing Shipping
+d8936b81ec2245c5b21a78f93b488b85	16.32681	80.95603	9	Indane - Sripriya
+d8bed485633544bf8206e8d644081a61	17.72553	83.30674	6	Hellmann Worldwide Logistics
+d8f40c30b15e4f67abbf9df980755d36	16.90542	81.68288	3	Sri Lakshmi Ganapathi Traders
+da38da4cf5d6446787397e2e0a4344e3	18.86770	84.26300	9	Indane - Gandahati Gramin Vitrak
+da8292e266f241bba6e4f2a34eb14017	16.99625	81.77150	3	Santhi Pipes
+dc2bebcab87044eda238c925ae1c76f1	16.08765	80.16881	3	Sakala Venkateswarlu and Company
+dda6b2edb8d24666b623e6e836a79f69	16.25786	81.14573	5	Navata Road Transport
+de5ba14dc86948a2a2f88ba78bb5e48a	17.05201	82.17552	3	Mama ji
+df78c008c3c04e2d8fae3ea7ebd52273	16.51800	81.72796	9	EPSON CERTIFIED CHANNEL PARTNER - Balu Computers & Laptops
+e04fbf9c1f5e48d4a4510503d316e119	17.69342	83.29147	5	Mohsin Brothers
+e1c9c54e110142e68976a74f932ddec7	19.30216	84.82290	3	Shankara Buildpro - Berhampur
+e1cb48b8b82c44a98972e19a16aea6c2	16.54170	80.80510	9	Creative Dreamz
+e25be89ea642422ab47e9044cc114a0e	18.41565	84.04147	9	GNR Sri Sai Balaji jewellers
+e310f649da2c4a23bff7d8fb04a5897c	16.52589	80.59983	5	Navata Transports
+e351ce440850422091f2b883cf37bda2	17.81427	83.20398	9	Jumbo Stainless Steel Kitchens
+e3ee73095dd84397b4bf4885c85be193	17.44393	80.15107	9	Laxmi Rajeshwari Jewellers
+e58b4cb18b59433b8853c198396af368	16.51433	80.63199	5	Farine Express International Courier
+e6367ace54d845059c1b779f00eff879	16.70001	81.09996	9	Sri Anuradha Timber Depot
+e6c50194146545f5a6cfffc535c5a26c	16.24787	80.10380	9	Bharat Petroleum
+e71c04f4c501407fb36c51e5a7aec254	19.58850	81.66040	9	BR jwellers
+e872c71cbd954991b250bac1d8728d25	16.49890	80.67583	5	Kranti Road Transport
+e947f8cf8d674687bbb6fd304fb1987d	17.71392	83.29804	5	Sravan Shipping Services
+e9d08d9bb48e4a5990fa4d505729cc26	16.30931	80.43203	13	Max
+eaab9c20a86d49abaf94bed256ee7fe0	16.94569	82.23621	3	GouriEnterprises
+eb679ad5af1e4a7fa33a9e988a72c8f8	18.33559	83.56301	9	KKR Industries
+ecadc3a87389489aa1eeee059ca1e8ba	16.43349	80.98884	9	hemus.inn
+f04f460bfc434fea954c65f102a82be9	19.86844	82.78238	9	Pawan Putra Enterprises
+f09fb04c405441b1b2dc2f2c9a942f58	16.29654	80.45226	6	GK Services Computer Shop
+f0be8ee2d33b4a4fae30ad326698c4c8	16.44288	80.41069	3	Federal Bank
+f0f5d5af78584e8f99f15691ca2e9e88	16.09164	80.54513	9	Sri Gayathri Biotec
+f184f7ce4cad4bbe91c971d60b1396e2	19.58919	81.66264	3	Priya Enterprises
+f2654e67094845a8b9dc28ae852ed9ba	16.39080	80.99834	9	Kwality Feeds
+f2e6404f7793474f9f563b715ca1c47a	16.30939	80.32129	9	M . Govind and Sons
+f5471c8348564f42bdaf0e5538eca795	17.69530	83.29236	5	JM Baxi & Co.
+f564b982135b4fb39ae596bf4945532e	17.01977	81.78889	5	Sri Siri Packers and movers in rajahmundry
+f56c4f08702e4435ae7e7b37eebd4a47	18.52011	84.16383	9	Indian Oil Corporation Ltd.
+f5f209515c9a43be8727b97df47fb005	18.12045	83.58001	9	CPF India Pvt. Ltd
+f5fc3d80be034fd49b1a4af7fb22976a	17.71584	82.99307	9	Sugar Factory
+f75f9e682c974cd89609fc38bc2907a1	16.94669	81.40503	5	Navata Road Transport
+f87ba511918f4f3ca759367a58c142b2	17.71604	83.29743	5	Integral Trading and Logistics
+f98dfd7b120c4c24bc832f4a699176b1	17.71145	83.20460	5	Maha Shakti Transport Private Limited
+f9dd5adf0557487abe606563769e4de1	16.19109	80.26651	9	Sri Anantha Lakshmi Spinning Mills Pvt Ltd
+fa8464e337b841c2bac4a2d0bbb4b140	16.48338	81.77417	9	ONGC Oil Rig
+fb3ebae027344245b4503e96a7887419	19.70418	84.81910	9	Mishra Engineering Workshop
+fb7ee66a8bc14ac29b4a8b7895ea8d80	18.81252	82.71107	9	AFTAB NX
+ffeb1af140fa4fa5b6f501401a55bdf5	15.69368	80.24234	9	Indane - Seshadri
+]=]

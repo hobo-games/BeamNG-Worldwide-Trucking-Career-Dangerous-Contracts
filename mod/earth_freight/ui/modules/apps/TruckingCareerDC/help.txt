@@ -60,6 +60,14 @@ Abandoning a job costs {abandonFee}. Teleporting with a job on board cancels it 
 Fell through the ground, or stuck? Press Stuck? on the dash, then Recover rig. Your truck goes back to the last road it was on, for free, and keeps its job. You can use it every {recoverSeconds} seconds.
 If your trailer falls out of the world with part of your job in it, the job is kept. Stop on the road and the trailer comes back behind you with its load.
 
+
+# freight | Business freight
+Yellow DELIVERIES HERE flags mark freight pickups. Stop within {freightVehicleMetres} m, or park within that distance and walk up to the freight door. Dispatch opens the same jobs board for either approach.
+Nearby on the Route page lists towns and businesses. Select GPS beside a business to route to its pickup. The distance filter also sets the board's delivery range.
+Business jobs use compatible cargo and a minimum of {freightMinMetres} m straight-line separation. Businesses inside a town share that town's demand and shortage bonuses.
+Finish or abandon your current contract before taking another job or loading a dedicated fuel run.
+If you lose the route, use GPS to delivery on the Town page to restore it.
+
 # fuel | Fuel runs and tankers
 Fuel runs are long hauls of fuel, {fuelRunMinKm} to {fuelRunMaxKm} km, from a depot in a quiet regional town out to a country petrol station. The further you go, the more they pay.
 You'll find them on the Town tab. Teleport takes you to the depot for free. Stop at the fuel terminal, or at the town's pickup point where there is no terminal, and the jobs board opens on Dispatch to load one. The Town tab lists them so you can see where they go.

@@ -1,0 +1,41 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+07901a1c09914fc6bf5d5db3186ffe82	11.06288	125.72002	5	ZaimoFord Trucking Services
+07ce894ca2f343b1b2709432a8c397f1	11.20396	125.01908	9	Ice Kyub - Tacloban City
+10678375c2904c3aa18f8651a9d8cfe3	11.19273	125.00428	3	Union Galvasteel Corporation
+10b3e9a3e1cc41d9b8e233797dacae0a	10.00846	125.57641	9	Sweet ka
+1648e803ad3147a6a21569a850209986	11.03399	125.72268	5	LBC
+1acac460ccaf421fa54cd3d283688e54	11.05816	125.03649	9	NAZ Glass and Aluminum Supply
+1fa4f47277a249e0b38d00fc8a9d25f6	11.24495	125.00357	9	Carbert Marketing - Tacloban Gasul Center
+264d6b345d0249b98ad5ff07738da882	11.16159	125.00319	3	RGR Construction And Supply
+3269d876662442a7a519eb3e38b068b3	10.01965	126.03689	5	Sta. Monica Port
+3d3c4bfcc00542a190096a13c9572341	11.20570	125.00752	9	Ggvtiu Enterprises
+4280d27eda924e7789b686e054ef74ab	11.61519	125.43049	9	KimDrew's Food Products
+44acc818a92941a98ff1bf63a4fba4be	11.24338	125.00276	5	HiBes Tacloban Delivery Service
+54e71c4bfff74222a0a090b45c94931a	12.56652	125.01537	3	Sto. Niño Gravel and Sand Construction Materials
+56a49693d88246d8b645f9eb6b9db232	11.61405	125.43095	9	JMD Tube Ice
+5a81bf0c638a433b8fc4586acac6b167	11.60385	125.43964	5	JRS Express
+5e5210b7b12b4ec9a7a012f17d348daa	11.66423	125.45029	9	Alvin YAPE Welding SHOP
+6e922553dee047aea815ce5a1017ca2d	10.26343	125.17208	9	San Juan Terminal Southern Leyte
+776d640713b840baa68ebd765956b4bb	11.24367	125.00188	5	JRS Express
+799521d667cb400fb3a99117dc07d1eb	11.22526	125.00230	3	BYA Builders and Construction Supply
+7a04495ddba64130b6c3477247bf926a	11.61316	125.43407	5	LBC Express
+873b851ba0b840c2867efbbb3f6c3c2e	11.76921	125.05746	9	Edito Abaigar Trading
+930c578797234cb89217a177dd683a63	11.10329	125.01935	9	Pepsi Cola Products
+9382fca1fdc34a4b8b5a2cdd68670267	11.22403	125.00273	3	Jbrock Tacloban
+989056f2a72047558620956d205fa074	11.66828	125.03135	3	TriStar Hollowblocks
+99595227fb8d488bbf7aa0a24e1c68e5	11.78638	125.44412	3	Aldwin's Construction and Supply
+a0053f8d88dd4de1b489997faad14753	11.19825	125.00316	5	ERSI Riders - Samar/Leyte
+a4590109e05a41e48cf34132861f4512	11.24730	125.00111	5	LBC Express - Savemore Tacloban
+afeee1e846804c90a10bddbb097cecea	11.21901	125.00529	3	Jbrock Tacloban
+b9de1c7ba1c64c1cbeec038d2bdea794	11.24402	125.00164	5	J&T Express Eastern Visayas
+c282bfec70694dd0b9899b5f1c442c6f	11.19972	125.01833	9	Judith's Food Specialties
+c6ff239b1e6c48b68af2284c38fcc0f3	11.21236	125.00759	6	The Church of Jesus Christ of Latter-day Saints
+cd9dc0bc89024a5bbcd745cc993dd076	11.21221	125.02477	5	Jem Logistics Inc Tacloban Branch
+dd1b828a60304a4f98822b4241fa16fa	11.19589	125.00224	3	Leda Construction
+ecd748d804474b00b72bbd92a78d7537	10.15420	125.12051	3	Guliban Roofing Building Services
+f08260a1e3284b34ab1a036ebfd41714	11.24783	125.00199	5	Libcap
+f33aaddedff84ffeb684d781535772eb	10.74218	125.01236	3	Lanoy Construction
+f38a1c4f0e224c31bb1a012a2487e9f8	11.19888	125.00423	9	Alnedz Best
+f425da862e1e480da9925966504b618e	10.25795	125.57492	9	CGC Fuel Station
+]=]

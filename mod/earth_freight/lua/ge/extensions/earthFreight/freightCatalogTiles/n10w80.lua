@@ -1,0 +1,81 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0046dfe2ccc04a2182dae9df629786a5	10.36823	-75.50550	9	MP Maquinas y Maquinas
+006e7c05dea843cf9c424f71ca282cc5	10.34455	-75.49642	9	Puerto Mamonal Sociedad Portuaria De Cartagena
+05a0e52da1584bc5a59c6c71ab386046	10.33732	-75.42196	9	Salo Joyeria
+05fb2021a9534c3dae4f9c05851aac90	10.39186	-75.51733	9	InWork SAS
+06957f79ddd74c2e98bec0a2011f5be1	10.40000	-75.50000	5	Mazolo Contenedores S.A.S
+0c632a20710a4c4aac5a617a765a8eda	10.54598	-75.37604	9	Boccard Piping Colombia
+0eb97895fbf94c78beca26087a2323dd	10.38463	-75.51471	5	Coremar Shore Base S.A.
+0f8b8d924cf541b8a438d481a4702851	10.40217	-75.52142	5	Victoria Cargo Transportes S.A.S
+0fca0be3194d49d99fbe3a743eac47cf	10.31031	-75.49167	9	Refinería de Cartagena CBI "JCS"
+10fdd364d9b2443bb15a9d2d4e57c00f	10.42261	-75.55191	9	TEXAR
+12c82da95c314b788aa2e93d9fbf741a	10.40437	-75.55406	3	Pale
+136955b386bd43dcac1ed96e93343a75	10.40913	-75.48251	5	Lavadero La Bendicion De Dios
+1743d197098e4dc698d5e72ee988ed6b	10.42313	-75.53999	5	DHL Express ServicePoint
+18102044ed784715ba1fd127ff52c96a	10.40817	-75.53704	5	Maritima Andina
+18f566ebf292497da7877c1d36e2f3b5	10.37615	-75.50415	5	724 Logistica de la Costa
+1908ca3e89cf475babb82002fb939f80	10.38836	-75.52945	9	The Coin Navy Padilla
+1b825a75b4db4490af0155e7e67de0bb	10.44222	-75.51433	5	OAT SAS
+246ff6cd94ba46fcaed80a44ec9deb5f	10.36987	-75.50257	3	Electrocivil Indetra Ltda
+250c3a22423b46e2ad834bee143b5b9d	10.40257	-75.45912	3	CEMEX | Planta Cemento Clemencia
+25a9551a80b0442cb37d97813dc5cf4d	10.38938	-75.50430	3	CMC Construcciones Metalciviles
+26675a391bf3441f8fefb59ff0b93ffd	10.39931	-75.51847	3	RENOVA
+2b5dba3988db485d9e6a954e267fc15a	10.40977	-75.53225	5	DSV
+2bf1f8220f634eacb40aae01a5d2c0a7	10.40359	-75.49982	5	Mudanzas y Soluciones
+2c77acac866d4d3f9215adec9ec9536b	10.35731	-75.50447	5	Vopak Colombia Terminal
+302b6a37f7d049328dfe6409497c833c	10.40834	-75.51233	9	Credialuminios cartagena
+341ad4b09b4d4aad9103d2dd7a65113a	10.40560	-75.53333	5	Sociedad Portuaria de Cartagena
+38af706239ea44eaae6457de6022ee7a	10.40882	-75.53544	5	Serviworld Logistics
+397add5b7a5a4337bbf3be757f0b2d74	10.40989	-75.51769	3	Cerámicas Cartagena
+39f90199bfdf4a729898547bd200a231	10.40637	-75.45290	9	Jjr Soluciones E.U.
+3e1d7967f0ed4acbb1fce29fab977a46	10.39444	-75.52212	5	Coltanques
+3ed3be0088b54aadabc71440cb6f38a0	10.32734	-75.41433	3	Ferreteria El Rosario
+416fa6a8620c4b5f96b24797097fa0f6	10.32734	-75.49054	5	DSV
+4505497dfae74c45adf694f99a5a4ef5	10.42741	-75.55064	9	joyeria_supersoluciones
+465aa556c38248fc9f93711d4f2a9fa2	10.40796	-75.51149	3	Electricos Carlos Velez G.
+46db1b00c5d14ab88d47ec748693bd7e	10.26741	-75.46733	5	Integra soluciones falco
+4f6c032c316e4b3cbfca3cd3410964f0	10.38760	-75.48562	3	ALMACEN, TALLER TECNILAVADORAS Y AIRES
+51f9efed2d6e40b38a7bea4aa4e0aacd	10.40338	-75.49715	3	PVC Global Constructions
+543423d605a24ccfaa24a63214fd37a9	10.40678	-75.53307	5	Grupo Puerto de Cartagena
+55809de457b74d759ef575ed1b38e41d	10.37126	-75.50572	5	Natural Logistic S.A.S
+55a79313b35d443fab3406c8bd26a99c	10.40919	-75.53162	5	Forex Cargo
+577a99431479440ca0a43576f332084a	10.39039	-75.50463	5	Mudanzas J.Gomez
+57e5c3aff21749988cdea1e9574e192f	10.40217	-75.52142	5	Intercargueros Andinos S.A.S.
+5ab9eeb894fa4779a7700daf084b1879	10.40061	-75.55566	5	Botes Cartagena
+5abebb5a5ad2435cb3ccdb1bae9754b2	10.33455	-75.39701	3	Tecalipto Maderas
+5cea8ce92d3c412b921d0a90f35f9c14	10.28428	-75.52325	9	Pacific / Puerto Bahía
+611657eae28f409d9744bfb642b94504	10.40039	-75.48146	9	Ferroelectricos El Picacable
+6178f80cc1e54b14af5b2f916d543486	10.40660	-75.45220	9	Cerámica Italia Cartagena
+631c1a301e514187ada8b3ad13b64f8e	10.29691	-75.50111	9	Lamitech
+631c1df01d1b476a800d99e22bb832ed	10.29629	-75.50805	9	Dow Quimica Cartagena
+65b49a9ec8e943dd9a1a682b96d9a51f	10.41273	-75.45878	3	Modbex
+65f36730d11446ceb9a1de2ac8454a8a	10.36914	-75.50799	5	Petrocosta
+70611ee24f564e589b0a59ddb5537209	10.26742	-75.46732	5	Maritima Terranova SAS
+718eca84735b48948856c3b5325281fc	10.29974	-75.49951	9	Cabot Colombiana S.A.
+725c3067289f471aa0017ed05d39b24e	10.36891	-75.50792	5	Muelle Maritimo Tmsyp S.A cartagena
+72f583575f1e494796843efef8b8e571	10.33330	-75.41262	3	Ferretería el Recreo
+7627e250cdba4c2ca194a143e8f8348d	10.40150	-75.52134	5	Transmultimac Cartagena
+790d7d35af6640229a1f3781e00fa4a9	10.39229	-75.47229	5	Bahía express service team
+7a23475bd57244f2b02bbdad4993d6b2	10.39055	-75.51950	5	Servientrega Bodega Principal
+8fdb3c37f9e94fa8bd917180cbd0d4a7	10.39823	-75.52100	5	Trading And Shipping Logistics
+9e4ea2c8b7424a80bd940010ad9666bd	10.41051	-75.53230	6	TIBA
+9e5b8cb85ff24f3c9917e976b3b27203	10.38836	-75.50083	5	JYM Logistics S.A.S.
+9e83821621ad4af089a2998a39af9c85	10.39122	-75.52201	5	Montacargas de Cartagena Logistic Ltda
+a4d3570db6e84db59d9219ceb7ae020a	10.39194	-75.52078	5	Thalytrans SAS
+bc928db7ac8a40ddae1d9ca70586494d	10.40609	-75.52121	5	Transportes Refrigerados De Colombia
+c63b9d9440124029b610d7e7048c84d4	10.39851	-75.52029	5	Transportes Oro S.A.S.
+c6900c5b69aa403482566d4b697740d8	10.38694	-75.51713	5	Open Logistic SAS
+c6e7e50bfa1641ee95e402500cb72c61	10.39324	-75.51958	5	Broker Logistics Transport
+c715c24881604a7f9843eb71c28e6480	10.38814	-75.51707	5	Galotrans S.A
+cd4d426468a4412a8719aef14614f2bf	10.40195	-75.51984	5	Comercializadora Y Transportadora Marítima J&B E.U.
+ced9fe68fb1647a8b31b1cdfa7e51330	10.34217	-75.49474	5	Sipor
+d58123eb647542a4b52f7283eea53e1e	10.39058	-75.48073	13	Muebles Jamar Plazuela
+dfc39137d1ff417b82aaa282f53c46cd	10.40199	-75.55488	5	Sociedad de Comercializacion Internacional American
+e31e2f0d86f842ea8b3b0eb3ce7fc14b	10.38735	-75.51572	5	Solog
+e758c93b22994560856698cc99938963	10.41323	-75.52917	5	Broker Logistics Transport
+e877d73edfcc49d18b3e589ecf6ec9c3	10.34274	-75.49445	5	Complejo Logistico del Caribe
+eb1e2de6631d44e3860b2ca4e8c28f9f	10.39408	-75.51779	5	GS Logistic
+f2a3e209304e46ada53fa66c188baf31	10.41430	-75.55069	5	Blanco Pabuena Transportes Y Equipos S.A.S
+f886dc64ed1f46be9bbe16f71860ef32	10.36903	-75.50666	5	CLC - Complejo Logistico del Caribe
+]=]

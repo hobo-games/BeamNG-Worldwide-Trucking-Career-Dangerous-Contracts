@@ -1,0 +1,208 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+011c95122e3247aab40a34ea60e095b7	-17.87129	-63.13905	5	Transporte y Logística Portebol SRL
+026bb0d4696040feb397ab8ed904e891	-17.73926	-63.15145	3	Vastagos Aluminios
+0288139be215434bb3d2ca71c49cbd9d	-17.84675	-63.18165	9	Altamar
+03179ead7341429f9d66db0458bfa74f	-17.75762	-63.19212	5	Latino en China
+03735c68dc504da2900f6faab09bbb4d	-17.80908	-63.18395	9	Torneria Plaber
+03ede7e1d449481a8491de210afd334e	-17.75174	-63.16540	9	Palacio de las Chatas
+04138673cf6945169516dd8ec4f7291d	-17.76709	-63.14773	9	Industrias Belén
+04f04d2bebdb4d62a4b20d9af6c7406d	-17.79902	-63.21600	3	ECO piedra Showroom
+04ff95d553a34bc48aa2bd19f8788141	-17.81744	-63.22018	5	Chelito Truks
+051548b5c04b4c98ba14c5447487df58	-17.69349	-63.15924	3	E&C Morón Ferretería
+057124485a244d25b92c26899c9f8a22	-17.64688	-63.14078	9	QUARD Bolivia
+05906e4b60504b4495d2812297d41588	-17.69715	-63.15933	5	Exprinter Bolivia
+059674000433439b8857daba83de6bc7	-17.98674	-63.37720	9	BerthyCell Telecomunicaciones
+05d0c215d5f44cea9761a8881b0e26e1	-17.82931	-63.13852	3	Calaminas El Amigo
+05d6ab926a3a4b289f3e606ed37c7f0c	-17.79087	-63.19935	9	Alta Potencia
+068db16862554abca9fa45712a2e7117	-17.86849	-63.19118	3	Placacenter
+07c210ab613045909af199ad86cb4f8a	-17.78330	-63.25000	9	Metalcorp - Metalurgia y Construcción
+08014a11de5544b5b47a09e622ddcafe	-17.83364	-63.15426	9	EP Altura
+081a797f37184294be3ab17364eb7c35	-17.79357	-63.18463	5	Trans Pacificador
+0887683e49654a58a7f1b429ed321f88	-17.81166	-63.18854	3	CASA Matias
+0917e2d73d4f4ab5bfa6c8ead629608e	-17.82172	-63.22132	5	Trans. Puerto Suarez
+0a94e2477b4a46a9ae72cbc58c8e03df	-17.83790	-63.23819	5	Intpetrol
+0b927e59296c4f2f80a3b29791848b8b	-17.85508	-63.23872	3	Ferreteria Julian
+0bc0c1d8d831414087e8afab219b4c1b	-17.58987	-63.15596	9	Calamine Place
+0c13456e4e174d1a9d481ab232331a78	-17.74353	-63.14959	5	Panaderia Ribera
+0d1bf7b69e544217a9d0d548b43a8b2d	-17.75065	-63.11482	3	Distribuidora Jimenez
+0e0dce44bdf949babceb2f5548e09da0	-17.78205	-63.21623	5	Lozada Transport Srl.
+0e3542b298994a1d811f27d1dc169724	-17.79167	-63.20619	9	Tecyser
+10889f7691634cf990e45d774f50f8b5	-17.78648	-63.20842	9	WSC GROUP
+109894e55f4444b4802c80c755e53e39	-17.73183	-63.15796	3	Impormex
+115caeee1fc946199b71960b148675e8	-17.74899	-63.14972	5	Transportadora Gran Mamoré
+11f112862b004065b857018f53d29b98	-19.12473	-64.70516	9	Envibol
+120e6e75ff0c42fea6aaf93a2ed30c8d	-17.79512	-63.15780	5	Trans IDD Cargo
+1212492c093840fc97192bb9919ee0dc	-17.80191	-63.21499	3	Hausar
+12c5edf9c2c84268bc7eaf5d4ea4841e	-17.75989	-63.15509	5	Cooperativa de Transporte Internacional Cochabamba 23 de Marzo RL
+12c66e3f709c43e3b0c2d1584ee06a4f	-17.77009	-63.17162	5	Importadora Val Llantas
+135795c7cf5640ac874a39b0c4e6343c	-17.79125	-63.16208	12	Ferroviaria Oriental S.A.
+13e1ecf345534916a7605b6cd5462b87	-17.81709	-63.20238	9	Metalúrgica Rodríguez santa cruz
+15d43de29d17443ba04350d88621c727	-17.77171	-63.20500	5	Pinckert Import
+15dd6d6ce6074479bfb7ed5b3cdc8e52	-17.31358	-63.24097	9	Ingenio Arrocero Veloz del Norte
+164e7c62246a4692a6093da56a293ac5	-17.76945	-63.20797	5	Mudanza & Transportes " Interpack "
+1a20cbb8663042a2902cab9b1b90fc31	-17.82822	-63.23825	9	PMI Tools
+1bdf0f7e76a846e8a77aa350e73b580b	-17.77165	-63.20808	3	Shopping Cavero
+1c9804a3e8214fbab579e7585f5d6d9b	-17.05350	-63.06152	9	Comics Plas
+1d12ff04dfc7416ea613ee82d992363d	-17.82839	-63.21000	5	MGtrailer Transport SRL
+1f9fca5cabc94b68ba0ec5fc8549725d	-17.80395	-63.21398	5	Trans Gladiador
+20883d5b78fd43e29baab0566bf54f03	-17.77072	-63.20219	3	Shopping Cavero PVC
+21bc62c6fab5479f943ec3db3dc7d6c9	-17.80807	-63.20542	9	Petrodrilling Servicios Petroleros
+228f2b0babd944a08e13433dcebea9bd	-17.81660	-63.22136	5	MF Transport
+2316229ea12c4309aa5843b99e58639f	-17.43746	-60.35557	9	Perimetral
+2502fd1f6d4c420ea3e5b89cd9846f37	-17.78951	-63.19410	5	Aromas S.R.L.
+252b48ba6faf4299a7e24d8f9f5ae728	-19.18668	-60.80933	3	Nova Ponto G Construções
+25fe8e42cebd4232a27c67fb8cd89ddf	-17.31277	-63.24786	9	Ingenio Arrocero Urkupiña
+264c394ec0d848b594d2f6c8464bb51c	-17.75813	-63.19147	5	Carbon Vegetal Bolivia
+279a2f2ae35a41f4b9ddcb7d914536f8	-17.81791	-63.21070	5	Servicio de Grúas y Transporte\nBonilla
+28f116f05dc6441d9763c05d96ace3ec	-17.75471	-63.09436	9	Fabrica de Alimentos IV SOFIA
+2919b7b6022045d89d42f6065902cacb	-17.53853	-63.16118	9	Planta Don Felipe Industrias de Aceite Fino
+295716b768174befaccdbdb81621f05d	-17.79529	-63.15859	5	DPM Express Cargo
+2caeb22408a64e28acb32d1002b6f63d	-17.69095	-63.16459	9	Futuro
+2d1071ac6877422baae67e2886037892	-17.54292	-63.13480	9	Quimitec Asfaltos
+30af913217bb47a88dd7122db8fe7a09	-17.22180	-64.43595	9	Fábrica de calaminas Rio Blanco - Entre Rios - Calamine Place
+327935c8b2f34582a4e3b70f85dad2ff	-17.31110	-63.24788	9	Industria Arrocera Debanhi Salinas
+32ab139d020e4672892c35bb942c23ef	-17.82297	-63.17771	5	Transporte y Mudanzas Santa Cruz
+32d38cd144a34264a7bc7f8580a772bb	-17.75851	-63.17038	5	Gruas en Santa Cruz
+331a7c37784c4545a3827fef225ca09e	-17.79814	-63.21700	5	Transporte Integracion Nacional
+3326cbc9807e40088c314c9ca5ec341a	-17.75922	-63.06933	9	Importaciones Devito
+344f1445d4554f6399328384f197c07b	-17.76635	-63.16214	5	Vialogistics SRL - Agente de Carga Internacional
+35a0fc60204d455e8e83e28f0196bce1	-17.33831	-63.25107	5	Darmotos
+35a5b1e723fb462fa23c4f5006a1a486	-17.79255	-63.19597	5	Trading Bolivia S.R.L.
+360c9c53b5af43b1a4a87a92bd043c8d	-17.75088	-63.17396	5	Centro de Transportes Adonai
+36e721d671c849fe888e57c2e9dbbcc4	-17.70494	-63.15775	5	Transporte Internacional de Carga Trans Accion
+373624ccb75d40f28d89e5cccc3480e2	-17.58339	-63.08831	9	ESTRUCBOL
+37db270c93144ca9b96a09f2483e52ac	-17.74708	-63.07635	9	Prosaco Ltda.
+3873290573fc44edbdd52fab9560e9f5	-17.77910	-63.21241	5	MultiCargas SRL
+3919594cc1eb430d984897bc40edcbdd	-17.75809	-63.19146	5	Multimodal Services
+3a3e96e9b6034298b15446db3640399d	-17.79569	-63.15755	5	Transportes Hudyflores SRL
+3a7e29cda9bb49258bfbd2ad6011596a	-17.82708	-63.08516	9	Multimuebles para ti
+3d0cc6940c5e4bf1b78fbf88e38775fd	-17.76659	-63.11125	5	Conser - Contenedores y Servicios
+3de2115e9f9a419ea1b63255d6e704a0	-17.80097	-63.19463	5	EspinozaGroup Cargo Express
+3fb9ba48b730488797bf6ded694ab398	-17.73892	-62.94213	9	ESTRUCTURAS METÁLICAS ARANCIBIA sillones de todo modelo
+40d376be9e91444ab2dd467a7273e19a	-17.75370	-62.99211	9	Cotoca Smart Watch
+40d8983ecddd4aadb62b9443f3499651	-17.89314	-63.32606	3	La guardia materiales de construccion Santa Cruz
+4597f12a0c3c4634bed3813483f14e52	-17.35088	-63.26434	3	Agencia Incerpaz Montero GKAP
+477125909d684f5cb26d1fec36510228	-17.58810	-63.12317	3	Ferretería Vargas
+4ab8ec4da603445bbe4fd73c2c90800a	-17.80101	-63.20158	3	Comercial OK
+4b500c4b07c94fb59a576a2d0456226e	-17.77247	-63.16463	5	RFS International
+4b5fdeeaa9e8409daec8c3a82d23e2fc	-16.96617	-63.23730	3	Incerpaz
+4c0ba8df032043d584c4befdb465fbe4	-17.79436	-63.14927	5	Logibol
+4c1b7252773b46cea6f58b4b633c6e34	-17.67730	-63.15496	5	B.X. Bolivia Exchange
+4d10739fa5d5438dbf2c5257f28d8ca7	-17.75879	-63.16991	5	Transportadora SERVOL
+4d6c7b059a3e47e189abf1e188d0c33e	-17.80853	-63.21552	5	FRIO SAR Bolivia SRL
+4dc2b591e69d4590ae30181556f9cc02	-17.82106	-63.21824	5	Calustro Corp
+4e883a09019743cabce6d836c4f3d04f	-17.66094	-63.12740	5	InterAir Cargo
+4fc752f959c141bb9e808987b0bf75ca	-17.61023	-63.13463	9	Leo criscruz
+500d15e4dfe247f29965b4ef42bad3e8	-17.79857	-63.19673	5	Siltransport SRL.
+51023a6af5cb4a44af07c379596d1243	-17.81553	-63.20498	5	CPSE School
+537f93981f3046f1a61b2b9951288e69	-17.75286	-63.17196	5	Total Quality and Logistics
+544103b126f942e58546fe96445c16b6	-17.79825	-63.17186	5	Transoriente Ltda.
+57ec636a04be440c898ae5731e2cc4b6	-17.76041	-63.18103	5	Globex Srl
+5a194e0ed957469295f2bb4e3c6473b5	-17.66072	-63.16461	5	Novo 3PL
+5fe8bd6d785e466e928306b4f5dd6dc4	-17.82505	-63.21792	5	Servicios de Transporte y Mudanzas G&G
+61252e072e9a48c68b34ad882f91204f	-17.79273	-63.20717	5	BolGrup
+63106c8c8b7547f699b5635e49a3ba33	-17.81263	-63.21249	5	Sindicato Jaime Mendoza G
+63865a4573e740b29172778e3d13891e	-17.64734	-63.14038	5	Inbolcargo SRL
+63d7196ac67a4782b22b444851d08cee	-17.78122	-63.16057	5	Ecotaxi
+6b8a3a130cd847998d02c2b7f8c214e3	-17.81296	-63.22100	5	STOP SRL - Servicios de Transporte y Operaciones Petroleras
+6eb8ff06192b439aa35c93c795144585	-17.77805	-63.20731	5	Central Logistica de Herrajes
+708a05f90f0446079d0884ceea520a81	-17.75554	-63.17787	5	DHL Express Corporate Office
+70c7728d5da44614b8d56ea5b0ad04a5	-17.77976	-63.18347	5	Logistics Gargo
+75e8292f3cc04a2d8f8aaadcaf9d3628	-17.54206	-63.13037	3	Neomix
+76a64d0b9cb34e12896a2c22759b53d8	-17.73287	-63.13862	5	TradePay Logistics
+7740855008a24119abb716bcf48178e2	-17.76521	-63.17254	5	ALATRANS
+79c3ed0c951e4af4b945e24a933c309e	-17.41014	-63.72593	9	Fábrica La Magnífica
+7d18c1775f1545aba9560b81e9d1f59a	-17.79270	-63.16166	5	Turismo Urus Encomiendas
+7e09899bc3524ba49951a36a0b02bda3	-17.75524	-63.19833	5	Transporte Santa Cruz SRL
+8002e33a809940cd9165c404030f001e	-17.81996	-63.21629	5	Frigo Trans S.R.L
+81fee718c36447eb820fef3591a74bbc	-17.84596	-63.09538	9	Petra Cable Canal
+8228e27de3f54e30aad40fd59ffb076d	-17.74973	-63.18695	5	Grúa 24/7 en santa cruz ref..69162277
+8389476af24f4fce92fba543af8e85f1	-17.34594	-63.26790	3	Punto Neomix Cemento Adhesivo
+84792095d1a3416d899ae1a1e1227ad5	-17.80190	-63.12757	5	DPM Express Cargo
+850e8c40fa5d464683455502c6472f60	-15.22251	-63.65678	9	Representaciones Hydro-Plastic
+8689ba0bc22840fe85e60b71d3f34437	-17.77887	-63.15588	5	Global Motors - Servicio de Importación y Reparación de Vehículos
+86ab60dffb46472daec84605a5efd365	-17.75818	-63.17199	5	Intercargo Shipping
+88f2984a16f948f39d32ba405fa2f929	-17.95907	-63.35976	9	Ginesser Repuestos Odontologicos
+8969312170b9447abbdb1f1e4d8ba9b7	-17.79472	-63.15943	5	Sindicato Unificado de Buses "Guayaramerín"
+8b490178307d4c4c863e865c6946c642	-17.77843	-63.16469	5	Usa Intercargo America
+8c2800d8770347b2819a52f78ce33b18	-17.82935	-63.21113	5	Trans inter world srl
+8c35ec6da85e43ce9bca9aa025ba2637	-17.79195	-63.16665	5	Delta Cargo
+904bcf1d7f9648f591ba9d0ac7d34c75	-17.75203	-62.99699	9	Taller de Moto Repuesto Moncho Cotoca
+90ce9329b1b8455db9d55a7c17b8306f	-17.33723	-63.25211	3	Fabrica de Calamina Fortaleza
+921ffc5f45ad41f6b2081e645dea76ed	-17.78361	-63.18035	5	Transporte Y Mudanzas San Martín
+956ee03a0864486cb518c91a1cea992e	-17.73158	-63.14883	5	Transporte Internacional Aredisa SRL
+96ebdc673d0343b194f324f9f64fe38f	-17.51620	-63.16525	3	Ferretería Don Villa
+971cc33e9cf24ae688993f567903bfed	-17.71851	-63.16072	5	Lozada Express Santa Cruz
+989ecd1d900542239c30a04368e2ecda	-17.80337	-63.19900	5	Todo Hidraulicos
+98c444ec694141f4882959bc56b7e9dc	-17.76091	-63.17508	5	Matt Importaciones
+9ba555b09fa34041b564629e0987d6e6	-17.83056	-63.16801	5	Fletes y Transporte JYN
+9dd19debfbb942a086f169d1ed34855d	-16.08273	-64.14431	9	WAO Media
+a0d680b1163543c9893bb0b152837847	-17.76081	-63.15082	5	Imporcast S.R.L.
+a226e73f2fdf477a9b2c060eff0599f1	-17.76597	-63.20122	5	Open Logistics SRL
+a2f425f29fd64ac99966106aefa779c4	-17.78361	-63.18035	5	elixir cargo
+a41a62b45a9a409999c928c9ec37570a	-17.50507	-63.16397	5	Peniel INTER TRANS
+a5f636a0ddc346c49981d8bf59205813	-17.77238	-63.19064	5	Manderly Latina S.A.
+a9d7fd4435e84528b615ace3248baeeb	-17.81019	-63.20501	5	TRANS Valpaz SRL Import y Export
+abe8d51d0ff74109a97585d0f8491323	-19.81212	-63.96186	9	Taller Industrial El Chino
+ac34933520764d61b57afe0eb2097e35	-17.76377	-63.17362	5	Transporte Leo
+aca8dac02b2041f7a44bd398b28383c4	-17.78006	-63.18581	5	E-Cargo Global Logistics
+adb050a649294e48b9d4d7c1a2c40e8b	-17.82611	-63.16747	5	Transporte Express Aventura - Viajes y Turismo
+ae8e13c6078a4858ba64e91d86d84d75	-17.72902	-63.15895	5	Bolivian Express
+aebcd006773146b38339f31327bcf7b1	-17.68521	-63.14821	3	Incopret SRL.
+af12653acaab424faee7006577a969f9	-17.81891	-63.19526	5	Importadora Vargas
+af9a3d16a3c643629b0a80ac9891b834	-17.79864	-63.17250	5	Transporte Expreso El Chapaco
+b23ec5cd38a74ffd819dbc6adbd81bfb	-17.75435	-63.17730	5	Santa Cruz Services
+b30d1557372449d09d8462aeba4ce2f9	-16.37369	-60.95147	9	Hielo Carin
+b4fb18ed76504e859bb3640c55b4e185	-17.78607	-63.22295	5	DW Import Export
+b641a1c6bfce4f4480203b38e01c39f1	-18.05344	-62.98223	9	Agro Granos Bolivia
+b699afb2b2e44ad7a11b4828b72e4d4d	-17.72101	-63.16925	5	Trans Integrasur
+b8ce8412657e467681e62d543a08dce4	-17.74422	-63.16932	5	Sgrava SRL
+bb8cbd999eb6463f95554de2559cdc90	-17.77021	-63.18120	5	Barbol Rent a car Bolivia
+bd685e1715a7423b99680295ddeadb13	-17.76299	-63.20172	5	CBN Trade Bolivia
+bf9120f1e8564ca6ae433b6d5513c8b1	-17.89826	-63.14181	5	Servicios Q&A Co-packing
+c099f686c7f4472bb7b3bf19cad5b2e3	-17.81716	-63.22378	8	Pintura Electrostática en polvo, Cromado Industrial, Zincado Electrolítico
+c206f2918ee841fdbd5622df897a6db7	-17.75966	-63.19749	5	Röhlig Logistics
+c23b5475b2df4fff999ead4c3b3af371	-17.77862	-63.18932	5	Brimartec SRL
+c2c4ea5346e24ff9ba246f8f8cfbe14e	-17.76360	-63.06525	5	Transporte Internacional De Carga Villtrans
+c6bfdaff7cd6499f81a7bb2fcb508ae3	-17.77523	-63.13469	5	BEX Logística y Comercio
+c839353d4b214e97a631ca5ed6072602	-17.97889	-64.68473	9	Estacion de Bombeo y Compresion Oconi
+c98e941f14934581945cb45da0f07df6	-17.24317	-64.53894	9	Planta Central Termoeléctrica Bulo Bulo
+ca10038acc974bf9ad78c46fbfeb1390	-17.76808	-63.19776	5	Fletes y Transporte JYN
+ca4f475c5f4f449b8e5aff9861666344	-17.81972	-63.14187	5	Cruzbaires Ltda
+ca78f66d806948aaa0caf88d5882ceb3	-17.81911	-63.19910	5	VillaServ: Servicios de Grúas & Importación
+cafeb6e073be433684e3305f7a9996c3	-16.69697	-60.96574	9	Tienda Dalman
+cedf04fffddb48a19d84b157238bf794	-17.76130	-63.18651	5	BS Logistics SRL
+cf8bde8db3784c2aa5b56c98a1ee36fc	-17.75172	-63.17819	5	Bolibox Courier Carga nacional e Internacional
+d156a19db3564b94842865a5b65edc2a	-17.51888	-63.17002	5	Easytrans
+d26bab3ad7b94845b7eb27d84db2eaf4	-17.88573	-63.28294	5	Maxot International
+d66d4f881483443aa66faed0379bcee4	-17.79517	-63.15897	5	Trans Copacabana S.A.
+d86d8a99c0c24943b815ad62adfcce22	-17.79510	-63.15911	5	Itabus Express
+dd047c0a9a064d55b4431fca8ba15599	-17.80210	-63.09455	9	Boltpros NOV
+de08e60f49924cb5acb3398ed0f109ea	-16.89603	-62.60145	9	Industria MetalÚRgica San JuliÁN M. S.
+e035bf690bcd4c36a7b2067254be5ee9	-17.69875	-63.13161	5	JL Logistics S.A.
+e0db55a9bb0644eeba601f2c21915640	-17.24252	-64.53980	9	Planta Central Termoeléctrica Bulo Bulo
+e448ac55deeb4427a9dd333b6c40e41b	-17.84073	-63.24406	5	La Preferida Bus
+e44fa0449161450596c54d0da76ba359	-17.78552	-63.15174	5	Vikea Decor
+e5e61f3c8c42437d89e6dc5c796705e3	-17.78222	-63.18866	5	Angel El Importador de Vehiculos
+e643d507b2e6425db37d10f1848f9e27	-17.79278	-63.18258	5	Hermes Trans SRL
+e7b0fbe4aaea4fd1b6158548989a9a51	-17.76289	-63.19039	5	X Cargo Logistics Bolivia
+e7c0af41e40d4d4aa0285cc0494fe919	-17.27214	-62.55504	9	Tornería Nor Este
+e8f735dc96c942649ec63950eba3d189	-17.73414	-63.15904	5	Maincorp SRL
+e95f2894a49049feb0240470b69ea8e3	-17.77141	-63.18144	5	D-Log Bolivia
+ea32df88aa694e17acb47cafe7dfb58d	-17.78067	-63.15809	5	Transporte Coligados LTDA
+ea3f60210f2b4914894f57f7cb8d5af3	-17.81120	-63.21419	5	Transportadora ramos
+eb38f284bb08488298636313d6f980be	-17.84925	-60.73424	9	Carpintería Dulce Maria
+ef362a63e9f34061a958f4b12f85e422	-17.83436	-63.15763	5	Shalom Courier
+f0bf2c3d17944ffd85753e515e74cf90	-17.79660	-63.15086	5	Famaga Cars
+f3014db7f51b41d8a83dc175b6a5e664	-17.83226	-63.13570	5	Zuriel Srl.
+f56f22c1d2a443a98946aa3979d173d7	-17.39939	-63.83220	9	Metales De Occidente
+f66f7a356b014100a971f52ee1d8c995	-17.79005	-63.18091	5	Transporte Y Mudanzas Lander
+f880d15d839149a0872fc393658111b5	-17.75697	-63.19992	6	SouthCross Logistics
+fb6d7da4ca7549719fb822f9c66ba850	-17.82092	-63.13152	5	Aespad - Transport & Logistics
+fb96a6f823094f1f9ce760c647b88321	-17.77688	-63.17198	5	RIHO
+fc10e959bcb24a0d8ca7de42cf25efa3	-17.79172	-63.16309	5	FLOTA ORIENTE bodega
+fd99a716ac934e1aa46656a42cfe49f4	-17.77017	-63.17827	5	Moxos Import Export
+fe395c8c4fa949b7bdec6728143ea7e2	-17.79250	-63.12618	5	Transporte Asillanes Daza S.R.L
+fe64e436bf7d4b66b557769d57f5790c	-17.80996	-63.21987	5	Transportadora milagros
+]=]

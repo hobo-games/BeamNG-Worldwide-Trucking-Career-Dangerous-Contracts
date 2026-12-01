@@ -1,0 +1,32 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0c6ac59009074fedb79575a63e8c897a	12.65513	-7.94571	3	MB Equipment
+0e114231262848a291ea089cf70be5e1	12.65040	-8.00004	9	EAK Groupe
+18d99180e5eb45b0bd7a1a9823c160c6	12.61310	-8.04460	5	Bridge Africa Consulting
+246cd59464814e6298908553e93bc009	12.61549	-8.04211	5	Sotrama
+303c06ceabbc4810a6d7fb42f01cbf75	12.62997	-8.03335	9	EmpireAuto
+3899ab53d5d841fbbf7ecad905238280	12.70906	-8.01311	9	Revoo Mali
+3d58f926dad24223b2bb4d4f91d7355a	12.68257	-7.87928	9	BAJAJ Pulsar Mali
+42ba7f41b8574a9b9143e71f059574de	12.64500	-8.00090	9	China Connect Africa
+4324619e89744fad98e90f314877206e	12.65312	-7.94678	9	MAPII Mali
+445850f87b2f4caf8daafa0c568ecb78	12.68746	-7.32159	9	Barraka boutique
+65c744052846455984f4f07e653bb358	12.61814	-7.98071	5	Toupac Transport
+6f8d8b4b56bd4e96b3f25d284eb018f7	12.64669	-7.97869	3	Promat Hardware
+74fe7491b37b452ba71a5f414a43c4b3	12.60161	-7.96694	5	Galya Port & Logistics
+7be9e4f8440f4ea99cc1c7d4698e0fb6	12.37348	-5.46041	9	Groupe Emdd & Fils
+7c327014c97a4b3a8195a1139b6f1013	13.65666	-7.26196	9	EnchantingCharms
+7c7e4ffb8d1a44e6a6a67bc401e88063	12.66930	-7.92176	9	Quincaillerie Sangarela MALI
+7d0fc32f8a1f4b9bad277f6da65d2ed6	12.65040	-8.00004	3	𝐁𝐚𝐳𝐚𝐫 𝐝'𝐄𝐮𝐫𝐨𝐩𝐞 𝐎𝐟𝐟𝐢𝐜𝐢𝐞𝐥
+8041ba5284ed4398a98490d954f9d32e	12.54052	-7.94756	9	MUM AUTO Service
+82dcca0618094078a9590d0aff7ab8a3	12.65000	-8.00000	9	Salam Textile Company
+935b2a465d3d4cf79aaf1127fb8d82c6	12.64136	-8.02410	5	World Line Logistics
+99cf5862d9704fa1a6cfa95c7c62b674	12.63063	-8.00513	5	SDA Import - Export
+9db8985422f94336998444ba028193fe	12.62911	-8.01464	5	Africa Global Logistics Mali
+a5d53067eb8445dd84d47f9eaac0ee1b	12.63011	-7.90957	5	Sahara OIL Distribution
+b46a047e79184726b9da18a86f1bcb0e	12.38293	-7.84424	9	DiakCorp
+b5570d17883b46b1a378b4a3a937feda	12.63454	-8.02811	5	Africa Global Logistics Mali
+bb2b229173e24e9486b28f03d7eaafd2	12.60506	-7.95273	5	Famanta Express
+f236a0792ad34b9eb83c41ef7c349ab4	12.56424	-7.98773	5	SDA Import - Export
+f26ff9ed95eb4ad69166fd1f1954985e	12.63063	-8.00513	5	Fere Shipping & Logistics
+fc749bab09ba49709858d93fba14ff11	12.59040	-7.94611	9	MKC,Froid.vente des equipements frigorifique professionnel et domestique
+]=]

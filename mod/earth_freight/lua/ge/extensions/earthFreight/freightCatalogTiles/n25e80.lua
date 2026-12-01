@@ -1,0 +1,1523 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0018b7294e27497f976606d1fc942298	26.86364	80.99976	9	Popular Steel Art
+0021c88b52df4d8e9dcd40d0aa943bd6	27.68709	83.43035	9	Pashupati Marble and Senetari
+002680fdc5454b3d91f1f7fab1b97a9f	26.46256	80.34275	9	Nitesh Steels
+003b14708a114d3c82df307119045a32	26.54796	82.65721	9	Uper India Textiles
+003f79ff087640388c7422b62b4e49fd	26.46139	80.25148	9	Trimurti Jewellers and Bankers
+0053042ac24f4158868f322394475a96	26.92860	80.95673	9	Lucknow Sarraf & Jewellers
+007d339203a446e097c98e4eb11bdc72	27.95007	80.78186	9	Weavetex overseas
+00af585aebe6442ca0a4ce8b8672e445	26.89206	83.84072	9	Shyam Kripa Fuel Station Ramkola
+00b38eb960b64b21b2aedcc6a4b10d31	27.61335	83.64870	9	Lumbini Jewellers, Sunwal
+00d3479df5264c9bb2ec2231f5dd26d0	25.93349	82.00468	9	Bajaj Auto
+00e3d57cdcf84215aa9c3c6666da2ff2	25.78876	80.58273	9	Indane - Korrakanak Gramin Vitra
+00f2946c06d24b4e815f176ce2bf7544	26.43753	80.25357	9	Chandra Engineers
+010ca7fbab3b4fa6b09b33ddc46fd850	26.93358	83.54671	3	Royal Hardware
+01141e7dc3204ca1ae15513fcc4dbad3	26.44642	80.30318	9	Indian Oil Corporation Ltd.
+0136eef963254fada385ec29796f1a89	26.18445	84.55711	9	Indane - Sisai Gramin Vitrak
+013c5cc3075b4d16b9b7ee466e8a1c41	25.45531	82.79255	9	Indane - Shree Shiv Sai Gramin
+014b773a417743159ce856744a20d9e2	26.85958	81.00218	9	Pureit Dealer - M K Electric
+01661a3bf9514f57bf6aed119d5090da	25.30010	82.36547	12	Sarai Jagdish Railway Station
+01ce23b4cc164ea494c81a868f422e4d	25.37303	81.81993	9	Shakti Almirah Head Office
+01d059c64f2e4b4489767ff2eea97320	26.46870	84.43849	9	Sharda infotech and security system
+01e0d66a570042ab978f81388b82654a	26.38738	80.40851	9	Krishna Traders & paints
+01f7df816e2247438dcf8ce6ef9e26b0	25.45427	81.76462	5	TCI XPS
+01fbc228cb22407591dafa4c8c59bd56	25.78752	84.71418	3	Parvati Cement Store
+020ce0564f2845f3a7128dba92445c33	26.11862	83.54383	9	Shubham computers cctv security system
+0214db27a4fb4712b5ba5e2ed027041e	26.41399	80.29918	9	TVS - Pal Motors
+0225d9ee85b5464dbdb39c92a22e2ba4	25.96986	82.90527	9	Indane - Hasan Gramin Vitrak
+0239eb899e064165b172a5f891a3d8f0	26.47024	80.34545	9	Zahra International
+02469e4ffc014423ac4432899d611d19	26.36258	81.33853	3	Yadav Traders
+0256e960a02e479e93bcd1b064db86d9	25.32373	82.98736	9	Sri Tirupati Electricals
+026035fa4d2648708e9b9fbe80b33dd5	25.38900	81.88052	9	Shree kant & Shashi kant Jewellers
+0277bc85cc3e498c9ebd0eb2dcb3c92d	25.51049	84.81203	9	Indian Oil Corporation Ltd.
+027e53b23df245c7981a44e8152a5b4c	26.17297	84.67724	9	Pragya Steel Works
+02889437a1e944eaae71e1b57521058d	25.92146	81.29891	9	Prism Cement - Pal Traders
+028e0474b691465da0625becd6625435	26.80340	83.39241	9	Indian Oil Corporation Ltd.
+02a7bbc52ca24c028890a2877caa3f1e	25.27262	84.34956	9	Sant Agro
+02af20f8d10d4a48804179f6e1850078	26.72807	80.90261	9	Indian steel fabrication works company
+02ca825dfe4f4484ae9471eb3bb5a226	26.78014	83.40428	5	DTDC Domestic & International Courier Bhatahat Bazar
+02d2bba3a3454ff99bc8e1ee4911406e	26.45723	80.34755	5	Malwan Express Transport
+02defe450c044865a18d75fd4218ac32	26.68931	84.18022	9	Aliza gas Agency
+02f89cf5f5ef439084ffd7958ec27e56	26.36184	80.43072	9	RAZE International
+02ff68258c6d481d818467b49792c7b6	26.91101	81.16205	9	Awadh Handlooms
+030c9c38537248d3acc1078d72d2186c	29.76527	80.33288	9	Pal Fabrication and Traders
+030ed5efd30b48fbaff48e957a42219b	26.89663	80.96930	9	Badri Sarraf Vishwanath Jewellers, Kalyanpur Ring Road, Lucknow
+0322e8c2755d46198019e5fc5e4d48fc	26.87943	81.00869	9	Techsa Group
+03459e818a7a4cd08423dbfb6daf2b56	27.70258	81.93287	9	Rajit Ram Sarraf and Sons
+0357749fe45048c990cb48b06011d3b4	25.38121	82.56756	9	Sona Sutra
+036f02da84e743668b26d26ad1048eda	26.87883	81.05522	9	Briketo India
+0398d4b70d57426b9a1336bae69bea74	25.47778	84.91256	3	Jan Awasiya Yojna By Satyamev Group
+03ddc7bd0be14169a5d1c3164daeb3d3	26.87328	80.98193	9	New Ratna Kendra
+03ffba201e824d91958b57c4d2dfca2a	26.64408	84.90331	9	Raj Lakshmi Jewellers
+04194dda483041e395faa7c59f5fcda4	27.15479	83.75731	9	Kamlesh Kumar Arun Kumar and Company
+041a5d7257264c008148b3575f7e2efa	26.78194	80.88882	5	Lucknow Gaziabad Goods Carrirs
+047365d0557743bcbb9c2cfec93f37cc	25.35165	83.02141	9	Parampara Prints
+047e80bcf76449509d7a8bea2fbcf863	26.46751	80.33388	5	Taj Enterprises
+04857541dca04746a5fc1bedc979fa05	25.14122	82.07452	9	Baghel Automobiles
+04fd206cde544e89921363da51ef8c9f	26.74923	83.36812	9	Vijay Agencies
+05000991a6b143b485d1518532184724	27.85718	81.07893	9	Indane - Maa Vaishno Gramin Vitr
+050aab52367a4674b7e361c0decf1dbe	26.23030	84.34788	5	Siwan Logistics
+050d50b7f90941639b6be5fd9a6c5161	25.31714	83.00572	9	Rishi Textiles Agency
+0517ac9c27784bf2aad9213bc04a2baa	26.46688	84.70689	9	B K Filling station Manglapur Bpcl pump
+05200865751b4d7f8661c1d7b587d094	25.13907	82.56328	9	Sachin Machinery Store
+05214e7beee3417a94ed89578b5a3589	27.69474	84.42312	9	New pathibhara sunchandi pasal
+053e3be237124eaba3804b33b01b7c34	26.37986	81.80899	9	Indane - Ali Gramin Vitrak
+05607456279c40d784c1107bdcc3170b	26.03467	81.44055	9	Pranjal Cement Ag - ACC
+056416a7cba744dfb827d7fc02cb587f	26.61933	80.66934	9	Indane - Bhaiyaji Gas Service
+059afee6a3be431783f18b7902bb3c6f	25.09389	82.61806	6	Ajit Kumar Singh Private ITI
+05a9dd1b51f04da4b70278c3b2a93a56	26.84071	80.87904	9	Dimple Opticals
+05b69d51eced4159a00238a3fdb84735	25.32403	83.00267	9	Varanasi Weavers and Artisans Society
+05dbc36865324813950910351c7a4038	25.54358	82.31041	9	Durga Jewellers
+061088fb71f34224828c39f9d6df5217	27.68510	84.40784	9	Chitwan Welding & Panel Work
+063435b1d90e416fb66409e5ff4002d2	26.22934	81.23299	9	EPSON CERTIFIED CHANNEL PARTNER - Shakti Enterprises
+065831e3cc0d4f46bc6a0c124fe369ab	25.42909	81.85122	9	Sadabahar
+065a5f88b739461fbb462639aefc51ba	26.89263	83.83683	9	Barnwal Jewellers
+06726f3851a24223bc18290cdd06ab9e	27.50664	82.02418	9	Indane - Seema Gramin Vitrak
+06b0e7e5c5ab47028dfb16a736bb8f90	26.13004	81.21991	9	Indane - Aryan Gramin Vitrak
+06b237377c3343739f08cddf01f77596	25.59086	84.92917	3	Magadh Brick
+06cce632b743434e9c7053d08ec4d24f	25.32711	84.80080	13	Prism Cement - Singh Cement Store
+06cf01946cb64efc86f4e65547e203f6	26.87896	81.01608	3	S K Traders
+06fc7094d3f340c9b83812907b88e2a5	25.30398	82.97525	9	Zenith Elevatorz
+06fd49241e5d4482b08b52109981a107	25.44091	81.83910	9	Popular Agencies
+0713bc9967e54daabf6dd82a10bf10d1	29.66885	80.06160	9	Uttam Hawai Chappal Industries
+072303c93a9f409eae4c14d588fd24f8	26.45591	84.42452	9	Exide Care - Motor India
+0725aa89f06c496f9361b7e8b7306fee	26.87977	80.98012	5	Ds Enterprises Packers and Movers - Packers & Movers | House Shifting Service
+073768e2262a43b3993a4d9734d97717	26.86960	80.90716	5	Asia Bus service
+075587e763b648638aeb1417674bef1f	25.40074	81.86851	3	Pranjal Plywood Centre
+0763c1f50bb640398940fc1b80b0a0ac	26.78964	80.88932	9	Vinpat machinery opc pvt ltd
+077f4118aca24e15bd5d9fc6c6ee5bc1	25.31064	82.99412	9	Desire Fabrics India Private Limited
+078903ad29254b4783c275dd33ef8a03	27.58037	80.67948	9	Hiltex India
+07aa238ed91d4256b1ef5e82778f2f97	25.76810	82.35210	9	BirlaNu Leakproof Pipes Retailer - Ayush Building Material Belwai
+07b8c0cc0611436ab9f1397aee027bf6	25.62555	83.75963	3	New Jaiswal building material
+0816bdec495540dcb9250cc103b62684	26.64003	84.92460	9	Raj Diesels TMTL
+082a4c6cf9dc48bd8cc70c1f0bd1613f	25.45050	81.85800	3	BirlaNu Leakproof Pipes Retailer - Shubham Traders
+08433c5b7fba4c4c9cfa9acc2b049947	26.81102	80.90025	5	Laxmi Transport Company
+084e519d67234e69ad32758d05958070	25.92051	83.74531	9	Indane - Abhay Bandhu Gramin VIT
+084f28b9c6b4423993d71e01d48fce1b	25.85250	84.09440	9	Prism Cement - Maa Brahmani Traders
+086818d45ba1405f9deade6a9b7c25ae	26.75016	82.21480	9	Haushalt Products Pvt Ltd
+0876b06385d94f94a7014837b0e5aa88	25.32481	83.00047	5	Jai Maa Mundeshwari Road Lines
+08816e466ee84e7ab66d608c6fbc014b	26.55409	80.50014	9	Shri lakshmi jewar kothi
+08b2758f80b142bb93edc3c87e3b381b	27.69221	83.46202	9	भैरब मेसिनरी & टुल्स हाउस Bhairav Machinery Bhairav Machinery & tools
+08b5b8c0d10549078a689cae4bc73159	25.91456	81.98761	3	Aditya Distributers
+08c1ac2a6ea54e409ba681de6dbf0591	26.77898	83.37204	9	TVS - Maa Sharda Auto Mobile
+08c99ea0f11942479261a8c10402a602	27.64617	84.39326	9	ऊरी 우리 Momo
+08cd195f793f47beaf2f3967ae8246fc	26.59665	84.90991	10	Tata Motors Commercial Vehicle Dealer - Aditya Motor Wheels Private Limited
+08d50f3308c046a1b63d34b0ea7c0c32	26.51042	83.77400	9	Prism Cement - Shree Ganesh Cement Store
+08d63d3f309b4b1bace61811005e62a4	26.05918	83.05557	3	btsazamgarh
+08e8a3e213ca43d7a9b237c60b1f5b93	27.96317	80.77989	3	Aadi Shakti Dharamkanta
+09037ce2ed0b4dfbb8b54fddafdab9c5	25.83993	80.99125	9	Prism Cement - Birendra Traders
+092bdfb3c1a44d178076659f8ec7a06f	25.21765	84.99418	9	Suryabhan Fabrication
+09530e94d2174626b76dee09f769f1a3	26.65744	84.91695	9	Alankar Diamonds
+0966a9dd487948c68629785edaa40d23	25.43260	81.84077	9	Mahabir Steel
+096c6d8962d94acf97d965c46c6cb254	27.53330	83.66670	9	Triveni oil stores
+0979cdda03d84790b19b0a200091a89d	26.85965	80.88103	9	Agha Steel Works
+097fa311497549128353b889c018a40d	26.70484	83.42040	9	Verma Jewellers
+099d07f96976478ea23b10da2efceea7	26.16224	80.96713	9	Aman Battery Service
+09a3079553844b55bdb90e56a487d8ba	26.79151	82.11813	9	Shree Ganapati Jewellers
+09f32fa97cd642fcae32354cd787d4e3	27.56238	81.62680	9	Indane - Sumanglam Gas Service
+0a0621c621384dcf92c2931f267517ab	26.79468	83.40174	9	Prism Cement - Uttam Building Material
+0a357cc1bfdf45bc9fc67a189cbf7a32	25.74508	82.68238	9	Divya Laxmi Jewellers
+0a3757aab33248669f4d546dc1cbce62	27.67413	83.46306	9	Fulbari Trade Center
+0aa749aae71743faadf0468da5aa44e4	26.42522	80.41215	9	Imperial Exim
+0ae531361a5240f58111aa98f061b103	25.57815	83.98073	3	R K transport
+0b0c69311d164eeb934ae973a2bb43d4	26.22435	84.36521	9	Namah shivaye enterprises
+0b0ccc74af754ff1b5baf9881a0b8630	27.86184	80.97175	9	Indane - Kunwar Gramin Vitraak
+0b54ef6b96d94fa6af5982c25b019637	25.04724	83.48689	9	GuruLivora
+0b7158285fd54a058c7c862005ed655b	26.45486	80.30925	5	ICD Juhi Concor Kanpur
+0b7a3119ae984915895bca09bc0c0b92	27.02688	84.88784	9	Ranjan International Trading Concern
+0b941c3e3f144e85875ef41eff81a3b6	25.96148	84.54353	3	Bhawani Traders
+0ba9926bef974e5e94cbcdbb162eede2	26.55241	84.07620	9	SD ELectric
+0c4f873042ed437ab03e3bc2be0be684	26.89802	83.97839	9	Prakash Tyre House (JK Tyre Steel Wheels)
+0cff95849eaa492b81414ba5e399c9d5	26.86179	80.88061	9	Livguard - New Leela Battery
+0d127d700ab24ddab183d8e1339b7237	27.55914	81.58449	3	Rakesh Enterprises Bahraich
+0d2edfa119d748259b597f2a7a2c8268	26.71750	83.42708	3	Sri Niwas Traders
+0d5444cfd62e4df58f3cfbf9be13e994	25.42505	81.95792	9	Indian Oil Corporation Ltd.
+0d72456244e04073853c28470771d25b	26.75625	83.37268	9	Eastman Batteries - Vishal Auto Spares
+0d8ac1874fd64900aeb5ce2f8224d38e	25.58920	84.99215	9	Indane - Sanskar Gramin Vitrak
+0da49884d1de4ef7861140f111ada79b	26.88240	82.90555	3	Akhtar husain and brother
+0db7005a9b6b4b7c8728e7494414f33a	26.77572	83.37493	5	Jcssuper Logistics
+0df73f32a0c741419a52d61dc9f67f7c	26.71337	84.52153	9	Indane - Bardaha Gramin Vitrak
+0dfca6b3169e47fa9fb811407eadb745	26.82110	82.77304	3	Prism Cement - Chauhan Building Material
+0e006711ba43497d8ff10121e93af279	25.93192	83.03054	9	National Almirah
+0e0fb279c14b4103b0dec16787212858	26.79311	82.73025	9	New Singh Engineering Stores
+0e5ecad93f8046299a78a3f32ebd4fef	27.41095	83.21615	9	श्री राम ज्वेलर्स
+0e64daf97884420699ea016fd40862af	26.87911	80.99938	5	City Cargo
+0e904b7745a74073ad8a765e799a097c	28.51697	81.13403	9	Kedar Group of Technology and Multipurpose Pvt.Ltd
+0eb23e1d27d04e21b7f55d576110969b	28.29402	81.27871	9	जय लक्ष्मी सुन चाँदी पसल
+0eb35075b15a481eac7c8e6e5971320d	26.94092	81.20257	9	Maruti Suzuki Arena
+0ec16a3c0bf54dc1bb2b728a7f359c17	26.60225	81.37155	9	Laxmi Traders - ACC
+0ec24b9691414732b51d67491c4f1d63	26.56106	80.51943	9	Superhouse Limited
+0efdcd99ae3d49fe9b9324978f883f6d	27.11818	81.97806	9	Exide Care - Avadh Battery Service
+0f1a10bd4d374e33ba6d83ad0655ac9c	25.77210	81.10460	9	Castrol Bike Point - Jyoti Auto Parts
+0f4a5a08bd1e4c51abde944392b665c8	26.99290	81.37138	3	Aamir Traders
+0f5b3f7d9af045489acaadd96c110cd4	26.86938	80.93114	3	REHANA timber WORKS
+0f5bb5cb61ac4541b1cbb1258a7bcf1a	25.27632	82.38960	9	Indane - Khushi Gramin Vitrak
+0f68aac120594a33a00a719970581af2	26.56949	84.01521	9	Indane - Ramawati Gramin Vitrak
+0fe9b95809a047c2806ba31c9e154263	26.07434	83.07720	6	Prism Cement - Ramman Yadav
+10020893feb34a4499619e3d46181ab8	26.91768	81.28932	3	Pooja Traders
+101e81d9941a4528947dc206d1f2c6cd	26.79418	80.92996	9	Kzeetech Industries Limited
+102a5c320d914964bb97032ecafa8f91	25.29735	82.99853	9	Adwait Mangalam Food Products
+104d2c824cd34e72b4d0ad1de94f1e7d	26.76902	82.17189	9	Parle Biscuits Pvt. Ltd.
+10606dfe369b4049a40c471dd82dfe76	26.26069	82.08223	9	Reflect Industry
+10888168303f4214afa4a02bca6da519	26.78077	82.14517	9	Jewellery World
+10ad411ee66c43db9ff7f1c055f83060	25.91235	81.98691	3	Awadh Cement Agency
+10ca07af163d47c384a5d3a76a48c0fe	26.76987	80.91787	9	Manjari A Fashion Hub LLP
+10e7d11a52fa408dbead3e7da007e151	26.23234	81.26936	9	Shree Bhawani Paper Mills
+11023565970d4267b9e87303d7c2fcf1	26.22116	84.36773	9	Tata Automobile
+111126cb928a47a99c17b8b43e1c4858	27.63521	81.38685	9	Indane - Rajni Gramin Vitrak
+11627fa30d5e46d0b005dbed77ff93f4	27.52892	82.54694	9	Indane - Gaisandi A/C Bhargav
+117bbe1a1e2746ee9d862ff0f10ead88	26.42640	80.41522	9	M/S DELUX International
+117c8fd02fcb4c8ea27195ea5a1ff4d5	25.48108	80.34603	9	Banda Bajaj
+11c5730405e14b91a4e421a5fcf4fce7	27.25508	82.31909	9	Rudrakshi Jewellers
+11d6ff03243948b3a467b852906497ad	25.55579	84.86884	9	Chandrahas Garments Pvt. Ltd.
+12175bb9bb2f42f698c7b01460ae5885	25.43325	81.84374	5	New Sharda Road Lines
+12323c21968748a1bb2f80e3ab3b66d4	26.36255	80.43132	9	Radhika Print Tex
+123ff676b5724d768cb633595c8843a9	27.64094	80.35453	9	Indane - Suman Gramin Vitarak
+12686c7f9c71417b998bbebd596bbff6	27.80535	80.34538	9	Indane - Sainik Gramin Vitrak
+127091d1d9784db7a494407ff905974e	28.59585	81.61515	9	लुम्बिनी सुन चाँदी पसल
+127e23f3f15a4226bf2e84e1e5c22b50	26.42931	80.40205	9	S S Exports
+1283adfcf1404d98b6a61bf18ed789ae	26.30635	84.56556	9	Atul Electrical And Solution
+12971d5c21da4ad88aad43a04a8497cf	25.78193	84.74314	9	Gandhi Jewellers
+129c058363594bf6bfdebd4a32944f61	26.91158	81.05559	8	CED & Powdder coatings
+12a01b93612d4c39a71b52f404688a89	26.79787	81.01064	9	Shree Jewellers
+12e75b1ce4634289ab52538dd171b926	25.90411	83.56262	9	Schneider Electric - Shreeram Traders
+12ff4b167e394fd29d3156b0566fa73c	25.13319	82.59265	9	Hero MotoCorp
+132fc189298f4017b9330f379e571690	25.29130	82.99770	9	BirlaNu Leakproof Pipes Retailer - Vishwkarma Hardware Store Mudikatta
+135243b1e09f4278aa13eb68f06c2d53	26.54029	83.80000	3	Tiwari Traders
+135d6d5b5beb478195080fd24d25520f	26.78176	80.89070	9	AS Engineering Associates
+1373d85572c74a73be33282d733951de	28.06764	80.10780	9	Indane - Powayan Gas Service
+13f1a8810c7d4027a7981bc17547ca01	26.22419	81.22176	9	Manas Cement Ag - ACC
+13fc39db2b144f7a882773ba1db88158	26.51945	80.44151	9	Mirza International, Unit 1, Magarwara
+1412a9d90ed34f519724bf29439b70d1	26.97587	80.92360	9	Indian Oil Corporation Ltd.
+1425ed9a483749178054f99a20fe87c9	25.66067	82.72975	9	Mahadev Engineering Works and Company
+143665d0de354c8c842b7cf1bafd1529	27.68824	84.41096	9	AMAAN and Zeeshan Traders
+1436f1b080794897aa2adc0e0d43f39e	26.99342	84.86303	5	R.S Logistics and Shipping Nepal
+144e8eb499f949b49025601629060bd9	27.62414	84.50801	5	Sky King International Courier Service (Tandi, Parsa)
+14528699fb9e4b83a7b5bf6bc734a049	26.41760	80.32127	5	shree ram packers and movers
+147f24687f454cb2955345a932fd6a90	25.56408	83.98589	9	Vivek Services
+14e770cc1ed34deebdcf4f8804e52d09	25.39906	82.56600	9	Mahfooz Exports
+14ed043aeaa048d8951cf92b54e58413	27.69067	83.46333	5	Trans Air International Logistics Courier Service
+14efc65716134d2aab4544146cd54448	26.40898	80.31533	5	Vashu Car Carrier Packers and Movers
+1517f54abf9e42559ceba23a44996843	25.60507	84.90395	5	Indu Logistics
+1546bef72d3c4fd7b16c08e6f5a4af96	26.88810	80.21380	9	Birla HIL Pipes Retailer - Kuldeep Brother
+158bad63b9404f03ab80b3cb4c5b2f17	25.55538	83.97414	3	Prism Cement - M/S Sant Kripa Traders
+15bc9bc2a98644718db6a63fc76e3cfe	25.89415	80.59340	9	Raman Brick Field
+15c789fee992481ebae7492d97d65bb5	26.14739	83.68826	9	P.S Jewellers
+15ea9bdda15246179921335b3e3b691a	25.26972	83.03024	3	Shri Ram Building Material
+15eef4f0c0f84a1ebf4cc6192c59bf6c	26.60037	83.67250	9	Gauri Bajar Machinery
+160a75b7d3b3411087f316de1b3307dc	27.64625	84.43918	3	Bharatpur Readymix Company
+1610b2505cbe4e5381dbb1ce7370665a	25.78342	84.73169	9	Exide Care - Shri Laxmi Auto Battery House
+16201ea5bbcf4508aac2bf6f95edf503	25.76472	80.42322	9	Indane - Maa Gauri Gas Service
+16427798abe74bf0ad301b1187e39095	27.01037	84.87569	5	Sirsiya Dry Port
+165a0e6d5d224ba0a8623a26c2cd104e	27.02029	81.16762	9	Salman Sewai Udyog
+166eea81d6034d318ed96ca449086a32	25.76346	80.88776	6	Indane - Asodhar Gas Sewa
+16701a23e2224196b8625685362fee8b	26.10635	84.46878	9	Indane - Hansika Gramin Vitrak
+16ac82f059a147ea8d22e3ab8b1222d7	26.76176	82.11649	5	Asia Packers And Movers Faizabad
+16b01509b1b74597b637b6a37ad92c2d	26.92540	81.05434	9	Rsb Transmissions
+16c5cdb0e99845509ac5afabe5e0cedd	25.64869	82.99318	3	Ramakrishna Building Materials
+172296f263614ce69bbeac5e6de1c700	26.68723	80.98039	9	Indian Oil Corporation Ltd.
+17345b1e6031401589d478ae7231939e	26.50382	80.21758	3	Goel Construction
+174c8de1b8ef4e9f9b6894c6dcc2a45c	26.26426	82.07186	9	Samriddhi Jewellers
+1751e7abc5f34bdda24b854a3005841b	26.67462	80.90008	9	Indianoil
+17a1dd3336394e6f8ba79f7659c4ee2c	25.46529	80.34606	9	Neromax air cooler.
+17b239360eb8449983ecf1b1d460d837	25.67014	80.37929	9	Indane - Bapu Khaptiha Kalan Gramin V
+17d96ac6a4f34fcb9c0486b1cd50d3ab	26.84216	81.14139	9	K.K. Bricks
+1800ca99c48743979cebf7f3ec60ff47	26.46020	81.89562	9	Indane - Sharda Gramin Vitrak
+180c70b05a83490cac5ceb64317e5182	25.16949	82.28977	9	Prism Cement - Mangolu Enterprises
+1811a90871574f84a197fd46da6620f4	29.30526	80.58886	9	Honda Dadeldhura
+18162f10d0574e7ab8ea825fa973c6d6	26.79951	84.50216	9	Prince Jewellers
+1843e4af2cc7483793a3267d0bbc155e	26.45161	81.62428	9	Haji Rashid Jewellers
+184f67b6d1b548d1b9022d946a638b04	25.75101	82.68520	9	Kanak Laxmi Jewellers
+1869b17b50f445868a0b6187b10eedc8	25.36473	82.99665	3	Grandeco Gallery
+1876d16398e240f0877bf4ccec35684d	25.53021	81.84518	9	Indian Oil Corporation Ltd.
+18e1f51f52ba4ca089bb3993c4b0fe62	28.20303	83.97473	9	B&B Metal Udhyog
+199ec8c20dfb4604aac0312acc1a342a	26.56219	81.02975	9	Indane - Nigohan Gramin Vitrak
+19b1607a031d49f9990069b96d93715f	26.78066	80.88848	5	Globe Express Logistics
+19e32d3d8ff345eaaac8994cde917b2f	26.23871	84.35988	9	Mission Bajaj
+19ecfbed4fdc494eaeb3e84e7736c782	27.01830	81.10666	9	Goyal Steel Tanks
+19ee6ce7091f4e3b9afc6875131ad286	25.85611	83.84825	9	Raj Work Shop
+1a17e0f58e4d448fab2576247590d8cd	25.32442	82.99235	3	Duro Pipe Industries Pvt. Ltd.
+1a1bfa7a92374248bef157d28d3a3ac5	28.59458	81.61426	9	A ONE Alumunium
+1a41aabbb78f4a62bc10bc42a57399e5	28.06291	80.41068	3	Gyanendra Cement & Paint Store
+1ab04d617283456f9c485c20772e6298	27.01266	84.87423	5	Yash Terminal and Logistics Company Nepal Pvt Ltd
+1ab99157250f4faeb4d6eafaf1070925	25.62195	83.20643	9	Indane - Bihmapar Gramin Vitrak
+1b350abd66404effba9bd1b2d64f63bf	26.55555	80.48769	9	Mishra Labels School Dress and Disposal
+1b9c8659f5104580a4e6462d6fe3723d	26.76695	80.87127	9	Abhishek Saraff
+1bf0794fbe0f46b3908ac55563b1fdc0	25.55273	82.08692	9	A R Jewellers
+1c00b3ee285b4f03985d1804e4ed1523	27.06470	80.50428	9	Shankar machinery store
+1c075d680394413eb6bd6cc4e158dbf8	26.80723	80.99040	3	Vinayak Sale's Plywood and Hardware
+1c5402ae109b48dfbf578e30fb1315b1	26.74799	81.00035	3	Adharshila Traders
+1c638bab93a041489e1f1d8cb53845f8	25.53787	84.84741	9	MANJULALjewellers
+1cad4dab16f94e30a6d35dcc165a5095	25.29423	82.94237	9	New Purvanchal Packaging Workshop
+1cb08b9e99a24d42a3d6ebbf587401b1	29.07224	80.10656	5	TCI Freight
+1cb98d3270aa4cbc85c58d3892da3274	25.79892	80.14017	9	Hul Sumerpur Campus Unit 1 and 2
+1ce1b525d93b4c728de303b61997736a	27.11048	84.95041	9	Janta oil
+1d16ea962b804387ba47d2582d923178	26.77801	83.40342	9	New United Tractors
+1d25abc9bd084e69b1668290f8a15ef0	27.55905	81.62106	3	Rakesh Enterprises Bahraich
+1d33c1fd0a29438c93556c9e6fd06b68	28.11640	81.65815	9	Surya Kiran Polymers Industries Pvt ltd
+1d4580b9a85b439cbb9a1e472fda598f	26.54921	82.65813	9	Mohit India
+1d8ffab144d44b7cb5b8b181d2c657b4	27.06788	83.55930	9	Naveen Jewellers
+1d982b227fdc45f69ba11600de3234dc	27.56349	80.67521	9	SNK & Sons Sarraf
+1dd2273160b54791b7f8be169e54c3ca	26.75012	83.91451	9	राधा रानी ज्वेलर्स
+1dfdd6e6bd024622a2cc86a64205f35a	25.21465	84.98990	9	Rohit Enterprises
+1e204717695f4a04a9d388ca42db7e21	26.58983	83.57168	9	Indane - Savitri Gramin Vitrak
+1eaf9549b21e4096b131d1ff57e3a837	26.05905	82.67824	9	Sheikh Ismail Taiyab Ali
+1ee4da1d675042ab8881cc3f955dea3b	25.96790	80.63066	9	Indane - Deegh Gramin Vitrak
+1f0daa64d4224920a2f174d16115558f	25.46330	81.87456	3	Prism Cement - Jamuna Cement Agency
+1f197b1744084c36a5f349c5f9ff81cc	28.20151	84.00944	9	PIE Pokhara Industrial Estate
+1f364f37beb04031973add722fc8f6e2	26.89766	80.21181	9	Shanti Mohan and Sons Roller Flour Mill
+1f426c472eba40bdae0c05fbd7544202	25.28152	83.00273	9	Rahul Custom motorcycles
+1f4a26a05d3e4eae8ee2a9847f4255d4	28.29177	80.90012	9	Indane - Annpurna Gas Service
+1f6070269c3f43a7b194f4fb9f40de02	25.41946	83.53124	9	Shree Lakshmi Plastic Works
+1fc4035c938d4dc288394a40c47bd75e	26.56436	80.52570	9	Kings International Ltd
+1fc5abdf825b42c08e403a435df1dcbe	27.11050	84.94071	9	Shiv Shakti Group Nepal
+1fc7d60fc9fc498b909a43d7c86618cb	26.04681	83.19388	3	Kanhaiya Lal & Sons
+1fdd0c4f44754fe3981532996e8628d4	25.38007	82.59201	3	Krishna Building Materials
+1ff5f79d7c6f44b8a60dec485e9a3911	26.49032	84.39646	9	Hero MotoCorp
+201afddc0342402997effe74d2a75863	26.92946	81.19762	9	Up Handlooms
+203d7ee7dd484fb19517456ca92e5232	29.33587	80.09081	9	Maruti Suzuki Arena
+20449cfddf3a4ed29fb02c80f8c09207	26.79574	80.92757	5	Max Care Packers And Movers
+2084a2dfe18c4ce1b76dce7b1f8dc467	25.75017	82.68637	9	91.6 Gold Palace
+209934e29aba4ffd976e43a9d67c8311	26.95513	80.93336	3	Srijan Traders
+20c8dcf8f3b14d7289705b9acf6966e3	26.50301	83.78838	9	Sagar Jewellers
+211a75b6da734763ba6f7aac6b4cb471	25.70391	80.60338	3	Jay Maa Kali Traders
+214bcb1e3af44fd8961aa34bc0793a12	27.03189	80.15329	9	Hand and Loom
+2166dc356d7e49c59bc05d2fec3caf69	26.17352	81.75970	9	Indane - Raja Ram Gramin Vitrak
+22102da2a43c4827be2f14cf2ef9f692	27.57822	81.59934	9	Value Plus - Trusted Electronics Store
+2257f56615ce4583ac87923c78851379	26.79643	82.84426	9	Berrygreen Foods and Beverages Pvt Ltd
+2262b7e59c76490a9934d5993176ae22	26.61753	80.67064	9	Eastman Batteries - Shubham Battery Service And Electronics
+2275f0c4bec247ffa11f7ab62d7a4cf3	25.17165	83.18901	9	Indane - Baburi Gas Service
+227b43f76bfe4dd39fac7243290bcea6	28.42088	80.57187	9	Bajaj Hindustan Sugar Mill
+229a07dd497e42acbd1d06c7d708a551	26.09735	83.18799	9	VaishnaviJewellers9
+22fdff966a9b44a8ad3ddfd1429f0583	27.60789	80.44581	9	Indane - Nikhil Pranshu Gramin V
+231b023f2ace422884f334ad66523236	25.46625	81.79193	9	Vishwakarma Industries Dhoomanganj Allahabad
+234ed7a0e6dd4ef28e60836c0bfbd075	28.21704	83.98613	5	TNTAirEx solution courier service
+236c1dcd83e34abb890a36edcc92e9f6	26.83984	80.87480	3	Prism Cement - Zakir Traders
+23a20cb311154b9e9115c40da896cb99	27.14460	83.56217	9	Bajaj Auto Credit | Sri Ram Motors Pharenda | Two Wheeler Loan
+23c2929af0764484a463f669e73950da	27.03749	84.90064	9	Bol Bom Dana Udhyog
+242bbb7f0d764025b2498269610f2c1d	25.53818	81.22896	3	Santosh Cement Agency
+242ee37aea5a48758be24adea29ca061	28.07076	81.63025	9	Triveni Machinery Suppliers
+244ad2e2b0f64a89bba0b6ecb477b070	25.41300	82.58915	9	Sabit Rugs
+249169927891423e8b5b01fa43e008ba	26.72903	83.38303	3	Shree Ganesh Marbles and Granite
+24e698690ec8404381d00e1f52ea5e8a	26.21870	83.20365	6	Prism Cement - Sanjay Yadav
+24f21be3b01d4632b574d2b2ac746e42	27.56095	81.58520	9	Nageen Traders And Moulding India Pvt Ltd
+24f63bf7ef7140c6904669def3fa3a1a	25.76667	84.47873	9	Jai Maa Durga TVS
+25255d91434940abb9ac16a391a1b0ae	26.90072	80.93044	10	Verma Packers & Movers
+253b7cc205c4483e9221d4c40aec52a7	25.90213	81.98959	9	S D Bajaj
+253bc2e6650b4bcb8650d0d7f75450fc	26.82673	83.54559	3	P.K Building Material & Ananya Enterprises
+255a0caec10742f8944bd2e049ca76ad	25.51908	83.99919	9	Prism Cement - Maa Durga Traders
+255cffdfb20a4b0b8988bf5aed73c554	27.01134	84.87639	9	Maa Gayatri Ornament
+25788646ef5a460abbf666c2f6caa24b	27.39179	80.14056	9	Durga Iron Store
+258929e40fda4822b24890a06cd06290	27.26550	81.88095	9	Indusgain Paints LLP
+2590de8e50df4de8afff3e76a6e197b2	25.28315	83.00348	9	Indane - Shri Gas Service
+2594a98c796a4e59b030d2587a9261d2	25.38603	81.87046	9	Erlong Engineers
+25b28c4562ab4abb8ba1460a49681d2d	26.74857	83.74019	3	Shakti Building Materials
+25b75046ad874aae966774b8437cece5	27.32306	82.40324	9	TVS - Saba Auto Sales & Service
+25cd3233e4124804b5550ce5bc3c58d3	25.80974	80.14660	9	Hans Metal and Alloys
+25ce0a8f5f0642e6ab47bf128c01d8c3	26.50330	83.78215	9	Shri Kanpur Loha Bhandar
+25d5ce9d384544c78517e2856dfa7a6f	26.78210	80.88705	6	GDR Packers and Movers
+25eb6058291c45b0960eca1675c3226f	26.16976	81.33265	9	Indane - Lodhwari Gramin Vitarak
+25ef52a3d2074a8cad6dea27a7569bc1	27.27453	80.83873	9	IndianOil
+25fb99dea1fa43a780b9f42cd7c4cbc3	25.96317	83.67928	12	Haldharpur Railway Station
+262cdfa23e34479caa3b24908d3c89d1	25.79127	82.56580	9	Indane - Prabhaneti Indnae Service
+2633a58065e74dc5b383f8607ed37791	25.52697	81.38062	9	New Holland - Manu Tractors
+26476adbcd8f4865b3cd0b180d26cadc	25.25234	82.51547	9	Kailash Rug Industries
+265ba786df424ff1a2507bc39d27b972	26.64726	83.57553	3	Dev Enterprises
+26b9ba4946094966b2eedb1da07477fa	26.86159	80.88120	3	Prism Cement - Sahu Cement Store
+26dccad60bea4f1096704d9c2987e5d8	25.85322	83.52784	3	Piyush Building Material
+26e9edf7e23b4e7ca909c1a8ac3e8a32	26.75034	81.15325	3	Bharat Cement Suppliers - ACC
+271f9321adaa49e8bba084efcc03f7ec	26.80694	82.76142	3	Prism Cement - Chaudhary Building Material
+27356ef7bcb741c9b91836725c43e467	26.02657	83.56288	3	Faisal Trader's Kopaganj
+2752af57e6d5439f9306893946ab00a0	25.41271	82.58579	9	Velorique Atelier
+27700ad6ec894bcca60ede4fdf23454f	28.21009	83.98497	9	Prithibi Gold & Silver Shop
+278936c2a8434ce0953201680744680a	26.27768	80.49053	9	Uttam Parihar Trading Company - ACC
+278eb82052d247ffae28fe871c88ae4a	27.03126	80.03104	9	Indane - R A Gramin Vitrak
+27ab91aa074c456e9ffa87a2abfd4a93	29.79779	80.25513	9	Patanjali Arogya Kendra
+27ddb8fd0b3644458e3fad6e9ea012e1	26.76752	84.39708	9	Indane - Renu Gramin Vitrak
+283410075d4d4036bd29f0eda5fd5106	28.08166	80.46476	9	Mill Colony Gate No. 1
+2842dae451004b36a132ac43b9d08188	25.30633	83.00537	3	Prakash Plywood Emporium
+28782584c9654ae397e40f0a4cefc186	27.98682	83.77179	3	Apekshya Stores
+2898e970feb5470eb9bfe1db9e4e33e2	27.01108	84.87298	5	Kourtier Courier Birgunj
+28b99cf80b5e4796b09a10c348520ac0	26.91564	81.04218	9	Kisaan Industries
+28b9c02ff2914a009aa93dcd38e56f45	26.84115	83.85805	9	Somya jewellers
+28ede08d3c114b8d9ecc1897028cb5b3	25.48341	82.06431	9	Aman Brick Field
+29051d7df312458a8cf44013a370ed12	26.11696	83.54424	9	Jawed Ahmad and Brothers
+2953c1a9c8664e049b7ae30f250a219f	25.25280	84.62306	5	Air Cargo Complex
+295d9184ef72493a89a909cf1f198d0a	27.70057	84.42773	9	Rudrawati Jewellers
+2a3fac8805084a7fa66ae9f3aa69658c	25.27021	82.54069	9	Prism Cement - Ravindra Cement Store
+2a4b44be200846aab80e8c481dcd0834	25.40612	82.56843	3	Manoj Building Materials
+2a574b56a9aa44c5969991cc86a9be30	26.79891	80.89440	5	Ankit Freight Carriers
+2a6013dbc10d4b598a13f704fc255e3b	26.76363	80.92369	5	Packers and Movers Lucknow
+2a6d845c6b7a446f9093f5add7360285	26.31343	84.45802	9	Bharat Steel
+2aec16c1a3784d83aaba823e0e17b5f2	26.15455	83.33224	5	LS Global Traders
+2afc68ba3a8c4f7cbf985643965a15ca	25.48867	83.80412	12	Gahmar Railway Station
+2b1f34fefe5942a08a9566c35af87314	25.65437	84.63892	9	Indane - Mohit Gramin Vitrak
+2b33e784c44442dc997fb54987051088	26.01815	82.92651	9	Kitchen kraft
+2b37502300414a8ba19dc49085244aac	26.90889	80.95701	9	Maa Vaishno Enterprises
+2b4a005094ec4957b98004f979da219b	25.49686	81.86514	5	Kashi Jewellers
+2bd950109def4173aabc5dd407ef53c1	27.01428	84.88607	9	Ganpati Trade Concern
+2c0d7e558d714bfe9168ee7d0cf45f30	26.43123	82.26562	9	Hindustan Equipments Private Limited
+2c30982756704f89854e01da4745d04d	26.92663	81.19686	9	Aman jewellers
+2c34b315b3ad4df895787abe616e884d	26.46612	80.31009	6	The Homoeopathy, Dr.Sandeep K Mishra
+2c3fec747fe74a70b92d27f5c28be19a	27.50672	83.45100	9	Ratna SunChandi Pasal
+2c45a2863a8a4a2abd28852176905cf5	25.41949	83.21929	9	JLJ Jewellers
+2c57cb6040334204839da268f480a82c	27.39353	80.12691	9	Indane - Kauda Gramin Vitrak
+2c65381adf264451a873fc836c8d826b	25.50071	81.86807	9	Bright Kicthen Equipment
+2c80eadf33b5464fb50c8ea7d304c2b2	25.29842	84.08111	9	Indane - Umarawati Gramin Vitrak
+2c86c0973e3d42af887405d2310e4dc0	25.91333	81.98708	9	Prism Cement - Ravindra Cement Agency
+2c9246b2bbac4a5fb63250e579f140b5	27.09964	84.45290	3	Bombay Tiles & Marble
+2ccc7b762ce5446e817dd5adae6cdc5e	25.27092	82.96712	3	Greenply - VISHWANATH GLASS PLY & HARDWARE
+2ccd55cea7b84bb3b60cef0a3fd45ca5	28.22067	83.98720	5	OnWay Courier Service
+2cdaa17d123f4ad681530e9f1f5f5ef1	26.04340	84.04721	9	Manoj Alankar Mandir Ballia
+2ce73c40cec94a7db953b2e629a69835	26.88767	80.94739	5	Shree Om Associate
+2cf060b4bf6148abb1cf54d0a9fff89d	27.14377	81.96980	9	Adnan Traders
+2d31a97478ff405d8073567813eb631a	26.43802	80.28488	5	Narayan Export
+2d3c71eb15504ce589e02f4bee5a2049	27.13949	81.96576	9	Sri_Shakti_Engineering_works
+2d72a13a68254f0288bcd6e365c1935b	26.55602	82.13325	3	Balaji Sales Corporation
+2d797757cc6a428ab2bcb4c85bd0fc28	27.30493	81.94710	9	Indusgain Paints LLP
+2d8104934bcb48f2be998643f15c9176	26.77390	82.14335	5	Ayodhya - Faizabad Uttar Pradesh
+2dbcc392c9844bd5974c321408de4f9b	27.14797	81.96241	3	Jaiswal Trading Company
+2e002769fec44a4c958cfeca898dc754	26.44075	80.28259	3	Tiwari Enterprises
+2e13693c0d00417b92c2fdad76823daa	27.16564	81.53887	9	Shadab Ansari Jewellers
+2e200b150cc443768b2423df8c232020	25.15010	82.55906	9	A J Confectioner
+2e2db2d8d0d84372a40ae54ce38f9407	26.49945	84.16261	9	Shree Mahalaxmi jewellers
+2e2e2deb74da4218955770e05551c650	25.45011	81.78229	9	Indane - Shubhi
+2e34b59be1f7402381d09e4067d9e226	25.57858	83.53239	9	Harley-Davidson India
+2e4bb245d4ce4d0688a7737c274c6e26	25.93487	83.56077	9	संतोष स्वर्ण कला केंद्र
+2e61dceda0a743da94e466b1a029d65d	25.54191	84.65433	9	Samrat Plastic
+2e7b5138e160402dbd68bf63d8ecea98	25.93278	80.81889	9	Kumar Jewellery House
+2ec271a22cf046f9a4647c5fc5a601df	25.13886	80.00860	9	Indane - Shambhu
+2f0b6abc6d9540a1b5278b380140278d	27.69597	84.41852	5	SKY KING International Courier Service
+2f4509af8f084db9a1db41fa856b54cc	25.97238	83.87393	3	Home Decoration and Colour World
+2f5a11e2f04e424a9450ece4e20fbb3d	28.59746	81.61723	9	Samridhi E-Traders
+2f8674fae7b2448aa1ba6f0194e0fdc5	26.16552	84.03778	9	Indane - Bhalui Gramin Vitrak
+2f93724debd64374bb3b0877ea9f67f3	28.21956	83.97776	9	Fast and Furious Auto Service Center
+2fed1777a9964579987d29a8dcdae46e	26.91165	80.96250	10	Max Care Packers and Movers
+2ff1e8f0c56c4a02a32ebfbacb5a2eaa	25.26884	83.24893	3	Rgps Healthcare
+300f9998c9bf47258ff8223ae07325b8	27.56553	80.69234	9	Power & Control Engineers
+305451569d2f4c929f092357f3213cc8	26.14946	83.34026	3	Yadav Construction and Building Material
+305dd143058b4ea28351d22251cc9ec3	27.23490	83.57263	9	Navin enterprise
+307c4b84911544aeb8ba8463b2cdb81e	26.40369	80.36016	5	Shidra Cargo Logistics
+30b6804581ba4ff19cffef2380fd1c62	25.99827	84.68926	9	Indane - Mamta
+30c567b7b75d451dbb26a5f24fdefe14	25.27607	82.89340	9	Jalan Wholesale Bazar
+30e71f486c2148fbba17ae30164de30c	27.43425	83.42698	3	Shikhar Home Solution
+30f32e56ac6e455baa0ce70cc32672d9	25.70264	82.45176	9	Ramsevak Bachcha Seth Jwellers
+31058561f62346e4a7901f349cc090ab	25.55526	84.46969	9	Indane - Amrai
+31230b1e39e1486289aa01279ec9f088	28.19192	83.97128	9	Pumdikotjwellers
+312c7046f1e642bbb7bb76dc0d3c2a44	27.47136	83.46571	9	Indane - Aditya Shankar Service
+31461b2b718545209c6d2855fc82b893	25.37298	80.45955	9	Indian Oil Corporation Ltd.
+31495c0e069442a0b3032951ac66b5f4	26.82407	80.99121	12	Sri Hans Energy Systems (p) Ltd
+3164cbc199d94807a86dd2309c221ef8	25.81010	83.00080	3	Charminar Cement Sheets Stockist - Akash Steel Agency
+31746e2ac1644841876074cff19eb615	25.39504	82.57207	9	Faizan International - Best rugs carpets manufacturer bhadohi india
+317b948045b34557a626677717e38940	26.14850	80.17022	9	Sachan Enterprises Ghatampur
+31a22f52cedc483c91e0121a92137809	29.40023	80.08415	3	M/S Dher Nath Enterprises // मै० ढेर नाथ इंटरप्राइजेज ।
+31e3b1bef4804a44bc06eada8b5d7154	26.09871	84.80892	3	Baidyanath Singh and Brothers
+31ed140c00434185bdf4ac4d4b727916	26.52756	80.23115	9	Desi Spice
+320b7c56b7bc447795f2baeddb5380ac	26.46274	83.79504	3	Satwik Building Material
+321a7170657e41499d8c336b61a6fc97	26.56967	84.05149	9	अजीत ईट उधोग बनकटा बाजार
+323f3f6a63004e609e69605d428797a4	25.56597	83.88570	9	R.R Jewellers
+32bd0bd0c1db4f11888f9b753421f988	27.70127	83.46496	9	Samjhana Palpali Jewellers
+32c51634055142b08ea550219ee493c5	27.42242	82.17006	9	Bajaj Auto
+32fe15ead7b6412387a3b5050364ed6f	26.42619	82.53292	9	Authorised Samsung Service Center - R S Electronics
+33173d5d46ba437e8a95aa92ac0a78da	25.78515	84.71376	9	Ramswaroop sah RamKishore Prasad Jewellers
+3329c5474678430a9967251c27f8fb58	26.08103	82.83597	3	Abdullah Building Material
+332d6e97c8f9449ab3a59584ac46de7b	26.88157	80.01264	9	Indus Institute of Technology and Management
+334499eab868436388bdac91cdce72d7	25.93275	83.56308	9	Indane - Abhay Gas Service
+334aa545498b4431bbb3cc665cd29984	26.76177	83.91559	3	Ansari Traders
+33646a5f96564cda821d8549574caac1	26.86116	80.90840	6	Indane - Sumitabh Gas Agency
+33a4bb84e0174ebf885b77b1d9788767	26.89814	83.36400	9	अभिषेक निगम
+33aa89ac45cd449196bf2f11cc2e4d64	26.13233	80.41063	9	Satya Narayan Soni Saraf - Satna Wale,1964
+33bf9b55700f4665a97f6f99fdb3fc62	25.37120	82.64160	3	Birla HIL Pipes Retailer - Barnawal Hardware
+33ccede96b1542dc905e99e13f4bbc55	25.87859	83.64286	9	Indane - K K Gas Service
+33cd7a82e23d4fc6b3a93a33545df993	26.37077	83.62819	9	Indane - Madanpur Gramin Vitrak
+33ce105d97d74dd0ba25dee520f799b8	25.05986	84.32501	9	Ramesh product
+33cfc3f0396f4ce599e964ce29a2d5c8	26.07126	83.18602	9	Sumangalam Jewellers
+34703597ad714bbf88e4c0f512e73d42	26.60647	84.82534	9	Gupta Enterprise
+34804e5150754f24865fa51db366cc40	26.80623	84.52573	9	Prism Cement - Aman Raj Enterprises
+34c45ee410474a52b98bbd2892ebfaac	25.37342	81.51669	3	Paliwal Traders
+34cb29131cd84244ac4529f0bc75fa34	25.90493	84.68707	3	Om construction jalalpur
+34cfdfbb1c8c47febb2d56aa51d93b89	26.76267	83.37016	3	Luxmi Narain Enterprises
+34de52bac1fb44aeb746b872dff8abcb	26.88023	80.98425	5	Ds Enterprises packers and movers
+34e498f890ec4ed98beab527dbea2754	26.73578	83.37025	3	Rameshwar Cement Agency
+34ef816fb6a84565a76c39add8322b13	26.93556	84.83717	5	DTDC Courier Raxaul
+34fdd1a0b16e48f6b4d0e0558c0caf5b	27.06321	82.93885	9	SONU Plastics
+35395534c08e4a3b8a6de22372a9ab5d	26.54934	82.65442	9	Scarf Factory
+354cad1f8f4c4a10b29116172265b83c	28.03851	82.47420	9	Bhairav UPVC & Steel Industries Dang
+35d4ad88c56846b3815d0e9b1b1639f1	25.64571	84.63354	3	Kushwaha Traders
+35e50ae4c2bf4ba293de761a59d818a3	25.79417	80.75140	9	प्रतिभा पेट्रोलियम - एचपी - सुकेती फतेहपुर
+3610c3e146ce44a69106fa6209b60251	27.41319	80.12458	9	Gurunanak Agro Industries
+36a4c74ae9ed46daa7d7b91b287ba4bd	26.47799	82.20794	3	Patel cement agency sihoriya Ayodhya
+36deb636f7b54e38a74e33b6acf4d95b	27.42250	82.16991	9	GS Pal Bajaj, Balrampur
+37054cf8b49c4fb6a19a69af8cffb622	25.31603	83.05443	3	Baba Building Materials
+372c4f54bd934c04b59881ad6310a01c	25.12426	84.99715	3	कुमार ट्रेडर्स- One shop for all Building Material
+376c91662fbc415a854464fca4fd6b55	27.56366	83.49235	9	Laxmi Steel Industries
+378b10d690f24c6e81a317e8dc5d41f6	26.05411	83.17391	9	EPSON AUTHORISED SERVICE CENTRE - Astron Computer Services
+37bb33a0215d40578409f66c346be082	26.48175	80.38903	3	Goldie Paints
+37c817ef6baf46e3acea77fd702ce8d9	26.83816	82.30987	9	Indane - Saroj Gas Service
+37ff304018034cf1aef2d97843ab7035	25.44770	81.76696	9	Naresh Jewellers
+38121324065d48d999e685cdda9b1c6f	25.07505	84.19791	9	Maa Vindhawasini S S Rajpur Rohtas
+3832f6ed4b334584b5f6a5f3576b611a	26.41993	80.10954	9	RVB Shorlube Industry Private Limited
+384199f9e93f4b06b37922ac4b282ad6	26.90887	81.06156	9	Omax Autos Limited
+38562d5453f941e08e450cd04666f437	26.42626	80.33437	5	Gaya Patna Roadways
+38798282fd3a4447be286775e7415c73	28.18408	84.03718	3	Jwala Nirman Sewa
+38ca99eb55194c6d954034f013efb46c	26.05855	80.90695	9	Indane - Aman Gramin Vitrak
+38f8492ec2e142aaac6fe56550be2b23	25.84255	84.38353	9	AS Enterprises - Paver Blocks
+391320af73b545a492a2e9237d9508c7	26.74801	80.85906	3	Shri Mahabali Traders
+391b2c03f9fb4386862415027034c680	27.38437	82.47421	3	Mishra Traders
+3926a1e8386642cb9e316fcbb6528dc4	27.62675	80.13189	9	T N Gupta Ksk
+3961684759bc4f52b6243c5ccd35701a	26.41640	80.29911	5	एस. एस. क्रेन सर्विस
+39779e8c4830400db49e69876ca7580d	25.27785	83.00719	9	King's Biomedical Systems
+398a185d260041a2a52fd3026fba0cc4	26.79958	82.73632	9	Baliram Vishwakarma Steel Safe works
+3990ac5502424bfc8f9addb649ad9c9d	25.45266	81.83577	5	Gandhi Packers And Movers
+39ab24c6459443e7b3d35b3e88af1d27	25.49760	81.92763	9	C K P Enterprises Pvt Ltd.
+39ada93edb024dfcb9d1a1020289ecd4	28.20380	84.01174	9	Gandaki GI Wire and Metal Industry
+39b0672421f047f5b741eb4933ad6e2d	26.21101	81.26265	3	Harsh Enterprises
+39b708060d704d33ac70b28866b985fb	25.40984	82.60834	9	Kumar International
+39ef4065e06c416fbe2af1c5d3657bbd	27.57730	81.57541	9	New RamNarayan Madan Gopal Sarraf
+3a1607c0c5e0479daff1d1a59619e6e9	27.00110	82.04656	3	Mishra Enterprises
+3a4d60709b3f48c8be9775f38afba730	25.48738	83.46436	9	Indane - Karanda Gramin Vitrak
+3a67701b69974071a7c48861312d1418	26.89093	80.21296	9	Tiwari Bartan Bhandar
+3a7292ebc761454d9f6bc809b8d856f1	28.05818	81.61437	9	मेनका प्लाष्टिक उधोग
+3abf497beb0a4508a543e9378afaa604	26.60958	84.91159	10	Tata Motors Commercial Vehicle Dealer - Jagat Radha Motors Private Limited
+3ac3c8b6c06e4d5bba20e93088f6c8af	26.41262	80.31347	3	Shri Shyam Trading Company And Kiraya Bhandar
+3acc35c58c44426a90c5bba63f8a8fb5	26.74772	83.23525	9	ABR Petro Products Ltd.
+3b0186237290453b970b019e58174eeb	25.36615	82.44075	9	Indane - Maa Chandrawati Service
+3b098438116048e5a1d94fbbd1a95b90	28.70519	80.58405	9	Om Shanti Kabita Gold Silver Shop
+3b0a37d9054f47248e19641786df6e7e	25.26446	82.51352	9	Kohinoor Woollen Carpet Industries
+3b10d5c9e507487c9eff96f2e175648c	25.75447	84.15261	9	Abhishek Bartan Bhandar
+3b1882abcd3b4e938db0c83421965eb2	25.48581	83.71213	3	महादेव इंटरप्राइजेज नवली
+3b19d5208b37454ca98bf6ecebfaacff	26.46409	83.81302	9	Kamkhya enterprises
+3c14a877c81a43898576251e60507b0a	26.39519	80.04047	9	Uplink Crane and Equipment
+3c1b146daec74825950ac831df83e73b	25.60600	84.72704	9	Indane - Sulakshna Gramin Vitrak
+3c2f9e14534549a89ccabef9e511f4e8	26.08576	82.80542	9	L & RB Petroleum
+3c34d3610f5b48ab8a0ae740734c75e6	27.68474	83.38486	9	Radha Hari Machinery Udhyog
+3c3eaf8e90c947c1ad3f0679db54fc9b	25.38105	82.58080	3	Singh Cement Agency
+3c8aa906099d4bc3b79c282c8991a14c	26.20367	81.78011	9	SHIVART
+3ca2daf71cc04cec9b4bc714fe24625d	26.67353	80.96450	9	Prism Cement - Pal Traders
+3cbb627fc5434bfdb189b53353ac47e6	27.32145	81.82381	3	श्री महावीर ट्रेडर्स
+3cbe1530ab474bc6aad83422bd7215d0	28.06456	81.64331	9	Samarth Industries
+3cc606166da1490ebab08fdb686b747f	26.39395	80.31397	9	Floroxi PUMPS & Engineering
+3cf792918acb4aa5abccd35d978fcb26	26.54252	80.48389	9	Munna Gas Agency Unnao
+3d0d6358649f4a478206539ade9bfc3e	27.11273	80.14169	9	TVS - Tirupati Motors
+3d29c571264d43989ff1aba94693aa4d	26.10174	84.51679	3	Surya enterprises
+3d688dbf51154ec1a0bafe991b1464e0	28.20131	84.00948	9	Jyoti Metal & Engineering Works
+3d94e620e7854a5896cd9906efed2ceb	25.80482	83.00010	9	Jewer Mahal
+3de0d54c788e4ab1aa784781d62ceb15	28.21584	84.01194	3	Drona Traders pvt. Ltd
+3e182633988445d2809c16af9dd63626	25.56581	84.67259	9	Shree Sheo Shankar Jewellery House
+3e2524623b18413ab1b6fab5e65fca44	26.70926	82.26091	3	Mangal Tredars Rajepur
+3e5d3a2a4e6f4b82b058c1bdb9f03b68	27.71593	80.34493	9	Ram Traders - ACC
+3e7fa5601d9e47029467bea67e5d9998	25.75788	84.20356	3	Shri Lallan ji building matarial
+3ee8b7923c3c4b02a9afdc1967605f68	28.01272	81.59813	9	Indane - Vidya Gramin Vitrak
+3eebe472fad3443fb4badf9391700ed8	27.70203	83.46564	9	Jay Jagdamba Traders
+3f12ac8cb3424dc58a3ecf0bc2cbc171	28.12440	81.62909	9	Jay Ambe Steel Nepalgunj
+3f2e15f5fe4741c4856015309744752f	27.82147	81.92719	9	Indane - Hempur Gramin Vitrak
+3f4e580d85174a17987afa867304b6e4	25.78195	84.74368	3	Shankar Plywood
+3f8762fea4494374b36842b7462094a4	25.04233	83.57374	3	Prism Cement - Atul Enterprises
+3fc5b81b6470430abf406a4364e54a19	26.89188	80.95465	5	Dangra Global Enterprises
+40c9ee0ebce241eabe8b77f608b7eee1	27.70151	83.46477	9	Shubha Dhanlaxmi Jewellers
+40e6d60291f7436fa9cc1e984f33ee75	27.20273	81.78874	9	Indane - Maa Annapurna Service
+40eeec7244b84dd18c26e90f848de9a4	26.85044	81.41148	9	Indane - Radheyshyam Gramin Vitr
+4134659bded44f3999a30e4eb60333c5	28.73224	80.56515	9	Anu Earth Movers Pvt. Ltd.
+417e7b38ec8643eb977431b0fb079175	25.25328	83.27303	9	India Steel and Metals
+418c20fd141c486d806e499c801be8b6	26.69852	83.80570	9	Indane - Sabiha Gramin Vitrak
+41a31b3687634628a4417aaf0cadfef5	26.79067	83.21906	9	किसान सेवा केन्द्र - पेट्रोल पंप सेमरा भगौरा सहजनवा घघसरा रोड।
+41d47e8e1b8745e685b7d6d8d3b07ba5	25.57249	84.87055	3	Raj Steel Traders & Engg. Works.
+41f86307a06849f79187ca3b8dbe10cb	26.80867	83.35351	3	Greenply Plywood (Tibrewal Casting Private Limited) - Best Plywood Shop And Dealer In Bargdwa
+42a9788db01f4890ab2e4ed857971644	25.16295	83.62649	9	Sai Enterprises
+42b7a33cc26548af8b690426d4b7d66e	26.47174	84.44830	3	Pandit Steel
+42bccc19a9424bd8b15a4ccc1480e345	26.46222	80.35913	6	Hellmann Worldwide Logistics
+42e5915f76e344f08a19e718491ebe81	27.63153	84.43250	3	Prabhav Enterprises हार्डवेयर पसल
+43404ca7a3bc4c7d9e6f610425661ed4	25.60107	83.80887	3	Shakshi Traders
+435313edb12948fd8a43a1e3c3f37110	26.46223	80.35947	5	Mak Logistics
+4364c26b88d6484f9acdbae3fec37ab5	25.59948	82.99641	9	Maa Lakshmi Steel furniture & Electronic
+4400d6b27e3f4c9aa7f975df1a00c85c	26.23630	84.47892	9	Jvm Brush Industry
+440c803444494ed49ffd75dca50bedf3	25.85872	80.09569	9	Rajat Jewellers
+44173b0e0aca4b8da72aedde808f63db	25.41457	83.07301	9	Indane - Indrawati Gas Agency
+4435c65c9dbd46979650811f7ded9ece	25.87229	81.62925	3	शिव ट्रेडर्स
+445c097d6a9b4bd29c2b3acd7098104e	27.14290	83.53574	9	Rak Solutions
+446da157566c401c9d1beb5f210650b8	28.21377	83.98573	5	Hulak Express
+44787e7d02f048d4b4025222e8ca02f4	27.10011	82.00242	5	Gonda Transport
+44badddaa13648468e9b1d2492bed3a6	25.58291	83.57600	9	Indane - Purvanchal Gas Agency
+44c5a84fc23a4490b38def61e4cada16	27.70026	84.42566	9	Home Desire Aluminium Fabricator
+4502aab4989841638ddad00627f5ccc3	27.88242	80.80904	9	King Ply Products
+452d9961650943919de26ef022bf4dc4	25.25739	82.60941	9	Elevate RD
+45384920357e44a18bbafa2ea1b757e3	26.75354	80.87353	5	Inter Global Logistics
+45d9e0e2e2cb4be78fd86c4f6cec350f	25.48782	84.95447	9	Jaya Traders
+4613a0d7b7304c35b26a4e9b6202c8c8	27.41893	81.64931	9	Prism Cement - Sachin Traders
+461b91cf397d419dba47db89aa6d0491	26.79262	82.20020	9	EBFC DIesel home delivery Ayodhya
+4625db38b06243f9bb8d49c1abc04066	25.68972	82.40764	3	Shivansh Trading Company
+466e5fb8dd5246cfb721f2c0d8dbbc61	26.47434	80.29015	10	DK Packers & Movers
+46964b1e74c84a718f86328b95c82b29	28.22109	83.98650	5	PunHill Courier & Cargo Service
+46c3843f3fa84f7a91fc619907703bc9	27.24080	82.18035	9	Indane - Om Namah Shivay Gas Service
+46f1e7c802a545bdbee4920588d2ae5c	25.30635	83.00537	3	Gaurav Plywood Emporium
+47163a7bd417450eb53649c935da76f9	27.14054	83.52936	9	Bajaj Auto
+47324daf2c944e5083b2ccfa12aaf7f1	27.58012	84.27710	9	New Home Alumunium and Steel Workshop
+4743f41608be42acb4ce65eb480cfaa5	26.88034	81.03787	3	Akshat Enterprises
+4773bbc74b7d4616ae88965d29766c72	27.94942	80.78356	9	shakti electricals
+47b43c2d1122441eadac4221e8d42509	26.47051	81.11147	9	Yogi Rcc Moulders
+47e2c6d9c767416d8413982045a7d0d7	25.59064	83.97359	5	Buxar Cargo
+483eced873694d45810266d863adb98a	26.30053	84.47317	9	Indane - Sundaram
+487bd5c8baf144758471d0a40256d64f	25.95517	80.15262	9	Indane - Vivek Gramin Vitrak
+48a2b09b1ec642688790e031fa9bd94d	26.74904	83.90424	9	माधुरी ज्वेलर्स
+48af606130424000a540b59e440f2df1	26.12094	80.58338	9	Roll Tubes Ltd
+4934fd002f624726a3155cfeb8b6325d	27.39300	81.89003	9	Indane - Kanchar Gramin Vitrak
+4945edd2945a48dc9b825e896a5307b6	26.46476	81.11565	9	MRF Tyres Exclusive - Krishna Tyres
+49559ceaa3c74535bd8c0c7abde64990	25.23868	84.99895	9	Hero MotoCorp
+49642b09e1af4d3a8f0ff1fdc636f799	25.53930	83.00213	9	Maa TVS
+497ff103655749f4b72881b6181a3771	26.80130	84.50167	9	Maha Laxmi Jewellers Om Bartan Bhandar
+4983678175ae4206ac29f70de6fdcc85	26.16312	81.27685	3	Akshaywar Tiles Sanitaryware and Traders
+49e5cce9d5a04643b36aeee85f5f8623	26.77854	80.88710	5	Verma Transport Company
+4a266d67d7284988abef0f231a054b83	27.85021	82.50261	9	Smart Brick Machines
+4a671f9dbdc4441d828de6addb6b25ac	26.82690	82.28024	9	Rudrafabrication
+4a7e760d288c45f688c6d299d65476ee	26.53529	80.47789	6	Prism Cement - Raunak Enterprises
+4ab70fb363a8452da0289a10748143ee	26.20425	81.04220	3	Harsh Traders
+4ae2334dfdfc4b4d8f481e45ad104f69	26.75907	80.94819	3	shri Balaji Trader
+4b004918c80749708a01e7ecfca0be3e	26.31261	84.53856	3	Maa cement Store, Khoripakar, Siwan
+4b21bae456de420397798337fcd81762	25.04725	83.61409	3	Prism Cement - Parma Traders
+4b505bd97d5d41bba91b9d44c351077c	25.90337	84.05242	6	Indane - Shree Nath Baba Gramin
+4b730afb707342cca37e99d28f558c1d	26.17038	84.67084	9	Indane - Kalawati Gramin Vitrak
+4b7b4999131d4479b75c187f36dadb9d	26.48778	80.39456	3	Prism Cement - Hari Kripa Traders
+4ba3dd317eaa4602be85b999b4f7a3ce	26.44327	80.19032	3	krishna concrete
+4be1391beb6a431f918ea5f158361ddb	28.11381	80.59331	9	Bharat Petroleum
+4be7f3ec6b5e4dc5b004707a81130a87	26.67577	83.24927	9	Ram sewak sarraf and company
+4c0efb9292e34655aae5eb8a39e86fdb	26.44558	80.33606	5	Delhi UP Road Lines
+4c10e58fb8f042f2a188d6989cf07b88	27.00918	83.03662	9	Indane - Amthari Gramin Vitrak
+4cac148f7ef942269426f47ee444992f	28.70986	83.89160	9	IME Motors Ashok Leyland Nepal
+4cae902b08ae4d8e8635f16fced4bc06	28.70458	80.56916	9	Pandey Laxmi Jewellers
+4ccb4a76c3924eb49cbdb6d8d36a3249	26.76344	80.92064	5	Apna Autos
+4d66b530bd724e279ad5e8675e9b2f6d	26.46941	80.31510	5	DTDC courier and cargo
+4d6c794b100045049004ec5f48227638	27.20193	81.32643	6	Indane - Aastha Gas Service
+4d81b7f329b44ef5ababc530bc201642	26.62767	84.36817	9	Indane - Ahiraulidan Gramin Vitrak
+4dc3fdd1f3bc4debabbdaa257f3f5c48	26.23423	84.15130	9	Ajit Machinery Store
+4dd27f43512243558dc75b89b3dcc310	27.62932	83.47101	5	Nepa Travels & Tail Courier, Manigram Branch
+4dedb82a4f1d46e2852662a869434492	26.84557	81.04350	6	Om Shree Sai Ram Construction - ACC
+4e06ecadeb5a48cd8609738050a675f0	26.85149	81.01182	5	Shri Shyam Enterprises
+4e18edf233ed49e5aeed6215861d591f	27.69306	84.42441	5	Chitwan Cargo Courier Services, Narayangarh
+4e24344ac94b4314b7e23797d7af4453	25.28652	82.94961	3	Rajendra Building Materials
+4e2b578df5c443699d4e0a7b67c037ff	25.78920	84.70083	3	Hamid Enterprises
+4e9ae6a3dc5541a88636da356eef7630	27.66414	83.29061	9	ITSSS
+4ef57fe1df2c4acb93d3592165e3d918	26.92307	80.92865	3	Buildberg Building Solutions
+4ef95dd5925d460e9b862a3f1aa9f452	27.12226	84.95116	9	Nepal Petro Lube Industries Pvt. Ltd.
+4f012c8ca9014a7db0eef1021fae5f90	26.35196	80.66032	9	Eastman Batteries - Patel Battery
+4f04aee2be5145149e91fac7a2d5faf5	26.45663	80.76033	9	Mars Leathers
+4f141e44b212478abb100c533372221d	26.24131	82.06461	9	Durga Enterprises
+4f282de9b4894c05bd3954d7edf74213	26.57282	81.03356	9	Best Cement Products
+4f4a90ce529f40a482b1a287d689bb97	26.44229	80.24524	5	Trimurti Road Lines
+4fb446fc108f4181a0787279281ee947	28.22250	83.99283	5	Trimurti Express
+4fb4b3fed0ab49a7bb4c3a4a8a2b4c78	25.45359	81.83396	5	Instakart Services Pvt
+4fde8b5c06b8410583110ae1a7288175	25.05137	84.31919	9	Stack packaging industries
+4fe66cb12afb459896cd2d9fd546328f	27.13006	81.69811	3	Hazi Sultan Traders
+4ffcb21362c84405a80e1280c97145d0	25.75043	84.13204	9	JK Tyre Steel Wheels, Rama Tyre House
+50115ca88ee84eff84dcebe2b400bb20	26.79008	82.72372	9	Kanak Gems And Jewellers
+50179e2dc86141ff8f7b462ada3c6b80	27.39231	80.12485	9	Tandon Agencies
+50434065d9d74ed587c5ec20037abe72	27.29578	82.39568	9	Chaudhary Traders - ACC
+50a03f4798264a76b26e9f8272c17dc9	25.73679	81.80292	9	Indane - Sai Gk Gramin Vitrak
+50bc5524507e48df86db741f8a2905f8	25.47241	84.18416	9	Indane - Nath Gramin Vitrak
+50c42c5bde9042b9936d8de11a2a9b35	25.21932	83.28153	9	Kissan Sewa Kendra Dharauli Petrol pump
+50d8b9f40cf84a8cba1329ad1e0dc4c5	25.72310	83.54254	9	S D steel enterprises Bharsar ghazipur u p
+50db58cfa8f44e128456ac5f1158454b	26.05285	83.05654	3	Sk Enterprises
+50e727d8596744ecb5845e2d3312f6fa	26.30530	84.37508	9	Indane - Riya Gramin Vitrak
+514916eb09c941cabb97401b921cdaf5	25.95650	83.54238	3	Amir Timber Merchant
+517a0d3079c1429b81999d86cbce94a4	25.20936	83.31521	9	Shri Mahadev filling station
+51a9f78e8ea646de9fa4058a7e42362c	25.29512	82.85284	9	Beadwaala
+51d2fe8d4b3d497aa62f1fbb25494d91	27.55557	83.46303	9	Siddhartha PET Plast Industries
+51e4ed423a4143c49ed2e578dd8e0cd8	26.46948	80.35438	5	Shree TrimbakRaj Transport Company Kanpur
+53ad06b01211445191b023e160574181	26.40571	82.52970	9	Patel Building Material - ACC
+53ae1bb12fd1442a8c9f7a2f5fbdcf2c	25.69850	82.73199	5	DTDC Zafrabad
+53af75ff648647bf8f68f48821b9be3f	25.58278	84.92617	9	Indian Oil Corporation Ltd.
+53b80f2e3ca6458d93b64908e13968a7	26.45264	81.40468	3	Govind Kunwar Enterprises
+53e136bf3aaa420c87d03124ab28a6c5	28.21972	83.99191	5	National air express pokhara
+53f092a01e93491c8078206d74f81dda	26.48226	80.28905	5	Shubh International
+5452809c0cac4c4d9340bd51200200e8	28.10930	80.58883	9	Indane - M/S R P Gramin Vitrak
+549af6c31c194eb18bb0db362569a441	26.93095	80.92620	3	Yaduvanshi Enterprises
+54e6e93ac18843c78f857d7d85f7ac4f	26.68833	80.82783	9	Indane - Banthara Gramin Vitrak
+553923eb51b347cba412f5123e9c70f1	26.08916	83.28735	9	Rizvi saree
+553ac3315cff43f4b15c33957b6c13fe	28.60003	81.59996	3	Street Lamp Hardwares and Suppliers
+5587606fd974466f9d68774c647535bb	25.93144	80.81610	3	Star Traders
+55b1dcd4fd0a47838b7273537465e2b3	26.78250	80.89515	10	Asia Logistics Relocation (Packers and Movers)
+55b275b549f246dfb4bf998b6547a266	25.42092	82.26253	9	Indane - Yasharth Sewa
+55d7aa6177da4cd5848771bff1d1380c	26.23784	82.06797	3	Mahadev Enterprises
+55e630ef714647138d64461fb5b8401a	26.89045	81.00733	5	Mithila Packers
+55fa98acee6d45b79c701a46e09f2c4e	26.41435	80.33545	5	Shahjahanpur Sitapur Freight Carrier
+55fbdafd28814fd7b669fb7fa8a61ca2	27.10810	84.07850	9	Star Hp Fuels
+5613f0194a414edfa065e8bf6bca5530	27.29841	81.11047	3	Global Traders
+5616a66e74634f33a638c55a3ef4a951	25.92137	83.71721	9	Akank Solutions
+561baaac2e4340c0b48faec2be65901b	26.44274	82.68086	9	Sai Traders - ACC
+5699078789c04b75882392d10ae8daa1	25.95201	83.55734	5	TCI Freight
+569ca7a5bed9435eaa6efb373424c47a	26.81144	84.51133	9	Vishwakarma Traders
+56a72a4b811141f49a9655e928344213	26.89241	80.92327	3	Azmi Marbles And Granites
+56b082b781d9464a88725ee2d4089c77	26.21246	82.05829	3	Verma Traders
+56f4811fa8cd414ab00faeab1587d98a	26.30181	84.03131	9	Mother Dairy Agency (Amarnath Traders)
+575cf7b3252e42d9bd036f7124ca3c13	26.06512	83.20793	3	अनिल बिल्डिंग मैटेरियल्स बद्दोपुर बाईपास नियर आजा वाटर पार्क आजमगढ़
+57673045201f44e7b7dc52846332bf57	26.87185	80.98111	5	Bh House Of Export Pvt Ltd
+577c4c77a3cd406c884d48df8d516448	26.80142	84.52077	3	H.R Traders
+578062e63d684cb1aa0cddf6286c8220	25.41182	82.58499	9	Ivory Rug Creation
+57d33b9b8e194f2f89795a460e2567e9	26.75369	81.98446	9	Patanjali Arogya Kendra
+58583c9cc3fe48729a99fd74208f148d	26.28463	83.28400	6	Indane - Raunapar Gramin Vitrak
+588e9dd005d74882aeac4567f40cd634	28.09020	80.45979	3	Maheshwari building materials
+58ca01ae993d4f51820affd360f2c9aa	25.58080	83.99861	9	Bombay Oil Mill
+5925fdb66efa4ec6b14ef1d89302f6b1	27.02999	82.79851	9	Pradeep Kumar Ganesh Kumar Jewellers
+5949ebbb780f4599915616bed7576e9f	25.33797	82.97826	3	Prakash Group
+59aec5950b2846c09695203832f168a8	25.44888	81.75024	5	Baba Road Lines
+59b5b7cdb38c462fa988df482032a5d5	25.27962	82.84725	9	New National Iron Stores
+59c935f0cb07426e99fa3426b7a8bb2d	27.66957	84.52995	9	Samrat Motors.kalika,6
+5a02c62da6f74af7ba3771d072845e2d	26.28926	83.50411	9	Sanjay Iron Store - ACC
+5a65c6f06bd740b1a7cdbb423b2ca920	26.77343	80.90986	5	Agarwal Logistic
+5a774197ff02495698f57e93ede70d00	26.19225	80.17145	9	Anand Filling Station
+5aea0d09935442748e8017e7930ca0a7	25.42596	81.93940	9	Indian Oil Corporation Ltd.
+5b154be92adc4135a0762ba5446e54c3	27.70198	83.46694	5	Sajha Worldwide Courier
+5b93a3672a614a9ca51f6a92c980cb55	26.54721	81.31737	9	Indane - Lahi Gas Service
+5ba9c3373a80428f8597aecba3b77037	27.07647	80.51791	9	Prism Cement - S.S Studio And Traders
+5bd11836478e402db3b6c4cbcb213dc4	27.08111	81.17674	3	Awadh Traders Bishunpir
+5c4ef27feee74bfe85117a9efb4326ab	27.53672	82.41442	9	Tulsipur Sugar Company
+5c7ff35f34904586b34a27d551f59db7	27.86498	81.50242	9	Ms Shubh Jewellers
+5c90f140969e410ebdbd4e452fe34e75	26.81846	83.40109	9	Shubham Shikhar Jewellers
+5cbcc0b3e5474ac38937655d171eb279	25.54121	83.40291	9	Shree Krishna Enterprises
+5ce54ff135c54c8d938632cd752181b4	27.52701	80.75299	9	Indian Rugs Inc.
+5d0304f5998e4f8894f12b4afaa54fc2	27.49752	82.78723	9	Indane - Yug Krishna Service
+5d33bef28fe84b53b61ed053c2cba671	26.95674	84.88197	9	Indane - Joshi Gramin Vitrak
+5d3af220a5ec408a98fbbc374a49f8ec	27.08121	80.14292	12	Farhat Nagar Halt Railway Station
+5d4ecb495ca942f797d4175c5cc3bad3	26.46915	83.71713	9	Deorahi Solvent extraction Pvt Ltd
+5d65b447954b404f9f60b764190254d8	26.51547	80.23343	9	EndureAir
+5d73d254099e429f82090cf07aacc9a2	26.01232	84.79265	9	Prism Cement - Hanuman Hardware
+5db2294140df4b83b789d5895d4af961	25.75818	82.71055	9	Yadav Building Material - ACC
+5df5005a6cbd4f9b83c15ed2e9a19be2	27.65847	83.45736	3	Palpa Bhairab Aluminium
+5e823cd5f4cd4f0dadf6ed6cd808e709	25.65876	84.15688	3	महामाया सीमेंट स्टोर, सहियार बाज़ार बक्सर
+5e8aef4370114e44b2eb8d4e6e5ab36d	26.44569	80.33713	5	Satyum Roadways
+5eb78e010ea4407dbc643b5b11dedfe0	25.31419	81.19518	9	Radha Krishna Jewellers
+5ec4ffa2fc4645d6b9af54924bce51b5	25.28706	83.10896	3	Vindhya Traders
+5ec694a1c8934f98bed2652c0afd42e6	25.28880	83.10608	9	Shree Narayan Jewellers
+5fcb4df1e17f4f38beb5cad87830ae01	26.85135	81.01437	10	DS Packers & Movers
+5ff08773b9b244278a010127f503df39	28.19154	84.01642	3	Pokhara-14 Chauthe
+6054827dfbf84e63851bbcf27c71e7ab	26.48317	83.78084	9	Vikas Electricals
+60fa6cad37264ced800271102f82bd85	27.06188	80.21324	9	Vaishno Maa Filing Station
+61961806ccd04f21873f811242c132ea	27.52502	83.45637	3	Shree Ganesh Trading
+6204b59a5d8e449d90829cd3ad494dca	27.57317	81.59204	3	Greenply - Gaurav Glass Store
+62e01513cebd4fb9b4af8bc69949b88a	25.35135	82.40404	9	Indane - Baghel Gramin Vitrak
+630a19b1810f4adcba518944fb4fb288	26.79673	83.07307	9	Prism Cement - Hemant Kumar Singh Building Material
+63ae62b31a894c9d8805f418015cc113	27.44568	82.14960	9	Indane - Shivang Gramin Vitrak
+63cefdfffd164588917477e555844935	26.38178	83.94390	9	Indane - Sumitra Gas Service
+63cf6e4610704b70b4ca44856d66b4bb	25.54916	84.64973	3	Basistha Mart
+647558ddaae8494e9a3284fec37b9aa6	26.77598	80.88353	5	Bombax - Lucknow Hub
+648b022c7abb4c4c90431f148d07630a	26.93313	83.54646	9	Eastman Batteries - Ansh Electric And Electronic
+6497bec7519c4138bcbe1f982269a4b8	26.98678	84.85255	9	Indian Oil Corporation Limited Depot
+64a2af9ca40c43e8adb34713f90012e4	25.38519	82.55843	3	Yadav Steels
+64d3f13f86fb4e538c9f883a3aacaccb	25.44466	83.09690	6	Mahindra Finance - Chaubeypur Branch
+64e011dbeaae467295832c2c08c9580f	26.39562	80.12627	9	Radhavallabh Industries
+64eaccc4fae64ec2b7278f65cfa00578	25.21908	82.70089	9	Indane - Abhinav Gramin Vitrak
+64fef87010d7435d9f2615a58a63ae36	26.41078	80.30869	5	Pushkars International
+651cda4600c94679bf15def23f919c4c	26.88372	80.99331	5	Blue Dart Express Ltd.
+65501ce08fdd486a917a36707fb6e418	26.90471	83.97996	9	Alankar Jwellers
+6582d1221d7247359c816f52945430c5	26.87495	81.02653	3	Sri Balaji Traders
+65bf94ad7a1743aeafb352f7ae2769ad	26.93191	83.29595	9	Indane - Ashish Gas Service
+6612761f7ddf4096a31970e607975e79	26.75437	81.74138	3	Saleem Aara Machine
+661323797cad40ca8e12dcf90718379d	25.92885	81.71277	9	Anand Auto Mobiles Lalganj
+66147ef72ddb4a619efd621c34596ba0	26.77830	80.88763	5	D.L logistic pvt. Limited
+664f85381f5f43ed8da4a535778f0b38	25.94013	83.43849	9	Anand Cement Agency - ACC
+6674b2c38d974091abce72164bc62d36	25.72779	82.68097	3	Kailaspati Trading Company
+66c94a807eee4409937c621e60167a88	26.59786	83.67587	9	Rajendra ksk indian oil
+670baea3ba2140999a6abfebfd6f3616	26.60119	83.88160	3	Prabhunath Kushwaha Building Materials
+67570800b8f449dfb16c771a4e7be95d	26.79693	84.54945	3	Bihar Tiles & Marbal Products
+680896a1e8af4f5e9627e38438467652	25.58139	83.55915	3	Shri Bhagwat Building Materials
+6813dec7a735482dbcd591cb6eb97534	25.91435	83.75143	9	Bharat Petroleum
+68498e735a7341beb8f0ceca22412cf2	25.25081	83.25159	9	Indane - Jasuri Gramin Vitrak
+684b8a1400834e2eae787ead652c9fc7	26.57503	80.46837	3	Atul Enterprises
+6877226dafaa4d6ca4a9aebc9732d860	28.04635	82.48737	9	दिदी-बहिनी Fabric
+689829015faa44988289ea7072c87611	27.93442	80.77285	9	S K Jewellers
+68e2c174757142888115f21d43946c65	27.72463	81.11155	9	Indane - As Gramin Vitarak
+69564e9647b842b58191982ccafaa47b	26.80763	80.90190	5	Baba Boys PG Hostel Rooms & Best Ac Non-ac Dormitory
+69e09f4522e34f129af258d82709316c	27.31003	82.41340	9	Rama Jewellers
+6a064458f37c48e3a1209e47c9335c5c	26.91111	80.94488	5	Couriercart lucknow- As logistics
+6a3a8dc7223749dbbfe65e8a42b79858	27.28803	80.98298	9	Indane - Poonam Gramin Vitrak
+6a4766d1956f4adc803bc49b96fe5523	25.91939	81.98436	9	Sahu Agencies
+6a7e5fb4b05c42369eb9a3f6c08e18d3	26.73680	83.89782	9	National electrical and electronics
+6b01816b30694d04b84519f1a4a297f3	26.76774	83.01082	9	Ananya jewellers
+6b733fed35a448229a6d605e3f5b68c8	25.46598	84.81821	9	Prism Cement - Puja Cement Store
+6bbb1981015f47c0b0f3c6aee47b6e4b	25.47558	80.33121	5	Asha Logistics
+6be3c331b12740f29829835776bb7acf	26.78531	80.94098	6	Anil Kumar Yadav
+6bf2524178ea4791ade6f6b67585d1cc	25.44896	82.82680	9	New Shivnath Ramsanehi Seth Jwellers
+6bf8945dc57a4583bcfb1254929d2574	26.83974	84.34752	9	Indane - Neelanjan
+6bfe8020ecce49a99f79083780120a6a	25.42343	84.92432	9	Teknotuff Glass Pvt. Ltd
+6c02eab16b09434eaa45eaeb4b21aedc	25.54315	84.73891	9	Prism Cement - Pankaj Cement Store
+6c0f9306285d49b7aa6af62f3b0f8a42	26.77865	80.89047	5	Rajdhani Interstate Transport Corporation
+6c3afc0eb4f24fe89a3f3429239715fc	26.42075	80.32109	5	Rajasthan Haryana Transport Company
+6c56cae53e3c475fa53f6dc362976559	26.45702	80.34881	5	Jai Hanuman Freight Carriers
+6c5f030d835243a7bc4ed74be69028c6	25.93986	84.14548	13	Prism Cement - Singh Cement Store
+6c9df31fa58340f5b9d310d1472b17a6	27.27512	82.45367	9	Indane - Shri Balaji Gas Service
+6cb09d895361467fb18270facb25084e	25.19637	83.01924	12	Ahraura Road Railway Station
+6ced828eb00b40b5ad1dd82e72fbf42f	27.58350	80.67219	3	Gomti Traders
+6d06f66f1bc54e43aa91105552e82c03	25.78438	81.09492	9	चंदन आटो सेल्स
+6d302c5f56c8487ba3f6ac68940b54b1	28.62123	81.60662	3	Timber Gallery - Surkhet Cristina door suppliers
+6d60e71217434f9c87a27282be812d6b	28.19259	81.68845	9	S.H. Furniture Udhyog
+6dbb7d01244a4d3792f987e0d2919521	25.55035	81.46327	9	Chahat Enterprises
+6e0f3083e6ae4874877783489905dcd3	27.68789	83.46343	5	Nepacouri Cargo & Courier Service
+6e49b811e4b94c1b81a7cac1608e50b5	25.94749	83.02863	9	Sleep Wise
+6e73cad7134b43149acb984ba4a997a6	26.47760	80.33588	5	Trackon Courier Pvt. Ltd. Kanpur
+6ef9e5e56857437aa2d4b98deddcc38f	27.11042	84.08609	9	Jay ambey jewellers semra bazar
+6efa85faf63143c2bfd8fd6ccd4e4b9f	26.77046	82.16980	5	Ayodhya - Faizabad Uttar Pradesh
+6f0171a1a85442118829ede537ad8290	28.07387	80.47912	9	Shankar Electricals
+6f2ecfaf3acb426e917375fb7b44d75b	25.18827	80.28843	9	Anand Bhan Patel - ACC
+6f31d539eadc4f838d10b6207a9ef146	26.48899	83.78004	9	Value Plus
+6f51341327ab434a962f8c2e54bf6d3a	26.74447	83.24674	9	Retouch Ply
+6f6560dcef67429388d167dcc04c1d8f	27.95188	80.48910	9	Indane - Narayan Gramin Vitrak
+6fd210a732fe4b8a989b22194616d0bc	28.21331	83.97513	3	New Lucky Suppliers
+703f0bec855747c1a1f9562e1898f279	26.70692	82.07271	9	Jai maa ambey service station
+70438ec9ba124258b522dbc26b157650	26.88281	81.03646	5	Maxwell packers movers
+7054e4d194514f76aa790e11b4b85695	25.57772	83.52077	9	M.D. Homoeo Lab
+705f8442585a46dba7b8a9b75a1e7aee	27.69171	84.52135	3	Devraj Concrete Ring Block Udhyog / Devraj Hardware & Suppliers
+70924bb853054f9a8b4257133ba2430d	28.61832	80.79347	3	लटिनाथ एल्मूनियम एन्ड ग्लास हाउस
+70a04251dd6d420b8f93a5ac6c4d6f7b	25.24881	83.35947	9	Gulf Retail Shop - A G Motor
+70ce88ccb8a64e5499cf392f53ea4241	26.45703	80.34924	5	New Nishat Road Lines
+7111ebcf7fc644f1a7fb2ad6470e01d7	27.56037	81.60593	3	Jaiswal enterprises
+7113946e3dde44cf8716216dd40f1263	27.17500	80.85828	13	Shriram Automall Lucknow
+715c536b43b1401094485ab2f617395f	25.44563	83.09135	9	Indane - Sai Gas Agency
+715f6d5ce1d14d5c99dd75e779b046a1	25.29042	83.44380	3	आराध्या उत्कर्ष इंटरप्राइजेज रामपुर
+718ed643f798419eb6717f96ef912c08	27.41425	80.12415	3	JMK Enterprises
+7194827252a94602b8387ee3d7dac94e	25.28687	82.42974	5	Fast Track Cargo - GOPIGANJ
+71ba2a5f23f0479e9d4cf2af0e0f3c6c	25.80299	84.74985	9	Vinod Machinery Stores
+71c436e773324b76aa7f1ac648fc016c	26.79820	82.47801	9	Verma Engineering Workshop
+7252e74aa6d64c71a39d2891d5d58b2e	26.45820	84.44134	9	Alijan Commercial Services Bihar
+725d6470e54e4d18b0fbb016e77b6744	25.49355	83.01907	9	Aryan Electricals
+726bd6749f7b40f29607de90cbab1b42	25.52565	81.86423	9	Indane - Shivesh Gas Service
+7390ef13afa44d9fafc1e79038f865b3	25.92395	83.93059	9	Prism Cement - Chandeshwari Building Material
+73adc452267a4e79b85b94c15bd83630	26.79684	81.01168	9	Maa Vaishno Steel Works
+73e07ec2fc38455d8963930b22c9a11d	26.77637	83.05635	9	Radhey Shyam And Sons Saraff
+73ebadcf366e4b6fb002c0807584f99b	28.05930	82.48099	9	श्री वराहक्षेत्र व्यापार सेवा प्रा. लि.
+740d5849ef3241d2a2306e087ce5fe68	25.46904	84.90777	3	Jan Awasiya Yojna By Satyamev Group
+74cec0fdf4be4e448734fec6fd937f63	26.83933	80.89486	5	Super Road Carriers
+74e25e05038845e491cbd9435042a797	26.79934	84.50643	9	Indane - Nutan Gas Service
+74e552565aa24595bc3d5a2b9e7b7eea	27.63912	80.73273	9	Goel Plywood
+74f1b8896549452aa32bf921716f11f1	25.98598	82.78163	3	J.k बिल्डिंग मटेरियल छित्तेपुर कुरियावाँ आज़मगढ़
+75069ccca6464f72821159653d9fee81	26.63881	81.76785	5	आलोक भईया
+750b66a2527b4b42874c25c0fc3013e8	27.10404	84.45969	3	Azad Ett Udyog
+7526735fa6634b169396ffe023e8abf7	27.68563	83.46561	5	Elite express butwal
+75726c26c8f04cc0b9fd4ff36e868c4b	26.55757	80.22660	9	Vinayak Enterprises
+75a470c69ea94c95a991df55a5fedf59	26.77984	81.80176	9	Aadi Shakti Saw Mill & Trading Company
+75c77f3c735c47b0b83a7c1b0ebcade2	27.86071	83.54607	9	New bhairav automobiles palpa
+7621ca3e2a7c4ec58620984e088f5ecb	26.85366	81.31842	9	malik jewelers
+7658ff0dd858472f81c8baad70bf6556	26.11240	84.91089	9	Prism Cement - Hanuman Hardware
+76abc47dac774e8f80bad0d027299ac1	25.28843	83.10595	9	Neelkanth Hardware and Steel Works
+76f68f882fde468e97134f13f7e8e9dd	25.73312	82.69204	3	मेरा गांव
+77122bb631cb44809fa9c44d0c4f05cc	26.78429	81.04095	9	Gupta electronics
+771ba13c3f11491b9dffcf67ee1bb9ca	26.64868	83.58846	3	मोहित ट्रेडर्स
+776457c426514a7cad58f06c71a66486	27.15386	83.75829	9	Hindustan Ball Bearing Traders
+777bf3dae42b43aeb1432f7ef637f977	25.57570	83.97326	5	DTDC Office
+7780eb5f5c6d4969a7fcaad109339a96	25.09846	82.80035	12	Dagmagpur Railway Station
+778142a71c7b494480f2970fa4e5c65a	25.78008	81.86021	3	Prism Cement - Bhola Cement Agency
+778d3601fb9f463f80b29a31e63cc4ba	26.77506	80.89710	3	Greenply Plywood (Maruti Ply & Doors) - Best Plywood Shop And Dealer In Kanpur Road
+77ce635a8fb54d14862f9bbed8209870	26.65794	84.20353	9	IOCL Petrol Pump : Raj Highway Services
+77d33bbcb6b5422f8daa9d5cfe7612d9	27.47537	83.46962	9	Taurus Chem Techne
+78261c6e112144d794d7e9f137878d24	25.06927	84.21072	9	Maa Sharde Ksk Rajpur-Indian Oil
+789eaeb8418e45609609ffa8eadb9e93	25.32490	83.00584	5	SRTC Logistic
+78abf0ecf1e649a7b2324a8c86a70d02	25.41686	84.23950	9	Indane - Arya Gramin Vitrak
+78b13db6d87743bd85a858e6ea1ee95f	28.65859	81.04878	5	Gaau Besi Logistic Pvt. Ltd
+78b9ca135470448ab069bd07b0438037	26.15692	81.80529	9	National Aluminium Amet
+79060aac731c4f0cbb26900f6884001c	27.49562	83.64807	9	Sardi oil stores
+79425e7b750049159c0aa0cb89ca67d7	26.56020	84.32601	9	Shubham Tiles Imporium
+7946bcf66bdb497c889bfaa56c199781	26.05208	83.16282	5	DTDC Azamgarh
+7a2a188e26a141feb746e50a6b7caef9	27.67263	84.33475	9	Hamro Metal Udhyog
+7a35554fcaf94c5d84764ebe85867315	26.06965	83.25704	9	A.R Star Enterprises
+7a50f2d1883643e9ba5d8919e452c2ab	26.03139	82.91343	3	Fine Building Material
+7af9398887554be48e9ce00cdc5df228	26.33571	82.94674	9	Subash Chandra Harishchand - ACC
+7b210e760322465ca990a3974aab8625	25.90210	84.04432	3	Kisan Iron Store
+7bcc81b5bafa47608dfc4b719cfe3aa7	27.27668	80.86359	3	Zeeshan Traders
+7bfa55ea994c477e9f55bcf5188dd4d4	25.78607	82.73882	9	Arab Jewellers
+7c308c9d82c6492d8076b5ac4444c52b	25.05688	83.79190	3	Prism Cement - Swarn Enterprises
+7c5aaf49d56b4cfaa0ea2e6458aa0267	28.22421	83.99002	5	National air express pokhara
+7c65d76012d9444ebbe8699e313143a7	26.46409	83.81302	9	हीरा लाल ज्वैलर्स
+7cb3ab6eb4e24301a45fa90c939c5af4	28.51641	80.13134	9	Jaswanti Rice Mill
+7cf1177aa1a14cbab39eff34b0af894c	25.93072	83.02958	9	National Engineering Works
+7d15c4b488634ed998f50a114a908aa3	27.53309	82.56191	9	Shahid Raza Brick Field
+7d64b1f607454248b572f6ba95a53f8d	25.96792	84.57275	5	Road King Logistics Private Limited
+7d907abc86de4a6d9379a292182a93fd	27.48825	82.31749	9	Monu Jewelers
+7ddd3238fb3d4bb8a433ac4b21349255	27.10613	81.61494	9	Kisan Enterprises
+7de78a6e3a3d44569af5002567e5a9ac	25.78011	81.16745	9	Indane - Budwan Gramin Vitrak
+7e60e6156453449eaa7f391bb9c230aa	26.48541	83.47571	9	विशाल बर्तन और प्लास्टिक थोक विक्रेता - गजपुर चौराहा - गजपुर कौडीराम मार्ग
+7e6a4f8629cc47368497d43e36ce48a5	27.39047	80.13921	3	Basant Lal Satendra Kymar
+7e833eab20794a5ba3cc37070fc3ddde	25.91763	80.80143	9	Gaurang Jewellers
+7e9cb13d5f3e4f02af0fe16db489a826	26.76864	80.90570	6	GATI Packers & Movers
+7ea4294d70f34aadab089a1c7d39a82a	27.10573	83.27574	9	Indane - Anandnagar Gas Service
+7eb2837c4a7546ccb6dc924a9d137cf8	26.39530	80.32535	9	Prachi Industries
+7eb6a5d92f4a4aeb8d54ef95dc052b4c	25.47245	80.33210	9	New Rajaram Laxmi Narayan Sarraf
+7edf48751e13490d9578b000b756b413	26.58589	84.90924	9	Prism Cement - Aditya Hardware
+7f205ff5f1a84235b78b3c7eed1f155d	26.00313	84.17171	9	shri Balaji Abhushan Bhandar
+7f380cd930974c21b6719ce31875993c	25.78471	84.74302	5	Maa Rudra Transport Carriers Pvt Ltd Chhapra
+7f75d8b0e6064230be2d9732f377db97	26.76073	82.15576	5	Awadh Packers And Movers
+7fab018fef6242f59795c105a0723531	25.94152	82.00415	9	Shree Motors Chilbila Pratapgarh
+7fb6ee20426d495297ab8b8c88a1266c	26.18252	81.24851	12	Dariyapur Railway Station
+7fe1e8c3b34c4e7388433dbe7515910a	26.97225	81.91516	9	Punjab Engineering Works
+800e7c8975ac4ff587aad29a618484f5	26.08250	84.36310	9	Birla Hil Pipes Retailer - Prince Mart
+8014ace710664a75998ca950ec92b6b1	25.74723	83.39509	9	Indane - Bansidhar Gramin Vitrak
+81028e7333a94189bdc3d7a3e76bf923	26.90565	83.08152	3	Mani Traders
+812ff692bd0940a184698fadb998acb2	28.25495	83.97922	3	Wishnuman Suppliers Co.
+815cb9314cbc432e868ed101b26ce6f0	27.00459	81.55133	6	Indane - Jai Radha Gas Service
+8175a4bf36e04a35a39b66f56d75aa6e	26.74881	81.74679	9	Shravan Kumar Jewellers
+81e1e8a598fc40f28fe4b2405411cc97	26.51899	84.70231	3	The PUNAM Enterprises
+8213dad0b1ad492e9c6b3feeed24e6a8	26.72226	84.22191	9	Shri Durga Trading Company
+823a1c19f0f74860bd24ab9c03a8f279	25.53665	83.70661	9	Indane - Reotipur Gas Sewa
+82470dac3f1748a48f50c20b7040fa3c	25.48350	84.01160	9	Niraj electricals
+8289618d4245486ea1644fcb6674d3a7	25.26760	82.54162	3	Ravindra Cement Stores
+82c9319234ce48048a484da8d49ca2b3	25.66126	82.73719	9	Maa Sharda Jeweller
+82d0a7bdd5c14328b58c3aa252dac99e	25.34299	81.90421	9	Gururaj Radiators PVT. LTD.
+830ca8f7315340b1bc7a9e0310c4f8dd	28.21656	83.98697	5	Squad Express Pokhara
+832ca4a2341f47cc9e137e2152849cc5	26.88531	80.99933	5	A G Communication
+834f06d24c634314a2662815198c092c	26.78838	80.89692	5	DSTC Logistics pvt ltd
+83b9818fad4f4cdcada8c3507fcee338	26.85300	80.99850	5	DTDC Courier
+83e8b32a95374997825b518efff75525	26.16520	82.36885	9	Eastman Batteries - Jaiswal Battery
+845cf212ddba4ca2b332dcaec3db0495	28.65278	80.45271	9	Kabiram Sun Chandi Gahana Pasal
+847f62f03cd64cd5a1b8fc1041e820a5	27.03010	84.88643	5	Global Imports & Sourcing Services
+84b3e878c8c142d398fd6ca4a5d41836	25.74848	83.38624	9	SAGAR Starter's
+84f90ddacb2a49fca89863a4012143db	26.43027	80.40346	3	Unique Italian Marble And Granites
+8532d27aa66841c48587c5058ee5c684	26.50546	83.78475	3	J.P. Jaiswal Building Material
+8548010b6fc04cdc8c01f11c0198a24e	26.80063	84.50538	3	Bhagwati Marbles
+8570886fa9f448cf85d9301e0e69cac0	25.84331	84.64668	3	Mahadeo Construction
+85bc6909f0b14fd7b3852627194ffc79	27.00001	82.73496	9	RR Soni Jewellers
+860351965f2c4429807f88bda923e240	25.92862	80.80295	9	Markoid
+861da2616c1544a1a2530308be706872	26.30041	83.77698	9	बाबा ट्रैक्टर्स बाजार देवरिया
+862a60e3e3bc4dada6a9cfe54de31178	26.74507	80.48122	9	Prism Cement - Maa Manshila Cement Agency
+86d36f65386a45118b161285b7854a40	27.17867	82.93263	9	Chaman Agency
+875141833a164617b63398dfe6d33a66	28.70264	80.58957	3	Rathi Enterprises
+880854d8b8b44c4e8cc0c4d34025b481	25.48883	81.57976	9	Indane - Charwa Gramin Vitrak
+8810ec0bab4a4fd6b79c27b982affc92	25.58170	82.19320	9	Prism Cement - Ansari Cement Agency
+8820e17d0ebe4301bce0a7a46f2f4546	26.53131	84.76086	9	Ansh Enterprises
+88656939e8fd4d89b89e57e80d4dc03d	25.88264	82.43763	6	Indane - Chandra Gramin Vitrak
+8922ffedce3849d2b79138115604d8b3	26.14527	80.16971	9	Shriram Omar Sarraf Jewellers
+8957187f0d4b4e0aaf3486e04ed8c7cb	25.94520	80.83831	5	Laxmi Road Lines
+897419ad84f94f698fb2b51c0a824255	25.51812	84.73900	9	Prism Cement - Maa Sitla Traders
+899ccb6d4deb49fea3f1afffba44061c	26.52998	82.13363	9	Tripathi KSK GolaBazar
+89ad07c710eb45059bb78e7dae784a3f	25.94037	81.18235	6	Indane - Pattishah Samrat Gas Agency
+89de75095130417696ce006268dc0fa1	25.58531	84.72508	9	Kamal Polymers
+8a0e4a04666344f7be3e9958aaeed0fd	26.17912	83.66958	9	Indane - Pratima Gramin Vitrak
+8a376d5043564389a968c60c659d1156	26.88022	80.79972	9	Indane - Kakori Service
+8a3fb67b3bb34ff1928141f98a82fb61	25.24011	82.94786	3	Swami Building Material
+8a4b672c4ecf48c8aff6cdf3afaa1ccd	25.44920	81.76584	5	Baba Road Lines Transport
+8a544d5036574b728c837d778858d527	25.16489	83.62426	9	Shubham Automobiles
+8a5e9fb1822741c5a5adb162ae566a1b	26.76882	81.10032	9	Prince Plymart & Interiors
+8aa5066779f14c5c90c0cfc88bd3b499	26.30288	83.07564	9	Indane - Santosh Service
+8ab31d28b53d40c980468710ce8d97d8	26.74602	83.52730	9	Indian Oil Corporation Ltd.
+8ab703c29f85495e990c9cce94134744	28.09579	84.08650	9	Pokhara WASH Industries Pvt. Ltd.
+8b0fa45ccbf0438ca377f73f74176a8b	28.26568	82.79296	9	AG Smart International
+8b1aa3ba92444426afbab43f50e765aa	26.87383	81.01447	5	Satnam Communication - Authorised Channel Partner DTDC - Lucknow - GomtiNagar - Vibhuti Khand - DTDC Courier Services
+8b58593ca0a1463a80a565da55fe7ab3	26.44567	80.33718	5	Shri Mahadev Road Lines
+8b90a9ed595f48949c89a7a5d5cd3f0a	25.04144	83.59116	3	Prism Cement - Atul Steel
+8ba4285acef749c28df1d9a694cbf094	25.43308	81.84261	5	Amit Road Lines
+8bab0788fdbc49d59fc470ad4e67a150	25.35820	81.39966	3	Mo Harun
+8bb98575d39a4bbb8a69395ba471d603	27.11491	80.14844	9	Indane - Madhoganj Gas
+8be0acfae227475d8299f47a63c2e78b	26.23386	81.24162	3	Heera Traders
+8be2fd588147423b8507b24aa922e8b0	25.93328	82.00423	9	Maurya India steel
+8c1b020c175e43d3b9186d34735b8dd7	27.98063	80.86310	9	Indane - Shibra Gas Service
+8c48e04115e4427bbdc06a45bd514014	25.69832	82.73371	9	Indane - Jafrabad Gas Service
+8c7a751dd6954865bb517d75afc3ac36	25.58814	84.93036	9	Parwati Hosiery
+8c80f8f7c7894017ac4d9c3cd34f6df7	26.48145	80.34563	5	DSV
+8caab619e2184a8b85c61b6bedc14903	26.75510	82.14137	5	The Bharat Transport Agency
+8cb2eb7a866d4dc9827cd0c444d0ceb8	26.64120	84.90310	3	Tirhut Enterprises
+8cf92c4049bc49aca16e49e8fe1493d2	26.05294	82.68677	9	City Gold Shahganj
+8cff5346017a4a2788b44d2b27114477	25.49661	84.74079	9	Indian Oil
+8d258711d3c54538899b001f40621ff6	26.74743	83.23263	6	JK Truck Wheels, Indian Tankers
+8d285a7b1d6d496b9c3547f2785a189c	25.90362	84.74654	3	Raj Enterprises Sheela Complex
+8d4b034c6d94435887ff2dca5e154e45	28.58787	80.41204	9	Eastman Batteries - Jai Durga Battery Service
+8d6ee58b8d18463d8be21451ea958041	27.54267	83.05452	9	Raju Electric Center
+8e0c7fc3de91413bae81ceca20adceaa	26.22039	84.36928	3	Sita Ram Marbles
+8e32a2acf61e4a61b264f9f9f1a7c78d	25.76912	82.30381	9	Indane - Faridabad Gramin Vitrak
+8e48fdeeb72547de9bfc885fde866396	25.56178	84.67250	9	Panna Jewellers
+8e4fd1519086482297f18604635ff395	25.33356	83.01382	12	वाराणसी सिटी रेलवे स्टेशन,अलईपुर
+8e6a0d6fbf8c410fa9c5a8ffd060aa30	26.76128	81.73713	9	Indane - Rudauli Gas Service
+8e957fcc4ac440559b571a6821e3c1a0	25.96596	82.57513	3	निर्माण ईंट उद्योग खुटहन
+8e97f0df419d4d839bc383ae22a23ae2	26.84277	80.94367	5	Packers and Movers Lucknow
+8ea76578d4314ff599d6b52b210f65c0	25.37679	81.86666	12	Chioki Allahabad
+8f925cdde9334e569bdfb0b702ca1082	26.16050	81.80054	9	Rajesh Masala
+8facc34d346740b7aea79a41eab69f6f	28.42925	80.80083	12	Rehta Railway Station
+8fca5e146a5a4e5bb62135601a49ac47	27.70599	84.41521	9	Nepal Material Handling Engineering Works.
+8fde30c19e7b460f9350b87b3d23cb34	26.88325	80.97851	10	The Master Packers & Movers
+902ceb5141a24cf9acb88b5f7d08344d	26.50123	81.53748	9	The Orbit Enterprises
+9050a03d76b048da89eb6958bd5aa1d0	29.57745	80.24166	9	Devaashis Wood Shapers and Suppliers
+90861465da304362b26ba2a64bb44e7b	25.57632	83.97827	3	Greenply Plywood (Agarwal Ply House) - Best Plywood Shop And Dealer In Purana Chowk
+9175dedca12b4791870d1de92015bbc1	26.21863	84.34769	3	Siwan
+9178f09f006e4c2b84c7f04be78da4cb	27.13290	81.69619	9	Indane - Sakraura Gramin Vitrak
+91855a149c274ab187162de4313879b2	26.80921	80.89956	3	Amit Plywood and Laminates
+91a63c60dd614e62b84d843da7d45404	27.64151	84.12744	9	Shree Mankamana Aluminium & Steel Railings
+923e460ac698409290aa43d49e0e542e	25.16342	84.15781	9	Suresh prasad jewellers
+9244954c6af74386bf74d2ba4e2afe77	26.42699	82.53311	9	R.A. PAPER CUP Industry
+927ab0adc75046e2adfb9d472691e989	27.71017	80.90142	9	Indane - Laharpur Gas Service
+928389c0245d4e3aa32d93adfa29dad1	27.41339	80.12483	9	Shiv Shakti Iron and Steels
+92d16e4b743d44e69c570a440b773807	26.60596	83.81691	9	vishwakrma Trunk House
+935a2bccc37f4740b2e5084d5ff45379	25.95365	84.95170	9	Manaise Electronics
+9376ba3d28c64679be881c4427e6e162	27.19220	84.51497	9	Prism Cement - Amit Enterprises
+93835c116df64d1c92ddbce1d25aea14	28.42011	80.95170	9	Indane - Virk Gas Service
+93fba3f77d6344aaa39f141e1058eacc	26.87753	80.85453	6	Prism Cement - New Hindustan Cement Store
+9420b12f213e4055a493db3fb0fb6443	27.01885	80.92364	3	Vijay Enterprises
+9435e8f1757f430c88f3bf925f280e43	26.35220	84.69934	3	कुम्हार ट्रेडर्स महम्मदपुर
+94617894e94a4f55b109e67b5de762ea	28.19157	83.97118	9	Nitisha Jewellers Sun Chandi Pasal
+94b015addad04db593b97d4e61481290	26.05930	83.05604	9	Shraddha Electric works
+94c4eb9c86f740a184f737824d461408	28.07693	80.46726	9	Vishal Jewellers
+94f3ed73807e4a83a01527909aa76ddf	26.55000	83.15000	9	Anuma Masala
+94f677702efa454a99206715c1c3b0d7	26.79609	80.92295	3	Sindh Hardware & Ply
+950dbe41d35c4317b7c85b23a0f86e76	25.81041	83.00162	9	Indane - Shanti Sudama Service
+952a433b4ba649038fdc062adcc10ab1	26.20297	84.38659	3	Singh Traders
+9543dc1f863845c899e5b34581b0167b	26.83731	80.92247	5	Rajdhani Interstate
+9546b930c262406c908954744ae414ea	25.46213	81.82374	5	ekart Logistics
+955021c422d747f290dd8e8b035a52d8	26.13422	82.22371	3	Om enterprises
+95657ac15bff4cabb1e95e2d7f9269fe	27.58009	80.71564	9	Aman Steel and Iron works
+95c0462ee2e549ed9136846909f0cdce	25.31663	80.38825	9	Indane - Dada Griwan Gramin Vitr
+95c50a21f4aa4b07b085474f27f5f8a1	26.11603	83.54430	3	Ansari Traders
+95c9665d714443e1afc99589fb06cd10	25.57540	83.97477	5	New Dhillon Star Carriers Private Limited
+9610a412e26c45059cc7bd25daa14cb6	25.79673	83.66696	3	Prasad and Sons
+9663b66a3a1845df92dcc0a36ad34319	27.57048	81.60026	9	बैजनाथ प्रसाद कृष्ण गोपाल सर्राफ.
+96696cf4b11e4e3e9be8d61d28f83db7	26.80879	82.72112	3	S P Traders
+966d4c67c3d44c97b510015226bfc470	25.59917	83.60018	9	Samar Construction - ACC
+9679774478b44825b12a5b02d6f19f10	25.26106	83.10035	9	Archana jewellers
+96fa295031324bd78f985cca9d12a2e9	26.78146	80.97454	3	MK Traders
+97145802926b40b1b1b356350a859246	26.87371	84.77702	9	Indane - Maa Savitri graminvitrak
+9776be4c101d47cea35e1e5770bb7b86	26.38738	81.12676	9	Indane - Suyash Gramin Vitarak
+979eade8f6d44fdfa1586f171044d34a	25.58942	83.57896	5	Dtdc Courier Service
+97c07af4d403481585ed110f6cc0d4df	26.13590	82.04384	3	Utkarsh Traders
+97c089eeb8214cd28ebff45d60f4c819	26.23023	84.15006	3	Navneet Traders
+97d93da4554240f98287ab3d77f61d47	26.77720	80.89928	5	Parth Logistics
+97da5283f9704a5594dee41307dbcd41	27.27273	83.25529	3	Rai traders
+97fd04b8d38f4594be9468d8263803bc	26.33134	84.66603	9	Bharat Sugar Mill
+97fe84c9933b453c9f78fa2c1ce983ca	25.91331	80.78794	9	SF PowerBay - Anwar Battery Service
+9802527eef6b49c9987cff2b9bf2dc25	26.21072	82.11363	9	Five Star Cooling Center
+982ef1c117d548ca9dc3be24c86c50ec	26.80464	84.53953	3	LTI Wooden Products
+9848e78d5d31431585ca4c180c508159	26.47355	81.57587	9	Shalimar Pellet Feeds
+98729ac0b38f43189da8e3a69b6c5da8	26.89226	81.01729	6	Prism Cement - Dharmendra Kumar Singh
+9888d125c02e4c19a859b48a21f85c9c	26.06635	83.18644	3	Khuswaha Cement Agency
+991c9b9f6923481f8c47c320d842ae76	26.74150	83.75210	9	Exide Care - Gupta Battery Service
+9927f7f5b83549be8fa17373116c17f6	26.77478	80.89896	3	Dharam Tiles
+9975ca658cd640669321a9919d0d9d4d	25.90579	84.59453	9	Vijay Jewellers
+99785f60414a44aea6d6eaebf5ac6106	26.53342	83.41129	9	Indane - Pramila Service
+9979488880084aa2baf6f393cd243f7e	25.12332	82.56461	3	N K Enterprises
+997fb2db1957478db1aede8c42ffd532	26.47871	84.23439	9	Livguard - Singh Enterprises
+9994c438e43c4d80ac804ceefb0edd4c	26.84936	80.94900	5	Essess Enterprises
+99b7f3b116594d9ca58205efb7af7f7e	27.02499	84.68425	9	Shree Ramashish Prasad Jewellers
+99ed9d30d58e42bea18cd76dae65d769	26.39332	80.38227	9	Store.arionna
+9a3e8816b26d47f295c5e01674c9e0d0	25.66894	83.30396	9	Indane - Bhagy Lakshmi Gas Agency
+9a4e5391d9794808b2eb10ff9e16d7e9	25.10387	84.11681	9	Indane - Abhay Service
+9a7668a3bb4c4c0cb28bcf4538f4a8a7	25.69029	82.41138	3	Palvanshi
+9a79010844524a0fb35be38fda620ed8	26.74471	82.07840	9	Taj Bricks
+9a7d188a422d4937bb4adb87afbf6c91	26.85845	81.00690	10	DS Packers & Movers
+9ab56a6e5b0b41b081873742038a6986	26.79856	80.90005	5	D.L logistic pvt. Limited
+9abfb92641fe450d8fd7c99170463b64	25.75031	82.70092	9	Royal Enfield
+9ae657f8bcb44d6eb4d815cc4e4bd3e1	25.04944	83.60460	9	त्रिदेव इंटरप्राइजेज
+9b08a8af240f45209bb1d2c14a5e25a2	25.79352	81.09429	9	चंदन आटो सेल्स
+9b354dde6e4644f8af5d32a884d3e56c	26.16560	83.68570	9	Indane - Shaheed Paras Gas Serv
+9b4fdbe8a58b421388e2a6ec2abfc15c	28.00221	81.29126	9	Indane - Ambe Gramin Vitrak
+9b9988df122146bf9186573fc0116901	27.68330	84.43330	3	Subham Traders
+9ba464a16fff4e0898b4737cc65f9896	26.88392	80.78018	9	Softline Mattresss
+9c4ab0aaca6e4caabe964e8c9cf1caf4	26.48603	80.26417	3	New Baadh Ganga Steel Works
+9c710c059e204735b7532514b72714d5	26.10466	80.35962	3	Gyan paint store
+9cf3327b51b8495990e8f87cfcc11f9e	26.86514	84.34763	9	Indane - Neelanjan
+9cff6b2c73c7458aa7e44a56df37e16a	27.69177	84.42438	5	Saathi International Courier Service
+9d4d5627b134472fa4a8166d8e3e286b	26.91327	82.52172	9	Indane - Tulsi Service
+9d523ecb477c4a91962f694e37eb1c97	25.43607	81.76556	3	Prayagraj Marble and Granite
+9d71dba8bf07480e8d7f10002ec5169a	28.17667	84.01512	9	Binit Metal
+9d9c6c7006b140dfab092cd9f76e3e1b	25.32768	82.99892	5	Mangala Road Lines
+9da39fe1d42446a1acb4c974434aa7e2	28.22058	83.99482	5	Darshan Transport
+9e392295602141abb2316cd63c0eddaa	25.24110	83.05781	3	Sandesh Building Material and Sanitary Wares
+9e66d8e5df324f4db37db30ee94a6a67	27.57084	80.70758	9	पूरन लाल ज्वेलर्स नैपालपुर लखीमपुर रोड सीतापुर
+9e76dbd060064031b4095580a6475dc8	27.01344	84.87249	5	Kamal Marketing
+9f6b7fa7abf045d1a2b237f36036898b	27.76179	80.72939	9	Hs Namdhari Enterprises
+9fb33ae6b9c84d0aa09db65ebb926ed1	26.99945	84.87576	9	Sharma Grill Udhyog
+9fc0a7aff5de46eaae1bd7d974310574	25.77200	80.58575	9	Indane - Korrakanak Gramin Vitra
+9fc6ab28e4c44b9bbfceca8745f38d3e	25.83911	83.39102	3	Swastik Machinery and Hardware
+9fdabf73f5bc4c55baf2ac2696f18f97	25.13524	83.01798	3	Ekta Building Material
+a001c77fb1084cdab9f0a34bddf155de	25.62403	83.75857	9	Indane - Shri Visharad Ji Service
+a084a060eb1f441398cc68e4c88c8d81	26.54784	82.24294	9	Indane - Manish Gramin Vitrak
+a0c6e490117b46f0ad0a7e864e1035b5	26.90364	83.97906	9	श्री राम ज्वैलर्स, पडरौना
+a0cec6e2403844e38632c0fb6b10df61	26.46706	83.16298	9	Eastman Batteries - Manglam Electric & Electronics
+a0dbc5f5492d4512805727cee270d62c	25.38727	82.56804	5	Patel Integrated Logistic Limited
+a19a0d6656604a619dc05cc563006350	25.54898	82.58464	9	Indane - Shree Kailash
+a1b3c879981741b5a3643bc08508b164	26.77744	82.71500	3	Shree traders
+a1bf844b0e1a4b5b8983100c4d945b82	25.98256	83.25558	9	Indane - Dulari Gramin Vitrak
+a1c5bd7069c64bc99a7bf2dfdab80f62	26.80369	83.35246	9	Indian Oil Corporation Ltd.
+a1ebd69a5d484f9cb621692a1e0c81ec	26.93758	82.50195	12	Babhnan Railway Station
+a1f2fb6e95b94c64bca0b45d60e15476	28.94801	80.26541	9	Gaurishankar Multi Industries and Trading
+a24d463e406340398c5aa775b36668d3	26.73666	83.65532	9	Indane - Alok Gramin Vitrak
+a27a0573ade24a56b5ec9b265350ccee	26.92227	80.70891	9	Rajendra Kumar Verma and Sons
+a2b2a3bfc7a04653a1acc95db7d65f5b	25.24759	84.18381	9	Shree Mahaveer vastralaya Natwar
+a2dbd645db704c67be310183f69656f6	25.32320	82.46096	3	Prism Cement - K.R. Interprises
+a2f1d120c7194a7191aa6c3bc1dd27bd	26.42083	80.32056	5	Bombay Gujarat Roadlines
+a2f939acce994959840d5027a34898d9	26.49592	83.75686	3	Krishna Building Material
+a425f4df93394c219f4f63436e4e2b7b	25.22871	80.92298	3	Shiv enterprises
+a42e71d151c54a97842173fdae6b03cb	25.59505	83.59801	5	Raghav Transport & Packers and Movers
+a43f56db6ef641a7af2ac562dfc4e1d7	27.01461	84.88610	3	fifa tiles & hardware
+a4a16353b3ba4e69ba47fe26e65ffb4f	25.23650	80.66408	9	Indane - A M B Dubariya Gramin Vitra
+a4b577d57c6743538f6a5a0e07afbf09	26.46324	81.11551	9	Indane - Pappan Gas Service
+a4cd87d114cb4d528d2693dfc71e3695	26.29975	84.92499	9	Aluminium House
+a55d18cfcfd743a6b389ff66679e70a2	26.39563	80.40107	5	SONA Packers & Movers
+a5d3181b9db84fee8d57f5243a485155	26.83746	83.05934	9	सीताराम सर्राफ की पुरानी दुकान
+a5eb806e1ad546b69bbb4603a3795bdf	25.01344	84.02618	9	Sri Ram Fuels
+a685fabfbe984abebe07caa3a2134706	27.13870	81.96307	5	Overnite Courier LTD GONDA
+a6a983a4597045629afc7ba47486c716	28.42547	80.57852	9	Baranwal Jwellers
+a6b6f55a868c4df097ff79eda3738310	26.74907	83.40449	13	Prism Cement - Singh Cement Store
+a6c3be03324247329be38ee0378c702e	26.92711	81.20040	9	Shayam Mills
+a6dfcc36f78542d1945c7bfa96a97299	26.44973	80.29438	3	Ashok Trading Company
+a7437c430b3249c7879846858264383f	25.56091	84.45220	9	Indane - Amrai
+a7fef7019c7847838b1c909a75a9a594	28.21663	83.98634	5	BNB Logistics
+a81c6c85471e4dbeb12739539fd9a874	25.39170	81.87076	3	Singh Traders
+a82cf3f2416c4b4d8e47c5923ab881b6	25.04258	83.56654	9	The Machinery House
+a84a4b63b8144aedad52af800363aa09	25.70841	81.25116	9	Indane - Shiv Shankar Gas Agency
+a8680ac518934daa8ef92df3669c461d	27.01272	81.73482	9	Meraj Iron Traders - ACC
+a87e81557d894bfab4582443714d64fa	25.78765	83.95663	9	DDS Eta Bhata
+a88aa6f309bb4998948fc62589f34e8b	26.87776	80.92098	5	AZ Globals
+a8b7915be3e94191b8374a6bd24828f6	27.67827	83.39877	9	Bhagwati Machinery Suppliers
+a90e33f246e84898b28fc946e29bfa9d	27.47339	83.62236	9	Peak Technology - NEPAL
+a91a6d84e41f4b278d61379d81019d3c	26.09042	83.19610	3	Azmi Tiles and Building Materials
+a98996c5a2ff432f889ac8305ce536c8	25.67096	82.83108	9	Bharat Petroleum
+a9a5da04658e40fabf6c5e3ce2329196	26.73594	83.69975	3	Barnwal Building Materials
+a9cbec4a0e7248d59823f1e878c32335	25.37051	81.50057	9	Indane - Madhur Gramin Vitrak
+a9f5fcbc995945ac939885279784a1b7	26.57392	82.37791	3	Pragya Building Materials
+aa13ede174744d72ad5acd55db342247	28.23690	80.86237	9	Indane - J K Sakya Gas Service
+aa4a26a307a749418d7011d64705ebc8	26.71305	83.87665	9	Indane - Mangalpur Gramin Vitrak
+aa73b508f7104c338d128e93a07a7311	27.68736	81.60324	9	AK Industries
+aaabe8a53fb74c47900075fcfe3ff1c1	26.49197	83.39178	9	Nebulal rajendra Kumar sarraf
+aab2223b2cd54ae9ba21d18c671654b0	25.28246	80.58465	9	Kishan Hing
+aabb6224da3e4c0193995f6faac57a6e	26.00135	80.92907	9	Indane - Shastri Gas Service
+ab59140a66b34e8b93205a2bb42a0729	28.20352	84.00492	3	Pokhara Terai Itta Supplies
+abb1ef4b874b4eb6b5054b4aeec1f407	26.55066	84.66525	3	The PUNAM Enterprises
+abb732f33d71495693ddeb788ed339e3	26.74882	81.74680	9	Awadh iron store
+ac32cf38ea2d4cbf830bedfa41846aaa	25.03935	83.79972	3	मां विंध्यवासिनी इंटरप्राइजेज
+ac397800d3f94f24b05b6fa4fe55022f	25.84914	84.88415	9	New alankar & Sons
+ace99fc584f6424f9322899d0f92911d	26.88418	80.99871	6	Castrol Auto Service -Pratap Motors
+ad033bcb0b9f45d9be5d00bc7da3edcb	26.48016	80.18992	10	Shri Visham Packers And Movers
+ad2ffd14e21741889dff7a72cd3a28ae	27.53868	82.42213	9	Tulsipur Sugar Company
+ad34dd6b5ecd4645a9fefa359357ba29	26.28184	84.44465	9	Sun Bricks Udyog
+ad3e6d9e8ee845618929c91fe774690f	25.33486	83.00577	5	Dtdc Courier & Cargo Service
+ad4f4830df4c4855a04813a63c1a313e	26.91088	83.94144	9	Prism Cement - Sahu Trading Company
+add03c3bf610459f84fea00ec41d83d7	25.14625	84.63391	9	Laxmi Industries
+ae2d9e24dff041f7a0e07b747a869e42	29.59036	80.23499	9	Laxmi jeweller pithoragarh
+ae38e2bb87994ed0a7a48eb07d1082ee	26.87182	80.97708	5	Shree Hari Om packers & Movers
+ae46f33be0b44ca7a011aa78cc249b6c	28.20944	84.00199	5	On Way Courier
+aebe2c4a49ed4c1ba2986c704a87b021	25.93880	80.14307	9	Exide Care - India Auto Electric
+aef886be91fe4918aab6ab99f7df4262	25.68267	80.08860	9	Prism Cement - Maa Vaishno Traders
+af259a8821bc4717bd4f51463001cbb4	27.30323	82.97218	9	Indane - Mahla Gramin Vitrak
+af7200526ceb4c27a4bfd039e3c77906	26.77914	80.88760	5	KRL Logistics
+af7db5eaaf9d46a9b19c38599b57a369	27.77034	80.72929	9	Laxmi Narayan Gas Service
+af7f0f0a648b4d8a8357f2a5d979fc17	26.73447	80.96271	5	Amera Exports Private Limited
+af9c88ca0ff247d6b21e47b7ecac16f8	28.38297	81.83381	9	Rolpali Gold Palace
+afa3ebd435554a51a4d2f7d3dce659ed	26.88585	80.98317	5	New Lucknow Packers and movers
+b036a8fb5228409a8b500a6bdf641cd7	25.49062	84.23861	9	Indane - Dhritvan Gramin Vitrak
+b071c07dd66145589b1bca02105965af	26.61976	80.64928	3	Quba Architectural Products Private Limited, Lucknow Office
+b078ad6fb07e4ce7a489a1e6fb510d8e	26.35179	84.61761	3	Aman Building Materials
+b0e3a93a4dba46e88b2bd52a96e597e6	26.39324	82.55777	9	SF PowerBay - J.p. Batteries Services
+b1113bd4f72a4e3abb76525c175bf112	25.57925	84.79167	3	Biharhardwaremall
+b1bb0454647948dca701477b604b6879	26.51808	83.40080	3	Yadav building materials
+b1f4a16ebe5843a68f3b68c67ea6dae7	26.78307	82.15161	3	Abidi Building Material
+b1f4ced38d3e4483a3fb37ea05e2edfd	26.82734	82.27669	9	Ramdutt Jewellwers & Electronics
+b1fb8b72a4c345b0af1c80b6d7a99ac1	26.46941	80.31510	5	DTDC Express Ltd (New Satguru Services)
+b2aa968b6ef04c7db4fd6c5aa80f71a0	26.17948	80.95784	9	ABS trading compny लुब्रिकेंट
+b2bda4cae38d4a98b26bd74957fe7697	25.79292	82.99702	3	Daroga Yadav Building Materials
+b2e3397b7d594bf581fd93d07dffa281	26.78080	80.89160	5	DDC Cargo and logistics services private limited
+b338043be3a0433b97e8166c0c8ace59	27.41095	83.21564	9	श्री राम ज्वेलर्स
+b339ea770093445b9ad043302fb1be07	25.25314	83.34221	9	Raju Saw Mill
+b33a1e2d67454b62ae2ca5dd5bf8e248	28.60072	81.61935	9	surkhet
+b35efef2fe5640c58b21a29f16062edd	27.95135	80.77223	3	New Govind Enterprises
+b3e7f1c3983f47419b80fa3530727a81	27.75881	81.09714	9	Indane - Maa Sheela Gramin Vitrk
+b470e4dc6da7444c989549ab611f94ba	25.31760	82.97393	5	Darcl Logistics Ltd.
+b472d7a9df754cfd98bd8d3f0613cd90	27.47748	82.08912	9	Indane - Chakwa Gramin Vitrak
+b48bfe1642ef4885afe28ded2cf9a17b	25.78233	84.77215	12	Chhapra, Saran
+b4ad0ffadb184e559fda24c60000b9e5	26.83984	80.93490	5	Wahid Enterprises
+b4b15f7498d64d68991e5a3e7f22a887	26.85853	80.90246	13	Glocery seller
+b4cba467b65f4f748f280051ae1021ec	26.30518	83.89234	9	Kanchan Kumar and Sons
+b4dcecb7a86f47a784ce52bda6b8fcab	25.84661	82.92557	9	Exide Care - Om Battery Service
+b51fb99f56644a7eb9d3e8206af59e4d	25.09318	84.12149	9	Indane - Ghordihin Gramin Vitrak
+b54a6ab0de984bddbed9398b2ec6783d	25.11296	84.81173	3	Prism Cement - Maa Shakti Cement Bhandar
+b577b9da7ab84b2f86722dd74f57d788	26.47153	80.31374	5	Kinship Agency Pvt. Ltd.
+b5e21e9f27e54203972d43368325bd06	25.07367	83.54724	3	Prism Cement - Bihar Traders
+b618d3df0f9b45ed937c33b61da7bfd3	27.35091	82.35074	9	Surendra Krishna HP filling center
+b62449fa3208451f86c91af79c264065	25.03223	84.41461	3	Sri Sitaram Enterprises
+b6261f2c760c4793aaee3f72ca45b9e3	25.85322	84.09209	9	Prism Cement - Kumar Cement Agency
+b62679fefa7646f4bd71c674ee56d0e3	27.14551	82.91549	9	Indane - Satyapal Gramin Vitrak
+b62d862444b546d8b08357c17b33ce56	26.94214	80.93534	6	Tata Power Solaroof - Rakesh Kumar Dubey Agency
+b648547a6cd74f6791ba56de83f0977f	26.73170	80.35516	9	Exide Care - M/S Guddu Battery Service
+b6bb5c6a576546a980afa93747adc141	27.43544	80.23732	9	Indane - Tadiyawan Gramin Vitark
+b6bcc3611a0b4b3b91a544c9a2446414	27.25630	83.08251	9	Prism Cement - R J Ramajan Traders
+b6e2a15bc53743dbba59f7f4dc50e073	26.39440	80.31421	3	Bhadauriya & Company
+b709d54bda2048dba6ba690149791fa5	26.76602	82.40928	9	Durga Prasad Vishwanath jewellers
+b75a9ad1c4dd4f14ab0a2f695b036d1b	25.58907	84.33956	9	Indane - Indrawati
+b7970cb6a8e045428edb2f0ca33c8dff	26.46782	80.35966	5	Bluedart Express Ltd
+b7a98a575a7544bbabea6e60c2dce6cf	27.22973	82.97873	9	Indane - Suparaja Gramin Vitrak
+b9017ce9942741fca7a1f0f91fa3b545	27.61307	84.56484	9	Nava Puspanjali Copy & Stationery Udhyog
+b903933a5ad74939a8163e273546fdf0	25.29050	83.10294	3	Bau Sahab Enterprises
+b92a2b45268f42409d3117f39ee1c74d	26.03186	80.41976	9	Indane - Yogendra Gas Agency
+b9694dd420ab449397c074196ce74cd7	26.44377	80.33905	5	Pawan Carrying Corporation
+b96b8001213247fe8fc506a372d3f110	27.43373	83.42758	3	Balaji Timber And Ply
+b97bf4301cc9410280c476f3bd1a0251	25.84661	84.37745	9	Indane - Gautam Sewa Kendra
+ba2603ff33c84f29931dcde2e10a9da2	25.30447	82.95581	5	Packers Movers Varanasi
+ba529f12ccbf4478a92d5511a66d50e1	25.39571	82.56018	5	Ziv Logistics and Shipping
+ba8e79461aff4dc7a870d259a4621580	25.24314	84.27544	9	Bharat Domestoware
+ba92c80306de45258355805ab5a6033c	26.32045	84.21214	9	Indane - Malti Gramin Vitrak
+baa3b5526f7d41c6a48cd9d440e9fb98	28.51525	80.15047	12	Puranpur Railway Station
+bad11ffb546e4ce19943d2b68a4bb0bb	26.73641	83.65557	9	D.N. Singh trunk House
+bb154af5d44740ecad1ad63c74adb1eb	26.13121	81.91625	13	Indane - Anshlakshy Gas Service
+bb9f9e4697d44f4da722df70197af790	26.76129	83.21561	3	श्री राम टाईल्स एवं मार्बल
+bbbd8139323248d4a32834b2455adf67	25.51383	84.00169	3	Shiv shakti enterprises
+bbcbbeeb150a4310b6515acc671d47ce	25.16105	83.62935	3	Kajaria Exclusive Showroom
+bbd83c651d524518bba17e9e006f791b	26.61612	84.72258	9	Indane - Gokarn Gramin Vitrak
+bc4233ebe30b465a9165715a6275334c	28.13330	83.88330	9	Uttargaya Oil Traders Pvt.Ltd
+bc441ff4da0742f2b131bd0e03bffa1d	26.12903	83.84130	3	Rayyan Building Material
+bc766af2cba04031b708250cf4542bd5	27.97577	83.12834	9	Aayava Petroleum
+bce499f59ad749868caaada3ac8dce7d	26.53364	80.46618	3	Sahu traders
+bce65312725c47fd8b5f2026640c554b	27.04422	84.23856	3	Ocean tiles & sanitary ware
+bd103d06d394425cb7a384d4958e4dea	26.40905	80.08698	9	Frontiers Springs Ltd. HQ
+bd897eae66c44325863ba12cb2afb7ec	27.47169	83.46445	6	Naveen Associates
+bda241aa81514af3b30a2816258060d1	25.88290	81.48482	3	755 Bricks Field
+bdab29f8a4b04d8e8f7ccf53b2770619	25.66456	81.32873	9	Arun Petroleum
+bdbf61c0b5e24af3be3ca91af20734a0	26.90880	80.95607	10	Manglam Packers & Movers Private Limited
+be2d0e8b00aa4c5bbfac23b0cdb9428f	26.69582	81.25060	3	Pal Traders
+bea49b7db9d3421c97ab6367f031610e	25.80397	83.55721	9	कान्ती ज्वेलर्स
+beeedb5c8eb84c6ea133243dc67ef644	26.50030	80.30783	9	S M Industries
+bef08761327b491faa9491c63a65b850	26.48625	80.26902	10	Speed Indian Packers And Movers
+bf057c4271994a65aac7c0c02a9a95e2	27.06307	83.99556	9	सुन्दरी ज्वेलर्स
+bf4dfbfca90b49beb48bc33820f1d1af	28.21193	83.98516	5	DHL Nepal
+bf50e5bfe745494e94fff33eeb7a4a12	27.13057	81.69665	9	Indo falcon fuel center
+bf97999a24b04f3196b72249a906f7a5	26.42954	80.11799	9	Confide Forge Pvt. Ltd.
+bfaee2647c1f4de69feb3230952bc56b	27.56562	83.71412	9	Bhari Enterprises
+c0288144267f4d0c992130f2e77dd2fe	26.88031	80.99169	10	Anant Packers and Movers
+c0787303d7e74354b79858c96902a93d	25.16619	83.62509	9	New India Steel Company
+c0b49cb8a8a44279a4366b8a74806d3a	25.64308	84.99934	9	Indian Oil Corporation Ltd.
+c0ba84b4409241a58f48cdef6205a2b2	26.21641	82.00518	3	Laxmi Traders Hardware,Sanitaryware and Tiles
+c113ba924a6a4b02862b5dac15a39bdc	27.31939	80.00450	3	अम्बे ट्रेडर्स
+c114d88471444c72b5a80e293e33df7b	26.87357	80.92839	5	M M Brothers
+c12017660a234c52ba3dc1de1227f51c	27.92484	80.79299	3	Anika Enterprises 2022
+c16e667e08834b98994b37dd1d366a78	25.23424	80.92727	9	Prism Cement - Pandey Cement Store
+c170723de00f46e3b283e31e0699b63e	25.13517	82.57267	6	Dasrath Singh Private ITI
+c182d88bf04f47e081fc32db5d200f72	25.95866	83.27637	9	ZaiN Sarees
+c1ad9f4385e4448795f6be8405382644	25.36350	82.18699	5	जय मां शारदा ट्रांसपोर्ट कम्पनी
+c1de24c8502b400b9f05ef3be94dfedf	27.65460	80.47360	9	Maa Durge Patanjali and Nasha Mukti Kendra
+c21ce8b325ec420c9325491589df00fb	27.84410	84.79639	5	First way export pvt ltd
+c29e39c202d74d148802d3ff3a4002dc	26.23974	84.15046	9	TMT Rings - Indian Steel Groups
+c2d94e1fed184720b9f40a9b12a3a536	25.40187	81.83913	5	Hanumant Transport Company
+c2fe0683c5b243c0b565e5fef32819b9	26.91946	81.24556	9	Mohini jewellers
+c31a2b94cda1497989d7de491dd8abe1	25.78664	84.49799	3	Singh Brother's & Construction Company
+c3c62f5a589d4a999e673a09c47ed2b5	25.77215	81.10479	3	JNPC Cement Store
+c3f9afe20b7d45d0ac3c573288008d24	26.03307	81.07003	9	Anurag jewelers
+c41fb318ef2e4f0ca64d6f5b1521e4b0	25.44947	81.77496	3	Satyam Traders Orientbell and Johnson Tiles
+c433086a2eb842ad8b3f432d66313ad0	25.33069	81.64635	9	Shree Balaji Steel
+c4c97b1becaf42fea36d46865d7dae5f	27.12439	81.13214	9	Suhel Engineering Works.
+c4d05eb2b6aa40b7aa38c4099cb7f6a4	27.27866	80.88259	9	Anupam Brick Field
+c4ff9524d174411d84cebc9ce8b478a1	25.90061	81.29738	9	Indane - Jai Maa Shardey Service
+c50a5eec4f774a50a78ef590792c111c	29.65164	80.03633	9	Patanjali Arogya Kendra
+c57711ed58a3423b819435fe5bd215b6	26.90935	83.51227	9	Urja Gasifiers Private Limited
+c5be919f844b4ba89fdd156dafa65d7f	25.22620	84.27067	9	Indane - Tamanna
+c5e89415a6724c03999e5a48e0743374	25.75105	84.25746	3	Jai Maa Durga Building Meterials
+c5e9db973e3b4e0fb5e04378689ae08e	26.13000	82.81804	5	DTDC courier
+c62453e67b954365b49a264fe4d64756	26.64427	84.30588	9	Indane - Arvind Gramin Vitrak
+c65bb1001db941a7b32437ee74946688	25.51401	81.97477	9	Santosh Soni Jewellers
+c68f0722b7594154974d16e7faec46bf	28.80813	81.68704	9	Lotus Aluminium & Steel Pvt.Ltd
+c6963b4a58e04606955cebb532ac03b4	25.76978	81.40020	9	Indane - Anita Shivansh Service
+c6ba0ddba2b6496f93826c40c907df8c	26.79302	82.47086	9	Indane - Shanti Gas Service
+c6c58d6ca43e4dda960625a4ee7caa79	25.35913	82.96069	5	Om Packers and Movers
+c6da11e26b3644289b964a90b7e2258b	27.36211	82.33721	3	K G N Traders
+c6dca4d5d3b349c79076dacad0c5c301	26.80270	84.13375	9	Indane - Shree Guru Hari
+c6dd8022a8324751a49bd59126899774	27.69707	83.46563	5	Elite express butwal
+c6df0e76c08c4e3c9725d6e37e55fb90	26.92425	83.70045	9	Shankara Sharkara Sankul
+c6eebcba03e7462d8ff0670f07778bfb	25.82333	84.03600	9	Indane - Pragya Gramin Vitrak
+c6fb6e340a254cf3987d8eb669ac4500	25.20762	84.96504	3	J.K. Cement Bhandar
+c781f7a4f5884d208efb84b85314d50e	27.87337	82.52173	3	Ghar Sansar Pvt.Ltd
+c799e034b7d744d69cea25c7f9203578	26.89801	81.11680	12	Safedabad Railway Station
+c7dccf40117745b9b158b1d80fe0d23c	27.94886	80.33240	9	Indane - Beg Gramin Vitrak
+c84e6ae23a6e4abc9b524397a53ecd1d	27.69486	84.42309	5	New Sajha Express
+c89a7688b45f428bb50b6ea241d5389c	25.84512	83.71986	9	Indane - C M Singh Gas Agency
+c8a2abfd1366491aa5f00a2e3e4faba0	27.46741	82.87074	9	Indane - Bohali Gramin Vitrak
+c8a307b770074039b2bff31dceaf6bda	26.88961	80.20747	3	Shyam Traders
+c9480a0b67154b1da51287015a07af87	26.95517	80.92923	5	Highway Tadka
+c989462745f441b687c28b8284a57d2d	26.46136	83.98448	9	Gahaना Ghaर
+ca38cb56e8df4591a38308b8dd354299	28.19452	84.02017	9	Omni Motors Pvt. Ltd., Pokhara
+ca817c1ccb7e44c593264f5ec873ecff	26.43449	84.39864	9	Baba Engineering Works
+caae7460483d4aaaaab418c137b102ef	27.55096	83.55953	9	Jagadamba Itt Udhyog
+cad09a2cfe6747ecb27bfb258aa6f196	25.87564	83.77186	9	Indane - Bal Jogeshwarnath Grami
+cad6959623454c9b8ff77244a87580ac	26.82132	80.83454	10	AR-ME Packers And Cargo Movers
+caf12dca64b74f01ba985a8a54db8ece	26.61520	83.89782	9	Indane - Maa Koteshwari Gas Service
+cb6e6df2c63d4f5b957aaa03db1afb65	27.02874	82.79801	9	Om Nath Sarraf, Rudhauli
+cbfcdd28fc7140548737f4190c0239c4	27.08690	80.45421	9	कताई मील संडीला जिला हरदोई
+cc795b5937c142be9843c90900e48f49	25.77110	83.33970	13	Indane - Sadri Baba Gas Agency
+ccc0aa34a3f14785bab7d89b63919465	27.04476	84.90255	9	Narayani Steel Pvt. Ltd.
+ccc229b23b2e4255bf287723889eb6b5	26.84570	80.98253	5	DTDC Express
+cce01083970644028425489a56d014e8	25.80851	83.19595	9	Indane - Anuj Gramin Vitrak
+cd203ff18594414abf679fa93740d5bb	28.26255	83.60397	9	Rajbhandari Automobiles
+cd5aa25d33684748940ecffbf7f8fb06	27.67536	83.45396	3	Timber Crafat
+cdc06f3420e147a8900980d3a894c44a	26.35138	84.86856	9	Suraj Aluminium House
+cdeb0e0a068242f5b8747bacad1647d5	25.26682	82.91854	5	cargil india packers and movers
+cdf62c2cf1c8481ba6e339b1137c71dc	25.62670	83.76029	9	Mishra Welding Workshop
+ce37e44f243048898e002ca6017d8c9d	28.19084	84.02100	3	Pokhara-14 Chauthe
+ce4e8cc8b3b54857b356d9d7db507024	25.49911	84.95933	9	Indane - Sanawar Mundeshwari
+ceafa5de55ec42c09c6e00250f29964b	25.27006	83.03916	5	Bharat Post
+ceb09143639b428682cdc20f6979a6b3	26.75464	82.21004	9	Patanjali Arogya Kendra
+cec5ba0dd6ab4fe7b7f5d7432b24d124	27.52190	82.41093	9	Indane - Maa Pateshwari Gramin Vitrak
+cef70197d4cd4853a1e6ba5da0a1422c	25.54016	83.01832	9	Chirag Banaras
+ceff73437439406b9745af5959b41722	25.85323	84.63872	9	Shreee shyam creation
+cf9161de32fe4bc6a1aa1cc05b4752e3	25.03085	81.36849	13	Ashoka Warehousing
+cf93b4ba8b084ac6ac016ba60e234334	28.96602	80.18032	9	Saipal gas agency
+cf9a9e7238f548b6bd81a3a334403a4f	26.87514	80.86246	5	Guddu Transport Company
+cfa70b6d223447cfb14f1475f7acaf2e	26.66991	80.84925	9	Indian Oil Corporation Ltd.
+d060cff2a8094054a16ccf190f2ed6ed	26.38942	80.02417	9	H.L. Agro Products Pvt. Ltd.
+d06d16f86aef4dee83cd0bc3aca2d35c	26.45213	83.73744	3	Surauli
+d07f948f446847b4b5be375bba5bae32	27.33749	82.69982	9	Bajaj NS Automobiles
+d0b283c1024e4aba98e89598fe91d64a	26.03261	82.34510	9	Indane - Shivalay Service
+d0cf8ca803854baa9eb15142b8520a79	26.16863	80.97424	9	Indane - Sangeeta Gas Service
+d11c6ca7e39040efb52f43b76a113e05	28.64514	80.14931	9	Dhruv Electro Official
+d17b1081d1eb49c4a3e89373b609cef1	25.47853	82.74534	9	S S Fuel Station Varanasi
+d1afded2907444e6a4db2f32dc4bb7fc	27.69947	84.42802	5	Blue Star Express Pvt LTD Chitwan Branch
+d245d3fc70014b0e82b6bb02e9001274	25.60275	82.58838	9	EPSON CERTIFIED CHANNEL PARTNER - Shri Dwarika Computers
+d2b000c5bb3a4c1e9e2d1fca286dd5bf	26.46594	80.25308	5	Delhi Faridabad Transport Company
+d2b65d5a39274da692558b1e644783bc	25.45448	83.73846	9	DG Jewellers
+d2b7aab7642541a2b6105fef65cc4b1a	25.36335	82.19007	9	Santosh Machinery Stores
+d2cdf5f68cd34a6f8d44e4a91793729d	25.61311	80.87378	9	Indane - Shri Pawansut Gramin Vitrak
+d2d6a6d09c4a4d50be103a6ebb6258d0	26.30308	84.56976	9	Indane - Saheed Kabindra
+d2f4e0ffa931421b87b4827be09c3d63	27.05134	82.25081	9	Sarla Garments
+d30736f9d0f04631bb3b14e52ef3b03c	26.85307	81.01952	5	Dtdc Chota Bharwara Gomtinagar Lucknow
+d32a4d828a6a4f35b5859aecbc17bc5f	26.85111	80.95030	5	BMG International
+d35097b31eef470e949da8a0d2f3e2a0	27.08523	82.00080	9	Siddhi Vinayak Plastic
+d356a43e9c204d74b69ae54941820e21	25.45523	81.77745	5	PRL
+d36f7f0e1549474a8b699187ede4e47d	27.07720	80.22377	9	Indane - Patel Gramin Vitrak
+d3847ef30ecb4cdeb083cb6f125dc781	26.61800	80.66677	9	World Of Bangles
+d3852f7390c544fbaaef2fea711070bc	27.81000	80.17111	9	Indane - Mishra Indane Gramin Vitrak
+d3a41f5ff85d47b3a3025be13b764dcc	26.47839	80.24788	5	DTDC - Rapid Supply Solution
+d3a6cec3c54c45638d1e39813a878494	27.40093	80.12585	9	Ashish impext interprisec Hardoi 9935683076 6306906039
+d3c193d548df423197a84809cbf2cfcc	26.80429	82.78908	9	Plastic Complex
+d3ca9e0cb6004f7aaa745d8f5b2fa4bf	26.49380	81.54644	9	Madar Fabrico India
+d3d7c1f63dd942b2b74ad85487be5cf9	25.78305	84.66596	9	Royal Poly Life
+d3e2aa5452784efaa30ccfb117e93a1c	25.75263	84.15448	9	Murti Bhandaram
+d41ef93948a147d3a99030123ae2e61f	27.73274	84.58996	9	Kumbha Group Pvt ltd
+d454dd07693046bba78af679592ac5f3	25.29929	82.97197	12	बनारस रेलवे स्टेशन-मण्डुआडीह, वाराणसी
+d4592ea3790243aa89ab4a640df39697	27.49683	80.99157	9	Gulshan Plywood Products
+d45b1e7945c04f1ab7d5070ed33c60f2	25.54794	80.69868	9	Puneet Kirana Store Baberu
+d46d5bfd7b7f41d2bc9c887e5ccb2276	26.26303	83.90995	3	Rakesh Singh Building Material Store
+d490a0c9815043abb9a997dd0ee81811	26.77568	80.89557	5	DSV
+d4c22d069c774a2aaf4a9821c2e2ec68	27.49254	81.00257	9	Gulshan Plywood Products
+d4d3565fcd3e4ccba3d47db2b7a5b6ae	25.11901	81.78691	9	LBS Industries
+d4d6746b885443eaa57a1c4e0b96e80f	25.10196	82.86015	3	Prism Cement - Sanskar Building Material
+d5525ace7b42474b8691bc6e8dffd398	27.87310	82.52328	5	Buddha Courier Lamahi, Dang
+d57da57ee03642c39b2d34396575e54e	25.94550	83.55065	3	Royal building material
+d58bc85d4974425a9a6a9e1ebb5092ff	26.56161	80.47253	3	Anshuman traders
+d5954d67ee454e6bb94e5466b6d28161	26.92304	80.95298	5	DTDC Courier and Cargo Service
+d5bd7c7673464f0396aa8f9e4dcfa3db	25.51104	82.68238	9	Indane - Sharda Tilanga Gramin V
+d5e80c73970a40188ef931a4612dee4b	25.79927	83.95245	9	Indane - Dumari Gramin Vitrak
+d63eef9e22e34e5d918b16f9c8614e5d	27.24443	82.20080	3	A.M.Traders
+d65bc5be41ae4295956b58e418d7ba8e	25.45901	84.81677	9	Indian Oil Corporation Ltd.
+d6c7dbfcd89c4a5b9a82c3dc83d37c88	26.46999	81.64712	3	महराज एंटरप्राइजेज मंगौली
+d6c9a7a8e3464f0bba36320889716b1f	26.81159	80.90409	5	Speedage Logistic Solutions
+d6f554bbc6044506bedaa7fc91ed12c3	25.90441	84.69440	3	Om construction jalalpur
+d706ae8c72e64eb38be00aa5398a3da4	28.08419	83.79380	9	सिद्धबाबा मेटल इन्जिनीयरिंग -Siddhababa Metal Engineering
+d721f1f7d711421b9cd65de93b622694	25.60008	82.24423	9	Yadav Soaptech
+d723081964014ee0a132972d2fcb96e6	26.30516	84.03131	9	Anand Electric and Spare World
+d7272eed7cb34664b7a25cbb82284653	27.01159	82.36233	3	Prism Cement - Amrawati Cement Agency
+d7336c0a16bc4e2fb17ccef04d4a7e1f	25.79217	84.48046	9	जेवर महल
+d79ca2fc0db443a59b337eb60cd94907	27.11732	81.96818	3	Sai Ram Building Materials
+d7c558ec44b34dbaa47ad769513564f6	25.14826	82.56005	6	Mahendra Educational Private Limited
+d803945c53654205b755569f8b66ebc7	26.78267	80.88754	5	Balaji truck supplier and logistics
+d88e713a55284cdcbd2e0640fdcc9381	25.06586	84.20883	9	Indane - Rajpur Gramin Vitrak
+d91dadb7b6174f9aa23d4d4069265e24	26.88798	81.55318	9	AgroDYD
+d931a54648a7421ea768068060c1b5db	27.51625	83.45365	3	JJ Stonex - Marble, Tiles & Sanitary
+d9bb274f8da94746ad1997711c25f4a5	28.27930	83.93765	3	गौरिशंकर निर्माण सामग्री सप्लायर्स प्रा. लि.
+d9bfd6b0f23648129c7c5557675586b9	26.45109	80.34804	5	DTDC Kanpur
+d9c76011697047ef9f6b3aae92c200d7	27.27928	83.08400	9	Bk Bajaj
+d9e571657e1349758b0cb4750ad272e8	27.55736	80.49205	9	Indane - Rajeshwari Grmin Vitrak
+da4d53645fb141c1abe904c7fbc220da	26.19395	84.25793	9	Indane - Durgawati
+db211ed59e75418e91be9fddbdc87761	25.30505	82.35004	9	Mahalaxmi jewellars
+db62946fdaa449558f7724495b6d301f	25.82904	80.15688	9	Keshav machinery store
+db81cea978bc45408bf4e357423f7b68	27.48330	83.28330	9	Vivek Jewellers
+dba624fe827147a6982ea80f672037aa	25.37281	84.99981	9	New D.N engineering workshop masaurhi, Barni roed masaurhi
+dbb38897f8db4cee94fad0ce9333899a	27.52966	82.55259	9	Indane - Gaisandi Gas Service
+dbcc2391cdf444ea8579a4da73c8fc2e	26.78324	80.88596	5	Karnataka Assam Transport and Parcel Services
+dbe91b4daa7c49dbac84ce080a7d00b9	27.01989	84.84986	5	Pristine Valley Dryport
+dc04c7afb9c74992b93b6a826f00b6a7	25.80144	82.04446	3	RAM RAJ & SONS - CenturyPly
+dc5091053405433493fe7932ca347871	25.30845	82.64689	9	Mangaroo Cement Agency - ACC
+dc5428818c5f4b4bb5c56c0ea04a2946	28.05982	81.61841	3	Prabhu Builders
+dcaa4c8845b74a289d9ba1344cd1a39d	26.16491	80.97094	5	Bala Ji Freight Carriers
+dcd37b0a49ee48dfaadef550b2489368	27.86072	83.54608	9	वसन्त बज्राचार्य सुन चादी गहना पसल
+dd0c42311e214456a2a325de4130a0de	26.21696	81.81432	9	Shri Radhika Jewellers & Saree Centre
+dd7bb129a1a9473bb4e31e4c92e1f17a	26.62074	83.23591	9	Lotus Hallmarking Centre Pvt.Ltd
+de4469bb14e24069aa5f5ba7cc972a20	27.53330	83.05000	5	Global Express Courier Service
+de51e756808b4c5e9788a560dc9850b6	26.81121	81.01484	5	Shri Shyam Enterprises
+df31521285b642e6bea446e660365e48	27.32451	82.40129	9	Sonalika Tractor
+df46466d071b4383abfc4e30e6196ce4	28.30000	81.36670	9	Himali Etta Udyog
+df601a331eee4f3eab538b0f4a41fb6b	27.58387	82.64950	9	Prism Cement - Vaseem Cement Vikreta
+dfc0cb467e8d4852b6ad9f4efa18e2ee	26.70591	83.42072	3	Purvanchal Traders
+dfc5f7eab05e4c4aa964ce0a3f32c072	25.47945	82.33781	9	Noor Elite Bandhel House
+dff8a4d092084df59a457d4fe94f8c21	27.62299	80.20757	9	Munna steel fevricator pihani
+e00d49378ff8464fbcf0ad611b1fb0d8	25.37920	82.60999	9	Rupesh Kumar and Sons
+e04409fb47344fc0b2798e8a4d6b99e5	27.47439	83.46917	5	TrackOn Courier & Dtdc courier
+e062d8fdcd504d148ab46210370ccf47	27.27094	80.83955	9	Sai Baba Filling Station
+e087db1ffb1d494fab13b824bdebd2c7	26.42358	84.27167	9	Tarwa Khem Raj
+e0afbbb68da840fba4d8e05c88258e16	25.98315	84.42936	9	Indane - Maa Vanshakti Gramin Vitrak
+e0c49909c3bd4e0193267d4d1a9959f9	26.87128	81.02579	5	Nation Packers & Movers
+e100f22ee81a4e00be5ea55a0a31c709	27.68699	81.57215	9	Indane - Raj Gas Service
+e10139d740194bebb45fd47083d4a15b	28.19372	84.02301	9	NS Earth Movers Pvt.Ltd
+e13338f653b24714bafe6953724255ce	25.45205	81.86301	5	SheunXpress Shipping
+e15e05dfc9344fd08405af5606f1a6fe	27.32829	82.69994	9	Shri Balaji Jewellers & Sales
+e17a6721ecf64c6c9f25a92430aa361e	25.76869	84.15182	3	Nilam Trader
+e19b601bbeae4ab2a59db0e811dea791	26.76290	84.62723	3	Champaran Building Material Mall
+e1f015b9462b4435bf400206e61b6523	27.70036	83.46632	5	Super Kinetic Domestic and International Courier
+e1ff988bc9a0488e8361416497318583	25.19960	81.58680	9	Anupam Filling Station IOCL Petrol Pump
+e2071bb9eb124361a0486fdd7878c4e7	26.89907	81.31042	9	Indane - Shiv Rani Gramin Vitrak
+e22cb421ef184587b6414dacdbfee02b	25.56062	84.64725	3	Ara cement traders
+e22df8dcc446487bbfcd9debb7a2e68a	26.17283	84.66420	9	Indane - Maa Kanti
+e27c3002d67644c4ba05eb9cc27c908a	27.63357	83.58927	3	राधा कृष्ण मार्वल एण्ड सेनेटरी सप्लायर्स
+e2c7f96cd0b64852ab896ab61e325848	26.80274	83.38617	3	Kamla Home Decor and Hardware
+e2d84e6047b142edad3983c52dec5310	27.74512	80.83060	9	Indane - Mudrasan Gramin Vitrak
+e2eaed2462f04ec4936ddd38fbc465d9	27.70912	80.90153	9	Takbeer Battery Service
+e307562b38304da4a4d9cb28e713392a	25.56199	84.67247	5	Blue Dart Express Limited
+e3175bfd85d7431683f9fa8a06c0a77f	26.40351	84.99872	3	Greenply - A1 Ply Board
+e317d65d97a84850a0b330da2b81f678	26.68230	84.05317	9	Jai Mata Di Trading Company - ACC
+e3763f15cb414e31a59459bd81b04e2b	25.47748	81.67197	9	Indane - Chail Gas Service
+e3994aed03c14dc5bbc0c3d69676374f	27.05923	80.51510	9	Indane - Behendar Khurd Vitrak
+e3b3a49959f34ad8bec40ba2ef55bb32	25.99411	83.89633	9	Indane - Keshwanand Gramin Vitrak
+e4171c55d934453ab361eb94713231bc	26.44031	83.60893	5	DTDC Courier Adarsh Chauarah Rudrapur Deoria 274204
+e44fe1832149455189e1698276c17d02	25.22266	84.26524	9	Eastman Batteries - Vivek Electronics
+e4a4fb63d85c40e4a5ff7b885de25866	26.44770	80.30364	5	Domestic Courier International Courier Parcel Courier Govind Nagar Kanpur
+e4cb405745b24670baa6e89d4a5d3a42	27.50445	83.45964	3	Prashant Hardware & Suppliers
+e4f2e050de6d4c0190886801054b0d7d	25.05168	84.33228	9	Indane - Rupesh Service
+e5f118ecf5f64f49b996e35a0c3553be	27.89833	80.21563	9	Indane - K K Gramin Vitrak
+e608439159f8413fa21b62acf072f5c5	26.60417	82.13310	9	Laxmi Traders - ACC
+e6620ea5eafd4979ba08f6f0e9a3fdc5	25.85797	83.85336	9	Adarsh Machinery Store
+e670070b5be24894ad31fe4e071f704e	27.10673	84.07682	3	Modern Ceramica
+e691e00518bb4adc8b9cb1850880993d	25.81563	80.36721	9	Indane - Stuti Jaspura Gramin Vitrak
+e692b493d93b4085817a00db96170ddd	27.45315	80.66316	9	Indane - Pratap Gramin Vitrak
+e71b57605dce43b0971bacb7b173da72	26.45052	84.13509	9	Ji mart Jewellers and electronics
+e75a75ce0b7f4201840608cd54be5e24	26.41993	80.32100	5	Lucky Forwarding
+e767c9f8216b43af823891b47c239cdf	26.80374	84.24277	9	Indane - Baijnath Gramin Vitrak
+e776378d9d6d4f669af641e6fb702605	25.93471	80.81145	3	Kallu Electrical
+e7a3975796cf4457b9e80d3138973971	27.24977	83.62951	9	Indane - Mithaura Gas Sewa
+e7ad873e5b6f4de196c894a7b1c9d748	26.29746	83.92133	9	Vinayak Engineering and Maintenance Works
+e801106ed3314240bc551a4df99218b4	27.14951	83.75577	9	Aadarsh Aabhusan Bhandar
+e80233addfdc4b5f9f74d4154f5cebf9	27.71586	81.13030	9	Indane - Bhatnagar Ndane Gramin Vitrak
+e807506b1fe04e89be8c5f8cb7da6a43	27.61019	84.27868	9	Mellow Construction Industries pvt.ltd.
+e84b01b35b0b451d8b7342d9c7883a43	26.76225	80.88390	5	A3s Air Cargo
+e852e58043e949f6a99cec2e79c3763a	26.06853	84.88389	9	Mantu Hardware and Pipe Store
+e87862fdb8fc4f4db4d0611a180bba9b	26.43807	80.27235	5	KPM Cargo Movers Packers
+e87a45316f0948c589ed17a9015919bf	27.58330	84.51670	9	Nava Puspanjali Copy & Stationery Udhyog
+e890983ced4648ef971ec5887a5de357	25.36072	81.90016	9	Tanu Polymers
+e8f3f342812b40c89572d25064620fde	27.45584	83.77604	9	Mata laxmi jewellers
+e92e2e900e37423f873e6dbec12d5a75	25.16117	83.62916	3	Gupta Enterprises
+e9513fb815ce473d9686158fd8ed4ec4	28.60000	81.60000	9	TVS Three Wheeler Surkhet
+e977e9a8e10e48dd9322ff2d3f4f2d0d	27.61707	81.40038	9	Indane - Neelam Gramin Vitrak
+e97a3a1f68214c338f323df0c4773613	28.60645	81.61429	9	Suraksha Gabion Wire
+e9a4f9c39e3047218081c97fb6fefdbf	27.15592	81.95490	3	Shukla Traders
+e9ae08ab16464711a813b94569534be7	25.82256	82.60963	9	Livguard Solar - Vishal Battery
+e9b0a7028d4d444d9d5aef984896e845	27.16804	84.31605	9	Ms Gupta Emporium & Sri Jewellers
+e9de73d6e49d404f85cb35cf52ea6b44	26.79674	80.92917	5	SONA Packers and Movers Lucknow
+ea3f91af05104345a3efc178f549a5ba	26.42361	80.15615	9	Indane - Kalyani Gas Agency
+eaa363301bb4499a817c9a0a64ce7873	26.11611	83.54469	3	Ansari Building Material
+eac6d0f7eb224eacbbd7b9493b15d337	27.11059	84.08523	9	Shivam Welding Work Shop
+eacad6ae81c24806967b4821a598c151	25.79600	82.99748	9	City kurta Center Lalganj
+eaf7a627cc0d4ac68fa66187f8428203	25.70270	82.82370	9	Bala Traders
+eafa32479b58469c8e86322b17f25b90	25.91769	80.80131	3	Sudhanshu Traders Dhata
+eb25e37bd4ad4137ad48f296fbfda8f5	25.22675	82.78277	3	Prism Cement - Maurya Building Material
+eb7a9e2ef1d14cab8513007b024455cd	25.23315	83.92929	9	Bharat Petroleum
+ebac80ef98954e03b6539ff97a126bf6	26.07893	84.46412	9	Indane - Pranjal Gramin Vitrak
+ebc8ce55d8f049daa6678f57e53d4f20	25.27872	83.12001	12	Mughal Sarai Junction
+ec36e81e9642476f80e7c9f00c03c577	26.58979	83.40698	3	Greenply - SINGHAL INFRACON
+ec82d7e5c4e24226afb8143a99517a33	26.22216	81.70186	9	Musafirkhana - Gauriganj Road
+ecd4829bdb424e6d814d8900514b1345	25.64793	82.02739	9	Prism Cement - Pranjal Cement Agency
+ed09a6ba0b4d4ede94a33c0b89a4999a	27.52077	83.78914	9	जिमिरेभार
+ed374582c5654992b4af0263f7813cfc	26.74823	83.10242	3	Prism Cement - Shri Narayan Building Material
+ed6e1d5795824033b697bdcb84254481	27.57777	81.60888	9	Ghidia Bajaj
+ed6e89ca62524e15aa584003fb16f1de	25.66195	83.30513	12	Mirzapur Sadat
+edad2f19fbf241d49abb3b1753775c30	25.21672	80.88596	9	Prism Cement - Rama Krishna Iron Store
+ee036914537647b5b755769f76cc32b9	26.31843	83.84951	9	Indane - Yashodaraj Gramin Vitrak
+ee10d02d590e41f48555cff3b98c82ad	26.45866	84.79161	9	Indian Oil Corporation Ltd.
+ee114e589fbc4952807628cd5955ba60	27.70011	83.46574	5	Sajha Courier and Cargo Service Butwal Branch.
+ee27e04a8f00416196497d756ac8d880	26.36157	82.29670	9	S S Vegan Foods
+ee2876e142f94af69909b2ac01b27800	26.38450	80.31134	5	Shakti freight carriers
+ee4c9beaebc044f7983bf212a82a8e2e	25.30476	82.36811	9	Mahalaxmi jewellars
+eebcf94fcbf3469d9b14e50da4ff8539	26.74685	83.35917	5	Quick Transport Co Gorakhpur
+ef1c86f730e24982a363dd154a3cdf14	27.25267	81.54700	9	Pratap Gas Agency
+ef4128029e3d416ca017d36adcc24d2d	26.88182	83.53504	3	Khan Enterprises
+efbcc02a7f2845aeb6576d55ba2b6ed4	26.88624	84.81166	9	Indane - Ansar Gramin Vitrak
+efe6779a405449ec8dbc8979c2ff1d4c	25.24766	82.26786	3	OM Enterprises
+efefc51588fe44c5bb795cc4ece09307	27.04568	84.90038	9	Saksham Overseas
+f002b6e986944a31b1c7acc98a737362	25.93659	82.68571	9	भारत स्टील खेतासराय
+f02202506193473caefc27bd593e1fa8	26.43296	80.33684	5	Galaxy Transport Company
+f02e367631504e85b816978a6c4cc825	27.01261	84.87714	5	Buddha couriers
+f05e2e95c0bd4760bea115377f83e292	26.60538	81.37251	3	Shree Vijayi Hanuman Traders
+f062348bab85484785079d549db55eaa	25.54069	83.21937	3	Shri Hari Enterprises UPENDRA CHAUBEY
+f0863e551f944c8a93b522d88d846b1c	25.77476	81.29195	3	Amir Treaders
+f09b495802eb4119acc6539b400b7867	26.74496	83.36538	5	Quick Transport Co Gorakhpur
+f0b168f9d1204f4da7f205ae0f17492d	27.52286	81.98861	3	Pooja Enterprises
+f0e2020af0fa4454afd12fefa65a3b9a	25.93790	80.79764	3	Modanwal Traders
+f0e446cd4c7044bb88f63282d886e658	26.86472	80.99869	5	DSV
+f13c360d1d104d478694cc8bf9d8d7a8	26.90951	82.56273	3	Naman Traders - Building Meterials
+f169ede376d44315a654e7db3d2ec06f	26.26959	82.61127	9	Bgjwellers
+f18f363fed1e40a0b3a643c6a2928ddb	25.80921	84.74869	9	Laser cutting Chapra
+f195117361dc4a52a1debe20459977d0	26.40343	80.34718	10	The Great Arya Packers & Movers
+f19d559165e347de9a81b7503a4cb100	27.08343	80.45369	9	कताई मील संडीला जिला हरदोई
+f1da9100ad7f4bdc920f5e1e65ca9891	25.33507	81.90561	9	Triveni Electroplast Pvt Ltd
+f1f99c7a90a944beb1933a4150c91027	26.93716	84.30398	9	shubh maha laxmi jewellers and bartaan store
+f1fc41dbef704fb8b77ce8d9d53b3ba2	26.03166	81.87835	9	Durga Traders - ACC
+f205d65420ba4c53a0c8a4f3650e3151	26.47687	84.38636	3	Alok Traders
+f216978470964944b320e1fedd5cf0ae	26.04833	84.06927	3	Shaikh Cement Agency
+f26e78b8cf524a3590b8b36438d68ae3	26.75022	84.40836	9	Exide Care - Champaran Battery
+f294d07981ce497d86795ec74ae294e3	25.27555	82.88866	3	Chandel Building Material
+f2e0edadf0ee403f9a4e88babbac138b	25.18740	80.87053	3	Khan Traders
+f2e45177ae434b87bdb6d67652b56ef6	26.45757	80.77634	3	SHIV SHAKTI Enterprises
+f2e5494f9da448498e1f381402cf28b3	25.95026	82.00584	3	Prism Cement - Rajesh Cement Agency
+f30e3e65e1ff451a8a0d8c66388e53e1	28.17262	80.59889	9	Indane - M/S Maya Gramin Vitrak
+f3209c662ef4402890d891b09bc69231	25.41696	82.43004	9	Prism Cement - Nihal Cement Bhandar
+f33451b931d0428dac103d9198c2bb82	27.05913	81.21094	9	Maa Sushila Indane Gas service
+f36d201afad14646ae9bc21adebf0143	25.75596	82.69237	3	Jaiswal Traders
+f376f58935f34e92988a3a6e3c3c114c	28.17133	80.98974	9	Sooraj Trading Company - ACC
+f3b35d1141a24d77a0801acb1c64eca9	27.90886	84.90014	5	धादिङ कुरियर सेवा एन्ड कार्गो Dhading Courier Sewa & Cargo
+f3d7e7d35c5546b0a3a51faae9685a39	25.82016	82.68627	9	Indian Oil Corporation Ltd.
+f42082471de84b41b23847183a459f2c	27.66916	83.46575	3	Kunwar Group - Best Interiors Design Service in Butwal Nepal
+f4b74f8dfa6f4087a5bc614d734a6d64	26.44481	80.33694	5	Baba Roadways
+f5010b5e7e784b3e8f128e472ea35b1e	26.29670	84.92725	3	Hitesh Kumar and Sons
+f52c7d7ef3944b06b468184023545c11	25.66105	82.19472	9	Indane - Mungra Badshahpur Gas S
+f585c52eb74d423ea45283860a355f08	25.56706	82.30783	9	Indane - Janardhan Gramin Vitrak
+f5a023862c03419ca10fa53fb03023bb	26.29060	81.99227	9	Bharat Refrijration
+f5a0cd532737488ebc4c736e45a2b44f	25.56417	82.47338	12	Barsathi Railway Station
+f5e0df90f74d4ff18a379d9ed3986619	25.85627	83.86185	9	Kumar Machinery Store
+f682b21e65ac48a5b056fd413cb6695a	26.51113	83.64110	3	Prism Cement - Suresh Gupta Building Material
+f68b777a2ab44fdc85108cb2edaa3faa	26.27834	84.67587	3	Dinesh Trader's & Rice shop
+f73c19cac6144fbdbda0754e9ec8c27c	26.33182	83.90833	9	Jai purander baba electric center
+f77a49e2cfae4f9c9715352197de39a1	25.42043	81.91885	5	S.R International
+f7c0c91e264b4a6199cec0e6ec64ea98	25.61398	83.75427	3	Jaiswal Building Material
+f7fa99b37d214267869e2e96d19d9356	25.03938	83.61263	9	Neelam Jewellers
+f85415805f3c46c5bb0fe40fa5c0626b	26.56948	81.86575	3	Lucky Traders
+f85d89ef20064c7294815f9a10556fe1	26.99727	80.42260	9	Indane - Anupriya Vitrak
+f895b0660a9e4e43bd20ffab8f580549	26.90301	80.93297	5	Vride Logistics Pvt. Ltd
+f89f4739a6c74284876a6be78b49367c	26.08518	80.38729	9	Indane - Balidani Gas Sewa
+f8a4141a3d1447acbba8776e22343d7a	25.54177	83.22534	9	Indane - Ramji
+f8ea88a492dd459898ebc9b2af01a0e8	26.46814	80.99816	9	shriramassociate
+f8fe266d7ad44acebf882d1c98e2850f	25.25843	83.27068	3	Aryan Sanitary and Plywoods
+f903cc5d32cd42f6a138ca3d3ea1c64a	25.50456	84.06695	3	Prism Cement - Shekhar Cement Store
+f925178ffa834d5386718f8adbfcfbda	25.75528	84.15157	3	Jaiswal Paints and Sanitary House
+f93c42f6937a498f85cef4d9e3d8056f	25.54068	83.22050	9	John Deere - JAISWAL ENTERPRISES
+f9829e5bdbe643c19001a75361ffd87f	26.84699	80.93403	5	Quick & Fast Courier & Logistics Services
+f9afb7427a534c7fb5ef0b8c05e05745	26.23732	84.47494	3	Raza Construction Fakhruddinpur
+f9e60a56b5d745538a125ea64cd29cfe	26.45259	80.35036	5	Bharat Parcel Service
+f9fcdc3ca0174110813a915c29a13316	25.27577	83.12818	3	Kashi Traders
+fa0362eb34814fc3a849af3895e082a7	27.09868	83.31881	9	Indane - Kripa Gas Service
+fa0a92215f854c7e94f6d9732bf3054f	26.12277	83.85032	3	GHAR BAAR
+fa0adc06dad3482c8d8080ea92836773	25.81068	84.74869	3	Nirmanlok Tiles and Marble
+fa215cb4055448f29e9998e941345501	26.60498	80.20813	9	Lohia Corp Limited
+fa24ab95ad2d46dfa41d44f0413187f1	26.46624	80.28997	6	Advocate Ram Sahai Yadav
+fa3db386adcc4de299a054516093dcce	26.28701	83.51253	3	Shiv Ganga Hardware (Dealer.Tata Tiscon)
+fa748fe1c6f740499a92481181cbf702	25.31313	82.96175	5	ATULYA PACKERS AND MOVERS varanasi
+fac4815dc597450689c9af401df7d94a	25.92565	82.59269	5	TransportService
+fad4975545e2475aa2d757dd307ba4b4	25.30746	83.00439	5	VRL Logistics
+faf34c9ad2e64d12b51fbef83a0c306b	26.74460	83.88600	9	National electrical and electronics
+fbcdfbb74a79407790bb908220c72887	27.17177	82.72947	9	Indane - Kusmhi Gramin Vitrak
+fc5c60967d80448d94985a0eddba1283	28.69934	80.59591	9	Shiva Shikhar Agro Pvt. Ltd
+fc9786acad5c4d77aad8a75e85de8113	26.23979	83.24849	9	Om Sai Ram Stationery Manufacturers
+fcde6e36b7234f0e91c039251000ac69	26.41982	82.40079	3	Pal building materials Narharpur
+fced0dab24f14508aece65af9508a29c	25.35087	80.48784	9	आनन्द ज्वैलर्स
+fd115631821a4988a56086f072ae2173	25.71527	82.54278	9	Saraswati Aluminium & Steel
+fd1c8d5bf3b94a1c8b8627fefb1a0190	27.28148	83.08535	9	D D jewellers
+fd51566b91994602b9fd212c4cd8fed6	25.39139	81.86405	12	Ashok Engineering Works
+fd60ffb94b284de899fcc846ce13141a	26.24920	80.87445	3	Shivam Cement Ag - ACC
+fdeec77898d24cd4af5cc88104de9b16	28.95980	80.17915	3	Kishana Enterprises
+fdf725ab39b3403681fa7f1651b994b3	25.56673	82.22647	12	Bariyaram Railway Station
+fe060598edbb4c0f961989b6e99966f5	25.22928	81.04172	3	Sitapur Enterprises
+fe28d94304d0405bb7f87d24dc3e6fe4	26.55452	82.66006	5	Nagpur Goods Carrier
+fe387441950e4e758f00df594dafaec9	25.12927	84.66057	9	Gagan Jee Cement Dukan.
+fe3fd6ce0ab64f0daf317d53825381aa	26.77799	80.93221	5	CIS Packers
+fea1f532536d42c6a6eaea4d249371a3	26.62842	81.94543	9	Ravi Jewellers
+febcbc3f6a344ffaa55eff6ccb084ceb	25.69975	82.99138	3	Kamlesh and Brothers
+ff145a8bb360480bb62818a92b638473	29.07081	80.10518	3	Prism Cement - Shah Ji Traders
+ff7ae0d714c04284804a102f692e0734	25.92837	81.70065	9	Indane - Rashmi Gas Service
+ff90d0fb78ba491cb4e540ce0e08832c	27.30531	81.94663	9	Famox Paints Private Limited
+ffd4d290fe7e4c679fa35bfc35a83055	26.97983	83.11016	9	श्री बालाजी ज्वैलर्स, बेलहर बाजार, संत कबीर नगर ।
+fff16ce84ef44bbfb38d9d23665b120d	27.45424	82.25018	9	Indane - Gainjahawa Gramin Vitrak
+]=]

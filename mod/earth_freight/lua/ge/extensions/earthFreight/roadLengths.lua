@@ -28,8 +28,9 @@ function M.key(a, b)
 end
 
 -- A route's length in km if it is believable for this straight-line distance, else nil.
-function M.accept(routeMetres, straightMetres)
-  if not finite(routeMetres) or not finite(straightMetres) or straightMetres < M.MIN_METRES then return nil end
+function M.accept(routeMetres, straightMetres, exactEndpoints)
+  if not finite(routeMetres) or not finite(straightMetres) or straightMetres <= 0
+      or (not exactEndpoints and straightMetres < M.MIN_METRES) then return nil end
   local ratio = routeMetres / straightMetres
   if ratio < M.MIN_RATIO or ratio > M.MAX_RATIO then return nil end
   return routeMetres / 1000

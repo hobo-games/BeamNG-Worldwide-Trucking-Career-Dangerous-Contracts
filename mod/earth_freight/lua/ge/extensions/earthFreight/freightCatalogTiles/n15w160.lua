@@ -1,0 +1,57 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+05ee910ec0a84a8da1a0b96d578f28b2	19.67366	-156.01221	9	Propane Station
+0817a2e8233144aeb4ad0743d055acf9	19.65946	-155.06079	9	Rudy's Shade Inc
+0bac6f3064d74c36b1b6ca185f64f367	19.71125	-155.12564	3	Hilo Air Conditioning & Refrigeration
+0d0963a116ff416fa1c2bb8eb777be5a	19.72983	-156.04137	5	Commodity Forwarders Inc
+0eb87ecc4a6b402db889b2e098d864ae	19.66692	-155.09438	3	Honua Landscaping
+0fc4831b397843e7be55b82a3b3e2093	19.67350	-156.01538	5	Honolulu Freight Services
+15cf62575f814a6198fbc93526c6dd91	19.08657	-155.78064	9	Kau Propane
+1618ed508e5a4f0487ac857e7460140c	19.67226	-155.98350	3	Pena Brothers
+1b81ad3307de435f97f65dcfea9bfd96	19.63134	-155.98771	3	Wes Wright Designs - Huilani
+1ee0526b183c4086befab36cb502d565	19.63516	-155.04883	9	Hawaiian Watertank Supply
+1f46ebc52f8e433a82972e465a4d8d42	19.72537	-155.05411	9	Air Liquide America
+210a5e2d9db34649b90d60a476258be1	19.68992	-156.02047	3	Foundation Building Materials
+21a1cb3f3a37435b935bc7e211939687	19.64706	-156.00179	3	G P Roadway Solutions
+2345b29901a14858ac40a8c60772c203	19.71727	-155.06431	3	DO It Best Rental Center
+26183f8d3d9249fcb5cf595b6a1342f6	19.68913	-156.02006	3	Inter-island Solar Supply
+26f772ae54e342cd8dbec88d09d2ae15	19.68677	-156.01942	9	Fastenal Fulfillment Center
+27897bcc14f443deb206f3ce5d13eac4	19.68989	-156.02033	9	Hula Lamps Of Hawaii
+2eb6b80b1c6a489ba4c78cfda23b5bcf	19.63735	-155.04680	10	Student Transportation Inc
+2f68321053e84bc5ae35176e6a709fcf	19.69687	-155.98185	3	Maleko Built
+32203dd831d34e3fb17ce241424c92d5	19.72584	-155.05405	9	Papé Machinery Construction & Forestry
+35ba858443e549e486cd20d233fe8a72	19.71035	-155.07156	9	Akamai Propane
+3c8c28f5d29b4e35af49d711b3543b8c	19.65001	-155.96929	9	Dynamic Fabrication
+3eb6e78575324f8295427d12d6f6fb2e	19.08514	-155.77597	3	Fowler Finishes Custom Painting
+420d2314df664eed9417d017e98aaf56	19.69998	-156.02259	5	Mihara Transfer
+420fb91d29944ffa8b59563e8084196c	19.68347	-155.05205	3	Awai & Sons Concrete
+513f5bffc3d649219b8d878bc53a3550	19.49892	-155.92045	9	Universal Welding
+572487eb99cf470fb22a8fe8725571eb	19.63261	-155.03476	5	Shoki Trucking LLC
+65aa9bd8c98f48e8b488e10e460c7581	19.68550	-156.01831	8	Advanced Powder Coating Inc
+69a9e06fcfa947209cbdb52afae86fca	19.72482	-155.97482	3	Davidson Construction
+70b16bf73c42413aaea82e80620c1519	19.63547	-155.04998	9	Triple F, A Division Of Imperial Dade
+72afac16c7c0448485e9c969c253c55d	19.70852	-155.06386	10	Yamada Transfer Inc
+7bc24af670c64f1db834c8d39494aca3	19.73137	-156.04133	5	Aloha Air Cargo
+7e7ba2ffaccc4bf2be7a24256baf2c69	19.73059	-155.05387	5	Young Brothers
+7fbe2919bcf9417e840e4488a2471a84	19.72206	-155.07080	8	Coating Application Specialist Hawaii LLC
+81ff9e98c54948f5ae14a70cd7b0cb73	19.70545	-155.06370	3	Zen Woodworking
+84fc30ab479a40e0b7c55a9996d0d908	19.72510	-155.05785	10	Kuwaye Trucking Inc
+87c87378fe734c2a9680db57a0ec4925	19.68903	-155.09368	3	Iwamoto Electric
+8953b12693744841902e409cfead7b81	19.08430	-155.77622	3	South Point U-Cart
+93b8606da1974f2b87050189a8f888c3	19.72687	-155.98079	3	Westside Electric
+9547ce95d6274dfdb2370f7fb7fe9849	19.72872	-155.05283	10	Conen's Freight Transport
+a3d324797e3e48ae9cd64c73a49cfa9d	19.63963	-155.04578	13	Island Cold Storage
+a6f1d475807c4f3e89df8193a841f2be	19.48788	-155.15148	9	Service Rentals Supplies
+abc34a679d6e4fbeaf9026d896ebe4bf	19.72745	-155.05362	3	White Cap
+bbec70152b6c45099d9c21698d9b56de	19.63728	-155.98893	10	Khg Trucking Llc
+bf811d05a80244059aac387318fcbc3a	19.53816	-155.92740	10	Loa'a Enterprises
+c1f426dd24664aa9859d3b9996660630	19.72994	-156.04161	5	Alaska Air Cargo
+ddd4fdd1dd55481bb13eba5fdb3d850f	19.71296	-156.03511	9	Cyanotech Corporation
+df1296b1c1d74fd0aeed96028c02b809	19.69142	-156.01965	13	Island Distributing
+e3dfc3d4ba29478b8f139370ad8a8d47	19.72931	-155.05338	5	Pasha Group
+eb766873b6e34b909c2fe713eb02ace7	19.64294	-155.99366	9	Molina Drone Company
+eb7eeb8b2acb4deebf685610681ac3e0	19.71510	-155.06616	6	Hayashi Express Enterprises, Inc.
+f4fb61fe77c14d42887bf13d0cd96afb	19.58755	-155.95194	9	The Original Hawaiian Chocolate Factory
+f9e4a1d04be5473395d932602313aac7	19.64636	-155.99894	9	Fitment Fabrication
+fd51cbd3cb7d43f0a6eef6f7c1a8cfb4	19.70443	-155.96934	3	Lahela Kulana Corporation
+]=]

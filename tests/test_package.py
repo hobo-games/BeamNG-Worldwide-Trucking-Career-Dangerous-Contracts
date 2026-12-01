@@ -29,6 +29,8 @@ class PackageTest(unittest.TestCase):
             names = set(archive.namelist())
             for name in ('scripts/earthFreight/modScript.lua', 'lua/ge/extensions/earthFreight/core.lua',
                          'lua/ge/extensions/earthFreight/placesIndex.lua', 'lua/ge/extensions/earthFreight/tiles/s35e150.lua',
+                         'lua/ge/extensions/earthFreight/freightCatalogTiles/index.lua',
+                         'lua/ge/extensions/earthFreight/freightCatalogTiles/s35e150.lua', 'freight-catalog/NOTICE.txt',
                          'ui/modules/apps/TruckingCareerDC/app.json',
                          'README.md', 'CHANGELOG.md', 'LICENSE', 'docs/DESIGN.md', 'config.example.json'):
                 self.assertIn(name, names)
@@ -143,6 +145,10 @@ class PackageTest(unittest.TestCase):
           })
           packagedCore = require('earthFreight/core')
           packagedPlaces = #require('earthFreight/places').list
+          local catalog = assert(require('earthFreight/freightCatalog').new())
+          assert(catalog:cacheStats().tiles == 0)
+          assert(#catalog:within({latitude = -33.75, longitude = 150.7}, 0, 300, 6) > 0)
+          assert(catalog:cacheStats().tiles > 0)
         ''')
         g = lua.globals()
         self.assertIsNone(g.packagedDefaults['base'])

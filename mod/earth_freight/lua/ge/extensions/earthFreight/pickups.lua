@@ -6,6 +6,7 @@
 -- The pure part is first; the controller's side below. The game calls are pickupWorld's.
 local location = require('earthFreight/location')
 local places = require('earthFreight/places')
+local business = require('earthFreight/business')
 local M = {}
 
 -- One-line settings. Tune these after testing in game.
@@ -21,6 +22,18 @@ M.SNAP_NEAR_METRES, M.SETTLE_SECONDS, M.CHECK_SECONDS = 1500, 4, 1
 M.MAX_SNAP_METRES, M.LOCK_METRES = 200, 400
 -- On a job, the HUD counts down the metres and shows the needle once the drop-off point is this close.
 M.COUNTDOWN_METRES = 500
+
+function M.compass(current, spot, heading)
+  local away = location.distance(current, spot)
+  if not away then return nil end
+  local bearing = away > 1 and location.bearing(current, spot) or nil
+  return {
+    distanceMetres = away,
+    direction = bearing and location.compassPoint(bearing) or nil,
+    letters = bearing and location.compassLetters(bearing) or nil,
+    arrow = bearing and location.finite(heading) and (bearing - heading) % 360 or nil,
+  }
+end
 
 -- The point on the road for a town, from the player's place in the world (x, y on Earth's east-north
 -- frame, and their position on Earth) and the game side's nearest road. Returns the point, or false
@@ -46,6 +59,77 @@ function M.attach(c)
     return { latitude = place.latitude, longitude = place.longitude }
   end
 
+  -- Recognise resolved freight access independently of the geographic town
+  -- circle. The rest of the town/garage simulation keeps using that circle.
+  function c:freightTownHere(here)
+    if not self.townAccessReady or self.mp then return here end
+    if here and self:atPickup(here) then return here end
+    local town = self.roadsideTown
+    if town and self:atPickup(town) then return town end
+    return here
+  end
+
+  function c:watchTownAccess(sample)
+    local tracked = places.get(self.gpsTown or self.gpsPickup)
+    local destination = self.load and self.load.destination
+    local pending = destination and destination.accessPending
+    if pending and (not tracked or tracked.id == destination.id) then
+      tracked = places.get(destination.id) or destination
+    end
+    local active = self.load and self.load.to
+    local candidates = places.within(sample, M.SNAP_NEAR_METRES)
+    if tracked then table.insert(candidates, 1, tracked) end
+    self.roadsideTown = nil
+    local nearestAccess, nextTown, nextDistance
+    for _, town in ipairs(candidates) do
+      local spot = self.pickupSpots[town.id]
+      if spot then
+        local away = location.distance(sample, spot)
+        if away and away <= 180 and (not nearestAccess or away < nearestAccess) then
+          self.roadsideTown, nearestAccess = town, away
+        end
+      elseif town.id ~= active or pending then
+        self.pickupSeen[town.id] = self.pickupSeen[town.id] or self.clock
+        local d = town == tracked and -1 or location.distance(sample, town) or math.huge
+        if self.clock - self.pickupSeen[town.id] >= M.SETTLE_SECONDS and (not nextDistance or d < nextDistance) then
+          nextTown, nextDistance = town, d
+        end
+      end
+    end
+    if not nextTown then return end
+    self.pickupSeen[nextTown.id] = self.clock
+    local spot = self.townSite(self.adapter, nextTown)
+    if not spot and tracked == nextTown and self.adapter.gpsRoadEndpoint then
+      local routed = self.adapter:gpsRoadEndpoint(nextTown)
+      if routed then self.townRoadTarget = { id = nextTown.id, point = routed } end
+      routed = routed or (self.townRoadTarget and self.townRoadTarget.id == nextTown.id and self.townRoadTarget.point)
+      if (location.distance(sample, routed) or math.huge) <= 170 then
+        spot = self.townSite(self.adapter, nextTown, routed)
+      end
+    end
+    if not spot then return end
+    self.pickupSpots[nextTown.id], self.pickupSeen[nextTown.id] = spot, nil
+    local away = location.distance(sample, spot)
+    if away and (not nearestAccess or away < nearestAccess) then self.roadsideTown = nextTown end
+    self.diag:event('town_freight_access', string.format('%s | %.6f,%.6f | %.0f m from pin',
+      nextTown.id, spot.latitude, spot.longitude, location.distance(nextTown, spot) or 0))
+    if pending and destination.id == nextTown.id then
+      -- A new contract can gain roadside access once. Keep the original
+      -- delivery point valid and leave its locked pay and distance alone.
+      destination.access, destination.accessPending = location.copy(spot), nil
+      self:gpsToJob()
+      self.tradeFeedback = 'Roadside freight access found at ' .. destination.name .. '.'
+      self:saveNowOrSoon('finding roadside freight access')
+    elseif not self.load and not self.pendingFreightTake then
+      local label = self.gpsTown == nextTown.id and nextTown.name
+        or self.gpsPickup == nextTown.id and nextTown.name .. ' pickup point'
+      if label then
+        self.roadMeasure = nil
+        self.adapter:setDestination(spot, label)
+      end
+    end
+  end
+
   -- How far the player is from a town's pickup point, and whether they are within RADIUS of it.
   function c:atPickup(place, current)
     current = current or (self.lastSample and self.lastSample.valid and self.lastSample or nil)
@@ -56,8 +140,9 @@ function M.attach(c)
 
   -- Why the player is not at a town's pickup point, to take a job ('take') or deliver one, or nil
   -- when they are.
-  function c:pickupProblem(place, deliver)
-    local inside, away = self:atPickup(place)
+  function c:pickupProblem(place, deliver, spot)
+    local away = location.distance(self.lastSample, spot or self:pickupSpot(place))
+    local inside = away and away <= M.RADIUS
     if inside then return nil end
     local what = deliver and 'drop-off point' or 'pickup point'
     return 'Drive to the ' .. what .. ' in ' .. place.name .. (away and (', ' .. math.floor(away + 0.5) .. ' m away,') or '')
@@ -74,12 +159,32 @@ function M.attach(c)
     if self.state ~= 'READY' or not self.arrived or self.hire or self.onFoot or not sample or not sample.valid then return end
     self.pickupSpots = self.pickupSpots or {}
     self.pickupSeen = self.pickupSeen or {}
-    for _, place in ipairs(places.within(sample, M.SNAP_NEAR_METRES)) do
-      if not self.pickupSpots[place.id] and (location.distance(sample, place) or math.huge) <= M.SNAP_NEAR_METRES then
-        local seen = self.pickupSeen[place.id]
-        if not seen then
-          self.pickupSeen[place.id] = self.clock
-        elseif self.clock - seen >= M.SETTLE_SECONDS then
+    -- Existing unsnapshotted deliveries retain the original upstream snapping.
+    local legacy = self.load and not self.load.fuelRun and not self.load.destination and not self.load.business
+    self.townAccessReady = not self.mp and self.townSite ~= nil and not legacy
+    if self.townAccessReady then self:watchTownAccess(sample) end
+    self:watchOriginalPickups(sample)
+  end
+
+  function c:watchOriginalPickups(sample)
+    local spots, seen, towns = self.pickupSpots, self.pickupSeen
+    if self.townAccessReady then
+      -- Ordinary freight can use more distant roadside access. Fuel keeps the original snap.
+      self.fuelPickupSpots = self.fuelPickupSpots or {}
+      self.fuelPickupSeen = self.fuelPickupSeen or {}
+      spots, seen, towns = self.fuelPickupSpots, self.fuelPickupSeen, {}
+      local load = self.load
+      local town = places.get(load and load.fuelRun and load.to or self.fuelHubId)
+      if town and not (load and load.business) then towns[1] = town end
+    else
+      towns = places.within(sample, M.SNAP_NEAR_METRES)
+    end
+    for _, place in ipairs(towns) do
+      if not spots[place.id] and (location.distance(sample, place) or math.huge) <= M.SNAP_NEAR_METRES then
+        local sawAt = seen[place.id]
+        if not sawAt then
+          seen[place.id] = self.clock
+        elseif self.clock - sawAt >= M.SETTLE_SECONDS then
           local me = self.pickupWorld:where()
           if not me then return end
           local spot = M.snap(self.pickupWorld, me, sample, place)
@@ -87,13 +192,16 @@ function M.attach(c)
             spot = { latitude = place.latitude, longitude = place.longitude }
           end
           if spot then
-            self.pickupSpots[place.id] = { latitude = spot.latitude, longitude = spot.longitude }
-            self.pickupSeen[place.id] = nil
+            spots[place.id] = { latitude = spot.latitude, longitude = spot.longitude }
+            seen[place.id] = nil
             self.diag:event('pickup', string.format('%s %.0f m from the town point', place.id,
               location.distance(place, spot) or 0))
+            if self.load and self.load.fuelRun and self.load.to == place.id then self:gpsToJob() end
+            if self.gpsDepot == place.id then self:gpsToDepot() end
+            if self.townAccessReady then return end
             -- A GPS set to the town follows its point onto the road.
             if self.gpsTown == place.id then
-              if self.load and self.load.to == place.id and not self.load.business then self:gpsToJob()
+              if self.load and self.load.to == place.id and not self.load.business and not self.load.destination then self:gpsToJob()
               else self:gpsToTown(place.id) end
             end
             if self.gpsPickup == place.id then self:gpsToPickup() end
@@ -104,55 +212,75 @@ function M.attach(c)
     end
   end
 
-  -- The pickup point of the town the player is in, for the Town tab and the dash, while
-  -- they have no job: how far, which way, and the needle that points to it.
+  -- The current pickup point for the Town page and dash.
   function c:pickupView(place, current)
-    if not place or not current or self.load then return nil end
-    local spot = self:pickupSpot(place)
-    local away = location.distance(current, spot)
-    local bearing = away and away > 1 and location.bearing(current, spot) or nil
+    local freight = place and place.type == 'business' and not self.mp and self.freight
+    if not place or not current or self.load and not freight then return nil end
     local sample = self.lastSample
-    local heading = sample and location.finite(sample.heading) and sample.heading or self.heading
-    return {
-      name = place.name, radiusMetres = M.RADIUS, inZone = away ~= nil and away <= M.RADIUS,
-      distanceMetres = away and math.floor(away + 0.5) or nil,
-      direction = bearing and location.compassPoint(bearing) or nil,
-      letters = bearing and location.compassLetters(bearing) or nil,
-      -- Which way to turn: the point's bearing from the way the player faces, 0 straight ahead.
-      arrow = bearing and heading and (bearing - heading) % 360 or nil,
-      gps = self.gpsPickup == place.id or nil,
-      gpsAllowed = self.adapter.setDestination ~= nil and not self.hire,
-    }
+    local heading = sample and (freight and self.onFoot and sample.cameraHeading or sample.heading) or self.heading
+    local spot = freight and (self.onFoot and freight:pickupPoint(place) or freight:accessPoint(place))
+      or self:pickupSpot(place)
+    local view = M.compass(current, spot, heading)
+    if not view then return nil end
+    view.name, view.radiusMetres = place.name, M.RADIUS
+    view.inZone = view.distanceMetres <= M.RADIUS
+    if freight then
+      local inZone, metres, door, radius = freight:proximity(place, current, self.onFoot)
+      view.inZone, view.door, view.radiusMetres = inZone, door, radius
+      view.distanceMetres = metres or view.distanceMetres
+    end
+    view.distanceMetres = math.floor(view.distanceMetres + 0.5)
+    view.gps = self.gpsPickup == place.id or nil
+    view.gpsAllowed = self.adapter.setDestination ~= nil and not self.hire
+    return view
   end
 
-  -- The drop-off point of a job with no business to go to: its town's pickup point, with the same
-  -- needle once the player is within COUNTDOWN_METRES of it.
+  function c:jobDropSpot(driving)
+    local load = self.load
+    if not load or load.drop then return nil end
+    local stop = load.destination
+    if stop and stop.type == 'business' and self.freight and not self.mp then
+      if not driving and self.onFoot then return self.freight:pickupPoint(stop) end
+      return self.freight:accessPoint(stop)
+    end
+    if load.fuelRun then return load.business or self:fuelTownSpot(places.get(load.to)) end
+    return stop and (stop.access or stop) or load.business or self:pickupSpot(places.get(load.to))
+  end
+
+  -- Delivery compass to the actual stop. Close to it, show straight-line metres and the delivery radius.
   function c:dropPointView(current)
     local load = self.load
-    if not load or load.drop or load.business or not current then return nil end
-    local town = places.get(load.to)
-    local spot = town and self:pickupSpot(town)
-    local away = spot and location.distance(current, spot)
-    if not away then return nil end
-    local bearing = away > 1 and location.bearing(current, spot) or nil
+    if not load or load.drop or not current then return nil end
+    local town = load.destination or places.get(load.to)
+    local spot = self:jobDropSpot()
     local sample = self.lastSample
-    local heading = sample and location.finite(sample.heading) and sample.heading or self.heading
-    return {
-      distanceMetres = math.floor(away + 0.5), radiusMetres = M.RADIUS,
-      near = away <= M.COUNTDOWN_METRES, inZone = away <= M.RADIUS,
-      arrow = bearing and heading and (bearing - heading) % 360 or nil,
-    }
+    local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading or sample.cameraHeading) or self.heading
+    local view = M.compass(current, spot, heading)
+    if not view then return nil end
+    view.name = load.business and load.business.name or town.name .. (town.type == 'business' and '' or ' drop-off point')
+    if town.type == 'business' and self.freight and not self.mp then
+      local inZone, metres, placed, radius = self.freight:proximity(town, current, self.onFoot, nil, true)
+      view.door, view.inZone, view.radiusMetres = placed, inZone, radius
+      if metres then view.distanceMetres = metres end
+    else
+      view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
+      view.inZone = view.distanceMetres <= view.radiusMetres
+    end
+    view.near = view.distanceMetres <= ((load.business or town.type == 'business') and business.COUNTDOWN_METRES or M.COUNTDOWN_METRES)
+    view.distanceMetres = math.floor(view.distanceMetres + 0.5)
+    return view
   end
 
-  -- Sets the GPS to the pickup point of the town the player is in.
+  -- Guide the driver to the active board's access point.
   function c:gpsToPickup()
-    local place = self:here()
+    local place = self:boardOrigin(self:freightTownHere(self:here()), self.lastSample)
     if not place or not self.adapter.setDestination or self.hire then
       self.gpsFeedback = 'The GPS cannot be set right now.'
       return false
     end
     local name = place.name .. ' pickup point'
-    local ok, why = self.adapter:setDestination(self:pickupSpot(place), name)
+    local spot = place.type == 'business' and self.freight:accessPoint(place) or self:pickupSpot(place)
+    local ok, why = self.adapter:setDestination(spot, name)
     self.diag:event('gps', ok and ('pickup:' .. place.id) or tostring(why), ok and 'I' or 'W')
     self.gpsTown, self.gpsContract, self.gpsDepot, self.gpsRun = nil, nil, nil, nil
     self.gpsPickup = ok and place.id or nil

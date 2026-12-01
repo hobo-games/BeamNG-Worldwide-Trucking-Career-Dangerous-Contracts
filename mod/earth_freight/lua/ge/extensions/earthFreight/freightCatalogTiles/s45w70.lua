@@ -1,0 +1,42 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+01288c0bd557493d899cc9d2848d4f32	-42.77553	-65.04185	3	Corralon Neldo y Dante
+05a6d40bb8a24ab38e98e5383267fdf4	-42.77604	-65.04729	5	Expreso de A4 Bahía
+0af602e5520a4f6d833fcacd4ac76cc6	-43.26034	-65.31544	3	Elaborados MH - Hormigón Elaborado
+112afbd57b464af3a86a85cfae96db40	-43.25850	-65.33982	9	Odisea Patagonia Textil
+121127fdb1a24fd2bd23cce716ccec01	-42.76771	-65.03940	9	Lautrec ENERGY
+16a20d4c62ff4ae7bb3e1d184326e6b4	-42.78463	-65.05053	9	MetalMar
+172858799eb44188a8614ac58cb8699c	-42.76520	-65.05592	9	Metalúrgica CIDMEC
+18dbcc0298ef4f62aea38b344c8912a8	-43.25532	-65.30969	3	Ladrillos del Valle
+1aa40cf8efe84526a6ac66eee9bd2bbf	-42.83771	-65.02499	3	Áridos El Tehuelche
+24a0551361bb48df86d17290f72aeb46	-43.25567	-65.33023	9	Torneria Industrial Nunez
+2699e7608b2b409499e71eb1920c8b18	-42.77509	-65.03729	3	Matercon S.A. Sucursal CENTRAL
+2a5dc4a1ff874d87aeb181da7849baf7	-42.77217	-65.04568	3	Perren y Cia
+2a62417c6cc1495db69795dc28d6ded3	-43.25783	-65.34512	9	Cometal SRL
+330fdb74e8064b91a4132faf6610a81a	-43.25443	-65.31635	3	Corralon Fernandes
+3fdd9989ece4407a8d2e0b5758f34f69	-43.25949	-65.28188	9	Aventura Rodante
+4313f3eae1ca42f3aaa7fb741f56f8ca	-43.30156	-65.10607	3	Perren y Cia. S.A.
+490d86e2a23f45d0827c35ccbf682a44	-43.25113	-65.29079	3	Trecer
+519528d01c1341f3aa108e7b116f6237	-43.29430	-65.09082	9	Gonzalez - Aberturas, Vidrio y Drywall
+58d07e4e858747b89463ff01b95b32e2	-43.25462	-65.33887	5	EG Transporte SRL
+650270e32f9d4e1b9ad3d1e52c62ea60	-43.24996	-65.29726	9	ypf.gaiman
+674fdbb959f34597929565d06910f2d0	-43.26599	-65.28348	9	Zukas Materiales Electricos
+6ac9cbbad63046b49532ad44839f81a1	-40.80350	-65.08263	9	El Tempano
+6ff1a971891e41dea597e50a93af8001	-42.81296	-65.03957	9	Emme Herreria
+7545e34abef7436d81fc3dd3b65b8012	-40.79728	-65.08069	9	Herreria Artistica MA-RO
+7b381d26d9b3406b92aa640eb7bfcb21	-43.26008	-65.28572	3	Marmolería Parra
+7eeda1091ca84bedb17095445515d56b	-42.75851	-65.06325	5	Transportes Silva
+8373daf57e6f4b41b7c1b8fb791bb463	-42.76651	-65.04529	5	Transportes Paulina SRL
+8eb961c6c27f4eb2afee2b8b41a5678e	-43.30198	-65.10531	3	Ferreteria Argentina
+91909332fac04bcfb586de9fabfb8f2f	-42.65922	-65.07670	9	Il Monde del Cha
+aec9621eed7348159b350e52963316af	-43.30086	-65.10260	9	MABE Materiales Electricos
+b4c86dc986da41e88033739b11af92d2	-43.28907	-65.08987	3	Bloquera Retamal
+bc7d958149974fc39fd271bc6e46e771	-43.26808	-65.28042	3	Hormigón Sudelco
+c0fdc4aa5d984ef0b6e8e2d9c960c00f	-43.29674	-65.10028	9	Gluten Store
+c7dd79471f414ba59831342d27663e24	-41.60855	-65.35855	3	Grupo Jecsa
+cd0691b548f44d78ae3d4ccb3ba746e3	-43.30501	-65.10478	9	SurCerramientos Marcos
+d8ab318a1e5a44dfb43bb12a7e88e663	-40.40014	-65.53489	3	MaderCenter
+d9b9bd16753b425eae779dc4d103fb84	-42.77568	-65.04848	5	Sinergia Envíos
+dc1be6996847452ba51f202f3687515c	-41.60748	-65.35219	9	CrisMar
+fa93daeb41f24a868840ff692fe30a11	-41.60796	-65.35826	9	Papelera & Cotillón del Sur
+]=]

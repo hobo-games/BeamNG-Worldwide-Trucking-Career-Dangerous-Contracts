@@ -1,0 +1,30 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00364a677c834d649b8c42472ec9c9e8	60.73963	-135.08112	3	Bobcat of Whitehorse
+0f08900ddb884ba68d459f6473034a05	60.61193	-135.04300	9	Oliver-Beebe Customs
+0fa24f1bcdd445fca22b1dd8dec7d8d9	60.72120	-135.05688	3	Tetra Tech Canada Inc
+126018371ecb47249b1289fe3e10b687	60.67686	-135.04975	9	Yukon Kubota
+12e56f6becd640519036ed5148ce77a2	60.71534	-135.08607	5	A-1 Delivery
+1df9e4e3b3704696bd96554d33f78e46	60.73838	-135.07493	9	Finning Canada
+2290929820cd4e508186de163dd608c9	60.71131	-135.09573	5	P S Sidhu Trucking
+247937c243ba49dd82a0c2ffea6312f4	61.01162	-135.21561	9	Sourdough Sodbusters
+260ff45341984d07ba831bc823b77eb7	60.71857	-135.05277	3	Inukshuk Planning&Development Ltd
+367aa030e2e3432e8422ad4f729107b1	64.05924	-139.43180	4	North 60 Petro
+42a8ba348c9e4aaab21d7a3be6dcfa06	60.67993	-135.05655	3	General Enterprises
+42effaef26bd4b88a22c385a36b7a789	60.72302	-135.05393	9	UA Local 310
+55928ac7f8414a60ac711fc753c16ec7	60.72794	-135.06777	9	Northern Industrial Sales
+671a9221a0cb496f96a9158ed4d4c878	60.73923	-135.08148	4	Northland Beverages
+6e258aa670754c999cfa83c21a6e5469	60.77503	-135.15532	9	Tamarack Welding
+75edd33eced04175a11c6d2f120db763	60.76987	-135.16094	9	SMS Equipment Inc.
+7d7cafdf3adb46cca755974ae351c91f	60.63867	-135.02633	5	R & B Logistics
+9ae56d6864864f3a91bce54c4591370c	60.72008	-135.04990	12	White Pass & Yukon Railroad
+a56e62a6eaa240bbb7c9b53240e4eb04	60.76800	-135.16585	3	Great West Equipment
+ab00843eb8c945dd9183b68958e7eb75	60.74107	-135.06940	5	Kluane Freight Lines Ltd
+addf64919bea42829e012c92fa0cc720	60.78134	-135.15697	9	SMS Equipment Inc.
+bfd4817811a1408a82b4d6b5c93783f9	64.03876	-139.38392	9	Saber Equipment Products Inc.
+cf10acb9410d4bf8877508c908b2e07f	60.64074	-135.00370	9	Great West Equipment Ltd
+d96c0fd72ddb4efbab2fc9a8cc7b942d	60.74072	-135.07831	5	Byers Transportation System Inc
+da6fd29e294d4d5d9b9bcc61f469181c	60.71189	-135.11196	3	Precision North Mechanical Ltd
+f0411c98f55a43a48f4c8a55b5b65f6d	60.78144	-135.14470	5	R & B Logistics
+f6aa7e67ed7146048bd1f8797a029c09	60.77500	-135.14532	3	The Whitehorse Roofing Co
+]=]

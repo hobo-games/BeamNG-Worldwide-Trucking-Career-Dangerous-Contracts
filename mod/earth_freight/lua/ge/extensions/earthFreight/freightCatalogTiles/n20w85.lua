@@ -1,0 +1,73 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+04080c5933bc4a92b34eb73c97a3fe7c	23.10543	-82.33917	9	ENVAMETAL
+046e5180202746d39dbe7a93153d3553	24.59036	-81.67902	9	Sun Communications
+0de6292be7f14ddda1263383dfc006c2	24.72306	-81.05312	3	Keys Deck & Dock Supply
+10c97ff120704ef68c9274ce12f7a6ad	24.57198	-81.73675	9	Key West Welding and Fabrication, Inc.
+12b749a75f974e6da87793f4a8b2b0c5	24.56488	-81.72805	9	Ac Unlimited Parts & Supplies Llc
+12fcce5ed81741e0a057082a60e82c2d	24.56633	-81.73919	9	Hydrokinetic Energy Corp
+21ad4d7b92ae446eb89ca4e4d799f70c	24.66996	-81.35356	3	Decks & Docks
+244278fcf8054129b85465a669e8a639	23.14182	-82.37867	9	División Territorial Plaza - Copextel
+2e4d420f54514e16a63e6d9809f0d0ff	24.73086	-81.03999	8	Excell Coatings South Inc
+2e87c00630ab4f1bb85ded1e1a40816d	23.12072	-82.29813	9	EPDICOM LA
+2ef58aaf780b4ee4b844c85606165f08	23.13140	-82.37337	5	Omnibus Nacionales - CUBA
+2fa865a0a65440fe8d1e4b6c3f25ec92	24.57099	-81.73538	3	Florida Keys Electric, Inc.
+30a82bc395a64ca4977f1884835c7ac6	24.95797	-80.57533	9	Sunbelt Rentals
+32ee0cadd6d74fafa08e36534d461eeb	24.55581	-81.79201	4	Info Key West
+347c739a35744d81836b5eefa5f7a7e3	23.11383	-82.42767	9	Deshidratados Habana
+493a30d9681d46d89ab09f96a4f6e4be	22.39944	-83.69211	3	HERY S.R.L
+4a4cb073e7124e0eaef9efd85cee994d	24.97608	-80.55298	3	Cemex Tavernier Concrete Plant
+4f9d10908f6c49d1a2408f11c42a7e33	24.65817	-81.44293	3	Merrill Homes
+4fc97da49d0f429c8ea334ef19a0fc95	23.11441	-82.42733	3	Grosfillex Cuba By AITP
+553588fffc9d4992a37831f351730adf	24.66542	-81.34777	3	Monroe Concrete Products
+57e6b6cc1dc64b0c94e41d74c9209f28	23.10413	-81.27900	9	EMPERCAP
+5ca09c26d8ed4a9c9727f8371641a3fc	24.55804	-81.80625	9	Diva Designs Jewelry Inc
+5cdf4576ce7446309ff11f801447b5be	24.71431	-81.08086	9	Reefcroaker Designs
+6306c3d7027844169a074788fe9d5f7a	24.71476	-81.07586	9	Gorillaboats
+65a63133eb5d4019844835c92f9561b7	23.02847	-81.58087	5	UEB Transporte Agropecuario Matanzas
+673d585f9be34b919871c6a890eed61b	23.09697	-82.41319	9	Almacén 52 - Comercializadora
+6bd021174eea49d4a3b45f0b70b6a794	24.59833	-81.66139	3	Leaping Lizard Tree Service
+6e604ffb56d34a47b0c8024548e360d3	24.71834	-81.06666	3	Keys Tile & Stone
+6ee74143ae1348db83ec4cf6763c1399	22.41724	-83.69367	3	UCT Escambray Pinar del Río
+75181c039b894a049ecba05655037a1b	23.13514	-82.36585	3	Dailen G Obras
+75609957e1ef4cbd9385541ba0512346	23.06140	-82.40406	9	BLS Industria y Tecnologia
+765ebef3950f4659a7c192d2b57fdb22	24.65978	-81.47633	3	Willy Verleyen
+7caf9ca22ee7429191b1f4c0e31ce40e	24.56061	-81.80227	9	Dragonfly Imports
+83063f93b8d54d1baf93049a5307e8ed	24.56102	-81.76948	3	Gulf Atlantic Plumbing
+847202522cac4f12a967dc678a1c0a2b	22.97836	-82.16998	9	Sanvig, S.A
+8865080d939d4fb0900c84ccffb2249d	23.04340	-82.35969	9	A magi place visión
+892fc7d7cd5442bca7e9247a96177731	23.12341	-82.40342	3	PKS Soluciones
+8d1471ecb16b43f1a8ba91ec7dbc209b	23.09370	-82.31193	9	MaxPuro S.R.L
+95758392d093493f8ba60cae3cf5e563	23.08999	-82.37732	3	Tienda de Pinturas - A Todo Color
+95f1a2529506440bb4aa6fdfc2108d36	24.93683	-80.61318	9	Seafood Feast
+96750b628b9f436dabf22fc722099a2f	24.64726	-81.33029	12	Marker 22 Big Pine Reef G buoy
+97508f2a731541648668e7db177745a0	22.41992	-83.69141	5	Granito Pisos del Valle
+984c7602688d49eb9a449324afe8a33e	23.09040	-82.45543	9	Balsa Customs
+a0210bc130094b1db7609ddce8e112d1	22.24249	-80.38936	5	Empresa de Suministros Agropecuarios Cienfuegos
+a04b4c63743c487094387c8a267e87be	24.66837	-81.35803	9	Phoenix Fab Inc.
+a9e76fd74fb74a07bbda0ebbff175f62	24.54901	-81.80024	3	JMB Painting Services
+aee702b28e2d463ca84b630e42683633	23.07558	-82.31376	5	Transcontenedores, ENOC
+af9d7565f6b04d2d90a54c51151055bd	23.09351	-82.38145	9	EMTA
+b29265d4a47147abaf6dc92885e5374c	22.80495	-82.60725	9	Empresa Textil Rubén Martínez Villena Alquitex
+bc0822dad2644ba98b56aba0cf210f9a	22.41405	-83.69229	3	Granito Pisos del Valle
+bcc78569437e4de49606c475aa83a0f5	22.41164	-83.69595	9	Guayabita
+bfe8ac69a6d84aaa93b8fe0f1a4d644e	24.72899	-81.03473	9	Bandito Spearguns And Dive Gear
+c9ae80280f4a4a9e8b2258a2220484bb	23.03759	-81.57442	5	Empresa Provincial de Transporte Matanzas
+cb056ba5aeec43d2bf63b51c4ab4949d	23.13778	-82.39341	3	E.L Mosaicos
+ce409360b17f465293c6f71d133365aa	24.61792	-81.59331	3	Gardens Of Eden of Florida Keys
+cfa7d3c5d3e44629af03c948a15e25f4	22.93115	-82.38795	9	Taller Arte metal
+d71735ee64aa452db601684c7435fb21	24.56574	-81.73678	8	Eco-Safe Dustless Blasting
+d79b434bf33046ae8cb41dab909b993b	23.10646	-82.39545	9	Regal
+dfae959fc5ad41778daf6782998dd8c2	23.13190	-82.36420	3	J&M ,Manos a la obra
+e83efe0ae0e14b879291a7e065bf0de3	24.72986	-81.03937	8	Excell Powder Coating & Sandblasting
+ebe0b269f1e64fdfb2753e37c3addfc7	23.09682	-82.45056	5	AFS Habana
+eeceeaf80e49482eaf841ae5c2e85ec9	23.12295	-82.42217	9	Marchi Srl Sucursal en Cuba
+ef726e94d5f2444aa9c9aed9f4daa236	23.12688	-82.38330	5	Omnibus Nacionales - CUBA
+f072deeb87ac495dba8a5629e672da6b	22.14040	-80.19384	9	Empresa de Productos Lácteos Escambray
+f17cb4730aa04fee8ad4a415035eed5a	24.66443	-81.53090	8	Keys Sandblasting LLC
+f19ae13dce6f450b872bca9081361fb9	22.40385	-83.69031	5	Mario Gonzalez Mármoles y Granitos
+f77fa10aa9e743059a49cbb0e39cdf53	23.13642	-82.34985	5	Empresa de Logística OHCH
+fb2c7794122a4ae18d7645bddb5c489c	24.73191	-81.03950	3	Monroe Concrete Products
+fc48ad3e028d45ee881fdc278cc033b2	24.56172	-81.76233	5	SK Express LLC
+fe1c5f4476e04277874022bf47787cf9	23.13190	-82.36420	5	Transgaviota Cuba
+]=]

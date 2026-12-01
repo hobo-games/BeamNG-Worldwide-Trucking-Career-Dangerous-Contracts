@@ -1,0 +1,35 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0114e7a221a746aa80a70dde6b5c7253	29.43362	106.56120	9	Chongqing Gymotor Industry Co., Ltd
+03d42f9518c24489b789da067db422f5	29.58660	106.49251	5	FedEx(重庆服务站2)
+0e9cf2e75a8e4b86b3bfed4905447790	29.55310	106.54400	9	Chongqing Zongshen Vehicles
+10bb183e331d4195bf94bac849bd8e26	29.61784	106.57353	9	Kimax Technology Co.,Ltd.
+14a7125bb20346d09afbd30f509e5c25	29.55000	106.50700	9	Chongqing Union Co., Ltd.
+1742d48fd3e04ede97bf51356360093f	29.41519	106.32170	9	Vinto Motor
+1749499ac16549b196fb85596e9bf822	29.55322	106.54342	9	QEELIN
+187b1e6ee804484980810f91ab30e8b7	29.45470	106.65218	9	Chongqing General Industry-CQGI
+241018e0c73f4e859708b45a4f63f00b	29.53268	106.48167	9	Chongqing Shanyan Cranes Machinery Co., Ltd
+24728e31000f43699b80ac7b9e0c780a	29.61153	105.08120	12	內江北站
+2a831b7a488d4b2fafea75ee9e0dd149	29.31514	106.45911	9	Chongqing Charming Motorcycle Manufacture Co., Ltd
+32b61b2bbfae45e8a2890946cc04c4dd	29.63149	106.66147	9	Genkins Power
+32f0cd995ae944a995d685969d18f8f2	29.48145	106.65175	9	Chogqing Sinoda Engineering Equipment Co., Ltd.
+36e25bc2881144fd83d93cb005c60100	29.61008	106.50940	5	Hellmann Worldwide Logistics
+37077f3805764a0d8920d37151321a70	29.50659	106.47041	9	Chongqing Rexon Oil Purification Co., Ltd
+38af356725874792aaadcfd837e3e2d2	29.37466	106.47846	9	Chongqing Gymotor Industry Co., Ltd
+450cd3409e9d4a45aa62e632f4487d1e	29.30306	106.44738	9	Chongqing Beiyi Vehicle Co.,Ltd
+4a2fc8fee855413ab491811221d92f28	29.35345	106.62781	9	Chongqing Arise Technology Co., Ltd
+4e54f23b7ea74158bb79761088cd465f	29.56882	106.30055	9	Brose Chongqing Automotive Systems Co., Ltd.
+54e475a8f3494315abac2c80e88ce8b2	26.65869	106.80578	9	Jsi Rock Tools
+5ea1c73049d6400996d4db4b04838eba	29.52040	106.52524	5	Röhlig Logistics
+66d0e97c5dba4b20912320c4b6afdab4	29.61129	106.51143	5	DSV
+68de9d1df78a435c94ef74f432347972	27.06670	105.20000	9	Nut Bolt Fastener Making Machine/Songwei Machinery
+790298fc6058433f9bc52c45398ffee2	29.57866	106.20463	9	JMC Power Generaration
+7e73bbd0838440fb964881f2756b6df1	29.55384	106.20719	9	Hensim Group
+8572927c030b4345aead7228628cdb7e	26.47669	106.66205	5	FedEx贵阳服务站
+888d645d5e9244cd86416ee32865a3b4	26.71188	106.86985	9	Jsi Rock Tools
+8bb3f3101a8e49868866a3215618ba8c	29.82560	106.43400	9	Chongqing CAMEO Gasoline Engine Co.,Ltd.
+8c81ffc44ba343f4afdbc15fac2e110b	29.56023	106.58043	5	DSV
+bc7a18fa84c046429410d88feb38e3a8	29.51469	106.45962	9	Chongqing Kaiqian Oil Purifier Manufacture Co.,Ltd
+bea745adf1ab45a79aa2ffed59069d40	26.62309	106.67384	12	Guiyangbei Railway
+e994834f48cb412883951ef20e04ec90	29.56524	106.55058	5	Röhlig Logistics
+]=]

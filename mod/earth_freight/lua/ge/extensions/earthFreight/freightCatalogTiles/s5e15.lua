@@ -1,0 +1,40 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+02774b37918447ad9ad2f2f7dce13fe5	-4.30142	15.30876	9	Comercom-Sarl
+09c57de545214b2da88a7de234a8af92	-4.31027	15.32869	9	Station TotalEnergies du Peuple
+126bb4c7df9648899f05be0955faaeb1	-4.30356	15.31084	9	Mon collier personnalisé
+12b5ebb028854719b6b2909617dc5286	-4.30489	15.29962	9	Promo montre
+28f2b1e4152d49fd9ff4121461afc501	-4.30759	15.30277	5	Arco Iris RDC
+2b4877c950c245909ff936ac27b03e9e	-4.49976	15.66650	9	Moto Boxer Congo
+2ffedb9ad6dc4699ade6e29f0ea7fde1	-4.30009	15.31066	5	LMC RDC
+30145d964f544c16bfc2e2792e2de764	-4.25524	15.26445	9	Maestro Design
+3a9d4e878ffd411e919fef4e478676f9	-4.32430	15.27356	9	EcoTech RDC
+3b43e424c0424147bea4a23f7622bd3a	-4.30546	15.28579	9	TotalEnergies
+3c9fa968e6b64de59d7aced866ffb777	-4.26434	15.29129	9	Afrik Equipements sas
+4076a981ca55489d987266e81bc649a2	-4.34401	15.32078	5	Maman Chimène Cargo Services L.L.C
+47ceeef9e7c644658e293be16602648f	-4.38708	15.35538	5	Congo buz
+56f819b281e2457daac2bb65558ae247	-4.31897	15.32409	3	Mabina Ya Africa Plast
+63f3574f5af84ce2ac7bbc6262919007	-4.68812	15.42480	5	Groupe Mibro Services
+6c004eeda37640f483508f06f5726c5d	-4.30461	15.31374	3	A.T.CO Groupe
+83be654c7d23452ab3554ae0ec581cf0	-4.31937	15.27760	5	Afrisia Logistics sarl
+84d419699a78493d9f53b0698eb18cc2	-4.31354	15.30940	5	Hesychia Logistique Kilomètre Zéro
+8f932ce5ae60412bb88dc9cb72a22293	-4.32864	15.35046	5	Services HAM Groupe RDC Kinshasa
+9394bd38c3044a87b8748f0c8fd2c0cc	-4.31674	15.27989	5	Mupepenisme logistic
+9921d27e20f34a8e90376118bdbfe268	-4.30733	15.30775	3	Panache
+a02778a9d4ae4017b4e42bdacb74bb02	-4.31113	15.30227	5	ZADIA Logistics
+a402d4e6dd154730a294624cc48b5bbd	-4.29995	15.24036	9	Induco
+a8618c7b7122468b8abd9f628a1a25d1	-4.31603	15.27640	3	Embassy of Canada to the Democratic Republic of Congo
+ac5b305efd6b4cf28217a79208c8a13c	-4.24265	15.27603	5	Société Okieli Business Transit
+b1fbb32edfd04d9b97ed5f286b65cf87	-4.26324	15.27377	5	Procodem
+b2c0e051c459493f809dd84b00261686	-4.30788	15.29338	5	PADS Corporation
+c41214abd8f2436e92532d4bf4a340ac	-4.34796	15.32973	5	Arco Iris RDC
+d57788eb86bb405d834bcc6a93cbfcc1	-4.31354	15.30940	5	Fish'n Delivery
+e16cd7d153d64e929f0cb7d1dc8a51df	-4.32768	15.30360	5	Yakin Cargo Services
+e1e3e1ea9e8e406fba1fbd4023e9a280	-4.31999	15.31119	5	Global xpress corporation
+e35a2854dc984be4a62125f9e5812c2a	-3.68886	15.60059	9	Cirrus Enterprises
+eef005c4b0c945c6ad67d3b4b51b68f0	-4.35250	15.30782	5	Rk Services
+f23c6a1ba16a4ecd951a3e2bab3a1c09	-4.35092	15.31147	5	Emechmart DRC L.T.D
+f94b3c4717374a67abe97e3f745042d2	-4.31101	15.29658	5	Afrilog sarl
+fc7d19d5ce5646ab9f428e26526fd4c0	-4.30922	15.30181	5	MONS Multi-Services SARL
+ff417c93ad074aada10ae389c5109fb4	-4.31241	15.29208	5	BECC
+]=]

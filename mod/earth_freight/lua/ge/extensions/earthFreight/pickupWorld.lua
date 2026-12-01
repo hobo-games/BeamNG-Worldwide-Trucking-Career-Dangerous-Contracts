@@ -29,14 +29,19 @@ function M.new(environment)
 
   -- The nearest road to x, y, z: the closest point on it, its half width and how far it is. Nil
   -- when the game has no road map here.
-  function w:road(x, y, z)
+  function w:road(x, y, z, roadsideRange, drivable)
     local ok, result = pcall(function()
       local m = env.map()
       if type(m) ~= 'table' or type(m.findClosestRoad) ~= 'function' or type(m.getMap) ~= 'function' then return nil end
-      local _, a, b = m.findClosestRoad(env.point(x, y, z))
+      local a, b, distance = m.findClosestRoad(env.point(x, y, z), roadsideRange)
+      -- Legacy town snapping keeps its existing lookup. Roadside signage uses the native node pair.
+      if not roadsideRange then a, b = b, distance end
       local nodes = a and b and m.getMap().nodes
       local na, nb = nodes and nodes[a], nodes and nodes[b]
       if not (na and nb and na.pos and nb.pos) then return nil end
+      local edge = na.links and na.links[b] or nb.links and nb.links[a]
+      local quality = edge and tonumber(edge.drivability)
+      if drivable and quality and quality <= 0.2 then return nil end
       local ax, ay, bx, by = na.pos.x, na.pos.y, nb.pos.x, nb.pos.y
       local rx, ry = bx - ax, by - ay
       local len2 = rx * rx + ry * ry
@@ -44,6 +49,7 @@ function M.new(environment)
       local px, py = ax + rx * u, ay + ry * u
       local radius = ((tonumber(na.radius) or 3) + (tonumber(nb.radius) or 3)) / 2
       return { x = px, y = py, z = na.pos.z + (nb.pos.z - na.pos.z) * u, radius = radius,
+        dx = len2 > 1e-6 and rx / math.sqrt(len2) or 1, dy = len2 > 1e-6 and ry / math.sqrt(len2) or 0,
         metres = math.sqrt((px - x) ^ 2 + (py - y) ^ 2) }
     end)
     return ok and result or nil

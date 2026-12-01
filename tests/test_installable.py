@@ -1,6 +1,7 @@
 """Filesystem/JSON and exported game-hook tests. BeamNG engine APIs are stubs."""
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -129,16 +130,155 @@ class InstalledHooksTest(unittest.TestCase):
         self.assertFalse(self.core.takeJob("food') os.exit() --"), 'odd ids refused')
         self.assertFalse(self.core.takeJob(job['id'], 50), 'one job at a time, whatever the share')
         self.assertTrue(self.core.save())
-        saved = json.loads(self.path(SETTINGS + 'save-a.json').read_text())
+        saved = max((json.loads(p.read_text()) for p in self.user.rglob('save-*.json')),
+                    key=lambda snapshot: snapshot['generation'])
         self.assertEqual(saved['load']['good'], job['goodId'])
         self.assertEqual(saved['load']['to'], job['toId'])
         self.assertEqual(saved['load']['pay'], job['pay'])
         self.core.onExtensionUnloaded()
         self.core.onExtensionLoaded()
         self.arrive()
+        for _ in range(12):
+            self.core.onPreRender(0.5)
         state = self.core.getState()
         self.assertEqual(state['mode'], 'resume')
+        self.assertTrue(state['arrived'])
         self.assertEqual(state['load']['goodId'], job['goodId'])
+        self.assertIsNone(state['fuelRuns'], 'a resumed load suppresses dedicated fuel offers')
+        self.assertIsNone(state['town']['pickup'], 'a resumed load suppresses the town pickup')
+        self.assertTrue(self.core.gpsToDelivery())
+        self.assertEqual(self.lua.eval('fakeEarth.gps[#fakeEarth.gps].name'), state['load']['to'])
+        self.lua.execute("""
+          local places = require('earthFreight/places')
+          require('fixtures').drive({ tick = function(_, dt) earthFreight_core.onPreRender(dt) end },
+            fakeEarth, places.get(...))
+        """, job['toId'])
+        self.assertTrue(self.core.deliverJob(), self.core.getState()['tradeFeedback'])
+        state = self.core.getState()
+        self.assertIsNone(state['load'])
+        self.assertIsNotNone(state['fuelRuns'], 'native fuel discovery resumes after delivery')
+        self.assertIsNotNone(state['town']['pickup'], 'native town pickup returns after delivery')
+        next_job = next(j for j in state['town']['jobs'].values() if j['allowed'])
+        self.assertTrue(self.core.takeJob(next_job['id']))
+        self.assertFalse(self.core.abandonJob(), 'confirmation preserves the load')
+        self.assertIsNotNone(self.core.getState()['load'])
+        self.assertTrue(self.core.abandonJob())
+        state = self.core.getState()
+        self.assertIsNone(state['load'])
+        self.assertIsNotNone(state['fuelRuns'], 'native fuel discovery resumes after abandonment')
+        self.assertIsNotNone(state['town']['pickup'], 'native town pickup returns after abandonment')
+
+    def take_business_job_through_hud(self, on_foot):
+        self.lua.globals().walkToAccept = on_foot
+        self.lua.execute(r"""
+          local F = require('fixtures')
+          local loc = require('earthFreight/location')
+          local function row(id, p, label)
+            return string.format('%s\t%.8f\t%.8f\t1\t%s\n', id, p.latitude, p.longitude, label)
+          end
+          origin = loc.destination(F.PENRITH, 90, 21)
+          neighbour = loc.destination(origin, 90, 30)
+          local destination = loc.destination(origin, 0, 1700)
+          originId, neighbourId = string.rep('a', 32), string.rep('b', 32)
+          local catalog = F.freightCatalog({ s35e150 = row(originId, origin, 'Click Freight')
+            .. row(neighbourId, neighbour, 'Next Door Freight')
+            .. row(string.rep('c', 32), destination, 'Destination Freight') })
+          require('earthFreight/freightCatalog').new = function() return catalog end
+          fakeGarage = F.garage()
+          fakeGarage.fitted.box = 'pickup_cargo_load_box_m'
+          require('earthFreight/garage').new = function() return fakeGarage end
+          local scene = require('earthFreight/freightEntrance')
+          scene.signSite = nil
+          function scene.resolve(_, stop)
+            return { pos = { x = stop.id == originId and 0 or 2.8, y = 0, z = 0 } }
+          end
+          function scene.spawn() return { delete = function() end } end
+          live = { x = 0, y = 0, z = 0 }
+          function fakeEarth:entrancePose() return live end
+          function fakeEarth:entranceFrame() return 0, 0, live end
+          function fakeEarth:watchEntranceFrame() return function() end end
+          function fakeEarth:freightFootprints(_, done) done({ complete = true, buildings = {{}} }); return true end
+          function fakeEarth:setRoute() return true end
+          function fakeEarth:gpsRouteLength() return measuredRoad, 'planning' end
+        """)
+        self.core.onExtensionLoaded()
+        self.arrive()
+        for _ in range(25):
+            self.core.onPreRender(0.1)
+        self.assertTrue(self.core.save())
+        self.core.onExtensionUnloaded()
+        self.core.onExtensionLoaded()
+        self.arrive()
+        for _ in range(25):
+            self.core.onPreRender(0.1)
+        if on_foot:
+            self.lua.execute('fakeGarage.walking = true; live.x = 1')
+            self.core.onPreRender(0.1)
+        state = self.core.getState()
+        origin = self.lua.globals().originId
+        self.assertEqual(state['town']['id'], origin)
+        self.assertTrue(state['town']['pickup']['inZone'])
+        self.assertEqual(state['town']['pickup']['distanceMetres'], 1 if on_foot else 21)
+        self.assertTrue(any(job['fluid'] and not job['allowed'] for job in state['town']['jobs'].values()))
+        self.assertEqual(state['onFoot'], on_foot)
+        row = next(job for job in state['town']['jobs'].values() if job['allowed'])
+        payload = {k: self.from_lua(state[k]) for k in ('state', 'arrived', 'onFoot', 'stopped')}
+        if on_foot:
+            payload['insurance'] = {'allowed': False, 'pending': False}
+        payload['town'] = self.from_lua(state['town'])
+        payload['town']['jobs'] = [self.from_lua(job) for job in state['town']['jobs'].values()]
+        # The template's actual click bindings run against the real app and produce GE Lua.
+        script = r"""
+          import { app, html } from './tests/hud_fixture.mjs'
+          import { readFileSync } from 'node:fs'
+          import vm from 'node:vm'
+          const state = JSON.parse(readFileSync(0, 'utf8'))
+          const a = app(undefined, [{ querySelector: s => s === '.ef-board' ? { parentNode: null } : null }])
+          a.state(state)
+          const row = state.town.jobs.find(job => job.allowed)
+          const click = (area, pattern, env) => {
+            const button = area.match(pattern)?.[0]
+            if (!button) throw Error('missing click binding')
+            const run = binding => vm.runInNewContext(button.match(binding)[1], { ...a.scope, ...env })
+            if (button.includes('ng-if=') && !run(/ng-if="([^"]+)"/)) throw Error('hidden')
+            if (button.includes('ng-disabled=') && run(/ng-disabled="([^"]+)"/)) throw Error('disabled')
+            run(/ng-click="([^"]+)"/)
+          }
+          const board = html.slice(html.indexOf('class="ef-jobsboard"'), html.indexOf("tab === 'garage'"))
+          if (!a.scope.boardButton(state) || !a.scope.desk.open || a.scope.tab !== 'town' ||
+              a.scope.boardName(state) !== state.town.name) throw Error(JSON.stringify({
+                problem: state.town.takeProblem, open: a.scope.desk.open, tab: a.scope.tab, pickup: state.town.pickup
+              }))
+          click(board, /<button[^>]*ng-click="takeJob\(j\)"[^>]*>/, { j: row })
+          process.stdout.write(JSON.stringify(a.commands.filter(s => /\.(takeJob|freightBoardOpened)\(/.test(s))))
+        """
+        run = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
+                             input=json.dumps(payload), capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        *opened, take = json.loads(run.stdout)
+        self.assertEqual(len(opened), 1)
+        self.assertIn(origin, opened[0])
+        self.lua.execute(opened[0])
+        # The HUD gets a new terminal before the old click reaches Lua. Both stops are in range.
+        self.lua.execute('if walkToAccept then live.x = 2.8 else fakeEarth.pose = neighbour end')
+        for _ in range(15):
+            self.core.onPreRender(0.1)
+        self.assertEqual(self.core.getState()['town']['id'], self.lua.globals().neighbourId)
+        self.lua.execute(take)
+        self.assertIn('Checking the road distance', self.core.getState()['tradeFeedback'])
+        self.lua.execute('measuredRoad = 3900')
+        for _ in range(15):
+            self.core.onPreRender(0.1)
+        state = self.core.getState()
+        self.assertEqual(state['load']['from'], 'Click Freight')
+        self.assertEqual(state['load']['goodId'], row['goodId'])
+        self.assertGreaterEqual(state['load']['pay'], row['pay'])
+
+    def test_hud_accepts_the_clicked_business_from_the_cab(self):
+        self.take_business_job_through_hud(False)
+
+    def test_hud_accepts_the_clicked_business_from_the_door(self):
+        self.take_business_job_through_hud(True)
 
     def test_an_error_pauses_and_logs_where_it_happened(self):
         self.lua.execute('''

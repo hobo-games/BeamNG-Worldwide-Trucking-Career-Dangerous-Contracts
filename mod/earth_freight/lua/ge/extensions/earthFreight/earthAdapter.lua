@@ -218,13 +218,23 @@ function M.new(environment)
   -- else the distance left on a planned route. Returns metres, or nil and why: 'none' (no GPS
   -- destination, or no API), 'other' (the GPS goes somewhere else now), 'planning' (no road route
   -- yet: still planning, or Earth's app is offline and it only points the way).
-  function a:gpsRouteLength(point)
+  function a:gpsRouteLength(point, origin)
     if not location.valid(point) then return nil, 'none' end
     local ok, g = call('gps')
     if not ok or type(g) ~= 'table' then return nil, 'none' end
     local target = position(tonumber(g.lat), tonumber(g.lon))
     if not target or (location.distance(target, point) or math.huge) > M.GPS_MATCH_METRES then return nil, 'other' end
     if g.planning == true or not location.finite(g.routeVersion) or g.routeVersion <= 0 then return nil, 'planning' end
+    if origin then
+      local waypoint = g.waypoints and g.waypoints[1]
+      if waypoint then
+        local start = position(tonumber(waypoint.lat), tonumber(waypoint.lon))
+        if not start or location.distance(start, origin) > M.GPS_MATCH_METRES then return nil, 'other' end
+      end
+      local leg = type(g.legs) == 'table' and #g.legs == 2 and g.legs[2]
+      if type(leg) == 'table' and location.finite(leg[1]) and leg[1] > 0 then return leg[1] end
+      return nil, 'planning'
+    end
     if has('routeGeometry') then
       local okRoute, r = call('gpsRoute')
       if okRoute and type(r) == 'table' and location.finite(r.dist) and r.dist > 0
@@ -232,6 +242,21 @@ function M.new(environment)
     end
     if location.finite(g.remaining) and g.remaining > 0 then return g.remaining end
     return nil, 'planning'
+  end
+
+  local endpointVersion, gpsEndpoint
+  function a:gpsRoadEndpoint(point)
+    if not location.valid(point) then return nil end
+    local ok, gps = call('gps')
+    if not ok or type(gps) ~= 'table' or gps.planning or not gps.routeVersion
+        or (location.distance(position(gps.lat, gps.lon), point) or math.huge) > 5 then return nil end
+    if endpointVersion ~= gps.routeVersion then
+      local good, route = call('gpsRoute')
+      if not good or not route or route.version ~= gps.routeVersion or not route.points or #route.points < 2 then return nil end
+      local last = route.points[#route.points]
+      endpointVersion, gpsEndpoint = gps.routeVersion, position(last[1], last[2])
+    end
+    return gpsEndpoint
   end
 
   -- GPS through several stops (API 1.2, gpsSetRoute): stops is a list of { point, name }, the last one
@@ -254,6 +279,92 @@ function M.new(environment)
 
   -- Whether Earth can be asked for the places round a point (API 1.4, places).
   function a:canFindStations() return has('places') end
+
+  local commercialFreight = { 'industrial_facility_or_service', 'manufacturer', 'supplier_or_distributor',
+    'building_supply_store', 'hardware_home_and_garden_store', 'car_parts_and_accessories',
+    'hotel', 'group:lodging', 'group:shop', 'group:food', 'place_of_worship', 'buddhist_place_of_worship',
+    'christian_place_of_worship', 'hindu_place_of_worship', 'jewish_place_of_worship',
+    'muslim_place_of_worship', 'sikh_place_of_worship' }
+
+  function a:findFreightDepots(point, done)
+    if not has('places') or not location.valid(point) then return false end
+    local options = { radius = 3000, limit = 30, categories = {
+      'freight_and_cargo_service', 'motor_freight_trucking', 'freight_forwarding_agency',
+      'distribution_service', 'warehouse',
+    } }
+    local ok, request = call('places', point.latitude, point.longitude, options, done)
+    return ok and request ~= nil and request ~= false
+  end
+
+  function a:findCommercialFreight(point, done, metres)
+    if not location.valid(point) or not has('places') or (metres > 3000 and not has('cachedPlaces')) then return false end
+    local options = { radius = metres, limit = 30, categories = commercialFreight, cachedOnly = metres > 3000 or nil }
+    local ok, request = call('places', point.latitude, point.longitude, options, done)
+    return ok and request ~= nil and request ~= false
+  end
+
+  function a:freightFootprints(point, done)
+    if not has('buildings') then return false end
+    local ok, request = call('buildings', point.latitude, point.longitude, { radius = 150, limit = 100 }, done)
+    return ok and request ~= nil and request ~= false
+  end
+
+  function a:entrancePoint(lat, lon)
+    local ok, x, y = call('toGame', lat, lon)
+    if ok then return x, y end
+  end
+
+  function a:entranceGeo(point)
+    local ok, rebasing = call('rebasing')
+    if not ok or rebasing then return nil end
+    local converted, lat, lon = call('toGeo', point.x, point.y, point.z)
+    if converted then return position(lat, lon) end
+  end
+
+  function a:entrancePose()
+    local ok, live = pcall(function()
+      local vehicle = env.vehicle()
+      return vehicle and vehicle:getPosition()
+    end)
+    return ok and live or nil
+  end
+
+  function a:entranceFrame(point)
+    local readyOK, ready = call('ready')
+    local rebaseOK, rebasing = call('rebasing')
+    local poseOK, pose = call('pose')
+    if not (readyOK and ready and rebaseOK and not rebasing and poseOK and pose) then return nil end
+    local x, y = self:entrancePoint(point.latitude, point.longitude)
+    return x, y, self:entrancePose() or pose
+  end
+
+  -- Prove the whole nearest-road search lies inside collision terrain, with
+  -- room for Earth's graph clipping at the edge. Future versions can omit
+  -- these internals and still resolve access from the matched GPS endpoint.
+  function a:roadSearchRadius(x, y)
+    local core = env.core and env.core()
+    local lattice = env.module and env.module('lattice')
+    if not (core and core._state and lattice and lattice.groundBox) then return nil end
+    local ok, state = pcall(core._state)
+    local b = ok and state and state.block
+    if not (b and b.cx and b.cy) then return nil end
+    local x0, y0, x1, y1 = lattice.groundBox(b.cx, b.cy)
+    return math.min(x - x0, y - y0, x1 - x, y1 - y) - 90
+  end
+
+  function a:watchEntranceFrame(reset)
+    local handles = {}
+    local owner = api()
+    if not owner or type(owner.on) ~= 'function' or type(owner.off) ~= 'function' then return nil end
+    for _, event in ipairs({ 'rebased', 'teleported' }) do
+      local ok, handle = pcall(owner.on, event, reset)
+      if ok and handle then handles[#handles + 1] = handle end
+    end
+    if #handles == 0 then return nil end
+    return function()
+      for _, handle in ipairs(handles) do pcall(owner.off, handle) end
+    end
+  end
 
   -- Asks Earth for the car parks within metres of a point, as findStations does for petrol stations:
   -- done(list, finished, failed), each { name, category, lat, lon, ... }, nearest first. Earth's map

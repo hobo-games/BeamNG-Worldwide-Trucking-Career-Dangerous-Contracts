@@ -6,6 +6,12 @@ function F.copy(value)
   return out
 end
 function F.position(lat, lon) return { latitude = lat == nil and 0 or lat, longitude = lon == nil and 0 or lon } end
+function F.freightCatalog(tiles, capacity)
+  local catalog = require('earthFreight/freightCatalog')
+  local reads = {}
+  local function read(key) reads[#reads + 1] = key; return tiles[key] end
+  return catalog.new({ tiles = tiles, categories = { 'warehouse' } }, read, capacity), reads
+end
 -- Penrith, where a new game starts, and St Clair, its nearest neighbour in the place list.
 F.PENRITH = { latitude = -33.75, longitude = 150.7 }
 -- Far-off places to relocate to in tests (the Relocate tab once listed them).
@@ -284,6 +290,7 @@ function F.controller(options)
     punctures = options.punctures, cargo = cargo, fuel = fuel, aircraft = options.aircraft,
     streetView = options.streetView, openUrl = options.openUrl, multiplayer = options.multiplayer,
     nametagsOff = options.nametagsOff, pickupWorld = options.pickupWorld, layout = options.layout, layouts = options.layouts,
+    freightScene = options.freightScene, freightCatalog = options.freightCatalog,
     trialWorld = options.trialWorld,
     trigger = function(name, view) events[#events + 1] = { name = name, data = F.copy(view) } end,
     log = function(level, tag, message) logs[#logs + 1] = message end })

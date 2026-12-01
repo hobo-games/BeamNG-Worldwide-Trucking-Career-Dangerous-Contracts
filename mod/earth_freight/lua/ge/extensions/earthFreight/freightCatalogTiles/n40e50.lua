@@ -1,0 +1,30 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0d575e5adec44f678b835c71032b1c65	40.43510	50.03193	9	JR DOORS
+17892ec6440646c2b390b17ef38480fa	40.42124	50.01145	9	Uniplast
+251a2181f6464283bcee8aeb7ecb5f90	43.66257	51.15056	9	Dunga Operating GmbH
+25dfa190da95478b9679a0975bfbbe61	40.46182	50.07731	9	Golden Gates
+39a3b8d97bdc46b19a8cf2d0c7cdaa1f	43.63827	51.17105	5	CRUZ Logistics
+45c1d3422e9b47f1b0729da11ceda074	40.46087	50.05410	5	Silk Way Group
+4d3d9a46617a4b209ecbcdae53daaa44	43.65215	51.17647	9	каскор сму
+62a857a78a6248fab3334342910e3d0f	43.64861	51.16402	3	Декор
+68f3b2a8b1c1462b8c2ed7bfc3c4c0ac	40.43021	50.09962	3	TMC inshaat
+6d59f5af37344398a3f7d453dbf58859	43.63243	51.16800	9	Altyn Brand
+6ff6a4c6782f4e4da88cfc75e1476901	40.45712	50.05657	5	Baku Cargo Terminal
+720475257c3946f8be591b38129afd9a	40.48849	50.15342	3	Omid
+738c31dc39564f1f8534fdb07e26d8e7	40.02017	52.96172	9	Türkmenbaşydaky nebiti gaýtadan işleýän zawodlaryň toplumy
+7a59ec3079a74816bb8be3c560661914	43.67593	51.17753	3	Магазин сантехники Водолей
+7c48c01cbbcf40ec90a0a52dc3408264	40.48530	50.13554	3	CeferOglu71 MMC
+7d125211bc9043cbaa3b1d3e6eefc488	40.46070	50.05255	5	Atlas Logistics Azerbaijan
+7feaf55824d24d1fb62fd1dbeeb2c6a3	40.45797	50.08177	3	National Paints Azerbaijan
+869159ac0d424001b7509e3e3652332b	40.46386	50.05880	5	Silk Way Group
+a248f278dbf1458780cd05ec5d2393aa	43.66227	51.17155	3	Натяжные потолки в Мангистауской области
+b6c33cf76872482186dae729ea1a2e77	43.65958	51.14473	5	ТОО "Актауский Морской Северный Терминал" / Aktau Marine North Terminal LLP
+e11f6d6bd365460387a5ddb19850c785	43.34070	52.83789	9	Алтын
+e2871784b67742bb8c4e539f9866b953	40.45630	50.05664	5	Atlas Logistics Azerbaijan
+e6b050b4eff146828654c06dc68c0da9	40.45426	50.08959	3	Tahiroglu İnsaat
+e8087b66021c4b198311c0314f7865e4	40.43243	50.03727	5	Peqasus
+ea8bd357ff1c4422820cd4b9df5826ae	40.31049	50.00980	9	Bahar Energy Operating Limited Company
+ef307ff9a13e4df6ab6b1bb51dede1e5	43.63657	51.23820	9	Sewon Vertex Heavy Industry
+f76458627c3f46369f94aede1d0c86e5	40.51903	50.09660	3	EMTOP Azerbaijan
+]=]

@@ -230,7 +230,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var page = scope.pages.filter(function (p) { return p.id === pageId })[0]
         if (!page) return []
         var d = scope.data || {}
-        return page.tabs.filter(function (id) { return scope.tabShown(id) && (id !== 'town' || !!d.town || scope.boardButton(d)) }).map(function (id) { return byId[id] })
+        return page.tabs.filter(function (id) { return scope.tabShown(id) && (id !== 'town' || scope.hasTownPage(d)) }).map(function (id) { return byId[id] })
       }
       scope.pageShown = function (page) { return scope.pageTabs(page.id).length > 0 }
       scope.pageAlert = function (page) { return page.tabs.some(function (id) { return scope.tabAlert(id) }) }
@@ -337,6 +337,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         d = d || scope.data || {}
         return !!(d.town && d.town.delivery && d.town.delivery.allowed) ||
           !!(d.load && d.load.drop && d.load.drop.delivery && d.load.drop.delivery.allowed) ||
+          !!(d.load && d.load.business && d.load.business.delivery && d.load.business.delivery.allowed) ||
           !!(d.beacon && d.beacon.pickUpAllowed)
       }
       // Two short rising notes, made here so the mod needs no sound files. Where the game has no
@@ -570,7 +571,10 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         // The jobs board is on the desk's Town page. Stopping at a pickup point or fuel depot with no job opens it there,
         // once for each stop; taking a job closes the desk so the player can drive.
         if (!scope.boardButton(next)) kept.board.shown = false
-        else if (next.stopped && !kept.board.shown && !scope.intro.open && !kept.desk.open) { kept.board.shown = true; scope.openDesk('town') }
+        else if ((next.stopped || next.onFoot) && !kept.board.shown && !scope.intro.open && !kept.desk.open) {
+          scope.openBoard(next)
+          return
+        }
         if (next.load && !previous.load && kept.desk.open && scope.tab === 'town') scope.closeDesk()
         // A time trial's start lights: the desk and the help close so the lights and the road are clear.
         // The pit prep screen at the start, and later the start lights: the desk and the help make way, so the screen,
@@ -586,7 +590,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
             return
           }
         }
-        if (scope.tab === 'town' && !next.town) scope.setTab('route')
+        if (scope.tab === 'town' && !scope.hasTownPage(next)) scope.setTab('route')
         if (scope.tab === 'mayday' && !next.mayday) scope.setTab('route')
       }
       // The start page: the player's name, how to play, their truck and their career. It fills a big
@@ -598,10 +602,11 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // The help page is moved onto the page body the same way, so it can fill the middle of the screen.
       var helpPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-help') : null
       if (helpPage && typeof document !== 'undefined' && document.body) document.body.appendChild(helpPage)
-      // The pickup point of the town the player is in, while they have no job and aren't at it.
+      // Freight guidance takes priority on the strip while the truck is empty.
       scope.pickupStrip = function (d) {
-        var p = d && d.town && d.town.pickup
-        return p && !p.inZone && !d.load && p.distanceMetres != null ? p : null
+        if (!d || d.load) return null
+        var p = d.freightCompass || (d.town && d.town.pickup)
+        return p && !p.inZone && p.distanceMetres != null ? p : null
       }
       // The jobs board: at a town's pickup point or a fuel depot with no job on, the desk's Town page shows it, with a
       // Take job (or Load) button and a Load slider on each. It is the only place jobs and fuel runs are taken; away
@@ -612,14 +617,16 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // The desk, moved onto the page body the same way.
       var deskPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-desk') : null
       if (deskPage && typeof document !== 'undefined' && document.body) document.body.appendChild(deskPage)
+      scope.hasTownPage = function (d) { return !!(d && (d.town || d.fuelRuns)) }
       scope.board = kept.board
       scope.boardTown = function (d) {
-        var p = d && d.town && d.town.pickup
-        return !!(p && p.inZone && !d.load && d.town.jobs)
+        var t = d && d.town
+        return !!(t && t.jobs && t.pickup && t.pickup.inZone && !d.load &&
+          (!d.onFoot || (t.business && t.pickup.door && !t.takeProblem)))
       }
       scope.boardFuel = function (d) {
         var f = d && d.fuelRuns
-        return !!(f && f.hub && f.atDepot && !d.load && f.runs)
+        return !!(f && f.hub && f.atDepot && !d.onFoot && !d.load && f.runs)
       }
       // Not over a garage bill or while stranded, when no job can be taken anyway. An insurance offer after a crash
       // doesn't stop it: jobs can still be taken with a damaged car, so the button stays.
@@ -634,10 +641,21 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (!f || !f.hub) return ''
         return f.depot ? f.depot.name + ', ' + f.hub.name : f.hub.name + ' fuel depot'
       }
-      scope.openBoard = function () { if (scope.boardButton(scope.data)) scope.openDesk('town') }
+      scope.openBoard = function (d) {
+        d = d || scope.data
+        if (!scope.boardButton(d)) return
+        kept.board.shown = true
+        scope.openDesk('town')
+        var stop = scope.boardTown(d) ? d.town : d.fuelRuns.hub
+        if (plainId(stop.id)) core("freightBoardOpened('" + stop.id + "')")
+      }
       scope.gpsToPickup = function () {
         var p = scope.data && scope.data.town && scope.data.town.pickup
         if (p && p.gpsAllowed) core('gpsToPickup()')
+      }
+      scope.gpsToDelivery = function () {
+        var d = scope.data
+        if (d && d.gpsAllowed && d.load && !d.load.drop) core('gpsToDelivery()')
       }
       fit()
       scope.openIntro = function (d) {
@@ -961,7 +979,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         core("setJobDistance('" + v + "')")
       }
       var syncDistance = function (data) {
-        var distance = data && data.town && data.town.distance
+        var distance = data && (data.jobDistance || (data.town && data.town.distance))
         if (DISTANCES.indexOf(distance) < 0) return
         if (restoreDistance && distance !== kept.distance) core("setJobDistance('" + kept.distance + "')")
         restoreDistance = false
@@ -1025,6 +1043,16 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // GPS on the Nearby list: the route to the middle of that town.
       scope.gpsToContract = function (contract) { if (scope.data.gpsAllowed && plainId(contract)) core("gpsToContract('" + contract + "')") }
       scope.gpsToTown = function (place) { if (scope.data.gpsAllowed && plainId(place)) core("gpsToTown('" + place + "')") }
+      scope.gpsToFreight = function (place, depot) {
+        if (scope.data.gpsAllowed && plainId(place) && (depot == null || plainId(depot))) {
+          core("gpsToFreight('" + place + "'" + (depot == null ? '' : ",'" + depot + "'") + ")")
+        }
+      }
+      scope.gpsToFreightCatalog = function (key) {
+        if (scope.data.gpsAllowed && plainId(key)) core("gpsToFreightCatalog('" + key + "')")
+      }
+      scope.gpsToFreightJob = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightJob('" + job + "')") }
+      scope.gpsToFreightDrop = function (job) { if (scope.data.gpsAllowed && plainId(job)) core("gpsToFreightDrop('" + job + "')") }
       scope.bookShipping = function (destination) {
         if (scope.data.shipping && !scope.data.shipping.booking && plainId(destination)) core("bookShipping('" + destination + "')")
       }

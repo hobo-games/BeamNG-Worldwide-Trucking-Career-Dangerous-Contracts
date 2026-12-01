@@ -42,8 +42,10 @@ local emp = require('earthFreight/emp')
 local roadRobber = require('earthFreight/roadRobber')
 local adminRobber = require('earthFreight/adminRobber')
 local heli = require('earthFreight/heli')
-local pickups = require('earthFreight/pickups')
+local pickupLogic = { town = require('earthFreight/pickups'), freight = require('earthFreight/freightDepots') }
 local pickupWorld = require('earthFreight/pickupWorld')
+local freightEntrance = require('earthFreight/freightEntrance')
+local freightCatalog = require('earthFreight/freightCatalog')
 local roadLengths = require('earthFreight/roadLengths')
 local M = {}
 -- Money a new game starts with.
@@ -185,6 +187,7 @@ function M.new(deps)
     -- Finds the road nearest a town's pickup point (pickupWorld.lua); without it each town's pickup
     -- point stays at the town's own point.
     pickupWorld = deps.pickupWorld,
+    townSite = deps.freightScene and deps.freightScene.townSite,
     odometer = odometer.new(),
     -- Sends game UI events, such as the pop-ups that show over the game's own menus.
     trigger = deps.trigger,
@@ -216,7 +219,11 @@ function M.new(deps)
   emp.attach(c)
   roadRobber.attach(c)
   adminRobber.attach(c)
-  pickups.attach(c)
+  pickupLogic.town.attach(c)
+  if deps.freightScene then
+    c.freight = pickupLogic.freight.new(c.adapter, deps.freightScene, function(event, text) c.diag:event(event, text) end,
+      deps.freightCatalog, function(stop) return c:pickupSpot(stop) end)
+  end
   contracts.desertRun.attach(c)
 
   function c:transition(nextState, reason)
@@ -229,15 +236,25 @@ function M.new(deps)
   -- off-road drop's spot is a real position, and a dangerous contract's section is known. A
   -- contract's finish is taken from its section, so a road moved since the save finishes in its new place.
   local function knownLoad(l)
-    if type(l) ~= 'table' or not l.pay or not goods.get(l.good) or not places.get(l.from) or not places.get(l.to) then return nil end
+    if type(l) ~= 'table' or not l.pay or not goods.get(l.good) then return nil end
     if l.drop ~= nil and not location.valid(l.drop) then return nil end
     if l.contract ~= nil and not contracts.get(l.contract) then return nil end
     if l.pickup ~= nil and not location.valid(l.pickup) then return nil end
+    if l.origin and l.destination then return copy(l) end
+    local directFreight = l.freight and l.pickup and l.business and not l.drop
+    if directFreight then
+      -- Recover the town references for accounting from the saved endpoints, even on a cold start.
+      if not places.get(l.from) then places.nearest(l.pickup, 1) end
+      if not places.get(l.to) then places.nearest(l.business, 1) end
+    end
+    if not places.get(l.from) or not places.get(l.to) then return nil end
     local out = copy(l)
     out.paid = nil
     if l.contract ~= nil then out.drop = location.copy(contracts.get(l.contract).finish) end
-    -- A business that no longer checks out leaves the town's usual drop-off.
-    if l.business ~= nil then out.business = not l.drop and business.clean(l.business, places.get(l.to)) or nil end
+    -- Only a town's optional business lookup is limited to the area around its town pin.
+    if l.business ~= nil and not directFreight then
+      out.business = not l.drop and business.clean(l.business, places.get(l.to)) or nil
+    end
     return out
   end
 
@@ -249,6 +266,11 @@ function M.new(deps)
   end
 
   function c:reload()
+    if self.freight then self.freight:clear() end
+    self.freightGpsPending = nil
+    self.freightBoards, self.freightOrigin, self.pendingFreightTake, self.freightRoadFailures = {}, nil, nil, {}
+    self.freightOriginSelected = nil
+    self.nearbyBusinessPins, self.previousNearbyBusinessPins = nil, nil
     self.adapter:invalidate()
     self.odometer:reset()
     self.sessionVerified, self.lastSample, self.error = false, nil, nil
@@ -772,6 +794,7 @@ function M.new(deps)
   end
 
   function c:endMission()
+    if self.freight then self.freight:clear() end
     self.whereSent, self.whereAt = nil, nil
     self.hudSeen, self.hudMissingFor, self.hudSent = nil, nil, nil
     self.mayday, self.maydayRun, self.maydayClaim, self.maydayFeedback = nil, nil, nil, nil
@@ -1811,7 +1834,7 @@ function M.new(deps)
     if not self.punctures or self.paused() or self.pendingParts or self.pendingCar then return end
     local progression = self.profile.progression
     if progression.lastPunctureKm and progression.totalDistanceKm - progression.lastPunctureKm < punctures.GAP_KM then return end
-    local goal = self.load and (self.load.business or self.load.to and places.get(self.load.to))
+    local goal = self.load and (self.load.destination or self.load.business or self.load.to and places.get(self.load.to))
     local left = goal and location.distance(sample, goal)
     if left and left <= punctures.SAFE_FINISH_METRES then return end
     if not self.offRoadCheckedAt or self.clock - self.offRoadCheckedAt >= punctures.OFF_ROAD_CHECK_SECONDS then
@@ -1912,19 +1935,19 @@ function M.new(deps)
   end
 
   -- Why taking or delivering a job at this place is not possible now, or nil when it is.
-  function c:tradeProblem(place)
+  function c:tradeProblem(place, allowOnFoot)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived then return 'Jobs are unavailable right now.' end
     if self.hire then return self:awayText() end
-    if self.onFoot then return ON_FOOT end
+    if self.onFoot and not allowOnFoot then return ON_FOOT end
     if not place then return 'Drive into a town to find a job.' end
-    if not self.odometer:stopped() then return 'Stop the car to take or deliver a job.' end
+    if not allowOnFoot and not self.odometer:stopped() then return 'Stop the car to take or deliver a job.' end
     if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
     return nil
   end
 
   -- Why taking a job at this place is not possible now, or nil when it is: in the car, stopped
-  -- within pickups.RADIUS of the town's pickup point (pickups.lua).
+  -- within pickupLogic.town.RADIUS of the town's pickup point (pickups.lua).
   function c:takeProblem(place)
     local problem = self:tradeProblem(place)
     if problem then return problem end
@@ -1935,9 +1958,125 @@ function M.new(deps)
   -- picked on the Distance filter.
   function c:board(place)
     local progression = self.profile and self.profile.progression
-    local list = jobs.board(place, progression and progression.jobsDone or 0, self.needs, self.now(), self.jobDistance)
+    local seed, now = progression and progression.jobsDone or 0, self.now()
+    local freight = not self.mp and self.freight
+    -- A saved business may still be the active stop before live data is available.
+    if place and place.type == 'business' and not freight then return {} end
+    if not place or not freight or (place.type ~= 'business' and not freight:hasLocations()) then
+      return self:withSpecialJobs(place, jobs.board(place, seed, self.needs, now, self.jobDistance))
+    end
+    local cache = self.freightBoards
+    local key = table.concat({place.id, self.jobDistance or 'any', seed, math.floor(now / jobs.SHORTAGE_SECONDS),
+      freight.revision, #places.list}, ':')
+    if cache[key] then return self:withSpecialJobs(place, cache[key]) end
+    if #cache >= 32 then cache = {}; self.freightBoards = cache end
+    local board = jobs.board(freight:context(place), seed, self.needs, now, self.jobDistance,
+      function(origin, band) return freight:candidates(origin, band) end)
+    if place.type ~= 'business' then
+      -- Keep the native town offers, including shortage priority and special routes.
+      local townJobs = jobs.board(place, seed, self.needs, now, self.jobDistance)
+      for _, job in ipairs(board) do townJobs[#townJobs + 1] = job end
+      board = townJobs
+    end
+    cache[#cache + 1], cache[key] = key, board
+    return self:withSpecialJobs(place, board)
+  end
+
+  function c:boardOrigin(here, current)
+    if not current or not self.freight or self.mp then return here end
+    local selected = self.freightOriginSelected and self.freightOrigin
+    local origins = self.freight:origins(here and here.id)
+    local destination = self.onFoot and self.load and self.load.destination
+    if destination and destination.type == 'business' and self.freight:proximity(destination, current, true) then
+      return destination
+    end
+    if not self.onFoot and not selected and here and self.gpsTown == here.id and self:atPickup(here, current) then
+      return here
+    end
+    local stop = not self.onFoot and selected and self.freight:proximity(selected, current, false) and selected
+      or self.freight:nearPickup(current, origins, self.onFoot)
+    if stop then
+      if not self.freightOrigin or self.freightOrigin.id ~= stop.id then self.freightOriginSelected = nil end
+      self.freightOrigin = stop
+      return stop
+    end
+    if here and not self.freightOriginSelected and self:atPickup(here, current) then
+      self.freightOrigin = nil
+      return here
+    end
+    return self.freightOrigin or here or origins[1]
+  end
+
+  function c:freightInteractionProblem(place, stop, delivering)
+    local close, metres, door, radius = self.freight:proximity(stop, self.lastSample, self.onFoot, nil, delivering)
+    local problem = self:tradeProblem(place, self.onFoot and door)
+    if not problem and self.onFoot then
+      local parked = location.distance(self.footCar, self.freight:accessPoint(stop))
+      if delivering then parked = math.min(parked or math.huge, location.distance(self.footCar, stop) or math.huge) end
+      if not self.ownedParts or (parked or math.huge) > pickupLogic.freight.VEHICLE_RADIUS then
+        problem = 'Park your truck within ' .. pickupLogic.freight.VEHICLE_RADIUS .. ' m of the business first.'
+      elseif not close then
+        problem = 'Walk up to the freight door at ' .. stop.name .. '.'
+      end
+    elseif not problem and not close then
+      problem = 'Stop within ' .. radius .. ' m of ' .. stop.name .. ' to ' .. (delivering and 'deliver.' or 'collect.')
+    end
+    return problem, metres, door
+  end
+
+  function c:freightOffer(place, jobId)
+    if not place then return nil end
+    for _, job in ipairs(self:board(place)) do
+      if job.id == jobId and job.origin then return job end
+    end
+  end
+
+  function c:gpsToFreight(placeId, depotKey)
+    local depots = self.freight and not self.mp and self.freight:depots(placeId)
+    if not depots or self.hire or not self.adapter.setDestination then return false end
+    for _, depot in ipairs(depots) do
+      if not depotKey or depot.id == depotKey then
+        return self.adapter:setDestination(self.freight:accessPoint(depot), depot.name)
+      end
+    end
+    return false
+  end
+
+  function c:gpsToFreightCatalog(key)
+    if not self.freight or self.mp or self.hire or not self.adapter.setDestination then return false end
+    local stop = (self.nearbyBusinessPins or {})[key] or (self.previousNearbyBusinessPins or {})[key]
+    if stop then
+      self.freightOrigin, self.freightOriginSelected = stop, true
+      return self.adapter:setDestination(self.freight:accessPoint(stop), stop.name)
+    end
+    for _, row in ipairs(self.freight:catalogNearby(self.lastSample, 'approach')) do
+      if row.place.id == key then
+        self.freightOrigin, self.freightOriginSelected = row.place, true
+        return self.adapter:setDestination(self.freight:accessPoint(row.place), row.place.name)
+      end
+    end
+    return false
+  end
+
+  function c:gpsToFreightJob(jobId)
+    local place = self:boardOrigin(self:here(), self.lastSample)
+    local job = self:freightOffer(place, jobId)
+    if not job or self.hire or not self.adapter.setDestination then return false end
+    local point = job.origin.type == 'business' and self.freight:accessPoint(job.origin) or self:pickupSpot(job.origin)
+    return self.adapter:setDestination(point, job.origin.name)
+  end
+
+  function c:gpsToFreightDrop(jobId)
+    local job = self:freightOffer(self:boardOrigin(self:here(), self.lastSample), jobId)
+    return job and self:routeFreightOffer(job) or false
+  end
+
+  function c:withSpecialJobs(place, list)
     -- The special delivery's two cards (special.lua), while it is shown to this player.
-    if place and self:specialShown() then
+    if place and place.type ~= 'business' and self:specialShown() then
+      local combined = {}
+      for _, job in ipairs(list) do combined[#combined + 1] = job end
+      list = combined
       for _, job in ipairs(contracts.special.jobs(place)) do list[#list + 1] = job end
     end
     return list
@@ -2007,24 +2146,52 @@ function M.new(deps)
     -- Delivering in someone else's turf pays them the toll: at the drop-off town, or for an off-road drop the town it
     -- was taken in (what the server checks). Dangerous contracts pay none.
     if not job.contract then
-      quote.pay, quote.toll = self:applyToll(quote.pay, places.get(job.drop and job.from or job.to))
+      quote.pay, quote.toll = self:applyToll(quote.pay, job.destination or places.get(job.drop and job.from or job.to))
     end
     return quote
   end
 
+  -- Business offer IDs carry their origin, even if a different stop has taken HUD focus.
+  function c:freightOfferOrigin(key, here)
+    if not self.freight or self.mp then return nil end
+    if self.freightOrigin and self.freightOrigin.id == key then return self.freightOrigin end
+    for _, stop in ipairs(self.freight:origins(here and here.id)) do
+      if stop.id == key then return stop end
+    end
+  end
+
   -- Takes a job from the board here: the car is filled with its good, or the share of a full load
   -- picked on the slider (a percentage, 100 when not given), and its pay is locked in.
-  function c:takeJob(jobId, share)
+  function c:takeJob(jobId, share, measured, acceptedOffer)
+    if self.pendingFreightTake and not measured then return false end
     share = share or 100
-    local place = self:here()
-    local problem = self:takeProblem(place)
+    local here = self:freightTownHere(self:here())
+    local key = jobId and jobId:match('^route_([a-f0-9]+)_')
+    if key and #key ~= 32 then key = nil end
+    local place, job
+    if key then
+      place = acceptedOffer and acceptedOffer.origin or self:freightOfferOrigin(key, here)
+      job = acceptedOffer or self:freightOffer(place, jobId)
+      if not measured then self.diag:event('freight_take_request', (self.onFoot and 'foot ' or 'cab ') .. jobId) end
+    else
+      place = self:boardOrigin(here, self.lastSample)
+      if place then
+        for _, offer in ipairs(self:board(place)) do if offer.id == jobId then job = offer; break end end
+      end
+    end
+    local problem
+    local depot = job and job.origin and job.origin.type == 'business' and job.origin
+    if key then
+      if place then problem = self:freightInteractionProblem(place, place)
+      else problem = 'Return to the business pickup to take this job.' end
+    elseif depot then
+      problem = self:freightInteractionProblem(place, depot)
+    else
+      problem = self:takeProblem(here)
+    end
     if not problem and self.load then problem = 'You already have a job. Deliver it or abandon it first.' end
     if not problem and self.rockets then problem = rockets.TAKE_PROBLEM end
-    local job
-    if not problem then
-      for _, j in ipairs(self:board(place)) do if not job and j.id == jobId then job = j end end
-      if not job then problem = 'That job is no longer on the board.' end
-    end
+    if not problem and not job then problem = 'That job is no longer on the board.' end
     local quote = job and not problem and self:jobQuote(job) or nil
     local good = job and goods.get(job.good)
     if quote and quote.units == 0 and good.kind == 'fluid' then
@@ -2038,11 +2205,24 @@ function M.new(deps)
     end
     if problem then
       self.tradeFeedback = problem
+      if key then self.diag:event('freight_take_rejected', jobId .. ': ' .. problem, 'W') end
       return false
     end
-    local destination = places.get(job.to)
+    if job.origin and not measured and not quote.roadKm and self.configuration.autoGps and self.adapter.setRoute
+        and self:routeFreightOffer(job, true) and self.roadMeasure and self.roadMeasure.jobId == job.id then
+      self.pendingFreightTake = { id = job.id, share = share, offer = depot and job }
+      if key then self.diag:event('freight_take_route', jobId) end
+      self.tradeFeedback = 'Checking the road distance before collecting.'
+      return true
+    end
+    self.pendingFreightTake = nil
+    local destination = job.destination or places.get(job.to)
     local full = quote.units
     local units, pay = jobs.share(quote.units, quote.pay, share)
+    if job.origin then
+      self.diag:event('freight_quote_locked', string.format('%s | %d%% | estimate %.3f km | road %.3f km | %d units | $%d',
+        job.id, share, job.km, quote.roadKm or 0, units, pay))
+    end
     -- The special delivery's load is bought here: paid for in full, and the shed pays its multiple of that.
     if job.special then
       local wait = self:specialWait()
@@ -2062,7 +2242,21 @@ function M.new(deps)
     self.load = { good = good.id, units = quote.units, slots = quote.slots, kg = quote.kg, pay = quote.pay,
       from = place.id, to = destination.id, drivenKm = 0, drop = location.copy(job.drop), toll = quote.toll }
     -- A town job is paid by its measured road; one not measured yet is measured once the GPS plans it.
-    if not job.drop and not job.contract and not job.fuelRun then
+    if job.origin then
+      local function endpoint(stop, point)
+        return { id = stop.id, type = stop.type, name = stop.name, latitude = point.latitude,
+          longitude = point.longitude, boost = stop.boost }
+      end
+      local from, to = self:freightRoutePoints(job)
+      self.load.origin, self.load.destination = endpoint(job.origin, from), endpoint(job.destination, to)
+      if destination.type == 'town' and self.townSite and not self.mp then
+        local resolved = self.pickupSpots and self.pickupSpots[destination.id]
+        self.load.destination = endpoint(destination, destination)
+        self.load.destination.access = location.copy(resolved)
+        self.load.destination.accessPending = not resolved or nil
+      end
+      self.load.jobId, self.load.freight, self.load.roadKm = job.id, true, quote.roadKm
+    elseif not job.drop and not job.contract and not job.fuelRun then
       if quote.roadKm then self.load.roadKm = quote.roadKm else self.load.estimateKm = job.km end
     end
     -- Split between the car and the trailer, each loaded to the same share of its room.
@@ -2083,23 +2277,36 @@ function M.new(deps)
     -- The job card shows the load and the pay; a message is only needed when the GPS could not be set.
     self.tradeFeedback = nil
     -- A real business in that town, when one was found before; otherwise the HUD looks for one.
-    local known = self:businesses()[business.key(destination.id, good.id)]
-    if known and not known.none then self.load.business = business.clean(known, destination) end
-    self:gpsToJob()
+    if not job.origin then
+      local known = self:businesses()[business.key(destination.id, good.id)]
+      if known and not known.none then self.load.business = business.clean(known, destination) end
+    end
+    if self.onFoot and depot then
+      self.freightGpsPending = true
+      self.tradeFeedback = 'Freight collected. Get back in your truck to load it.'
+    elseif not (measured and quote.roadKm) then
+      self:gpsToJob()
+    end
+    if depot then self.diag:event('freight_collected', depot.name) end
     self.diag:event('job_taken', string.format('%s x%d %s -> %s for %d', good.id, quote.units, place.id, destination.id, quote.pay))
     self:saveNowOrSoon('your new job')
     return true
   end
 
   -- Sets the GPS to the job's drop-off: its business when it has one, else its town's pickup point.
-  function c:gpsToJob()
+  function c:gpsToJob(requested)
     local load = self.load
-    if not load or load.drop or not self.configuration.autoGps or not self.adapter.setDestination then return false end
-    local town = places.get(load.to)
-    local spot = load.business or self:pickupSpot(town)
+    if not load or load.drop or (not requested and not self.configuration.autoGps)
+        or not self.adapter.setDestination then return false end
+    if requested and (self.state ~= 'READY' or not self.arrived or self.hire or self:awayFromJob()) then return false end
+    local town = load.destination or places.get(load.to)
+    local spot, access = self:jobDropSpot(true)
     local name = load.business and (load.business.name .. ', ' .. town.name) or town.name
     local ok, why = self.adapter:setDestination(spot, name)
-    if ok and load.estimateKm then self:measureRoad(load.from, load.to, spot) end
+    if ok then
+      self.freightGpsAccess = access
+      if load.estimateKm then self:measureRoad(load.from, load.to, spot) end
+    end
     self.gpsTown, self.gpsContract, self.gpsFeedback = ok and not load.business and town.id or nil, nil, nil
     self.gpsPickup = nil
     if not ok then self.tradeFeedback = 'Set the GPS yourself: copy the drop-off coordinates on the Route tab.' end
@@ -2153,16 +2360,69 @@ function M.new(deps)
     return true
   end
 
+  function c:freightRoutePoints(job)
+    local origin, destination = job.origin, job.destination
+    local from = origin.type == 'business' and origin or self:pickupSpot(origin)
+    local to = destination.type == 'business' and destination or self:pickupSpot(destination)
+    return from, to
+  end
+
+  function c:routeFreightOffer(job, forAcceptance)
+    if self.hire or self.pendingFreightTake or not self.adapter.setDestination then return false end
+    local from, to = self:freightRoutePoints(job)
+    local access = job.destination.type == 'business' and self.freight:accessPoint(job.destination) or to
+    local key = roadLengths.key(job.from, job.to)
+    if self.clock >= (self.freightFailureReset or 0) then
+      self.freightRoadFailures, self.freightFailureReset = {}, self.clock + roadLengths.WAIT_SECONDS
+    end
+    local active = self.roadMeasure
+    if active and active.jobId and active.from == job.from and active.to == job.to then
+      active.jobId = job.id
+      return true
+    end
+    local failedAt = self.freightRoadFailures[key]
+    if self:jobRoadKm(job) or failedAt and self.clock - failedAt < roadLengths.WAIT_SECONDS
+        or not self.adapter.setRoute or not self.adapter.gpsRouteLength then
+      return not forAcceptance and self.adapter:setDestination(access, job.destination.name)
+    end
+    if not self.adapter:setRoute({ { point = from, name = job.origin.name }, { point = to, name = job.destination.name } }) then
+      self.freightRoadFailures[key] = self.clock
+      return not forAcceptance and self.adapter:setDestination(access, job.destination.name)
+    end
+    self.roadMeasure = { from = job.from, to = job.to, point = location.copy(to), start = location.copy(from),
+      at = self.clock, checked = -math.huge, jobId = job.id }
+    return true
+  end
+
   -- Reads the road length of the route being measured, once a second, and remembers it. A job taken
   -- before its road was measured is paid more if the road is longer than the estimate, never less.
   -- Gives up quietly when Earth plans nothing in time, the GPS goes elsewhere or the route is odd.
   function c:watchRoad()
     local m = self.roadMeasure
-    if not m then return end
+    if not m or not m.jobId and self.pendingFreightTake then
+      local pending = self.pendingFreightTake
+      self.pendingFreightTake = nil
+      if pending then self:takeJob(pending.id, pending.share, true, pending.offer) end
+      return
+    end
     if self.clock - m.checked < roadLengths.CHECK_SECONDS then return end
     m.checked = self.clock
-    local ok, metres, why = pcall(self.adapter.gpsRouteLength, self.adapter, m.point)
+    local ok, metres, why = pcall(self.adapter.gpsRouteLength, self.adapter, m.point, m.jobId and m.start or nil)
     if not ok then metres, why = nil, 'error' end
+    if m.jobId then
+      local timeout = self.pendingFreightTake and 8 or roadLengths.WAIT_SECONDS
+      if not metres and why ~= 'other' and why ~= 'none' and why ~= 'error' and self.clock - m.at < timeout then return end
+      self.roadMeasure = nil
+      local km = metres and roadLengths.accept(metres, location.distance(m.start, m.point), true)
+      if km then self:rememberRoad(m.from, m.to, km)
+      else
+        self.freightRoadFailures[roadLengths.key(m.from, m.to)] = self.clock
+      end
+      local pending = self.pendingFreightTake
+      self.pendingFreightTake = nil
+      if pending and pending.id == m.jobId then self:takeJob(pending.id, pending.share, true, pending.offer) end
+      return
+    end
     if not metres then
       if why == 'other' or why == 'none' or why == 'error' or self.clock - m.at > roadLengths.WAIT_SECONDS then
         self.roadMeasure = nil
@@ -2230,7 +2490,7 @@ function M.new(deps)
   -- What the HUD should look up: the town job's town and good, while no business is known for it.
   function c:businessWanted()
     local load = self.load
-    if not load or load.drop or load.business then return nil end
+    if not load or load.drop or load.business or load.freight then return nil end
     local town, good = places.get(load.to), goods.get(load.good)
     local key = business.key(town.id, good.id)
     if self:businesses()[key] then return nil end
@@ -2272,21 +2532,31 @@ function M.new(deps)
       return 'Deliveries are unavailable right now.'
     end
     if self.hire then return self:awayText() end
-    if self.onFoot then return ON_FOOT end
-    local away = location.distance(sample, load.business)
-    if not away or away > business.RADIUS then
-      return 'Drive to ' .. load.business.name .. ' and stop within ' .. business.RADIUS .. ' m of it.'
+    local stop = load.destination or load.business
+    local freight = load.destination and stop.type == 'business' and self.freight and not self.mp
+    if freight then
+      local problem = self:freightInteractionProblem(stop, stop, true)
+      if problem then return problem end
+    else
+      if self.onFoot then return ON_FOOT end
+      local radius = stop.type == 'town' and pickupLogic.town.RADIUS or business.RADIUS
+      local away = location.distance(sample, stop)
+      if stop.access then away = math.min(away or math.huge, location.distance(sample, stop.access) or math.huge) end
+      if not away or away > radius then
+        return 'Drive to ' .. stop.name .. ' and stop within ' .. radius .. ' m of it.'
+      end
     end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
     if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
     local trailerProblem = self:trailerDeliveryProblem()
     if trailerProblem then return trailerProblem end
-    local needed = jobs.drivenNeeded(places.get(load.from), places.get(load.to))
+    local needed = jobs.drivenNeeded(load.origin or load.pickup or places.get(load.from),
+      load.destination or load.pickup and load.business or places.get(load.to))
     if load.drivenKm * 1000 < needed then
       return 'Drive it here: you have driven ' .. string.format('%.1f', load.drivenKm) .. ' km of the '
         .. string.format('%.1f', needed / 1000) .. ' km this job needs.'
     end
-    if not self.odometer:stopped() then return 'Stop the truck to deliver.' end
+    if not self.onFoot and not self.odometer:stopped() then return 'Stop the truck to deliver.' end
     return nil
   end
 
@@ -2324,6 +2594,7 @@ function M.new(deps)
       self.gpsFeedback = 'The GPS cannot be set right now.'
       return false
     end
+    self.freightOrigin, self.freightOriginSelected = nil, nil
     local spot = self:pickupSpot(place)
     local ok, why = self.adapter:setDestination(spot, place.name)
     self.diag:event('gps', ok and ('town:' .. place.id) or tostring(why), ok and 'I' or 'W')
@@ -2385,8 +2656,8 @@ function M.new(deps)
   function c:deliveryProblem(place)
     if not self.load or not place then return 'You have no job to deliver.' end
     if place.id ~= self.load.to then return nil end
-    if self.load.business then return self:businessProblem() end
-    local pickupProblem = self:pickupProblem(place, true)
+    if self.load.destination or self.load.business then return self:businessProblem() end
+    local pickupProblem = self:pickupProblem(place, true, self.load.fuelRun and self:fuelTownSpot(place) or nil)
     if pickupProblem then return pickupProblem end
     local trailerProblem = self:trailerDeliveryProblem()
     if trailerProblem then return trailerProblem end
@@ -2507,12 +2778,13 @@ function M.new(deps)
     end
     if self.load and self.load.drop then return self:deliverDrop() end
     local place, problem
-    if self.load and self.load.business then
+    if self.load and (self.load.destination or self.load.business) then
       -- At a business the truck may be past the edge of town: the spot is what counts.
-      place = places.get(self.load.to)
+      place = self.load.destination or places.get(self.load.to)
       problem = self:businessProblem()
     else
       place = self:here()
+      if not (self.load and self.load.fuelRun) then place = self:freightTownHere(place) end
       problem = self:tradeProblem(place)
       if not problem and not self.load then problem = 'You have no job to deliver.' end
       if not problem and place.id ~= self.load.to then problem = 'This job goes to ' .. places.get(self.load.to).name .. '.' end
@@ -2526,9 +2798,10 @@ function M.new(deps)
     self:loseRocketPay(load)
     self:addMoney(load.pay)
     self:cashSound()
-    jobs.delivered(self.needs, place, good, self.now())
+    local economicTown = places.economicTown(place)
+    if economicTown then jobs.delivered(self.needs, economicTown, good, self.now()) end
     self:finishJob()
-    local from = places.get(load.from)
+    local from = load.origin or places.get(load.from)
     self:reportDelivery('job', good, load.units, from and from.name or nil, place.name, load.pay, townEnds(from, place), load.toll, load.rockets)
     local refund = ''
     if self.offer and shipping.offerPays(place, self.offer) then
@@ -2944,7 +3217,9 @@ function M.new(deps)
     self.onFoot = self.garage ~= nil and self.garage.onFoot ~= nil and self.garage:onFoot() or false
     -- Back from walking, the job's weight goes back on the truck LOAD_AFTER_SECONDS after the player
     -- is in it, once the game has really put them in the driver's seat.
-    if wasOnFoot and not self.onFoot and self.load then self.loadWeightAt = self.clock + M.LOAD_AFTER_SECONDS end
+    if wasOnFoot and not self.onFoot and (self.load or self.appliedWeight) then
+      self.loadWeightAt = self.clock + M.LOAD_AFTER_SECONDS
+    end
     -- Getting out: where the car stands, to take the player back to it after a teleport on foot (walkedAway).
     if self.onFoot and not wasOnFoot then
       local s = self.lastSample
@@ -2971,6 +3246,10 @@ function M.new(deps)
     end
     local sample = self.adapter:sample()
     self:observe(sample, dt)
+    if self.freightGpsPending and not self.onFoot and sample.valid then
+      self.freightGpsPending = nil
+      self:gpsToJob()
+    end
     self:spawnFirstCar(sample, dt)
     self:hintHud(sample, dt)
     self:reportHud()
@@ -2999,6 +3278,17 @@ function M.new(deps)
     self:watchFuel()
     self:watchStations()
     self:watchPickups()
+    if self.freight and (sample.valid or self.mp or self.hire or not self.arrived) then
+      local current = not self.mp and self.state == 'READY' and self.arrived and not self.hire
+        and sample.valid and sample or nil
+      self.freight:update(current, current and self:freightTownHere(self:here()), self.clock, self.load,
+        self.freightOriginSelected and self.freightOrigin)
+      local _, access = self:jobDropSpot(true)
+      if access ~= self.freightGpsAccess and not self.onFoot and current then
+        self.freightGpsAccess = access
+        if self.load and self.load.destination and self.load.destination.type == 'business' then self:gpsToJob() end
+      end
+    end
     self:watchRoad()
     self:watchInsurance()
     self:watchTow()
@@ -3019,11 +3309,11 @@ function M.new(deps)
 
   -- A place's dots, one per good: how much it pays to deliver that good there now.
   function c:dots(place, now)
+    local town = places.economicTown(place)
     local out = {}
     for _, good in ipairs(goods.carried()) do
-      local short = jobs.shortage(place, good, now)
-      out[#out + 1] = { id = good.id, name = good.name,
-        level = short and 'sweet' or jobs.level(jobs.need(place, good, self.needs, now)) }
+      local level = town and (jobs.shortage(town, good, now) and 'sweet' or jobs.level(jobs.need(town, good, self.needs, now)))
+      out[#out + 1] = { id = good.id, name = good.name, level = level }
     end
     return out
   end
@@ -3047,10 +3337,26 @@ function M.new(deps)
   -- A board's jobs as the HUD shows them, with what each pays the player's car.
   function c:boardView(place, allowed)
     local out = {}
+    local pickupProblem, pickupMetres, pickupDoor
+    if place.type == 'business' then
+      pickupProblem, pickupMetres, pickupDoor = self:freightInteractionProblem(place, place)
+    end
     for _, job in ipairs(self:board(place)) do
-      local q, good, to = self:jobQuote(job), goods.get(job.good), places.get(job.to)
+      local q, good, to = self:jobQuote(job), goods.get(job.good), job.destination or places.get(job.to)
       local section = job.contract and contracts.get(job.contract)
+      local canTake = allowed
+      local depot
+      if job.origin and job.origin.type == 'business' then
+        local problem = pickupProblem
+        if self.pendingFreightTake and self.pendingFreightTake.id == job.id then
+          problem = 'Checking the road distance before collecting.'
+        end
+        depot = { name = place.name, distanceMetres = pickupMetres, door = pickupDoor, problem = problem }
+        canTake = not self.load and not self.rockets and problem == nil
+      end
+      if self.pendingFreightTake then canTake = false end
       out[#out + 1] = { id = job.id, good = good.name, goodId = good.id,
+        depot = depot, network = job.origin ~= nil,
         to = section and section.name or job.drop and 'Off-road drop' or to.name, toId = to.id,
         -- A job's GPS button, before it is taken: a town job's goes to the drop-off town, a dangerous
         -- contract's to the start of its road. Off-road drops have no road to route along.
@@ -3077,19 +3383,20 @@ function M.new(deps)
         -- What the player's base adds, as a percentage of the pay without it.
         basePercent = q.baseBonus and math.floor(q.baseBonus / (q.road - q.baseBonus) * 100 + 0.5) or nil, outside = job.outside, long = job.long,
         tollTo = q.toll and q.toll.owner or nil, tollPercent = q.toll and math.floor(magnate.TOLL * 100 + 0.5) or nil,
-        allowed = allowed and q.units > 0 and not (section and section.special and self:specialWait())
+        allowed = canTake and q.units > 0 and not (section and section.special and self:specialWait())
           and (not section or self:canAfford(section.special and contracts.special.unitPrice(good) or contracts.FEE)) }
     end
-    return out
+    return out, pickupProblem, pickupMetres, pickupDoor
   end
 
   -- The best-paying job on a board for the player's car, for the Route tab.
-  function c:bestJob(place)
+  function c:bestJob(place, board)
     local best
-    for _, j in ipairs(self:boardView(place, true)) do
+    for _, j in ipairs(board or self:boardView(place, true)) do
       if j.units > 0 and not j.contract and (not best or j.pay > best.pay) then best = j end
     end
-    return best and { good = best.good, from = place.name, to = best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
+    return best and { good = best.good, from = best.depot and best.depot.name or place.name,
+      to = best.to, pay = best.pay, distanceMetres = best.distanceMetres } or nil
   end
 
   -- Where the car is, by name, for the dash and the top of the desk. Earth's names come
@@ -3240,23 +3547,46 @@ function M.new(deps)
 
   function c:tradeView(current)
     local now = self.now()
-    local place = current and self:here()
+    local here = current and self:freightTownHere(self:here())
+    local place = self:boardOrigin(here, current)
+    local pickup = place and self:pickupView(place, current)
     local anchor = place or (current and (places.nearest(current, 1)[1] or {}).place)
-    local nearby = {}
+    local sample = self.lastSample
+    local heading = sample and (self.onFoot and sample.cameraHeading or sample.heading)
+    local freightCompass = self.freight and not self.mp and not self.load and not self.hire
+      and self.freight:compass(current, heading or self.heading, self.onFoot) or nil
+    local nearbyRows = {}
     if current then
-      for _, n in ipairs(places.nearest(current, NEARBY_COUNT, place and place.id)) do
-        local bearing = location.bearing(current, n.place)
-        nearby[#nearby + 1] = { id = n.place.id, name = n.place.name, size = n.place.size,
-          distanceMetres = n.metres * places.ROAD_FACTOR, dots = self:dots(n.place, now),
+      local freight = not self.mp and self.freight
+      local band = freight and (jobs.FILTERS[self.jobDistance] or { 0, jobs.LONG_KM }) or nil
+      local businesses = freight and freight:nearby(current, self.jobDistance)
+      local pins = {}
+      local changed = false
+      local currentPins = self.nearbyBusinessPins or {}
+      local localPickup = pickup and pickup.inZone and place.type == 'business' and place.id or here and here.id
+      for _, row in ipairs(places.nearby(current, band, NEARBY_COUNT, localPickup, businesses)) do
+        local stop = row.place
+        local isBusiness = stop.type == 'business'
+        local bearing = location.bearing(current, stop)
+        nearbyRows[#nearbyRows + 1] = { id = stop.id, name = stop.name, type = stop.type, category = stop.category,
+          source = stop.source, latitude = stop.latitude, longitude = stop.longitude, region = stop.region, size = stop.size,
+          distanceMetres = row.metres, dots = self:dots(stop, now),
           direction = location.compassPoint(bearing), letters = location.compassLetters(bearing),
-          gps = self.gpsTown == n.place.id or nil,
-          destination = self.load ~= nil and not self.load.drop and self.load.to == n.place.id }
+          gps = not isBusiness and self.gpsTown == stop.id or nil,
+          destination = self.load ~= nil and not self.load.drop and self.load.to == stop.id }
+        if isBusiness then
+          pins[stop.id] = stop
+          if not currentPins[stop.id] then changed = true end
+        end
       end
+      for id in pairs(currentPins) do if not pins[id] then changed = true; break end end
+      if changed then self.previousNearbyBusinessPins = currentPins end
+      self.nearbyBusinessPins = pins
     end
     local town
     if place then
       local problem = self:tradeProblem(place)
-      local takeProblem = self:takeProblem(place)
+      local takeProblem = self:takeProblem(here)
       local kind = jobs.character(place)
       local delivery
       if self.load and not self.load.drop and self.load.to == place.id then
@@ -3264,18 +3594,38 @@ function M.new(deps)
         delivery = { pay = self.load.pay, problem = why, allowed = problem == nil and why == nil }
       end
       local refuel = self:refuelQuote()
+      local board, freightProblem, metres, door = self:boardView(place, takeProblem == nil and not self.load)
+      local freightBoard = place.type == 'business'
       town = {
-        id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(), problem = problem,
+        id = place.id, name = place.name, size = place.size, stopped = self.odometer:stopped(),
+        business = freightBoard or nil,
+        problem = not freightBoard and (problem == ON_FOOT and 'Get back in your truck for town pickup and delivery.' or problem) or nil,
         region = place.region, boost = jobs.roadBonusFor(places.boost(place)), character = characterText[kind],
-        jobs = self:boardView(place, takeProblem == nil and not self.load), distance = self.jobDistance or 'any',
+        jobs = board, distance = self.jobDistance or 'any',
         -- Why the jobs can't be taken here, such as not being at the pickup point.
-        takeProblem = takeProblem,
-        pickup = self:pickupView(place, current),
+        takeProblem = freightBoard and freightProblem or (not freightBoard and takeProblem or nil),
+        pickup = pickup,
         delivery = delivery,
         refuel = refuel and { litres = refuel.litres, cost = refuel.cost, full = refuel.full } or nil,
         refuelAllowed = self:refuelProblem() == nil and self.fuelTank ~= nil and refuel ~= nil and not refuel.full and refuel.litres > 0
           and not self.refuelPending and not self.hire and not self.onFoot,
       }
+      if freightBoard and pickup and (pickup.inZone or (location.distance(current, place) or math.huge) <= 65) then
+        local context = table.concat({ place.id, self.onFoot and 'foot' or 'cab',
+          door and 'door' or 'pin', pickup.inZone and 'pickup ready' or 'preview',
+          self.odometer:stopped() and 'stopped' or 'moving', freightProblem or 'in range' }, ' | ')
+        if self.freightPickupContext ~= context then
+          self.freightPickupContext = context
+          local eligible = 0
+          for _, row in ipairs(board) do if row.allowed then eligible = eligible + 1 end end
+          local truckMetres = self.onFoot and location.distance(self.footCar, place)
+          self.diag:event('freight_pickup_context', string.format('%s | %.2f m | truck %.2f m | %d/%d eligible',
+            context, metres or -1, truckMetres or (not self.onFoot and metres) or -1, eligible, #board))
+        end
+      elseif self.freightPickupContext then
+        self.freightPickupContext = nil
+        self.diag:clear('freight_pickup_context')
+      end
     end
     local loadView
     if self.load and self.load.drop then
@@ -3308,39 +3658,56 @@ function M.new(deps)
         },
       }
     elseif self.load then
-      local good, to, from = goods.get(self.load.good), places.get(self.load.to), places.get(self.load.from)
+      local good, to, from = goods.get(self.load.good), self.load.destination or places.get(self.load.to),
+        self.load.origin or places.get(self.load.from)
+      local spot = self:jobDropSpot()
       loadView = {
         good = good.name, goodId = good.id, units = self.load.units or self.load.slots, slots = self.load.slots,
         kg = self.load.kg, pay = self.load.pay, drivenKm = self.load.drivenKm, fuelRun = self:fuelRunLoadView(),
         -- A fluid load's slots are its litres.
         litres = good.kind == 'fluid' and self.load.slots or nil,
-        from = from.name, to = to.name, destination = location.copy(self.load.business or self:pickupSpot(to)),
-        distanceMetres = current and places.roadEstimate(current, self.load.business or self:pickupSpot(to)) or nil,
-        direction = current and location.compassPoint(location.bearing(current, self.load.business or self:pickupSpot(to))) or nil,
+        from = from.name, to = to.name, destination = location.copy(spot),
+        distanceMetres = current and places.roadEstimate(current, spot) or nil,
+        direction = current and location.compassPoint(location.bearing(current, spot)) or nil,
         lookup = self:businessWanted(),
-        -- With no business, its town's drop-off point and the needle to it.
         point = self:dropPointView(current),
       }
-      local b = self.load.business
+      local b = self.load.destination or self.load.business
       if b then
-        local away = current and location.distance(current, b)
+        local point = loadView.point or {}
         local problem = self:businessProblem()
-        loadView.business = { name = b.name, kind = business.label(b), distanceMetres = away,
-          near = away ~= nil and away <= business.COUNTDOWN_METRES, inZone = away ~= nil and away <= business.RADIUS,
-          radiusMetres = business.RADIUS, delivery = { allowed = problem == nil, problem = problem } }
+        loadView.business = { name = b.name, kind = business.label(b) or (b.type == 'town' and 'Town pickup point' or 'Freight stop'),
+          distanceMetres = point.distanceMetres,
+          near = point.near == true, inZone = point.inZone == true, door = point.door, id = b.id,
+          radiusMetres = point.radiusMetres, delivery = { allowed = problem == nil, problem = problem } }
       end
     end
     -- A job that had JATO rockets fitted pays nothing (rockets.lua).
     if loadView and self.load.rockets then loadView.pay, loadView.rockets = 0, true end
+    local fuelRuns = self:fuelRunsView(current)
+    if not self.mp and self.freight then
+      local pickupState = pickup and pickup.inZone and (town.takeProblem or 'in range') or 'outside pickup'
+      local fuelState = not fuelRuns and 'unavailable' or not fuelRuns.hub and 'no hub'
+        or string.format('%s %s %d offers%s', fuelRuns.hub.id, fuelRuns.atDepot and 'at depot' or 'away',
+          #fuelRuns.runs, fuelRuns.finding and ' finding stations' or '')
+      local context = table.concat({ self.onFoot and 'foot' or 'cab', place and place.id or 'no town',
+        self.load and 'active load' or pickupState, fuelState }, ' | ')
+      if self.dispatchContext ~= context then
+        self.dispatchContext = context
+        self.diag:event('dispatch_context', context)
+      end
+    end
     return {
       here = place and { id = place.id, name = place.name, size = place.size } or nil,
       -- The region you are in, from the nearest place, and what its roads add to a job's pay.
       region = anchor and { name = anchor.region, boost = jobs.roadBonusFor(places.boost(anchor)) } or nil,
       where = self:whereView(current, place, anchor),
-      nearby = nearby, town = town, load = loadView,
-      bestJob = not self.load and anchor and self:bestJob(anchor) or nil,
+      nearbyRows = nearbyRows,
+      freightCompass = freightCompass,
+      town = town, load = loadView,
+      bestJob = not self.load and place and self:bestJob(place, town and town.jobs) or nil,
       shortages = anchor and self:shortagesNear(anchor, now) or {},
-      fuelRuns = self:fuelRunsView(current),
+      fuelRuns = fuelRuns,
       abandonAllowed = self.load ~= nil, abandonArmed = self.abandonArmed, abandonFee = jobs.ABANDON_FEE,
       -- The special delivery is given up instead: its load and cost are lost, with no fee.
       giveUp = self.load and self.load.cost and self.load.contract and { started = self.load.started == true, cost = self.load.cost } or nil,
@@ -3452,7 +3819,10 @@ function M.new(deps)
       space = { slots = space.slots, kg = space.kg, boxes = space.boxes, boot = space.boot, litres = space.litres, tanks = space.tanks },
       fuel = self.fuel and { litres = self.fuel.litres, capacity = self.fuel.capacity, pricePerLitre = self:fuelPrice().perLitre } or nil,
       refuel = self:refuelView(),
-      here = trade.here, region = trade.region, where = trade.where, nearby = trade.nearby, town = trade.town, load = trade.load, bestJob = trade.bestJob,
+      here = trade.here, region = trade.region, where = trade.where, town = trade.town, load = trade.load, bestJob = trade.bestJob,
+      nearbyRows = trade.nearbyRows,
+      jobDistance = trade.nearbyRows and (self.jobDistance or 'any') or nil,
+      freightCompass = trade.freightCompass,
       -- Whose turf the truck is in, for the line under the town name (the same check as the turf messages).
       turf = self.turf or nil,
       -- The land race on a server: the share of Earth's land the player's corp holds, and who leads.
@@ -3566,7 +3936,7 @@ function M.new(deps)
       relocatePerKm = string.format('$%.2f', shipping.FEE_PER_KM), offerKm = math.floor(shipping.OFFER_RADIUS_METRES / 1000),
       fuelRunMinKm = fuelruns.MIN_KM, fuelRunMaxKm = fuelruns.MAX_KM, townFuelTimes = fuel.TOWN_PRICE_TIMES,
       toll = percent(magnate.TOLL),
-      pickupMetres = pickups.RADIUS,
+      pickupMetres = pickupLogic.town.RADIUS, freightVehicleMetres = pickupLogic.freight.VEHICLE_RADIUS, freightMinMetres = jobs.FREIGHT_MIN_METRES,
       -- The Shed in the Desert (special.lua, desertRun.lua).
       desertKm = contracts.special.KM, desertPayTimes = contracts.special.PAY_TIMES, desertEmps = contracts.special.EMP_CHARGES,
       desertRuns = contracts.special.RUNS_PER_DAY, desertMaxCost = dollars(contracts.special.MAX_COST),
@@ -3997,6 +4367,7 @@ local function ensure()
     local adapter = earthAdapter.new()
     active = M.new({ io = gameIO(), adapter = adapter, garage = garage.new(), trialWorld = trialWorld.new(adapter),
       punctures = punctures.new(), cargo = cargo.new(), fuel = fuel.new(), aircraft = aircraft.new(), thiefCar = thiefCar.new(), raiderCar = raiderCar.new(), pickupWorld = pickupWorld.new(),
+      freightScene = freightEntrance, freightCatalog = freightCatalog.new(),
       log = rawget(_G, 'log'), camera = gameCamera(),
       streetView = streetView.new(), openUrl = gameOpenUrl, multiplayer = gameMultiplayer(), nametagsOff = gameNametagsOff, layout = gameLayout,
       layouts = gameLayouts(),
@@ -4029,8 +4400,8 @@ gameMultiplayer = function()
   }
 end
 -- Ids the HUD may send: place and good ids are short lowercase words and digits.
-local function id(value)
-  return type(value) == 'string' and value:match('^[a-z0-9_]+$') and #value <= 64 and value or nil
+local function id(value, maxLength)
+  return type(value) == 'string' and value:match('^[a-z0-9_]+$') and #value <= (maxLength or 64) and value or nil
 end
 
 function M.onExtensionLoaded()
@@ -4155,7 +4526,15 @@ function M.teleportToBooking() return safely(function() return ensure():teleport
 -- share is the slider's percentage of a full load: 10 to 100 in steps of 10; anything else takes it all.
 function M.takeJob(job, share)
   local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
-  return safely(function() return ensure():takeJob(id(job), s) end)
+  return safely(function() return ensure():takeJob(id(job, 112), s) end)
+end
+function M.freightBoardOpened(key)
+  local boardId = id(key, 32)
+  if not boardId then return end
+  return safely(function()
+    local c = ensure()
+    if c.freight and not c.mp then c.diag:event('freight_board_open', (c.onFoot and 'foot ' or 'cab ') .. boardId) end
+  end)
 end
 function M.setJobDistance(distance) return safely(function() return ensure():setJobDistance(distance) end) end
 function M.takeFuelRun(job, share)
@@ -4166,6 +4545,7 @@ function M.gpsToDepot() return safely(function() return ensure():gpsToDepot() en
 function M.gpsToRun(job) return safely(function() return ensure():gpsToRun(id(job)) end) end
 function M.teleportToDepot() return safely(function() return ensure():teleportToDepot() end) end
 function M.deliverJob() return safely(function() return ensure():deliver() end) end
+function M.gpsToDelivery() return safely(function() return ensure():gpsToJob(true) end) end
 -- The HUD's answer about a real business for the job's town (see business.lua). The key, kind and
 -- coordinates are checked here; the name comes percent-encoded and is decoded and checked by the controller.
 local function businessKey(key) return type(key) == 'string' and #key <= 200 and not key:find('[^%w_:%-]') end
@@ -4281,6 +4661,13 @@ function M.pickUpBeacon() return safely(function() return ensure():pickUpBeacon(
 function M.ignoreBeacon() return safely(function() return ensure():ignoreBeacon() end) end
 function M.gpsToContract(contract) return safely(function() return ensure():gpsToContract(id(contract)) end) end
 function M.gpsToTown(place) return safely(function() return ensure():gpsToTown(id(place)) end) end
+function M.gpsToFreight(place, depot)
+  if depot ~= nil and not id(depot) then return false end
+  return safely(function() return ensure():gpsToFreight(id(place), id(depot)) end)
+end
+function M.gpsToFreightCatalog(key) return safely(function() return ensure():gpsToFreightCatalog(id(key)) end) end
+function M.gpsToFreightJob(job) return safely(function() return ensure():gpsToFreightJob(id(job, 112)) end) end
+function M.gpsToFreightDrop(job) return safely(function() return ensure():gpsToFreightDrop(id(job, 112)) end) end
 function M.gpsToPickup() return safely(function() return ensure():gpsToPickup() end) end
 function M.bookShipping(destination) return safely(function() return ensure():bookShipping(id(destination)) end) end
 -- After a teleport by the big map: pay for the relocation there, or go back where you left, free.
@@ -4386,6 +4773,7 @@ function M.stopStreetView() return safely(function() return ensure():stopStreetV
 function M.openBaseMap() return safely(function() return ensure():openBaseMap() end) end
 function M.openRadio() return safely(function() return ensure():openRadio() end) end
 function M.onExtensionUnloaded()
+  if active and active.freight then active.freight:clear() end
   -- The web server lets go of its port, so the next load can open it again.
   if active and active.streetView then pcall(function() active.streetView:stop() end) end
   active = nil

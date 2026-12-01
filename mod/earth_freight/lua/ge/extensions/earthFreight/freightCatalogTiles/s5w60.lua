@@ -1,0 +1,149 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0031e27d789a4c2496ea194172f32a19	-3.06494	-59.92814	3	Rodrigues Materiais de Construcao
+00dc02fee1964c10878d535e5567ce45	-3.07399	-59.94878	3	Atacadão Levi
+010987be0a5b4701b5e09166f7798fc5	-3.12650	-59.97066	9	PST Electronics
+010e6d4d83d6406ca1ae8ff076a04b0f	-1.90843	-55.51945	3	Amigão Material De Construção
+0143c1da09104f739cf17e9866332ef1	-3.14682	-59.96295	5	Galo da Serra Navegacao
+014a0d6da524473fb5c051917105eced	-2.15767	-56.09593	5	Alex Transportes
+018665508f434c03a2aec15d74d74987	-3.05092	-59.94798	9	Tornearia Mendoça
+023e8b21659f4ed4b96f7297da24b80a	-3.04853	-59.94396	9	KBV Aço Loja Autaz Mirim
+0291ea7d03ab4f1fa233a66e2dd12d2e	-3.02080	-59.94871	5	Rb ServiÇOs Carga E Descarga
+0324273c1deb4185be13968e9058bb50	-4.26474	-55.98432	3	Pioneer Eletronica
+03e5f637f907446aac1cbb55fea3b303	-3.05779	-59.96245	3	House Color
+043b7c17af0242609c242ce36707368f	-3.08082	-59.97678	9	C Kacio
+051b01c2112b47f983dbeaa95e80edba	-3.10337	-59.94662	5	Grupo Aduana
+05438364367243909b279b6e5214b330	-3.10741	-59.94517	5	AHA Armazéns Gerais
+054c5435e5ba4108b3a714bee463b34c	-3.11086	-59.95693	9	Metalfino da Amazônia Ltda
+06f8500bb0b04386a49f4c8bc2f15eb6	-4.26650	-55.98329	9	Arts Criativas
+06fb4ff56c804e9f91aff25922279c22	-4.27611	-55.98970	9	Copagaz Itaituba
+071deddd4c0d4ae4a5633defea891293	-3.11923	-59.95737	9	Fcc Do Brasil
+07df326d9cb54cf280ea08c4a9af7bf1	-3.14010	-58.44624	3	Melo Casa & ConstruÇÃO Atacadista
+085695a7fc3746aca4ea823b3b4415b1	-3.13042	-58.43233	3	TNP Material De Construcao
+087b37ba0f9a4575bc9a322bfc423b05	-2.65147	-56.75650	9	consultora Vanessa Ramos
+0ad7cff7039d4a6bb52b0e925f6c61bd	-2.62343	-56.73621	9	Esplanada Magazine
+0cd6490c13cf4860a7e9c00e7e7b0e3e	-4.26144	-55.98515	9	Casa Do Fio
+0dbc7a47da6e4a85be962d55fda13908	-3.02524	-59.96292	5	ET Transporte
+0faa119d3d5f484aa35bac16972f608c	-3.09557	-59.93647	5	Gold Brasil Logística EIRELI
+10712b4902e544769b85b7c83d1e597f	-4.26631	-55.98663	3	Casa dos tubos e construções
+12f9736dfe614bd49ea72abece630489	-1.76916	-55.85992	9	Mix Salgaderia
+15a1ff1d230f4eb1b90b18013ed64f33	-3.13437	-58.48306	5	Hermasa Amaggi
+15bff23a17914145b44c897e7d3ba631	-3.05962	-59.84464	9	Amazon Aço Indústria e Comércio
+16dd2443d7d5414b83169d6e192a67ad	-3.11397	-59.97737	5	Alessandro Transportes
+1717a572ac644238a0c8d4a93a69273e	-3.10859	-59.94084	5	ADF Transportes
+17999f11fd0f439a8a15584c6406f744	-3.08601	-59.92641	5	Azevedo Transportes
+1a6aa068231943a5ae1e63f28b3625b2	-2.89134	-59.96566	9	Rio Negro Agro e Construção
+1af201b52134494eb73c09f8e640822a	-2.27531	-56.84763	9	Armazém Baranda
+1b7f546d099843f3850e453024941beb	-2.73936	-58.03201	3	Carmem Materiais De Construção
+20451ca33e9340f5b8c4254a0451212d	-3.12161	-58.42878	9	Amazonas Florestal
+207ee6b19eb64e95a5c424986805dacf	-3.05405	-59.98103	5	MudanÇAs E Transportes
+20ec747793cf410db7863213c3796214	-3.03346	-59.99712	5	JF Transporte E logística
+22afad142df548dd9210ee6390c26de2	-2.64179	-56.74772	9	Metalúrgica vidraçaria victoria
+232f879f16ab4b269d788a39413cf7e9	-3.12094	-59.92662	5	Porto Navebran
+2792655e79c34932aa866584f9048ac8	-3.09871	-59.94197	5	Refeitório TNT
+2d9e766e238d4e5b9055a48a24b1789c	-1.75485	-55.85965	3	Ponto do Eletricista
+31485ec9501d49e6868183c69881da31	-2.15550	-56.09236	3	Skina da Construção
+31a264fe171a4433933556da06655119	-2.99998	-59.99651	9	Casa dos Selos Mecânicos
+3254b09096fb4de797fa1052a28b8b1c	-3.12139	-59.98492	3	Calegari Materiais De ConstruÇÃO
+340a972b6ea241a69c8a6fc5b2848ed2	-3.10337	-59.94661	5	Amazoncargo Transportes Internacionais
+36564583c9584c1bbe36d8d7777f126d	-3.14743	-58.43840	3	Mundial Material de Construção
+36a7dce1a72740fa9e38a031d63e4fe5	-2.97760	-59.98353	9	JL Ferragens
+36d5aa2dc6fc4e418d14bd2cf18aa94a	-3.13276	-59.97735	5	Machado Transportes
+3742b3924f594928ba946b735d611fd4	-2.98527	-59.99720	5	Milly Transportes
+3c73e0ff4d224bd18cf70becf0572fc9	-3.04286	-59.98797	5	Frete Rápido Manaus
+3d9e99bae26648d180039103f31c209f	-2.96629	-59.99068	3	Distribuidora Duarte
+3dde45b1ff784504898a823aa2aaae17	-4.26362	-55.97926	3	Tavares Materiais de Construção
+40ba42e2df20446599851021ec92f0e9	-4.30248	-55.95952	3	Miritituba Materiais para Construção
+40c09d3aa3f64a779b546693981f4de7	-2.63053	-56.73315	3	Ferragens Matheus
+4147af1d0707480c988193b572564418	-3.14988	-59.99929	5	Super Terminais
+4221c8be61fd459ab7e9148b394a684f	-3.38772	-57.71858	9	Seven Material de Construcao
+423f78e8c4974aaa9a5968a0232f54da	-3.11781	-59.99007	5	TCL Trans Company Log
+431c6a7cc5344160a1e875b01917ce63	-2.99082	-59.99535	9	Sambler
+43aebb003e3d45578799d01ee4be00ab	-2.98621	-59.99572	3	Neemias Construção e Reforma
+43cce0f1c1ec4b08aacada6601a4f442	-3.12402	-59.94866	5	sp Log e Transportes LTDA
+44a4e912bb0448e697ce91b1a6623856	-3.07051	-59.99864	5	Call Entregas-Transportes
+482dd468411a4a1ea17a0661c872b763	-4.26983	-55.98873	5	S’K Empreendimentos
+48b1a32c8a234637989f4fa359eeebeb	-2.68627	-59.70413	9	Eurosono - Rio Preto da Eva
+4a4dd342ad6e48048dd3d95fe7e6ad32	-2.69879	-59.70427	9	Casa Super Norte
+4b4ade8535a9442d96d0b9b2cbb42c1d	-3.11104	-59.94311	5	Speed Multimodal
+4cd5b9b460de4f90a8b3a2a7bafe7764	-3.37862	-57.72173	9	D’Amazônia Origens
+4d8c2a22d843451886ca9295245291c3	-3.10658	-59.98796	3	Amazonfer Material de Construcao
+53863c2a33a54373bee6169eab276266	-3.08431	-59.94320	5	Trans-Infor
+57196e711a5e4d96a923253b766b12b6	-3.11043	-59.94434	5	Larifo Transportes LTDA
+594115e4548c4606b79e8fc9a277de80	-1.91215	-55.51378	3	Casa R. V. Silva
+5cc4f7fff1e241fab11012b3faffce0f	-3.04058	-59.94075	5	Bússola Logística Filial Manaus
+5e37d6bbb30348fe91b8d8aae891e141	-3.09516	-59.89447	9	Tintas Brazimil
+5e40026f995a49ac93efdd97a14c253e	-3.14865	-58.44448	9	Araújo Antunes e Filhos
+60637244498a4d2a8f5e23cae4d10e83	-1.76887	-55.86884	3	Comercial Nogueira
+62b7429b37b647a6b09d73caef1e62a8	-3.05624	-59.89381	9	Lanaplast Industria e Comercio de Produtos Plasticos
+63b64e45ac7848199c2d2163727c84a6	-4.25165	-56.00174	9	Tornearia Natal
+654ff7e830fd412d887a63dc703487b9	-3.09917	-59.93705	5	Lmc Transportes Especiais Ltda
+675be058b68d45ef83d6b1131715b14a	-2.16084	-56.09166	3	Casarao Materiais de Construcao
+68fe47638bde4ccea9c2b6c06ea5c734	-3.13562	-59.98819	5	HAT Logística
+6bc70396115a41b4b66026beab3d7ec3	-3.04638	-59.92335	5	Tom Ze Transportes
+6e89352d25e640d1b0f60229cfb4f6ee	-3.07858	-59.86318	5	Porto Carinhoso, Manaus-Am
+72b3e876a7484bf2898c63a4fa8b1a5d	-2.74516	-58.02851	3	Loja Isis Material de Construção
+7416c52f0af344bfbe327706de50188b	-1.76813	-55.86929	9	Comam
+74d69a473a1b40a08df52938d9ee3ac3	-1.89785	-55.51767	9	Chimango Mangueiras Hidráulicas e Peças
+778a22c0432247b9866f6a7e546323d0	-3.12910	-59.99556	5	Tremea Transporte e Logistica Rodofluvial
+78832f305a75416bb4031a61b9ec37ec	-3.06567	-59.93851	5	BR Frete
+79f2bd4c87c244cc8600a509a1b0c0fd	-3.12343	-59.94327	3	Lima Materiais De Construção
+7bfdd884327c49288d468c71f34f001a	-2.15969	-56.08969	3	Aragão materiais de construção
+7c6a00a646224db299881541e0f504e2	-1.91827	-55.51256	3	Construções Pauxis
+7fe01472b4124970b0ebde1eaa0016b1	-1.91045	-55.51948	9	JP Móveis
+86e79c51f6234ea0abf8f662c39c1350	-3.00204	-59.98293	5	frete máximos transportes
+895252e126d249d283c65e3c956bded9	-3.12944	-59.98547	5	ATS Logistics
+89aa882cdc874b3e99af4c01cd8015c6	-3.07467	-59.96642	5	Frete expresso
+8b4b09c4b61f4a57bf6fd17455637dfc	-3.13523	-58.43641	9	Sucataria Gustavo
+8b81ebc455f043c6bc121af3a5d2e1fb	-3.38374	-57.72250	9	Cerâmica Negreiros
+8e51bc7deef74ff18b246006387abdfc	-3.57679	-59.13178	5	B/M PPJ
+8ed6aa45bfa84d32a270434649da2a43	-3.03974	-59.94023	5	Pacifico LOG
+8f8dc0201d624287890961491561cc10	-3.11761	-59.98329	5	Moto Fácil
+8f912bfc13634f3a8d1d0f19ce073d01	-3.09831	-59.94281	5	OPX Operadora Portuária
+90d0d9af188b44e5808118fd2420e882	-3.04641	-59.97168	5	Rio Negro Service Logística
+92e6f83c388845eea4596e6c61dc6d64	-3.12704	-59.94834	5	Águia Transportes
+938a4934518945578ba5a4f9b0009660	-3.01665	-59.98364	4	Distribuidora Vitória
+98baf2029d0b4f9ab6903aca13d22b90	-3.12616	-59.94808	5	PR Mudanças e Transportes
+98fad8e56cc6421193f2f21ba6289703	-2.18703	-56.10437	9	Farinharia Puxirum
+9935f699ead847c686fde27e666a44fc	-3.08873	-59.98061	5	Dunloc - Locação de Equipamentos
+9a1767a29c1942cb995e6ef4f088e626	-2.10472	-56.48934	9	Master Auto Pecas Servicos
+9d75e6737ae0400c9f3209e0f177a07e	-3.10336	-59.94662	5	Adukargo Transport and Logistics
+9dd8b7b455ba4a55a1fd4ce65b6a8393	-3.15019	-59.99912	5	Coopercarga Filial Manaus
+9ec5cc91a56a4b52a2e09d591b20f34c	-3.11817	-59.96615	5	Bússola Logística Filial Manaus
+9f6a8b9bfcbd4e7c9cb0061c233e2385	-3.11937	-59.98297	5	ABF Cargo
+a0fe2493d7db4589b76e3b496da45de7	-2.99986	-59.99314	3	KBV Aço
+a5d8630d71f34ca2a7e5e88a589bfbea	-3.05444	-59.96328	5	Frantai Transportes
+afa9111dcb24471084f86fedd83f5731	-1.77189	-55.85666	9	Metalúrgica Santa Teresinha
+b30d1c68f5e94210bf2bbc6defebbf92	-1.77975	-55.86058	5	Transporte barreirinha
+b408a770271d468aba0304283224e457	-3.12182	-59.94888	5	TRANSPORTER Logística Ltda.
+b54724d75b1b47c48da08be565edf30c	-3.08698	-59.97981	5	Manaus_mudanças
+b6fa52ea83cc4af881c7f4ff23cf28b9	-3.12941	-59.96439	5	Amazon Transportes
+b93ebffb6cfe4a428b72b00b2f5ec890	-3.57727	-59.13334	9	A.P. Cruz
+b97e1bda7c8a49ba9ffcb98dfcbe2d96	-4.70025	-55.99486	3	Eletro & Máquinas
+bbaca768b1324582a6ab290aaa9fc114	-1.75604	-55.86586	3	Constroeste Com e Servicos
+bcac69ac75234fcdbf3411d2e24b2c46	-3.05455	-59.90378	5	Tegma Gestão Logística
+bee7da0808f9436e83e0cfda078828ff	-3.08322	-59.98203	5	Jatex express
+c143d97b27c84941b4b7c60cb1a30cb1	-3.12459	-59.94846	5	Transportes de Veículos Caicó
+ca09d2f353e14fb69cee9d098fac6abb	-2.62694	-56.72890	3	Ferragens Natal Matriz
+cbd81b46912c4858815423ad7c852aef	-3.08482	-59.98226	5	Solistica
+cc5654998c4548f2917b50067e6c0357	-3.09921	-59.94827	5	Transportes Bertolini
+cf2ea0643d0142b988c058f36c912f49	-3.12981	-58.14938	3	Lucena Material de Construcao
+d057cb23590946a59105fba1295c8d43	-1.67935	-56.41406	9	Mineração Rio do Norte
+d5514898d3454a28a43992e6595962ed	-3.05506	-59.98916	5	Hc Transportes
+d57f96ffadb24af38d10316314505ca8	-2.63029	-56.73066	3	Ferragens israel
+da3bdc110b9d4e679e3c0f7574a01590	-3.09163	-59.93597	5	Tema Transportes
+dbb4c6fed90145db9caa180b7c291c75	-2.16344	-56.08807	9	Tornearia M.S. 2 Irmãos
+de0957b3181e4b1aa8a5e8cf8c65153c	-3.08224	-59.95285	5	TRA Cargas Expressas
+e6e29fcda0c54934b1b3993a8a87520c	-3.01197	-59.97648	5	Guincho Express
+e79618cccc6647489e4153717f97b894	-2.69837	-59.69975	3	Super Norte Material de Construcao
+e8381fd85f87416bb5b4b14028094f1c	-3.12817	-59.98302	5	Dunloc - Locação de Equipamentos
+e896263b3e0a42bfba676fa0870b02f2	-2.18989	-56.71616	3	Ricardo Materiais de Construções
+ef8be74d9f1e4a029cbc43f852ba2e7a	-3.38746	-57.71419	3	Ferragem Gonçalves
+f15e3b3fb9ff4dbdade61591c2ac0e5a	-4.69829	-55.99781	3	Casa dos Pararfusos
+f1d76571c1224b988d040b9c6f0b1e4f	-3.15445	-59.99291	5	Porto Chibatão Manaus
+f3b016b3ed794d6388615daf47e93e92	-4.70159	-55.99661	3	Casa da Construção
+f47391e363bd4dbe80336115947096d7	-2.15470	-56.09259	9	JS Jóias
+fa90395afb27408085f87dcc673c41fb	-2.17426	-56.09508	9	Imapin
+fa908b6c66c1446181b9c4d8e6b004b8	-3.03693	-59.98592	5	SETA Transportes Especiais
+fd85b18fdc234c7a87b5b3e0d3ba3d8e	-2.97157	-57.58786	3	Ferragem Ideal
+]=]

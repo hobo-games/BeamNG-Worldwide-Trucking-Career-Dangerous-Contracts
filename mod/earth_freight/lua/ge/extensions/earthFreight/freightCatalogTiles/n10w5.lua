@@ -1,0 +1,48 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0310c13a8a124f8b94e8b85a7e450e6e	12.30849	-1.53080	9	FORGE Africa
+05c085374b2d4760817d7a5808cb6033	12.31285	-1.51076	9	GIE CABES
+084aca072de348fc93b349d80aec78e8	12.40368	-1.47321	9	Creativity Store Mousse Factory
+08a58d4478bf4449ae7e6b33b92f273f	12.20850	-4.92188	9	China Xinjiang Machinery Manufacturer
+0aed6a927bda4a97aff5f99d33a1ee78	12.32241	-1.55237	9	planète plastiques et emballage
+0f657c757d74433ca11ffb52649a826c	11.49326	-3.52227	3	U-Material - La quincaillerie
+139befb372c646108a3ae6ea6d4e8192	10.48130	-0.14788	9	Truck spare parts in ghana
+16f1d25aaab141bf8b1b354b90507bd6	11.17276	-4.27895	3	SoDiCiM
+176b9d4259624b1c9bb82463f952b139	12.35719	-1.53527	5	Business En Chine
+1b3dba34f97c43a49d6f0a4363de8871	12.39109	-1.60956	5	Transit & Transport
+214dee1e645f44ef8510f0ecfe24eab1	12.36739	-1.51903	5	Burkindi Cargo Group
+22aa3416fa734b4b8c7a2d23c32a8d48	12.36810	-1.49402	9	visible_equipements_360
+38c186bc9c0a4476a42d6e0b61411a2e	12.31507	-1.49226	9	Citlog Sarl
+3b696526874f451ead50d0b08bdc3b57	12.37282	-1.46829	5	Bmp Logistics
+3bd23eca23414a0781e476b64977e98a	10.07071	-2.49915	9	HTC Ghana
+4755f75fc31b4a16a318550d15b95077	12.39101	-1.59034	5	Titan Trade Sinergy
+4bc2935b97894b4a95365dfd2f139856	12.43114	-1.49636	9	société DIAGOUNDO sarl
+517a558461094c71bb07e1644dda4a1a	12.31839	-1.50733	5	Fastotransit
+55b6290ea4e34d59b4ff168d59612430	12.35244	-1.54624	5	NexCargo Shipping
+5a94da5952754c8789389c928e0150a3	12.36829	-1.54512	3	KABRE matériaux de soulèvement
+5b43e4fcda50454c914e9fdee0ad2991	12.43362	-1.37303	9	Coca-Cola Burkina Bottling Company
+5de2d4dc35f24dc289968e5396bbdd5b	11.17735	-4.30127	9	𝑬𝑻𝑺 𝑮𝑨𝑵𝑰𝒀𝑶𝑼 𝑺𝑬𝑹𝑽𝑰𝑪𝑬𝑺
+6414f5c1308c4e638515611d2ac0fb03	12.39408	-1.43500	9	Superplast SARL
+662dd17f973d4d6e98ef968248d59abc	12.39124	-1.51838	5	Transit & Transport
+680e33a895a74150855aee24658643d0	12.37448	-1.54597	3	Ets Sawadogo Moumini et Frères
+6ae79a66ed3047b091d6df13e681a38d	12.31220	-1.48920	3	Ecomat General
+6b25461da035479c99dd69b44ccf2c3e	12.32713	-1.51280	3	Quincaillerie du Centre Mondial
+77546abe77fe478d93ed2e315d0cb6f4	10.78560	-0.85139	9	Cirgeo Enterprise
+78bccbd5fed74b21a9406dedc2cd55a1	12.42720	-1.53982	3	Quincaillerie d’outillages INGCO
+7c2d31412eb445acab66628625a69504	10.05000	-2.48333	3	Buk Empire Gh.Ltd
+874693ffd42142d58652a9b3dc0c873b	12.25051	-2.35672	9	Phenix Informatique Koudougou
+9b036b0b78a7470abd43c0a9d28a8778	13.58067	-2.41548	9	FabLab Ouahigouya
+9cf0a6c9a83c4228854342c5c9d71fd4	12.40365	-1.45659	3	Ibdara Services
+a2da83ebd384433090a64e18a93d125e	12.26679	-2.35540	3	Koudougou business
+ac981eacad024a56812d825e988bd791	12.37125	-1.55673	5	Logistics Imana Services
+b32f726e57f24469b1bc2eda84728633	11.22559	-4.31001	9	Innova Tech Burkina SARL Agence Bobo
+d2ab0065244c4dc8ba6d62391eaa552c	12.37682	-1.42063	3	Uni Métal
+d7d4005dc1304fe7b5ff28251bcff4c4	12.36328	-1.51669	5	FAMEX
+e599fb39742d45438434595eef15323f	12.33584	-1.55468	5	SCI Cargo BF
+e5c53d9a9306404cbc6a1355f30fdf64	10.77029	-0.85655	9	HTC Ghana
+e5ff055f389c464bbffcc50131f7f694	12.36441	-1.49618	3	Services Equipements Materiaux
+ec6fb292800746e6904d90638929be85	11.18386	-4.32783	9	BaraGnouma
+ee1deceaddca4022a0db10aefa9ebe4a	12.43270	-1.45485	5	Elites Prestige Multi-Services SARL
+f9518acb3aa140e4bfc3d464351b3bbe	12.36832	-1.49251	5	SAFAYA International
+fdf6b7483aab43cc949f674865c2f488	12.36429	-1.53490	5	Global Services Burkina
+]=]

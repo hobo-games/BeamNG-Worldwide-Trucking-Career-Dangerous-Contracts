@@ -1,0 +1,512 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0027a0d20dc74c18840388aac9106036	7.74736	-72.22176	9	Inoxidables Del Táchira
+004c6ff02f6d4eb8a3a396c2dc833bbb	7.12086	-73.13665	9	Viman Iluminaciones
+006b84a7009045fd9ff4e3f63d41ce81	6.95681	-71.87244	9	Vidrios & Vidrios Fajardo
+006d6a82512b4e5491280081446bb901	7.12052	-73.13105	9	Jireh Sillas Artesanales
+0089bd7d345c4b1ea0cb76625eb57737	7.13273	-73.13019	3	Tejas y Cubiertas
+0199c4aac25c4ce88af953f3435f4378	7.90737	-72.50136	9	Importadora Korea Kolombia SAS
+01ad2967825a46d180a1690972244aca	5.56854	-73.32535	3	Figucon SAS
+01fce992a86e49cc92c2b2cdaabed2de	5.83025	-73.03563	9	Alfondoque
+02028a1c43414b1ca0b81c2cdab425d2	7.70009	-72.37222	9	Dalmawifer Cables de Bujías
+023e8e67e9ac42d98419d6ab8bdd9fde	5.49362	-73.48534	9	Tecnipinturas SAMACA
+025e7a5f5c604e42b056cb79d399bb79	5.71936	-72.93240	9	Aceros Y Aluminios Inoxglass
+027f55b7219c4b38853e9c63c05ff357	6.99165	-73.04784	9	Industrias Metálicas Gumen
+02a207a53e9f4702af8e124c75a74dee	5.71656	-72.94317	5	Super Domicilios
+02a2bfe0bcb34c8f9289df2d0349eeed	7.89527	-72.50646	9	Maquiagricola Del Norte
+02affa42c7714a27ba116f24bb8d601b	7.89369	-72.52915	9	Confecciones cyan
+02cbebaa8a334800a0cf20549abc044f	5.53335	-73.36662	3	Alumbrado Público Unión Temporal Ciudad De Tunja
+02e04b3e2ab0412e85c895425b391b5a	7.91692	-72.47161	9	Peppe Industrias Metal Mecanicas
+02e25b394d6d4438a1868cd0cf8c48be	5.72024	-72.92632	5	DomiChic
+02ee7d2c7758425b8bbc743b638285f9	7.12651	-73.12659	9	ElectroAgro S.A.S.
+02fd47ea3c5344729ff4b6942c82866c	7.11551	-73.11478	3	Electro Rey S.A.S
+0346a3105e6e4477bbd5420be372f94a	5.97564	-74.58693	9	Aguas El Sol
+03e03a0d5b9d4abea8bc7b15bcf0009f	7.12910	-73.12220	5	Ocaña Express
+0413e04365c747ddb0938a8650e6aafe	6.55431	-73.13675	5	Multiservicios Delivery Express
+04964e95e93b4c7d8c51b33911f89b42	7.06044	-73.86391	3	Cielo Rasos Mc Acabados y Construcciones
+04b4cab2a47b43b3afcccd499057a629	7.06361	-73.16146	9	granja los robles
+04f2a9b3f8c8419da6c9b51e1433d7a4	7.07736	-73.10124	3	CONECTRA
+051786a01efb4c9885798fbbfd0478f7	7.12606	-73.12141	3	Maderas Coomultrasan
+05ca0e74f45f4d62892a02aba8998cc1	8.97524	-70.74235	5	Agrimer
+05d2c04bb1354f55a2335c17b198fd3d	7.06596	-73.16973	9	Ceramicas y yeso eureka manualidades
+05e19fefec454fad92fcb1ee52461131	5.93071	-73.61820	3	Coomultrasan Multiactiva
+05f81013f130457f861516361eec08d5	5.82481	-73.04669	9	Campanas para frenos automotores
+06d59b985f4d4d20a9192e77fb12cfcc	5.01970	-74.00327	9	Coca-cola Femsa Zipaquira
+06de46e09f87498a8abc993f425701dc	5.14557	-73.68783	3	Importaciones Fitca SAS
+06ea6900e92744998343ec823393264e	7.88855	-72.50730	9	Vidriería Bogotá
+07cd0dfa6f514bb0a1ef40165084d936	7.08265	-70.75688	5	Transportes y Servicios ASOTRANSCARGAS S.A.S.
+07cf2fb7411b4442b034a07eadc0b85c	5.75182	-72.90848	9	Industrias LEB
+07f5d6368fee46a69dda71770bd4a1bd	9.31126	-70.62100	9	Lacteos R.A.
+08651c824ce6497a9dfdefa0aca514ba	5.34499	-72.39904	9	Centro Eléctrico EP1
+086f20dd7da642cf9af340000fcc468f	7.92151	-72.50249	5	Quality Transportes S.A.S
+08759674b41f41d3a0fc5c0791c301b8	7.08910	-73.10739	9	Aceros.nicho
+087a9a78ae4740d9abaa297a29946f6d	5.55297	-73.36194	9	Hamelin musicales
+08dce9c2871b439fbd1f9b3e0c4d8065	8.23704	-73.35423	9	Charcuteria Central
+08e9a5ba00c442c2b4da9dd247dc69b6	5.31136	-72.40162	5	Orocam
+08ecf12175524a93aa99d3cdc30a8a7a	5.72032	-72.93648	9	Industrias INOX Hurtatiz
+092ec9bd575d4785819f3acd53b8831c	7.90359	-72.47984	9	Massa Speciale
+096c1e54b051445c8f4014869e1cec96	7.92023	-72.53936	9	Fundicion Carrascal
+098ba48b08bc47a3bd9c6ac344648433	7.91115	-72.50358	9	BrayGolden
+09a5aca482084833964f38440dcd21da	7.08443	-73.08681	9	ISMAK
+0a07d9a4055447f68ddc2adac00a1e29	9.01565	-73.96851	3	Ferretornillos y Lubricantes de El Banco
+0a9336a366524c389ef04887df599863	7.08739	-73.09261	9	Taller de Ornamentación Metalika Ordoñez
+0af64ab2d8b64e7fb48594466b1c5f72	5.54497	-73.36989	9	Frits Boy
+0b44dc717b8d45d9aaabdcb5d96555b3	7.88425	-72.49912	9	ENVICPLAS
+0bb2fcb125b5437398f614128762a98e	7.88810	-72.49738	9	Tecnoaluminios Florez SAS
+0bddec7856994aca99093ca539512ff4	7.91671	-72.49994	9	Grupo Nova
+0bf9ee969463485ab0b9b4c6598ffdfb	8.56410	-71.20356	3	Elvensa
+0c866952abd84b68814c1fefbb9d3d54	7.88713	-72.46332	9	Metalurgica Morillo
+0c9961b1f75e4c9ca10cc441b35005be	5.81607	-73.03422	5	Transporte de Carga JAP
+0cb4f1491a6743e88ac9ff06d10b82ca	5.94147	-73.61273	9	Fabritejas Barbosa
+0d42b74b2baf4b71902b4aa06cf204a9	5.80810	-73.02237	5	Panantra
+0d5d0c47ad6a496ea1b76f2ff20ab56c	5.54472	-73.68943	9	El Robledal
+0dda1cbd065f4bfcb29e612ad007abcf	6.45626	-71.73666	9	Ikm soluciones sas
+0ebab840493d4e2b95c02fff6af61a9b	8.30796	-73.61665	3	SuperCerámicas
+0ecb10e93aaf41a29ad4124ea0c75cab	5.72386	-72.92582	5	Cootracero Oficial
+0ee5883c20b94b34954a3a4e09ccee8a	8.09899	-73.50795	3	Ferretería New York
+0f7a958ea0b8411f85d4dc3c8c942d3e	7.07220	-73.09939	9	Tejidos MILI
+0fa2df17324c46d0bad4c4dbcf9d4991	7.06007	-73.85857	3	Triplex la 10 y Molduras
+0fd6b023976e47ec9f44420cd2d7dfad	5.33397	-72.39439	5	Formas Muebles y Diseño
+0fdbe793ca914d708c08ecb0479bc229	7.07471	-73.85174	9	OXIFERBA - Oxígeno y Ferretería Barrancabermeja
+103a1413918143f6a09d4b88363ec5fc	8.63683	-72.73564	9	Campo Tibu
+10681b4b2ce44cc88b3507a54643a8a9	6.49088	-74.40401	3	Ferretería Donde Jeringa
+10c125312b704659974de0558f0734bc	7.90710	-72.49906	3	Magenta Colombia
+10cca3ab24054496a4181f05908b92b0	7.07695	-73.85612	9	Proyectos Y Servicios Ltda
+10cf3c219e5e40f385d8fe676db91654	8.25229	-73.35774	3	Arte Y Techo Pvc
+110776e561634e2381a55c06274154f1	5.56244	-73.34612	3	GyJ ferreteria Tunja
+111bb136d6c8455e8d78fa3ef29b11f1	5.33183	-72.39139	3	Deposito de Materiales Punto 29
+11505fd8281c4f659acc7b3c3bde36ad	7.37516	-72.64883	3	Ferrehogar pamplona
+11a3282fa81a4ee68f9c0a941c84c1a0	5.47233	-74.66812	5	Mudanzas El Paisa CJ
+11a97e721ba14999a9a21b84a6ca5c58	5.53025	-73.36175	9	Bordados BoyacÁ
+11b61261798c4843b7df677e8538f7d0	6.98427	-73.05056	9	El Amigo del Panadero
+1312becb0be34970b2980e107f6da192	5.81071	-73.01774	9	Mecanizados Industriales Precisión
+13641cb9f5144763b96897fc11b16945	5.16319	-72.54145	5	estación TERPEL....planta aguazul...Casanare...
+13df98efab044c1cb4fb99bd05d02a0b	8.06680	-72.60007	3	Tejar Santa MarÍA Ltda
+143eebb285da4a7686b951915365c4a9	9.58012	-73.46786	9	Mina Pribbenow
+147bb267273b44a7861b34fe08c6c613	5.00756	-74.47489	9	Talleres Trapiches Castro Diesel
+14b0c4d19999493b80bb430057d5f445	7.88965	-72.50966	3	Construcúcuta
+16416153145b4333b051029412f1dcb5	5.00168	-74.55397	9	Joyeria M.S 18k.
+165fcba17b3f481bac4f2bd81a806ac5	7.05843	-73.85904	9	CasaPrint
+16cc90d813fe4332b201ef5ad99ebfc6	7.09019	-70.74953	9	Uniformes El Bunker
+1761179277f842cba41d8737dccaaaca	7.08083	-73.08769	5	Ferretransportes SAS
+17bde823051946b582594a9cb3481e67	9.24237	-74.75878	9	Variedades emunad M y Y
+183fd9388ea2404bbc3e841d1b1b46b6	5.89914	-74.73524	9	Solutec Doradal
+184ccdd72b4848fabd8266296831a69b	8.84407	-73.67402	5	La Floresta - Cesar
+189d216c6d8e4c61b843a2fd4e396d31	5.02602	-74.00168	3	Makro Construcciones
+18dbc1ddb7f348669f7a15a556a30c2a	7.92351	-72.51062	5	Agente Postal
+1915035c1e9748c0816173fb8a705b3e	5.87499	-73.57180	9	Fábrica de Bocadillos San Fernando
+19e1aff59834456e9c41ae19f377202a	6.55497	-73.14252	3	Ferreteria GWC Distribuciones
+1a3c80a1b5e34aca9f05a3b354e30159	5.01184	-74.47383	9	H&M Equipos de Construcción
+1a40725ef8ef40a89285212358cf78c5	7.11887	-73.12837	5	Mensajería los Ángeles 24 Horas
+1a4b62d92c6042059e7b6f8ae412bb3b	6.55933	-73.13680	9	Alumisangil
+1a5514287da74599811f701d830fc479	8.30771	-73.62040	9	Cámara de Comercio de Aguachica
+1b4a08dda63e414294a017f34ac1057d	6.95732	-71.86640	3	Central de Ceramica
+1b554743b0644ffebe9bbd4ee24a1952	7.76651	-72.23143	9	Confort Group
+1b809708252948fc83ee615b9324168a	5.41299	-74.99378	3	Mundo Cerámikas Samaná
+1bb0951aa874417b814ee2ee1d893fb8	7.88302	-72.50243	3	FerreArq
+1be42f9efb674c4d96ddf02de1ac0715	6.14056	-74.44335	9	Js Ingenieria y Construccion
+1bf36d28b06043368ca171943e51cc01	8.63532	-70.23870	5	El Campesino Distribuciones Barinas
+1c03894fb5e3443c96794f12f6a6ca43	5.56931	-73.34702	5	Mudanzas y Logística Otto's
+1c827e1a93da42538b4b23e3755901dc	7.06095	-73.85379	3	Fabrica Pega Center
+1d3138ce2ffd4927a6c76266b1634b8d	7.07996	-73.12249	5	Camilo Expréss de mudanza
+1e4712f564ca403092ae49745ea121c9	6.56412	-73.14006	9	Insumed San gil
+1e7b601d031f42729a8738c2dde46bf7	6.98774	-73.04458	9	Tabacos Zafiro
+1ea23ac389874a0595423b32dde2a6d1	7.12006	-73.11050	5	Domicilios Boom Express
+1f9308bb676e4b728c36d13cd69bd1ed	5.01112	-74.47239	9	VAMAR Copy, Print & Scan
+1fdf1b8a419e42c89d03c63ac30cd3b8	6.04247	-74.99056	3	Ferreservicios El Manantial
+203a88bfc4974c67b93b743e019b7731	5.62803	-73.78961	9	Planta Procesadora Algarra
+2077aea54e604271b91dc7a121677d5d	7.09556	-73.12784	5	Ingenia Soluciones
+20c5c483937c4b77b573d7d58ffdf8a4	5.31970	-72.39393	9	Punto Al Aluminio Arquitectónico & Vidrios
+21875182b32e4515813faa36d1c8b3bc	5.72373	-72.94156	3	Ladrillos Ecológicos MASIL Colombia
+21e0095ae408445aa9977737c1d9633b	7.34918	-73.89976	9	Puerto Wilches Isla Vl.
+228241fbd1744d6d982d3bfa09989008	8.31055	-73.62034	9	Makromangueras Aguachica
+2290d769950b446cab6a85a236f02d6b	5.34787	-72.40242	3	Herramientas y Tornillos
+22a9f259695f4bc7bde653f8a753f683	8.31155	-73.60054	9	Carnes Frias Don Luna del Cesar
+22c3ab164a004974b75f9524d5c7932e	7.09118	-70.75491	9	GRUPO CPM
+235b645f49d44a94ae0dd8b6e7d907fb	8.26476	-73.36169	9	Distriherramientas
+23fa36af8f0f4298b50bd96b2556af66	5.05717	-73.95694	3	Ladrillera Arca
+24030c4f8f3d4bf5bc1b84525785ae6e	5.82665	-73.03327	5	Duitama acarreos y mudanzas
+24e6eb91eda04ba1942ad411fdf9ca63	5.63017	-73.53034	5	Enco Expres Villa De Leyva
+2558aa39c63b44b083c9ccbda10499fc	7.10708	-73.11986	5	C.I. Proditexco S.A.
+25ed327310a04a0789528f29184c932c	5.54309	-73.35222	5	SOS Corporativo
+26482590bc8947878e51aa63c68d83f3	5.00879	-73.47374	3	Servimac
+2652e158a77046bcaf07174e603aefd6	6.85212	-73.06046	3	Ferreteria CM Materiales
+2771533306a643c6b27d6776839fe175	7.84210	-72.49717	3	Ferretería My House
+27756890e0804508aab853e4fe57bef1	5.34262	-72.37039	9	Ferreteria Majok's
+27a2dd68d2ef4eb69786caa423692813	6.31286	-73.94875	3	Ferroagro La economía
+28769090c3df47e9826953d5efa3dcff	5.79363	-73.04810	5	Cargando S.A.
+28a27d35d55a4c32806c7186962fb071	5.45766	-74.66404	3	Hierros de Occidente Ferreterias SAS
+29303b2d3fb74c3f835f68cfca8cec7f	5.72335	-72.92386	8	JS Pintura Electrostática
+29c314a28512489aac8468931ade461a	7.84072	-72.50171	5	Mudanzas HG nacionales e internacional
+2a6ad2c32c67432ba4fca28f1bbb052f	7.01425	-73.05689	3	Rustic Stones Centro de Acabados
+2b3554d56c0a44bca307265a98c7be93	7.91801	-72.51873	5	Servientrega Avenida 0 Calle 13
+2b55e3b8edd145f1936159451c49c396	8.00411	-73.51279	9	Servicios y Suministros Los Cristales
+2b57d9b7f7124123aab88ed4413b15d8	8.03342	-72.41858	5	Incolmine, San Faustino Norte De Santander
+2bc8a96cef054609adb765cd275c7faf	5.02176	-74.00440	9	Espica S.A.S
+2c41781cae2643498f5367677518d93e	5.97555	-74.58945	5	Transcoboy S.A
+2cae22f4a9024450bc142b9de1683f87	7.11438	-73.11391	5	Autotanques de Colombia
+2d4ab643664c4636b6acc5e60601ab86	5.87871	-73.57175	3	Distritechos
+2dea5cc6f54c42e7916aae2ae2b29ebd	7.84836	-72.63014	9	Termotasajero
+2e179fdbfe8f40328914c4703a4d9a55	5.16588	-72.54568	9	Molino Grandelca
+2e3713c95f634e82ac8678fab65852da	5.31847	-72.40312	5	Transportes Técnicos Pesados S.A.S
+2e717d277f604ae895cd5acf66418416	8.56382	-71.20492	9	Producciones Marquibe C.A.
+2e9b2e32f47e418c9bd7e97ddd3aab03	7.06838	-73.16703	5	Parqueadero cartagena
+2ebe29f741484ad7b9da918e15adf142	7.80002	-72.52005	5	MaxiMudanzas Express
+2f09c269664f4a179fdde5c2a541052f	5.02657	-73.99902	3	Hierros y Perfiles A.W
+2f7f808d527e4ad8aef557d7d080c090	7.11516	-73.13977	5	Importaciones M23
+2f9c51759d1b4166846d1e073166f8bc	7.88747	-72.49365	5	Next Carga S.A.S
+2ff93101de1d42c2af8884f9fa1ef04e	7.89090	-72.50461	3	Brasyco
+301a4a4c414745c89c4b8dd2a3cbecbf	5.88181	-71.89659	9	Omni BMC
+3034bcdac02f4420be2c2e4442ac813e	6.98669	-73.04666	3	Pisos & Enchapes
+305c23dd98d549d6a28e4f94af153168	7.78458	-72.23938	9	Inoxidables Del Táchira
+30aa113ed8a24a26834a7084383071c9	5.81094	-73.02954	3	Ferropaz Ferreteria
+32063b7f2ab549129e563f6c9b0b5043	5.33954	-72.39724	3	Soluciones YVR SAS
+321134890bcd4e1d99e854b8b327cfd2	6.24833	-74.53530	9	Eds Servicentro serviez.
+3284eb082ce04bcda0c318a99b600d78	5.00313	-73.97774	9	Seintma
+329de1e0bc5947e890bb2133387fca52	5.97502	-74.58545	9	Construpetrol G & G S.A.S
+32d93cd0cf464d85a8f825301abeaaf4	5.71548	-72.92893	3	F&L INGENIERÍA Y SUMINISTROS S.A.S.
+3300f1f28423418e8f2884ec31c9cdb6	7.34602	-73.90481	9	Puerto Wilches Isla Vl.
+3311cb308f1745d7a650ef2bdfb6694f	6.47791	-74.40918	9	Prominerales
+33dce497782a484b85eef2d8cde9e481	7.08158	-70.75560	9	Metalurgica Adriandavidcruz
+34c530dcb42c4979a8bc29105ed4d2e0	7.07159	-73.84919	5	PaYa Mensajería
+35470e33635b46a39556038887c06caf	7.07736	-73.10086	5	Cotrander LTDA
+35f66b56d41d4fea97255f3eba21621e	5.06791	-73.96073	3	Arcillas de La Sabana
+360781b735c74cabad27fe7bb4acbdcf	6.55531	-73.14951	9	Coca Cola
+3706cc875068420bb1ac359275d15c99	8.23504	-73.35138	9	Si Vos Vieras
+3778765d89a14afab1a62c3a47eb3a32	5.45134	-74.66561	9	BriVal
+377dce07b9b4412683f18bbb4127c44f	5.31316	-72.39886	3	Casa center JP
+37801918958d431097c141737be71a3c	7.09950	-73.10812	5	Safeway Logistica Internacional
+37c32d2159914da0be4ceaf2cba84b87	7.12289	-73.12470	5	Envíos Anaya S.A.S
+385a1700625b4629a65a503c9ea9004d	7.12469	-73.12444	5	Transporte Y Equipos De Colombia S.A.
+385d0ac89954466da6ddba25b9914f8c	7.90542	-72.51773	3	Pvc | Mundo Acabados Pvc | Cielo Raso
+38632f3b17614075a24dd0a507ec353b	7.89773	-72.47916	3	Alquiler De Equipos Hurve
+3871ef3993a0451da99b84ec57466179	5.02439	-74.00126	3	Tienda Alfa Zipaquirá
+38a41194e6fe40e7936152f75bffbdbe	5.01178	-72.71328	9	Fabrimasyeng S.A.S
+38d81d709eb140a09190ca96e42c087f	6.06833	-74.55668	9	Ecopetrol- Planta Vasconia -pto Boyaca
+391e1b2669d6495199c27c2d063dec16	5.01936	-72.74686	5	Coopservices Ltda
+39403671fbbf46d7b68e86fbfb5f90a4	7.76612	-73.39622	5	unistrac
+39a8bda45bf94bc1bacabe5888a3782f	5.14803	-73.68044	9	Huevos del Altiplano
+39d37e241f54435c8bd0a4d36f61a190	5.32483	-72.40936	9	Depósitos y Estructuras del Casanare
+3a24485ca049411cbdc84b97cdefc6db	7.80862	-72.22959	3	Porcemetal
+3a96025806e041ae840049b4fd591744	6.45755	-73.26546	9	Madecoplas Postes Plásticos
+3ab4a59f8913419e8735201781bb5c5e	5.73128	-72.91989	5	Mi Carga
+3bb84378301342b39a1bca5121bd3fa6	5.02691	-74.00040	1	Taller El Trebol
+3cd134c8718d487fb314971b1f9f0932	8.59345	-71.16540	9	Aluvima
+3ce385622f04483d9b751ff55e9e3238	7.90053	-72.49392	3	Renuva y Disena SAS
+3ecfb31ee0ca46e395cf2b59fd8561f9	5.34283	-72.38187	5	Punto AC
+3f4e2bd15e644c438a8e5e163828818d	8.29825	-73.61983	5	Te Soluciono Aguachica
+3fa485d9faa04c9bbb0e62c3b427ede2	9.79036	-74.78453	9	Tequeñote
+411d99983d7e4723a17684cfe3604bc1	7.89647	-72.48600	3	Ferco Ltda Ferreteria y Construccion
+417c2cb93bcf4c4f8aca7a1bbe29e5c0	5.45791	-74.66413	3	Uno Cerámicas
+42a962f543984c5ca191aa53a5eff367	6.55430	-73.14546	3	Coomultrasan Materiales
+437ed299427d4791b924f2a66059c0ff	7.12340	-73.11441	5	Importadora Sky
+43d5d7d1ebc2479283025ccfb806d87a	7.06614	-73.09044	5	Furgoplus
+43e9802c160b4d22974a1180493ae725	7.11104	-73.21714	3	Casa Gres Lebrija
+448c4ae380c14ce39feeb967ccfc4b36	8.93307	-74.03478	9	Industrias pega super
+45468672fefd43d9a3b08e9ac01a23cf	9.20096	-73.54378	9	Refrielectricos Gye
+45e06f6d7ff6441c80ef2fc73ed9a0ae	7.92607	-72.52028	5	Punto de Envia Ospina perez Cúcuta
+45e3bf76e3a04df8bf51fc5488cfc463	9.23816	-74.75135	9	Manufacturas sáenz
+4694cd87e60944cea48b49e27734ca83	5.17434	-72.54117	9	Chorizos la Cuncia Aguazul and plastiexi
+47fed9d6c27c4c4681670bb13e86b561	5.02337	-74.00318	3	Ladrillera Multigres
+480e1b37b66e44c3960d047dcae4e6e2	5.45911	-74.66911	9	Vidrieria Caldas
+48c02583b93548b8bbe47b97f4015d43	7.11690	-73.10818	5	Lugar Express
+4908572896fd49e5a9c5b2c21f4bfd25	5.80878	-73.06452	5	Carga Máster LR
+492d5288b56d4a01bae2d4d8a85c5dd6	5.86939	-73.57437	9	Celta Plásticos
+4974ab8ad78f4552853e5d88aa7d6c89	7.49274	-74.86853	9	Dalias joyeria
+49fad97510be4287a67b163a8f392f92	5.92779	-73.61793	9	JCRC Equipos y Soluciones S.A.S
+4a45f9b8c6a94dc4b6bea4ac3e7e251d	6.95172	-71.87501	9	Plasticos y Desechables Candy&bags
+4a4c2be5e4474de79404be000a7611e2	8.76939	-70.42142	3	Tuberias C.A.
+4a4da47ca67a4a41b3560f9479181b9e	7.13811	-73.12416	5	Los Moviles
+4a79d7e0b43748bb9b234ff171b9473c	5.02999	-73.98115	9	Industria Pinelcar Sas
+4b99427a126b45aeac946d6a35ee3129	5.31246	-73.81017	9	Barrio la legua
+4b9e5388fac544fe854bf450552300bf	5.45616	-74.66351	9	Taller Tecnindustrial
+4ca2e0c8b4f54a0789d5a459a0200027	5.03508	-73.99751	9	Hidrosoluciones Plásticas J&M
+4cfffe208bed4286b3c0e2d0fd11822e	7.89234	-72.49512	5	Genius Medical Group SAS
+4d1a4fd3394f4caabc62816f0735c04b	7.92679	-72.52118	3	Materiales En GRES Cúcuta
+4e09e6ef0fff4f70aeb03f3bb4b3e821	6.55457	-73.14823	3	Cielo Raso pvc
+4efec2d393c84168a7244466cee865fe	7.92377	-72.47912	3	CEMEX | Planta Concreto Cucuta
+4fa603fde1de4bda98035eceb008af1e	7.39573	-73.49661	3	Materiales JS
+50448b46c1d24d0da52e771f5b53c6fb	5.18764	-73.15980	9	Masit sas
+508c2535ca4f4935bd4c4f89474d9f81	6.46274	-71.72933	9	Distrioxigenos
+51b9057f087a4af3b2e9988c0133e86e	5.01748	-72.74944	9	Electricos Jr
+5264676748764f8eaef14e744830f50c	7.96021	-74.05100	9	Yazitos
+528db4166fec4fdb9145f5a81adb555d	5.93399	-73.61594	3	Construmars Ls
+531e0a58ba0a4ed884ffa1cb8b3a806a	7.11467	-73.11462	5	Pinceles Silver Falcon
+5485dddbbb1f4ef696b378e322bb85ca	7.11657	-73.12200	5	Mensajería Full Entrega
+548a5a99ef44485b94723cbd0549ca54	7.12362	-73.12228	5	trasladarc
+551b0748440e4065a71b001d135102cb	7.39485	-73.50460	9	Metálicas RP
+55b1d8e569db437ba68ad264fb2fdf63	5.82722	-73.04719	5	Terminal de Transporte de Pasajeros de Duitama - Oficial
+5677058d22b642fc9dce6d85a01c2d0e	7.12396	-73.12229	5	Servientrega Estacion Dagar
+56cc2f850dda4cac9dd42e19b1d969ea	8.99855	-73.97353	9	El Capataz de las Puertas
+57071479a07c4097bd249f6ff637bdc2	5.01288	-73.85802	9	Protisa Colombia
+59caab151ebc445fb86cb9daa74336e3	5.97698	-74.58702	9	Taller De Ornamentación Bernardo López
+5b0debead9134a1a8b9abe9fdbdaa29e	8.30366	-73.61761	3	Coomultrasan Multiactiva
+5b4c35275ed943d0a1cef9f3a5ecd027	7.93555	-72.49589	5	Carrocerias Cucuta
+5b4d474360a347319faae44eb7b1f457	8.00219	-73.51164	9	Impulsa Tu Negocio Ads
+5c45901913a44cbfb4a971445ded267a	5.95409	-73.69998	9	Fabrica de Bocadillos El Buen Gusto
+5c9992231c994fd4bd58ee12a4243d3b	5.33175	-72.40120	9	Segtronic GPS
+5d29f7ed2caf47fc95695006ea186c4f	5.62535	-73.61908	9	Ladrillera Sutamarchán
+5d41a13c964c4ecd8270859f404e2ac2	5.16896	-72.54891	3	FerredanÉS Pvc
+5d69975632cc49c8af48c7825c71cbe8	6.94343	-71.88200	9	Metálicas lizarazo
+5d8a2446c52445cc8c5b50dac85b4200	8.60386	-71.19027	9	Morera Textiles
+5e7860367d1b42ddb9ded195ebafe0bb	5.00524	-72.70670	5	Descargadero De Crudo Cusiana Tauramena Casanare
+5e7d3c9dafa44caf8cd1b65f13925a2a	5.19644	-73.14376	9	Variedades Yulius
+5f3486d02704490086de600a3ab01826	8.00102	-73.51144	9	Metalicas Vargas
+605eb423676d4d75b92adc2381de147a	7.07919	-73.16838	3	Construcciones S.A.S
+60b7a04049b8455b83de2ac12d3953d8	5.87843	-71.89754	5	Piedemont Paz de Ariporo
+60ce532725004166a17b356f7a50a45f	8.61729	-71.64389	9	Comercializadora Plastisol
+626ae91de62e4d988e1cc2d3364d3a96	7.88638	-72.50138	5	Coordinadora Mercantil S.A.
+63d3454b54d1487ea8e66aba163b7828	8.54985	-71.23591	9	Latina's Baby
+6465f8950bbf4b40b1340ec7ff615efe	7.13985	-73.13267	5	Carrsan Carrocerias y maderas
+647235531cfa4701b76b6fefd7bac0f1	8.29870	-73.62329	9	PUNTO FRÍO Francho
+65670bdd534e4b03a81085cb54398d25	7.80642	-71.17586	9	Wesk Ferreconstrucciones
+65a3fbbeddab458a8837806986720bda	6.82176	-73.26789	9	Arte Metálicas DUARTE
+660250ddecb24792ab6466b1d15c8bcd	8.62850	-70.23490	9	Bariequip C.A.
+66c64c6cea7841c78249cbd46ed8a43a	5.74596	-72.91255	3	Coomultrasan Multiactiva
+67ae6db4d3fa45b2971687b5c2af780f	7.12653	-73.11532	5	Transporte Multimodal De Carga Multicargo S.A.
+680198af6f4e4ebe90f1d18862680f26	5.61594	-73.81741	3	Distribuidora Ricaurte y Compania
+6827932f6fa34647a77404cc055dcd6c	6.46606	-73.26187	9	Ecosolplast
+6899c82aaeee48d7ac241818947772ed	8.60720	-70.23287	9	Plasti-Envases Barinas
+69b3ee75238e43f0b92c515910dc4cf9	6.99093	-73.04558	3	Construcciones Nicolás Carreño
+69b598f0312c4bb196e6bde9f16a38a7	5.02406	-74.00216	9	Lacoctelera.com.co
+69d3ff67eb554bd5b6c92f132b16f2ee	8.59916	-70.25258	9	Toldos Ayala
+69da215e7db64111b5b7bde790b039b8	7.87973	-72.48749	5	Logística Paredes
+6a0184b2570647fcb5524f9cfc1e67f3	7.94852	-72.61153	9	Arcillas de Colombia E&M | Ladrillera en Cúcuta
+6a07cedf28414b069d22b1a75dcd9ba1	7.92679	-72.50525	5	Domiciliarios Express Cúcuta
+6afb9535b5944db68f7a59cd6b31d850	5.40636	-71.66175	3	Ferretería Ferretec
+6b4dcf3c65f847f7bd3595fe7e7f8af1	6.79542	-71.77109	9	La Villa Agropecuaria
+6b666f0cad0848ac8e70ec94337a92a9	5.88093	-72.98069	3	Universal Inversiones Álvarez SAS
+6b8bd647ba3c4a84be54807c0c1bc62e	7.92868	-72.49629	5	CootransTame Carga Cúcuta
+6c510df3813044a8b1e0763a84e31cc9	5.79255	-73.06328	9	Full Trailer
+6c83536ff6174b39ac70cc1f150d2f53	6.98706	-73.04329	3	Soy Daniel
+6cd39bac209a45e2b089157fae12193d	8.54087	-71.24302	3	Grupo Urbe
+6cfafde1732547c987fe9df5052426fb	7.14048	-73.21744	9	Serviaceros JM
+6d045bcf86224f5fb2447d5cfe66f565	7.30167	-70.78750	9	Jeylons 2006
+6e53ab93951b4379ad198a7d5abba6b8	5.10098	-73.78321	9	inversiones SG
+6ec5ab972ed84b14a4e1e8a78aecd87f	8.81389	-74.72530	3	Bodegazo Cerámico
+6f6eccc6fde34d038ac9435e7354c46c	7.12401	-73.12503	5	Cootranstame
+6fc724ac387d4a99b35e79458629c67b	8.62048	-71.14532	3	Adinca Baldosas Mérida
+6fe16d7992ea46bf960e276d7c7b744b	9.14462	-71.09123	9	Lacteos Los Andes
+700031e26eb148b5b9fa8cda8f7b2df3	5.34869	-72.34681	8	Pintura Electrostatica Inpielec
+71f35d4006ac413fb38495a367fedb41	7.08648	-73.16727	3	FiguHierros FT SAS
+71fa3d0ad3794801bcfb2933397bf950	9.18716	-71.16029	5	Matsushita Transport's and Logistic's
+7204f4e169104c16893a192e215b8c70	7.81247	-71.16875	3	Metalurgica y Ferreteria Emperador
+72db821394e74a2b9dcb16e40fc6a67e	5.96856	-74.57791	3	Cerámicas MR
+7346ae0f1e204fe19652a7be0ebdb41e	5.30484	-72.41137	9	Global Tools Services
+73e190e6536c4516b794ec5be04d095f	7.70722	-72.35390	9	Multiservicios Divica C.A.
+74dea2e6614c432abfd4e32ae916fbc8	5.08342	-73.36416	9	DirectGaragoa
+750512e27f844968b1c9ca0967427330	7.88454	-72.50434	5	IR Mercancía Y Mensajería
+76230469a9794efab1005438d716f4d6	7.07007	-72.24013	9	Planta De Ecopetrol Samoré
+7633021618694f08af002c47bc4735c3	5.18755	-71.20784	5	Campo Copa 1 Pacific
+77400fbdff884bad8ad406ee646ded42	6.67169	-73.17432	3	Arte en Roca - Colombia
+778563aec6204fc1b6c4655a12ea0537	7.05912	-73.87417	5	Transportadora San Pablo LTDA
+789c7228faf346f6b6edbd0196bbf600	6.26305	-73.30247	3	Jatniel CJ S.A.S
+79394090cbf24f7b94bf923e1c3afe4a	8.21304	-73.23796	9	Tesoros del Catatumbo
+7b576b9c409f4e10b7ef4e8d50f1b647	6.46494	-73.26210	3	Hierros y Láminas Oscar Useda
+7b76f77d194e4e7a8dbf06e9c239f053	9.24729	-74.76073	9	Manufacturas sáenz
+7b9966423a5048eeac2fd5cde7fce347	7.96165	-74.05608	9	Yj solutions company
+7c5e0ab598a446c699c9a9d5087ee0e0	8.57890	-71.18585	3	Dimapeca
+7c92e0cbc9034e70ab5e32780856c27a	5.99430	-72.69103	9	Inmasa
+7cffa84461624d95ad8d17053b2da0e9	5.19703	-74.89856	9	Vidrios Soto
+7d153ff86f9f45d090efbb1ef4ea8431	7.80489	-72.20526	9	Preacero Pellizzari
+7e08370411c244d096d3318f4c41d0a8	8.24969	-73.35858	3	Soluciones Electricas C&Z
+7ed7c2a8b7f64814af9c0a3b225d7c86	7.91716	-72.51877	3	Ferremateriales Estrada
+7fcc71d480494345bcf3898f7a13643b	5.93330	-73.61666	3	Decora
+81715bc4884344d9bc0713cf50a6bb86	7.07878	-74.70980	3	Ferretería San Miguel
+819b0236275447bcb4921681a48998e6	7.06378	-73.10254	5	Frimac S.A
+820acac9b55e4d7293cb2e9c9b83f4e2	7.12028	-73.12222	5	alexisco business
+82adafa047074676b757e606762faaa5	5.17637	-72.54520	9	Compraventa Oroazul casanare
+82d1d9354baf4c0c8b1fe113e53769d1	5.19881	-74.89145	3	Ferre Usados Mariquita
+82fe612083bb41c48f4ce86e06aa40c7	5.61887	-73.82003	9	Baldosines la palma
+831ca82e43764e6f9d116fc485c4f4a1	7.76919	-72.23336	5	Fletesgagsc
+83281dc132324fc99eaf2d4451eff123	7.12077	-73.13543	5	Transporte Gruas y Montacargas
+83327a0ac8114aa1b96663c1f6070cdf	6.28603	-73.14701	9	Quesitos Anyta
+836eac8ddc8c4446932d93da8b607413	5.21881	-73.45808	9	Industrias Metalicas Moreno Casteblanco
+83c01c16fe9d4bbe86a8d4377ac9db41	7.96288	-74.05141	5	Sotramagdalena.sa
+868534d5c611465bad788823f59fa146	5.87610	-71.89803	9	Fabrica de Cauchos Godines
+87627dba09e34e8f9a536ed73ba740bc	6.88249	-73.41351	9	Apireina
+877c0a2c88004fa29cb56522330e5c26	6.46390	-73.26354	9	Marcas para Ganado Profe Clodo
+89b639b88d884d95acf1a6b328b85958	7.11168	-73.10911	5	DHL Express ServicePoint
+89fea38467c445f0a54bdebf9e25062a	5.82313	-73.03578	3	Perspectiva Techos y Pisos Pvc Duitama Boyacá
+8a88a2d5c0e14c6eb93e8a06b6dfcbe6	5.87981	-73.57640	9	Acerinox JR
+8add97a77b7e4437a84f648ce24ae7b8	7.08075	-73.13461	5	mudanzas colven bucaramanga
+8bc04369c355416d8fc65573a523e7e4	5.41001	-73.70625	5	Coquecol Gerdau - Planta Castilla
+8cc7f33f10fa4b29b263cea5b4e04107	6.46491	-71.72897	9	Metales dazavilber
+8d2adab2f04b4ba6812deebf2ff4a213	7.12841	-73.12556	5	Logisander
+8e4d4f3156f340f291c9c639ce8d8e34	5.12821	-74.15808	3	Tejas y Perfiles M&M
+8eb89ec63fe446c788d0b4b77dfd64ad	7.76766	-72.22270	3	Avalan C.A.
+8f8efdf861074802bb5275751ec03bbf	7.37354	-72.64787	9	Mega Del Campo Stihl
+90423b327f594193bc6c97eb9f6ce280	6.48362	-72.49629	9	Tejidos yolis
+907552f6f4194e5e90e6d5ae87b80ec8	5.13211	-74.15729	3	Innova Vidrios Y Acabados
+90d4712305744949a79ea56b714b812d	5.14632	-73.68535	9	Plásticos Chocontá
+91e1a0e155834733b392e608b068e8d1	7.13622	-73.12071	5	Mudanzas JM Bucaramanga
+928c351471494b0d9f437dc3c4a16fe7	5.59997	-73.83566	9	Ferretejas P.A S.A.S
+92f55260914b489e9830b37e21a74d1d	5.24756	-73.85296	9	Tejidos Luz María
+932276b1d3bc47ac9372f0438de1ae45	8.25220	-73.35894	3	SuperCerámicas
+943081b0fb0247c9947bae29d98b8446	7.49142	-74.86944	3	Ferretería Todo Repuestos
+94d0bff3233b4a3ea9f88dd0cb594e22	7.12859	-73.11834	5	Comercializadora G & M Ltda
+9597696723324fbd95eb3af01a175c98	5.81342	-73.03072	3	Ferretería La Avenida JM
+95a44eb28dd54ee69c496998927aa6e4	5.00279	-73.47428	5	Vapaya
+95cb43a3a38c462088493a32679fb641	7.06048	-73.09161	3	CEMEX | Planta Concreto Floridablanca
+95fb4a048c9248fca30047062ef2b376	5.98892	-72.91239	3	Pisos Éxito Belén
+96b442b210d34f5f8c3eb4c04181dc8e	7.07900	-74.70472	9	Joyeria Yeshua
+96bee5adfde04711869b7fe2bad37429	5.03275	-73.99475	5	Servi Cargue Sas
+96efdc37d0ef4e06944c660d78725658	7.92901	-72.50192	5	Bethel Gruas y Montajes S.a.s
+97cf3e898b6746e5a3d610089d35d5df	5.60897	-73.82489	9	T I T Ordeñadoras & Agroequipos
+9907a88da64444b4acd311df92a44215	5.31178	-73.81119	9	Dobladora y Cortadora El Zaque
+990a81e463394fe58a9cb577988e0176	7.06152	-73.11477	5	OPL Carga
+99baa85fa63f4bceb271ee6367b22fe8	5.77842	-73.11829	9	La Zona Drinks
+99d9a53e19ff45f9a7a7c52bf664e2dd	7.09626	-73.11507	5	Empresa de Transportes Lusitania S.A.
+9a25d21511244d65b294c7f4bb7329f4	5.53213	-73.35937	5	Mudanzas TUNJA
+9accfa0c4a204e70a4b4304904d7caa0	8.59875	-71.14321	5	Transfers Mérida
+9b4b6c373d004895b83f307658cd6965	8.57686	-71.18776	3	Cerámicas e Importaciones CA
+9b832167b0d04029900d70c9aa2c6435	6.49120	-74.40276	5	Auteco de la Carrera 4 Puerto Berrio -página-
+9b8c3cc88d1243ec818095ea3273862e	8.59144	-71.15402	9	Pinturas Nuevo Siglo
+9baca9a0d1af41f49d50506849a32329	5.86652	-73.54952	3	Corazón Del Monte
+9bdaec410a6640298260b1e13a6eeb3f	6.95241	-71.87143	3	PVC Saravena
+9c2e83ac63d44cd78b93d33fd328e4ff	8.54816	-71.23365	3	Materiales de Construccion El Roble
+9da3489dccad4ecd951ec0f91838c170	8.62022	-71.65375	9	Litograficas Bencardino
+9eefb3f666564ee2b94a38b169088bf9	5.99707	-72.69402	5	Cootransval Cooperativa de Transportadores
+9f160cdad8e340ad99cb459f97664114	9.00649	-73.97108	9	Sastraeria La Elegancia
+a0a5944bd31843148e0d57505c462402	6.99181	-73.04641	5	Multiservicios Nuevo Horizonte
+a12bbfa99fc54f47ab509f3e17ef4c7b	6.69791	-72.73320	3	Disensa-Distrihierros Málaga
+a18592b730d94adb80b592133dfd7195	5.61280	-73.81880	9	Alona de la veta verde
+a2b7c4fea53f4fde8757c965cdc4f863	7.77387	-72.22127	5	DHL Express
+a57336b6a4e14af48620554cdf48fab7	6.04682	-73.49250	9	Deposito de Maderas y Carpinteria JC
+a681ed25ef8d48b2a9bdb26eef51f2dd	5.12758	-74.15781	3	Industrial de Hierros y Aluminios
+a7a47d22faf3470788e84c784c7abf87	9.79193	-74.78201	9	Saumeth Estructuras
+a8601c12a9e44dab87dbb15e5fe3fad7	8.61106	-71.64742	9	Maxiequipos
+a90f2aa32db342ebbd89f63c60de4cfb	7.76563	-72.23219	5	Corporacion Internacional de Importaciones y Exportaciones Cimpex
+a910abd776ec419bbaac8f2af3bdf703	7.12406	-73.11002	5	Endesa Más Fácil
+a9a155c5a8cc44b9813a378879654cb7	6.07446	-74.59357	9	Ecopetrol Campo Teca
+a9a93385402b4ac09c1e78f4d3b9cf89	5.52671	-73.36086	5	Expreso Los Patriotas SA -
+aa938abddbbc4791adec43bc29f30869	7.12500	-73.11388	5	Mensajería Chicamocha Express PLUSS
+ac168b8d923b41879a4da3ba407dec78	5.12635	-74.38574	9	Blaaric creaciones
+ac8a5c7cf1074bef979bc403996d2064	5.13665	-74.15636	9	Pinturas Paint Market
+acceb96171964666a49b1c779b9fa5cf	7.11463	-73.10833	5	Tramites y Asesorías De Tránsito Tramisander
+ad3a6f45f0ef46de96680fac2db5119b	6.47772	-72.97141	9	Distribuidora Sandoval Mogotes
+ad93e6695ba243fcb0ff4d66b508dfb8	6.31291	-73.94780	3	Ferreteria Multimateriales
+adf0fdcb61d84bd1a05a7cbe2ffd4543	5.01192	-72.74916	5	Setring
+ae609a196a1e42338f72d78693648581	7.89667	-72.50697	5	Transportes Risaralda Del Norte S.A.
+aef6701a95a14a8c9ecf72b7715c3001	7.89546	-72.50848	5	Central de Transportes - Estación Cúcuta
+af009f7490954d7c9ea41523b1d99614	8.59085	-71.15210	3	Tucasaya
+af06aea1b78142e4b3ad13509db57f6f	7.12429	-73.12794	5	Flota Cachira Ltda
+af6971e4c92848319a25e0f3dfdc2652	8.30152	-73.62366	3	Miscelanea Naniz
+b06731c45298455e89c30f0e4b76d784	7.11042	-73.10629	5	TLS
+b08aae5861524f39927e1373ce03fb76	9.34561	-70.30912	5	Payavenezuela
+b0a1b6c064774db583621232e7784328	7.91984	-72.50352	5	Sancarga
+b0c95721a0ea41f6b8f86b22f72109c4	7.98461	-73.18207	9	Cabarcas Sarmiento Santa Marta
+b18428953f694eb191558fa432a294f6	7.37477	-72.65084	9	Metalicas RM
+b33372a2f00c4995b048551359b05e94	5.72871	-72.93728	5	Concorde - Oficial
+b3ab9c88cf5641b89c51c40454093cd2	5.79288	-73.06279	9	Intelvid Boyaca
+b3d5253f2a3f4b2fb0e0bed9a93be983	5.79259	-73.06439	9	Termoventanas S.A.S
+b4ef74c33b024c0d9aa7eecc1eee7928	5.32989	-72.40830	5	Transpetrocar s.a.s
+b509d70009b545ed8714022816e0173b	5.01457	-73.99335	8	Glovis Col
+b66514a7ddc4444a9b6550712680085a	6.95612	-73.77222	5	Centro Transporte
+b6bd489a8e944d0cb753f2025525ef2a	5.53399	-74.10312	9	La Gema Más Preciosa
+b6e21dce1c0e4e69a011eab2934219e2	8.64500	-70.23091	9	Materiales y Suministros Favanca
+b711bfd035ca44839a34eb8ab6425543	5.21757	-73.59190	9	Motores AgroColombia
+b750a89cb00247aeb40a98b7ca7e93f7	8.57696	-71.15143	9	Industrias BJT
+b7b08417476b4855ab22e05829516fc2	9.31778	-70.60360	9	Fabrica DT
+b8d466284ac04c42981e4410321d2b9b	7.08225	-74.70000	9	Explotaciones gold sas
+bbee7c108de949bf8d99cb1514b5eed6	5.47706	-74.67059	5	Estacion De Ferromexico-La Doradacaldas
+bc16ec0b7a2f4c3780b78e1f25f472b4	7.07725	-73.09373	3	Drywall / Sistemas Constructivos Afc / Pvc Cielo Rasos
+bc5d7c7d41424a2ba737496de4684c52	7.11244	-73.10846	5	Transportes Líquidos de Colombia
+bc8e6a8a1d5e42e08d4fb16cd88f76cb	9.96529	-73.88817	12	Barrio La Estación Bosconia
+bdb1fbdaa95d4f5eaab64c70f25ec079	6.55487	-73.14772	5	Cootraguanenta | San Gil
+be2397bc83d54474bf4067bd038a6f6b	7.93164	-72.50397	5	Domiciliarios Express Cúcuta
+be5aff15fca0431bb3eaab893dba758c	5.00698	-73.47426	9	Vidrios y aluminios El terminal(JR)
+bed30a8239664958851729f0b6aeb83e	5.62404	-73.80937	3	Talleres América
+bedeced9d8ad4e15916d573f47064dfa	9.91608	-74.11984	9	Campo El Difícil-Petrosud
+bf2952bee3c948b9826f46da6fd38e5d	5.49286	-73.48136	5	Carga ATS
+bf2e7974721249ab98a45066a028c252	7.12934	-73.57000	5	Planta La Fortuna Terpel
+bfaad729e6de4cf2895affcdacf8948e	7.13586	-73.12161	5	Biker Envíos
+c02d9f71471b40b7ade907360ee3e4b0	6.87483	-73.05632	5	Serfisa
+c02f0fc66ca1486f8d4833c5b054ce46	5.97912	-73.21742	9	Construcktrailers S.A.S
+c04e8c94a9fa4f1e8ed13f6a34f3ef1f	9.20149	-73.54114	9	Monarca compraventa y joyería
+c0e7a5d6ac274d1399340b4e25bef314	6.88528	-73.59000	3	Tienda Alfa Sincelejo
+c3c56dac590f439286d68ec261430b94	7.83858	-72.50271	5	Mudanzas-acarreoschicamochaexpress
+c454b96076fe4c81a76eb3ce6a6c1cab	7.89618	-72.46201	5	Logistcarga LGC
+c4ced96910dc4f24aabcf8755508880d	6.97338	-73.77625	9	Campo La Cira, Ecopetrol
+c5279c9b478646819d59add4cd8430b9	5.21026	-72.60190	9	CPF Cupiagua
+c5ad4d7e00fe43eea98106742f9e4145	9.34020	-70.59887	9	Zona Industrial Valera
+c5c35e0701b3439f818e29319b773c3a	6.55162	-73.12868	5	Redservi sangil
+c5e07000225042df98699fc69809f994	7.12602	-73.12232	5	Comercializadora G&M
+c64f801bced64d5d89382b3e0e2f9ede	5.77750	-73.11822	9	Distrelec paipa
+c6c483d6955547709184e2d973e21d74	7.12436	-73.11865	5	Transporte Villa De San Carlos
+c837835ce8fd461dbe57a3c30beb08bb	8.14169	-72.46851	9	Arrocera Santa Clara
+c865540b137a48d89de87bfd165386b1	9.71590	-72.47444	5	VenProject
+c8c3a4103b7444e0836d06c7cace90e5	5.35167	-72.40330	5	Transcani Y Servicios SAS
+c96460caad8f4470b937598562c9b995	5.30813	-73.80817	9	Kuuma Company SAS
+c9b0fa0ee7c346b191673c335affe97b	7.83846	-72.22478	3	Buenbloque
+c9e49c19a1e4412bb2e0c043d2fb4464	6.96341	-71.62430	9	Amigo Leal Metalistería
+ca6d59e8570548daa548565f21fc016e	7.36908	-72.65016	9	Aceros Daza Pamplona
+caf2730241d048a19d7f5dd3173c519c	7.10690	-73.11733	5	Variedades Multienvíos Total
+cc302d32d5dd4e93ab81751375b61e6e	5.00792	-73.47289	9	Variedades Marce
+ccc21ce8c2544f08995fd41bd65b6edd	6.95271	-71.87147	3	Pvc Colombia Gold
+cd7ede31c8fe41169bba6eaec2d28dd7	5.87557	-74.84985	9	Argos plant Rio Claro
+ce2d746bf62a474d9610816fea53d48b	5.00353	-74.47185	3	Ferretería Donde Bonilla
+cea1f4bf30844f88baeb2532267fa9af	5.85801	-72.92007	9	Indumetalicas Tiria
+ceb3e814a76d41a191b4eccee0e160b0	7.88313	-72.50187	5	Envíos Aprisa S.A.S
+d07a8c70ef504bebaf2742e1a66aa5e1	5.54453	-73.36107	5	Aprisa Domicilios
+d0a3fe1c9f074ec498a431e9b72b348e	6.79880	-71.76693	9	Prefabricados valderrama
+d0c28500a93145ec8f785b3fa9120edc	7.08359	-73.15071	5	Tránsito de Girón
+d0eeb66d8d97410f862c0af9284ce593	7.11111	-73.12168	5	Faster Envios
+d11ca3c01a294cb1b9acb713d6f0dd7d	7.39690	-73.49336	5	Cotaxi
+d1d4144d4f954aa1b1009d80a748cb07	6.55494	-73.13403	5	Servientrega Calle 13 San Gil
+d2a020d204ea4a8c89fb62b5de63f2c4	7.12970	-73.13137	5	Comercializadora R.G
+d2f59bd69669411697dc46f4476ca94a	5.61550	-73.82223	3	El Bodegazo Del Enchape
+d36ae126fd1840478a50cbc2de921341	5.66326	-70.68260	9	La Cuerva
+d4777bf78fd545018d2f40f351449e47	9.20047	-73.54266	9	candy graphic
+d4ad5fbde13b44e0acfc59e4d1b5211a	9.79568	-72.42188	5	Rocarke servicios
+d513f6d0fe03497dbd475fb5a7c815f6	7.78070	-72.23497	3	Madeco
+d60cdf9c75574fc888f20d068a0b4a05	7.06531	-73.17035	5	TransGirón SA
+d731cec848cc406e88772262289e0eb9	7.28806	-73.47478	9	Campo Payoa PetroSantander
+d74b84566dd24e2d81f4bf40019ab6bd	5.01452	-73.86167	9	Drypes Gachancipa
+d9e1a26ff3c24ac58cd6e3db66ad2a18	5.12459	-74.16071	9	Industrias SANFEL
+d9e9e4d08f0c49aca6a468e4bf90f56b	7.11887	-73.12835	5	Mensajería Punto Ágil Express Bucaramanga
+d9eb3e1b53d048f9b4a74fa35c9266d8	5.17639	-72.54953	5	Sertron SAS
+da681c197cee42d8b1910f41d4cf8fae	7.96139	-74.05303	3	Riforma Centro Ceramico
+dab6218841d04a30831095f21ef90bec	9.31700	-70.60425	3	Edil Valera
+dab8324f80e142f1ab52410700d16ba0	5.97490	-74.58261	3	Uno Ceramicas
+db5649d59b014a10ad0ef60701d3d74f	5.21687	-74.73284	9	Mister limpia
+db9285b9789f46b388e0ce145456c2b8	7.08841	-70.76007	3	Innovar Ambientes y Acabados
+ddff5fbd6ac748cd893631332587cb0c	7.05849	-73.85739	5	Servientrega Bodega Principal II
+decaec3b4a1d4a9db16f8413817a56e8	5.75686	-72.89226	3	Tecniprefabricados
+dfacce09ef3d4f7b811f145148e05bbb	7.92007	-72.49815	5	Grupo Empresarial Comex
+e01e07c0b7844a4da4bc59109ae12b77	8.29955	-73.61478	9	Ferremetalicas Andres
+e19c5d1d70a64fb2a3e23b03eb5a5b1e	6.21065	-74.81092	9	Central Hidroeléctrica SAN CARLOS de ISAGEN
+e1d68519b37a4091a74d3bbb3a99620a	5.78232	-73.14125	3	Ladrillos El Zipa
+e340457e2b824f37ad1cbab78892004d	7.07451	-73.12562	5	Mudanzas ANT
+e3909bfc34c5403f860dd7a427aa6bf5	5.81987	-73.03962	5	Cordinaltra S.A.S
+e5b0eb72c6b6443aace11a4544c9f30c	7.10617	-73.09746	5	Los Magnificos S.A.S
+e5d8faaaad0042158a25918cb5c77668	7.81755	-72.28539	9	Agroindustrial Andina C.A
+e5f533ad3358469fb2106e7f5ccb1365	6.47214	-74.38836	9	Biomax - Sebastopol
+e6af8bddb46b4754b776c8b2765fa4e6	7.88666	-72.49976	5	Servientrega
+e7372a915e974142b2a71a507f19abb8	5.08318	-73.36386	3	Almacén El Ebanista
+e795833fc1334c97a16b9e46ae80e21e	5.77301	-72.89444	9	Acerias Paz del Rio
+e8dd59c52fb1455f9a8ca61fd93d710e	5.01087	-74.47407	5	Transportes la nueva era Colombiana
+e9229c94f06f40c19d62f5487b81e1e8	7.13152	-73.11315	5	Copetran San Alonso
+e92f0c8052114a35ab94e29bb6d32a21	6.70844	-72.73502	9	Taller Metalmecanica y Hornamentacion
+ea240132e1284cb0b7f85e7bb757f734	7.89321	-72.46231	5	Grupo Transportar
+ea8d24e6b6cc463dbcd6744171ad4225	6.31471	-73.95004	9	vidriosalfa
+ec3d816342f640b0ad1adfa5e72add69	6.28747	-73.14617	3	Ferrecor Ferreteria
+eccd09edbb0640f39e9c2904f8abd961	8.43208	-74.85434	9	Oro laminado 18K
+ed106c92091c4538965936a21665c105	5.63414	-73.32443	3	Tejas el Santuario
+eea09b3b742e4f84b51edace6cfff17b	7.37079	-72.64652	5	Inversiones La Carbonera
+ef1b73394094470983e95acc9c8f8f0c	7.60319	-72.63020	9	Finca Caselata
+efcaf89ab0e14ed88097b5545dafc647	5.06871	-74.59999	5	ATS logistica Express JM
+f0eea0b9546a41da90601851cf5418d5	6.45715	-71.73730	3	Ferretería El Constructor
+f11695b138604609b8ea924093499e7f	5.80635	-73.03301	5	Invertrac
+f2a2b5c24bd54aaaad87ae35504defb3	6.48962	-74.40066	9	Almacén Electro Sol
+f2fb7290447548d396ffecf2a74b50e4	5.08277	-73.36484	9	Plasticos y Variedades
+f3ac7f107e364cb289c4c391585b8354	6.31390	-73.94949	3	Coomultrasan Multiactiva
+f502197f15d047df943d79fcaf8763ef	7.90877	-72.49177	5	Lavadoras y Transporte Juank
+f5467a0ebed44aa69dffeb927d64e49e	5.94698	-73.34615	9	Market Comunero
+f63e19bcf97347d4b09f8ceff3a08653	7.12597	-73.12427	5	Encarga S.A.S
+f667c72866e344cc835f6a17f3ebf94b	5.53407	-73.63809	9	Artes Plásticas AC
+f748d066240f451d85028e7af23a8973	9.14020	-71.08422	9	Autoelectronica
+f7f62c9a29454eb487dbdb3d2424dafa	7.77148	-72.21922	5	Elideliverysc
+ff0eb4b9c380405eab4be1919c13b86a	7.09073	-73.11164	5	Compania de Almacenamiento y Logistica
+ff571f56c7aa4d04be6d4bbb5a9700df	7.80630	-72.20725	9	Akron Gomas de Venezuela
+]=]

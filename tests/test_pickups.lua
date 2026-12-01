@@ -82,6 +82,8 @@ do
   T.check(c:takeJob(id), 'job taken')
   T.eq(c:view().town.pickup, nil, 'no pickup card while on a job')
   T.near(location.distance(a.gps[#a.gps], stClair), 0, 1e-6, 'the GPS goes to St Clair\'s drop-off point')
+  c.lastSample.heading = 0
+  T.check(not c:view().load.point.near and c:view().load.point.arrow ~= nil, 'town needle works before the close-range countdown')
   -- Delivering with no business: at the drop-off point, St Clair's pickup point.
   F.drive(c, a, location.destination(stClair, 180, 200))
   v = c:view()
@@ -134,4 +136,55 @@ do
   T.near(location.distance(c2:pickupSpot(penrith), penrith), 0, 1e-6, 'close by with no road near: the town\'s own point')
 end
 
+-- The nearest public road may be outside the town's geographical circle.
+do
+  local c, _, a = F.controller({ pickupWorld = {} })
+  local terminus = location.destination(penrith, 90, 2400)
+  local shoulder = location.destination(terminus, 0, 6)
+  local available = false
+  function a:gpsRoadEndpoint(target) return target.id == penrith.id and terminus end
+  c.townSite = function(_, place, routed)
+    if available and place.id == penrith.id and routed == terminus then return shoulder end
+  end
+  F.advance(c, 3)
+  T.check(c:gpsToTown(penrith.id), 'an unresolved pickup routes to the canonical town pin')
+  F.advance(c, 6)
+  T.near(location.distance(c:pickupSpot(penrith), penrith), 0, 0.001, 'incomplete roads do not settle the site')
+  available = true
+  F.drive(c, a, shoulder)
+  F.advance(c, 6)
+  T.near(location.distance(c:pickupSpot(penrith), shoulder), 0, 0.001, 'the routed shoulder can be kilometres away')
+  T.near(location.distance(a.gps[#a.gps], shoulder), 0, 0.001, 'GPS follows the resolved location')
+  T.eq(c:freightTownHere(c:here()).id, penrith.id, 'jobs can be picked up outside the canonical town circle')
+  T.check(c:atPickup(penrith), 'pickup eligibility uses the same shoulder')
+  available = false
+  F.advance(c, 5)
+  T.eq(c:pickupSpot(penrith), shoulder, 'settled access remains stable across incomplete geometry')
+  T.near(location.distance(penrith, terminus), 2400, 0.01, 'the town pin is unchanged')
+end
+
+do
+  local c, _, a = F.controller({ pickupWorld = {} })
+  local orig = location.destination(penrith, 90, 2400)
+  local roadside = location.destination(penrith, 90, 620)
+  c.townSite = function(_, place) if place.id == penrith.id then return roadside end end
+  F.advance(c, 3)
+  c.load = { from = stClair.id, to = penrith.id, good = 'parts', units = 1, slots = 1, kg = 10,
+    pay = 170, drivenKm = 10, freight = true,
+    origin = { id = stClair.id, type = 'town', name = stClair.name, latitude = orig.latitude, longitude = orig.longitude },
+    destination = { id = penrith.id, type = 'town', name = penrith.name,
+      latitude = penrith.latitude, longitude = penrith.longitude } }
+  F.drive(c, a, roadside)
+  F.advance(c, 6)
+  T.near(location.distance(c:jobDropSpot(), penrith), 0, 0.01, 'previously accepted snapshots do not relocate')
+  T.check(not c:deliver(), 'the old destination remains authoritative')
+  c.load.destination.accessPending = true
+  F.advance(c, 6)
+  T.near(location.distance(c:jobDropSpot(), roadside), 0, 0.01, 'a new pending contract gains one access point')
+  T.near(location.distance(c.load.destination, penrith), 0, 0.01, 'the accepted economic endpoint is kept')
+  local saved = c.store:load()
+  T.near(location.distance(saved.load.destination.access, roadside), 0, 0.01, 'the roadside destination survives a restart')
+  T.eq(saved.load.pay, 170, 'the resolved route keeps accepted pay')
+  T.check(c:deliver(), 'delivery uses the persisted shoulder')
+end
 T.done('pickup points')

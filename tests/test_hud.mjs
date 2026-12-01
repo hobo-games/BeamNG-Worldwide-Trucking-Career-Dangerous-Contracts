@@ -3,10 +3,8 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import test from 'node:test'
 
-const APP = '../mod/earth_freight/ui/modules/apps/TruckingCareerDC/'
-const source = readFileSync(new URL(APP + 'app.js', import.meta.url), 'utf8')
-const html = readFileSync(new URL(APP + 'app.html', import.meta.url), 'utf8')
-const help = readFileSync(new URL(APP + 'help.txt', import.meta.url), 'utf8')
+import { app, fixed, help, html, source } from './hud_fixture.mjs'
+
 // The cards that hang under the dash, in the app's corner.
 const corner = html.slice(html.indexOf('class="ef-corner"'), html.indexOf('class="ef-start"'))
 // The desk: the big window in the middle of the screen, with every page.
@@ -14,44 +12,6 @@ const desk = html.slice(html.indexOf('class="ef-desk"'))
 // The jobs board, at the top of the desk's Town page, and the rest of that page, which only lists jobs.
 const jobsBoard = html.slice(html.indexOf('class="ef-jobsboard"'), html.indexOf('<div ng-if="data.town">', html.indexOf('class="ef-jobsboard"')))
 const townList = html.slice(html.indexOf("tab === 'town'"), html.indexOf("tab === 'garage'")).replace(jobsBoard, '')
-const fixed = body => 'if earthFreight_core then earthFreight_core.' + body + ' end'
-// Just enough of a page for the parts bill box: elements with text, style, children and a click.
-function page() {
-  const make = tag => ({
-    tag, children: [], style: {}, attributes: {}, textContent: '', parentNode: null,
-    setAttribute(k, v) { this.attributes[k] = v },
-    appendChild(child) { child.parentNode = this; this.children.push(child); return child },
-    removeChild(child) { this.children = this.children.filter(c => c !== child); child.parentNode = null; return child }
-  })
-  return { body: make('body'), createElement: make }
-}
-function app(storage, element, extra) {
-  const commands = [], handlers = {}, root = {}, timers = new Map(), timeouts = [], document = page()
-  let definition, clock = 0
-  const scope = { $on: (name, fn) => { handlers[name] = fn }, $evalAsync: fn => fn() }
-  vm.runInNewContext(source, {
-    angular: { module(name) {
-      assert.equal(name, 'beamng.apps')
-      return { directive(id, factory) { assert.equal(id, 'earthFreightHud'); definition = factory.at(-1)({ $on: (name, fn) => { root[name] = fn } }) } }
-    } },
-    bngApi: { engineLua: command => commands.push(command) },
-    setInterval: fn => { timers.set(1, fn); return 1 },
-    clearInterval: id => timers.delete(id), Date: { now: () => clock },
-    setTimeout: (fn, ms) => { timeouts.push({ fn, ms }); return timeouts.length },
-    window: storage ? { localStorage: storage } : {}, document, ...(extra || {})
-  })
-  definition.link(scope, element)
-  const state = data => handlers.EarthFreightState({}, data)
-  const a = { scope, commands, handlers, root, document, timers, timeouts, state, advance: ms => { clock += ms; for (const tick of timers.values()) tick() } }
-  // BeamNG rebuilds the app when a menu closes: the old one is destroyed and a new one linked.
-  a.remount = () => {
-    handlers.$destroy()
-    a.scope = { $on: (name, fn) => { handlers[name] = fn }, $evalAsync: fn => fn() }
-    definition.link(a.scope, element)
-    return a
-  }
-  return a
-}
 
 test('app mounts and resynchronizes', () => {
   const a = app()
@@ -813,7 +773,7 @@ test('each town job and dangerous contract has a GPS button to see where it goes
   assert.equal(a.commands.filter(c => c.includes('takeJob')).length, 0, 'without taking the job')
   a.scope.gpsToContract('death_road')
   assert.ok(a.commands.includes(fixed("gpsToContract('death_road')")), 'a dangerous contract sends its road')
-  assert.ok(html.includes('ng-click="j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId)"') && html.includes('ng-if="!j.drop && !(j.contract && j.contract.special)" aria-label="Set the GPS'), 'no button on off-road drops or the special delivery')
+  assert.ok(html.includes('ng-click="j.network ? gpsToFreightDrop(j.id) : (j.contract ? gpsToContract(j.contract.id) : gpsToTown(j.toId))"') && html.includes('ng-if="!j.drop && !(j.contract && j.contract.special)" aria-label="Set the GPS'), 'no button on off-road drops or the special delivery')
 })
 
 test('folding sections remember how the player left them, and open by themselves when they need the player', () => {
@@ -2032,4 +1992,37 @@ test('Ghost: Off, My best or Week\'s best, only between runs, and the gap says w
   assert.equal(a.scope.vsLabel({ ghost: { racing: 'mine' } }), 'VS BEST')
   for (const where of ['ef-pits', 'data.trials.run.stopAllowed']) assert.ok(html.includes('ng-click="trialGhost(g.id)"'), where)
   assert.equal(html.split('ng-click="trialGhost(g.id)"').length - 1, 2, 'on the pit prep screen and the run card')
+})
+
+
+test('fuel-only depot keeps the Town jobs board after opening and after a HUD rebuild', () => {
+  const a = app()
+  const hub = { id: 'gn2', name: 'Regional hub' }
+  const runs = [{ id: 'fuelrun_gn3', allowed: true }]
+  const away = { state: 'READY', arrived: true, stopped: true, fuelRuns: { hub, runs, atDepot: false } }
+  a.state(away)
+  assert.deepEqual([...a.scope.pageTabs('jobs').map(t => t.id)], ['town', 'route'], 'depot preview is reachable outside towns')
+  const at = { ...away, fuelRuns: { hub, runs, atDepot: true } }
+  a.state(at)
+  assert.equal(a.scope.desk.open, true)
+  assert.equal(a.scope.tab, 'town', 'the fuel-only depot opens Town, even without a town payload')
+  a.remount().state(at)
+  assert.equal(a.scope.tab, 'town')
+  a.scope.takeFuelRun(runs[0])
+  assert.ok(a.commands.includes(fixed("takeFuelRun('fuelrun_gn3', 100)")))
+})
+
+test('an active freight load blocks the shared board and eligible foot access returns on completion', () => {
+  const a = app()
+  const town = { id: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', name: 'Shared freight door', business: true,
+    pickup: { inZone: true, door: true }, jobs: [{ id: 'parts_gn1', allowed: true }] }
+  const foot = { state: 'READY', arrived: true, onFoot: true, stopped: false, town }
+  a.state({ ...foot, load: { to: town.name, business: { id: town.id, inZone: true, delivery: { allowed: true } } } })
+  assert.equal(a.scope.boardButton(a.scope.data), false)
+  assert.equal(a.scope.bigAction(a.scope.data).kind, 'deliver', 'the native delivery action is available')
+  a.state({ ...foot, town: { ...town, takeProblem: 'Park closer first.' } })
+  assert.equal(a.scope.boardButton(a.scope.data), false)
+  a.state(foot)
+  assert.equal(a.scope.desk.open, true, 'walking to an eligible door uses the native Dispatch board')
+  assert.equal(a.scope.boardName(foot), town.name)
 })

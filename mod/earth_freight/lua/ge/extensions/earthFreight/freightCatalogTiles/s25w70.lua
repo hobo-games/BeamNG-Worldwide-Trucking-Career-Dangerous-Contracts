@@ -1,0 +1,175 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00f92cf061b9480eae9a392ba1610af4	-24.80874	-65.41879	3	Corralón El Amigo
+0301c115cbff475ea5a241d16ac3b5dd	-24.81879	-65.42580	9	Knock S.A.
+0390b2e4cc2848608dd311714d78dba8	-24.77420	-65.39896	3	Aridos Quijano SRL
+03e5dcd60057414c8363ed8046496424	-24.79131	-65.48523	5	Traxx SA
+043ae8da6ba84d388d32ab8fd40cffc0	-24.88476	-65.59045	3	Corralon La Florida
+04603751690947aabe750c56140ceb05	-24.83799	-65.37303	5	Don Dante SRL
+048e5df68b514d06b3a69dad68f40477	-24.86099	-65.39969	9	La Cueva Del Ángel
+04f8537993fd4816b72e9888732c7d86	-22.11090	-65.60797	9	Metalúrgica MENTE de METAL de Atilio
+053cfdc3407b457da257c4be78a56d51	-24.80414	-65.45005	9	Maná Factory
+05cccca3c3f54625bf88216a6db54324	-24.18530	-65.30107	9	Copicentro ABC
+06114beb8fcd43198f7a84b7fabe3e03	-24.81084	-65.44380	3	Corralón San Roque
+0664a35c54ef48049568a3690c1ee83e	-24.17671	-65.29930	9	Jujuy Enmarcados
+06b3ca88c2ed459fb7e5292f4bc3cc94	-24.77012	-65.41658	9	Ejército Argentino GA 15
+070e27182aed48589816cdfeec3cbf56	-24.27861	-65.21913	3	PalBlock
+07a964f7c27140d381cda6c687dcf945	-24.78487	-65.41300	3	Pirka Salta
+08366433ffe44f32a68aab4b04aa29fb	-24.74121	-65.40134	9	Escarlata Creaciones
+08c04c55f9c345a79aec6ebbe8d5cac0	-24.23269	-65.27796	9	Horizonte Materiales Electricos
+08f6980121e84fa7ab6d522010de10ea	-24.80991	-65.41825	5	Trans
+0937b19ed74a4b0c8978deb7f65070cf	-22.43994	-68.89626	5	AFÜEN Arriendo de Grúas
+0ba7b731f7e444129f41481c4d3caf30	-24.79110	-65.41821	3	Corralon THE SUN
+0e85c0b49ad742c2ab7dcc29d1bb4150	-24.18818	-65.29604	9	La Triperia Jujuy
+0efeb48a955b4786b32937ef67ad3de4	-24.20003	-65.27619	5	Fletes y mudanzas del norte
+0fac2faca5cd43c19810c83002cf581b	-24.80027	-65.43999	5	Expreso El Cerrillano
+10bd5aa6dfce4095ad7495e436d5e043	-24.77231	-65.42504	5	Transguazu S.A. -Sucursal Salta
+12ce96e40dad4362a5ca4f92d468e167	-24.19526	-65.28911	3	Corralon Bernardo
+13577e73021f4ac0880ccf9b03ffc1c7	-24.24519	-65.21141	3	Ferretería El Fuerte
+13d55e8e9e54409a84c730dcbc04eefe	-24.79128	-65.40773	9	Campastro Nutrición
+13f204297a5a4db38c201b29ee7c0e8d	-24.24902	-65.20732	5	Estudio Aduanero Sud Union
+1487d6c4a9d547f38453f66f515971bd	-24.81354	-65.40435	5	transporte vieraites
+175e893f19dc49cfb7e9f9a545820369	-22.43849	-68.90276	9	Empresas DVA
+176448637dc445bd923e76a66b50e745	-24.26552	-65.20480	3	Corralon Vicmar
+18409a0f96e44ea58ae42abb55bc85c8	-24.18637	-65.30210	9	Metalúrgica Quiroga
+184edcdbcbf845709fb83efb23c671db	-22.93607	-69.08409	9	Enaex MET
+1a5518fd37ee4023b9d089180e6668c8	-24.79569	-65.39856	5	Flecha Carga Salta Terminal
+1b03fdc850e0497e9b6809e90085a5ce	-24.80303	-65.40927	5	MAM Importación y Exportación
+1b63c260b7fb4ff6a246d4af5844ed6a	-24.18445	-65.30835	9	Gafe Equipamientos Comerciales y Hogar Jujuy
+1d64850ab1b843948598c7df8a0ea50b	-24.84044	-65.44054	5	Logística Mafine
+1dc26e4c6d4246288523d02c22287067	-24.78753	-65.42561	3	Seccoplac
+1ed2b5d0627b41c996448fce8934caff	-24.18818	-65.29604	3	Forestal SRL
+1f7cf0da4f1840a582e98b370848b56d	-22.43531	-68.90716	9	Morpet Grupo Emin
+21d410346ab8406eb2dfee00d4d0e259	-22.90179	-68.20273	9	Todo Para El Hogar D&R
+22b0ea3170074df1a6e5f0587999bcb3	-22.46330	-68.92559	3	Constructora HM
+238ba5e1467d401eb0ff18f5cdd107ef	-24.18818	-65.29604	5	Transporte Herrera Jujuy
+23ba3ca3a2cd446e927563f782a8536a	-22.86946	-69.35640	9	Area Chancador Secundario y Terciario, Proyecto Sierra Gorda Minera Quadra
+23ba3cfcd00e4879bfea67d94758c343	-22.49513	-68.92418	3	Planta Petreos
+296b078198b5445a95d3079e76626899	-24.19047	-65.29837	3	Pintureria
+29e7c6c8d19c4efabf33f03ac2d39a2b	-22.45318	-68.92624	5	Grupo Inka Coya
+2a95a0fe6c874c24a11b716d86eb1161	-24.82545	-65.38428	9	Luis Delgado Asesor Comercial
+2accfdd8b0994990ab464a55800273a4	-20.71005	-68.69366	9	Compañia Minera Doña Ines de Collahuasi, Faena Cordillera
+2ad3b9e60bcc479eb6211cc7b626b40e	-24.80052	-65.40678	9	Equipamientos Guemes
+2b5a7d3d4c0e4c3689bbfd1657929614	-24.79242	-65.37261	3	Metalurgica La Moderna
+2c12c3003e354c82b4dedf25f70c48e9	-24.21046	-65.25841	9	La Herreria
+2c50433a230848c18379756f0537c36e	-24.38145	-65.11625	9	Humatex Textil
+2dadad6e56cf42efabe488d2d44656b6	-24.19778	-65.31330	5	Mudanzas Jujeñas
+2f43ced46d3b4cc99e4967176cf8f8f5	-24.38679	-65.11750	5	Auxilio El Mono
+2f58635b96414fcd920ffeb003be448b	-24.76620	-65.39842	9	Avenida mayorista textil
+2fe4e32836d34f8f95b5960d2fa105ab	-22.45203	-68.93871	3	Ruben Diaz
+2fe582ffbc974a48a67ad5c533a40542	-24.79874	-65.37724	9	DIMALUM Salta. Puertas. Ventanas. Cerramientos en Aluminio
+319ae7c69d374a9b818aec839d39d59f	-24.83409	-65.43076	3	Maderas America - Moldurera Limache SRL
+3280998b56c445048ff15bcfa1f441da	-22.43474	-68.91583	9	Coca Cola Andina Sucursal Calama
+32d8ddfc3edd4940872d7fafb3ce876c	-24.79555	-65.39852	5	Integral Pack Salta
+33066a70aaa945908d648f26b452a374	-24.21350	-65.27562	5	Xibi - Xibi
+367f32df59af4305906069b4166cebc5	-24.21605	-65.27226	5	Xibi - Xibi
+37a09fe93f874008a91f309d6a1fb440	-24.96857	-65.58974	3	Corralón Zona Norte
+392cc897538343ec9636a6890f5d8826	-22.95272	-69.10324	9	Minera Centinela
+3c01831e733f4c5d9a40f62239ae4533	-24.77694	-65.41139	12	Tren a las Nubes
+3c2f5dc27c764cb1b4126063b54ec721	-22.45697	-68.92796	5	Blue Express
+40826d920b1e4b739305f94fa35a63d8	-24.19138	-65.29859	9	𝗚𝗢𝗥𝗥𝗜𝗧𝗜
+40829d7a290f4a9cac4094fac55cf1fc	-24.82679	-65.37756	9	Steel Art Salta
+40c2a0b68d96426da9462d76c56f3fe9	-24.38513	-65.26480	5	Ferreteria y Corralon Virgen de Punta Corral
+40f088e8243d4d71ba49d476e66561f1	-22.43507	-68.89415	9	Finning Puerto Seco
+412d47771eea464ea3bdaf9f2b5130f1	-24.80667	-65.37767	3	Corralon Ferreteria El Cabildo
+4159612582714ac3a50047aca313d0c6	-24.82282	-65.41687	5	Cruz del Sur
+41f1299d13804043adef981d4cec22b9	-24.38840	-65.26256	3	Corralon Centro
+4242617cd1e9415f858c0a2356939c16	-24.44147	-65.16720	9	Tabaco Electricidad
+43974eac235443c2a1e6a190e9b07057	-24.77268	-65.39645	9	Zero S.A.S
+44d926850372405695f1506fee2cb850	-24.21270	-65.25785	9	Metalúrgica Monkey - Servicio de Corte y Plegado de Chapa
+45bd5f8d670040399e98801e7a05b6cd	-24.80829	-65.39483	3	Corralon Independencia
+47a437835a8e4790b6f285f4bd9e8434	-24.81103	-65.42368	5	Tradelog
+497f850a56d747e4be22d590fe1b9684	-24.25713	-65.19857	9	Torneria Shimec
+49982d910fa242e4aac8832fd6f75720	-22.45332	-68.92614	5	Transportes FAR Calama
+49c5c51dcb864cf89538dafebb6564c6	-22.32605	-68.92753	9	Besalco Maquinarias S.A. Faena Chuquicamata
+4b80001f62734d88a165770c2a5b6430	-24.79570	-65.40588	5	GVH Logística Minera
+52db4f3de57a4139971a6da6c86b7254	-24.38750	-65.11441	3	InduSec Jujuy
+5380bb93873840fab14913785187a5ec	-22.92853	-69.10745	9	Minera Centinela
+5550ea1a036a4ce28d405e6a7a66d182	-22.08521	-65.59906	3	Corralon Tarija
+5568c4d3aa85494390c6298878e459ae	-24.90629	-65.63049	5	Consultrucks
+59fe3b45216b485a901b9d5e663b45cd	-24.76840	-65.39593	5	Royal Logistic
+5a910279835d45dca71f27e8bb57ae5c	-21.43315	-65.72099	9	Intec Tecnología e Innovación
+5c22b74fc2534fd78132fad985cd0be8	-24.19083	-65.30112	3	Norplac Jujuy
+5e9cccc7e1e94fedaa697ed62713b6a3	-24.80604	-65.43313	5	Helvética Remolques
+5f837c05afe14f479dec300c1a3f2516	-24.82711	-65.37356	5	Hielo Artur
+62545e21743648e79e5a0020380ce9c7	-24.17518	-65.30140	3	Corralón de Materiales Chijra
+6296af54ba0f422da8caf245b3436d89	-24.90785	-65.48732	9	Vidrieria Fernandez
+63805aa1667549de9a0bf3c04a319383	-24.18312	-65.35519	3	Cortada de Ladrillos Ibarra Nina
+64919aad01f64e36871f33bbfd26ac11	-22.43402	-68.91211	5	Transportes J. Hurtado
+64e7494e6d6642f1be758e14fe93eb1b	-22.43807	-68.89127	9	Finning Cat - Sucursal Calama
+6954bfd56f4d428ea2e32a0dec6e9963	-24.75629	-65.41122	5	Flete sureste alrrededores salta
+6a26758879094a50907b0b174d69b5c0	-24.20265	-65.30499	5	Fletes y Mudanzas Kaizen
+6f79224efe114995ad2dd84fce75b190	-24.38442	-65.10928	9	Electricidad Tolaba e Hijos
+70a354b3b90c4c79be1bc5a8e6fc5a35	-24.86921	-65.47634	5	Transportes Escolares "La Isa"
+70f08d9d4eb14998bc517455636d090b	-24.73152	-65.39867	3	Corralon MyT
+71550104cbf14d31bb7de021b40a9912	-24.98508	-65.57874	3	Corralón Elías SRL
+7483ad701f184c848a300a25d0bf4eeb	-24.98128	-65.57764	9	Cooperativa Metalurgica Lerma
+759a55ebca4e4c7c9863a9e2b6a375e4	-22.62981	-69.83850	9	Garita de Acceso Minera Antucoya
+7c77366f0bec486e8812a61726399806	-24.19867	-65.28769	5	Fletes y Mudanzas Libertad Jujuy
+7e73e5b05f55452e885984acf509c89a	-24.37641	-65.11747	9	Despachantes de Aduana
+7fd566eb5202406aa8fa55540cc9227e	-22.09339	-65.59420	3	Comercial Gutierrez
+80d255ebfc4842c5a3546ca95c2cf2f9	-24.81808	-65.39448	3	Elementos para la Construccion
+8343b1066c864b228ef432adab00a1ad	-24.78367	-65.40767	6	TIBA
+864eddf0c556402a8a00f253c4293cc5	-24.67118	-65.04129	9	Talabarteria La Guadalupana
+8e3051df66794085ba5006fcd7b86534	-22.45997	-68.92190	12	Estacion Calama Fcab.
+91721a61d3fa42a1a2f89e26ae9cde62	-24.26640	-69.12867	9	Mina Norte Minera Escondida
+92b5c1e7ae244a14a3536d4148e0f1ff	-24.25444	-65.19953	3	El Progreso Corralón
+944d971864ab4e29ba9021cf13c1f680	-23.21498	-65.67952	9	Compañia Minera Aguilar S A
+97fe676a5c7044548c93c665bdf41c93	-22.43937	-68.92423	5	Transportes San Jose
+98d58a5dc9df4887beeefc6f2151bc5d	-20.99125	-68.77232	9	Cia. Minera Quebrada Blanca
+9d72f46b4c1545a18c7d9ef77efb5508	-24.92254	-65.62735	3	Corralón Ruta 36 - Quijano
+9d7c4b9a137c443cb9b84f209f783c34	-22.43794	-68.91904	5	Tu mudanza ya
+9db482606d924bffa2f500102c16f022	-24.16736	-65.39175	5	Transporte Lamadrid
+a0599c2481e14f3bb319087cb831b5f1	-22.46775	-68.94285	5	Transportes Calama Vip
+a118cdfd59a14f35897af00a3abf6ff3	-22.80194	-69.28099	9	area humeda Minera Spence
+a3cc96437f5a46ae8148f946f64fded6	-24.19909	-65.30144	5	Fletes Ruta 9 Jujuy
+a479e5c3d67644fcb83bc31629d148f9	-24.74559	-65.40672	5	Mudanzas Rumbos Norte
+aaf0985d31284487bc139b3cf200b80a	-20.34831	-69.65597	9	Tienda Rural Pampaaromas
+ac99c675976c4b2aa295131671fa2d08	-24.78837	-65.41905	5	Franco Transporte
+ae12b6e6066c4986ab9c2f886617cbf6	-24.66972	-65.05259	3	Corralon y Pintureria el Obrero
+af4ecdf73fac4187aefca16e85c4d48b	-24.75781	-65.40948	5	M y C Servicios Empresariales
+af66e8d8ae71419c8f0e0d770ad37207	-24.84751	-65.46579	5	Molino Cañuela
+b24ff56ea65647dca592fa89a8cd4357	-24.21175	-65.28407	5	Vía Cargo - Agencia Oficial Jujuy
+b2fe78c0445d493f8c64dfb17d644a95	-24.19836	-65.28831	5	Travil Transporte
+b8fe857725c646a7aa7ce26452f209ba	-24.69303	-65.40737	3	Corralón Vaqueros
+ba8e4572d8644858a0b10379767e94dc	-24.75755	-65.39923	5	Transporte González
+bab7a57c083f43d6a70c82a612d6d97b	-22.47525	-68.93108	5	Transportes FAR Calama
+bb6c8cb455134a7aa4ecbf4c4605554a	-24.82830	-65.41053	5	TFP Transporte y Logistica Internacional
+bda59e47cea04ad994225500d7f3be40	-21.00768	-68.79461	9	Cia. Minera Quebrada Blanca
+bedd2a0e4a2243f4b96ac3829d8e8de1	-22.44870	-68.93238	5	Transportes JJO
+bf25fc01c1fd43d183d8e0f15cb0d33b	-22.45551	-68.93987	5	Transportes Cristian Calama
+c30c504821754ec3b2a8e3eef68f36bd	-23.34265	-69.79105	5	Base Transportes Astudillo Baquedano
+c510001e9099490b8324f2c68c0e8d8e	-22.43579	-68.89802	9	Quasar Ltda
+c632d833587c427f8a1799519c14b921	-20.46060	-66.82500	5	Morenada "Transporte Pesado-Uyuni"
+d18073814bad434381e6a984008b6622	-22.38732	-68.90105	5	Mina DMH - Codelco, Calama.
+d19b8778a7f34c9b970c86c691d0b71f	-22.45332	-68.92614	5	Transportes Cortes Flores
+d31c22ba436942f485fae97bdd2ab107	-24.84657	-67.50000	9	Grifo Full Tank Compañia
+d34d9dd423db47d6a82ac01c7535e181	-24.19575	-65.29617	5	Flecha carga jujuy
+d390afa0c4a44af58270a34f79397441	-22.46273	-68.93436	5	Transportes Sumaq Munay
+db2167c6c0ed49ea92eda2d76b89008e	-24.84881	-65.51919	3	Corralón Ruta 51
+dca04de0e30d4f018da0e20b7466b918	-24.79591	-65.39863	5	Vía Tac
+ddf5c722fc2f4370bdeaf111046e26e3	-22.38708	-69.62552	9	Planta NPT3, Coya Sur. Maria Elena
+e14c2dab2e8c44b9a5acc26d9c4fa694	-24.44273	-65.16439	9	VOLT-AMPER Materiales Electricos
+e233edad5be64aa2bef29e9267232691	-22.43956	-68.88622	5	Planta Ready Mix Norte Calama
+e25f8d1785bf4a288c62206f7cfdec0f	-22.30773	-68.92012	9	Maestranza Central Codelco Div. Chuquicamata.
+e7670f54a15c4df0bb28744b525df77a	-24.75763	-65.39925	5	Transporte Logiscar S.A.S
+e7dbbda686ea4c2a99c912c02eaaed7b	-24.19915	-65.30147	5	Transportes Jujuy
+e87b2aeed1cf4d2eae8d24f81eb16f3e	-23.62506	-65.40950	3	Corralón Kallpa
+e8d8bc09d45e459e8e5f468ccfc07521	-24.18818	-65.29604	5	Fercon Fletes y Mudanzas
+ebb2af32e77246d8b7e5358f06250418	-24.87312	-65.55742	5	Corralón y Transporte Red Rutas
+ed3a85b99bfe4a6d910c27cb4583657a	-22.50162	-68.92902	3	RB Rental Calama
+edf708b49fb74aa1a02beb0b534829cd	-20.26301	-69.78657	5	Transportes y servicios Armaes Spa
+f5738af0238e44d89e155ce052b9db83	-24.80751	-65.42192	5	Calico Salta
+f5f5eb649f9d4c8ba953943e8f7c62ac	-22.08664	-65.60228	3	Comercial Martinez
+f634aa979be54738bf13bb3f6ebcac9e	-23.39161	-68.88665	3	Ejecutiva Comercial Rous CL
+f93db009dd434fbfbf2b3f4f92fc70c3	-24.44034	-65.16597	9	Electricidad Franco
+fa534070edf54d2da11cd4be6923ee35	-22.92772	-69.10284	9	Minera Centinela
+fa852fc4fe28496689c50a874ce172c0	-24.80470	-65.39687	6	Alta Cba Encomiendas - Salta
+fade3156463e4e49aa49e3c7478b9258	-24.43742	-65.17613	5	Trans GOL SRL
+faf17c96b8074d4f82c239002d7a74dd	-21.44044	-65.71556	3	Ferreteria MAGGY
+fbccf3cd8c554eac9d6d21646e86b5b7	-24.76311	-65.41171	5	Transporte San Martin
+fcfb51063ac848a5b5c0e8d159f73a6a	-24.18554	-65.30625	5	Andesmar Cargas
+fd00369b144d4eb194a4adf36b7a43c9	-24.25508	-65.19545	9	Taller Textil Terceros
+ff2340b11a86418bb2f8e74945b36f8e	-24.87141	-65.55508	3	sanitec
+ff4707ea24f74792a16e8759379b24c6	-24.79127	-65.36414	5	Helvética Remolques
+]=]

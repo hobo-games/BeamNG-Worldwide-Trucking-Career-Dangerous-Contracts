@@ -4,8 +4,19 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 ## Coming next
 
+- **Find your active delivery from Dispatch.** The Town page names the destination and can put the delivery back on GPS. Freight flags use a fresh texture and separate fabric and pole materials.
+
+- **Freight doors and roadside pickup points.** The walk-up prompt opens the shared board when an insurance offer is visible. Businesses can share one entrance, and the delivery prompt prioritises the active destination there. Town pickup flags move to a clear roadside location when Earth can resolve one.
+
+- **Take jobs directly from the Town tab.** When you reach a business or town pickup, the row buttons show which offers you can take. At a freight door, the walk-up prompt opens the shared board or completes the delivery.
+
+- **Business freight in single player.** Nearby lists businesses alongside towns. Open the jobs board at a freight door or vehicle pickup point to take offers from that business. Deliveries can go to other businesses or towns.
+
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Freight pickups use Dispatch.** Stop at a town or business pickup to open its jobs board. At a fuel depot, dedicated tanker runs are listed on the same Town page. Finish your current delivery to take another.
+
+- **Use the jobs board at freight pickups.** Stop at a pickup point or walk up to a freight door, then press Open jobs board. Business deliveries inside town limits use that town?s demand and shortage bonuses. Yellow delivery flags have larger, borderless lettering.
 ## Build 332 · 30 Nov 2026
 
 - **Time Trials, Land Race and Mayday Rescue now have their own pages down the side of Dispatch**, so you no longer have to open Race and pick them from the buttons along the top. The Mayday Rescue page shows up, with a gold dot, while a call is out. The Travel page is now called Relocate. Saves still work.

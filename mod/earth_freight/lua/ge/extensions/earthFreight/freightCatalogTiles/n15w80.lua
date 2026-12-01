@@ -1,0 +1,149 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0018b837120a467c9d26bed76d830e8e	17.98062	-76.82192	13	Seaport Equipment Ltd
+051f5b4e018d451ba777298d233e1604	18.02550	-76.79956	9	Brahams Equipment Limited
+05bdf8540cf94fc48443408343119559	17.99166	-76.79306	9	D & D Welding & Equipment Hireage
+066139b3b09f459facea4b50a5c3f8ae	17.90375	-77.24169	9	Cemex Jamaica
+0877bca08c3c48079c216182ba072859	18.46441	-77.32109	9	All Terrain Equipment and Parts
+08899f9cbfe542b4b6f26e1456ea6dc6	17.99021	-76.94659	9	Fabcon (Caribbean) Ltd
+09b7e6839f2b4c1aaf483a65692b5926	18.02063	-77.34606	9	Bryan's Gate and Grills
+0d2192934e30448995a7bf6746ce5cb1	17.98104	-76.82082	5	Marine Haulage Services
+0d2f0886f0b14af7a4bc886617b5ad3b	17.99733	-76.78799	5	Shipme (Exec Direct Aviation)
+1493558deac543d382454e0ab5e1a4a7	17.88046	-76.41050	9	Universal Electrical and Plumbing Services
+14e0260c626a4e16b6fd675147fad259	17.98569	-76.82760	5	Jamaica Freight & Shipping Co. - Jashipco
+1665494032f3469a8f68e47910706bd7	18.02538	-76.79883	9	Boilerco (Jamaica) Limited
+18de05c581434dedacd1835918cb74e6	18.01523	-76.80000	5	Aeolus Shipping
+194e89c3ca4e4e18aed4c140e9c03846	18.01927	-76.82639	5	Continental Trucking and Transport Company Limited
+1a13b74626d64989b9672d92b74c4b6e	17.99623	-76.79601	5	Tehila Jamaica Ltd
+1acee7d2e8bb45319a0a41b72c78fd4f	18.01197	-76.78867	9	Bella Spa and Supplies Plus
+1b8a8b581b884de5b32d27a4cf5cf89e	18.01092	-76.79673	5	Ship to Sure
+1d010c989b4b4688a278a2ad69467e86	17.97742	-76.81576	9	Petrojam Gate 5
+1e31caab1c124d4495c15949f98ea21b	18.03585	-76.80003	9	Global Ink
+21c54ad802dc4198ae55f88e408dfa57	17.94865	-77.07177	9	BR Metal Fabrications
+21f2f3f4e2394835881d692dbd155100	17.99328	-76.79412	3	Maercon Limited
+22d650bd86fa40c98691e3567d8d1a34	17.99486	-76.95610	9	KD's Electrical Supplies
+245a9120573a4cd8b378eaf7145370b3	17.97975	-76.79443	5	TARA USA
+297945f9f46d48c6a07348f388b84517	17.99940	-76.82253	3	New Budget Supplies
+299fd01a541449eab6f9ba4d1e523bfa	18.04285	-77.50666	3	Matthews & Clarke
+2ab1e3b39c64471b9611e06706dae02a	17.99642	-76.82627	5	International Freight Jamaica Ltd
+2b6e435478b84ff8809f64295add7e13	18.02703	-76.82260	5	Westside courier & logistics
+2d83f92eca104b0fa04932332a47c160	17.99688	-76.90943	9	Wisynco
+2ff6bfbb1c9941a2a1088988e41fcda0	18.43654	-77.20339	8	Powder Coating Ceramic coating Piston Coating Bearing Coating
+305c46653e124fa699fcf283a279bde8	17.96617	-76.79391	9	Jus Great Manufacturing
+318a296cbba146ad9b4c42068125f27b	18.02498	-76.80484	5	SwingShip Couriers
+34d10bad46864ebbb85482393fe9593a	17.99110	-76.83508	13	Real Time Distribution & Logistics Ltd
+378caeba6264469081bab749c81073d4	17.98330	-76.80000	5	SwiftPac Jamaica
+37916ce10bab4e1dab6cb879333f64bd	17.96344	-76.89352	5	Premium Water Haulers
+3a805e4b36514507a6b747c00cdbd8dc	18.45731	-77.93210	5	Andes Trading & Shipping
+3d69215884fc436f889bd72267caf1d2	18.00335	-76.80381	3	Gartan Solutions
+3fa0381e9a2947e9b9733bdbc99237c8	18.14940	-77.03057	5	Open Mail Shipping and Logistics
+3fd3c8a920b7467dad12592de9f942b4	18.02576	-76.80064	9	Klesing Industrial Supplies Ltd
+4208a265573f4cae849477e900cf4a51	18.49147	-77.92051	5	SSMC Xpress International
+43c2400c69aa484294375926f1b3970b	18.00215	-76.81953	9	Delta Supply Co. Ltd.
+46f6272e9c7341eda40a64f1e38500a5	18.27543	-78.33940	9	A&D Chemicals Shop Ricos
+47320ae3f2a14bee8e7e5bc0542f3c2a	18.00631	-76.81112	5	AroPak Couriers
+4791f6afd76843e6900b9b5c8f230fea	17.98100	-76.88071	9	Portmore City
+47f15af51e93479c85267f56f257e4f3	17.87314	-76.56110	5	Solution Shipping
+487d193f857f4796b32e5da5713073e2	18.11469	-76.82276	9	Unitrade Plus Ltd
+4a7af93adb93481e8ae74e563bbc5195	18.05900	-77.51966	3	Hurd's Block Factory and Concrete Supplies
+4aabc94e43244413984651de30e37499	17.98193	-76.82274	6	Maritime & Transport Servs Ltd
+4b5bc8753fac4d0192db69f50edfca99	18.46899	-77.91942	9	Legend appliances
+4bc6fb00076c457d9dd5596bb70b4eca	18.00049	-76.80252	5	CEC Customs Brokers Freight & Forwarding
+4d73dc80d40a406ca977552f798c4baf	18.00697	-76.80046	5	LetZshipit
+519609bdf0a94dcdaf7a6c5a01f49d8d	18.47463	-77.92068	5	Lightning Express Shipping Services Limited
+53cf9f990670412ebfc830a5f356aa41	17.93896	-77.10849	5	Postage Logistics Group
+5470395073bd41edacb44c93bcc10134	18.01898	-76.80645	5	QuikShip
+55ac9791019a4d599bcb5a51eba4c40e	17.98330	-76.80000	9	Treats the Finished Look
+562a82f7db084e2ead5f1857bf74e730	18.00371	-76.80223	5	Go Global
+5837e29bd2a94d54b311010372964169	18.22284	-78.13231	5	ForeignExpress
+5db18cee3fb04aeeb30ddb76f3b7862e	17.99590	-76.95510	5	SA Courier and Logistics Ltd
+5f0e7dbb261740f1aebf6fc8f1e43d32	18.01264	-76.80137	5	Ship-One Logistics
+5f22973cf65547c3babc4ed69d015a54	17.97605	-76.80837	9	Chois Manufacturing and Co
+5f44387db1824a6ab4eca13818ac3f9e	17.96339	-76.89358	5	DeliveryBird
+5fb132eea4de4741b3c71f43da7db53b	17.97271	-76.80669	5	ATC Freight & Shipping
+600724d2e84d4abdb985b4c448c1a563	18.27105	-76.76292	5	Adrian Delivery Service
+604357d6dfc84acb9beb70774c456668	18.00760	-76.77449	5	RapidAquaAir Couriers
+6053575ca796440ba8ec32303394285c	18.00512	-76.77147	5	JamVybz Express
+6234936e77de43929a696bbe1667fbe7	17.97087	-76.78827	5	Smart Commute Ja
+62bdb33ce2dc43bcb36a9aebcd5036b3	17.95308	-77.21719	5	Digital Hub
+64824f82c22142f1a5555aa96d39ca6c	18.02064	-76.77023	5	Circles
+67e97e3b7fa748b2a2d3f35d0c67b772	18.03655	-76.83031	6	Flanta Customs Broker Limited
+68194158e37f428988ae37e40920352e	17.98567	-76.82641	5	Kingston Logistics Center
+68dfa3e40a2f4ccd8f2c426b686a0b51	18.51270	-77.88670	3	Ward's Power Tools & Supplies Ltd
+6c5d656a24b4479b9cf8b51fea388e1e	18.45941	-77.40077	9	Red Valley Windows and Doors
+6f69f1ff034e4fa29099070c84e164a4	17.99284	-76.79924	5	Jude Logistics
+71932c928f0f474a91ce81c9e3f35a6d	17.95068	-76.71806	5	Customs Broker Jamaica
+7965120619a84c32be701bb90e86ea73	18.01115	-76.79767	5	Aira Freight
+7c3257f10bde41cf914e91541bab9633	18.00177	-76.78587	5	SmartPost Limited
+7c9c1039095b4b379128a56e6a7d3596	17.99105	-76.83328	5	Kingston Freeport Terminal
+7ddbc6f17fa24919b1a9859ace9af481	18.04271	-77.50408	9	General Supplies Limited
+81c83a0e6ae5492aaf0b03c113718846	17.81014	-77.23902	5	Eazy Ship Express
+834c8def5a4e494d97514242a6ee53d3	18.02928	-76.83258	5	xpdite_courier
+86efb607cf5f486581ef6a6c440cfdcd	17.87545	-76.58053	9	Stanmark Processors Company
+86fef3402d574cc59ed1a2e42cfdaaad	17.98401	-76.82531	6	Jamaica Freight & Shipping Co Ltd
+874e0046b4384433883c4cb3c97a8e2b	17.99876	-76.79958	6	Ricketts Ivanhoe Ltd
+88f197fd00574bac916581c4010d0fa7	18.00493	-76.81411	5	Agape Courier International
+8bb1ab6573674985866d13505299c8e6	18.04352	-77.50416	9	ACME Sheetmetal & Fabrication
+8f36c4b01bd04601be3275096029ad5e	17.97883	-76.78795	6	Fag-Mor Agencies Limited
+916d9496a39a4707a861d58703198771	18.03397	-76.78988	5	Ship With Pro Couriers
+927483c98a834f5d94460bf8eb375e3d	18.05331	-77.69306	5	Iriejam Shippers Ltd
+94160c8d87e34e4782e9fe6435728327	17.97501	-77.25884	9	Midisland Bedding
+94f67c7a2f7840bdba38c4375c6d83d8	17.97443	-76.86617	5	Wong's Trucking Services
+96003f43576248f5953a8c70f59b2f72	17.99941	-76.78986	3	Blockman Supplies
+96bf54a44b494baaaf4bb38bb0ad3002	17.95000	-76.87990	5	CheckOut Shipping Services
+9702325beaf64268a5cf6d33515bd239	17.93855	-77.11070	9	PromoSys
+9887acdbf531411296b6bb1f41e0ce4e	17.97087	-76.78827	5	Xpress N’ Go Ship
+98f5f5602ec54d90905b65d15ca795e3	18.46667	-77.91672	5	SG Xpress Shipping
+9cf73d8fa5d245c398cdeeaf4c699717	17.98420	-76.82500	5	Jaminco Worldwide Logistics
+9f7653fb806a49eaafafcb5216c8a0f4	18.03081	-77.53641	3	A-One Equipment Rental
+a2e4cb2712e44c708601eda5fe6442d4	18.01346	-76.80390	5	Westside Courier & Logistics
+a8e220d50340420f999bbdd0dc8c2d91	18.02346	-76.66270	9	Mavis Bank Coffee Factory
+a909ef8349844a329c8847a3a65ef534	18.10089	-77.50724	9	Bartley's All In Wood
+a9d138511f1f4b7a8f884e8434dce102	17.97558	-76.80768	3	Adhesive Brands Limited
+aa2947834ccd40b89d74c0a9c6eee097	18.47114	-77.91647	5	DCR Shipping Express
+aab55655e7b3429d91263f53817f906f	18.02485	-76.79987	3	Luxe Building Finishes
+ab65f2df51e3462a977e1eb6bf3389dc	18.01683	-76.78491	5	Just Landed Couriers
+aba938fd0f3c442f946e23a0e3357b8a	18.01199	-76.81761	5	Red Seat Courier Ltd
+abf6827ca7bb41dd8b04404121210b0f	18.41624	-77.02817	9	Mackentrack Tractor and Equipment Supplies
+b0b0a5d2b2ef4936943ebe5da260b202	18.22107	-78.13112	5	Smart Move Logistics JA
+b39878d80f8a4736a9c5d72d4bd9b681	17.93955	-77.57504	5	Turner's Trucking
+b531c03d5f3c48f19470168db3bd16a6	18.00078	-76.96097	9	Dream windows and doors/awning Ltd
+b999e9b40a454934ad58328ef48a8f1c	17.95247	-76.90672	5	ANECMAR Limited
+baad030097804c41bfb98595b9b022a4	17.89641	-77.66574	9	Samson Equipment and Haulage
+bfa70a9152984f1495987fad49965a0d	18.46901	-77.92363	5	Baylogic Courier Services
+bffebf85a2424ef99c76847dedae2d05	18.04424	-76.81674	5	Blink Global Shipping
+c080f88ae8f6459bb445619861d33ac5	18.45943	-77.93258	5	Hines Freight Services Ltd
+c0f114ad664b48f3ab6f413f92c76ecd	17.98745	-76.82721	6	Manley’s Freight Forwarders LTD
+c15956e6d1d34e05bee0844c433ba3dd	18.00901	-76.80352	5	Momentum Logistics Co
+c7bcd4fbf32246b6bb48e6678f08b6f6	18.00722	-76.77482	6	L S McDonald & Sons Ltd
+c82be3d5504d4689a7b1e9718ff94c03	18.02741	-76.79667	5	GPS Jamaica
+cb69040a6e9a401ba0f6dbf67cfd58a5	18.41141	-77.10022	9	Jewels & Time
+cec5f2ae61d34d4f800e2ea642250783	17.98588	-76.82591	5	Kestrel Jamaica
+d1abeb12869c422c908d2140ca689a11	18.00038	-76.79117	3	ZDA Construction
+d3ab7f66eca6412397125394d8451433	18.17212	-77.23103	3	Graham's Hardware and Farm Supplies
+d56ad21279b84453a52b382ad27ea7db	18.44923	-77.91763	6	KERICK FARQUHARSON CUSTOMS BROKER
+d748f8375a354058a77e26e4ca518b8d	17.97087	-76.78827	5	Shipright Courier
+d7c7bf008cea4222be4c7ce5e64ad9da	18.00365	-76.77923	3	Viking Building Supplies
+d7e21e2152204b9aadcd29fec0fee90b	18.45676	-77.93196	5	H and Reid Trading
+d8cfc66d54324d2b8829b9cf5ad24b65	18.23600	-77.36400	9	Atlantic Industrial Electric Supply Company Ltd
+d96d507468e842708ca3cf0fdc085354	18.01825	-77.53808	9	Bend It Metals And Steels
+dc768bfd601749b5aaefc7ad8f9d8b24	17.98053	-76.82028	5	Wico Logistics Group
+dd6fb519113840f791fa2965f20f7183	18.48955	-77.67142	9	GRUPO MADEPLAX. Jamaica
+dda64b66067c4712a30336e454a43a43	17.98330	-76.80000	5	CandeCourier
+dee3dc03a65c4d98bfda06eb2b9ab640	17.97907	-76.78807	5	FMA Customs Brokers,Ltd
+deedf6d8bd984be4ace48e33d11b8bef	17.90680	-77.60987	3	Junction Building Depot Ltd
+df95842ac2f04b789724f87e8cac08c9	18.46626	-77.91515	9	Rjd Performance
+e09975606f7a49f98bd1ee2de51b2e9d	17.97405	-77.25286	9	The Bearing Centre
+e3840704a8f2461f80323c99c8e63aac	17.97272	-76.80669	5	Jackson's Q 1 International Shipping Network
+e6ec9770993e4d61a87eaa5a7d649f07	18.01861	-76.79741	5	UnionOne Express
+e724d1493098472fbeb0be19f0c3a696	18.03126	-76.77609	5	Wilship
+e8c10328fa97479d8a60700f57d73523	17.98330	-76.80000	5	OML International Shipping Company Ltd
+ea42c72785d84345997789d7353990e9	17.97077	-76.80450	4	Seprod Ltd
+eadda91d8dbd45c7b3ef0e22283a370d	18.01248	-76.79911	5	Direct Supply International Ltd.
+f0109ff257784d1083ebcf829f7e8060	17.97087	-76.78827	5	Chozen Shipping
+f84bf1dd0b0d40ad84ecd8b2929a1015	17.97008	-76.79375	5	Direct Supply International Ltd
+f97e3f79fd4147fbbfe008e43baa1985	18.00727	-76.80032	5	Quick Connect Couriers
+fa114313b4dd43ef8bebcba7efbbfd4d	17.97121	-76.79282	3	SWS Solutions
+fc86ca821c094a7e83b34ce66a454869	18.01049	-76.79667	5	Momentum Carriers
+ff973d9a840145bfbb18ddb9bb6e1a65	18.47355	-77.92128	6	Watt Paulette Custom Brokers Ltd
+]=]

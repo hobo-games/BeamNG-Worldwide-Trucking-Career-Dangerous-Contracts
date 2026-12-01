@@ -137,6 +137,29 @@ do
   T.check(next and next.hub and (next.problem == nil or not next.problem:find('Ready in')), 'the next fuel run needs no wait')
 end
 
+-- The stage freight layout can place ordinary roadside access well outside the
+-- vanilla pickup radius. Fuel keeps the same hub, run list and acceptance.
+do
+  local c, _, a = F.controller()
+  F.advance(c, 3)
+  local view = c:view().fuelRuns
+  local hub = places.get(view.hub.id)
+  c.townSite = function() end
+  local roadside = location.destination(hub, 90, 120)
+  local original = location.destination(hub, 270, 60)
+  c.pickupSpots = { [hub.id] = roadside }
+  c.fuelPickupSpots = { [hub.id] = original }
+  T.check(c:atPickup(hub, roadside), 'ordinary freight uses the roadside access')
+  T.check(not c:atFuelDepot(roadside, hub), 'roadside freight is outside the fuel depot zone')
+  T.check(c:atFuelDepot(original, hub), 'fuel uses the original town snap')
+  T.near(location.distance(c:fuelDepotSpot(hub), original), 0, 0.01, 'fuel guidance uses the original snap')
+  T.eq(c:fuelRunOffers(hub)[1].id, view.runs[1].id, 'ordinary freight access does not change the run pool')
+  F.drive(c, a, original)
+  T.check(not c:takeFuelRun(view.runs[1].id), 'a truck without a tanker cannot take the run')
+  c:tanksRead(c.ownedParts.id, 12000)
+  T.check(c:takeFuelRun(view.runs[1].id), 'take the dedicated run with a tanker at its original zone')
+end
+
 -- With BeamNG.Earth's places and multi-stop GPS: runs only to towns with a real station, delivered
 -- at its pumps; GPS on a run shows the depot then the station; Teleport takes the truck to the depot.
 do

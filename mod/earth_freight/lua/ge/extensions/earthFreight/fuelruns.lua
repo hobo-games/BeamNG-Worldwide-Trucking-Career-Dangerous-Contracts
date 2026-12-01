@@ -255,6 +255,12 @@ function M.attach(c)
     return true
   end
 
+  function c:fuelTownSpot(town)
+    if not town then return nil end
+    if not self.townSite or self.mp then return self:pickupSpot(town) end
+    return (self.fuelPickupSpots and self.fuelPickupSpots[town.id]) or town
+  end
+
   -- Whether the truck is where it loads: at the depot's spot, or at the town's pickup point when it
   -- has none.
   function c:atFuelDepot(current, hub, depot)
@@ -263,12 +269,12 @@ function M.attach(c)
       local d = location.distance(current, depot)
       return d ~= nil and d <= M.DEPOT_RADIUS
     end
-    return (self:atPickup(hub, current))
+    return (location.distance(current, self:fuelTownSpot(hub)) or math.huge) <= pickups.RADIUS
   end
 
   -- Where a run loads: the depot, or the town's pickup point.
   function c:fuelDepotSpot(hub, depot)
-    return depot or self:pickupSpot(hub)
+    return depot or self:fuelTownSpot(hub)
   end
 
   -- Whether Earth's places can be asked for stations; without them, runs go to any town in the pool.
@@ -437,7 +443,7 @@ function M.attach(c)
     end
     local town = places.get(job.to)
     local depot = self:fuelDepot(hub)
-    local start, stop = self:fuelDepotSpot(hub, depot), self:station(town) or self:pickupSpot(town)
+    local start, stop = self:fuelDepotSpot(hub, depot), self:station(town) or self:fuelTownSpot(town)
     local startName = depot and (depot.name .. ', ' .. hub.name) or (hub.name .. ' pickup point')
     local stopName = stop.name and (stop.name .. ', ' .. town.name) or town.name
     local ok, why, both
@@ -524,6 +530,7 @@ function M.attach(c)
     local known = self:businesses()[business.key(destination.id, good.id)]
     if known and not known.none then self.load.business = business.clean(known, destination) end
     self:gpsToJob()
+    self:saveNowOrSoon('your fuel run')
     self.diag:event('job_taken', string.format('fuel run %d L %s -> %s %.0f km for %d', quote.units * good.litres, hub.id,
       destination.id, job.km, quote.pay))
     return true

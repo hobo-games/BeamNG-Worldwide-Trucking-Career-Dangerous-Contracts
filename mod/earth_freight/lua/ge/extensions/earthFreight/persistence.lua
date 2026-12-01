@@ -3,6 +3,7 @@
 -- holds Earth Freight's money, vehicle and current load.
 local location = require('earthFreight/location')
 local trailers = require('earthFreight/trailers')
+local business = require('earthFreight/business')
 local M = { DIRECTORY = '/settings/earthFreight/', SCHEMA = 1 }
 local MAX_INTEGER = 9007199254740991
 
@@ -114,6 +115,20 @@ local function km(v)
   if type(v) == 'number' and v == v and v > 0 and v < 100000 then return v end
 end
 
+local function endpoint(value, id)
+  if not location.valid(value) or value.id ~= id or type(value.name) ~= 'string' or not optionalString(value.name) then return nil end
+  local kind = value.type
+  if kind == 'town' then
+    if not id:match('^gn%d+$') then return nil end
+  elseif kind ~= 'business' or #id ~= 32 or not id:match('^[0-9a-f]+$') then
+    return nil
+  end
+  return { id = id, type = kind, name = value.name, latitude = value.latitude, longitude = value.longitude,
+    access = kind == 'town' and location.copy(value.access) or nil,
+    accessPending = kind == 'town' and value.accessPending == true and not location.valid(value.access) or nil,
+    boost = location.finite(value.boost) and value.boost or nil }
+end
+
 local function load(l)
   if type(l) ~= 'table' or type(l.good) ~= 'string' or not optionalString(l.good) or not integer(l.slots, 1)
       or not amount(l.kg) or type(l.from) ~= 'string' or not optionalString(l.from)
@@ -121,7 +136,14 @@ local function load(l)
   if (l.pay ~= nil and not integer(l.pay, 0)) or (l.paid ~= nil and not integer(l.paid, 0))
       or (l.pay == nil and l.paid == nil) or (l.units ~= nil and not integer(l.units, 1)) then return nil end
   if l.drop ~= nil and not drop(l.drop) then return nil end
-  if l.pickup ~= nil and (not drop(l.pickup) or l.drop == nil) then return nil end
+  local origin, destination
+  if l.origin ~= nil or l.destination ~= nil then
+    if not l.to or l.drop or l.beacon or l.fuelRun then return nil end
+    origin, destination = endpoint(l.origin, l.from), endpoint(l.destination, l.to)
+    if not origin or not destination or l.from == l.to then return nil end
+  end
+  local pickup = drop(l.pickup)
+  if l.pickup ~= nil and not pickup then return nil end
   if l.beacon ~= nil and (l.beacon ~= true or l.pickup == nil) then return nil end
   -- How many of the units are in the player's trailer.
   if l.trailerUnits ~= nil and (not integer(l.trailerUnits, 1) or not integer(l.units, 1) or l.trailerUnits > l.units) then return nil end
@@ -149,6 +171,12 @@ local function load(l)
         or type(b.kind) ~= 'string' or not optionalString(b.kind) then return nil end
     shop = { name = b.name, kind = b.kind, latitude = b.latitude, longitude = b.longitude }
   end
+  -- A direct freight load has a business at each end. Off-road loads still require a drop point.
+  local directFreight = pickup and l.freight == true and shop and l.to ~= nil and not l.fuelRun
+  if pickup and l.drop == nil and (not directFreight or not business.clean(shop)) then return nil end
+  if l.beacon and not l.drop then return nil end
+  if l.jobId ~= nil and (not (origin or directFreight) or type(l.jobId) ~= 'string' or #l.jobId > 112
+      or not l.jobId:match('^[a-z0-9_]+$')) then return nil end
   -- A fuel run (fuelruns.lua).
   if l.fuelRun ~= nil and (l.fuelRun ~= true or l.drop ~= nil) then return nil end
   -- The turf toll the job's pay already had taken off (Magnate 2): who it goes to and how much. Dropped if odd.
@@ -157,12 +185,12 @@ local function load(l)
     toll = { owner = l.toll.owner:sub(1, 32), amount = l.toll.amount }
   end
   return { good = l.good, units = l.units, slots = l.slots, kg = l.kg or 0, pay = l.pay, paid = l.paid,
-    from = l.from, to = l.to, drivenKm = l.drivenKm or 0, drop = drop(l.drop),
+    from = l.from, to = l.to, origin = origin, destination = destination, drivenKm = l.drivenKm or 0, drop = drop(l.drop),
     contract = l.contract, started = l.contract and l.started == true or nil, fee = l.contract and l.fee or nil,
     cost = l.cost, back = l.back and drop(l.back) or nil, fuelled = l.fuelled, emps = l.emps,
-    pickup = l.pickup and drop(l.pickup) or nil, beacon = l.beacon, trailerUnits = l.trailerUnits, business = shop, ship = container,
+    pickup = pickup, jobId = l.jobId, beacon = l.beacon, trailerUnits = l.trailerUnits, business = shop, ship = container,
     -- JATO rockets were fitted on this job online (rockets.lua): it pays nothing.
-    toll = toll, fuelRun = l.fuelRun, rockets = l.rockets == true or nil,
+    toll = toll, fuelRun = l.fuelRun, freight = l.freight == true or nil, rockets = l.rockets == true or nil,
     -- A town job's measured road km, or the estimate it was taken at while its road is still to be measured.
     roadKm = km(l.roadKm), estimateKm = not km(l.roadKm) and km(l.estimateKm) or nil }
 end

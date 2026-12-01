@@ -1,0 +1,280 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0002d40f17a6476287ad553f3514cd5a	5.95816	116.10692	5	DHL Express Malaysia
+002c9ebd628f44a4adf0c73cab8a0ab8	5.98628	116.13095	3	Rimba Saujana Trading
+007173745da44a9bacc275d5d42aeba3	5.98279	116.07361	9	VC elegant KKPlaza
+00d90f5378c54417822aa790f2ca51bc	5.89070	116.10042	9	Quality Broadway Sdn Bhd
+01ff74e1f6df44ca8cb8a5777ea337fb	5.90730	116.10029	9	Apple Waffle Sdn Bhd
+0234bd6fc0434a2286dfd28c74a39616	5.98074	116.11720	9	TWT Excavator Parts Sdn Bhd
+030030dc66fc421494e04521dd75ffcb	5.19441	118.41086	9	Wilmar Sabahmas Plantations SDN BHD
+03741eb38fbd44d1a3e510fc72d62bf2	5.82021	118.01271	9	KHB Green Edible Oil Sdn. Bhd
+03b95c2c54704700b4973a32ae76fd9a	6.00018	116.11849	9	Jarri Engineering Sdn Bhd
+03d71b74b8004364afb43bb58648a7ca	9.27014	118.40708	3	Janel Construction Supply & General Merchandise
+0420d0080de842b49ee6919022d1ca8d	5.82320	116.04307	3	Kinarut Hardware
+042ed198997d4757a4b480d2387c60fc	5.84676	116.04892	9	Panji Hebat
+04de1f9517fd47e29004cc1b922a7287	6.00711	116.14540	9	Kiong Sing (Sabah) Sdn Bhd
+04ea8788cacf4c9ca81c3b8c9627c451	5.02725	118.29427	5	CarpetPro
+0777251c35574fb19bc77616a5034552	6.09295	116.15475	9	Salut Commercial Centre
+08838fd0abe54f2cadecd58e2703fa33	5.93275	116.09757	9	Arenax Sdn. Bhd.
+097dca4530124d21b715cf0d532c6e90	5.90751	116.10414	9	Roxstar Trading
+09f68711173f443fb57e5b6119de28ce	6.16579	116.18190	3	Zetamix Sdn Bhd
+0a1d4a0ae56f42069df711d40726dff3	5.57942	117.86265	3	Jin Sa Hardware Sdn Bhd
+0a2a70714f374566afe7e7aa07830c37	5.97934	116.11631	5	North Borneo Logistics
+0ac204ef1e7f4ff3abe075ae23ea07fa	5.99194	116.09228	5	Glenhill Capital Sdn. Bhd.
+0ac71b9d97cd448c9f12c10c9fd5767a	5.80591	118.05401	9	Sandakan Fishmeal Sdn Bhd
+0b01b0ba64c1487d9e9bef08c926d4eb	5.92780	116.09520	9	KTS
+0b339f16159e4321be9cf98bf3f338ec	9.76709	118.74854	5	LBC Express
+0cd50c7e029c41c4b3012a71697d19b9	5.03435	118.34610	9	Kejuruteraan Letrik Etara
+0da603d34ecd4856b9c450fd47bda7dc	5.92972	116.08783	3	ST Ceiling Enterprise Sdn Bhd
+0fd8a5a843e8422a99a5b1d68aa921ba	5.99531	116.12057	3	City Top Enterprise Sdn Bhd
+10a331cc578d4402a9a0478965b09bb5	6.17827	116.23275	9	KC Goldsmith
+11b3bec85d224383b71268d3f26adcc2	5.98759	116.07906	5	DHL Express Malaysia
+127c13596b124ff3a514e1cbd534879a	6.73467	117.05226	9	Kg,pekan Lama Pitas
+128e38addbd2427196b6b315fae639f5	9.75320	118.75135	5	Jades Cargo Services
+13fd1aa7f6b64fa7859d79bfd6010492	5.02854	118.32260	9	Sandau Palm Oil Mill
+1431e92c6be643f79a7a9a8e7dba243c	5.89012	117.93352	9	Labuk Bricks Sdn Bhd
+15171ef7e7a04790a772916b20cbde56	5.91884	116.09233	5	EMC Logistics Sdn Bhd
+151b40ee08684ad4bb81997150691c00	5.02333	118.32668	5	Skynet Express Lahad Datu
+159c29c0ef7e4649bb92544f383b88f5	5.90850	116.10242	5	Baby Xpress Penampang
+15eb6aac1ef7461a8a647dbe746ebad9	5.86252	118.03691	9	Millivest Industries Sdn Bhd
+1608ec0ea2a647108c30564fc16e7d93	5.97622	116.11222	3	Suzuka Showroom Kota Kinabalu by JLD
+18d95162d91943e9aa69e5016542c4b6	5.83899	118.11717	9	Kedai Emas Hang Loong
+19ac3f39e7c84d9db6b7ed691234b3ba	9.76181	118.73481	3	Melvix Roofing and Hardware
+1b63465fdb76450297b1a683bff494e6	5.99224	116.13596	5	Green Hills Sdn Bhd
+1ceda8cdbc764a03a348a4bfc7adc431	9.78055	118.73843	9	R.D Steel Fabrication
+1d1b33974329452b9769f75310a90e13	5.83545	118.10166	5	Omarco Transportation & Forwarding Agency
+1d8f097eab1e40cc8f8697075eb0f9ba	5.88113	118.04541	3	Lam Yick Hardware Sdn. Bhd.
+1db8288815be475b94bd9cd18a25edfc	6.00229	116.14407	5	LCD Logistics : China - East Malaysia
+1f6dd685464749c3846d1da60616d195	5.99133	116.13638	5	VSS Car Delivery Malaysia
+2155516d77e44085afd284a1b01c2db7	5.44171	116.24354	3	Happy Trading Hardware
+2158579f00f242798ae97a9d7804d408	6.09177	116.16966	5	TS Shipping and Forwarding
+219c4885df924b04a5994f9359578dc0	9.74169	118.73440	5	LBC Malvar Unitop Branch
+21c169ce29fa43de905fe48a5dea7a75	9.74141	118.73011	9	O'Cakes
+22143404acb44d44821fb91b020ebb97	5.83905	118.11859	9	Emadira Sandakan
+22c24acc8cda49278eae1ff2b79b1275	5.94913	116.09204	5	LC Agarwood Import and Export
+22c433d954cd4030bdd740d1f0aa2524	5.02326	118.29193	9	The One Marketing
+23d9429b1c42406a8aa738117a776812	5.30185	115.23546	9	LGAST Petronas Carigali Entrance
+246e5d67169c455b89462c58c9337da0	9.78126	118.74378	5	F2 Logistics Philippines
+25cc64256c844128bfde6f5ce8b314d2	6.13505	116.21659	9	Ng Sian Hap Pottery Factory
+25e39eaaa732483e96546a0847f6c49b	6.09799	116.16047	5	Thunder Flash Logistics
+263c070272c84161b3daeb19e9eb62bf	5.89242	116.04730	9	Sinar Goldsmith
+26d89c9b16184460a6ed5ee2a5152427	5.86202	118.10633	9	Evergreen Advantage Sdn Bhd
+27b672307fa345a6bb197182bf6d453d	5.07665	115.54974	9	Burhan Enterprise
+2807deb31e5447219ac04f4e0c57b5d6	5.12167	115.94674	3	Binai Hardware
+2b5030b095024f4284fc8e2d78056ccd	9.26961	118.40595	5	Palawan Movers-Narra
+2bab01e7ec4249ada94a4eda906ed076	5.97402	116.07348	5	CSX Group Companies
+2bf0ab2e8ad74081a58950d02ec44c73	5.87925	118.03200	3	Ready Hub Sdn.Bhd.
+2bf2b96e8eea47d287c61ad41e78c27e	5.30122	115.22887	9	Megah Steel (Labuan) Sdn Bhd
+2bfc4555adfc4b9a90b845aaf75d297b	5.24753	115.23784	9	Scomi DWM Labuan
+2d54421f103541ac815f250600869c1f	5.27987	115.23990	9	Tukang Emas Shun Yick Sdn Bhd
+2e32e998c07d4158b0bd59396d5aa142	5.25558	115.23867	9	Deleum Oilfield Services Sdn Bhd
+2e520fdd84f0499b93ff89b71fe417c8	5.75364	115.96265	3	Sinn Khen Trading
+2f6ff41be01c463ca76b1191752afe15	5.87096	118.02789	5	Speedy Car Rental Sandakan
+314dba594d5c4496936c0013bbcf75ae	5.23305	115.98760	9	Sime Darby Ladang Melalap Tenom
+321598045bd3459dac176d9fd6a9a529	6.10652	116.19922	3	Borneo Benar Sdn Bhd
+335893dc008241dbace48c328d0dc440	5.03642	118.36087	9	Agro-Tech NPK(M) Sdn. Bhd.
+34b045468e0c452aa34b757e404fb79b	5.98798	116.11904	5	Kien Hin Transport Sdn Bhd
+34d7c7791875438ab432fc9e60227f67	5.27982	115.24534	5	Posstore Labuan
+35497e5b554e45c19eeaf5b387385955	6.17688	116.23331	9	Kedai Emas Riang Ria
+36dfcf9a72fe489b9ea81dc990cb4a42	5.88637	117.99020	3	Sandakan Wiremesh Sdn. Bhd.
+379af8c9df2e484fbea0a5abc77d51da	6.00155	116.14210	8	Borneo Powder Coating Sdn. Bhd.
+38fd69121a0641b6a9ff4ef4c78f03f1	5.27345	115.23287	5	PearlRush Services PLT
+39c733975da54c4f9cea6db3f36e8b54	5.15355	119.00869	3	Bumi Jaya Hardware
+3cd1da073ac04bd2aa304e5ef81ae127	5.99440	116.13509	5	EziShip Parcel Consolidation Services 集运服务ChinaMalaysia
+3e4380516d7543d0a7c34dd6e402aaa3	5.35220	115.73556	9	PotaChips
+4273c4ebd37042d8a6d06d7185e2be87	5.92839	116.09629	3	Razzol Sdn.Bhd | Kota Kinabalu
+43693ea92bc04ada9c9335ad2c236fc6	9.79484	118.73283	9	Kaeleigh's Gowns for Rent or Sale
+436ec7cf0e2643a686fd1d2f88aa8d93	5.98611	116.07613	5	Sebah Cargo Handling Agencies & Century Stevedoring
+4439e8eb336a4fe2938770a59309fee7	5.98962	116.12769	5	DHL Bundusan
+44b89e170ea745f6b1e0b1a4d71d4f87	6.90572	116.81575	3	Pak's Industries
+45df06b865e64aeb97703119ff0df832	6.35478	116.42820	5	Posstore
+46e8616e130a4f13965728fb6e050d15	5.26767	115.22657	5	Crane Worldwide Logistics - Labuan
+476fa16d4713479dababadb2a95835e7	5.72168	115.93449	9	Eng Joo Glass And Aluminium
+47e3573a37a948d19bf12c200dbbd65f	5.29276	118.20682	9	Asia Palm Oil Mill
+492bb6839caa4a1188aacaa89e03391a	5.88005	118.03329	3	QingLong Sandakan 青龙防水 （山打根代理商）
+49537cb14d44442ebac965f64047512f	6.03209	116.13237	5	PosLaju Alamesra Kota Kinabalu
+4b48d51fe7cc40198d16bbaeb1c23bf0	5.89145	116.04993	9	Wah Yoon Textiles Centre
+4c2aeff802a8448aabd088510f617fc0	5.34845	116.14333	9	Mansiw Gas Enterprise
+4cd9fba6109a48efa674776567859e3e	5.97235	116.11602	5	Asialink Cargo and Packing Agency
+4cdd938c54df4e62a5bc8bd562221ab0	5.34571	116.14184	9	Ken Sheng Food Factory
+4efcc4bd40b945f984c6c7a8320da8f7	9.74029	118.74106	3	Stärken Palawan
+4f09000a5a26495fa8f6553b5289a22e	5.73329	115.93426	9	Husnul welding
+500b37d5c4f44326b4f4dbc68817e291	5.33811	116.15173	9	Resstu Aluminium & Glass Work
+50b6d16af0194761a8d3a44308807a76	5.98139	116.07422	5	Wan Runner&Transport
+50b6ef47de0d4465942d243bee64553a	5.91023	116.05012	3	YC Steel Industries Sdn. Bhd.
+50e829a190b24bb996172b3a915f12b5	5.03333	115.06700	5	Syarikat Awang Haji Buang & Company
+516410f534344005add394787b9d3c1b	9.74014	118.74172	3	Decocity Puerto Princesa
+53772b09b11a4d0392c8c03084c7d893	5.41544	116.50924	9	RD Metalworks
+553eee8dc54942eaabc7b3812d756af7	5.98092	116.12077	5	NCT Forwarding and Shipping
+569e766ef61445afb3fa4d83622cd254	6.46377	116.76334	9	Galeri Hulubalang Srikandi
+57b55b15571e494ab745306b4e388280	9.77777	118.73761	5	Puerto Princesa Port
+5acd4412e67442f48e3fa095c6df0249	5.81327	118.07742	5	UF Forwarding Sdn Bhd
+5ae43400894a46b38a546791a9f2d378	5.73390	115.93333	9	Triple V Shoes House
+5cd5ee21e97e4339a3717b08bd636e56	5.13913	118.21610	9	Unico Oil Mill S/B
+5fe5363a86214065b06667fc93a1c0a3	5.99292	116.13233	5	Tiong Nam Logistics Solutions
+60837178453b444f82c287d0ca9267dd	5.15010	118.22218	9	Unico Oil Mill S/B
+61be628b59e94f39a4fafbf60533a825	5.84044	117.84477	9	Sakilan Palm Oil Mill (Ioi)
+63df4573429047dc8e808be49c06249e	5.90867	116.10404	5	SN BIZ transport
+649df89d69154ae080ff781f76c17e9d	5.81010	118.07859	5	Sabah Port
+664698f32b534a28b13fc0390292e3fd	9.73886	118.74325	5	ABest Express Palawan
+67e1b4134435476c87bbf3b0cb856ae7	6.10624	116.18690	9	TLS Marketing Sdn. Bhd.
+67fa2db24bdf4f159bf3cc5f7191bc76	6.16283	116.17636	5	Saleh Automotive Sdn Bhd
+6a34eb0615f04da2bde368f942db2da5	6.00450	116.14552	3	hycrete mecure sdn bhd
+6a73ca360b8a40daa6602b0dca339642	5.87365	116.06255	5	EASY CARGO Express SABAH
+6ad568efaaba446e8d56a71dc1599ff8	5.99218	116.13499	5	Wanviva Transportation Towing Sabah&Labuan
+6d72d58eea244079b3ade9893fc00d33	5.86575	118.09399	5	City Link Express - Sdk
+6e79c61709e04d0bb59f9f201fec2e34	5.01015	115.50439	9	Petronas Chemicals Fertiliser Sabah Sdn Bhd Pcfssb, Sipitang, Sabah
+6ef246037694412bba46d300390fcdea	5.03232	118.35861	5	TS Shipping and Forwarding
+6f9da33d70e24706ab7fe0b5bceacf17	5.94370	116.07494	5	River Cargo Services
+70a9a4eca2614398bbef5f26270dfd62	5.34461	115.73535	9	Grafica Print
+719c7868d96d424d9c1328a16cdc3e8c	6.09018	116.17542	5	Scania
+7354dac02c964cc7a0e3a85de0058504	5.91900	116.09269	5	Posstore Penampang
+737a24f3ed7f41d3b77515f5374753ee	6.35622	116.41669	3	SmartMix Concrete Sdn. Bhd. ( Smart Construction )
+741307f6925341bd8ca28312e520c6a9	9.74583	118.74250	5	NinjaVan Baltan Palawan
+7537021a7e4b41a5a02e8e2a19c1211a	9.75696	118.75328	5	Badajos Trucking Services
+76184f1d895841a09b1a00f1865be235	5.26333	118.06365	9	Melewar Estate Div.1
+77af1a1177904805a38dc407c1d81809	5.68847	115.92509	9	Keropok Lekor Hajee
+780bc63da2a44e5a984a6b1244f02738	5.99406	116.13231	5	Leong Hua Importers and Exporters
+7852c17af32f44c9b6a285861450fe1b	9.94746	118.75402	3	Rhodamay Construction Supply
+785b7a80d35543739a63d1fb8586bdaf	6.08402	116.15978	5	U-Port Management Sdn Bhd
+79233dd873004c48b33bd81a8059bfe6	6.90519	116.72487	3	Lee Brothers Enterprise
+7a3ca83d8d974c1d93f627938f306935	5.98310	116.11718	5	Armada Niaga Services - Hantar Kenderaan Ke Sabah & Sarawak
+7a6f787f1e1c4772bf07498081098026	5.08164	115.57710	9	Kilang MK Ais
+7b32a2cd62b54d479925fbbe1480d13a	5.03202	115.07414	5	Muara Inland Container Depot
+7c7b0cb150284a58a9fddc57150bc1c5	6.12831	116.14691	9	Sabah Gas Terminal SBGAST (Petronas Carigali)
+7ce4864236514aa3a62168d7404a9f8a	5.90076	117.85522	9	Nak Palm Oil Mill
+7f2cd4409a4f469d9ab18cf2d89bf3ab	5.98535	116.07616	5	CT Forwarding & Transport
+7fbb9105dd5e4d1bbbe25cbdeb4420e9	5.97838	116.07308	5	Perkhidmatan Kargo
+7fff7be737a34a9eaae7f869d8a382f2	5.81671	116.41493	5	Mantap Express Tamparuli
+81a34522c56b4dd3a4973965895b9721	6.06248	116.18078	5	J&T Express Grand Merdeka Mall
+81fba2f4abfa4547a2bd8681d43931df	5.91985	116.04828	5	Pos Aviation KKIA
+835a9f7e38964cb79070337a6c15d7db	5.25475	115.65761	9	Lumadan Palm Oil Mill
+84c112ecbcff476ebe4079f53425dfb2	6.37300	116.48011	9	Kilang Padi Seri Dusun
+87ba6282ab5c4f05a6bc4311cf52d266	5.15100	119.00633	9	Petronas Cenderawasih
+8cde7fc03c364c49ab79dd9c241ecfc4	5.13528	118.41458	9	Wilmar Sabahmas Plantations SDN BHD
+8e36b9ff89b94183be2170dfc7636ef6	6.20340	117.29249	9	Sri Kamusan Palm Oil Mill
+8fb7784934034dba84207e99f72a24e9	6.49047	116.76812	3	YL Timber and Hardware
+9006a013f87b4983a3e45c705e6b4506	5.71909	117.82666	9	Prolific Yield
+92011e34ad7b440bbff86bf1a86434a8	9.74069	118.74007	5	Air 21 Garcellano Bldg. Rizal Ave. Puerto Princesa City, Palawan
+9296451c468741ad978f32918dd4d154	9.84616	118.73749	9	Papel De Ahencia Palawan Buyer
+93444c1fd239488c9cdb0eeae9c5679a	5.01256	115.06458	3	Butra HeidelbergCement
+9404e4b3ba6b46b0be7801843ccd7dc9	6.00225	116.14412	5	EziShip Parcel Consolidation Services 集运服务ChinaMalaysia
+9667e17c89a0491d8bf4c4304d0826da	5.64830	115.89356	9	Kimanis Power Plant
+9701803bd8ed466e8fe81b949f838735	5.97972	116.12772	5	SRA Logistik KK - Steve
+97608f398d464e83bde3970fda8b2eca	5.96907	116.06469	5	Trans East Agencies
+976959ac25424d09829177954b8ccbd6	5.94707	116.10252	5	Courier Hub
+977a8a9d30c6450dbb43c193a1fea3e0	5.30821	115.70567	9	Beaufort Palm Oil Mill
+9860621b966c4d6e801e496b6f49f46a	5.11283	116.43311	9	Ice Maker Machine Keningau
+98c7bee30bc845769d7c42e43b3984ba	5.95251	116.09306	5	Courier Hub
+995e975d5c714046b3b96fa38c167fb9	5.29048	115.22591	5	Lion Logistics Group of Companies
+99b97697280a4deeba9c87dd9c70ca7b	5.06249	118.27647	9	Intifokus Sdn Bhd
+9b908d74662d460e8bc387a566a95822	5.33681	116.94442	9	Veetar Palm Oil Mill
+9ce196f4a96d4c299b13aa51d8a5a33c	6.00235	116.14274	8	Juta Emas Marine and Oilfield Services
+9e54506e61d0456e8a2d23c802487a32	9.43884	118.54781	3	Sean Joya Construction Supply and Trading
+9e7efd03eef241b09f9854e3d276ef90	5.88329	117.99733	9	All Planters Tractor Sabah
+9ead06f1ca27427b9c69134020a2febf	6.35812	116.43139	9	EAJ Machinery Engineering / EAJ Construction
+a1d1c6d7d8064ec087cbce1de32826ae	6.08839	116.16316	5	Toyofuji Logistics sdn.bhd - Sabah IQH
+a20b7597ee5c4d2cab6cd3786fc8ea0e	6.00782	116.73162	9	G.k Aluminium Glasswork
+a327c9e3b88c4fbeaf71b85821a2cdf9	5.99859	116.13994	5	Ezypos Express (Sabah)
+a5c438c5e83342509a0d63d1577453fd	5.97910	116.07160	5	Mantap Express Warisan Square
+a7835871c19542ebb17ffda9af16aa25	5.21300	118.06442	9	Haranky Palm Oil Mill
+a8695b2532e548038fb5dbe7d4d0c6ce	5.31388	116.16597	3	Zetamix Sdn. Bhd.
+a92f373917264d9ea207a5bd46be26a0	5.28714	115.23255	5	Bestari Warehouse
+aaa5f81c1245433faec2ef477ee42a81	5.98637	116.12312	5	NCT Group
+aabd7dc92bea46298ceb8e5de86c26a8	6.01632	116.12210	5	J&T Express Kingfisher
+abbf3ca442954f97bea1ae4992b995a5	5.70344	115.93425	5	Posstore Papar Page
+abd1f37910b1460fa030ea27aae785c2	6.33201	116.39397	3	L and T Hardware
+acdeb928ee7a48b5a2801daded821220	6.01036	116.13370	5	F&A Express Kota Kinabalu
+ae03294c692e43b58ca9a57fbbd216f8	5.97755	116.12262	8	Borneo Powder Coating Sdn. Bhd.
+b0fac6bd2de64417949b998282cf2a90	5.50545	115.78531	9	Sedco Pimping, Membakut
+b20da6618e804aed945d3c6587f546ba	5.97792	116.11684	5	Standard Marine Agencies
+b26e9949b43648f8bef9109fa9b4c092	5.36672	115.22598	5	CT Transairocean - House Movers & Logistics services base in Labuan & Sabah
+b2ec067db29d4682bb2aa44ec7f1462c	9.74256	118.73001	5	PCBSI Port Terminal Management Corporation
+b37360fa902340b8a3ed30d90703f2af	5.09751	118.23452	9	Pekah Sdn Bhd
+b3834c27efc24b379fc8e52f60ccc3a5	5.99328	116.13227	5	Usaha Meriah Sdn. Bhd.
+b3c3edc74f9048dba8cac8a52683a6d8	6.08786	116.17270	5	Lion Logistic and Transportation
+b5af668681ec48a3838d68acebb7f0c2	5.99688	116.12033	5	Smart Link Logistics Sdn Bhd
+b71c64a08c084a77ac6b28bd85dddc4e	5.98137	116.10329	5	Bialo B Transport Sabah
+b7891c630c3644099f183e7e05c1f1f5	5.97967	116.11631	5	Simha Green Logistics (S) Sdn Bhd
+b8285665d0e3470b8442d77d9a4afe51	6.36053	116.44798	3	Wokok Ready Mix Sdn. Bhd.
+bb12a58ea2d74b3ca19522d6018c881f	5.99291	116.13221	5	Thousand Sunny Logistics Sdn. Bhd.
+bbdb16412bb24b4cbb23d8bec37826d5	5.86472	118.05666	5	J&T Express Sandakan sbh004 ijm
+bc588a6213dd49e7896ff99b248c8c90	6.08328	116.13046	3	Cement Industries Sabah, Sepanggar
+bd3ffaae2a6f43f4a788174eaa98daa0	5.94822	116.08949	5	GL Shipping and Forwarding Agents
+c09174da053c40f3a90aa459b2e147b3	5.85451	118.07551	5	Mantap Express Indah Jaya Sandakan
+c293862b17514ec5ae9936da8975f199	5.80789	118.06389	5	K Enterprise Sdn Bhd
+c39e9cff439247d992cdbc47d843d6bf	9.74260	118.72932	5	2Go Port
+c427ef12b86a41e39733187b3915420c	5.64675	115.88921	9	Kimanis Power Plant
+c4b9e33efdd84eb2b755fded0773f3e8	5.01903	115.05649	5	ANC Logistics Brunei
+c6534fba68954aedac9c53d113a19a1f	5.10198	115.94388	9	Kilang Kopi Yit Foh, Tenom
+c6b45204b9114be7aa3f76e8807532d6	5.41300	118.52914	9	Unico Desa Mill
+c6dd9e6713884032883f2dbe5500d27f	5.95289	116.05641	5	Posstore Tanjung aru
+c735452322eb4d00a6fd8dda0ced2f81	6.06607	116.12522	5	Sabah Ports Sdn Bhd
+c7dedd6150d54e34ba27e5fc4bebd786	5.98625	116.13166	5	Posstore Inanam Capital
+c87fd18c48b44120b8a25d34bc7e9b6a	6.49047	116.76783	3	YL Metal Trading
+c8cdfee1112647798ca69c43f5efa83f	5.32425	115.22988	9	Besmindo Kemaman Semesta Sdn. Bhd.
+c9bef5cc2ffa47b1baab6690a0ad18d5	5.06595	118.81135	9	Takon Palm Oil Mill
+c9f98791512640e1ad5107c77657e992	5.99604	116.11925	5	Yunda Express
+ca0e03b7d7b140d49c26ab1d840736d2	5.97878	116.12250	5	Tsen & Co. Transport
+cb611b751e534f9a9448567223494e86	5.35187	115.73612	5	Best Express Beaufort
+cb619646a39a41a7bc45097641407bd9	9.79942	118.72640	5	Hill Trucking Services
+cb6aa63732404ea295fe4ee955417678	6.29819	116.44668	9	Guan On Rice Mill Sdn Bhd
+cc59f69253ea423bb5bedf1ddd84c3d6	5.10173	115.94393	9	Kilang Kopi Yit Foh, Tenom
+cda4a4f93bc44252b2e15e14792eb3ab	9.73955	118.76108	5	Jeco Distributor Company Incorporated
+ce0204a103284ad3bacf3e555ecbbb10	6.08978	116.16705	5	Green Borneo Industries Kkip
+ce65f1a064154b77bc7056016fc669a5	5.84526	116.04707	13	Fook Mee Trading Import & Export
+ce8104b3a6c0404b9ead0959e5e44e75	5.94549	116.12109	5	Skybridge Logistics Sdn Bhd
+cea5639662a04098904cdedc47fcb331	5.03595	118.39314	3	Asteel Envio Concept Store - Lahad Datu
+cebaf792c44d40e7bbb05f73cbfd7406	5.04576	118.34463	5	F&A Express Perdana LD
+d0878de754c649dab83a565721816e23	5.82345	116.01832	5	Sejuta Bagus Logistics
+d25cc9c826e04a8faa6bd2411e9a2b10	5.33615	119.20370	9	Kilang Sawit Hamparan Badai
+d33cc17824c2459ca8cfd00958466734	5.03668	118.30684	3	Fordeco Sdn Bhd
+d4549f5a8f6d4843967f6659077b41b4	5.07652	115.54973	3	Wong Hardware Trading
+d94d88f2aa7546f79edff5cc41d7782b	5.24515	118.32800	9	Kilang Tamaco 1
+da02fcecaa9744c0a57840523aac2f79	5.99977	116.12960	5	East Express & Logistic Services
+dc8b96568a824224bb2266ef9bab82ac	5.30119	115.22878	5	Sri Layangan Global Sdn. Bhd
+dcb07dd2974543229ddc20ce867b9907	5.70084	115.93359	3	Sabayu Garden Hardware
+dce1289b295f4801a8a127c57767b8ab	5.96712	116.24619	9	Madon Proton Putatan 4S - 0178966833
+dd6c27e29a2e4ff98356fe4d203e636f	9.80152	118.68917	9	Excelucent equipment Corporation Palawan
+ddce83543c5644ce80668ccc92cedb80	5.28586	115.23249	5	DB Logistics L Sdn Bhd
+df31b5e52fc748c2bd104cbf35ed8ba9	6.03342	116.14816	3	Borneo Regal Sdn. Bhd.
+df52cf2552a84e19b930246daf492e1d	5.65750	115.90923	9	Spr 100Mw Ccpp
+e3ef24491ea9428fab23ad7ffb2f8abb	6.17809	116.23277	3	Pagar Fencing Sabah KK
+e45205da3b0d46a289363e728222d615	5.98535	116.07617	5	Asia Shipping and Forwarding
+e47fb5a8538b41f280a9faf5abbc47c4	5.81276	116.16943	9	Ice Maker Machine Libaran Sabah
+e53dcc58defc4de885b8c94ac01537fa	6.00205	116.14348	5	Enotrans Sdn Bhd
+e610b4d882a74c29892daa5cd7b898c8	5.98187	116.12133	5	xinteng logistics sdn bhd
+e77a69e6e2db4f889d1bc0572f6ea8e1	6.49572	116.76605	9	KM Electrical Supply Sdn Bhd
+e79bccb6beef4ba7a414eb7d71c579db	5.99402	116.12870	5	Dhexpress General Cargo Service
+e848dffbc2d540c0a0b8ed03c777b603	5.88291	118.03265	5	Poslaju & ABX Express-Batu 8 Bandar Sibuga Jaya Sandakan
+e8aaab855513488c94b36ed084df5612	5.29943	115.22679	5	Rr Biz Supplier and Logistics
+e918c348be40401b9122abb3f2b8aaf4	9.78437	118.74438	5	Palawan Movers Courier and Services
+e9a29d9660f944daaa53d3d3841ff03b	6.09518	116.16192	5	WCL Fastline
+ea711ad10efe432a912ac52701dd3f6f	5.28174	115.23371	5	Innatech Sdn. Bhd.
+ea84b77c346d4c15b69b04202c1a4370	6.37219	116.47654	9	Kilang Padi Sri Sino
+eab758f63dcf409f990ff49751837c0d	5.99562	116.11847	5	Wawasan Juta Logistics
+eb2f6ecf7c944de9bfeb2f90c522e2f8	5.85289	118.07269	5	Tanah Hitam Asli
+eb640fd9014044aca8bd107aa607f759	5.87797	118.03203	5	Lotus Truckway
+ecab29e3f7bd424ab1d125cc4ea49572	5.87057	116.06075	5	Hui Huang Import & Export
+eddf478d29ef4d06a04ecf76afb260ca	5.86363	116.08490	3	Tann Hardware
+ede864dfec2e4a5da87f32ebc957b1e8	5.89470	116.10243	9	Louis Steel Fabrication
+eec2feecc97749e1a71cd904e656f3bc	5.03245	119.77285	5	LBC Express
+eecbe35c28ae41fca5154a33ec4c3f75	6.20333	116.20231	9	QL Marine Products Sdn Bhd
+f056f28a59a342cabd15cb822d62c0c5	5.02744	115.06383	5	SINOTRANS
+f0a2e80c2e1c401691303979a1ef2bf9	9.84132	118.73614	9	Three K Coco Lumber and Trading
+f1ca23124eca4122a7a0e633a887270e	9.27053	118.40896	5	LBC
+f22beed7c0ca4ea2b9fe1841d374be2a	6.06546	116.32853	9	T & Y Automotive Century
+f2d4e222028b48beb91c5f7143b6b564	5.01542	115.06221	9	Halliburton ESG
+f477f0818eb441798cbf771ee2187fbb	9.22957	118.33168	9	Rfmaru Steel & Metal Fabrication Services
+f5042c13c91145f0b322489db635268a	5.21396	115.97601	9	Sime Darby Ladang Melalap Tenom
+f534cca3ec144deeb6d03838bc435c8f	9.75202	118.74804	5	Palawan Casbro Corporation
+f6ae862759fb4511b8fb4aef60607e7c	6.04615	117.21955	9	Fortuna Palm Oil Mill
+f7cc063317f94e0cb035be9942b90a75	5.64302	118.33204	9	Tanjung Panjang Palm Oil Mill
+fb0cc9b497994ab9ae276119924d1e7f	5.92524	116.09195	5	DHL Bundusan
+fb8be61f710d423b9339e7af841f5bf3	9.74124	118.73044	5	Allan Boy Trucking Services
+fd263bd3cf2d47d2abb10bea5ce00f64	6.06164	116.15041	5	Abi Umi Villa Homestay
+fd390964b534409b806bc0ba447599c8	5.26676	115.23618	5	Mutiara Jetty Labuan
+fdc3e1aac76547dda28aea31183fbe24	5.85933	118.07876	5	Best Express Sandakan
+fe09656b8c724574819827b83a5a160f	6.80364	116.71322	3	YL Hardware Matunggong
+fffe4005be8c45cd8f5497c18b020284	6.49236	116.76275	9	Coway (M) Kota Marudu Sabah
+]=]

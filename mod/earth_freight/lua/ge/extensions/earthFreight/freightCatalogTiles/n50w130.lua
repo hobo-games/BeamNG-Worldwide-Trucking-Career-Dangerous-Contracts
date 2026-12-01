@@ -1,0 +1,78 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+016a0476f366419397d79fef6f4692fe	50.03067	-125.27524	9	InWater Technologies Inc.
+0181afe6ffb14e90a3186595116e27cc	54.52314	-128.53557	5	Clark Freightways
+0589955b7b644d11969d4de0420f2b9f	50.08509	-125.31401	9	Forestech Equipment Ltd
+05add231154640e580e5dd8e4ef0b555	50.03052	-125.27632	3	Tide Line Cabinet and Design
+060d70195f834c99abde285de6e33fd9	50.03537	-125.20790	3	Quadra Island Builders
+082f1e0f276f4b96b4392e7ed021f072	50.02448	-125.27148	5	Hello Icebox! Refrigerated Trailer Rentals
+0a749da3be0841cca641fb70addcae9a	50.08030	-125.30701	9	Strikers Welding & Fabrication Ltd.
+0bc88aa3b50d4a148e590fd65f5ba277	54.51714	-128.59452	3	Palmer Construction
+0c2b05e15ec74633b15cbabac4a22770	54.06055	-128.68582	3	Streamline Mechanical LP
+0d76f1cbd68a4e5299c98e072d6dc2ad	50.04479	-125.27207	9	Noboco Styro Containers Ltd
+0dd14859086243e1a544ef318f1bb222	54.51283	-128.57948	3	Irly Building Centre
+0e2e2f74d3874e4b974342de4b115559	54.51263	-128.58877	9	Finning Canada
+0eec72ce73d54d2db60857e3dc1948a1	50.02977	-125.27483	9	SMS Equipment Inc.
+174e97f8bc7946daa79d1f10d6c4ccf8	54.40058	-126.64595	9	Blastpro Construction
+187d4f4c356446e2a3c4de576da4cc95	50.02939	-125.26619	3	Windsor Plywood
+1a94333738f74f3ebbbb9ce71cfda237	54.06210	-128.68627	9	Acklands-Grainger **relocated to 724 Commercial Ave**
+1d8a176906654354bf1eb1ba0233374a	54.49305	-128.58079	9	Nino's Arc and Spark
+1db7295bea20471d94db232ecda33cba	54.52573	-128.52937	9	Wajax
+23773054c80642af8dc3b351209bd2d2	54.37578	-126.72409	9	D H Manufacturing
+29edf90d39144e3098cc870b29908c6f	54.51299	-128.61056	9	Johnny's Welding
+2aaee086648c4fb1b24b4b96993838b3	54.52440	-128.53156	9	Inland
+2ac5216bc9b843389ed5c318753e84ac	54.05902	-128.68777	9	Leavitt Machinery - Fred's Equipment
+31d123971fde4108b304eb803d06f4a9	50.58740	-127.08274	3	Windsor Plywood
+367cf0fa5dbf4257a3023199ceb23202	54.51710	-128.60766	9	Silvertip Promotions
+36e7c0ceff1049eab75e773b7c26af7d	54.89626	-127.26749	9	Titan Diamond Drilling Ltd
+377e85a1d73a4ce4a50e223afe51431f	50.08159	-125.30834	8	Island Sandblast and Paint
+3a5e057789a64fde9f2b211de12ded6c	50.08186	-125.31084	9	Campbell River Netloft Ltd
+3b587e43bc014fda9b358237f5d7bd14	50.62880	-127.01201	9	Sointula Co-Op Gas Station
+3c2e03e3dd5846bbb5f79e7d702318a7	54.77623	-127.14279	9	Northern Metals Fabricating & Machining LTD
+3c5d03772b014af3a88815d8d2d823f2	54.51006	-128.54743	3	Haworth Plumbing
+3d04d36e80b74d5eb3f3fc3f49629bc6	54.39738	-126.63964	5	Buck Creek Express
+3d49b9eb830b4f9cb3cc995a6e19321b	54.74909	-127.07013	3	Alpine Wiring Ltd
+44eb3609544d4fa998795e4fb4b88093	50.00261	-125.23576	5	Coastal Seatrucking Svc Ltd
+45dc8b8dbcd3445aa80684d14829dfbb	54.51464	-128.61899	9	Western Equipment Ltd.
+478d8a03b6854fd1b39b12d6ffa473fa	54.75652	-127.10216	9	Starmaker Custom Welding and Fabrication
+4d1123104ac245b9943c3ccec7bf50c9	54.39469	-126.66403	9	Motion
+5076133ff6bf487f9816974fc1f50907	54.21672	-125.76669	9	Tahtsa Timber Ltd
+5352fd89fa32470bb25007bc28224ef9	54.78134	-127.18084	3	Bulkley Electric
+54877751a146439489e374830c442cb0	50.71730	-127.47676	5	Central Coast Marine Services
+557cf1760b9140b78b0815eb731a7f62	54.51551	-128.58087	4	Aqua Clear Bottlers
+5c265dea81d8470aa1d1e9f0e0377931	54.52314	-128.53556	5	Big River Distributors
+5cc7dcb3872c4d33a36742a66efbc478	54.39902	-126.65281	5	Buck Creek Express
+62e676e5fd8046ea8767dafbdb1b5a87	54.39928	-126.66744	9	SMS Equipment Inc
+6808ca7abe7a42f1bfecb9b9db009828	54.06138	-128.68512	5	WESCO Distribution
+69d87166556843b38c69fac6d984edbf	50.01956	-125.35366	5	Ol Sewide Trucking
+6ae6ac7eb5614d42a43c344aadbd1801	50.69765	-127.47674	9	JM's Mobile Welding Inc.
+74aedcb3caba4fcf8545f8b4704867cb	54.22489	-125.76168	3	Starland Supply (2000) Ltd
+83d2ca7b9f404cfc8c486ac285bbd57f	54.51965	-128.64306	3	Terrace Redi-Mix Ltd
+90d15d5a88d9449ba03b9a80296614cc	54.06103	-128.64202	9	NCS Fluid Handling Systems Inc.
+910f8d1204f24b5c959c2fb16b26cec2	54.52257	-128.53703	5	Van-Kam Freightways
+957dc192c36640bd9cdfb7ae6290b6c0	50.01650	-125.37336	3	Brown Bros Painting
+978e510416784840b2183bf155e2bfd3	54.07025	-128.65040	3	Thermal Jacket Insulation
+9fe38cae3d11466b94a0a29c1a9aca16	54.77060	-127.14657	9	SPS MINING SUPPLIES
+a1a096fbafbc473da5433998329fa070	54.76559	-127.14367	3	Brandt Tractor Ltd
+a784475e605e4ef3819cf2040b436385	50.04671	-125.27370	5	Az-Tec Freight
+af290e0d37b54459bcae86a6f403d23b	50.56805	-127.02533	9	KNL Metalworks
+b2e1cb5f62034139bbdecb3387f381de	54.78595	-127.16859	3	Priority Vac
+c6857a5024a245b0ac33613d65ff2936	50.57966	-126.92068	9	BC Bud Rub
+cb32df3040c84034b5796940c4c964b5	54.51336	-128.60311	3	Convoy Supply Ltd.
+d1b9b2ffe16e43c4abdadcfe50ce069e	50.11859	-125.38288	5	Marine Link Transportation
+d332920d6fbb4fc2905b3f98b9038281	50.04023	-125.26718	8	Phoenix Enterprises Sandblasting
+d43409bce2484c3f82356fe57d17315c	54.39723	-126.66107	9	Northwest Fuels Ltd
+d45420a42b1a46479485b368c4b836f5	50.71877	-127.49214	3	Port Hardy Building Supply
+d677fad194104ab1b6a74bae2d2f78ba	54.51716	-128.59156	5	Purolator Quick Pick-Up
+e176be7f6af14a1b963954a0de38a241	54.38486	-126.72403	9	Canfor - Houston
+e3c3c325a88d490c8e9ee32b9825b87a	50.03084	-125.26311	4	Enex Fuels - Campbell River Esso Cardlock Truck Stop
+e4225d1a77fb4220a95f5b18cbc3414f	50.68476	-127.42968	9	Westport Welding & Fabrication
+e46d6bddba364127831172b40d8915e7	54.57460	-128.65571	3	Double D Drilling Ltd
+f03312f0d5c140edab6ba91d7b0ee5c6	50.72177	-127.50657	9	J D Petroleum
+f1def98d36e04c3c8c3633f23c1cf0f0	54.39541	-126.66199	3	Castle Building Centre
+f66d32cca35f4d7fa3eda224c11e0fc2	54.50304	-128.51644	5	Spirit Bear Express Courier & Hotshot Services
+f98c0f1cc8b04195a5666293772c5648	54.39969	-126.64517	3	Tower Communications Ltd
+fa656e451b354566bca58810271bc355	50.02858	-125.26958	5	Comox Pacific Express
+fa8f17689d8941f4b3b3e5086b18ac4c	50.08723	-125.31194	5	Lomak Bulk Carriers Corporation
+fad99d68cf9846c98fa505fda693ed48	54.51324	-128.61665	4	Rudon Hydraulics
+]=]

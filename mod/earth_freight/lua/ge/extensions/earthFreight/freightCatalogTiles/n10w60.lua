@@ -1,0 +1,41 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+03568cdbd9124f25a9f961a58c9156e2	13.11622	-59.57667	5	ASAP Transport Services
+04a0ea3010df4895a7761e3a1631532f	13.10291	-59.62356	9	Tropical Battery Barbados
+06c94657fa4f4b4fa5786a8c5603b1e9	13.12191	-59.62155	5	Marine Trading Limited
+090be36caee244f4850459f292f69a29	13.12404	-59.62370	5	Universal Mailbox Services
+0aa3af4b3f924b6d8fec114c98d85e78	13.12983	-59.61018	9	Modern Furniture Market Place
+0d388a43c36e4210a6bedbcdb2691cdc	13.14619	-59.60532	9	R P I Recycling Preparation Inc
+1c0b561dc26049a0b185de84fc60caaa	13.10911	-59.62549	6	Eric Hassel Shipping Ltd
+1c64f5981c794dfaad21dbb59d3882da	13.11955	-59.62021	3	Home and Garden Shop
+2b263e428b61465fb8c621853ed63b73	13.14703	-59.59272	9	Walkers World Barbados
+2cc470fdbfe747e1a4bae63438f2f009	13.07027	-59.54659	3	Xquisite Flooring Soulutions
+37f24fd1f84440ee897e24dd03f291ed	13.09974	-59.61238	5	West Tech Shipping
+3ce494a9880b4de39e21978f019eff56	13.13356	-59.58418	4	Armstrong Health Care Inc.
+459a592f1f4046b29b5fff219763d4f1	13.06627	-59.52696	5	BajanPack
+48bb084006e646bc9f16d4ef3634f522	13.09001	-59.58001	9	Equip4you
+58df0a53d10549d0a8c49d995d9f083a	13.10658	-59.61962	5	Myshippingaddress
+5ae3521a6f2547bbad4d673fa441e684	13.13369	-59.57952	9	SDRR Hydraulic & Industrial Spares Inc.
+5d1df4d85fff4d00948fbce1f8a070a8	13.09966	-59.62457	9	Oran Limited
+5df2ddedffd04dec8c23eebd069d9f9d	13.10132	-59.62247	6	Laparkan (Barbados) Ltd
+5f384a754bf24be8a03e5166e761144f	13.10000	-59.61670	5	Laparkan Shipping
+765f26cc83994118b5313f49c742c513	13.10602	-59.58074	5	CARGO BGI
+77cfe842e1874e509dc218f38af9922e	13.13236	-59.58546	9	ALVASCO (Barbados) Ltd.
+84525d8aabef47d8a97604797faf6662	13.08175	-59.53625	9	Barbados Bottling Co. BBC
+8c88b5ba604b47e2bd1a7ac0ab73aa61	13.09952	-59.57866	9	The Pine Hill Dairy
+91a6fd2fd91c4136a2b557e948771796	13.10250	-59.54334	8	Powder Coating Inc
+9d00e691304d4d548b23acd49bf77ba8	13.13224	-59.60572	5	MyBox USA
+a991ba5eb0174508b1f25e54381a15a3	13.13624	-59.46710	3	Vision Equipment Supply Ltd
+b2a7e9c3a64c4184be173bb5aade34fe	13.11605	-59.57489	3	Frontline Trading
+b413ba52bb24452b8ab4a2a794921850	13.09638	-59.61049	9	Emtage Electric Co Ltd
+be2954b567a64373ba426ff3807466f8	13.06559	-59.55068	5	Jet Express Freight
+bf484dcfe3464469b2d9de628adc42f1	13.13074	-59.62360	3	ODB Freighting Services
+c1405181a2cd442ca76cfd174a00124b	13.06446	-59.53503	5	Talco Trucking
+c68157ec3cb44020ac8f80fd955d7dc5	13.09846	-59.62332	9	Tropical Art Glass
+cf905482a189447fa9246fdf43fc9362	13.08281	-59.60739	3	Exotic Woods
+dfd67ae7b1354b17887d8ed5381ab12e	13.12067	-59.62717	5	Calvin Alkins Customs Services Inc
+e2728dcf036d401dbd8a3ea64f44adc3	13.11898	-59.54266	6	Michael Greaves Associates (Barbados) Inc
+ef4c79ac6473476a8d18f49e14f97932	13.22725	-59.63315	9	Demetalworks
+efdf8c7da301453fac67c1c92a706108	13.10291	-59.62356	5	CARGO BGI
+fcddc897804b49b4a03c8332bcb57d79	13.15577	-59.60080	3	BRC West Indies Limited
+]=]

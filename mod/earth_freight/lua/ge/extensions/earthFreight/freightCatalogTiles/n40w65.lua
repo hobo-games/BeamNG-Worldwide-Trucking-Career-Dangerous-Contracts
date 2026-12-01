@@ -1,0 +1,203 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+000d71a4515042be8194a76c3b091fc8	44.70204	-63.58988	9	Hose & Fittings Canada
+0212d8db920a4f7ead7277ac7c0f639d	44.70049	-63.58839	3	Master Group Ltd
+02edcb78bb5544c68fa400923422d00a	44.96958	-63.52047	9	Tank Doctor Aquatic Systems
+02f7a1a333b240bc8b05d1a9df1de47c	44.76873	-63.76536	5	National Priority Express
+032a6023dafc4f0f9fd157e11b026d48	44.65183	-63.57551	5	Kuehne & Nagel Ltd
+0349e35d03174538811bc00579b1b466	44.38402	-64.51629	5	Chester Basin Transport
+03641c1e3de5428d9e3cf9f22498d8e3	44.70533	-63.59367	9	Berendsen Fluid Power
+03dfdd4e01754e3b8058703407a86895	44.70267	-63.59747	3	CP Distributors Ltd
+04dba4252436436b8af3aaf4be204304	44.30298	-64.52393	9	Atlantic Welding and Millwright Services Ltd
+058a5281d314426b880ab63c94d00db4	44.69768	-63.58409	3	Total Gas & the Fire Place Ltd
+05a0269355e4484f8d94a31d137760ef	44.70775	-63.60911	9	Motion
+05b0d027b23b43a8aafc4c7aacafc99b	44.71115	-63.58844	9	Mill Supply
+062583fa132c462ebecad284fc951fa5	44.71289	-63.71772	5	Anytime Freight Service
+070aecf5649749eaa08d6cab01f08226	44.98582	-64.78691	9	Holmestead Cheese Sales Inc.
+078ff6359ed1445daf59a2f4b23393a5	44.38862	-64.53851	9	L&B Electric
+07f8dc649d114e3fbd113be855276207	44.95707	-63.51974	9	GNS Equipment Rentals
+08c0f7873f5a4742847689e3d59656be	44.87056	-63.53491	5	Cargojet
+08c982cf01734025af02531f2bd2594f	44.72399	-63.73748	5	Topaz Transport Inc.
+09e371f8fa4d4c99b999f1ec904d3a0b	44.70231	-63.59078	3	Vintage Mouldings Ltd.
+0a4456fe59244d788055c2c87a85779f	44.64737	-63.66365	9	SpiceKit
+0b888c71c691404faab7dfaae284b0bb	44.71266	-63.57746	5	Fastfrate
+0cd47be9a9334362a9f1593e96dd7ad7	44.75965	-63.65197	9	Cozy Fuels
+0d031b66cb11445aa4817581dc3d2d14	44.37571	-64.30797	9	Ocean Gear Inc
+0d0e09b363334d29b3d51f381627c84d	44.64332	-63.57831	9	International Oilfield Training Solutions Ltd
+0d5ea600814d42dd994bc5491a34d338	44.67632	-63.58685	9	Wood R J & Associates Ltd
+0d76a3c202aa4e30a15d548584d15a8c	44.61049	-63.49443	9	Jewellery Designs by Heather
+10f4183d1c4e405a8c755b3c3844d03c	44.66172	-63.48654	3	Expert Crack & Concrete Repairs
+11f92a8c9ec04382b7cb6a07b77c2cff	44.77766	-63.69039	3	Capital Flooring
+12bcb8be358047fb86326f48ac92d512	44.75713	-63.57320	5	Worldwide Perishables Canada Co
+141649c583ea44ff80c941615154d6de	44.70447	-63.61015	9	Omnitech
+14e1e31905e245a9a81f5b3fab070472	44.99513	-64.13850	9	Spisani Designs
+151e477dfbc54d59bb2757632f323a68	44.68312	-63.50847	3	Mike Mader Electrical Contracting
+1524b881343244a5b096ac10f9025b3a	44.33405	-64.52316	3	JBM Plumbing & Heating Ltd
+15c5a845857f4ebabb5fd235979b0468	44.70382	-63.85846	5	The UPS Store
+16a0fe506c334e4f8d9dcc1783d3a96f	44.68546	-63.56753	3	KAZ Construction
+17326e0c1411489f9e65d4ca2ab48ac4	44.79069	-63.68868	3	JD Burns Mechanical & Appliance Repair
+19bb6f35b76549a19a9ced5dec3cf17f	44.77748	-63.60376	3	Tartan Hardwood Flooring Refinishing & Installation
+1ab25ad963034931b6bf532111fb0d3c	44.37960	-64.52947	3	Langille's Plumbing & Heating Ltd
+1aecd31bb9a141d48c3ec9e0fd36ecda	44.70983	-63.60890	5	Mackie Moving Systems Nova Scotia
+1b260102e32f4ef4b3b18521762e63f1	44.60802	-63.46899	5	Azimut BV Inc
+1c9ccc34b53649a18a73eb638c1af68c	44.70377	-63.86127	3	RONA Tantallon
+1c9e5c21d5ba47aba192066ce8840706	44.66216	-63.61945	3	Colorworks Decorating Centre
+1cd4310bca614485ade824385cf07a7d	44.63121	-63.61365	3	Emerald Interiors
+1d1bc0447860489884db512e9e4b3118	44.68910	-63.87892	9	Bay Equipment Rentals Sales and Service
+22ab0fed348b4a3aadddadecf278a1c7	44.51169	-63.79541	9	Babco Welding and Fabrication Ltd.
+22d9e66aa57c4862b28d91c8088e838a	44.69973	-63.58698	9	MCS Sanitation
+2327b58aa12247fb83cbc66b775da681	44.70159	-63.49458	3	Aim Pumps&Filtration
+23549acad0714f67b838170494b3af84	44.80331	-63.72204	9	Pesca Royale Trawls Ltd.
+236ae0b1ee39434ebbc0eebb8b0d96a9	44.97933	-64.12975	3	Swinamer's Home Building Centre
+2410e933be4940a6811e9de177272ebe	44.63161	-63.62026	9	Caster-Rack Systems
+24c73d89a33446788711a7d0343034fc	44.70731	-63.59356	5	Bhura Gill Trucking
+25a9f226cc5844598791f5c3fa59d203	44.59444	-63.63573	3	Hard Rock Demolition
+25aa1ee5d183448097c2449dc6fd202f	44.70395	-63.85487	4	B F Consulting Materials Handling
+28d5522af62147f48ba136c2d446ed3d	44.64615	-63.67492	3	Bayers Lake Decorating Centre
+2c55a9924616443cbdaf0927b7076cf2	44.37753	-64.52022	9	Pro-Oceanus Systems
+2c5dbcad65744d89815d93bc595b4527	44.58153	-63.64226	8	Magic Solutions Powder Coating, Sandblasting and Painting
+2e54fabee06a43bfa9e19ee32b12768b	44.70278	-63.58659	5	Bax Global
+2e5b138f96964795b305eee7c20f5086	44.96434	-64.20708	9	Avon River Metalworks
+2ec9586120aa4d83a9932a4cbb30a7ed	44.37682	-64.31871	3	Heritage Landscape Services
+31ef2a1ab07a45228de86795ef61f627	44.33156	-64.53520	3	Greg Anthony's Burner & Plumbing Services
+3218072a2be44739adf7783ead55d829	44.71540	-63.60466	5	Purolator Inc.
+3620451730594f24a8199ce089ca662d	44.73406	-63.77716	9	Wilson Titanium Products Ltd
+36aae12b766349238531dc74161dc7cd	44.76097	-63.65550	5	Atship Services Ltd
+3e277b9b352741559fcf2721c91e3fcd	44.59985	-64.26803	9	South Shore Sand & Gravel
+412167e69f4040d79fd672f53ec12ed6	44.71580	-63.83134	9	IMP Electronics Systems
+4123529f4d7748f2bb861e49b1a69d33	44.70120	-63.68601	5	Atlantic Resources Partnership
+43502828f3f744a19ef29013ba8403fb	44.53095	-64.69351	3	Maders' Refrigeration & A/c Ltd
+43692863896240598be96cfa6c113658	44.76312	-63.69032	5	Fastside Atlantic Shipping
+461f9de9d1e64c48a39d1a95ce2851e6	44.53975	-63.64411	9	Shoreline Mechanical Sales
+46971f6b95c34e20a324e879ab77f494	44.50843	-63.63951	9	Seaside Metalworks
+479c47c98a914d0b8dcdfa93b2663ffb	44.66738	-63.48573	3	Xcel Landscaping
+48491dc27ede4f3eaacd1799d9ad634f	44.60431	-63.45781	3	Companion Roofing
+48726638252f44daa5215a875957dc7c	44.70668	-63.61382	4	Aramark
+498c65ca78b94a058bbb6a658344fba2	44.44353	-64.57704	3	J A Turner and Sons 2012
+4fe7c340e7244f8b8083ac645d138d87	44.64288	-63.66232	9	AE Supply & Vending Partners
+51e7a15128f148e5a82b3393cf834c2b	44.80325	-63.72214	9	Evolved Metalwork
+5243a88bca8f414ea2518bdffe94552d	44.44853	-64.38112	3	Lawrence Veinotte Enterprises
+54c7b91921ea4da98c9a7f3937b298dd	44.70916	-63.59970	5	Atlantic Tiltload Limited
+591f222f4f884bb68045719783e041ae	44.65755	-63.54074	5	MF Courier
+5a676cb1b8d344c8b720556ade3079bc	44.60007	-64.63482	9	DL Metal Fabrication
+5c8852fe314b4a719d71ee35af7599ba	44.97362	-63.47631	9	AIM Recycling Elmsdale
+5cbe03369eb34abda46a77f038fd5401	44.68910	-63.87944	9	Kullaloo Canada
+5ee7be08ab334f14b5058a7600927e21	44.48678	-63.60874	9	Clements Metal Works
+602985160c384b67912ea6f1c8b4ac59	44.65701	-63.63329	5	Quicksilver Courier
+6159ff2ef61649f9b2bf397775fd2a98	44.67627	-63.78231	9	The Flogging Forge
+61b90863f1b34d9fa7dade8f43dd9ab2	44.64691	-63.57152	5	Schenker of Canada Ltd
+65fa0b802fda44199c2120ae1d0003f1	44.37639	-64.30521	9	LMR Communications Ltd
+682881aaaf3848c8a97027887fda89e8	44.29852	-64.32270	9	Bestobell AquaTronix
+68e579ed6a354a3f80debfec6ea3ebda	44.66913	-63.57643	5	Canada Cold Logistics
+69b5e3b54ccc44daaf1235b61e003a18	44.87840	-63.52178	5	Halifax Air Canada Cargo
+6c7f8627f35b4679b9c7b72275b444c1	44.98225	-64.17090	3	New Valley Homes
+6ddad77853c745728f278f9f198a684e	44.72564	-63.71981	3	Bergman Concrete
+70755676dfe44211bfb4417c6dc82140	44.97639	-63.51315	9	Copart - Halifax
+70b9a4c6376b4688b50988ea8562876a	44.70383	-63.86119	3	Pro Desk at RONA
+74825b2141ba4905bdd7e4e95361c5c3	44.98745	-64.00109	10	Tidal Wave Water
+759557b90ebe49569034de0866a80644	44.69463	-63.45579	9	Dura-Tech Industrial and Marine
+75e49e6957ba4d4ca983cba6f9e2a140	44.64681	-63.57262	5	Protos Shipping Ltd
+786eb26da5fa48bca4341c03210113ea	44.91199	-63.77933	5	Trination Transport Inc
+7b835d865d0d434a9b5d48b335217dcb	44.71899	-63.71501	9	Inventive Marine Products
+7bb33fab9ba64f6090c30368c7c9ae85	44.74770	-63.80021	9	Clearview Window Films
+7e836b8549c248fe9ae96e2a2243c14f	44.40360	-64.55067	9	South Shore Truck Centre
+7fb3b8591f604e2787cfa09a9d3bff51	44.97928	-64.13016	3	Spence Aggregates Ltd
+80446cc17faf4ffbb324f2501dba6969	44.58884	-64.06868	9	Vale Packaging Ltd
+8246aa43f64641219d65ab3bac68cc6d	44.81235	-63.76140	9	Five Star Metals Inc.
+831df6e4329e4dc5ac1f3cc26a4fe337	44.70088	-63.60625	5	Friends Transport
+836074d8d0a144d8aedb943ce2311304	44.71131	-63.57399	4	Containers Unlimited
+8362e17f06a54374aa87795c1c1e11d9	44.71901	-63.71363	9	Frito-Lay Company
+84945dcc7aa94d4bacabc29fab30feb2	44.70854	-63.60210	5	Day & Ross Freight
+84e6d03dd8454ca494567fad449496a9	44.51709	-63.77416	3	DSW Metal Roof Specialties Inc.
+867514634b2d4419b82e5f037dac3bdd	44.93711	-64.19130	8	Perfect Powder Coating
+881eeb08364748d2b45fbd1778b4ecab	44.98439	-63.48537	9	The Shaw Group Limited
+888c58121bd440e4b7db3689c09a9f10	44.67379	-63.60442	5	Marener Industries Ltd
+8a9bd29b1dc44451b9bb8da4f729d289	44.67701	-63.81465	5	UPS Access Point location
+8f35a03f26cf48bd89bb600a2cf310fe	44.62110	-63.48072	5	Hodgson Trucking Ltd
+8f4bd5c0700f4ba79f60eb77ab8a7bc5	44.71328	-63.58491	5	Saybolt Canada-a Div of Core Laboratories CanLtd
+8fcba0fbfb0542369ccbaee01e400438	44.71545	-63.71674	5	Slh Transport Inc
+902bb40daa3944a8bd2b19434f5ef38c	44.71623	-63.58054	1	Premiere Van Lines Moving Company Halifax
+92647c6ba12f45b781c71e31f39b4649	44.95761	-64.05493	9	Spence Aggregates Ltd
+92eb3e0f8ced413b83b91a795cc5958c	44.71353	-63.56525	13	The Brick Distribution Centre
+9350f0bdcd9f4beb86b5ec71b4ebb53b	44.72416	-63.57136	5	DHL Express ServicePoint
+937c221b78084b58acdd2c12fa269338	44.64080	-63.57494	5	UPS Access Point location
+960f2208aec5491b855d6b6ba76ddc0f	44.70378	-63.81501	9	Everwood Ave Brew Shop
+9627333fec4c49658b2ec3b8a71f3824	44.52199	-63.54096	3	Dempsey's Hardwood Refinishing
+9b9927e359db46f6a066af06ee7c35c8	44.47728	-64.58296	3	Bricks & Stones Landscape Design Ltd
+9f29a6fa5e9e4781b1ece109155d8b26	44.71540	-63.71520	5	Seaway Distributors Ltd
+a0225b49b0e24b9f9437f161ff9d4bde	44.54415	-64.71684	5	Holland's Carriers Limited
+a070471920d6402ab1f59b15e4b4929a	44.79674	-63.73882	3	MCR Building Supplies Ltd Halifax
+a232e0077a8f41f2b58bbcdad8d0707e	44.71564	-63.60400	1	Two Men and a Truck Moving and Storage
+a2532d4c20ed49bfb28d2a7c7393986f	44.65415	-63.63173	5	UPS Access Point location
+a26df088be4d487bb74b814ba69ecea6	44.73733	-64.45688	9	Scotian Ironworks
+a3ad067c155a428c9003c8c300383d21	44.99862	-64.93114	3	Fraser's Pro Home Centre
+a411ddd2b83b411ab756ab3b5f444a81	44.59217	-64.26646	3	Kwyet Waters And Properties
+a422ac33ab9142d9b31760dc786440b3	44.97734	-63.49413	9	Hellbound Custom Cycles
+a5ce42747226473b935db0166ff610da	44.70825	-63.47765	3	Willis Plumbing & Heating
+a77b742c8db74c0e8382e9a8d9e7d52e	44.70790	-63.58157	13	Vanfax
+a8a8b89be27d49f7b8e244608151b043	44.69225	-63.58781	1	Canada Moving
+a8c1197d07c34d9ab0130d6b7ecf7212	44.78664	-63.70824	3	Deck Tech Ltd
+a92c0ac98fc7487394bfb4e6a7f41755	44.85993	-63.80602	9	Superior Power Products
+a9823e934c934a03a9905c6275198319	44.69448	-63.50004	6	Euro Transport
+aa455bcfd53749b6969578dec4d7d692	44.60247	-63.67500	5	Bhatia Freight Services Inc.
+ab955eac396845f1a9cc073b9e99f293	44.70567	-63.61311	5	SCI White Glove
+abdcfa1196b24a13b14d90b121f079b3	44.70676	-63.59888	5	Purolator
+abf825a7db2d4e42b9addf19560c21ff	44.67753	-63.92098	9	Wimberly Flutes
+b0f95b9c3a22412ca0ddbef66c3daa54	44.66665	-63.62795	5	Cerescorp Co
+b2423d31a14a441b90ae2dc27e701334	44.70366	-63.59967	5	Trebley Warehousing Ltd
+b526eb5db1b549eaad5d3bf4dd2e9f42	44.68570	-63.86086	9	Beachcomber Enterprises Ltd
+b6932521ae934cfd87ac4ee82b51f2b5	44.98733	-64.95004	9	Brown's Auto Salvage Ltd
+b6b8e2e82db6488cbf556f9fd65fb68e	44.69543	-63.58771	5	Guysborough Transfer Ltd
+b97513b269c443a3ba2b876b8f2449b4	44.61316	-63.61649	4	Atlantic Automatic Sprinklers
+ba748e42c2f7423c8b255d255c7e8fc6	44.56923	-64.26123	9	Hawboldt Industries
+bd57cd46b3464f2c80fbc7fbee2569ac	44.99391	-64.12097	9	XL Truck and Equipment Services Ltd
+bf5877494fb549d6b0b3bd55039ece56	44.68619	-63.42423	4	Bluenose Well Drilling
+bf6a67804efc47a38e5b120dee944531	44.98441	-64.94846	3	Topline Equipment & Tool Servicing
+c019f4683f474d6db459eed8ef04f49e	44.70688	-63.61349	5	Karlo Corporation Marine Group
+c186f7ceb2354664a061dc05ea55c8e7	44.85293	-63.55427	3	Maritime Fence
+c55c30a0c0504c9f82ddb6e587e793b6	44.83158	-62.62427	5	Hawes Trucking & Excavating Ltd
+c570e2b4339d4ce2a642000573ed95f2	44.64715	-63.57214	5	Kuehne & Nagel Ltd
+c6f185bed8cf4fc581edec4203f1b20a	44.77840	-63.62937	5	ARJ Logistics
+c7b92b6afc41482fa1c6668479da7cde	44.01167	-64.72736	3	J & H Industries Ltd
+ced4d84042de4a4f860b54f2f439f253	44.66129	-63.48779	9	Lorraine Elizabeth Designs
+cfa2899621144edaa6b21a796f459e88	44.76648	-63.23688	9	Atlantic Vacuflo
+d031038e1c2c4405b633dcf848c5c800	44.39947	-64.48810	9	BMI
+d10992c66ce541b599d8c9c40069126c	44.65415	-63.54540	13	Benji's Bargain
+d438d4a425194f7fb4ea2eae5e7204cd	44.69720	-63.59124	5	TDR Transportation and Logistics
+d5a12705ad2949f0afbe9887e13aba87	44.50850	-63.79846	3	Avalon Wood Energy Systems
+d6838890ea1e4b07b3c39817580259b9	44.81697	-63.74310	3	Macdougall Carpentry
+d8bc111256b344adb1f312a3c695c2ec	44.69633	-63.58137	5	DSV
+d92af30a0f4e416f99f3183697959497	44.78241	-63.17233	9	Darr Welding & Fabricating
+d9a35210faac48d685e9f6a8ebba8a9d	44.74928	-63.33095	9	Anchored Ironworks Ltd.
+dbdbb5dcd0b44363be869f3983908d46	44.37588	-64.32826	3	De Mone Monuments & Granite
+df37a66012b04d29938d1b37a73365ec	44.68500	-63.59003	5	Canadiantruckers.Com
+e0279a11f0c442d1a331f87c1b57975c	44.55492	-64.24955	9	South Shore Metalworks
+e158d4dd9e6f42299813771e970a9a96	44.70908	-63.61288	5	Medic Delivery Services Ltd
+e1f85bb44ff044aeb69dd57d9bc16d2b	44.71693	-63.60052	8	Versa Coatings
+e22f6a9e224746a688cef0db5f28fe2b	44.73216	-63.65762	5	Ab Rawal Transport Inc.
+e2cfc23f73a94201811770d37467535c	44.70568	-63.59377	1	Office Move Pro
+e2d46baae2b64c83838116b8dcc55d56	44.96523	-64.10043	9	Nova International Ltd
+e392daa712494e6085abeb42affda83a	44.65558	-63.74596	3	Kuka and Sons Roofing
+e462d927227c4caabec153cb2bb9f979	44.80293	-63.72265	3	Wise Cracks Concrete Technologies Inc
+e4ab8eab738645e9a4925c0d70955c39	44.44891	-64.40821	3	Castle Building Centres
+e4e4d05bf43145ae8a1112552cae0e5d	44.37976	-64.31693	9	Rikjak Construction Ltd
+e561f8ebecb6419b87596d79064d46c9	44.62100	-63.42175	5	JM property service
+e5d5c6c7bcd64e1fb33e04ca9345901a	44.64349	-63.31819	4	Baileys Plastic Fabrication
+e60611e8a5c34a17ad96a63794e72209	44.41264	-64.56439	3	Stonewrights Crafted Stone Surfaces
+e64ae3298835425d89805c919d876954	44.65273	-63.64141	5	Xtra Transporter Inc.
+e9090185b6394753a7ffaec69b43c03c	44.70533	-63.60526	5	Bestway Pro Can Trucking Services Ltd.
+e943046b17ca41369c4734a81b9560d1	44.80199	-63.71439	3	Gary's Plumbing & Heating Ltd
+ed4be956e1144f0d85380a13c221eb8f	44.64091	-63.58421	5	Matt Maillot
+edb0c8f83e8f4dfab0c654fa585b8952	44.72225	-63.56065	13	SOPREMA Dartmouth
+edb3246f070c4cbcab625d3fc81f162e	44.57663	-63.57538	3	Ground Force Property Svc
+ee76eee75b3b4c6488a20e97b88c1842	44.65253	-63.28874	9	607 Audio
+eeea93cca9e048658cf41e1baef56b00	44.05216	-64.69651	9	Northfield Supply & Equipment
+f3f27db8b7504682ab7ad3027f60d1fa	44.70869	-63.59046	5	GTL Transportation
+f616782ffa594f6385c1b3c53f6fff5a	44.36502	-64.47613	3	Ocean Green Property Management Ltd
+f74cd20915d74bf29f19c417df2ad934	44.64340	-63.57693	5	Atlantic Custom Brokers Ltd
+f8e8aaeb34c14e6b8c85d2592c13c0dc	44.72921	-63.74941	5	Royal Containers
+fb4d265016a1464fa3658d62ed271455	44.70058	-63.48702	3	J & R Concrete
+fbcc11a04d66453b901ffa05a7c0fd39	44.97493	-63.47530	3	Molnar Welding And Machine Shop Ltd
+fcb45a5834084a9ca560c5d357ddf200	44.63273	-63.56808	5	PSA Halifax
+fd0a72eb19ce4327be63d75b179f8b48	44.92146	-63.86150	9	Smoke on The Water
+]=]

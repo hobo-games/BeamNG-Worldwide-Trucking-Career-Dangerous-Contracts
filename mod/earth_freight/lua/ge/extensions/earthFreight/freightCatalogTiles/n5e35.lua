@@ -1,0 +1,74 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+00106f5824724602bf4c385e6f03898d	9.00403	38.79012	9	Addis opal and Gemstone
+019846338c404ff1a41820231f1e3bec	8.99602	38.76649	5	DMT Business and Logistics
+022c8fad16714ea5bd2312c4f0165590	9.06631	38.88944	9	Phetros Metal and Aluminium Work
+0bd82d7c8f67465a9edf2fdd1699df9a	9.00842	38.74068	5	Godana Freight
+0c6bf4f82ffe4f13bee666743bd238a3	9.00845	38.82218	5	Ethiochinet
+0d7c7badb6db44539a44eaf698cbdaf3	9.02208	38.81510	3	Ahadu finishing
+1391b0fc3ca04819b032c1cd786c6c13	9.00888	38.70108	9	ABDI MOTOR
+15710ac38a314106a822c20b3f4e1b79	5.68533	38.25078	9	Metal and Wood Upcycle Furniture
+15f2049b32914dcb8fc722272797dc1b	8.79997	38.89977	9	Habesha Steel Mills Plc
+16fa73934be44eefa28ab46521202827	9.01801	38.75702	9	Maraki
+17a73339611641f48d77a932729c6e60	8.99679	38.78645	9	Titan Trading Plc
+189c3c8a299d40fba850530d19983888	9.01106	38.74874	12	Mexico Square St.
+216c1f1cf0444d7dbad91613a7f65b0e	9.01619	38.79066	5	Across Express
+24a5c881249847b0b05f0b5a2eae15a8	9.03105	38.73797	3	Nik Re-Bar and Corrugated Iron Sheets / ንቅ የአርማታ ብረታ ብረት እና የቤት ክዳን ቆርቆሮ
+27bb6d6e33a7455db33d9d4d9e9eb9b6	8.98629	38.76846	5	Rakab Trading PLC
+2a8f3d25b72248edb42cb3b40fb6bee9	9.00432	38.81167	9	Habcore Engineering P L C
+32594aed42914ed3b88aa5f01020fb95	8.98806	38.79051	5	Wanza Logistics
+331f955495c941c3a5164cfa99090063	9.09507	38.91243	9	Mns Manufacturing Plc
+35e76de691804a1ba3a8c5949da20814	8.96585	38.76541	9	Trio Craft plc
+374d54b7e06d4af89d5a6d7b92e4e3e6	8.99036	38.78247	9	Maleda Foam
+37be404acff14579b561e3bcab273c3c	9.02105	38.79227	3	Hana Home Granite and Ceramics
+3b6c44103b084433a84e3acf0c0d20b7	8.98233	38.76481	5	Victory Logistic and Trading
+42a46907899b4e69b01dd6c32f0a103b	9.05903	38.73677	5	YASE Trading PLC
+4568486646b64e888577b6c7bf76f8da	9.03384	38.74620	5	Harvest General Trading
+466832b84cd149e3b9aaebe3a7324c23	8.99500	38.76530	5	GPS Express
+480143a27faa46c0bf786c7bf735e3c8	9.01406	38.74731	3	Ten Tools
+48228d1b7ca1458a9afc23145701d35b	8.99164	38.78331	5	Next General Trading
+494c59262f8546d790f07d75ea45fd74	9.00989	38.80384	9	Nyala Motors Headquarters | ኒያላ ሞተርስ ዋና መሥሪያ ቤት
+4a11f3a72e2d41be9e8c4ca76768bf29	9.03436	38.74578	5	Admas Freight Forwarder
+4e235ac1a58e4bc189dafd32a37ac806	8.99696	38.78713	6	Woye Transport
+53dd7b7f05694863a29a4c45d520bfa8	9.01453	38.83154	3	Alp Granite and Marble
+573d1b2684504726826871d89ecb4d3b	8.80406	37.35037	9	Limmoo
+5839748c0f22444395ffdd5584407a2c	8.93480	38.76385	5	First Logistics plc
+618c47c6d5ad4b51859e229968c4de94	8.79997	38.89977	9	IMG Metal Manufacturing Plc.
+62779eaf645548d386a52dd55e08162d	9.02648	38.74091	5	Fast Forwarders PLC
+6a71295ef500416d882a7bebec7bf387	8.79997	38.89977	9	Zixing Packaging Industry PLC
+6e223419a80e48939ca8aac3e55d2b58	8.99181	38.79191	5	Taly Transit and Logistics
+79ced82cc52e434ca8c5fe825b8208b4	8.98116	38.76337	5	Honest Trade Ent. PLC.
+7dc87d272eea4e0c94963df135274211	9.01951	38.54137	9	Samn Trading Plc
+7f9d1200419d4e62ad261037dbd067b0	8.96671	38.72502	3	Supershine Mold and Decor
+89364f30288c49d49d77adbea647a3ca	8.99483	38.73908	3	Vantage Trading PLC
+8aa7fcd628244e5a800702c16bbafb53	9.05900	38.73672	5	Abebe Import Export
+8fd7e62f19554129961af62e6c6350a1	8.98326	38.79642	5	Ethio port Logistics Solution
+91b2670986b145b99e9e54b9ce16ca3b	9.04679	38.40455	9	Akper Textile PLC
+97390f5060b347dc8a97351b9fc4da76	7.04521	38.47845	9	Nati Aluminum works
+9bc6ca4c4f3e416c8e9776002025eae6	7.04770	38.49210	9	Dawitlight
+a05256d10fb64d17bb368c98c9d3fa1b	8.93801	38.76284	5	Mekodi Logistics
+a1207ebf652141e9a403d0967d884a0a	8.55757	39.27995	3	Fole Construction Material Supply
+a1f8790709f043ed982d6b9cf052e1dd	9.00164	38.79984	5	Cool ኩል
+a62cadfdcde14d8cb22debf70d01bcd2	9.00845	38.82218	5	ኢትዮጭነት ሎጅስቲክስ
+acfcd14200e64eff9a4ef0905557ba90	7.06461	38.50522	9	SuperOva AgroTech plc
+aff80933bc46408c9f78609d19f95639	8.99123	38.77899	5	Ethio port Logistics Solution
+be18b143d03a4e5f961f6a3c091a2bc7	8.93621	38.74029	5	Solomon Zewdu Moving and Shipping Company
+be905d913c8747bbb1da350011b9c700	8.95019	38.80371	5	DAWAA Logistics
+bf971c5e00a448da8c7e94f5a0f7a27d	8.99529	38.81155	9	YTO Group Corporation - Ethiopia
+c182348ff57a41e39862e2e1ca5a4b4e	8.98812	38.78965	5	Mela Express Delivery መላ የፈጣን መልዕክት አገልግሎት
+cc2874615da94ca694d8c85ddaaad16c	8.99478	38.76658	5	Don Ultimate Security Tech
+cc4355e903024b6c9f861923c8a5a71b	9.00820	38.78056	5	Highlander Express
+d45f731c696c4491834cd03e62236702	8.99205	38.78152	3	Energy Zone
+d605f91b323c4ca8a479dc7b24624d15	8.99571	38.78726	5	Kelilullah Trading PLC
+d867c3fe4a7142df81a1222b997a082a	9.00798	38.77646	5	Ultra Import and Export Company
+dae9d13f1ac24ecfa4b270017aebab50	5.75000	38.91670	9	Industrial revolutionary in the shakiso
+dfac2538fa014d299faa9217c40f6339	8.91008	38.61940	9	Walia Steel Industry
+ebe32a1fb1314324989f73759f0536e9	9.00441	38.76710	5	Yowse Trading Plc
+f164ae003f5741faa128762918c17c96	8.93220	38.68788	12	Ethio-Djibouti Railway Company Headquarters
+f3311ec829fc4476b72f4764166d3c1d	9.02048	38.85695	3	Ethiobounty Trading PLC
+f3c38f940ca3491ba8f215350245b1b6	9.00102	38.76643	5	Novaa car importer
+f42f61d61f51421799278298cdaeab52	8.95102	38.69564	9	Ako Detergent manufacturing
+f8b1e44c7c474742b47416f2d4332193	9.02994	38.73999	5	Solomon Zewdu Shipping & Freight Forwarding Company
+fba2444a47884679b00ebfb1ff19a52d	9.00655	38.80211	5	Tamrin International Trading
+fc2b0a5a1e5d4bb58f7d4ee731aae2c2	8.99303	38.79450	5	SG Transit Speed Limiter and GPS
+]=]

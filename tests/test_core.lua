@@ -179,8 +179,8 @@ do
   T.eq(v.here.name, 'Penrith', 'in Penrith'); T.check(v.town.stopped, 'stopped')
   T.eq(v.region.name, 'Australia', 'the region is named'); T.near(v.region.boost, 1, 1e-9, 'flat Sydney roads add nothing')
   T.eq(v.space.slots, 4, 'the box gives 4 slots')
-  T.eq(#v.nearby, 6, 'nearby list shows 6 places'); T.check(v.nearby[1].distanceMetres > 3000 * places.ROAD_FACTOR, 'distances are road estimates')
-  T.eq(#v.nearby[1].dots, 4, 'a dot per good: parts, bricks, water and fuel')
+  T.eq(#v.nearbyRows, 6, 'nearby list shows 6 places'); T.check(v.nearbyRows[1].distanceMetres > 3000 * places.ROAD_FACTOR, 'distances are road estimates')
+  T.eq(#v.nearbyRows[1].dots, 4, 'a dot per good: parts, bricks, water and fuel')
   T.eq(#v.town.jobs, 7, 'the board lists parts, bricks, a fluid, a long haul, the off-road drop and the Shed in the Desert\'s two')
   T.eq(v.town.jobs[1].goodId, 'parts', 'parts first'); T.eq(v.town.jobs[2].goodId, 'bricks', 'then bricks')
   T.eq(v.town.jobs[3].goodId, jobs.fluid(penrith).id, 'then the town fluid')
@@ -331,31 +331,31 @@ do
   c:tick(0.1); c:tick(0.6); c:tick(0.6)
   local v = c:view()
   T.check(v.gpsAllowed, 'GPS offered')
-  for _, p in ipairs(v.nearby) do
+  for _, p in ipairs(v.nearbyRows) do
     local bearing = location.bearing(a.pose, places.get(p.id))
     T.eq(p.direction, location.compassPoint(bearing), p.name .. ' has its direction')
     T.eq(p.letters, location.compassLetters(bearing), p.name .. ' and its letters')
   end
   T.eq(location.compassLetters(0), 'N', 'north is N'); T.eq(location.compassLetters(135), 'SE', '135 degrees is SE')
   T.eq(location.compassLetters(350), 'N', '350 degrees is N'); T.eq(location.compassLetters(0 / 0), nil, 'no bearing, no letters')
-  local town = v.nearby[2]
+  local town = v.nearbyRows[2]
   T.check(c:gpsToTown(town.id), 'GPS set')
   T.eq(a.gps[#a.gps].name, town.name, 'to that town'); T.near(a.gps[#a.gps].latitude, places.get(town.id).latitude, 1e-9, 'at its middle')
   v = c:view()
   T.eq(v.gpsFeedback, 'The GPS is set to ' .. town.name .. '.', 'and says so')
-  T.check(v.nearby[2].gps and not v.nearby[1].gps, 'its button is marked')
+  T.check(v.nearbyRows[2].gps and not v.nearbyRows[1].gps, 'its button is marked')
   T.check(not c:gpsToTown('nowhere'), 'an unknown town is refused')
   a.gpsMissing = true
   T.check(not c:gpsToTown(town.id), 'no GPS in Earth')
   T.check(c:view().gpsFeedback:find('Paste') ~= nil, 'told to paste the coordinates instead')
-  T.check(not c:view().nearby[2].gps, 'nothing marked')
+  T.check(not c:view().nearbyRows[2].gps, 'nothing marked')
   -- Taking a job sets the GPS to its drop-off, which is then the town marked.
   a.gpsMissing = nil
   local id = F.offer(c, stClair, 'food')
   T.check(c:takeJob(id), 'job taken')
   v = c:view()
   T.eq(v.gpsFeedback, nil, 'the old GPS message is gone')
-  for _, p in ipairs(v.nearby) do T.eq(p.gps, p.id == stClair.id or nil, p.name .. ' marked only if it is the drop-off') end
+  for _, p in ipairs(v.nearbyRows) do T.eq(p.gps, p.id == stClair.id or nil, p.name .. ' marked only if it is the drop-off') end
 end
 
 -- A town job's GPS button routes to its drop-off before the job is taken.
@@ -3387,4 +3387,3 @@ do
   T.check(not c:relocateTo(F.PLACES.bormio.latitude, F.PLACES.bormio.longitude), 'not with a job on board'); T.check(c:view().shipping.feedback:find('cargo cannot'), 'told why')
   c.load = nil
 end
-

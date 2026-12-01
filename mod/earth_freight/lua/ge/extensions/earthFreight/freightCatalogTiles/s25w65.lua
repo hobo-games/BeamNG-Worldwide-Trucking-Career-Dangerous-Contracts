@@ -1,0 +1,87 @@
+-- Generated from Overture Maps Places. See freight-catalog/NOTICE.txt.
+return [=[
+0039212690e949108da1867483c7ea39	-21.52731	-64.73154	3	Comercial UFANO
+07189639cf18491daa4e309400000833	-21.53330	-64.73330	5	Mudanza Tarija Capital
+077cd9b8e6514d1390a351b9a6fcdf01	-22.51418	-63.80429	9	Norpetrol
+082a9528562d4164808dd5dc9ecf0f38	-21.49965	-64.75666	5	Empresa de Transporte Internacional Solutrans
+0be8cc44003445ce8b1e13f668ab57da	-20.05000	-63.51670	9	Distribuidora autorizada Camiri - Joyas Rommanel Bolivia
+162779294a5e40c380467c223f707877	-24.24525	-64.87185	3	Ladrillos Churupa
+1686ac7cd9c8408b9cedf280209ab2df	-21.55730	-64.74435	9	Importadora Jasel
+1b264a676f61484a9ed8a6416d6dce4a	-22.36302	-60.03089	3	Carpintería y Construcciones Schlosser
+1c445972895546e99363b9b950e43e3a	-23.81369	-64.79029	9	Blue Cake
+2249121f9b66461b983bb0f7e645dafa	-22.35217	-60.04291	3	Construmat SRL
+270284753ece4a1e8878770f1f8ea412	-22.51122	-63.79743	9	Torneria Pedro Veliz
+28b04134fa694e6e819598055518f124	-21.53379	-64.71164	9	Hojalatería Artística Borda
+28b59494ba854c0296f42f24d9e0a5a2	-22.02069	-63.67719	9	MOD PLAY yacuiba
+29ca172f3a0041c697380b97e5708c34	-21.50976	-64.75352	9	Confecciones "De 10 " Tarija
+2a19c79cddf143068b533c0b6b4ff02e	-21.54876	-64.69731	9	Entre Madera
+2b834dd825844fbe9dcadc909a3f4405	-21.53444	-64.72884	5	Barrons Rent a Car
+2cbb1d9caac0458f811683f27704b227	-21.53082	-64.72122	3	Pretensa Tarija Distribuidora Martinez
+2fb8158e4aee49f781386599cb883d72	-24.72239	-64.19909	5	Repuestera Trans-Mol
+31795629ed1b44488a86484f7c6e7f97	-21.51670	-64.75000	3	Constructora M y M Tarija
+350f09b13abb43d180dfcda21a80db61	-23.12888	-64.32774	5	La Veloz del Norte
+3723065531094d3ca077d5223dcfe8a9	-22.63525	-60.12708	9	Ceramica Siemens
+387aa163494d47ac91d3f97a9e0a16d1	-22.00984	-63.68114	3	FAHUVI
+3a4dc918d85e4abb9c39f1a5ffd57059	-22.51179	-63.79558	9	Hielo Pilcomayo
+3c3b2b7917f34facbcd9dd5d8caa00df	-22.51582	-63.80502	3	Reston Electricidad
+3dc3ea9f224e4cd7b0ed0f1a7b4c3491	-20.01180	-63.53138	3	Agencia Fancesa Moron
+3e3d2585e7624f00b39e0494f80dbef6	-23.80924	-64.78795	5	Balut Express Ledesma-Jujuy
+40450adfb6b740ba9780c7e1cf70ffd9	-23.80172	-64.78919	3	Corralón y Ferretería Don Diego
+43a0a2141fd54096b88cc766e129a8b8	-22.53874	-63.79878	9	Salto la Térmica
+452a449fc5d04556b13e4e5a8f69dcec	-24.23844	-64.86912	3	Maderera Don Francisco
+4619047edcfc49ec8da82057029482bd	-24.93606	-61.48902	9	Akira Herrería
+47c2784e33dd4604be5599b2bf375253	-21.70192	-64.64949	9	Viñedos Perla Verde
+47e1a7c9d5b444a3abb7e6ca0a546c1f	-24.22271	-64.83834	3	Corralon la esperanza
+4a9fc95d48404ee1a18e1095facc53a2	-23.12624	-64.32142	9	MyR.Deport
+4e5eee80d2a2423ca9f9a213e3df76e9	-23.12532	-64.32137	3	Corralon del Norte Oran
+4ec4ca46cce04d428e9f643d3f06ae5e	-22.24262	-63.73360	9	Lukiatom
+51bb613263714f39aaf82e32ae1b4a47	-21.53269	-64.73996	5	Mudanza Tarija Capital
+5295c2c0aaee461596c15166ff074569	-23.12124	-64.32692	9	Metalurgica y Torneria El Negro
+54bd6e4ae5e54b549ece1e8a06837a10	-24.25070	-64.88496	5	Rooster
+54d0997e4aa941f4a70375445ab4162e	-23.14847	-64.32065	3	El Galpón Cemento
+55a0687117654da6b3e61abf606c7797	-24.72968	-64.19721	9	AJC Stihl
+58550f228c7f47e1876102f97fb117fa	-20.04666	-63.53735	9	Agrochaco Camiri
+5c6a80c0934443fc811eca10fc569770	-21.25950	-63.46928	9	Apega
+5cf998a88f244a7395b2fbee5739d86b	-23.32589	-64.22511	5	Transporte Emanuel SRL.
+623ed88eecbb403f898d0b8c75e9a07c	-22.04421	-63.67964	3	JH Importaciones y Representaciones
+62df61f991fe4445bfc1c5c221dad057	-24.25264	-64.88841	9	Puma Energy - San Pedro de Jujuy
+62f75c2882454f0497457ec1ab4481d4	-21.53028	-64.73431	5	GoTours
+636b3275c9494348aafc0e50afe76d0b	-22.35864	-60.03162	9	Asistencia Ganadera S.A
+658c95fa34ea41d4b663243416fbf156	-22.01192	-63.67805	9	Fundicion Hinojosa
+6d169e0f89604608a7d02ce5dd8b1d04	-23.13163	-64.31623	3	Norte Materiales
+6d56df1ad53d4e92b15dd95e2697bba8	-22.00161	-63.67366	9	Plastico Bolivia Tienda X
+73fa54c3f9384010aac453c9a4e55597	-23.89131	-61.84726	9	La farmacia del mecánico
+7556e2ded38c42ef9dff71be8dcbba09	-22.36397	-60.03569	3	Materiales Fernheim
+77386fe731984cfda522e830c25767b1	-23.12935	-64.32376	9	Facundo Fontana Asesor Comercial
+7adcf93da72c461ca1daf869c284f59b	-21.54674	-64.69583	9	Mentar Industrial
+8a296591bc5242de95cf652791623f09	-21.56022	-64.67416	5	Buses ROYAL CLASS.
+923a1f5a0322440ba79b8c4660abb168	-22.38151	-60.03825	9	Industrias FAWIL S.A
+93e79c00352d49879c0de3289194c342	-23.20853	-64.09159	9	El Toro "Ropa de trabajo"
+960504d0f47348989c236bba0c4407ee	-22.51391	-63.80662	9	Service Group
+996ef2e9d59d444fa7134530a56453a2	-24.22912	-64.86663	9	Centro De Refrigeracion JUJUY
+99862060fb0b46d88356f522581313b3	-21.51102	-64.72106	5	Cooperativa de transporte Nacional e Internacional Tarija del Sur R.L.
+9cca8867a43c41259ae6e9968f5f55bd	-23.31975	-64.22322	3	Maderera y Ferretería Iguazú
+a39ad80ca33a4850a0f4d58a1f42236b	-22.64193	-60.12731	9	Metalúrgica El Campo
+af35609a769b453ca26db30db5a4c5cf	-21.53471	-64.74315	5	Radio Móvil Remix-Tarija
+b0d9b62f20974ee496be387aa6a4310f	-22.35130	-60.03491	9	Plasti Chaco S.A.
+b8f6102d558c4424bdd07fe542ab42d0	-20.01390	-63.95482	9	Piraimiri
+b97ec8d606b34ae8853fe75e166352a8	-24.23158	-64.85685	9	Fabrica Otito
+bc72475a02754a8db0e551c93ec9be1c	-22.51624	-63.80630	9	Transporte San Francisco SRL
+bcad51155f5644e8a954f061109a04aa	-24.48839	-64.95851	9	Holcim Puesto Viejo
+bdfdecc89b6d44dc86158c0ff5676f60	-22.51813	-63.80231	3	Construsec
+c06fd4f10e4d427abc33252adf4f1d54	-21.28937	-63.28125	5	Viorbita
+c3afe319e6ed4cd5b20f97b285b655f4	-21.54441	-64.70492	5	DPM Express Cargo
+c3f71d71100b4d249178cc42118bd37a	-21.49334	-64.76125	3	Arkimax
+c6e5eaade96a41d888c584760e8b4838	-23.89070	-61.85088	9	Estación de Servicio "El Cruce S.R.L"
+c8c54fc2790d4a0a93c89a7e3e504123	-22.52047	-63.80396	3	Fenix Materiales Electricos
+c945bd33ad374b998569b9a3af890ac9	-23.81947	-64.79349	3	Fg Construcciones
+cbb0442bb0c84f71aa7a1e79c3c843da	-22.00698	-63.67928	3	Comercial Damago Srl
+cdcf362b3ac5412fb2bedd49df0a086d	-22.23969	-63.73490	5	J. C. Muñoz e Hijo S.R.L.
+cec7359af067496b9deac7d83e0f239b	-22.02192	-60.59801	3	Deposito de Madera "San Juan" y Materiales de Construcción
+d227d4a6881a4e11833c8c90487be125	-21.51274	-64.73817	5	Ortizluar
+d77d8cd540ee4bab8ab3316dbd1a64c1	-21.50962	-64.74877	5	Cooperativa Rio Guadalquivir R.L. Transporte Nacional Internacional Tarija
+e33eddf6f7694efdbcabf8212aa3d605	-21.54269	-64.71481	5	ESTRACOND
+ea29f44b4e7f4f25a3263b6494129d1c	-23.14053	-64.32313	5	Mendoza Distribuciones
+ed17623fd30c41a2a0f6df1be004eae3	-21.54196	-64.72261	5	Transporte San Pedro
+efa4442f5ca24cce80ca5882c88eb256	-21.54125	-64.72492	5	OsasturTarija
+]=]
