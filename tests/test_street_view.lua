@@ -443,6 +443,15 @@ do
   T.eq(c:navigationJob().job, nil, 'delivery completion clears both pins')
   c.load = { from = 'penrith', to = 'bormio' }
   T.check(c:navigationJob().job.id ~= previousId, 'the next delivery gets a new route identity')
+  c.load = { from = 'g_test_origin', to = 'g_test_drop',
+    origin = { name = 'Freight origin', type = 'business', latitude = -33.7, longitude = 150.7 },
+    destination = { name = 'Freight receiver', type = 'business', latitude = -33.71, longitude = 150.75,
+      access = { latitude = -33.711, longitude = 150.752 } } }
+  local freight = c:navigationJob().job
+  T.eq(freight.pickup.name, 'Freight origin', 'Stickman uses the saved business pickup')
+  T.eq(freight.dropoff.name, 'Freight receiver', 'Stickman names the actual receiver')
+  T.near(freight.dropoff.longitude, 150.752, 1e-8, 'Stickman shares the roadside drop-off with Earth GPS')
+
 end
 
 T.done('street view')

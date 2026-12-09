@@ -3668,12 +3668,12 @@ function M.new(deps)
       self.navigationJobNumber = (self.navigationJobNumber or 0) + 1
     end
     if not load then return { ok = true } end
-    local from, to = places.get(load.from), places.get(load.to)
+    local from, to = load.origin or places.get(load.from), load.destination or places.get(load.to)
     local section = load.contract and contracts.get(load.contract)
     local depot = load.fuelRun and from and self:fuelDepot(from)
     depot = depot or (load.powerRun and self:powerRunPickup())
-    local pickup = section and section.start or load.pickup or depot or (from and self:pickupSpot(from))
-    local dropoff = section and section.finish or load.drop or load.business or (to and self:pickupSpot(to))
+    local pickup = section and section.start or load.origin or load.pickup or depot or (from and self:pickupSpot(from))
+    local dropoff = section and section.finish or load.drop or self:jobDropSpot(true)
     local function pin(point, name)
       if not location.valid(point) then return nil end
       return { latitude = point.latitude, longitude = point.longitude, name = name }
