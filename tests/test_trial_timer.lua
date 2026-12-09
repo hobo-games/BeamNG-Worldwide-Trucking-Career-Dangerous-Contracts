@@ -127,6 +127,61 @@ do
   T.check(trials.believable(track, run.time, run.splits), 'believed')
 end
 
+-- ----- A circuit of three laps: the gates go round three times, the lap shows, and each lap's time is kept ------------
+do
+  local cps = { gate(0, 0, 90), gate(200, 200, 0), gate(0, 400, 270), gate(-200, 200, 180) }
+  local track = trials.checkTrack({ id = 'sq3', name = 'Square Three', type = 'circuit', laps = 3, checkpoints = cps })
+  T.eq(track.laps, 3, 'three laps kept')
+  T.eq(trials.laps(track), 3, 'and read back')
+  local run = timer.new(track)
+  T.eq(#run.gates, 12, 'four gates a lap, three times')
+  stage(run)
+  T.eq(run:snapshot().lap, 1, 'lap 1'); T.eq(run:snapshot().laps, 3, 'of 3')
+  local function lap(t)
+    local d = (t * 20) % 1600
+    if d < 200 then return d, 0 end
+    if d < 600 then return 200, d - 200 end
+    if d < 1000 then return 200 - (d - 600), 400 end
+    if d < 1400 then return -200, 400 - (d - 1000) end
+    return -200 + (d - 1400), 0
+  end
+  local laps = {}
+  drive(run, lap, 300, 1 / 60, function() laps[run:snapshot().lap or 0] = true end)
+  T.check(laps[2] and laps[3], 'laps 2 and 3 shown on the way')
+  T.eq(run.state, 'finished', 'finished after the third lap')
+  T.near(run.time, 3 * 1600 / 20, 0.001, 'three laps\' time')
+  T.eq(#run.splits, 12, 'a time at every gate of every lap')
+  T.check(trials.believable(track, run.time, run.splits), 'believed')
+  local times = trials.lapTimes(track, run.splits)
+  T.eq(#times, 3, 'three lap times')
+  T.near(times[1], 80, 0.001, 'each lap 80 s'); T.near(times[3], 80, 0.001, 'the last too')
+  T.near(trials.bestLap(track, run.splits), 80, 0.001, 'best lap')
+  T.check(not trials.believable(track, 80, { run.splits[1], run.splits[2], run.splits[3], run.splits[4] }), 'one lap is not a three-lap run')
+  T.eq(trials.bestLap(trials.checkTrack({ id = 'sq1', name = 'Square One', type = 'circuit', checkpoints = cps }), run.splits), nil,
+    'a one-lap track has no best lap to pick')
+  T.eq(track.length, trials.checkTrack({ id = 'sq1', name = 'Square One', type = 'circuit', checkpoints = cps }).length,
+    'the length is one lap\'s')
+  local bad, why = trials.checkTrack({ id = 'sqx', name = 'Square X', type = 'circuit', laps = 11, checkpoints = cps })
+  T.eq(bad, nil, 'more than ' .. trials.MAX_LAPS .. ' laps is refused'); T.check(why ~= nil, 'with why')
+  T.eq(trials.checkTrack({ id = 'n2', name = 'North Two', type = 'sprint', laps = 3, checkpoints = { gate(0, 0, 0), gate(0, 1200, 0) } }).laps,
+    nil, 'a sprint has no laps')
+end
+
+-- ----- A track card's picture ---------------------------------------------------------------------------------------------
+do
+  local cps = { gate(0, 0, 90, 12, 100), gate(400, 0, 0, 12, 130), gate(400, 400, 270, 12, 120), gate(0, 400, 180, 12, 90) }
+  local p = trials.preview(trials.checkTrack({ id = 'pv', name = 'Preview', type = 'circuit', checkpoints = cps }))
+  T.eq(p.w, trials.PREVIEW_W, 'its box')
+  local pts = {}
+  for x, y in p.line:gmatch('([%d%.%-]+),([%d%.%-]+)') do pts[#pts + 1] = { x = tonumber(x), y = tonumber(y) } end
+  T.eq(#pts, 5, 'every gate, and back to the start on a circuit')
+  for _, q in ipairs(pts) do T.check(q.x >= 0 and q.x <= p.w and q.y >= 0 and q.y <= p.h, 'inside the box') end
+  T.check(pts[2].x > pts[1].x, 'east is right'); T.check(pts[3].y < pts[2].y, 'north is up')
+  T.eq(p.start.x, pts[1].x, 'the start marked')
+  T.eq(p.low, 90, 'lowest gate'); T.eq(p.high, 130, 'highest'); T.eq(p.climb, 40, 'climbing 30 m then 10 m back to the start')
+  T.eq(trials.preview({ checkpoints = { cps[1] } }), nil, 'nothing to draw with one gate')
+end
+
 -- ----- Origin shifts, teleports and resets -----------------------------------------------------------------------------------
 do
   -- BeamNG.Earth moves its world under the car: latitude and longitude stay the same, so the run goes on as if nothing

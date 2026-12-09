@@ -37,10 +37,25 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
     try { var v = window.localStorage.getItem(DISTANCE); return DISTANCES.indexOf(v) >= 0 ? v : fallback } catch (e) { return fallback }
   }
   var storeDistance = function (v) { try { window.localStorage.setItem(DISTANCE, v) } catch (e) {} }
+  // The Town page's filter chips, kept the same way: all, freight, dangerous, fuel or vip.
+  var KIND = 'earthFreight.jobKind'
+  var KINDS = ['all', 'freight', 'dangerous', 'vip']
+  var storedKind = function () {
+    try { var v = window.localStorage.getItem(KIND); return KINDS.indexOf(v) >= 0 ? v : 'all' } catch (e) { return 'all' }
+  }
+  var storeKind = function (v) { try { window.localStorage.setItem(KIND, v) } catch (e) {} }
+  // The km | mi switch: whether the HUD and the game's messages give distances in kilometres or miles. Kept the
+  // same way, so it is the player's own on this PC whatever save they load; kilometres until they pick miles.
+  // Only the words change: the game, its saves and the server all work in km.
+  var UNITS = 'earthFreight.units'
+  var storedUnits = function () { try { return window.localStorage.getItem(UNITS) === 'mi' ? 'mi' : 'km' } catch (e) { return 'km' } }
+  var storeUnits = function (v) { try { window.localStorage.setItem(UNITS, v) } catch (e) {} }
+  var METRES_PER_MILE = 1609.344
+  kept.units = storedUnits()
   // Which folding sections the player opened or closed, by name, kept the same way. Nearby and the
   // heli's towns and jobs start open; the rest start closed.
   var FOLDS = 'earthFreight.hudFolds'
-  var FOLD_DEFAULTS = { fuelruns: true, nearby: true, helitowns: true, heliboard: true, landrace: true, leaderboard: true, fleet: true }
+  var FOLD_DEFAULTS = { fuelruns: true, nearby: true, helitowns: true, heliboard: true, landrace: true, leaderboard: true, halloffame: true, fleet: true }
   var storedFolds = function () {
     try {
       var v = JSON.parse(window.localStorage.getItem(FOLDS) || '{}')
@@ -170,6 +185,46 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
     beacon = box
     setTimeout(function () { if (beacon === box) closeBeacon() }, BEACON_MS)
   }
+  // The panel over the game's tuning screen, opened from pit prep's Tune the car: a reminder to press Apply, and Back to
+  // grid, which closes the tuning screen in one go and puts the player back in the race car with pit prep open. The HUD
+  // is hidden while the menu is open, so it goes on the page itself, like the parts bill, about a quarter of the way
+  // down so the car in the middle stays in view. It goes when the tuning screen closes (Lua says so) or the HUD is built
+  // again.
+  var tunePanel = null
+  var closeTunePanel = function () {
+    if (tunePanel && tunePanel.parentNode) tunePanel.parentNode.removeChild(tunePanel)
+    tunePanel = null
+  }
+  var showTunePanel = function () {
+    closeTunePanel()
+    if (typeof document === 'undefined' || !document.body) return
+    var gold = '#f2c94c'
+    var box = document.createElement('div')
+    box.setAttribute('role', 'dialog')
+    box.setAttribute('aria-label', 'Tuning the race car')
+    box.style.cssText = 'position:fixed;top:25%;left:50%;transform:translate(-50%,-50%);z-index:2147483647;' +
+      'width:460px;max-width:80vw;padding:12px 18px;background:rgba(10,14,18,.95);color:#f2f6f5;' +
+      'border:2px solid ' + gold + ';border-radius:12px;box-shadow:0 12px 50px rgba(0,0,0,.85);' +
+      'font:15px/1.4 sans-serif;pointer-events:auto;text-align:center;'
+    line(box, 'PIT PREP \u00b7 TUNING', 'font-weight:900;font-style:italic;letter-spacing:3px;font-size:14px;color:' + gold + ';')
+    line(box, 'Press Apply in the tuning screen to keep your changes.', 'font-weight:bold;font-size:16px;margin-top:4px;')
+    line(box, 'Tuning is free, as often as you like.', 'color:#c9d6d2;font-size:12px;margin-top:2px;')
+    var back = document.createElement('button')
+    back.type = 'button'
+    back.textContent = 'Back to grid'
+    back.style.cssText = 'margin-top:10px;padding:8px 28px;background:' + gold + ';color:#0c1318;font-weight:900;' +
+      'font-size:17px;letter-spacing:1px;border:none;border-radius:6px;cursor:pointer;'
+    back.onclick = function () {
+      closeTunePanel()
+      if (typeof bngApi !== 'undefined' && bngApi.engineLua) {
+        bngApi.engineLua("if guihooks then guihooks.trigger('ChangeState', {state = 'play'}) end")
+      }
+    }
+    box.appendChild(back)
+    document.body.appendChild(box)
+    tunePanel = box
+  }
+  $rootScope.$on('EarthFreightTunePanel', function (event, data) { if (!data || !data.open) closeTunePanel() })
   $rootScope.$on('EarthFreightBeacon', function (event, data) { if (data) showBeacon(data) })
   $rootScope.$on('EarthFreightPartsBill', function (event, data) {
     if (data && data.open) showBill(data); else closeBill()
@@ -179,8 +234,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
     replace: true,
     link: function (scope, element) {
       'use strict'
-      // Built again once the game's menus close: the HUD shows the bill from here.
+      // Built again once the game's menus close: the HUD shows the bill from here, and the tuning screen is shut.
       closeBill()
+      closeTunePanel()
       var disposed = false
       var lastMessage = Date.now()
       scope.data = { state: 'EARTH_UNAVAILABLE', stateLabel: 'WAITING FOR EARTH FREIGHT SIM', saveAllowed: false }
@@ -193,18 +249,25 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         call('if freeroam_bigMapMode then if freeroam_bigMapMode.enterBigMap then pcall(freeroam_bigMapMode.enterBigMap, {instant = true}) ' +
           'elseif freeroam_bigMapMode.toggleBigMap then pcall(freeroam_bigMapMode.toggleBigMap) end end')
       }
-      var mount = function (on) { core('uiMounted(' + (on ? 'true' : 'false') + ')') }
+      var mount = function (on) {
+        core('uiMounted(' + (on ? 'true' : 'false') + ')')
+        // The game's own messages follow the km | mi switch too. They start in km, so on miles the game hears it
+        // again with each heartbeat (it forgets when its Lua reloads).
+        if (on && kept.units === 'mi') core("setUnits('mi')")
+      }
       // Each part of the game is a tab: one view on one of the desk's pages.
       scope.tabs = [{ id: 'route', label: 'Route' }, { id: 'town', label: 'Town' }, { id: 'garage', label: 'Garage' },
         { id: 'relocate', label: 'Relocate' }, { id: 'heli', label: 'Heli' }, { id: 'home', label: 'Base' },
-        { id: 'streetview', label: 'Street View' }, { id: 'radio', label: 'Radio' }, { id: 'mayday', label: 'Mayday Rescue' },
+        { id: 'streetview', label: 'Street View' }, { id: 'radio', label: 'Radio' }, { id: 'stickman_gps', label: 'Stickman GPS' }, { id: 'mayday', label: 'Mayday Rescue' },
         { id: 'race', label: 'Land Race' }, { id: 'trials', label: 'Time Trials' }]
       // The desk's pages, down its left side. A page with more than one tab shows them as buttons along its top.
       scope.pages = [{ id: 'jobs', label: 'Jobs', tabs: ['town', 'route'] }, { id: 'travel', label: 'Relocate', tabs: ['relocate', 'heli'] },
         { id: 'garage', label: 'Garage', tabs: ['garage'] }, { id: 'base', label: 'Base', tabs: ['home'] },
         { id: 'trials', label: 'Time Trials', tabs: ['trials'] }, { id: 'race', label: 'Land Race', tabs: ['race'] },
         // Mayday Rescue's page only shows while the server has a call out.
-        { id: 'mayday', label: 'Mayday Rescue', tabs: ['mayday'] }, { id: 'extras', label: 'Extras', tabs: ['streetview', 'radio'] }]
+        { id: 'mayday', label: 'Mayday Rescue', tabs: ['mayday'] },
+        { id: 'streetview', label: 'Street View', tabs: ['streetview'] }, { id: 'radio', label: 'Radio', tabs: ['radio'] },
+        { id: 'stickman_gps', label: 'Stickman GPS', tabs: ['stickman_gps'] }]
       // Mayday Rescue is a server event: its tab only shows while the server has a call out.
       scope.tabShown = function (id) { return id !== 'mayday' || !!(scope.data && scope.data.mayday) }
       scope.tab = kept.tab
@@ -243,7 +306,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       }
       // The help section for each tab, for the desk's ? button.
       var HELP_FOR = { route: 'route', town: 'jobs', garage: 'car', relocate: 'relocate', heli: 'heli', home: 'base',
-        streetview: 'extras', radio: 'extras', mayday: 'mayday', race: 'online', trials: 'trials' }
+        streetview: 'extras', radio: 'extras', stickman_gps: 'extras', mayday: 'mayday', race: 'online', trials: 'trials' }
       scope.helpFor = function (id) { return HELP_FOR[id] || 'start' }
       // Marks a tab that has something waiting for the player.
       // A trailer with the load in it that isn't hitched (deliveries wait for it), or one coming back after a fall.
@@ -617,7 +680,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // The desk, moved onto the page body the same way.
       var deskPage = element && element[0] && element[0].querySelector ? element[0].querySelector('.ef-desk') : null
       if (deskPage && typeof document !== 'undefined' && document.body) document.body.appendChild(deskPage)
-      scope.hasTownPage = function (d) { return !!(d && (d.town || d.fuelRuns)) }
+      scope.hasTownPage = function (d) { return !!(d && (d.town || d.fuelRuns || d.powerRuns || d.vip && d.vip.waiting || d.load)) }
       scope.board = kept.board
       scope.boardTown = function (d) {
         var t = d && d.town
@@ -628,16 +691,31 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var f = d && d.fuelRuns
         return !!(f && f.hub && f.atDepot && !d.onFoot && !d.load && f.runs)
       }
+      // Power runs: stopped at a source's place, with runs from it to load (powerruns.lua).
+      scope.powerSourceAt = function (d) {
+        var p = d && d.powerRuns, list = (p && p.sources) || []
+        for (var i = 0; i < list.length; i++) if (list[i].id === p.atSource) return list[i]
+        return null
+      }
+      scope.boardPowerRuns = function (d) {
+        var p = d && d.powerRuns
+        if (!p || !p.atSource) return []
+        return (p.runs || []).filter(function (r) { return r.source === p.atSource })
+      }
+      scope.boardPower = function (d) {
+        return !!(d && !d.load && scope.boardPowerRuns(d).length)
+      }
       // Not over a garage bill or while stranded, when no job can be taken anyway. An insurance offer after a crash
       // doesn't stop it: jobs can still be taken with a damaged car, so the button stays.
       scope.boardButton = function (d) {
         return !!d && d.state === 'READY' && !d.partsChange && !d.carChange && !d.stranded &&
-          (scope.boardTown(d) || scope.boardFuel(d))
+          (scope.boardTown(d) || scope.boardFuel(d) || scope.boardPower(d))
       }
       // The board's name: the town, or the fuel depot when the player is only there.
       scope.boardName = function (d) {
         if (scope.boardTown(d)) return d.town.name
         var f = d && d.fuelRuns
+        if (scope.boardPower(d) && !scope.boardFuel(d)) return scope.powerSourceAt(d).name
         if (!f || !f.hub) return ''
         return f.depot ? f.depot.name + ', ' + f.hub.name : f.hub.name + ' fuel depot'
       }
@@ -646,8 +724,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (!scope.boardButton(d)) return
         kept.board.shown = true
         scope.openDesk('town')
-        var stop = scope.boardTown(d) ? d.town : d.fuelRuns.hub
-        if (plainId(stop.id)) core("freightBoardOpened('" + stop.id + "')")
+        var stop = scope.boardTown(d) ? d.town : scope.boardFuel(d) ? d.fuelRuns.hub : scope.powerSourceAt(d)
+        if (stop && plainId(stop.id)) core("freightBoardOpened('" + stop.id + "')")
       }
       scope.gpsToPickup = function () {
         var p = scope.data && scope.data.town && scope.data.town.pickup
@@ -753,10 +831,10 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // A point's {names} filled in with the game's own numbers (rules, from rulesView in core.lua).
       scope.helpLine = function (line) {
         var rules = (scope.data && scope.data.rules) || {}
-        return String(line).replace(/\{(\w+)\}/g, function (all, name) {
+        return scope.unitsText(String(line).replace(/\{(\w+)\}/g, function (all, name) {
           var v = rules[name]
           return typeof v === 'string' || typeof v === 'number' ? String(v) : '...'
-        })
+        }))
       }
       scope.helpOpen = function () { return !!kept.help.at }
       scope.help = function (id) {
@@ -814,6 +892,54 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // One town job at a time shows its details, load slider and GPS.
       scope.jobOpen = function (id) { return kept.openJob === id }
       scope.toggleJob = function (id) { kept.openJob = kept.openJob === id ? null : id }
+      // The filter chips at the top of the Town page: All, Freight (town jobs, fuel runs and power runs together,
+      // MadMerick, 7 Dec: "the power and fuel can go with parts, bricks, water"), Dangerous and VIP, each with how many jobs
+      // it has. Only kinds with jobs get a chip, and the row only shows when there are two kinds or more. A kind that
+      // runs out of jobs falls back to All, so the page is never left empty by a filter.
+      if (!kept.kind) kept.kind = storedKind()
+      scope.kindChips = [
+        { id: 'all', label: 'All', color: '#a7e5c9' }, { id: 'freight', label: 'Freight', color: '#a7e5c9' },
+        { id: 'dangerous', label: 'Dangerous', color: '#eb5757' }, { id: 'vip', label: 'VIP', color: '#bb6bd9' }]
+      scope.kindCount = function (id, d) {
+        d = d || scope.data
+        if (!d) return 0
+        if (id === 'all') return KINDS.slice(1).reduce(function (n, k) { return n + scope.kindCount(k, d) }, 0)
+        var jobs = (d.town && d.town.jobs) || [], n = 0, i
+        if (id === 'freight' || id === 'dangerous') {
+          for (i = 0; i < jobs.length; i++) if (!!jobs[i].contract === (id === 'dangerous')) n++
+          if (id === 'dangerous' && d.beacon && !(scope.boardButton(d) && scope.boardTown(d))) n++
+          if (id === 'freight') n += scope.kindCount('fuel', d) + scope.kindCount('power', d)
+          return n
+        }
+        if (d.load) return 0
+        // An empty list comes from Lua as {} (an object, with no length), so count only arrays.
+        var count = function (list) { return Array.isArray(list) ? list.length : 0 }
+        if (id === 'fuel') return count(d.fuelRuns && d.fuelRuns.runs)
+        if (id === 'power') return count(d.powerRuns && d.powerRuns.runs)
+        var vip = (d.vip && d.vip.jobs) || []
+        for (i = 0; i < vip.length; i++) if (!vip[i].done) n++
+        return n
+      }
+      scope.kindShown = function (c, d) { return c.id === 'all' || scope.kindCount(c.id, d) > 0 }
+      scope.kindsShown = function (d) {
+        var n = 0
+        for (var i = 1; i < KINDS.length; i++) if (scope.kindCount(KINDS[i], d) > 0) n++
+        return n > 1
+      }
+      scope.jobKind = function (d) {
+        var k = kept.kind
+        return k !== 'all' && scope.kindsShown(d) && scope.kindCount(k, d) > 0 ? k : 'all'
+      }
+      scope.setJobKind = function (id) {
+        if (KINDS.indexOf(id) < 0) return
+        kept.kind = id; storeKind(id)
+      }
+      // Whether a kind, or one town job, shows under the chosen chip.
+      scope.showKind = function (id) {
+        var k = scope.jobKind(scope.data)
+        return k === 'all' || k === id || (k === 'freight' && (id === 'fuel' || id === 'power'))
+      }
+      scope.showJob = function (j) { return scope.showKind(j && j.contract ? 'dangerous' : 'freight') }
       scope.goodNames = function (dots) { return (dots || []).map(function (g) { return g.name }).join(', ') }
       // The fuel gauge's fill: red under a sixth of a tank.
       var gauge = {}
@@ -823,9 +949,11 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         gauge.background = share < 1 / 6 ? '#eb5757' : '#a7e5c9'
         return gauge
       }
+      // A short distance: metres (or feet) close by, else as dist() gives it.
       scope.distance = function (metres) {
         if (typeof metres !== 'number' || !isFinite(metres)) return ''
-        return metres < 1000 ? Math.round(metres) + ' m' : scope.km(metres) + ' km'
+        if (kept.units === 'mi') return metres < 0.1 * METRES_PER_MILE ? Math.round(metres * 3.28084 / 10) * 10 + ' ft' : scope.dist(metres)
+        return metres < 1000 ? Math.round(metres) + ' m' : scope.dist(metres)
       }
       var LETTERS = { north: 'N', 'north-east': 'NE', east: 'E', 'south-east': 'SE', south: 'S', 'south-west': 'SW', west: 'W', 'north-west': 'NW' }
       // The job for the minimised strip: where it goes, how far and what it pays. One object is reused,
@@ -847,7 +975,53 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return trip
       }
       scope.flashBad = function (d) { return !!(d && d.flash && (d.flash.kind === 'cancelled' || d.flash.kind === 'puncture')) }
-      scope.km = function (metres) { return typeof metres === 'number' && isFinite(metres) ? (metres / 1000).toFixed(1) : '' }
+      // Every distance on the HUD goes through these, so the km | mi switch changes them all.
+      // units(): 'km' or 'mi'. km(metres): the number alone, in the player's unit, to one decimal.
+      // dist(metres): '12.3 km' or '7.6 mi'. distKm(km, digits): the same from a number of km, with thousands
+      // separated ('1,204 km'), to digits decimals (none unless given). speed(kmh): '80 km/h' or '50 mph'.
+      scope.unitChoices = ['km', 'mi']
+      scope.units = function () { return kept.units }
+      // A few metres: a radius, a range, a height. Metres, or feet on miles.
+      scope.short = function (metres) {
+        if (typeof metres !== 'number' || !isFinite(metres)) return ''
+        return kept.units === 'mi' ? Math.round(metres * 3.28084) + ' ft' : Math.round(metres) + ' m'
+      }
+      // What each Distance filter button covers, for its tooltip.
+      scope.distanceTitle = function (id) {
+        return id === 'short' ? 'Up to ' + scope.unitsText('8 km') : id === 'medium' ? scope.unitsText('8 to 13 km')
+          : id === 'long' ? scope.unitsText('13 to 300 km') : 'Any distance'
+      }
+      scope.setUnits = function (v) {
+        if (v !== 'km' && v !== 'mi') return
+        kept.units = v; storeUnits(v)
+        core("setUnits('" + v + "')")
+      }
+      var inUnits = function (km) { return kept.units === 'mi' ? km * 1000 / METRES_PER_MILE : km }
+      scope.km = function (metres) { return typeof metres === 'number' && isFinite(metres) ? inUnits(metres / 1000).toFixed(1) : '' }
+      scope.dist = function (metres) { var n = scope.km(metres); return n === '' ? '' : n + ' ' + kept.units }
+      scope.distKm = function (km, digits) {
+        if (typeof km !== 'number' || !isFinite(km)) return ''
+        digits = digits || 0
+        return inUnits(km).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + ' ' + kept.units
+      }
+      scope.speed = function (kmh) {
+        if (typeof kmh !== 'number' || !isFinite(kmh)) return ''
+        return kept.units === 'mi' ? Math.round(kmh * 1000 / METRES_PER_MILE) + ' mph' : Math.round(kmh) + ' km/h'
+      }
+      // Text with km written into it (the help page's points): each '12 km', '8 to 13 km' or '80 km/h' in miles
+      // when the switch is on mi. Prices per km ('$0.50 a km') stay as they are: that is how they are charged.
+      scope.unitsText = function (text) {
+        text = String(text)
+        if (kept.units !== 'mi') return text
+        var mi = function (n) {
+          var v = inUnits(parseFloat(n.replace(/,/g, '')))
+          return v < 10 ? String(Math.round(v * 10) / 10) : Math.round(v).toLocaleString('en-US')
+        }
+        return text.replace(/(\d[\d,]*(?:\.\d+)?) km\/h/g, function (all, n) { return scope.speed(parseFloat(n.replace(/,/g, ''))) })
+          .replace(/(\d[\d,]*(?:\.\d+)?) to (\d[\d,]*(?:\.\d+)?) km\b/g, function (all, a, b) { return mi(a) + ' to ' + mi(b) + ' mi' })
+          .replace(/(\d[\d,]*(?:\.\d+)?) km\b/g, function (all, n) { return mi(n) + ' mi' })
+          .replace(/(\d[\d,]*) m\b/g, function (all, n) { return scope.short(parseFloat(n.replace(/,/g, ''))) })
+      }
       // The one message under the header: what just happened, then what to do. One object is
       // reused, as Angular watches it by reference.
       var notice = { title: '', text: '', color: '#a7e5c9', alert: false }
@@ -895,7 +1069,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var s = d.shortages && d.shortages[0]
         if (s) {
           return note('Shortage:', s.town + ' pays \u00d7' + s.pays + ' for ' + String(s.good || '').toLowerCase() + ' \u00b7 ' +
-            scope.clock(s.secondsLeft) + (s.distanceMetres > 0 ? ' \u00b7 \u2248 ' + scope.km(s.distanceMetres) + ' km' : ''), '#f2c94c', 'route')
+            scope.clock(s.secondsLeft) + (s.distanceMetres > 0 ? ' \u00b7 \u2248 ' + scope.dist(s.distanceMetres) : ''), '#f2c94c', 'route')
         }
         if (d.insuranceDebt && d.insuranceDebt.owed > 0) {
           return note('Insurance debt:', dollars(d.insuranceDebt.owed) + ', paid from your deliveries. Pay it off on the Garage page.', '#f2c94c', 'garage')
@@ -905,7 +1079,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return null
       }
       // The big button low in the middle of the screen, for the one thing to press now: pick up a beacon, deliver,
-      // or start a Time Trial. (The jobs board opens on the desk.) One object, reused.
+      // or run a Time Trial again. (The jobs board opens on the desk.) One object, reused.
       var big = { label: '', sub: '', allowed: false, kind: '' }
       var action = function (label, sub, allowed, kind) {
         big.label = label; big.sub = sub || ''; big.allowed = !!allowed; big.kind = kind
@@ -925,7 +1099,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
           return action('Deliver \u00b7 ' + dollars(l.pay), drop.problem, drop.allowed, 'deliver')
         }
         if (d.town && d.town.delivery && d.town.delivery.allowed) return action('Deliver \u00b7 ' + dollars(d.town.delivery.pay), d.town.name, true, 'deliver')
-        if (run && run.state === 'approach' && run.stage === 'ready' && !run.pickTyres) return action('Start', run.startProblem || run.track, run.startAllowed, 'trial')
+        // (A time trial's Start sits under the ON THE LINE banner at the top of the screen instead.)
+        // After a run: go again without opening the HUD.
+        if (run && (run.state === 'finished' || run.state === 'cancelled') && run.againAllowed) return action('Run again', run.track, true, 'again')
         return null
       }
       // Time Trials: when every track can't be raced for the same reason, it's said once above them.
@@ -940,7 +1116,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         if (!b || !b.allowed) return
         if (b.kind === 'beacon') scope.pickUpBeacon()
         else if (b.kind === 'deliver') scope.deliverJob()
-        else if (b.kind === 'trial') scope.trialStart()
+        else if (b.kind === 'again') scope.trialAgain()
       }
       // True when there is money, spending or mileage that a Save would keep.
       scope.unsaved = function (d) {
@@ -1001,6 +1177,43 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         var f = scope.data.fuelRuns
         if (f && f.teleportAllowed && !f.teleporting) core('teleportToDepot()')
       }
+      // Power runs (powerruns.lua): coal loaded at the mine on the Power runs card, when Lua allows it.
+      scope.takePowerRun = function (run) {
+        var p = scope.data.powerRuns
+        if (!p || scope.data.load || !run || !run.allowed || !plainId(run.id)) return
+        core("takePowerRun('" + run.id + "', " + scope.shareOf(run) + ')')
+      }
+      scope.gpsToPowerRun = function (run) { if (scope.data.gpsAllowed && scope.data.powerRuns && run && plainId(run.id)) core("gpsToPowerRun('" + run.id + "')") }
+      var sourceId = function (s) { return s && /^[a-z]+$/.test(String(s.id)) }
+      scope.gpsToMine = function (s) { if (scope.data.gpsAllowed && scope.data.powerRuns && sourceId(s) && s.name) core("gpsToMine('" + s.id + "')") }
+      scope.teleportToMine = function (s) {
+        if (scope.data.powerRuns && sourceId(s) && s.name && s.teleportAllowed && !s.teleporting) core("teleportToMine('" + s.id + "')")
+      }
+      // The sources shown on the card: the ones with a place found, or still being looked for.
+      scope.powerSources = function (d) {
+        return ((d && d.powerRuns && d.powerRuns.sources) || []).filter(function (s) { return s.name || s.searching })
+      }
+      // The places on the jobs board's power list: every one but the one the board is at, whose runs it loads.
+      scope.otherPowerSources = function (d) {
+        var at = scope.boardPower(d) ? d.powerRuns.atSource : null
+        return scope.powerSources(d).filter(function (s) { return s.id !== at })
+      }
+      scope.sourceRuns = function (d, s) {
+        return ((d && d.powerRuns && d.powerRuns.runs) || []).filter(function (r) { return r.source === s.id })
+      }
+      // VIP Race Transit (vipRuns.lua): job ids are whole numbers.
+      var vipId = function (j) { return j && typeof j.id === 'number' && isFinite(j.id) && j.id === Math.floor(j.id) && j.id >= 0 }
+      scope.vipAtPickup = function (d) {
+        var jobs = d && d.vip && d.vip.jobs
+        if (!jobs) return false
+        for (var i = 0; i < jobs.length; i++) if (jobs[i].atPickup && !jobs[i].done) return true
+        return false
+      }
+      scope.vipTeleport = function (j) { if (vipId(j) && j.teleportAllowed) core('vipTeleport(' + j.id + ')') }
+      scope.vipGps = function (j) { if (vipId(j) && scope.data.gpsAllowed) core('vipGps(' + j.id + ')') }
+      scope.vipPickUp = function (j) { if (vipId(j) && j.pickUpAllowed) core('vipPickUp(' + j.id + ')') }
+      scope.vipGpsDropOff = function () { if (scope.data.gpsAllowed && scope.data.vip && scope.data.vip.run) core('vipGpsDropOff()') }
+      scope.vipCancel = function () { if (scope.data.vip && scope.data.vip.run && scope.data.vip.run.cancelAllowed) core('vipCancel()') }
       scope.gpsToDepot = function () { if (scope.data.gpsAllowed && scope.data.fuelRuns && scope.data.fuelRuns.hub) core('gpsToDepot()') }
       scope.deliverJob = function () {
         var d = scope.data
@@ -1130,8 +1343,16 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.tuneRaceCar = function () {
         var t = scope.data.trials, run = t && t.run
         if (!run || !t.inCar || run.state !== 'approach' || run.stage !== 'ready') return
-        core('partsMenuOpening()')
+        core('tuneRaceCarOpening()')
+        showTunePanel()
         call("if guihooks then guihooks.trigger('ChangeState', {state = 'menu.vehicleconfig.tuning'}) end")
+      }
+      // Go to the line closes the pit prep screen; Pit prep on the run card opens it again at the start.
+      scope.trialPits = function (open) {
+        var run = trialRun()
+        if (!run) return
+        if (open && run.pitsAllowed) core('trialPits(true)')
+        else if (!open && run.pickTyres) core('trialPits(false)')
       }
       scope.raceTrack = function (track) {
         if (track && track.raceAllowed && /^[a-z0-9_]+$/.test(track.id)) core('raceTrack("' + track.id + '")')
@@ -1190,6 +1411,13 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.builderType = function (kind) {
         var b = builder()
         if (b && b.open && (kind === 'sprint' || kind === 'circuit')) core('builderType("' + kind + '")')
+      }
+      // A circuit's laps: one more or one fewer, 1 to the most the game allows.
+      scope.builderLaps = function (step) {
+        var b = builder()
+        if (!b || !b.open || b.type !== 'circuit') return
+        var n = (b.laps || 1) + step
+        if (n >= 1 && n <= (b.maxLaps || 10)) core('builderLaps(' + n + ')')
       }
       scope.builderName = function () {
         var b = builder(), name = scope.cleanTrackName(scope.build.name)
@@ -1285,6 +1513,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.setFindable = function (on) {
         if (scope.data.shipping && scope.data.shipping.players) core('setFindable(' + (on ? 'true' : 'false') + ')')
       }
+
       scope.cancelShipping = function () { if (scope.data.shipping && scope.data.shipping.booking) core('cancelShipping()') }
       scope.save = function () { if (scope.data.saveAllowed) core('save()') }
       // Opens Google Street View of where the truck is in the player's web browser.
@@ -1294,6 +1523,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.returnToJob = function () { if (scope.data.sightseeing && scope.data.sightseeing.returnAllowed) core('returnToJob()') }
       // Opens the Base map (circles, borders and the truck, from the same little web server) in the browser.
       scope.openBaseMap = function () { if (scope.data.baseMap) core('openBaseMap()') }
+      scope.openNavigation = function () { if (scope.data.navigation) core('openNavigation()') }
+      scope.openTrackMaker = function () { core('openTrackMaker()') }
       scope.openRadio = function () { if (scope.data.radio) core('openRadio()') }
       scope.stopStreetView = function () { if (scope.data.streetView && scope.data.streetView.on) core('stopStreetView()') }
       scope.requestRepairQuote = function () { if (scope.data.repairQuoteAllowed) core('requestRepairQuote()') }
@@ -1310,6 +1541,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.cancelPay = function () { scope.confirming.kind = null; scope.confirming.cost = null }
       scope.buyParts = function () { if (scope.data.buyPartsAllowed) core('buyParts()') }
       scope.revertParts = function () { if (scope.data.revertPartsAllowed) core('revertParts()') }
+      scope.buyTrailerParts = function () { if (scope.data.trailerPartsChange && scope.data.trailerPartsChange.payAllowed) core('buyTrailerParts()') }
+      scope.revertTrailerParts = function () { if (scope.data.trailerPartsChange) core('revertTrailerParts()') }
       scope.buyCar = function () { if (scope.data.buyCarAllowed) core('buyCar(false)') }
       // Keep: the old car is parked in a free slot of Your cars instead of being traded in.
       scope.keepCar = function () { if (scope.data.keepCarAllowed) core('buyCar(true)') }
@@ -1352,10 +1585,18 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.buyUsedCar = function (offer) {
         if (offer && offer.allowed && [1, 2, 3, 4, 5, 6, 7, 8, 9].indexOf(offer.slot) >= 0) core('buyUsedCar(' + offer.slot + ')')
       }
-      // Trailer: Buy new trailer opens the list; a trailer is picked by its place in it.
-      scope.openTrailers = function (open) { core('openTrailers(' + (open ? 'true' : 'false') + ')') }
-      scope.buyTrailer = function (offer) {
-        if (offer && offer.allowed && Number.isInteger(offer.index) && offer.index >= 1 && offer.index <= 999) core('buyTrailer(' + offer.index + ')')
+      // Trailer: one picked in the game's vehicle menu comes out with a bill, bought or undone here.
+      scope.buyPickedTrailer = function () { if (scope.data.trailer && scope.data.trailer.bill && scope.data.trailer.bill.payAllowed) core('buyPickedTrailer()') }
+      scope.undoPickedTrailer = function () { if (scope.data.trailer && scope.data.trailer.bill) core('undoPickedTrailer()') }
+      // Road trains: a parked trailer or dolly goes behind the rig, or one in the rig is parked, by its place on its list.
+      scope.addToRig = function (spare) {
+        if (spare && spare.rigAllowed && Number.isInteger(spare.index) && spare.index >= 1 && spare.index <= 99) core('addToRig(' + spare.index + ')')
+      }
+      scope.parkFromRig = function (row) {
+        if (row && row.parkAllowed && Number.isInteger(row.index) && row.index >= 1 && row.index <= 9) core('parkFromRig(' + row.index + ')')
+      }
+      scope.buyTrailerSlot = function () {
+        if (scope.data.trailer && scope.data.trailer.slots && scope.data.trailer.slots.buyAllowed) core('buyTrailerSlot()')
       }
       // Park at base / Send to base ('base') or Store at depot ('depot'); a confirm after the load warning sends the same place.
       scope.storeTrailer = function (place) {
@@ -1385,6 +1626,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       // the whole UI in this game version instead of opening the car selector.
       scope.openCarMenu = function () {
         if (scope.data.garageLocked) return
+        // Lua turns the menu's Spawn new into Replace first, so either button ends on the Garage tab's bill.
+        core('carMenuOpening()')
         call("if core_input_actions and core_input_actions.triggerDownUp then core_input_actions.triggerDownUp('vehicle_selector') end")
       }
       // The first press asks Lua to confirm; the second wipes the save.
@@ -1430,6 +1673,15 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
       scope.copyBaseMap = function () {
         var url = scope.data && scope.data.baseMap && scope.data.baseMap.url
         if (typeof url === 'string' && /^http:\/\/127\.0\.0\.1:\d+\/bases$/.test(url)) call('setClipboard("' + url + '")')
+      }
+      scope.copyNavigation = function () {
+        var url = scope.data && scope.data.navigation && scope.data.navigation.url
+        if (typeof url === 'string' && /^http:\/\/127\.0\.0\.1:\d+\/window\/stickman_gps$/.test(url)) call('setClipboard("' + url + '")')
+      }
+      scope.copyTrackMaker = function () {
+        var b = scope.data && scope.data.trials && scope.data.trials.builder
+        var url = b && b.mapUrl
+        if (typeof url === 'string' && /^http:\/\/127\.0\.0\.1:\d+\/track-maker$/.test(url)) call('setClipboard("' + url + '")')
       }
       scope.copyRadio = function () {
         var url = scope.data && scope.data.radio && scope.data.radio.url
@@ -1552,8 +1804,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
           'nwr' + at + '[building=warehouse];nwr' + at + '[man_made=works];nwr' + at + '[landuse=farmyard];nwr' + at + '[place=farm];' +
           ');out center tags 300;'
       }
-      var roadQuery = function (lat, lon) {
-        return '[out:json][timeout:15];way(around:80,' + lat.toFixed(6) + ',' + lon.toFixed(6) + ')' +
+      var roadQuery = function (lat, lon, metres) {
+        return '[out:json][timeout:15];way(around:' + (metres || 80) + ',' + lat.toFixed(6) + ',' + lon.toFixed(6) + ')' +
           '[highway~"^(trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road)$"];out geom 40;'
       }
       var hashOf = function (text) {
@@ -1582,7 +1834,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return out
       }
       // The point on the nearest road to a business, within 80 m, or null.
-      scope.nearestRoad = function (ways, lat, lon) {
+      scope.nearestRoad = function (ways, lat, lon, within) {
+        within = within || 80
         var kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 110540
         var best = null
         ;(ways || []).forEach(function (w) {
@@ -1593,7 +1846,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
             var dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy
             var t = len > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0
             var px = ax + t * dx, py = ay + t * dy, d = Math.sqrt(px * px + py * py)
-            if (d <= 80 && (!best || d < best.d)) best = { d: d, lat: lat + py / ky, lon: lon + px / kx }
+            if (d <= within && (!best || d < best.d)) best = { d: d, lat: lat + py / ky, lon: lon + px / kx }
           }
         })
         return best
@@ -1603,7 +1856,11 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', functi
         return fetch(OVERPASS, { method: 'POST', body: 'data=' + encodeURIComponent(query),
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
           .then(function (r) { if (!r.ok) throw new Error('overpass ' + r.status); return r.json() })
-          .then(function (j) { return (j && j.elements) || [] })
+          .then(function (j) {
+            // A query that ran out of time still answers 200, with a remark and no elements: a failure, not "none".
+            if (j && typeof j.remark === 'string' && /runtime error|timed out|out of memory/i.test(j.remark)) throw new Error('overpass ' + j.remark)
+            return (j && j.elements) || []
+          })
       }
       scope.lookUpBusiness = function (want) {
         if (!want || !/^[a-z0-9_]+:[a-z0-9_]+$/.test(String(want.key)) || kept.businessAsked[want.key]) return null

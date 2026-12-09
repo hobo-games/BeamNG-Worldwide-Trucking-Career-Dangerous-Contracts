@@ -27,7 +27,13 @@ M.KINDS = {
   car_parts = 'Car parts', garage = 'Garage', warehouse = 'Warehouse', factory = 'Factory',
   fuel = 'Fuel station', farm = 'Farm', garden = 'Garden centre', depot = 'Depot', terminal = 'Fuel terminal', business = 'Business',
   worship = 'Place of worship',
+  -- Power runs (powerruns.lua): the places they load at and the power plant they deliver to.
+  coal_mine = 'Coal mine', power_plant = 'Power plant', works = 'Factory', town_pickup = 'Pickup point',
 }
+-- Kinds bigger than a shop: how far from its town each may be (metres), and how close to stop to it.
+-- A power plant is often well out of town, and its spot is the middle of the site, not a gate.
+M.FROM_TOWN = { power_plant = 60000, coal_mine = 60000 }
+M.RADII = { power_plant = 500, coal_mine = 250, works = 150, town_pickup = 50 }
 
 function M.key(townId, goodId) return tostring(townId) .. ':' .. tostring(goodId) end
 
@@ -55,7 +61,7 @@ function M.clean(b, town)
   if not name then return nil end
   if town then
     local d = location.distance(town, b)
-    if not d or d > M.MAX_FROM_TOWN then return nil end
+    if not d or d > (M.FROM_TOWN[b.kind] or M.MAX_FROM_TOWN) then return nil end
   end
   return { name = name, kind = b.kind, latitude = b.latitude, longitude = b.longitude }
 end
@@ -90,6 +96,9 @@ function M.remember(list, key, entry, now)
   end)
   for i = 1, #keys - M.MAX_REMEMBERED do list[keys[i]] = nil end
 end
+
+-- How close to a business to stop to deliver (or load): RADIUS, or its kind's own.
+function M.radius(b) return b and M.RADII[b.kind] or M.RADIUS end
 
 -- The HUD's line for a business: "Bunnings Warehouse" and its kind.
 function M.label(b) return M.KINDS[b.kind] end

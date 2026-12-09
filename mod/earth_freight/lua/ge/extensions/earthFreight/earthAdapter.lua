@@ -85,7 +85,7 @@ function M.new(environment)
       local ok, pose = call('pose')
       if ok and type(pose) == 'table' and pose.camera ~= true then
         local p = position(pose.lat, pose.lon)
-        if p then p.heading = pose.heading end
+        if p then p.heading, p.speed = pose.heading, pose.speed end
         return p
       end
     end },
@@ -150,6 +150,7 @@ function M.new(environment)
     return {
       valid = true, available = true, latitude = current.latitude, longitude = current.longitude,
       source = source, vehicle = { id = idOK and id or nil, model = model }, heading = heading, cameraHeading = cameraHeading,
+      speed = location.finite(current.speed) and current.speed >= 0 and current.speed or nil,
     }
   end
 
@@ -211,6 +212,29 @@ function M.new(environment)
   local function has(name)
     local ok, yes = call('has', name)
     return ok and yes == true
+  end
+
+  -- Read the route Earth already holds. Never requests a plan or changes the game's destination.
+  function a:navigationRoute()
+    local ok, gps = call('gps')
+    if not ok or type(gps) ~= 'table' or gps.planning == true then return { ok = false, reason = 'no_route' } end
+    local target = position(gps.lat, gps.lon)
+    if not target or not has('routeGeometry') then return { ok = false, reason = 'unavailable' } end
+    local got, route = call('gpsRoute')
+    if not got or type(route) ~= 'table' or not location.finite(route.version) or route.version ~= gps.routeVersion
+        or type(route.points) ~= 'table' or #route.points < 2 or #route.points > 12000
+        or not location.finite(route.dist) or not location.finite(route.dur) then
+      return { ok = false, reason = 'no_route' }
+    end
+    local points = {}
+    for i, p in ipairs(route.points) do
+      local point = type(p) == 'table' and position(p[1], p[2])
+      if not point then return { ok = false, reason = 'invalid_route' } end
+      points[i] = point
+    end
+    return { ok = true, version = route.version, target = target, points = points,
+      distanceMeters = route.dist, durationSeconds = route.dur,
+      maneuverCount = type(route.steps) == 'table' and #route.steps or nil }
   end
 
   -- The length in metres of the road route Earth's GPS has planned to point (within GPS_MATCH_METRES
@@ -401,6 +425,39 @@ function M.new(environment)
       done(type(result.places) == 'table' and result.places or {}, result.pending ~= true, nil)
     end)
     return ok and sent ~= nil and sent ~= false
+  end
+
+  -- Earth's power plants (BeamNG.Earth 1.11 and later): the world list its map's Power plants layer reads. Not part
+  -- of its modding API yet, so read from its core, as its own settings page does (requestPlants, then takePlants by
+  -- the same id). Whether Earth has them:
+  local function plantCore()
+    local okCore, core = pcall(env.core)
+    if okCore and type(core) == 'table' and type(core.requestPlants) == 'function' and type(core.takePlants) == 'function' then
+      return core
+    end
+  end
+  function a:canAskPlants() return plantCore() ~= nil end
+  -- Asks for the biggest plants within rKm of a point. Returns the question's id, or nil when it was not sent.
+  local plantAsk = 0
+  function a:askPlants(point, rKm)
+    local core = plantCore()
+    if not core or not location.valid(point) then return nil end
+    -- Ids from 9,000,000 up, clear of the ones Earth's own map layer uses.
+    plantAsk = plantAsk + 1
+    local id = 9000000 + plantAsk
+    local ok, sent = pcall(core.requestPlants, id, point.latitude, point.longitude, rKm)
+    if ok and sent then return id end
+  end
+  -- Earth's answer to a question: nil while it is still coming, else { items = { { id, lat, lon, name, fuel ('C' coal,
+  -- 'N' nuclear, 'G' gas, 'O' oil, 'B' biomass, 'T' geothermal), mw, closed, km }... }, error }.
+  function a:takePlants(id)
+    local core = plantCore()
+    if not core then return { items = {}, error = 'earth_missing' } end
+    local ok, answer = pcall(core.takePlants, id)
+    if not ok then return { items = {}, error = tostring(answer) } end
+    if type(answer) ~= 'table' then return nil end
+    return { items = type(answer.items) == 'table' and answer.items or {},
+      error = answer.error ~= nil and answer.error ~= '' and tostring(answer.error) or nil }
   end
 
   -- Asks Earth to teleport the player to this point, exactly as its map's Go button does, so the

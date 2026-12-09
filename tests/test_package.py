@@ -38,6 +38,43 @@ class PackageTest(unittest.TestCase):
             self.assertFalse(any('save-a.json' in n or 'save-b.json' in n or n.endswith('.pyc') for n in names))
             self.assertIsNone(archive.testzip())
 
+    def test_stickman_runtime_is_in_the_mod_archive(self):
+        with ZipFile(self.output) as archive:
+            names = set(archive.namelist())
+            loader = archive.read('lua/ge/extensions/earthFreight/navigationPage.lua').decode()
+            served = re.findall(r"'([^']+\.(?:html|css|js|svg))'", loader)
+            self.assertGreater(len(served), 15)
+            for asset in served:
+                self.assertIn('ui/stickman/' + asset, names)
+            for entry in (
+                'index.html', 'app.js', 'navigation-host.js', 'navigation-worker.js', 'telemetry.js',
+                'valhalla.js', 'assets/stickman-cropped.svg', 'vendor/maplibre/maplibre-gl.js',
+                'vendor/maplibre/maplibre-gl.css', 'vendor/maplibre/LICENSE.txt', 'vendor/leaflet/LICENSE',
+            ):
+                self.assertIn('ui/stickman/' + entry, names)
+            self.assertFalse(any(n.endswith(('package.json', 'server.js', '.bat')) for n in names if n.startswith('ui/stickman/')))
+
+    def test_stickman_routing_is_on_in_the_release(self):
+        with ZipFile(self.output) as archive:
+            lua = LuaRuntime()
+            modules = ('navigationPage', 'navigationConfig')
+            lua.globals().zipModules = lua.table_from({
+                'earthFreight/' + name: archive.read('lua/ge/extensions/earthFreight/' + name + '.lua').decode()
+                for name in modules
+            })
+            config = lua.execute('''
+              package.path = ''
+              table.insert(package.loaders, 2, function(name)
+                return assert(loadstring(zipModules[name]))
+              end)
+              return require('earthFreight/navigationPage').config()
+            ''')
+            self.assertTrue(config.freeRouting)
+            self.assertTrue(config.publicEnabled)
+            self.assertIsNone(config.googleKey)
+            self.assertEqual(config.endpoint, 'https://valhalla1.openstreetmap.de/route')
+            self.assertEqual(config.clientId, 'ww-trucking-stickman')
+
     def test_manifest_configuration_and_app_assets_are_consistent(self):
         prefix = 'ui/modules/apps/TruckingCareerDC/'
         with ZipFile(self.output) as archive:

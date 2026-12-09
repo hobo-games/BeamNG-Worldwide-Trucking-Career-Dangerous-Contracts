@@ -16,6 +16,7 @@ do -- only this computer's own pages
   T.check(B.safe(URL), 'the radio page')
   T.check(B.safe('http://127.0.0.1:47170/'), 'the Street View page')
   T.check(B.safe('http://127.0.0.1:47170/bases'), 'the base map')
+  T.check(B.safe('http://127.0.0.1:47170/window/stickman_gps'), 'the STICKMAN hub tab')
   T.check(not B.safe('https://example.com/'), 'not other sites')
   T.check(not B.safe('http://127.0.0.1:47170/" & calc & "'), 'nothing a shell would run')
   T.check(not B.safe(nil), 'not nothing')

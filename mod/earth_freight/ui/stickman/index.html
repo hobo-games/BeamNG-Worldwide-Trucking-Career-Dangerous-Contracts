@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101815">
+  <title>Stickman GPS · WW Trucking Navigator</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="icon-follow" viewBox="0 0 24 24"><path d="m12 3 7 16-7-4-7 4 7-16z"/></symbol>
+    <symbol id="icon-orientation" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h8.5a2.5 2.5 0 0 0 0-5h-9a2.5 2.5 0 0 1 0-5H13"/></symbol>
+    <symbol id="icon-ferry" viewBox="0 0 24 24"><path d="M5 12V7h14v5M9 7V4h6v3M3 14l9-4 9 4-3 5H6zM3 22c2-2 4-2 6 0 2-2 4-2 6 0 2-2 4-2 6 0"/></symbol>
+    <symbol id="icon-voice" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 10l4 4m0-4-4 4"/></symbol>
+    <symbol id="icon-fullscreen" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="icon-exit-fullscreen" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header class="navigator-header">
+    <section class="guidance" id="guidance" aria-label="Driving guidance" data-state="idle">
+      <div class="maneuver">
+        <svg id="turn-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="turn-path"></path></svg>
+        <span id="next-distance" class="next-distance" hidden></span>
+      </div>
+      <div class="instruction-copy">
+        <h1 id="instruction">Waiting for truck position</h1>
+        <p id="next-detail"></p>
+      </div>
+    </section>
+    <div class="bezel">
+      <div class="brand">
+        <img src="./assets/stickman-cropped.svg" alt="STICKMAN" width="1972" height="387">
+        <span id="connection" class="status" role="status" data-state="connecting">Connecting</span>
+      </div>
+      <button id="settings-toggle" class="icon-button settings-toggle" type="button" aria-label="Settings" title="Open settings" aria-expanded="false" aria-controls="settings-drawer">
+        <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="map-body" aria-label="Truck map">
+    <div id="map" aria-label="Map"></div>
+    <div id="hazard-warning" class="hazard-warning" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-ferry"/></svg><span id="hazard-message"></span>
+    </div>
+    <p id="map-note" class="map-note" role="status">Loading map…</p>
+    <p id="map-instruction" class="map-note pick-note" role="status" hidden>Click the map to set your destination. Press Esc to cancel.</p>
+
+    <div class="map-tools map-tools-left" role="group" aria-label="Zoom and position">
+      <div class="button-group">
+        <button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in" title="Zoom in" disabled><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+        <button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out" title="Zoom out" disabled><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+      </div>
+      <div class="button-group">
+        <button id="recenter" class="icon-button" type="button" aria-label="Recenter on truck" title="Recenter on truck" disabled><svg class="icon" aria-hidden="true"><use href="#icon-center"/></svg></button>
+        <button id="follow" class="icon-button" type="button" aria-label="Follow truck" title="Follow truck" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-follow"/></svg></button>
+      </div>
+    </div>
+    <div class="map-tools map-tools-right" id="view-tools" role="group" aria-label="Map view and guidance">
+      <div class="button-group">
+        <button id="orientation" class="icon-button orientation-button" type="button" aria-label="Heading-up map" aria-pressed="false" title="Heading-up requires a vector map" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-orientation"/></svg><span id="orientation-indicator" aria-hidden="true">N</span>
+        </button>
+        <button id="route-overview" class="icon-button" type="button" aria-label="Show complete route" title="Show complete route" disabled><svg class="icon" aria-hidden="true"><use href="#icon-route"/></svg></button>
+      </div>
+      <div class="button-group">
+        <button id="voice" class="icon-button" type="button" aria-label="Voice guidance" title="Voice guidance" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use id="voice-icon" href="#icon-muted"/></svg></button>
+        <button id="fullscreen" class="icon-button" type="button" aria-label="Fullscreen" title="Enter fullscreen" aria-pressed="false"><svg class="icon" aria-hidden="true"><use id="fullscreen-icon" href="#icon-fullscreen"/></svg></button>
+        <a id="popout" class="icon-button" href="/navigation/" target="_blank" rel="noopener" aria-label="Pop out Stickman GPS" title="Pop out Stickman GPS" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7-9 9m7 0v7H4V6h7"/></svg></a>
+      </div>
+    </div>
+
+    <aside id="settings-drawer" class="settings-drawer" aria-labelledby="settings-title" hidden>
+      <div class="drawer-header">
+        <h2 id="settings-title">Settings</h2>
+        <button id="settings-close" class="icon-button" type="button" aria-label="Close settings" title="Close settings"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="drawer-content">
+        <section class="drawer-section" aria-labelledby="dest-label">
+          <div class="section-head"><h3 id="dest-label">Destination &amp; delivery</h3><span id="mode-tag">Automatic</span></div>
+          <p id="destination-name" class="dest-name">Checking delivery feed…</p>
+          <p id="destination-detail" class="muted"></p>
+          <dl class="delivery-details" id="delivery-details" hidden>
+            <dt>Pickup</dt><dd id="pickup-location"></dd>
+            <dt>Drop-off</dt><dd id="dropoff-location"></dd>
+          </dl>
+          <div class="buttons" id="legs" hidden>
+            <button id="pickup" type="button" aria-pressed="false">Pickup</button>
+            <button id="dropoff" type="button" aria-pressed="false">Drop-off</button>
+          </div>
+          <div class="buttons">
+            <button id="auto" type="button" disabled>Resume automatic</button>
+            <button id="manual" type="button" aria-expanded="false" aria-controls="manual-panel">Manual destination</button>
+          </div>
+          <div id="manual-panel" hidden>
+            <div id="place-search"></div>
+            <p id="search-status" class="muted" role="status"></p>
+            <form id="coordinate-form">
+              <label for="coordinate">Latitude, longitude</label>
+              <div class="coordinate-row"><input id="coordinate" placeholder="-27.4698, 153.0251" autocomplete="off" required><button type="submit">Set</button></div>
+            </form>
+            <button id="map-pick" type="button" aria-pressed="false" disabled>Choose on map</button>
+          </div>
+        </section>
+
+        <section id="route-preferences" class="drawer-section" aria-labelledby="route-preferences-title">
+          <h3 id="route-preferences-title">Route preferences</h3>
+          <label class="route-type">Route type
+            <select id="route-type">
+              <option value="fastest">Fastest</option>
+              <option value="shortest">Shortest</option>
+            </select>
+          </label>
+          <label class="route-type" id="profile-setting">Driving profile
+            <select id="driving-profile">
+              <option value="truck">Truck</option>
+              <option value="auto">Standard driving</option>
+            </select>
+          </label>
+          <details id="truck-options">
+            <summary>Truck dimensions and weights</summary>
+            <p class="muted">Optional. Blank values use Valhalla defaults. Use the total weight of the rig and cargo in tonnes.</p>
+            <div class="truck-options">
+              <label>Height (m)<input type="number" id="truck-height" min="0.01" max="10" step="any"></label>
+              <label>Width (m)<input type="number" id="truck-width" min="0.01" max="10" step="any"></label>
+              <label>Length (m)<input type="number" id="truck-length" min="0.01" max="50" step="any"></label>
+              <label>Gross weight (t)<input type="number" id="truck-weight" min="0.01" max="100" step="any"></label>
+              <label>Max axle load (t)<input type="number" id="truck-axle_load" min="0.01" max="40" step="any"></label>
+            </div>
+          </details>
+          <div class="route-options">
+            <label><input type="checkbox" name="avoidTolls"> Avoid toll roads</label>
+            <label><input type="checkbox" name="avoidHighways"> Avoid highways</label>
+          </div>
+          <p id="preference-capabilities" class="muted"></p>
+          <p id="preferences-status" class="muted" role="status"></p>
+        </section>
+
+        <section class="drawer-section" aria-labelledby="navigation-title">
+          <h3 id="navigation-title">Navigation</h3>
+          <label id="provider-setting" class="route-type" for="navigation-provider" hidden>Provider
+            <select id="navigation-provider" disabled>
+              <option value="free">STICKMAN · Free navigation</option>
+              <option value="google" id="google-provider-option">Google Maps · API key required</option>
+            </select>
+          </label>
+          <p id="free-routing-credit" class="muted" hidden>Routing by <a href="https://valhalla.github.io/valhalla/" target="_blank" rel="noopener">Valhalla</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a></p>
+          <div class="buttons">
+            <button id="recalculate" class="primary" type="button" disabled>Recalculate route</button>
+            <button id="stop" type="button">Stop navigation</button>
+            <button id="voice-setting" type="button" aria-pressed="false" disabled>Voice guidance</button>
+            <button id="test-voice" type="button" disabled>Test voice</button>
+          </div>
+          <p id="route-status" class="muted" role="status"></p>
+        </section>
+
+        <section class="drawer-section" aria-labelledby="display-title">
+          <h3 id="display-title">Map &amp; display</h3>
+          <label class="route-type" for="map-appearance">Map appearance
+            <select id="map-appearance" disabled>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <div class="buttons">
+            <button id="map-type" type="button" aria-pressed="false" disabled hidden>Satellite view</button>
+            <button id="orientation-setting" type="button" aria-pressed="false" disabled>Heading-up map</button>
+            <button id="route-toggle" type="button" aria-pressed="true" disabled>Route line</button>
+            <button id="fullscreen-setting" type="button" aria-pressed="false">Fullscreen</button>
+          </div>
+          <p id="map-capability" class="muted" hidden></p>
+        </section>
+
+        <section class="drawer-section" aria-labelledby="diagnostics-title">
+          <h3 id="diagnostics-title">Connection &amp; diagnostics</h3>
+          <dl class="diagnostics">
+            <dt>GPS</dt><dd id="gps-status">Connecting</dd>
+            <dt>Truck location</dt><dd id="location">Waiting for truck position</dd>
+            <dt>Coordinates</dt><dd id="coords">—</dd>
+            <dt>Delivery feed</dt><dd id="delivery-status">Connecting</dd>
+            <dt>Map provider</dt><dd id="map-provider">Loading map</dd>
+            <dt>Rendering</dt><dd id="map-rendering">—</dd>
+          </dl>
+          <button id="earth-route-check" type="button" hidden>Check BeamNG.Earth route</button>
+          <p id="earth-route-status" class="muted" role="status"></p>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <footer class="trip" aria-label="Trip information">
+    <dl class="trip-metrics">
+      <div><dt>Remaining</dt><dd id="remaining">—</dd></div>
+      <div><dt>Travel time</dt><dd id="travel-time">—</dd></div>
+      <div><dt>Arrival</dt><dd id="eta">—</dd></div>
+      <div class="trip-destination"><dt>Destination</dt><dd id="trip-destination">—</dd></div>
+    </dl>
+    <p class="credit">Stickman GPS by stickman</p>
+  </footer>
+</body>
+</html>

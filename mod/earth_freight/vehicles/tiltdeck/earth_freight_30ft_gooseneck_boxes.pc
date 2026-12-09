@@ -12,7 +12,13 @@
     "tiltdeck_hydraulics_30ft": "tiltdeck_hydraulics_30ft",
     "tiltdeck_leafspring_2ax_heavy": "tiltdeck_leafspring_2ax_heavy",
     "tiltdeck_load_30ft": "tiltdeck_load_30ft_cargo_load_box_7XL",
-    "tiltdeck_suspension_30ft": "tiltdeck_suspension_30ft_heavy"
+    "tiltdeck_suspension_30ft": "tiltdeck_suspension_30ft_heavy",
+    "tiltdeck_wheel_F_heavy": "earth_freight_steelwheel_04a_16x7_F_tiltdeck_heavy",
+    "tiltdeck_wheel_R_heavy": "earth_freight_steelwheel_04a_16x7_R_tiltdeck_heavy",
+    "tiltdeck_wheeldata_F_heavy": "earth_freight_tiltdeck_wheeldata_F_heavy",
+    "tiltdeck_wheeldata_R_heavy": "earth_freight_tiltdeck_wheeldata_R_heavy",
+    "tire_F_16x7_tiltdeck_dually": "earth_freight_tire_F_225_75_16_tiltdeck_dually",
+    "tire_R_16x7_tiltdeck_dually": "earth_freight_tire_R_225_75_16_tiltdeck_dually"
   },
   "vars": {
     "$brakestrength": 0.6,

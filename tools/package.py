@@ -15,6 +15,7 @@ def build(output: Path, number: int | None = None) -> Path:
         if path.is_file():
             entries[path.relative_to(source).as_posix()] = path.read_bytes()
     entries['docs/DESIGN.md'] = (root / 'docs' / 'DESIGN.md').read_bytes()
+    entries['docs/STICKMAN.md'] = (root / 'docs' / 'STICKMAN.md').read_bytes()
     entries['README.md'] = (root / 'README.md').read_bytes()
     entries['CHANGELOG.md'] = (root / 'CHANGELOG.md').read_bytes()
     entries['LICENSE'] = (root / 'LICENSE').read_bytes()

@@ -24,13 +24,14 @@ Its bottom line shows the one thing waiting for you, such as a bill, low fuel, a
 Stuck? on the dash opens Recover rig and the tow right under the dash, so you don't need Dispatch for them.
 When you can deliver, pick up a beacon or start a race, a big button shows in the middle of the screen. Press it.
 Robbers, Mayday calls, beacons and other news show as cards under the dash, and short news shows as a note at the top of the screen.
-Press Dispatch on the dash to open it: every page of the game, down its side. Jobs, Relocate and Extras have tabs along the top. Time Trials and Land Race have their own pages, and Mayday Rescue gets one while a call is out.
+Press Dispatch on the dash to open it: every page of the game, down its side. Jobs and Relocate have tabs along the top. Time Trials, Land Race, Street View, Radio and Stickman GPS have their own pages, and Mayday Rescue gets one while a call is out.
 A dot on the Dispatch button means a page has something for you. Close Dispatch with ✕ or a click outside it.
 
 # jobs | Jobs and pay
 Every town's jobs are listed on its Town tab, so you can see what each town has and wants. You take them on the jobs board at its pickup point. Each job shows where it goes, how far and what it pays.
 Green pay is better than usual, red is worse. A shortage pays double, and a jackpot pays even more.
 Short jobs are up to 8 km, medium 8 to 13 km and long 13 to 300 km. Pick one with the buttons next to Jobs.
+Prefer miles? Press mi on the km | mi switch next to those buttons, or pick Miles on the start page. Every distance and speed then shows in miles, feet and mph, on the HUD and in the game's messages. It stays set on this PC for every save, and online play works the same either way.
 Every board also has a long haul of parts or bricks to a town {longHaulMinKm} to {longHaulMaxKm} km away, for bigger pay.
 Too big for your car? Use the Load slider on the jobs board to take part of a job, for part of the pay.
 Rough roads and steep ground pay more. The number next to the town's name shows how much, such as ×2.7.
@@ -41,10 +42,11 @@ Pay only goes up when a road is measured: a job never pays less than the board s
 
 # depot | Pickup points and the jobs board
 Every town has a pickup point near its middle, on the nearest road. Stop your truck within {pickupMetres} m of it and Dispatch opens on the Town page with the jobs board at the top.
-The board has the town's jobs, off-road drops and dangerous contracts, with a Load slider and GPS on each. Press Take job and Dispatch closes so you can drive.
+The board has the town's jobs, off-road drops and dangerous contracts, one line each with where it goes, how far and the pay. Tap a job to open its details, Load slider, GPS and Take job. Press Take job and Dispatch closes so you can drive.
+The chips at the top of the Town tab show one kind of job at a time: Freight (with fuel runs and power runs), Dangerous or VIP, with how many there are. All shows everything again, and your choice is kept for next time.
 Closed it? Press the "At the pickup" line on the dash to open it again. It opens by itself once each time you stop there.
 A garage bill or an unpaid relocation hides the board until you settle it. A crash doesn't: you can still take a job with a damaged car.
-The jobs board is the only place to take a job. Away from the pickup point the Town page still lists every town's jobs, so you can see what each one has and wants before you drive there.
+The jobs board lists fuel runs and power runs too, with GPS and Teleport to where they load. The jobs board is the only place to take a job. Away from the pickup point the Town page still lists every town's jobs, so you can see what each one has and wants before you drive there.
 Online it's all on your own screen, like the rest of Dispatch.
 In town, a needle on the Town tab points to the pickup point and says how far it is. Press GPS next to it for a route there. The dash shows the distance too.
 A job with no real business to go to is delivered at its town's pickup point: stop within {pickupMetres} m and press Deliver. The dash counts down the metres and shows a needle when you're close.
@@ -71,13 +73,33 @@ If you lose the route, use GPS to delivery on the Town page to restore it.
 # fuel | Fuel runs and tankers
 Fuel runs are long hauls of fuel, {fuelRunMinKm} to {fuelRunMaxKm} km, from a depot in a quiet regional town out to a country petrol station. The further you go, the more they pay.
 You'll find them on the Town tab. Teleport takes you to the depot for free. Stop at the fuel terminal, or at the town's pickup point where there is no terminal, and the jobs board opens on Dispatch to load one. The Town tab lists them so you can see where they go.
-They need a tank. Fit a Cargo Load fluid tank with Buy parts, or tow a tanker trailer. A tank also lets you take water jobs.
+They need a tank. Fit a Cargo Load fluid tank with Buy parts, or tow a tanker trailer: any tanker from the vehicle menu, its tank empty or full. A tank also lets you take water jobs.
+
+# power | Power runs
+Power runs take real loads to real working power plants, {powerRunMinKm} to {powerRunMaxKm} km away. The further you go, the more they pay.
+They carry plant supplies (spare parts, salt, lime and the like) from the town you're in to plants of every kind: coal, gas, oil, biomass, nuclear and geothermal.
+You'll find them on the Town tab under Freight, with the fuel runs. Load them at the town's pickup point, on its jobs board with the town's jobs.
+They go in cargo boxes, so fit a box first.
+Deliver by stopping within {plantMetres} m of the plant. Look for the cooling towers and steam with BeamNG.Earth's Power plants setting on.
+Power runs need BeamNG.Earth 1.11 or later, which knows where the power plants are.
+
+# vip | VIP Race Transit
+VIP Race Transit jobs are on the Town tab: get a star driver, a team boss, a chief mechanic or a driver's family between an airport and a racetrack, either to the track before first practice or to the airport for their flight.
+There are always two jobs. Online, everyone sees the same two. When someone finishes one, a new job takes its place {vipNextMinutes} minutes later, and anyone already on the old one can still finish it.
+Each job names its pickup and its drop-off. Press GPS to drive to the pickup: stop within {vipCircle} m of it and the VIP gets in by themselves. Or press Teleport to pickup to go there for free. After a teleport the VIP always waits for you: take as long as you like to let the world load and look at the route, then press Pick up passenger at the top of the HUD or on the Jobs page, which shows a purple card while you are at a VIP pickup. The button comes on once the ground around you has loaded. The clock starts as they get in, and the GPS is set to the drop-off. If you lose the route, press GPS on the timing panel.
+The time to beat is {vipStart} to get going plus the road at the VIP pace, the same for every job. The pace starts at {vipKmh} km/h, so it takes a quick car driven hard. Online, the server raises it as players finish runs faster: once a day it takes the speed the fastest quarter of recent runs reached, up to {vipMaxKmh} km/h. Every km pays {vipPerKm}, whatever the pace. Arrive {vipEarly} early for {vipBonus} more. Up to {vipLate} late pays half, and later than that pays nothing.
+While you drive, the timing panel shows how far ahead (green) or behind (red) of the time to beat you are, if you keep to the pace from here, and when you're on for the bonus.
+Use any car you own. Repairs and the tow are fine but the clock keeps running. Teleporting, changing cars or taking a helicopter ends the run. Stop within {vipCircle} m of the drop-off to let them out.
+Changed your mind? Press Cancel VIP run on the timing panel, then Confirm cancel. You get nothing for it, and the next VIP job takes that one's place on the board straight away (online, for everyone).
+A run isn't saved: if you leave the game partway, that VIP is lost.
 
 # car | Your car, parts and cargo
-Buy parts, Buy new car and Second hand all work the same way: change what you like, then the bill shows on the Garage tab. Nothing is paid until you press Pay, and you can undo it.
+Buy parts, Buy new truck or trailer and Second hand all work the same way: change what you like, then the bill shows on the Garage tab. Nothing is paid until you press Pay, and you can undo it.
+When you pick a truck in the game's vehicle menu, Replace and Spawn new do the same thing: the bill shows on the Garage tab, where you trade in your old truck, keep it in a slot, or get your old truck back.
 Your cargo space is counted in slots and kg. More Cargo Load boxes carry bigger loads, and bigger loads pay more.
 You can change parts with a job on board, even on a fuel run. Only taking off the cargo boxes or tank your load is in waits until you deliver.
 Second hand cars look worn but drive like new, and cost less.
+Cars and parts from add-on mods cost what their mod says. A car its mod gives no price costs {noPriceCar}, and a part with none {noPricePart}. A few mods typed in prices that make no sense, so the game uses fair ones instead: the Duramax diesel's parts and trucks are priced like the D-Series' own.
 After the parts menu, a teleport or coming back from the helicopter, you're put back on the camera you last used in that car. If you were on the free camera yourself, you stay on it.
 
 # cars | Your cars and trailers
@@ -88,7 +110,21 @@ A trailer adds cargo space. Each load is shared between your car and the trailer
 Most trailers take a ball hitch, a gooseneck or a fifth wheel. The EU tankers are drawbar trailers: they hitch to a rigid truck's drawbar hitch (a pintle hook or towing jaw), not a fifth wheel.
 Back up slowly to a trailer and it hitches itself. It only adds space once it is hitched.
 A trailer coming out, and the jolt as it hitches, never adds to its repair. If it gets bent on the way and bounces on the hitch, it is fixed where it stands, for free, and hitches again.
-Trailers come with their boxes or tanks fitted. For more room, buy a bigger trailer. You can own as many trailers as you have car slots.
+Buy a trailer with Buy new truck or trailer on the Garage tab, which opens the game's vehicle menu, the same way you buy a truck. Your truck stays put, and once you stop the trailer comes out behind it with a trailer bill on the Garage tab. Buy to keep it, or Undo. Drive off without paying and it is taken away.
+Any trailer in the game can be bought, mod ones and dollies too, at its price in the menu. One sold with a load, such as logs or steel coils, has the load taken off and costs less.
+Trailers have their own slots: {trailerStartSlots} to start, {trailerBaseSlots} with a base or corp, and you can buy a {trailerBoughtSlots}th for {trailerSlotPrice}. A dolly takes no slot.
+No job puts more on a trailer than {axleKg} for each of its axles. A few of our own trailers have their own limit. The trailer bill shows it. A tanker trailer's tank always carries its full size, such as 34,000 L on the long Randolph tanker.
+To change a trailer's parts, switch into it and use the game's parts menu. A trailer parts bill opens on the Garage tab, priced like car parts: parts you take off are sold back for {partTradeIn} of their price. Pay to keep them or Undo to put the old ones back. Drive off without paying and they are undone.
+Extra boxes add room, but no job puts more on a trailer than its own weight limit. Parts you pay for add to what the trailer is worth when you sell it.
+
+# trains | Road trains
+A semi truck with a fifth wheel can pull two trailers. Hitch your first trailer, then press Add to rig on Your trailers.
+For an A-double, add your dolly first, then the second trailer behind it. For a B-double, the first trailer has its own fifth wheel, so the second hitches straight to it.
+The base game has no dolly. Get one from a trailer mod such as TA Trailer Expansion: on MadMerick's server it comes with the mod when you join, and playing alone you install it in your mods folder. The README lists the mods we recommend.
+Back up slowly and each one hitches itself. A job fills each trailer the same share of its room, then your truck. You can't deliver until every trailer with part of the load is hitched.
+Add to rig and Park are free at your base. Away from it the haulier charges as for one trailer, and without a base the depot does.
+Storing your first trailer takes the whole road train with it. After Recover rig or a reload, the road train comes back behind your first trailer once it is hitched and you stand still.
+Finish your job before you add or park a trailer: the load is split between them when you take it.
 
 # repair | Repairs, towing, insurance and fuel
 Press Get repair quote on the Garage tab, then Repair to pay and fix it. Repairs at your base are {baseRepairOff} off.
@@ -131,14 +167,16 @@ Rival clans' Raiders hunt you all the way. Your EMP has {desertEmps} charges for
 If a Raider within {raiderEmpMetres} m catches you at {raiderEmpKmh} km/h or less, its EMP ends the run. You lose the load and what you paid, and are taken back.
 In the last {raiderEmpCloseKm} km a Raider fires at any speed. Above {raiderEmpKmh} km/h it only kills your engine for {raiderStallSeconds} s. Each Raider has one EMP.
 No repairs or insurance once you set off. Give up loses the load and takes you back.
-You can make {desertRuns} successful runs every 24 hours. After that the contracts stay on the jobs board, but Take job is off and the card counts down the time to your next precursor drop.
+You get {desertRuns} paid drop at the shed every 24 hours. Failed or abandoned runs don't count, so try as often as you like until you make it. After a paid drop the contracts stay on the jobs board, but Take job is off and the card counts down the time to your next precursor drop.
 
 # base | Bases, corps and turf
 Buy a base where you are parked for {basePrice}. Around its town grows a circle: your turf.
-Jobs that start or end in your turf pay you more. Your circle grows as you get richer, and never shrinks.
+Your circle grows as you get richer, and never shrinks.
+Jobs pay the same in your turf as anywhere else: no part of Earth pays better because your base is there, so drive wherever the best job is.
 Your base keeps a trailer for you, and repairs there are {baseRepairOff} off.
-Online, other truckers pay a {toll} toll when they deliver in your turf, and you pay one in theirs. The job board shows it first.
-Online, others can ask to join your base as your corp. Members get the turf bonus and pay no toll there, and the tolls are shared.
+The turf toll is switched off for now: deliver anywhere on Earth, in anyone's turf, and keep all of your pay.
+Online, others can ask to join your base as your corp. Members can keep a trailer at your base.
+On the base map and the server page's map, each base's real turf is outlined brightly in its colour. Where a bigger neighbour pushes it back, the rest of its circle is only a faint dashed line.
 
 # robbers | Robbers and the EMP
 On a job of {robberMinKm} km or more, a road robber may hit you with an EMP and take some of your money. The bigger the job, the more they take.
@@ -158,28 +196,42 @@ Any teleport, the heli or changing cars ends your run, but you can start again f
 Online, everyone trucks on the same Earth. Your single player career stays on this PC.
 The server gives you its own copy of the mod. Your copy steps aside while you're on, and is turned back on when you leave.
 Each HUD layout has its own apps, and a server usually shows a different layout from single player. The first time the HUD is missing, a pop-up offers to add it: press Add the HUD. It only asks once, so for another layout, add it yourself in Esc > System > HUD Apps.
-Bases grow into turf, and the first corp to cover enough of Earth's land wins the season. Then everyone starts again.
+Bases grow into turf, and the first corp to cover the server's goal wins the season, such as 15% of Earth's land. The goal is in the Land Race heading, and each corp shows how close it is, like 7.9% of 15%. Then everyone starts again.
 The season leaderboard ranks everyone by what they're worth.
 Follow the race on the live server page, on your phone or a second screen. Its address is at the top of this page.
+
+# halloffame | Hall of Fame and champion plates | online
+Every season's winner goes in the Hall of Fame on the Land Race tab and the server page, with the corps that came 2nd and 3rd.
+The winning base's owner gets a S1 CHAMP licence plate on every car they drive on the server, the rest of their corp S1 CORP, and the corps that came 2nd and 3rd S1 2ND and S1 3RD. The number is the season. Everyone on the server sees them.
+Winners get a trophy next to their name on the leaderboard, in Relocate to a player and on the server page, and the server says so in chat when they join.
+Prizes are only for show: everyone starts the next season with the same starter car and money.
+
+# watchlive | Player Street View | online
+On the live server page, press Street View next to a player under Driving now to see Google Street View of the road they're on, updated every few seconds.
+It works for every player on the server. Your spot is only sent while someone has it open, and it's never kept.
 
 # trials | Time Trials
 Time Trials are online only. In single player the tab says so.
 Your race car, the {raceCar}, stays yours, with its tuning and paint. Your best times stay in your save.
 Each week three tracks are open on the Time Trials tab, changing every Monday at midnight, Sydney time. Everyone races the same free race car, as a Road car (race kit on sport tyres) or a Rally car (rally kit on rally tyres).
-The pit prep screen opens every time you go to a start: from the track list, Run again, Restart or Stop. Pick your tyres there to close it.
-A run starts from standing: stop on the green start line, get ready (engine on), press Start, and go at GO. Start holds the car where it is for the countdown without resetting it. Drive through the gates in order, the right way. A circuit is one lap, back through the start.
+The pit prep screen opens when you go to a start from the track list, and when you press Stop run, which takes you back to the start. Pick your tyres and ghost there, then press Go to the line. Pit prep on the run card opens it again.
+Tune the car opens the game's tuning screen with a panel at the top: press Apply in the tuning screen to keep your changes, then Back to grid (or Escape) puts you straight back at pit prep.
+Restart during a run, and Run again after one, take you straight back to the line on the same tyres. After a run, the big button in the middle of the screen is Run again.
+You can set keys for Start and Restart in Options > Controls > Bindings, under Gameplay. They have no key until you set one.
+A run starts from standing: stop on the green start line, get ready (engine on), press Start (under the banner at the top of the screen), and go at GO. Start holds the car where it is for the countdown without resetting it. If another player is already on the start, your car is set down in a free spot beside or behind them, still close enough to start. Drive through the gates in order, the right way. A circuit goes back through the start, and its maker picks how many laps: 1 to {trackLaps}. The top of the screen shows which lap you're on, and the finish shows your best lap.
 Race a ghost: a small see-through ball that drives the route. It turns green while you're gaining on it and red while you're losing time, and fades out as you get close so it never blocks your view. Pick it on the pit prep screen or the run card before you start: My best (your fastest clean run on this PC) or Week's best (the fastest time on this week's board). Off shows no ball.
+Each weekly track's card shows a small map of its shape and its height along the way, and, for a player's track, who made it and its stars.
 With a ghost, the gap at the top of the screen is live all the way round, not only at the gates: green when you're ahead of it, red when you're behind.
 
 # trialprizes | Time Trial prizes | online
 Online, every track has a board for the week. You hold one spot on it: your best time.
 When the week ends, 1st on each track wins {trialFirst}, 2nd {trialSecond} and 3rd {trialThird}, added to your wealth. 3rd is only paid when at least three truckers raced it.
-A run with a reset doesn't count for the board or as your best. Your best this week is your time on the board. New top three times show on the live server page.
+A run with a reset doesn't count for the board or as your best. Your best this week is your time on the board. On a circuit of more than one lap, the board also shows each driver's best lap. New top three times show on the live server page.
 
 # trackmaker | Player tracks | online
 Player tracks lists the tracks players have sent to the server, with who made each one, its stars and its best times. The server keeps them all.
 Racing them comes back with the Time Trials rebuild. To make your own, use Make a track on the Time Trials tab.
-Once you finish a run on a track, give it 1 to 5 stars. You can change your stars, but not rate your own track.
+Once you finish a run on a track, give it 1 to 5 stars, here or on its card on the Time Trials tab when it's one of the week's tracks. You can change your stars, but not rate your own track.
 The server's admin decides which player tracks go in the weekly prize pick, helped by the stars. Those show Weekly pick.
 Admins do this on the Track pool (admin) card on the Time Trials tab, or in chat with !tttracks, !ttadd, !ttdrop and !ttdelete and a track's id.
 
@@ -187,8 +239,9 @@ Admins do this on the Track pool (admin) card on the Time Trials tab, or in chat
 Press Make a sprint or Make a circuit on the Time Trials tab. The race car comes out where you are, for free.
 Drive the route and press Drop gate at each point: the first is the start line. Gates snap to the road under you and face the way you're going. You can also set a key for Drop gate in Options > Controls. While you drive, Drop gate, Undo, Test run and Send also sit at the top of the screen, so you don't have to open the tab.
 Every gate shows in the world as you build. Pick one to move it (drive to the new spot and press Move here), delete it, change its width or move it up or down the order. Undo takes back the last change.
-A track needs a name, 2 to {trackGates} gates (3 for a circuit), at least 20 m between gates, and 1 to 60 km in all.
-Before you can send it, finish one test run on it with no resets. It plays just like a real run, sounds and all. Send to server turns on as soon as it passes. Change the track and you test it again.
+Edit on map (on the Time Trials tab and in the bar at the top while you build) opens the track in your web browser. If the browser doesn't open by itself, press Copy next to the address that shows and paste it into your browser. The track shows on a street map or satellite pictures. Drag a gate's pin to move it, click the route line to add a gate there, or Add at the end and click the map. Pick a gate to widen it, turn it, flip it the other way or delete it. Laps, the name and Undo work there too. A gate you put on the map snaps to the road when the game has that road loaded near you. Every change shows in the game straight away, and a changed track needs a new test run in the game.
+A track needs a name, 2 to {trackGates} gates (3 for a circuit, plus 1 to {trackLaps} laps, set with Laps − and +), at least 20 m between gates, and 1 to 60 km in all.
+Before you can send it, finish one test run on it with no resets. It plays just like a real run, sounds and all. Send to server turns on as soon as it passes. Change the track and you test it again. On a circuit, the test run is one lap.
 Send to server puts it on Player tracks for everyone. You can send {trackSubmits} a week.
 
 # trialadmin | Track pool (admin) | online
@@ -201,6 +254,9 @@ To pick next week's tracks yourself, press Next week on three tracks, then Set n
 
 # extras | Street View, sightseeing and radio
 Street View and the radio open in your web browser and follow your truck. Play BeamNG in Borderless or Windowed mode to switch with Alt+Tab.
+Street View, the radio, the base map, Stickman GPS and the track maker share one browser window, with a tab for each down its left side. Once it's open, their buttons on the HUD switch its tab instead of opening another window.
+The radio keeps playing while you look at another tab, and the maps stay where you left them.
+Open Stickman GPS from Dispatch to see it in the browser window. The arrow shows which way your truck is facing. Stickman GPS plans a route to your delivery's pickup or drop-off and can read out the turns. It needs an internet connection for its maps and routes. If its online route planner is down, it shows the route from the game's own GPS instead, without turn-by-turn directions, when the game's GPS is set to the same place. It switches back to the online route as soon as it can. Choose Open expanded map or use the pop-out button for the full-size map. Open Settings to choose a destination, vehicle profile or map appearance.
 Street View's own settings, like pop out, zoom and how often it updates, are on its page in the browser.
 The radio finds live stations around you and can switch to a nearby one as you drive. Play, Stop, Next station and the volume are on its page. Stations come from Radio Browser, a free list of internet radio, and use about 60 MB of internet an hour.
 Go sightseeing saves your game and swaps your truck for a free car, so you can teleport anywhere and look around. Return to your job brings it all back.

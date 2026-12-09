@@ -15,7 +15,7 @@ local function whole(v, low, high)
   return v and v == math.floor(v) and v >= low and v <= high and v or nil
 end
 
--- The server's wwtcCommunity, checked: { tracks = { { id, name, circuit, km, by, stars, votes, top = { { name, time,
+-- The server's wwtcCommunity, checked: { tracks = { { id, name, circuit, laps (a circuit of 2 or more), km, by, stars, votes, top = { { name, time,
 -- you } }, best, rated, yours, canRate, pick } }, left, perWeek }. nil when it doesn't add up.
 M.MAX_TRACKS = 30
 function M.cleanCommunity(d)
@@ -29,6 +29,7 @@ function M.cleanCommunity(d)
     if name and length and length > 0 and length < 1e6 then
       local stars = tonumber(t.stars)
       local row = { id = id, name = name, circuit = t.type == 'circuit' or nil, km = math.floor(length / 100 + 0.5) / 10,
+        laps = t.type == 'circuit' and whole(t.laps, 2, trials.MAX_LAPS) or nil,
         by = text(t.by, 32) or 'A trucker', stars = stars and stars >= 1 and stars <= 5 and math.floor(stars * 10 + 0.5) / 10 or nil,
         votes = whole(t.votes, 0, 100000) or 0, top = {}, best = seconds(t.best), rated = whole(t.rated, 1, 5),
         yours = t.yours == true or nil, canRate = t.canRate == true or nil, pick = t.pick == true or nil }
@@ -95,7 +96,10 @@ function M.attach(c)
 
   -- Stars for a track the player has finished, not their own: 1 to 5, and the server keeps their last.
   function c:rateTrack(id, stars)
-    local t = row(self, id)
+    -- On Player tracks, or one of this week's (made by a player) on the Time Trials tab.
+    local week = self.mp and self.mp.trials and self.mp.trials.meta
+    local t = row(self, id) or (week and week[id] and { name = trials.BY_ID[id] and trials.BY_ID[id].name or 'the track',
+      canRate = week[id].canRate })
     stars = whole(stars, 1, 5)
     if not t or not t.canRate or not stars then return false end
     if not (self.mp.trackRate and self.mp:trackRate({ id = id, stars = stars })) then
@@ -103,6 +107,7 @@ function M.attach(c)
       return false
     end
     t.rated = stars
+    if week and week[id] then week[id].rated = stars end
     self.trialFeedback = 'You gave ' .. t.name .. ' ' .. stars .. (stars == 1 and ' star.' or ' stars.')
     return true
   end

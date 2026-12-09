@@ -19,6 +19,10 @@ local function fakeWorld()
   function W:snap()
     return { lat = w.car.lat, lon = w.car.lon, alt = 0, heading = 0, width = 10, snapped = w.onRoad }
   end
+  function W:snapAt(lat, lon, heading, width, alt)
+    w.snappedAt = { lat = lat, lon = lon, heading = heading, width = width, alt = alt }
+    return { lat = lat, lon = lon, alt = alt or 5, heading = heading, width = width or 10, snapped = w.onRoad }
+  end
   function W:placeAtStart(track)
     w.car.lat, w.car.lon, w.car.speed = track.checkpoints[1].lat, track.checkpoints[1].lon, 0
     return true
@@ -216,10 +220,98 @@ T.eq(c.builder, nil, 'sent: the builder closes')
 T.check(c.trialFeedback:find('Player tracks', 1, true) ~= nil, 'and says where it went')
 mp.trackAdd = real
 
+-- ----- The Track maker page: the same track on a map -------------------------------------------------------------------
+do
+  T.eq(c:trackMakerView().open, false, 'no track open: the page says so')
+  T.check(c:trackMakerView().problem ~= nil, 'and how to start one')
+  T.eq(c:trackMakerEdit({ a = 'undo' }).ok, false, 'nothing to change')
+  c:builderStart('circuit')
+  for i = 1, 4 do
+    if i > 1 then driveNorth(i == 3 and 300 or 400) end
+    c:builderDrop()
+  end
+  local g = c.builder.gates
+  local page = c:trackMakerView()
+  T.eq(page.open, true, 'the page sees the track'); T.eq(#page.gates, 4, 'every gate')
+  T.eq(page.gates[2].lat, g[2].lat, 'where each one is'); T.eq(page.type, 'circuit', 'and what kind')
+  T.eq(page.maxGates, trials.MAX_CHECKPOINTS, 'with the rules')
+  T.check(page.car and page.car.lat == world.state.car.lat, 'and where the car is')
+  c.builder.tested = builder.signature(c.builder)
+  T.eq(c:trackMakerView().tested, true, 'tested as it is')
+
+  -- Dragging gate 2 on the map: it goes there, facing along the route, and the road there is no longer known.
+  c.builder.road[1], c.builder.road[2] = 410, 330
+  local east = 30 / (PER_DEG * math.cos(math.rad(LAT0)))
+  local r = c:trackMakerEdit({ a = 'move', i = '2', lat = tostring(g[2].lat), lon = tostring(g[2].lon + east) })
+  T.eq(r.ok, true, 'a gate moved on the map'); T.check(r.feedback:find('moved on the map', 1, true) ~= nil, r.feedback)
+  T.check(math.abs(c.builder.gates[2].lon - (LON0 + east)) < 1e-9, 'to where it was dropped')
+  T.check(world.state.snappedAt.heading > 350 or world.state.snappedAt.heading < 10, 'facing along the route: '
+    .. world.state.snappedAt.heading)
+  T.eq(world.state.snappedAt.width, 10, 'keeping its width')
+  T.eq(c.builder.road[1], nil, 'the road before it is not known now'); T.eq(c.builder.road[2], nil, 'nor after')
+  T.eq(c:trackMakerView().tested, false, 'so it needs a new test run')
+  T.eq(c:trackMakerEdit({ a = 'undo' }).ok, true, 'Undo from the page')
+  T.eq(c.builder.gates[2].lon, LON0, 'puts it back'); T.eq(c.builder.road[1], 410, 'road and all')
+  T.eq(c:trackMakerView().tested, true, 'tested again, as it was')
+  T.eq(c:trackMakerEdit({ a = 'move', i = '2', lat = tostring(g[1].lat + 5 / PER_DEG), lon = tostring(LON0) }).ok, false,
+    'not within 20 m of the gate before')
+  T.check(c.builder.feedback:find('20 m', 1, true) ~= nil, 'and says why')
+  T.eq(c:trackMakerEdit({ a = 'move', i = '2', lat = '95', lon = '7' }).ok, false, 'not off the Earth')
+  T.eq(c:trackMakerEdit({ a = 'move', i = '9', lat = tostring(LAT0), lon = tostring(LON0) }).ok, false, 'not a gate that isn\'t there')
+
+  -- Adding a gate on the route line between gates 2 and 3: it is gate 3, and the rest move down.
+  local mid = (g[2].lat + g[3].lat) / 2
+  c.builder.road = { 400, 300, 400 }
+  r = c:trackMakerEdit({ a = 'add', i = '3', lat = tostring(mid), lon = tostring(LON0) })
+  T.eq(r.ok, true, 'a gate added on the route'); T.eq(#c.builder.gates, 5, 'five gates')
+  T.check(math.abs(c.builder.gates[3].lat - mid) < 1e-9, 'as gate 3')
+  T.eq(c.builder.road[1], 400, 'the road before it is kept')
+  T.eq(c.builder.road[2], nil, 'the section it splits is not known'); T.eq(c.builder.road[3], nil, 'either half')
+  T.eq(c.builder.road[4], 400, 'and the one after moves down one')
+  T.eq(c:trackMakerEdit({ a = 'add', i = '9', lat = tostring(mid), lon = tostring(LON0) }).ok, false, 'not past the end')
+  local last = c.builder.gates[5]
+  T.eq(c:trackMakerEdit({ a = 'add', i = '6', lat = tostring(last.lat + 200 / PER_DEG), lon = tostring(LON0) }).ok, true,
+    'one added at the end')
+  T.eq(#c.builder.gates, 6, 'six gates')
+
+  -- Turning, widening, picking, laps, the name and the kind, from the page.
+  local h = c.builder.gates[4].heading
+  T.eq(c:trackMakerEdit({ a = 'turn', i = '4', by = '180' }).ok, true, 'Flip')
+  T.eq(c.builder.gates[4].heading, (h + 180) % 360, 'it faces the other way')
+  T.eq(c:trackMakerEdit({ a = 'turn', i = '4', by = '-10' }).ok, true, 'turned 10 degrees left')
+  T.eq(c.builder.gates[4].heading, (h + 170) % 360, 'by 10')
+  T.eq(c:trackMakerEdit({ a = 'turn', i = '4', by = '400' }).ok, false, 'not more than half a turn at once')
+  T.eq(c:trackMakerEdit({ a = 'width', i = '4', w = '16' }).ok, true, 'wider'); T.eq(c.builder.gates[4].width, 16, '16 m')
+  T.eq(c:trackMakerEdit({ a = 'select', i = '4' }).ok, true, 'picked'); T.eq(c:trackMakerView().selected, 4, 'shown')
+  T.eq(c:trackMakerEdit({ a = 'select', i = '0' }).ok, true, 'and unpicked'); T.eq(c.builder.selected, nil, 'none')
+  T.eq(c:trackMakerEdit({ a = 'laps', n = '3' }).ok, true, 'three laps'); T.eq(c:trackMakerView().laps, 3, 'shown')
+  T.eq(c:trackMakerEdit({ a = 'name', name = 'Map Loop' }).ok, true, 'named'); T.eq(c:trackMakerView().name, 'Map Loop', 'shown')
+  T.eq(c:trackMakerEdit({ a = 'delete', i = '6' }).ok, true, 'deleted'); T.eq(#c.builder.gates, 5, 'five again')
+  T.eq(c:trackMakerEdit({ a = 'type', kind = 'sprint' }).ok, true, 'made a sprint'); T.eq(c:trackMakerView().laps, nil, 'no laps')
+  T.eq(c:trackMakerEdit({ a = 'nonsense' }).ok, false, 'an unknown change does nothing')
+
+  -- Not during a test run.
+  c.trial = { test = true }
+  T.check(c:trackMakerEdit({ a = 'undo' }).feedback:find('test run', 1, true) ~= nil, 'not while a test run is going')
+  c.trial = nil
+  c:builderQuit()
+end
+
 -- Quit, and leaving the race car, throw a track away.
 c:builderStart('circuit')
 T.eq(c.builder.type, 'circuit', 'a circuit, in the race car already out')
 c:builderDrop()
+-- A circuit's laps: 1 to 10, sent with it, and not needing a new test.
+T.eq(c:view().trials.builder.laps, 1, 'one lap to begin with')
+T.eq(c:builderLaps(3), true, 'three laps'); T.eq(c:view().trials.builder.laps, 3, 'shown')
+T.eq(c:builderLaps(11), false, 'not eleven'); T.eq(c:builderLaps(0), false, 'or none')
+T.eq(builder.def(c.builder).laps, 3, 'the track has them')
+local sig = builder.signature(c.builder)
+c:builderLaps(2)
+T.eq(builder.signature(c.builder), sig, 'changing laps needs no new test run')
+c:builderType('sprint')
+T.eq(c:builderLaps(2), false, 'a sprint has no laps'); T.eq(builder.def(c.builder).laps, nil, 'nor sends any')
+c:builderType('circuit')
 T.eq(c:builderQuit(), true, 'Throw away')
 T.eq(c.builder, nil, 'gone')
 c:builderStart('sprint'); c:builderDrop()

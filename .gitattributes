@@ -1,0 +1,2 @@
+# SRI hashes bind the exact upstream MapLibre bytes on every platform.
+mod/earth_freight/ui/stickman/vendor/maplibre/** -text

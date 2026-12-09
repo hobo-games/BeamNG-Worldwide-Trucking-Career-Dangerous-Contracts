@@ -30,6 +30,7 @@ local special = require('earthFreight/special')
 local raiderPack = require('earthFreight/raiderPack')
 local location = require('earthFreight/location')
 local shed = require('earthFreight/shed')
+local distanceUnits = require('earthFreight/distanceUnits')
 local M = {}
 
 -- One-line settings. Tune these after testing in game.
@@ -165,7 +166,7 @@ function M.attach(c)
       self.raiderStall = { brakeAt = self.clock + M.BRAKE_SECONDS, endAt = self.clock + M.STALL_SECONDS }
       self.diag:event('raider_emp_stall', string.format('Raider %d at %.0f m', near.n or 0, near.metres))
       self:raiderSays('A Raider\'s EMP hit you: your engine is dead for ' .. M.STALL_SECONDS
-        .. ' s. Don\'t let them catch you at ' .. M.RAIDER_EMP_KMH .. ' km/h or less.')
+        .. ' s. Don\'t let them catch you at ' .. distanceUnits.kmh(M.RAIDER_EMP_KMH) .. ' or less.')
       return false
     end
     local load = self.load

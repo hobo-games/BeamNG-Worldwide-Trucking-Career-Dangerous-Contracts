@@ -147,7 +147,7 @@ function M.attach(c)
     -- As for any relocation, except that a job is held, not lost.
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived then return 'Relocation is unavailable right now.' end
     if self.hire then return self:awayText() end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.booking then return 'You already have a relocation booked to ' .. self.booking.name .. '. Cancel it on the Relocate tab first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back first.' end
     return nil
@@ -449,7 +449,7 @@ function M.attach(c)
     if self.booking and self.booking.thiefReturn then return nil end
     if self.onFoot then return 'Get back in your car first.' end
     if self.hire then return self:awayText() end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.booking then return 'You have a relocation booked to ' .. self.booking.name .. '. Cancel it on the Relocate tab first.' end
     return nil
   end

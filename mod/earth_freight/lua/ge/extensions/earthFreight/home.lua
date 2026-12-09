@@ -8,6 +8,7 @@ local location = require('earthFreight/location')
 local pricing = require('earthFreight/pricing')
 local places = require('earthFreight/places')
 local magnate = require('earthFreight/magnate')
+local distanceUnits = require('earthFreight/distanceUnits')
 local M = {}
 
 M.PRICE = 250000
@@ -139,13 +140,16 @@ function M.attach(c)
   end
 
   -- Whose turf a point is in, for this player: { town, owner, mine, share } in their own (the bonus there), or
-  -- { town, owner, toll } in someone else's (the percent of a delivery's pay that goes to them), or nil outside.
+  -- { town, owner, toll } in someone else's (the percent of a delivery's pay that goes to them, nil while the toll
+  -- is off), or nil outside.
+  -- percent is nil while the turf bonus is off (magnate.BONUS_ON).
+  local function bonusPercent(share) local p = magnate.percent(share); return p > 0 and p or nil end
   local function turfInfo(circles, point)
     local t = point and location.valid(point) and magnate.turf(circles, point)
     if not t then return nil end
-    if t.mine then return { town = t.name, mine = true, share = magnate.OWNER_SHARE, percent = magnate.percent(magnate.OWNER_SHARE) } end
-    if t.corp then return { town = t.name, owner = t.owner, corp = true, share = magnate.MEMBER_SHARE, percent = magnate.percent(magnate.MEMBER_SHARE) } end
-    return { town = t.name, owner = t.owner, toll = math.floor(magnate.TOLL * 100 + 0.5) }
+    if t.mine then return { town = t.name, mine = true, share = magnate.OWNER_SHARE, percent = bonusPercent(magnate.OWNER_SHARE) } end
+    if t.corp then return { town = t.name, owner = t.owner, corp = true, share = magnate.MEMBER_SHARE, percent = bonusPercent(magnate.MEMBER_SHARE) } end
+    return { town = t.name, owner = t.owner, toll = magnate.TOLL_ON and math.floor(magnate.TOLL * 100 + 0.5) or nil }
   end
 
   -- Who a delivery to this point pays the turf toll to: the owner's name (or 'another trucker'), or nil.
@@ -159,7 +163,8 @@ function M.attach(c)
   -- the truck, whose turf it is in, and the current job's two ends with whose turf each is in.
   function c:baseMapData()
     local circles = self:baseCircles()
-    local out = { ok = true, coreKm = magnate.CORE_KM, circles = {} }
+    local out = { ok = true, coreKm = magnate.CORE_KM, circles = {},
+      tollPercent = magnate.TOLL_ON and math.floor(magnate.TOLL * 100 + 0.5) or nil, bonus = magnate.BONUS_ON or nil }
     for _, b in ipairs(circles) do
       out.circles[#out.circles + 1] = { latitude = round(b.latitude, 5), longitude = round(b.longitude, 5),
         radiusKm = round(b.radiusKm, 1), town = b.name, owner = b.owner, mine = b.mine or nil, corp = b.corp or nil,
@@ -177,13 +182,13 @@ function M.attach(c)
     local load = self.load
     if load then
       local from, to = load.origin or load.pickup or places.get(load.from), load.drop or load.destination or load.business or places.get(load.to)
-      -- Contracts and beacon packages never get the base bonus or pay the toll. The bonus counts at the pickup
+      -- Contracts and beacon packages never get the base bonus (off for now) or pay the toll (off for now). The bonus counts at the pickup
       -- (not on an off-road drop) and the drop-off; the toll only at the drop-off, and is what the job took.
       local counts = not load.contract and not load.beacon
       local function pin(p, name, bonus, toll)
         if not p or not location.valid(p) then return nil end
         local t = turfInfo(circles, p)
-        if t then t.counts = ((t.mine or t.corp) and bonus or (not t.mine and not t.corp and toll)) or nil end
+        if t then t.counts = ((t.mine or t.corp) and t.percent and bonus or (not t.mine and not t.corp and t.toll and toll)) or nil end
         return { latitude = p.latitude, longitude = p.longitude, name = name, turf = t }
       end
       local fromTown, toTown = load.origin or places.get(load.from), load.destination or places.get(load.to)
@@ -213,17 +218,23 @@ function M.attach(c)
     self.turf, self.turfKey, self.turfPending = t or false, key, nil
     local where = function(x) return x.town and (' around ' .. x.town) or '' end
     if t and t.mine then
-      self:toast('info', 'Your turf', string.format('You are in your turf%s. Jobs that start and end here pay you up to +%d%%.', where(t), t.percent))
+      self:toast('info', 'Your turf', t.percent and string.format('You are in your turf%s. Jobs that start and end here pay you up to +%d%%.', where(t), t.percent)
+        or string.format('You are in your turf%s.', where(t)))
     elseif t and t.corp then
-      self:toast('info', 'Your corp\'s turf', string.format('You are in your corp\'s turf%s. Jobs that start and end here pay you up to +%d%%, and you pay no toll.',
-        where(t), t.percent))
+      self:toast('info', 'Your corp\'s turf', t.percent and string.format('You are in your corp\'s turf%s. Jobs that start and end here pay you up to +%d%%%s.',
+        where(t), t.percent, magnate.TOLL_ON and ', and you pay no toll' or '')
+        or string.format('You are in your corp\'s turf%s%s.', where(t), magnate.TOLL_ON and '. You pay no toll here' or ''))
+    elseif t and not t.toll then
+      self:toast('info', 'Base turf', string.format('You are in %s\'s turf%s. No toll: deliver here as you like.',
+        t.owner or 'another trucker', where(t)))
     elseif t then
       self:toast('info', 'Base turf', string.format('You are in %s\'s turf%s. Deliveries here pay %d%% of their pay to %s.',
         t.owner or 'another trucker', where(t), t.toll, t.owner or 'them'))
     elseif was then
-      self:toast('info', 'Base turf', was.mine and 'You have left your turf. No base bonus out here.'
-        or was.corp and 'You have left your corp\'s turf. No base bonus out here.'
-        or string.format('You have left %s\'s turf. No base bonus out here.', was.owner or 'another trucker'))
+      local tail = magnate.BONUS_ON and ' No base bonus out here.' or ''
+      self:toast('info', 'Base turf', was.mine and 'You have left your turf.' .. tail
+        or was.corp and 'You have left your corp\'s turf.' .. tail
+        or string.format('You have left %s\'s turf.%s', was.owner or 'another trucker', tail))
     end
   end
 
@@ -271,7 +282,7 @@ function M.attach(c)
     if self.onFoot then return 'Get back in your car first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back first.' end
     if self.booking then return 'Teleport to your relocation booking, or cancel it, first.' end
-    if self.pendingCar or self.pendingParts then return 'Pay for or undo the bill on the Garage tab first.' end
+    if self.pendingCar or self.pendingParts or self.pendingTrailerParts or self.pendingTrailer then return 'Pay for or undo the bill on the Garage tab first.' end
     if self.secondHand then return 'Bringing the car out...' end
     local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
     if not self.ownedParts or not vehicle or vehicle.id ~= self.ownedParts.id then return 'Get in your own car first.' end
@@ -294,8 +305,8 @@ function M.attach(c)
     local near, at = nil, nil
     if town then near, at = tooClose(self, town) end
     if near then
-      return string.format('Too close to %s\'s base in %s. Bases must be %d km apart.', near.name, at or 'a town nearby',
-        magnate.MIN_APART_KM)
+      return string.format('Too close to %s\'s base in %s. Bases must be %s apart.', near.name, at or 'a town nearby',
+        distanceUnits.km(magnate.MIN_APART_KM, '%d'))
     end
     return nil
   end
@@ -328,7 +339,7 @@ function M.attach(c)
     self.baseAsk = nil
     if not d.ok then
       self.homeFeedback = d.why == 'too_close'
-        and string.format('Too close to %s\'s base in %s. Bases must be %d km apart.', d.by or 'another trucker', d.town or 'a town nearby', magnate.MIN_APART_KM)
+        and string.format('Too close to %s\'s base in %s. Bases must be %s apart.', d.by or 'another trucker', d.town or 'a town nearby', distanceUnits.km(magnate.MIN_APART_KM, '%d'))
         or d.why == 'have_one' and 'The server already has a base for you.'
         or d.why == 'in_corp' and 'You are in a corp. Leave it first: a corp member can\'t own a base.'
         or 'The server said no. Try again in a moment.'
@@ -359,7 +370,7 @@ function M.attach(c)
     self.homeFeedback = 'This spot is your base of operations. You paid ' .. dollars(M.PRICE) .. '.'
     self.diag:event('home_bought', string.format('%.5f,%.5f', spot.latitude, spot.longitude))
     self:showFlash('delivered', 'BASE BOUGHT', circle
-      and string.format('Your circle reaches %d km around %s. Jobs that start or end inside it pay you more.', math.floor(circle.radiusKm + 0.5), circle.name or 'your base')
+      and string.format('Your circle reaches %s around %s. Jobs that start or end inside it pay you more.', distanceUnits.km(circle.radiusKm, '%d'), circle.name or 'your base')
       or 'Jobs that start or end near your base pay you more.')
     self:autoSaveSoon('your base')
     return true
@@ -410,8 +421,12 @@ function M.attach(c)
       local now = { latitude = yard.latitude, longitude = yard.longitude, owner = b.name, town = b.town }
       self.corp = now
       if not was then
-        self:showFlash('delivered', 'YOU JOINED A CORP', string.format('You are in %s\'s corp. Jobs in its turf pay you up to +%d%%, you pay no toll there, you get an equal share of the tolls others pay there, and its base keeps a trailer for you.',
-          b.name or 'their', magnate.percent(magnate.MEMBER_SHARE)))
+        local perks = {}
+        if magnate.BONUS_ON then perks[#perks + 1] = string.format('jobs in its turf pay you up to +%d%%', magnate.percent(magnate.MEMBER_SHARE)) end
+        if magnate.TOLL_ON then perks[#perks + 1] = 'you pay no toll there, you get an equal share of the tolls others pay there' end
+        perks[#perks + 1] = 'its base keeps a trailer for you'
+        local text = table.concat(perks, ', ', 1, #perks - 1) .. (#perks > 1 and ', and ' or '') .. perks[#perks]
+        self:showFlash('delivered', 'YOU JOINED A CORP', string.format('You are in %s\'s corp: %s.', b.name or 'their', text))
         self.diag:event('corp_joined', tostring(b.name))
         self:autoSaveSoon('joining the corp')
       elseif was.latitude ~= now.latitude or was.longitude ~= now.longitude or was.owner ~= now.owner then
@@ -566,7 +581,7 @@ function M.attach(c)
     local board = mp.board
     return { race = race, corps = corps, season = board and board.season, day = board and board.day,
       truckers = board and board.truckers, board = board and board.board or nil, me = board and board.me or nil,
-      winner = board and board.winner or nil, waiting = board == nil or nil }
+      winner = board and board.winner or nil, hall = board and board.hall or nil, plate = mp.myPlate, waiting = board == nil or nil }
   end
 
   -- The newest base's town of a corp entry.
@@ -597,8 +612,8 @@ function M.attach(c)
     end
     local near, at = tooClose(self, town)
     if near then
-      return string.format('Too close to %s\'s base in %s. Bases must be %d km apart.', near.name, at or 'a town nearby',
-        magnate.MIN_APART_KM)
+      return string.format('Too close to %s\'s base in %s. Bases must be %s apart.', near.name, at or 'a town nearby',
+        distanceUnits.km(magnate.MIN_APART_KM, '%d'))
     end
     return nil
   end
@@ -622,15 +637,15 @@ function M.attach(c)
     if type(d) ~= 'table' then return end
     if d.ok then
       self.homeFeedback = nil
-      self:showFlash('delivered', 'NEW BASE', string.format('Your corp has a new base in %s. Its circle starts at %d km and grows as your corp gets richer.',
-        d.town or 'this town', magnate.START_KM))
+      self:showFlash('delivered', 'NEW BASE', string.format('Your corp has a new base in %s. Its circle starts at %s and grows as your corp gets richer.',
+        d.town or 'this town', distanceUnits.km(magnate.START_KM, '%d')))
       self.diag:event('outpost_opened', tostring(d.town))
       return
     end
     self.homeFeedback = d.why == 'not_full' and 'Your newest base is not full size yet.'
       or d.why == 'inside_own' and 'Inside your corp\'s turf. Go further out: a new base must be outside all of your circles.'
-      or d.why == 'too_close' and string.format('Too close to %s\'s base in %s. Bases must be %d km apart.', d.by or 'another trucker',
-        d.town or 'a town nearby', magnate.MIN_APART_KM)
+      or d.why == 'too_close' and string.format('Too close to %s\'s base in %s. Bases must be %s apart.', d.by or 'another trucker',
+        d.town or 'a town nearby', distanceUnits.km(magnate.MIN_APART_KM, '%d'))
       or d.why == 'no_base' and 'Buy a base or join a corp first.'
       or d.why == 'max' and 'Your corp has as many bases as it can have.'
       or 'The server said no. Try again in a moment.'
@@ -692,8 +707,8 @@ function M.attach(c)
     table.sort(others, function(a, b) return (a.distanceMetres or math.huge) < (b.distanceMetres or math.huge) end)
     while #others > 5 do table.remove(others) end
     view.others = #others > 0 and others or nil
-    view.tollPercent = math.floor(magnate.TOLL * 100 + 0.5)
-    view.corpMax, view.memberBonus = M.CORP_MAX, magnate.percent(magnate.MEMBER_SHARE)
+    view.tollPercent = magnate.TOLL_ON and math.floor(magnate.TOLL * 100 + 0.5) or nil
+    view.corpMax, view.memberBonus = M.CORP_MAX, bonusPercent(magnate.MEMBER_SHARE)
     view.joinProblem = canAsk and joinProblem or nil
     view.online = self.mp ~= nil and self.mp.state == 'server' or nil
     view.conquest = view.online and self:conquestView() or nil
@@ -711,7 +726,7 @@ function M.attach(c)
         local d = current and location.distance(current, y) or nil
         view.corp = { owner = y.owner, town = y.town, latitude = y.latitude, longitude = y.longitude,
           members = #names > 0 and table.concat(names, ', ') or nil, radiusKm = base and math.floor(base.radiusKm + 0.5) or nil,
-          share = magnate.MEMBER_SHARE, percent = magnate.percent(magnate.MEMBER_SHARE), distanceMetres = d, here = d ~= nil and d <= M.HOME_METRES,
+          share = magnate.MEMBER_SHARE, percent = bonusPercent(magnate.MEMBER_SHARE), distanceMetres = d, here = d ~= nil and d <= M.HOME_METRES,
           leaveArmed = self.leaveArmed or nil }
       end
       return view
@@ -724,7 +739,7 @@ function M.attach(c)
       for _, b in ipairs(self.mp.bases or {}) do if b.mine then mine = b end end
       view.owned.corp = { members = mine and mine.members or {}, requests = mine and mine.requests or {},
         size = 1 + #(mine and mine.members or {}), max = M.CORP_MAX, share = magnate.MEMBER_SHARE,
-        percent = magnate.percent(magnate.MEMBER_SHARE) }
+        percent = bonusPercent(magnate.MEMBER_SHARE) }
     end
     local circle = self:baseCircle()
     if circle then
@@ -732,9 +747,9 @@ function M.attach(c)
       local next = radius < magnate.MAX_KM and math.min(magnate.MAX_KM, (math.floor(radius / 500) + 1) * 500) or nil
       view.circle = { town = circle.name, radiusKm = radius, boost = circle.boost, wealth = math.floor(self:wealth()),
         memberWealth = circle.memberWealth and circle.memberWealth > 0 and circle.memberWealth or nil,
-        peak = circle.peak, share = magnate.OWNER_SHARE, percent = magnate.percent(magnate.OWNER_SHARE),
+        peak = circle.peak, share = magnate.OWNER_SHARE, percent = bonusPercent(magnate.OWNER_SHARE),
         nextKm = next, nextWealth = next and math.ceil((magnate.wealthFor(next, circle.boost) - (circle.memberWealth or 0)) / 1000) * 1000 or nil,
-        maxKm = magnate.MAX_KM, commission = self.mp ~= nil and self.mp.state == 'server' or nil, inside = current and location.distance(current, circle) <= circle.radiusKm * 1000 or false }
+        maxKm = magnate.MAX_KM, commission = magnate.TOLL_ON and self.mp ~= nil and self.mp.state == 'server' or nil, inside = current and location.distance(current, circle) <= circle.radiusKm * 1000 or false }
     end
     return view
   end

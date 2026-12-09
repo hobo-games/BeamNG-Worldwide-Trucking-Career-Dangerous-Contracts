@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Each guest server's folder (site/hammerlane/ and so on) gets a copy of the page, which then shows that server.
+      - name: Copy the page into each guest server's folder
+        run: for d in site/*/; do [ -e "$d/index.html" ] || cp site/index.html "$d/index.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

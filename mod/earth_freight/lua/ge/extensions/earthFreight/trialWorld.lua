@@ -19,6 +19,15 @@ local M = {}
 M.MARKER = 'sideColumnMarker'
 -- The car is set down this far behind the start line, facing the first gate.
 M.BEHIND_START = 2
+-- Start spots, when another car is already on the start (online, two players starting the same track): { right,
+-- back } in metres from the line's middle, the usual spot first. All within trialTimer.START_METRES of the middle,
+-- so every one can start. A side spot is left out when the gate isn't wide enough for a car there.
+M.SLOTS = { { 0, 2 }, { -3, 2 }, { 3, 2 }, { 0, 7.2 }, { -3, 7.2 }, { 3, 7.2 } }
+-- A spot is taken when another car's middle is closer than this to it, across and along the road (a car is about
+-- 2 m wide and 5 m long, plus room).
+M.SLOT_ACROSS, M.SLOT_ALONG = 2.6, 5
+-- A side spot needs this much road between the car's middle and the gate's edge.
+M.SLOT_EDGE = 1.2
 -- A new gate snaps to a road whose middle is within this many metres of the car (or its own half width, if wider).
 M.SNAP_METRES = 8
 -- A snapped gate is the road's width plus this much, kept within the track rules' widths.
@@ -42,6 +51,33 @@ local function defaults()
     point = function(x, y, z) return vec3(x, y, z) end,
     upright = function(dir) return quatFromDir(dir, vec3(0, 0, 1)) end,
     spawn = function() return rawget(_G, 'spawn') or (package.loaded and package.loaded.spawn) end,
+    -- Every car in the game but this one (another player's online, traffic): a list of { x, y }.
+    others = function(ownId)
+      local out, list = {}, {}
+      local all = rawget(_G, 'getAllVehicles')
+      if type(all) == 'function' then
+        local ok, v = pcall(all)
+        if ok and type(v) == 'table' then list = v end
+      elseif be and type(be.getObjectCount) == 'function' then
+        local ok, n = pcall(be.getObjectCount, be)
+        for i = 0, (ok and tonumber(n) or 0) - 1 do
+          local okObj, v = pcall(be.getObject, be, i)
+          if okObj and v then list[#list + 1] = v end
+        end
+      end
+      for _, v in ipairs(list) do
+        local ok, id, pos = pcall(function() return v:getID(), v:getPosition() end)
+        if ok and id ~= ownId and pos then out[#out + 1] = { x = pos.x, y = pos.y } end
+      end
+      return out
+    end,
+    -- Online: this player's number on the server, so two players starting at once take different spots. nil offline.
+    playerNumber = function()
+      local mp = rawget(_G, 'MPConfig')
+      if type(mp) ~= 'table' or type(mp.getPlayerServerID) ~= 'function' then return nil end
+      local ok, id = pcall(mp.getPlayerServerID)
+      return ok and tonumber(id) or nil
+    end,
     -- The height of the ground under a point, or nil where Earth hasn't loaded any yet.
     groundBelow = function(x, y, z)
       if not be or type(be.getSurfaceHeightBelow) ~= 'function' then return nil end
@@ -142,6 +178,42 @@ function M.new(adapter, environment)
     return { x = x, y = y, z = z }
   end
 
+  -- The gate on the road nearest game point (x, y, z), facing (hx, hy) or the other way along the road, whichever is
+  -- closer. c is the car (here()), the frame it's worked out in. With fit, a snapped gate is as wide as the road.
+  local function snapNear(c, x, y, z, hx, hy, width, fit)
+    local px0, py0, snapped = x, y, false
+    local map = env.map()
+    if type(map) == 'table' and type(map.findClosestRoad) == 'function' and type(map.getMap) == 'function' then
+      local ok, _, a, b, dist = pcall(map.findClosestRoad, env.point(x, y, z))
+      local okMap, data = pcall(map.getMap)
+      local nodes = ok and okMap and type(data) == 'table' and data.nodes or nil
+      local na, nb = nodes and a and nodes[a], nodes and b and nodes[b]
+      if na and nb and na.pos and nb.pos then
+        local ax, ay, bx, by = na.pos.x, na.pos.y, nb.pos.x, nb.pos.y
+        local half = ((tonumber(na.radius) or 0) + (tonumber(nb.radius) or 0)) / 2
+        local sx, sy = bx - ax, by - ay
+        local len2 = sx * sx + sy * sy
+        if len2 > 0.01 then
+          local t = math.max(0, math.min(1, ((px0 - ax) * sx + (py0 - ay) * sy) / len2))
+          local px, py = ax + sx * t, ay + sy * t
+          local off = math.sqrt((px0 - px) ^ 2 + (py0 - py) ^ 2)
+          if off <= math.max(M.SNAP_METRES, half) and (not finite(dist) or dist <= math.max(M.SNAP_METRES, half) * 2) then
+            local len = math.sqrt(len2)
+            local ux, uy = sx / len, sy / len
+            -- Along the road, the way the car points.
+            if ux * hx + uy * hy < 0 then ux, uy = -ux, -uy end
+            x, y, hx, hy, snapped = px, py, ux, uy, true
+            if fit and half > 0 then width = math.max(trials.MIN_WIDTH, math.min(trials.MAX_WIDTH, half * 2 + M.SNAP_MARGIN)) end
+          end
+        end
+      end
+    end
+    local lat, lon = trialTimer.shift({ lat = c.lat, lon = c.lon }, x - c.pos.x, y - c.pos.y)
+    local heading = (math.deg(math.atan2(hx, hy)) + 360) % 360
+    return { lat = lat, lon = lon, heading = math.floor(heading * 10 + 0.5) / 10 % 360,
+      width = math.floor(width * 10 + 0.5) / 10, snapped = snapped, x = x, y = y }
+  end
+
   -- A new gate where the car is (the track builder's Drop gate): { lat, lon, alt, heading, width, snapped }. On the
   -- road under the car when the game's road map has one there: centred on it, facing along it the way the car points,
   -- as wide as it plus a margin. Else where the car is, facing the way it points, the default width. nil with no car.
@@ -154,43 +226,79 @@ function M.new(adapter, environment)
       local len = math.sqrt(dir.x * dir.x + dir.y * dir.y)
       hx, hy = dir.x / len, dir.y / len
     end
-    local x, y, width, snapped = c.pos.x, c.pos.y, trials.DEFAULT_WIDTH, false
-    local map = env.map()
-    if type(map) == 'table' and type(map.findClosestRoad) == 'function' and type(map.getMap) == 'function' then
-      local ok, _, a, b, dist = pcall(map.findClosestRoad, env.point(c.pos.x, c.pos.y, c.pos.z))
-      local okMap, data = pcall(map.getMap)
-      local nodes = ok and okMap and type(data) == 'table' and data.nodes or nil
-      local na, nb = nodes and a and nodes[a], nodes and b and nodes[b]
-      if na and nb and na.pos and nb.pos then
-        local ax, ay, bx, by = na.pos.x, na.pos.y, nb.pos.x, nb.pos.y
-        local half = ((tonumber(na.radius) or 0) + (tonumber(nb.radius) or 0)) / 2
-        local sx, sy = bx - ax, by - ay
-        local len2 = sx * sx + sy * sy
-        if len2 > 0.01 then
-          local t = math.max(0, math.min(1, ((c.pos.x - ax) * sx + (c.pos.y - ay) * sy) / len2))
-          local px, py = ax + sx * t, ay + sy * t
-          local off = math.sqrt((c.pos.x - px) ^ 2 + (c.pos.y - py) ^ 2)
-          if off <= math.max(M.SNAP_METRES, half) and (not finite(dist) or dist <= math.max(M.SNAP_METRES, half) * 2) then
-            local len = math.sqrt(len2)
-            local ux, uy = sx / len, sy / len
-            -- Along the road, the way the car points.
-            if ux * hx + uy * hy < 0 then ux, uy = -ux, -uy end
-            x, y, hx, hy, snapped = px, py, ux, uy, true
-            if half > 0 then width = math.max(trials.MIN_WIDTH, math.min(trials.MAX_WIDTH, half * 2 + M.SNAP_MARGIN)) end
-          end
-        end
-      end
+    local g = snapNear(c, c.pos.x, c.pos.y, c.pos.z, hx, hy, trials.DEFAULT_WIDTH, true)
+    g.x, g.y, g.alt = nil, nil, c.alt or 0
+    return g
+  end
+
+  -- A gate placed on the map in the Track maker page: at (lat, lon), on the road there if the game has that road
+  -- loaded, facing heading (degrees) or the other way along the road. Its height is the ground's there when the game
+  -- has it, else alt. Without a width it's as wide as the road. nil with no car.
+  function w:snapAt(lat, lon, heading, width, alt)
+    local c = here()
+    if not c or not finite(lat) or not finite(lon) then return nil end
+    local east, north = trialTimer.offset({ lat = c.lat, lon = c.lon }, lat, lon)
+    local x, y = c.pos.x + east, c.pos.y + north
+    local z = c.pos.z
+    if finite(alt) and finite(c.alt) then z = c.pos.z + (alt - c.alt) end
+    local h = math.rad(finite(heading) and heading or 0)
+    local g = snapNear(c, x, y, z, math.sin(h), math.cos(h), finite(width) and width or trials.DEFAULT_WIDTH, not finite(width))
+    if not g.snapped then g.lat, g.lon = lat, lon end
+    local ground = env.groundBelow(g.x, g.y, z)
+    if ground and finite(c.alt) and math.abs(ground - z) < 200 then
+      g.alt = math.floor((c.alt + ground - c.pos.z) * 10 + 0.5) / 10
+    else
+      g.alt = finite(alt) and alt or (c.alt or 0)
     end
-    local lat, lon = trialTimer.shift({ lat = c.lat, lon = c.lon }, x - c.pos.x, y - c.pos.y)
-    local heading = (math.deg(math.atan2(hx, hy)) + 360) % 360
-    return { lat = lat, lon = lon, alt = c.alt or 0, heading = math.floor(heading * 10 + 0.5) / 10 % 360,
-      width = math.floor(width * 10 + 0.5) / 10, snapped = snapped }
+    g.x, g.y = nil, nil
+    return g
   end
 
   -- Whether Earth has loaded the world around the car: there is ground under it.
   function w:ready()
     local c = here()
     return c ~= nil and env.groundBelow(c.pos.x, c.pos.y, c.pos.z) ~= nil
+  end
+
+  -- Which start spot to use: right and back, in metres. The usual one (the middle, a little behind the line) when no
+  -- other car is near the start. Else one of the free spots, picked by this player's number on the server, so two
+  -- players starting at the same moment (who see the same free spots) don't both take the same one.
+  function w:startSlot(start, at, c, fx, fy)
+    local ownId = call(c.object, 'getID')
+    local others = env.others and env.others(ownId) or {}
+    local near = {}
+    for _, o in ipairs(type(others) == 'table' and others or {}) do
+      if finite(o.x) and finite(o.y) then
+        local dx, dy = o.x - at.x, o.y - at.y
+        -- Along: ahead of the line is positive. Across: right is positive.
+        local along, across = dx * fx + dy * fy, dx * fy - dy * fx
+        if math.abs(along) < 20 and math.abs(across) < 20 then near[#near + 1] = { along = along, across = across } end
+      end
+    end
+    if #near == 0 then return 0, M.BEHIND_START end
+    local room = (finite(start.width) and start.width or trials.DEFAULT_WIDTH) / 2 - M.SLOT_EDGE
+    local slots = {}
+    for _, s in ipairs(M.SLOTS) do
+      if math.abs(s[1]) <= room then slots[#slots + 1] = s end
+    end
+    local function free(s)
+      for _, o in ipairs(near) do
+        if math.abs(o.across - s[1]) < M.SLOT_ACROSS and math.abs(o.along + s[2]) < M.SLOT_ALONG then return false end
+      end
+      return true
+    end
+    if not self.slotTurn then
+      local n = env.playerNumber and env.playerNumber()
+      self.slotTurn = n and math.floor(n) or math.random(0, 99)
+    end
+    local open = {}
+    for _, s in ipairs(slots) do if free(s) then open[#open + 1] = s end end
+    if #open > 0 then
+      local s = open[self.slotTurn % #open + 1]
+      return s[1], s[2]
+    end
+    -- Every spot taken: the usual one (BeamNG moves the car clear of the others).
+    return 0, M.BEHIND_START
   end
 
   -- Sets the car down on the start line, a little behind it, facing the way the start gate faces. A reset to the game.
@@ -202,7 +310,9 @@ function M.new(adapter, environment)
     local fx, fy = math.sin(h), math.cos(h)
     local at = self:gatePos(start, c)
     if not at then return false end
-    local x, y = at.x - fx * M.BEHIND_START, at.y - fy * M.BEHIND_START
+    local right, back = self:startSlot(start, at, c, fx, fy)
+    -- Right of the way the gate faces (fx, fy) is (fy, -fx).
+    local x, y = at.x - fx * back + fy * right, at.y - fy * back - fx * right
     local z = env.groundBelow(x, y, at.z) or at.z
     local s = env.spawn()
     local ok = pcall(function()

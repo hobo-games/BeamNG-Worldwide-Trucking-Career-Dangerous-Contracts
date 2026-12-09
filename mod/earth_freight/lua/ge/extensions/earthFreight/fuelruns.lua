@@ -15,6 +15,7 @@ local business = require('earthFreight/business')
 local trailers = require('earthFreight/trailers')
 local rockets = require('earthFreight/rockets')
 local pickups = require('earthFreight/pickups')
+local distanceUnits = require('earthFreight/distanceUnits')
 local M = {}
 
 -- One-line settings. Tune these after testing in game.
@@ -342,8 +343,9 @@ function M.attach(c)
   function c:fuelRunProblem(current, hub, depot)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived then return 'Fuel runs are unavailable right now.' end
     if self.load then return 'Deliver or abandon your job first.' end
+    if self.vipRun then return 'Drop your VIP off first.' end
     if self.rockets then return rockets.TAKE_PROBLEM end
-    if not hub then return 'There is no fuel depot within ' .. M.HUB_REACH_KM .. ' km.' end
+    if not hub then return 'There is no fuel depot within ' .. distanceUnits.km(M.HUB_REACH_KM, '%d') .. '.' end
     if self.hire then return self:awayText() end
     if self.onFoot then return ON_FOOT end
     if not self:atFuelDepot(current, hub, depot) then
@@ -351,7 +353,7 @@ function M.attach(c)
         or ('Drive to the pickup point in ' .. hub.name .. ' and stop within ' .. pickups.RADIUS .. ' m of it to load.')
     end
     if not self.odometer:stopped() then return 'Stop the truck to load.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
     return nil
   end
@@ -418,7 +420,9 @@ function M.attach(c)
     local ok, why = self.adapter:setDestination(spot, name)
     self.diag:event('gps', ok and ('fuel_depot:' .. hub.id) or tostring(why), ok and 'I' or 'W')
     self.gpsTown, self.gpsContract, self.gpsDepot = nil, nil, ok and hub.id or nil
+    self.gpsMine, self.gpsPowerRun = nil, nil
     self.gpsPickup = nil
+    self.vipGpsId = nil
     self.gpsFeedback = ok and ('The GPS is set to ' .. name .. '.')
       or ('Could not set the GPS. Paste ' .. string.format('%.5f, %.5f', spot.latitude, spot.longitude) .. ' into the BeamNG.Earth map instead.')
     return ok == true
@@ -454,7 +458,9 @@ function M.attach(c)
     if not ok then ok, why = self.adapter:setDestination(stop, stopName) end
     self.diag:event('gps', ok and ('fuel_run:' .. job.id .. (both and ':route' or '')) or tostring(why), ok and 'I' or 'W')
     self.gpsTown, self.gpsContract, self.gpsDepot, self.gpsRun = nil, nil, nil, ok and job.id or nil
+    self.gpsMine, self.gpsPowerRun = nil, nil
     self.gpsPickup = nil
+    self.vipGpsId = nil
     self.gpsFeedback = ok and (both and ('The GPS shows the whole run: ' .. startName .. ', then ' .. stopName .. '.')
       or ('The GPS is set to ' .. stopName .. '.')) or 'Could not set the GPS.'
     return ok == true
@@ -462,7 +468,7 @@ function M.attach(c)
 
   -- Why the truck cannot be teleported to the depot now, or nil.
   function c:depotTripProblem(current, hub)
-    if not hub then return 'There is no fuel depot within ' .. M.HUB_REACH_KM .. ' km.' end
+    if not hub then return 'There is no fuel depot within ' .. distanceUnits.km(M.HUB_REACH_KM, '%d') .. '.' end
     if not self.adapter.teleport then return 'BeamNG.Earth cannot teleport right now.' end
     if self:atFuelDepot(current, hub, self:fuelDepot(hub)) then return 'You are at the depot.' end
     if self.booking and self.booking.id == 'depot' then return nil end

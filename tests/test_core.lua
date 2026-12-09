@@ -1115,6 +1115,34 @@ do
   T.check(pcall(Core.onUiChangedState, 'play', 'menu.vehicleconfig.parts'), 'leaving the menu is safe to call')
 end
 
+-- Pit prep's Tune the car: leaving the race car's tuning screen closes the panel over it, and Escape lands back in the
+-- car, not on the game's pause menu. Only for that tuning screen.
+do
+  local was = rawget(_G, 'guihooks')
+  local fired = {}
+  guihooks = { trigger = function(event, data) fired[#fired + 1] = { event, data } end }
+  local function sent(event, key, value)
+    for _, f in ipairs(fired) do if f[1] == event and (key == nil or (f[2] and f[2][key] == value)) then return true end end
+    return false
+  end
+  pcall(Core.tuneRaceCarOpening)
+  Core.onUiChangedState('menu.vehicleconfig.tuning', 'play')
+  Core.onUiChangedState('menu.mainmenu', 'menu.vehicleconfig.tuning')
+  T.check(sent('EarthFreightTunePanel', 'open', false), 'the panel is closed')
+  T.check(sent('ChangeState', 'state', 'play'), 'Escape out of tuning goes straight back to driving')
+  fired = {}
+  pcall(Core.tuneRaceCarOpening)
+  Core.onUiChangedState('menu.vehicleconfig.tuning', 'play')
+  Core.onUiChangedState('play', 'menu.vehicleconfig.tuning')
+  T.check(sent('EarthFreightTunePanel'), 'Back to grid closes the panel too')
+  T.check(not sent('ChangeState'), 'already driving: nothing more to do')
+  fired = {}
+  Core.onUiChangedState('menu.vehicleconfig.parts', 'play')
+  Core.onUiChangedState('menu.mainmenu', 'menu.vehicleconfig.parts')
+  T.check(#fired == 0, 'the parts menu opened any other way is left alone')
+  guihooks = was
+end
+
 -- Repairs are priced by the car's Value, as in Enduro.
 do
   local pricing = require('earthFreight/pricing')
@@ -1995,6 +2023,15 @@ do
   T.eq(v.circle.town, 'Penrith', 'around the town it is in'); T.eq(v.circle.wealth, wealth, 'cash, truck and base')
   T.eq(v.circle.radiusKm, math.floor(magnate.radiusKm(wealth, 1) + 0.5), 'sized by wealth')
   T.check(v.circle.radiusKm >= 800 and v.circle.radiusKm < 1600, 'a big circle from the start, short of full size'); T.check(v.circle.inside, 'and you are inside it')
+  -- The turf bonus is switched off (magnate.BONUS_ON): your own turf pays the same as anywhere else.
+  T.eq(magnate.BONUS_ON, false, 'the turf bonus is switched off')
+  T.eq(v.circle.percent, nil, 'the Base tab promises no bonus')
+  for _, j in ipairs(c:view().town.jobs) do
+    T.eq(j.basePercent, nil, 'no base bonus on ' .. j.id); T.eq(j.pay, before[j.id], 'and the same pay on ' .. j.id)
+  end
+  -- Switched back on, it works as before.
+  magnate.BONUS_ON = true
+  v = c:view().home
   T.eq(v.circle.percent, 20, 'the owner gets up to +20%')
   T.check(v.circle.nextKm % 500 == 0 and v.circle.nextKm > v.circle.radiusKm and v.circle.nextKm <= v.circle.radiusKm + 500 and v.circle.nextWealth > wealth, 'and how to grow it')
   -- Town jobs in the circle pay about 20% more on flat ground: the bonus is half of +0.4 at each end.
@@ -2012,6 +2049,7 @@ do
     end
   end
   T.check(town > 0, 'town jobs checked')
+  magnate.BONUS_ON = false
   -- The circle never shrinks: spending leaves it as it was, and the best wealth is saved.
   local radius = v.circle.radiusKm
   c.profile.progression.balance = 0
@@ -2034,44 +2072,59 @@ do
   c.toast = function(self, kind, title, text) if title:find('turf', 1, true) then toasts[#toasts + 1] = text end end
   local d = c:baseMapData()
   T.check(d.ok, 'base map answers'); T.eq(#d.circles, 0, 'no circles without a base'); T.eq(d.turf, nil, 'and no turf')
+  T.eq(d.tollPercent, nil, 'the page doesn\'t explain a toll while it is switched off')
   T.check(d.truck and d.truck.latitude == a.pose.latitude, 'the truck is on it')
   c.profile.progression.balance = 400000
   T.check(c:claimHome(), 'base bought')
   d = c:baseMapData()
   T.eq(#d.circles, 1, 'your circle'); T.check(d.circles[1].mine, 'marked as yours'); T.eq(d.circles[1].town, 'Penrith', 'around its town')
-  T.check(d.turf and d.turf.mine, 'you are in your turf'); T.eq(d.turf.percent, 20, 'worth up to +20%')
+  T.check(d.turf and d.turf.mine, 'you are in your turf'); T.eq(d.turf.percent, nil, 'worth no bonus while it is off')
+  T.eq(d.bonus, nil, 'and the page knows the bonus is off')
   -- A job's two ends, with whose turf each is in.
   local job
   for _, j in ipairs(c:view().town.jobs) do if not job and not j.contract and not j.drop and j.units > 0 then job = j end end
   T.check(c:takeJob(job.id), 'job taken')
   d = c:baseMapData()
   T.check(d.job and d.job.pickup and d.job.dropoff, 'both ends of the job')
-  T.eq(d.job.pickup.name, 'Penrith', 'picked up in Penrith'); T.check(d.job.pickup.turf.mine and d.job.pickup.turf.counts, 'in your turf, and it counts')
+  T.eq(d.job.pickup.name, 'Penrith', 'picked up in Penrith'); T.check(d.job.pickup.turf.mine and not d.job.pickup.turf.counts, 'in your turf, with no bonus to count')
 
   -- Crossing borders: told once the change is seen twice in a row. Before the base, the truck started outside
   -- every turf, which was said nothing about.
   local circles = c:baseCircles()
   c.baseCircles = function() return circles end
   for _ = 1, 3 do c:tick(Home.TURF_SECONDS + 0.1) end
-  T.eq(toasts[1], 'You are in your turf around Penrith. Jobs that start and end here pay you up to +20%.', 'a new base: you are in your turf')
+  T.eq(toasts[1], 'You are in your turf around Penrith.', 'a new base: you are in your turf, with no bonus')
   T.eq(#toasts, 1, 'said once')
-  T.check(c:view().turf and c:view().turf.mine, 'the HUD line says you are in your turf'); T.eq(c:view().turf.percent, 20, 'with its bonus')
+  T.check(c:view().turf and c:view().turf.mine, 'the HUD line says you are in your turf'); T.eq(c:view().turf.percent, nil, 'with no bonus')
   for k in pairs(toasts) do toasts[k] = nil end
   circles = {}
   c:tick(Home.TURF_SECONDS + 0.1)
   T.eq(#toasts, 0, 'a change seen once waits')
   c:tick(Home.TURF_SECONDS + 0.1)
-  T.eq(toasts[1], 'You have left your turf. No base bonus out here.', 'leaving your turf')
+  T.eq(toasts[1], 'You have left your turf.', 'leaving your turf')
   T.eq(c:view().turf, nil, 'and the HUD line goes away outside every turf')
+  -- The turf toll is switched off for now: someone else's turf costs nothing.
+  local magnate = require('earthFreight/magnate')
+  T.eq(magnate.TOLL_ON, false, 'the turf toll is switched off')
   circles = { { latitude = a.pose.latitude, longitude = a.pose.longitude, radiusKm = 20, name = 'Penrith', owner = 'Belake' } }
   c:tick(Home.TURF_SECONDS + 0.1); c:tick(Home.TURF_SECONDS + 0.1)
-  T.eq(toasts[2], "You are in Belake's turf around Penrith. Deliveries here pay 20% of their pay to Belake.", 'entering someone else\'s turf')
+  T.eq(toasts[2], "You are in Belake's turf around Penrith. No toll: deliver here as you like.", 'entering someone else\'s turf, no toll')
+  T.eq(c:view().turf.owner, 'Belake', 'the HUD line names the owner'); T.eq(c:view().turf.toll, nil, 'and no toll')
+  circles = {}
+  c:tick(Home.TURF_SECONDS + 0.1); c:tick(Home.TURF_SECONDS + 0.1)
+  for k in pairs(toasts) do toasts[k] = nil end
+  -- With the toll switched back on, it says what it takes.
+  magnate.TOLL_ON = true
+  circles = { { latitude = a.pose.latitude, longitude = a.pose.longitude, radiusKm = 20, name = 'Penrith', owner = 'Belake' } }
+  c:tick(Home.TURF_SECONDS + 0.1); c:tick(Home.TURF_SECONDS + 0.1)
+  T.eq(toasts[1], "You are in Belake's turf around Penrith. Deliveries here pay 20% of their pay to Belake.", 'entering someone else\'s turf')
   T.eq(c:view().turf.owner, 'Belake', 'the HUD line names the owner'); T.eq(c:view().turf.toll, 20, 'and the toll')
   circles = {}
   c:tick(Home.TURF_SECONDS + 0.1)
   circles = { { latitude = a.pose.latitude, longitude = a.pose.longitude, radiusKm = 20, name = 'Penrith', owner = 'Belake' } }
   c:tick(Home.TURF_SECONDS + 0.1); c:tick(Home.TURF_SECONDS + 0.1)
-  T.eq(#toasts, 2, 'a blip along a border says nothing')
+  T.eq(#toasts, 1, 'a blip along a border says nothing')
+  magnate.TOLL_ON = false
 end
 
 -- The circle's size (Magnate 4): 800 km at $250,000 on flat ground, 4× the wealth doubles the area, bigger on steep
@@ -2093,11 +2146,18 @@ do
   T.eq(magnate.turf({ big, small }, at(1900)), big, 'the bigger circle pushes the border')
   T.eq(magnate.turf({ big, small }, at(2100)), small, 'to 2,000 km from it, 1,000 km from the smaller')
   T.eq(magnate.turf({ big, small }, at(2950)), small, 'a base keeps its 100 km core')
-  T.near(magnate.shareAt({ big, small }, at(10)), 0.4, 1e-9, 'the owner in their own turf')
+  T.eq(magnate.shareAt({ big, small }, at(10)), 0, 'the turf bonus is switched off: nothing in your own turf')
+  T.eq(magnate.percent(magnate.OWNER_SHARE), 0, 'and no percent to show')
+  magnate.BONUS_ON = true
+  T.near(magnate.shareAt({ big, small }, at(10)), 0.4, 1e-9, 'switched on, the owner gets it in their own turf')
+  magnate.BONUS_ON = false
   T.eq(magnate.shareAt({ big, small }, at(2500)), 0, 'no visitors\' bonus')
-  T.eq(magnate.tollAt({ big, small }, at(2500)), small, 'a toll in someone else\'s turf')
+  T.eq(magnate.tollAt({ big, small }, at(2500)), nil, 'the toll is switched off: none in someone else\'s turf')
+  magnate.TOLL_ON = true
+  T.eq(magnate.tollAt({ big, small }, at(2500)), small, 'switched on, a toll in someone else\'s turf')
   T.eq(magnate.tollAt({ big, small }, at(10)), nil, 'none in your own')
   T.eq(magnate.tollAt({ big, small }, at(9000)), nil, 'or outside every turf')
+  magnate.TOLL_ON = false
   local left, toll = magnate.afterToll(6230)
   T.eq(toll, 1250, '20% toll, to $10'); T.eq(left, 4980, 'the rest for the driver')
 end
@@ -2291,7 +2351,7 @@ do
   T.check(not c:sellTrailer(), 'only a stored trailer sells')
   T.check(c:storeTrailer('depot'), 'stored with no job, no warning')
   T.check(c:repairTrailer(), 'repaired'); T.eq(c:view().trailer.owned.repair, nil, 'nothing owed')
-  T.eq(c:trailersAllowed(), 2, 'two trailers without a base, as for car slots'); T.eq(c:view().trailer.buyProblem, nil, 'a second can be bought')
+  T.eq(c:trailersAllowed(), 3, 'three trailer slots without a base'); T.eq(c:view().trailer.buyProblem, nil, 'a second can be bought')
   before = c:view().balance
   T.check(not c:sellTrailer(), 'asks first'); T.check(c:sellTrailer(), 'sold')
   T.eq(c:view().balance, before + 3750, 'for 75%'); T.eq(c.trailer, nil, 'gone')
@@ -2356,48 +2416,204 @@ do
   T.eq(TR.HITCH_SHARE.ball, 0.12, 'a ball hitch takes 12%'); T.eq(TR.HITCH_SHARE.fifthwheel, 0.2, 'a fifth wheel 20%')
 end
 
--- Trailer parts cannot be changed: a part change made in the game's own parts menu is put back,
--- and an older save's trailer with parts fitted comes back as it was sold.
+-- Trailer parts are billed like car parts: a change made in the game's own parts menu opens a
+-- trailer parts bill on the Garage tab. Pay keeps the parts (and adds them to the trailer's worth),
+-- Undo or driving off puts the paid ones back. The weight limit stays the trailer's own.
 do
   local c, io, a, g = F.controller()
   c:tick(0.1); c:tick(0.6); c:tick(0.6)
   c.profile.progression.balance = 100000
-  T.eq(c.buyTrailerParts, nil, 'no Buy trailer parts')
   T.check(c:buyTrailer(1), 'trailer bought'); local id = c.trailerOut.id
   c:couplerChanged(1, id, true); c:tick(0.1)
-  T.eq(c.trailerOut.parts.deck, 'flatbed_deck', 'the parts it came out with are kept')
-  local balance = c:view().balance
+  T.eq(c.trailerOut.parts.deck, 'flatbed_deck', 'the parts it came out with are the paid ones')
+  local paid, balance = c.trailer.paid, c:view().balance
   -- The player switches into the trailer and fits a box in the parts menu, which respawns it.
   g:enter(id)
   g.trailers[id].fitted.box = 'pickup_cargo_load_box_l'
   c:vehicleSpawned(id); c:tick(0.1)
-  T.eq(c.pendingCar, nil, 'not a car bill'); T.eq(c.pendingParts, nil, 'nor a parts bill')
-  T.eq(g.trailers[id].fitted.box, nil, 'the box taken back off'); T.eq(g.trailers[id].fitted.deck, 'flatbed_deck', 'as sold')
-  T.eq(g.vehicleId, 1, 'back in the car'); T.eq(c:view().balance, balance, 'nothing charged')
-  T.eq(type(c.trailer.config), 'string', 'the setup it was sold with is kept')
-  -- Our own respawn comes back with the same parts: nothing more to do.
-  local repairs = g.trailerRepairs
-  c:vehicleSpawned(id); c:tick(0.1)
-  T.eq(g.trailerRepairs, repairs, 'a respawn with the same parts is left alone')
-  -- When putting it back keeps failing to stick, it gives up rather than respawning it forever.
-  local put = g.repair
-  g.repair = function(self, config, vid) self.trailerRepairs = self.trailerRepairs + 1; return true end
-  for _ = 1, 4 do g.trailers[id].fitted.box = 'pickup_cargo_load_box_l'; c:vehicleSpawned(id); c:tick(0.1) end
-  T.eq(g.trailerRepairs, repairs + 2, 'tried twice, then left')
-  g.repair = put
-  -- A trailer saved with parts fitted (older builds) loads as its .pc setup; what was paid stays.
+  T.eq(c.pendingCar, nil, 'not a car bill'); T.eq(c.pendingParts, nil, 'nor a car parts bill')
+  local bill = c.pendingTrailerParts
+  T.check(bill ~= nil, 'a trailer parts bill opens'); T.eq(bill.cost, 1500, 'the box at its price')
+  T.eq(g.trailers[id].fitted.box, 'pickup_cargo_load_box_l', 'the box stays on while the bill is open')
+  T.eq(g.trailerRepairs, 0, 'nothing put back')
+  local v = c:view()
+  T.eq(v.trailerPartsChange.cost, 1500, 'the bill is on the Garage tab'); T.check(v.trailerPartsChange.payAllowed, 'and can be paid')
+  T.eq(v.trailerPartsChange.added[1].name, 'Cargo Load Box L', 'by the part\'s name')
+  T.check(c.partsBill and c.partsBill.trailer, 'the bill box shows over the parts menu')
+  T.check(c:payHereProblem(nil, 0) ~= nil, 'paying for a relocation waits for the bill')
+  T.check(c:trailerProblem() ~= nil, 'and so do trailer moves')
+  T.check(c:buyTrailerParts(), 'paid')
+  T.eq(c:view().balance, balance - 1500, 'charged its price'); T.eq(c.trailer.paid, paid + 1500, 'the trailer is worth more')
+  T.eq(c:trailerWorth(), paid + 1500, 'and so is the player')
+  T.eq(c.pendingTrailerParts, nil, 'the bill is closed'); T.eq(g.vehicleId, 1, 'back in the truck')
+  T.eq(type(c.trailer.config), 'table', 'its parts are kept'); T.eq(c.trailer.config.parts.box, 'pickup_cargo_load_box_l', 'with the box')
+  T.eq(c.trailer.config.partConfigFilename, 'vehicles/boxutility/earth_freight_trailer_boxes.pc', 'naming the trailer it was sold as')
+  T.eq(c:trailerLimit(), 600, 'its weight limit is still the trailer\'s')
+  -- Save keeps the parts, and loading keeps them too.
+  local saved = c:savedTrailer()
   local TR = require('earthFreight/trailers')
+  local back = TR.clean(saved)
+  T.eq(back.config.parts.box, 'pickup_cargo_load_box_l', 'a saved trailer keeps its paid parts')
+  T.eq(TR.limitOf(back.model, back.config), 600, 'and its weight limit')
+  -- A respawn with the paid parts opens nothing.
+  c:vehicleSpawned(id); c:tick(0.1)
+  T.eq(c.pendingTrailerParts, nil, 'no bill for the parts paid for')
+  -- Taking the box off sells it back for 30%; Undo puts it back for free.
+  balance = c:view().balance
+  g:enter(id)
+  g.trailers[id].fitted.box = nil
+  c:vehicleSpawned(id); c:tick(0.1)
+  bill = c.pendingTrailerParts
+  T.check(bill ~= nil, 'a bill for taking it off'); T.eq(bill.removed[1].refund, 450, 'sold back for 30%'); T.eq(bill.cost, 0, 'never pays out')
+  T.check(c:revertTrailerParts(), 'undone')
+  T.eq(g.trailers[id].fitted.box, 'pickup_cargo_load_box_l', 'the paid box is back'); T.eq(g.vehicleId, 1, 'back in the truck')
+  c:vehicleSpawned(id); c:tick(0.1)
+  T.eq(c.pendingTrailerParts, nil, 'no bill after the undo'); T.eq(c:view().balance, balance, 'nothing charged')
+  -- Driving off without paying undoes the change.
+  local repairs = g.trailerRepairs
+  g.trailers[id].fitted.extra = 'pickup_cargo_load_box_m'
+  c:vehicleSpawned(id); c:tick(0.1)
+  T.check(c.pendingTrailerParts ~= nil, 'another bill')
+  F.drive(c, a, location.destination(a.pose, 0, 60))
+  T.eq(c.pendingTrailerParts, nil, 'dropped after driving off'); T.eq(g.trailerRepairs, repairs + 1, 'the paid parts put back')
+  T.eq(g.trailers[id].fitted.extra, nil, 'without the new box'); T.eq(c:view().balance, balance, 'and nothing charged')
+  -- A trailer saved with a .pc only still loads as that setup.
   local old = TR.clean({ model = 'boxutility', name = 'Box utility trailer', paid = 6500,
-    config = { model = 'boxutility', parts = { box = 'pickup_cargo_load_box_l' },
-      partConfigFilename = 'vehicles/boxutility/earth_freight_trailer_boxes.pc' } })
-  T.eq(old.config, 'vehicles/boxutility/earth_freight_trailer_boxes.pc', 'back to the setup it was sold with')
-  T.eq(old.paid, 6500, 'the paid parts still count toward its sale')
-  T.eq(TR.limitOf(old.model, old.config), 600, 'and its load limit')
+    config = 'vehicles/boxutility/earth_freight_trailer_boxes.pc' })
+  T.eq(old.config, 'vehicles/boxutility/earth_freight_trailer_boxes.pc', 'a .pc setup is kept as it is')
   local odd = TR.clean({ model = 'boxutility', name = 'X', paid = 1, config = { model = 'boxutility', parts = {} } })
   T.eq(type(odd.config), 'table', 'a config naming no .pc file is kept as it is')
 end
 
--- Trailer slots match car slots: 2, 3 with a base, 4 with the bought slot. The base keeps every
+-- A trailer parts bill can't be paid when the part of the job in the trailer would no longer fit.
+do
+  local c, io, a, g = F.controller()
+  c:tick(0.1); c:tick(0.6); c:tick(0.6)
+  c.profile.progression.balance = 100000
+  T.check(c:buyTrailer(1), 'trailer bought'); local id = c.trailerOut.id
+  c:couplerChanged(1, id, true); c:tick(0.1)
+  -- Ten crates of the job in the trailer (watched straight away: no tick, as the load is made up).
+  c.load = { good = 'parts', units = 10, trailerUnits = 10, kg = 10 * goods.get('parts').kg, slots = 10 * goods.get('parts').slots }
+  g.trailers[id].fitted = { deck = 'flatbed_deck', box = 'pickup_cargo_load_box_m' }
+  c:vehicleSpawned(id); c:watchTrailerParts()
+  T.check(c.pendingTrailerParts ~= nil, 'a bill')
+  c.trailerOut.space = { slots = 0, kg = 0, litres = 0, tankKg = 0 }
+  T.check(not c:buyTrailerPartsAllowed(), 'the load would not fit')
+  T.check(not c:buyTrailerParts(), 'so it is not paid')
+  T.check(c.trailerFeedback:find('would not fit', 1, true) ~= nil, 'and says why')
+  c.load = nil
+end
+
+-- Buying a trailer from the game's vehicle menu: the pick replaces the truck, so the truck comes
+-- back where it stood, and the trailer comes out behind it once it stands still, with the load it
+-- was sold with taken off and a trailer bill. Buy keeps it, Undo or driving off takes it away.
+do
+  local TR = require('earthFreight/trailers')
+  local c, io, a, g = F.controller()
+  c:tick(0.1); c:tick(0.6); c:tick(0.6)
+  c.profile.progression.balance = 100000
+  local truck = c.ownedParts.model
+  g.carValues.flatbed, g.values.flatbed_logs, g.names.flatbed_logs, g.axleCount = 30000, 4000, 'Log load', 3
+  -- Picked in place of the truck.
+  g.model, g.fitted = 'flatbed', { deck = 'flatbed_deck', flatbed_load = 'flatbed_logs' }
+  c:vehicleSpawned(); c:tick(0.1)
+  T.eq(c.pendingCar, nil, 'not billed as a car'); T.eq(g.model, truck, 'the truck is back')
+  T.check(c.trailerPick ~= nil, 'the trailer waits to come out')
+  T.eq(c.trailerPick.price, 26000, 'its Value less the logs taken off'); T.eq(c.trailerPick.maxKg, 24000, '8 t on each of 3 axles')
+  c:vehicleSpawned(); c:tick(0.1)
+  T.eq(c.ownedParts.model, truck, 'the truck is the player\'s again'); T.eq(c.pendingCar, nil, 'with no car bill')
+  F.advance(c, 3)
+  T.check(c.trailerOut ~= nil, 'the trailer is out behind the truck')
+  local id = c.trailerOut.id
+  T.eq(g.trailers[id].model, 'flatbed', 'the trailer picked'); T.eq(g.trailers[id].fitted.flatbed_load, '', 'without its logs')
+  T.eq(g.trailers[id].fitted.deck, 'flatbed_deck', 'and with the rest of it')
+  local v = c:view()
+  T.eq(v.trailer.bill.price, 26000, 'a trailer bill on the Garage tab'); T.check(v.trailer.bill.payAllowed, 'that can be paid')
+  T.eq(v.trailer.bill.maxKg, 24000, 'saying how much it carries'); T.check(v.trailer.bill.loads, 'and that its load came off')
+  T.check(c:trailerSaveProblem() ~= nil, 'no saving before it is paid for')
+  local balance = v.balance
+  T.check(c:buyPickedTrailer(), 'bought')
+  T.eq(c:view().balance, balance - 26000, 'charged its price'); T.eq(c.trailer.paid, 26000, 'worth what was paid')
+  T.eq(c.trailer.unpaid, nil, 'owned'); T.eq(c:trailerLimit(), 24000, 'with its weight limit')
+  T.eq(c:view().trailer.bill, nil, 'the bill is closed')
+  -- A second pick while that one is out is refused, and the truck comes back.
+  g.model, g.fitted = 'dryvan', { deck = 'dryvan_body' }
+  c:vehicleSpawned(); c:tick(0.1)
+  T.eq(c.trailerPick, nil, 'not while a trailer is out'); T.eq(g.model, truck, 'the truck is back')
+  T.check(c.trailerFeedback:find('Store your trailer', 1, true) ~= nil, 'and says why')
+  c:vehicleSpawned(); c:tick(0.1)
+  -- Stored, another pick (a new vehicle this time, as Spawn new does) comes out and can be undone.
+  T.check(c:storeTrailer('depot'), 'stored')
+  F.advance(c, 1)
+  g.vehicleId, g.model, g.fitted, a.vehicle = 2, 'dryvan', { deck = 'dryvan_body' }, { id = 2, model = 'dryvan' }
+  c:vehicleSpawned(2); c:tick(0.1)
+  T.check(c.trailerPick ~= nil, 'picked'); T.eq(c.trailerPick.price, TR.DEFAULT_PRICE, 'a flat price when it has none')
+  T.eq(c.trailerPick.maxKg, 24000, 'and 8 t an axle')
+  a.vehicle = { id = 2, model = truck }; c:vehicleSpawned(2); c:tick(0.1)
+  F.advance(c, 3)
+  T.check(c.pendingTrailer ~= nil, 'billed'); T.eq(c.trailer.model, 'dryvan', 'in use while billed')
+  T.eq(#c.spareTrailers, 1, 'the flatbed is parked')
+  local out = c.trailerOut.id
+  T.check(c:undoPickedTrailer(), 'undone')
+  T.check(g.trailers[out] == nil, 'the trailer is taken away'); T.eq(c.trailer.model, 'flatbed', 'the flatbed is back in use')
+  T.eq(#c.spareTrailers, 0, 'and no longer parked'); T.eq(c:view().balance, balance - 26000 - TR.DEPOT_FEE, 'nothing charged but the depot')
+  -- Driving off without paying takes it away too.
+  g.model, g.fitted, a.vehicle = 'dryvan', { deck = 'dryvan_body' }, { id = 2, model = 'dryvan' }
+  c:vehicleSpawned(2); c:tick(0.1)
+  a.vehicle = { id = 2, model = truck }; c:vehicleSpawned(2); c:tick(0.1)
+  F.advance(c, 3)
+  T.check(c.pendingTrailer ~= nil, 'billed again')
+  F.drive(c, a, location.destination(a.pose, 0, 60))
+  T.eq(c.pendingTrailer, nil, 'taken away after driving off'); T.eq(c.trailer.model, 'flatbed', 'the flatbed is in use again')
+  -- A prop is not for sale: the truck comes back with a reason.
+  g.model, g.fitted, a.vehicle = 'barrier', {}, { id = 2, model = 'barrier' }
+  c:vehicleSpawned(2); c:tick(0.1)
+  T.eq(c.pendingCar, nil, 'a prop is not billed'); T.eq(g.model, truck, 'the truck is back')
+  T.check(c.trailerFeedback:find('not a vehicle you can buy', 1, true) ~= nil, 'and says why')
+  a.vehicle = { id = 2, model = truck }; c:vehicleSpawned(2); c:tick(0.1)
+  T.eq(c.pendingCar, nil, 'still no car bill')
+end
+
+-- The maths for trailers bought from the vehicle menu.
+do
+  local TR = require('earthFreight/trailers')
+  T.eq(TR.pickKind('Trailer', 'flatbed'), 'trailer', 'a trailer'); T.eq(TR.pickKind('Car', 'dolly'), 'trailer', 'a dolly')
+  T.eq(TR.pickKind('Prop', 'barrier'), 'prop', 'a prop'); T.eq(TR.pickKind('Truck', 'pickup'), nil, 'a truck is a car')
+  T.check(TR.isLoad('/flatbed_load/', 'flatbed_logs'), 'logs in a load slot'); T.check(TR.isLoad('/cargo/', 'steel_coils'), 'coils')
+  T.check(not TR.isLoad('/flatbed_load/', 'pickup_cargo_load_box_l'), 'cargo boxes are never a load')
+  T.check(not TR.isLoad('/frame/', 'flatbed_logo'), 'only in a load slot')
+  T.eq(TR.limitFor('flatbed', 'vehicles/flatbed/earth_freight_53ft_boxes.pc', 3), 19700, 'a tuned trailer keeps its limit')
+  T.eq(TR.limitFor('flatbed', 'vehicles/flatbed/logs.pc', 2), 16000, '8 t an axle')
+  T.eq(TR.limitFor('flatbed', nil, nil), 8000, 'one axle when not known')
+  T.eq(TR.pickPrice(0), TR.DEFAULT_PRICE, 'a $0 Value gets the flat price')
+  T.eq(TR.pickPrice(10000, { values = { logs = 9000 } }, { { part = 'logs' } }), 2500, 'never below a quarter of its Value')
+end
+
+-- The game's own tankers keep their tank in the Load Volume setting, with no cargo container: the
+-- tank's size is that setting's most, and the axle limit does not cut it down.
+do
+  local TR = require('earthFreight/trailers')
+  local s = TR.spaceWith({}, nil, 16000, { name = 'load_volume', max = 34000, value = 34000 })
+  T.eq(s.litres, 34000, 'the Load Volume is the tank'); T.eq(s.tankKg, 34000, 'all of it carried')
+  T.eq(s.slots, 0, 'no parcel room'); T.eq(s.maxKg, 16000, 'the limit kept for parcels')
+  T.eq(TR.spaceWith({ { kind = 'fluid', capacity = 800 } }, nil, 600, { max = 34000 }).litres, 800, 'a container wins')
+  T.eq(TR.spaceWith({ { kind = 'fluid', capacity = 800 } }, nil, 600).tankKg, 600, 'a fitted tank keeps the limit')
+  T.eq(TR.spaceWith({}, nil, 16000, { max = 0 }).litres, 0, 'no setting, no tank')
+  -- Hitched, a Randolph tanker bought from the vehicle menu takes a fuel run.
+  local semi = F.garage(); semi.fitted.hitch = 'semi_fifthwheel'
+  local c, _, _, g = F.controller({ garage = semi })
+  c:tick(0.1); c:tick(0.6); c:tick(0.6)
+  c.profile.progression.balance = 100000
+  T.check(c:buyTrailer(1), 'a trailer'); local id = c.trailerOut.id
+  g.storage = {}
+  g.trailers[id].loadVolume = { name = 'load_volume', max = 34000, value = 34000 }
+  c.trailer.maxKg = 16000; c:readTrailerSpace()
+  T.eq(c.trailerOut.space.litres, 34000, 'its tank read'); T.eq(c.trailerOut.space.tankKg, 34000, 'not cut to the axle limit')
+  c:couplerChanged(1, id, true)
+  T.eq(c:trailerSpace().litres, 34000, 'hitched, its tank counts')
+end
+
+-- Trailer slots: 3, 4 with a base, 5 with the bought trailer slot. The base keeps every
 -- parked trailer, hitched and swapped for free within 200 m, sent and delivered for the haulier's
 -- fee away from it; repairs there are half price; Your trailers lists the parked ones.
 do
@@ -2406,10 +2622,10 @@ do
   local c, io, a, g = F.controller()
   c:tick(0.1); c:tick(0.6); c:tick(0.6)
   c.profile.progression.balance = 2000000
-  T.eq(c:trailersAllowed(), 2, 'two to start')
+  T.eq(c:trailersAllowed(), 3, 'three trailer slots to start')
   local spot = F.copy(a.pose)
   T.check(c:buyBase(spot), 'base bought'); T.check(c:atHome(), 'at the base')
-  T.eq(c:trailersAllowed(), 3, 'three with a base')
+  T.eq(c:trailersAllowed(), 4, 'four with a base')
   T.check(c:buyTrailer(1), 'first trailer'); local first = c.trailerOut.id
   local v = c:view().trailer
   T.check(v.parkAllowed, 'Park at base offered'); T.check(not v.sendAllowed, 'no sending when already there')
@@ -2427,12 +2643,16 @@ do
   T.eq(#c:view().trailer.spares, 2, 'listed on Your trailers'); T.eq(c:view().trailer.count, 3, 'three owned')
   T.eq(c:trailerWorth(), 15000, 'all three count'); T.eq(c:wealth(), wealth, 'buying keeps wealth the same')
   T.check(c:storeTrailer('base'), 'parked')
-  T.check(not c:buyTrailer(1), 'no fourth yet'); T.check(c.trailerFeedback:find('Buy a 4th slot', 1, true), 'told how')
-  -- The bought slot gives a 4th trailer too.
+  T.check(c:buyTrailer(1), 'fourth with a base'); T.check(c:storeTrailer('base'), 'parked')
+  T.check(not c:buyTrailer(1), 'no fifth yet'); T.check(c.trailerFeedback:find('Buy a 5th trailer slot', 1, true), 'told how')
+  -- A car slot is not a trailer slot; the 5th trailer slot is bought on its own.
   c.extraCarSlot = true
-  T.eq(c:trailersAllowed(), 4, 'four with the bought slot')
-  T.check(c:buyTrailer(1), 'fourth'); T.eq(#c.spareTrailers, 3, 'three parked')
-  T.check(not c:view().trailer.buyAllowed, 'no fifth')
+  T.eq(c:trailersAllowed(), 4, 'a 4th car slot gives no trailer slot')
+  local beforeSlot = c:view().balance
+  T.check(c:buyTrailerSlot(), 'the 5th trailer slot bought'); T.eq(c:view().balance, beforeSlot - TR.SLOT_PRICE, 'for $100,000')
+  T.eq(c:trailersAllowed(), 5, 'five with the bought slot'); T.check(not c:buyTrailerSlot(), 'only once')
+  T.check(c:buyTrailer(1), 'fifth'); T.eq(#c.spareTrailers, 4, 'four parked')
+  T.check(not c:view().trailer.buyAllowed, 'no sixth')
   T.check(c:view().trailer.buyProblem:find('Sell one first', 1, true), 'sell one first')
   -- Swap at the base: the one out parks, the one chosen comes out, free.
   local fourth = c.trailerOut.id
@@ -2476,20 +2696,138 @@ do
   T.eq(price, TR.salePrice(selling.paid, require('earthFreight/pricing').repairCost(4000, selling.paid)), '75% less the repair')
   before = c:view().balance
   T.check(not c:sellSpareTrailer(3), 'asks first'); T.check(c:view().trailer.spares[3].sellArmed, 'Confirm sale shown')
-  T.check(c:sellSpareTrailer(3), 'sold'); T.eq(c:view().balance, before + price, 'paid'); T.eq(#c.spareTrailers, 2, 'two parked')
+  T.check(c:sellSpareTrailer(3), 'sold'); T.eq(c:view().balance, before + price, 'paid'); T.eq(#c.spareTrailers, 3, 'three parked')
   -- All saved, and loaded back.
   T.check(c:bringOutTrailer(), 'hitched from base')
   c:couplerChanged(1, c.trailerOut.id, true); c:tick(0.6); c:tick(0.6)
   T.check(c:manualSave(), 'saved')
   local saved = io.files[A].spareTrailers and io.files[A] or io.files[B]
-  T.eq(#saved.spareTrailers, 2, 'the parked trailers saved'); T.eq(saved.spareTrailer, nil, 'not the old way')
+  T.eq(#saved.spareTrailers, 3, 'the parked trailers saved'); T.eq(saved.spareTrailer, nil, 'not the old way')
   local r = F.controller({ io = io })
   r:tick(0.1)
-  T.eq(#r.spareTrailers, 2, 'and loaded'); T.eq(r:trailerWorth(), c:trailerWorth(), 'all counted after loading')
+  T.eq(#r.spareTrailers, 3, 'and loaded'); T.eq(r:trailerWorth(), c:trailerWorth(), 'all counted after loading')
   -- Selling the one in use makes the first parked one the one in use.
   T.check(c:storeTrailer('base'), 'parked again')
   local nextUp = c.spareTrailers[1]
-  c:sellTrailer(); T.check(c:sellTrailer(), 'sold'); T.eq(c.trailer, nextUp, 'the first parked in use'); T.eq(#c.spareTrailers, 1, 'one parked')
+  c:sellTrailer(); T.check(c:sellTrailer(), 'sold'); T.eq(c.trailer, nextUp, 'the first parked in use'); T.eq(#c.spareTrailers, 2, 'two parked')
+end
+
+-- Road trains: a dolly and a second trailer added behind the lead from Your trailers, each hitched
+-- to the one ahead, the job split between them, parked, stored and brought back after a reload.
+do
+  local TR = require('earthFreight/trailers')
+  local semi = F.garage(); semi.fitted.hitch = 'semi_fifthwheel'
+  local c, io, a, g, w = F.controller({ garage = semi })
+  c:tick(0.1); c:tick(0.6); c:tick(0.6)
+  c.profile.progression.balance = 2000000
+  local spot = F.copy(a.pose)
+  T.check(c:buyBase(spot), 'base bought')
+  T.check(c:buyTrailer(1), 'lead bought'); local lead = c.trailerOut.id
+  c.trailer.maxKg = 5000; c:readTrailerSpace()
+  local box = 'vehicles/boxutility/earth_freight_trailer_boxes.pc'
+  c.spareTrailers = {
+    { model = 'semi_dolly', config = 'vehicles/semi_dolly/base.pc', name = 'Dolly', paid = 3000, stored = true, at = 'base' },
+    { model = 'boxutility', config = box, name = 'Second', paid = 5000, stored = true, at = 'base', maxKg = 5000 },
+    { model = 'boxutility', config = box, name = 'Third', paid = 5000, stored = true, at = 'base', maxKg = 5000 },
+  }
+  T.eq(c:trailerCount(), 3, 'a dolly takes no trailer slot')
+  T.check(c:rigAddProblem(1):find('Hitch a trailer', 1, true), 'the lead must be hitched first')
+  c:couplerChanged(1, lead, true); F.advance(c, TR.SETTLE_SECONDS + 0.2)
+  T.check(c:rigAddProblem(2):find('Add your dolly first', 1, true), 'no second trailer without a dolly or fifth wheel')
+  local rows = c:view().trailer.spares
+  T.check(rows[1].dolly and rows[1].rigShown and rows[1].rigAllowed, 'Add to rig offered on the dolly')
+  T.eq(rows[1].rigFee, 0, 'free at the base')
+  -- The dolly, then the second trailer, each behind the end of the rig.
+  local before = c:view().balance
+  T.check(c:addToRig(1), 'dolly added'); T.eq(c:view().balance, before, 'for nothing at the base')
+  local dolly = c.train[1].out.id
+  T.eq(g.trailers[dolly].behind, lead, 'behind the lead'); T.check(c:trainVehicle(dolly), 'one of the road train')
+  c:vehicleSpawned(dolly); T.check(not c.partsCheckDue, 'no parts check for it')
+  T.eq(c:rigAddProblem(1), nil, 'a trailer can follow the dolly')
+  T.check(c:addToRig(1), 'second trailer added'); local second = c.train[2].out.id
+  T.eq(g.trailers[second].behind, dolly, 'behind the dolly')
+  T.check(c:rigAddProblem(1):find('as long as it can be', 1, true), 'two behind the lead at most')
+  local v = c:view().trailer
+  T.eq(#v.train, 2, 'the road train listed'); T.eq(v.train[1].dolly, true, 'the dolly first')
+  T.eq(#v.rig, 3, 'the rig line: lead, dolly, trailer')
+  -- Each hitches to the one ahead; only hitched ones add room.
+  local slots = c:trailerSpace().slots
+  c:couplerChanged(lead, dolly, true); c:couplerChanged(second, dolly, true)
+  T.check(c.train[1].out.hitched and c.train[2].out.hitched, 'both hitched')
+  T.eq(c:trailerSpace().slots, slots + 100, 'the second trailer adds its room, the dolly none')
+  -- A job is split between the trailers by each one's share of the room.
+  T.check(c:takeJob(F.offer(c, stClair, 'parts')), 'a full load taken')
+  T.eq(c.load.trailerUnits, 200, 'both trailers full')
+  local shares = c:trainShares(200, require('earthFreight/goods').get(c.load.good))
+  T.eq(shares[1] + shares[2] + shares[3], 200, 'every unit in one of them'); T.eq(shares[2], 0, 'none on the dolly')
+  T.eq(shares[3], 100, 'half on the second')
+  local onSecond
+  for _, wt in ipairs(w.trailerWeights) do if wt.id == second then onSecond = wt end end
+  T.check(onSecond and onSecond.kg > 0, 'weight set on the second trailer')
+  T.check(c:rigParkProblem(1):find('Deliver your job first', 1, true), 'no parking with part of the job on it')
+  T.check(c:rigAddProblem(1), 'nor adding')
+  c:couplerChanged(dolly, second, false)
+  T.check(c:trailerDeliveryProblem(), 'no delivery with a loaded trailer unhitched')
+  T.check(not c:manualSave(), 'no save with it unhitched')
+  c:couplerChanged(dolly, second, true)
+  T.eq(c:trailerDeliveryProblem(), nil, 'delivers with all hitched')
+  F.advance(c, TR.SETTLE_SECONDS + 0.2)
+  T.check(c:manualSave(), 'saved')
+  local saved = io.files[A].train and io.files[A] or io.files[B]
+  T.eq(#saved.train, 2, 'the road train saved'); T.eq(saved.train[2].name, 'Second', 'in order')
+  -- After a reload it comes back behind the lead, one at a time, once each is hitched.
+  local r, _, ra, rg = F.controller({ io = io, garage = (function() local x = F.garage(); x.fitted.hitch = 'semi_fifthwheel'; return x end)() })
+  ra.pose = F.copy(a.pose); r:tick(0.1); r:vehicleSpawned(); r:tick(0.1); r:tick(0.1)
+  T.check(r.trailerOut ~= nil, 'lead back out'); T.eq(#r.trainComing, 2, 'the road train waits')
+  r:couplerChanged(1, r.trailerOut.id, true); F.advance(r, TR.SETTLE_SECONDS + 0.2)
+  T.eq(#r.train, 1, 'the dolly comes back first'); T.eq(rg.trailers[r.train[1].out.id].model, 'semi_dolly', 'the dolly')
+  r:couplerChanged(r.trailerOut.id, r.train[1].out.id, true); F.advance(r, TR.SETTLE_SECONDS + 0.2)
+  T.eq(#r.train, 2, 'then the second trailer'); T.eq(r.trainComing, nil, 'nothing left to come')
+  -- Delivered, then Park takes that element and everything behind it.
+  F.drive(c, a, stClair)
+  T.check(c:deliver(), 'delivered')
+  F.drive(c, a, spot)
+  T.eq(c:rigParkProblem(1), nil, 'park allowed')
+  T.check(c:parkFromRig(1), 'parked the dolly and the trailer behind it')
+  T.eq(#c.train, 0, 'no road train'); T.eq(#c.spareTrailers, 3, 'both back on Your trailers')
+  T.eq(c.spareTrailers[2].name, 'Dolly', 'in their order'); T.eq(c.spareTrailers[3].name, 'Second', 'front first')
+  T.eq(g.trailers[dolly], nil, 'out of the world'); T.eq(g.trailers[second], nil, 'both')
+  -- Storing the lead takes the road train with it.
+  T.check(c:addToRig(2), 'dolly again'); T.check(c.train[1] ~= nil, 'out')
+  T.check(c:storeTrailer('base'), 'lead stored'); T.eq(#c.train, 0, 'the road train went too')
+  T.eq(#c.spareTrailers, 3, 'its trailers parked')
+  -- The 5th slot is shown and bought on Your trailers.
+  local slotsView = c:view().trailer.slots
+  T.eq(slotsView.allowed, 4, 'four with a base'); T.eq(slotsView.buyPrice, TR.SLOT_PRICE, 'the 5th slot price')
+  T.check(slotsView.buyAllowed, 'can be bought')
+end
+
+-- A B-double: a lead trailer with its own fifth wheel takes a second trailer with no dolly; a
+-- truck with no fifth wheel cannot build a road train.
+do
+  local TR = require('earthFreight/trailers')
+  local semi = F.garage(); semi.fitted.hitch = 'semi_fifthwheel'
+  local c, _, a, g = F.controller({ garage = semi })
+  c:tick(0.1); c:tick(0.6); c:tick(0.6)
+  c.profile.progression.balance = 2000000
+  T.check(c:buyTrailer(1), 'lead bought'); local lead = c.trailerOut.id
+  g.trailers[lead].fitted.coupler = 'btrain_fifthwheel'
+  c.trailerOut.fifthWheel = nil
+  c.spareTrailers = { { model = 'boxutility', config = 'vehicles/boxutility/earth_freight_trailer_boxes.pc', name = 'B', paid = 5000, stored = true, at = 'depot' } }
+  c:couplerChanged(1, lead, true); F.advance(c, TR.SETTLE_SECONDS + 0.2)
+  T.eq(c:rigAddProblem(1), nil, 'a second trailer on the lead trailer fifth wheel')
+  local before = c:view().balance
+  T.check(c:addToRig(1), 'added'); T.eq(c:view().balance, before - TR.DEPOT_FEE, 'the depot fee without a base')
+  T.eq(g.trailers[c.train[1].out.id].behind, lead, 'straight behind the lead')
+  -- Without a fifth wheel on the truck.
+  local plain = F.garage(); plain.fitted.hitch = 'pickup_tow_hitch'
+  local p = F.controller({ garage = plain })
+  p:tick(0.1); p:tick(0.6); p:tick(0.6)
+  p.profile.progression.balance = 2000000
+  T.check(p:buyTrailer(1), 'lead bought'); p:couplerChanged(1, p.trailerOut.id, true); F.advance(p, TR.SETTLE_SECONDS + 0.2)
+  p.spareTrailers = { { model = 'semi_dolly', config = 'vehicles/semi_dolly/base.pc', name = 'Dolly', paid = 3000, stored = true, at = 'depot' } }
+  T.check(p:rigAddProblem(1):find('fifth wheel', 1, true), 'road trains need a semi')
+  T.check(not p:addToRig(1), 'refused')
 end
 
 -- An older save's stored trailer goes to the base if there is one, else the depot; its second
@@ -3257,8 +3595,8 @@ do
   T.check(specialRows(e)[1].contract.summary:find('pays at most $900,000', 1, true), 'the jobs board says so')
   e.space = realSpace
 
-  -- At most 2 runs delivered a day, by the real clock (MadMerick, 27 Nov).
-  T.eq(special.RUNS_PER_DAY, 2, 'two a day')
+  -- At most 1 run delivered a day, by the real clock (MadMerick, 6 Dec; 2 before). Failed runs don't count.
+  T.eq(special.RUNS_PER_DAY, 1, 'one a day')
   local g, _, _, gg = F.controller({ io = F.io({ [F.CONFIG] = cfg }) })
   gg.fitted.box = 'pickup_cargo_load_box_l'
   g:tick(0.1); g:tick(0.6); g:tick(0.6)
@@ -3266,10 +3604,10 @@ do
   local now = 5000000
   g.now = function() return now end
   T.check(specialRows(g)[1].allowed, 'open')
-  T.check(specialRows(g)[1].contract.summary:find('2 successful runs a day', 1, true), 'the jobs board says so')
-  g.specialRuns = { now - 3600, now - 600 }
-  T.check(not specialRows(g)[1].allowed, 'two delivered in the last 24 hours: closed')
-  T.eq(specialRows(g)[1].contract.wait, 'Time to next precursor drop: 23 h 0 min. You can make 2 successful runs every 24 hours, and you have made them.', 'a countdown to the next (MadMerick, 27 Nov)')
+  T.check(specialRows(g)[1].contract.summary:find('One paid drop a day; failed tries are unlimited.', 1, true), 'the jobs board says so')
+  g.specialRuns = { now - 3600 }
+  T.check(not specialRows(g)[1].allowed, 'one delivered in the last 24 hours: closed')
+  T.eq(specialRows(g)[1].contract.wait, 'Time to next precursor drop: 23 h 0 min. You get one paid drop every 24 hours, and you have made it.', 'a countdown to the next (MadMerick, 27 Nov)')
   T.check(not g:takeJob(specialRows(g)[1].id), 'not taken'); T.eq(g:view().tradeFeedback, specialRows(g)[1].contract.wait, 'told why')
   now = now + 23 * 3600
   T.check(specialRows(g)[1].allowed, 'a day after the first, open again')

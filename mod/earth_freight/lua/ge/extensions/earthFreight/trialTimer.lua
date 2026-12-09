@@ -4,8 +4,8 @@
 -- run. Drawing the gates and holding the car on the line are the game side's (trialRuns.lua's world).
 --
 -- A track's checkpoints are its gates: { lat, lon, alt, heading, width }. The first is the start line. A sprint is
--- driven through the rest in order and ends at the last; a circuit is one lap from a standing start, through the rest
--- and back through the start. A gate is a line across the road, width metres wide, square to its heading: the car's
+-- driven through the rest in order and ends at the last; a circuit is one lap or more (track.laps) from a standing
+-- start, through the rest and back through the start each lap. A gate is a line across the road, width metres wide, square to its heading: the car's
 -- centre crossing it, going the way it faces, counts.
 --
 --   approach  -> start()  -> staged (held on the line, counting down) -> running (clock going) -> finished
@@ -67,11 +67,18 @@ local function crossing(gate, ax, ay, bx, by)
 end
 M.crossing = crossing
 
--- The gates in the order driven: a sprint's checkpoints after the start; a circuit's, then the start again.
+-- The gates in the order driven: a sprint's checkpoints after the start; a circuit's, then the start again, once for
+-- each lap (track.laps, 1 when not given).
+local function laps(track)
+  local n = track.type == 'circuit' and tonumber(track.laps) or 1
+  return (n and n >= 1 and n == math.floor(n)) and n or 1
+end
 local function order(track)
   local cps, out = track.checkpoints, {}
-  for i = 2, #cps do out[#out + 1] = cps[i] end
-  if track.type == 'circuit' then out[#out + 1] = cps[1] end
+  for _ = 1, laps(track) do
+    for i = 2, #cps do out[#out + 1] = cps[i] end
+    if track.type == 'circuit' then out[#out + 1] = cps[1] end
+  end
   return out
 end
 
@@ -137,7 +144,14 @@ function Run:nextCheckpoint()
   if self.state ~= 'running' and self.state ~= 'staged' then return nil end
   local n = #self.track.checkpoints
   if self.next > #self.gates then return nil end
-  return self.track.type == 'circuit' and self.next == #self.gates and 1 or math.min(self.next + 1, n)
+  if self.track.type ~= 'circuit' then return math.min(self.next + 1, n) end
+  local inLap = (self.next - 1) % n + 1
+  return inLap == n and 1 or inLap + 1
+end
+-- The lap the car is on (1 to laps) and how many there are.
+function Run:lap()
+  local per = #self.gates / laps(self.track)
+  return math.min(laps(self.track), math.floor((math.min(self.next, #self.gates) - 1) / per) + 1), laps(self.track)
 end
 -- The next gate itself, and the one after (nil past the finish).
 function Run:nextGate() return self.gates[self.next] end
@@ -205,9 +219,10 @@ function Run:update(car)
   return out
 end
 
--- For the HUD: { state, time, countdown, next, total, canStart }.
+-- For the HUD: { state, time, countdown, next, total, canStart, resets, lap, laps }.
 function Run:snapshot()
-  return { state = self.state, time = self.state == 'finished' and self.time or self.clock,
+  local lap, count = self:lap()
+  return { lap = count > 1 and lap or nil, laps = count > 1 and count or nil, state = self.state, time = self.state == 'finished' and self.time or self.clock,
     countdown = self.countdown, next = math.min(self.next, #self.gates), total = #self.gates, canStart = self.canStart,
     resets = self.resets }
 end

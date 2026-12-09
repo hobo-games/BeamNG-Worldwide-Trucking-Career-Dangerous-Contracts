@@ -44,7 +44,8 @@ def main() -> int:
     if not node:
         print('Node.js is required for the HUD lifecycle tests.', file=sys.stderr)
         return 2
-    failures += subprocess.run([node, '--test', str(ROOT / 'tests' / 'test_hud.mjs')], cwd=ROOT).returncode != 0
+    browser_tests = sorted((ROOT / 'tests').glob('test_*.mjs'))
+    failures += subprocess.run([node, '--test', *map(str, browser_tests)], cwd=ROOT).returncode != 0
     failures += subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
                                '-p', 'test_*.py', '-v'], cwd=ROOT).returncode != 0
     return int(failures != 0)

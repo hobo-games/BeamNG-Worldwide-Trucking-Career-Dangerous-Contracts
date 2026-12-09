@@ -1,0 +1,654 @@
+{
+// The game's own heavy tilt deck wheels, tires and spindles, copied unchanged under names of our own.
+// Other trailer mods (the TA trailer pack) ship parts with the game's names but a different wheel
+// layout, and the game picks one of the two copies at random, so a gooseneck could spawn with tires
+// but no rims. Our gooseneck setups pick these by name, so they always get the game's own set.
+"earth_freight_steelwheel_04a_16x7_F_tiltdeck_heavy": {
+    "information":{
+        "authors":"BeamNG",
+        "name": {
+            "txt":"ui.vehicleconfig.generic.wheelNameNoColor",
+            "ctx":{
+                "size":"16x7",
+                "type":"ui.vehicleconfig.information.type.Heavy Duty Steel Dually Front Wheels",
+            }
+        },
+        "value":650,
+    },
+    "slotType" : "tiltdeck_wheel_F_heavy",
+
+    "slots2": [
+        ["name",                        "allowTypes",                    "denyTypes", "default",                          "description"],
+        ["tire_F_16x7_tiltdeck_dually", ["tire_F_16x7_tiltdeck_dually"], [],          "earth_freight_tire_F_225_75_16_tiltdeck_dually", "Front Tires"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //inner
+        //resized
+        ["steelwheel_04a_16x8_inner", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":0.88, "y":1, "z":1}}],
+        ["steelwheel_04a_16x8_inner", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x": 0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":0.88, "y":1, "z":1}}],
+        //outer
+        ["steelwheel_04a_16x8_outer", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":0.88, "y":1, "z":1}}],
+        ["steelwheel_04a_16x8_outer", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x": 0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":0.88, "y":1, "z":1}}],
+        //spacers
+        //["spacer_heavy", ["wheel_FR1","wheelhub_FR"], [], {"pos":{"x":-0.506, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        //["spacer_heavy", ["wheel_FL1","wheelhub_FL"], [], {"pos":{"x": 0.506, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "nodes": [
+        ["id",    "posX", "posY", "posZ"],
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"chemEnergy":200,"burnRate":0.5,"flashPoint":300,"smokePoint":200,"selfIgnition":0,"specHeat":1},
+        {"collision":true},
+        {"selfCollision":false},
+        {"nodeWeight":12.0},
+        {"group":"wheelhub_FR"},
+        ["fw1r", -0.36,   0.0,    0.0,    {"staticCollision":false}],
+        {"group":"wheelhub_FL"},
+        ["fw1l",  0.36,   0.0,    0.0,    {"staticCollision":false}],
+        {"selfCollision":true}
+        {"group":"wheelhub_FR"},
+        ["fw1rr",-0.65,   0.0,    0.0,    {"staticCollision":false}],
+        {"group":"wheelhub_FL"},
+        ["fw1ll", 0.65,   0.0,    0.0,    {"staticCollision":false}],
+        {"chemEnergy":false,"burnRate":false,"flashPoint":false,"smokePoint":false,"selfIgnition":false,"specHeat":false},
+        {"collision":true},
+        {"group":""},
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //hub
+        {"beamSpring":1501000,"beamDamp":25},
+        {"beamDeform":110000,"beamStrength":1400000},
+        ["fw1r", "fw1rr"],
+        ["fw1l", "fw1ll"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"hasTire":false},
+
+        //general settings
+        {"hubRadius":0.22},
+        {"wheelOffset":-0.09},
+        {"hubWidth":0.475},
+        {"numRays":16},
+
+        //hub options
+        {"hubTreadBeamSpring":2001000, "hubTreadBeamDamp":10},
+        {"hubPeripheryBeamSpring":2001000, "hubPeripheryBeamDamp":10},
+        {"hubSideBeamSpring":2001000, "hubSideBeamDamp":10},
+        {"hubBeamDeform":48000, "hubBeamStrength":155000},
+        {"hubNodeWeight":1.2},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.5},
+    ],
+},
+"earth_freight_steelwheel_04a_16x7_M_tiltdeck_heavy": {
+    "information":{
+        "authors":"BeamNG",
+        "name": {
+            "txt":"ui.vehicleconfig.generic.wheelNameNoColor",
+            "ctx":{
+                "size":"16x7",
+                "type":"ui.vehicleconfig.information.type.Heavy Duty Steel Dually Middle Wheels",
+            }
+        },
+        "value":650,
+    },
+    "slotType" : "tiltdeck_wheel_M_heavy",
+
+    "slots2": [
+        ["name",                        "allowTypes",                    "denyTypes", "default",                          "description"],
+        ["tire_M_16x7_tiltdeck_dually", ["tire_M_16x7_tiltdeck_dually"], [],          "earth_freight_tire_M_225_75_16_tiltdeck_dually", "Middle Tires"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //inner
+        //resized
+        ["steelwheel_04a_16x8_inner", ["wheel_MR","wheelhub_MR"], [], {"pos":{"x":-0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":0.88, "y":1, "z":1}}],
+        ["steelwheel_04a_16x8_inner", ["wheel_ML","wheelhub_ML"], [], {"pos":{"x": 0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":0.88, "y":1, "z":1}}],
+        //outer
+        ["steelwheel_04a_16x8_outer", ["wheel_MR","wheelhub_MR"], [], {"pos":{"x":-0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":0.88, "y":1, "z":1}}],
+        ["steelwheel_04a_16x8_outer", ["wheel_ML","wheelhub_ML"], [], {"pos":{"x": 0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":0.88, "y":1, "z":1}}],
+        //spacers
+        //["spacer_heavy", ["wheel_MR1","wheelhub_MR"], [], {"pos":{"x":-0.506, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        //["spacer_heavy", ["wheel_ML1","wheelhub_ML"], [], {"pos":{"x": 0.506, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "nodes": [
+        ["id",    "posX", "posY", "posZ"],
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"chemEnergy":200,"burnRate":0.5,"flashPoint":300,"smokePoint":200,"selfIgnition":0,"specHeat":1},
+        {"collision":true},
+        {"selfCollision":false},
+        {"nodeWeight":12.0},
+        {"group":"wheelhub_MR"},
+        ["mw1r", -0.36,   0.0,    0.0,    {"staticCollision":false}],
+        {"group":"wheelhub_ML"},
+        ["mw1l",  0.36,   0.0,    0.0,    {"staticCollision":false}],
+        {"selfCollision":true},
+        {"group":"wheelhub_MR"},
+        ["mw1rr",-0.65,   0.0,    0.0,    {"staticCollision":false}],
+        {"group":"wheelhub_ML"},
+        ["mw1ll", 0.65,   0.0,    0.0,    {"staticCollision":false}],
+        {"chemEnergy":false,"burnRate":false,"flashPoint":false,"smokePoint":false,"selfIgnition":false,"specHeat":false},
+        {"collision":true},
+        {"group":""},
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //hub
+        {"beamSpring":1501000,"beamDamp":25},
+        {"beamDeform":110000,"beamStrength":1400000},
+        ["mw1r", "mw1rr"],
+        ["mw1l", "mw1ll"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"hasTire":false},
+
+        //general settings
+        {"hubRadius":0.22},
+        {"wheelOffset":-0.09},
+        {"hubWidth":0.475},
+        {"numRays":16},
+
+        //hub options
+        {"hubTreadBeamSpring":2001000, "hubTreadBeamDamp":10},
+        {"hubPeripheryBeamSpring":2001000, "hubPeripheryBeamDamp":10},
+        {"hubSideBeamSpring":2001000, "hubSideBeamDamp":10},
+        {"hubBeamDeform":48000, "hubBeamStrength":155000},
+        {"hubNodeWeight":1.2},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.5},
+    ],
+},
+"earth_freight_steelwheel_04a_16x7_R_tiltdeck_heavy": {
+    "information":{
+        "authors":"BeamNG",
+        "name": {
+            "txt":"ui.vehicleconfig.generic.wheelNameNoColor",
+            "ctx":{
+                "size":"16x7",
+                "type":"ui.vehicleconfig.information.type.Heavy Duty Steel Dually Rear Wheels",
+            }
+        },
+        "value":650,
+    },
+    "slotType" : "tiltdeck_wheel_R_heavy",
+
+    "slots2": [
+        ["name",                        "allowTypes",                    "denyTypes", "default",                          "description"],
+        ["tire_R_16x7_tiltdeck_dually", ["tire_R_16x7_tiltdeck_dually"], [],          "earth_freight_tire_R_225_75_16_tiltdeck_dually", "Rear Tires"],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        //inner
+        //resized
+        ["steelwheel_04a_16x8_inner", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":0.88, "y":1, "z":1}}],
+        ["steelwheel_04a_16x8_inner", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x": 0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":0.88, "y":1, "z":1}}],
+        //outer
+        ["steelwheel_04a_16x8_outer", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":0.88, "y":1, "z":1}}],
+        ["steelwheel_04a_16x8_outer", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x": 0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":0.88, "y":1, "z":1}}],
+        //spacers
+        //["spacer_heavy", ["wheel_RR1","wheelhub_RR"], [], {"pos":{"x":-0.506, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        //["spacer_heavy", ["wheel_RL1","wheelhub_RL"], [], {"pos":{"x": 0.506, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "nodes": [
+        ["id",    "posX", "posY", "posZ"],
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"chemEnergy":200,"burnRate":0.5,"flashPoint":300,"smokePoint":200,"selfIgnition":0,"specHeat":1},
+        {"collision":true},
+        {"selfCollision":false},
+        {"nodeWeight":12.0},
+        {"group":"wheelhub_RR"},
+        ["rw1r", -0.36,   0.0,    0.0,    {"staticCollision":false}],
+        {"group":"wheelhub_RL"},
+        ["rw1l",  0.36,   0.0,    0.0,    {"staticCollision":false}],
+        {"selfCollision":true},
+        {"group":"wheelhub_RR"},
+        ["rw1rr",-0.65,   0.0,    0.0,    {"staticCollision":false}],
+        {"group":"wheelhub_RL"},
+        ["rw1ll", 0.65,   0.0,    0.0,    {"staticCollision":false}],
+        {"chemEnergy":false,"burnRate":false,"flashPoint":false,"smokePoint":false,"selfIgnition":false,"specHeat":false},
+        {"collision":true},
+        {"group":""},
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        //hub
+        {"beamSpring":1501000,"beamDamp":25},
+        {"beamDeform":110000,"beamStrength":1400000},
+        ["rw1r", "rw1rr"],
+        ["rw1l", "rw1ll"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"hasTire":false},
+
+        //general settings
+        {"hubRadius":0.22},
+        {"wheelOffset":-0.09},
+        {"hubWidth":0.475},
+        {"numRays":16},
+
+        //hub options
+        {"hubTreadBeamSpring":2001000, "hubTreadBeamDamp":10},
+        {"hubPeripheryBeamSpring":2001000, "hubPeripheryBeamDamp":10},
+        {"hubSideBeamSpring":2001000, "hubSideBeamDamp":10},
+        {"hubBeamDeform":48000, "hubBeamStrength":155000},
+        {"hubNodeWeight":1.2},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.5},
+    ],
+},
+"earth_freight_tire_F_225_75_16_tiltdeck_dually": {
+    "information":{
+        "authors":"BeamNG",
+        "name": {
+            "txt":"ui.vehicleconfig.generic.tireName",
+            "ctx":{
+                "size":"225/75R16",
+                "type":"ui.vehicleconfig.information.type.Heavy Duty Front Dually Tires",
+            }
+        },
+        "value":480,
+        //dual pressurewheel
+    },
+    "slotType" : "tire_F_16x7_tiltdeck_dually",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["tire_01a_16x8_29", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_FL","tire_FL"], [], {"pos":{"x": 0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_FL","tire_FL"], [], {"pos":{"x": 0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_F", "range", "psi", "Wheels", 65, 0, 110, "Tire Pressure", "Relative to atmospheric pressure", {"stepDis":1,"subCategory":"Front"}],
+     ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.37},
+        {"tireWidth":0.455},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*1350","wheelSideBeamDamp":60},
+        {"wheelSideBeamSpringExpansion":691500,"wheelSideBeamDampExpansion":60},
+        {"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.99},
+
+        {"wheelReinfBeamSpring":25000,"wheelReinfBeamDamp":190},
+        {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.99},
+
+        {"wheelTreadBeamSpring":120000,"wheelTreadBeamDamp":85},
+        {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.99},
+
+        {"wheelTreadReinfBeamSpring":200000,"wheelTreadReinfBeamDamp":65},
+        {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.99},
+
+        {"wheelPeripheryBeamSpring":80000,"wheelPeripheryBeamDamp":50},
+        {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.99},
+
+        {"wheelPeripheryReinfBeamSpring":120000,"wheelPeripheryReinfBeamDamp":40},
+        {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.99},
+
+        //general tire values
+        {"nodeWeight":0.285},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_F"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.0},
+        {"slidingFrictionCoef":1.0},
+        {"treadCoef":0.7},
+
+        //advanced friction values
+        {"noLoadCoef":1.35},
+        {"loadSensitivitySlope":0.00010},
+        {"fullLoadCoef":0.5},
+        {"softnessCoef":0.7},
+
+        //deform values
+        {"wheelSideBeamDeform":24000,"wheelSideBeamStrength":32000},
+        {"wheelTreadBeamDeform":19000,"wheelTreadBeamStrength":25000},
+        {"wheelPeripheryBeamDeform":70000,"wheelPeripheryBeamStrength":70000},
+    ],
+},
+"earth_freight_tire_M_225_75_16_tiltdeck_dually": {
+    "information":{
+        "authors":"BeamNG",
+        "name": {
+            "txt":"ui.vehicleconfig.generic.tireName",
+            "ctx":{
+                "size":"225/75R16",
+                "type":"ui.vehicleconfig.information.type.Heavy Duty Middle Dually Tires",
+            }
+        },
+        "value":480,
+        //dual pressurewheel
+    },
+    "slotType" : "tire_M_16x7_tiltdeck_dually",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["tire_01a_16x8_29", ["wheel_MR","tire_MR"], [], {"pos":{"x":-0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_ML","tire_ML"], [], {"pos":{"x": 0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_MR","tire_MR"], [], {"pos":{"x":-0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_ML","tire_ML"], [], {"pos":{"x": 0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_M", "range", "psi", "Wheels", 65, 0, 110, "Tire Pressure", "Relative to atmospheric pressure", {"stepDis":1,"subCategory":"Middle"}],
+     ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.37},
+        {"tireWidth":0.455},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*1350","wheelSideBeamDamp":60},
+        {"wheelSideBeamSpringExpansion":691500,"wheelSideBeamDampExpansion":60},
+        {"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.99},
+
+        {"wheelReinfBeamSpring":25000,"wheelReinfBeamDamp":190},
+        {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.99},
+
+        {"wheelTreadBeamSpring":120000,"wheelTreadBeamDamp":85},
+        {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.99},
+
+        {"wheelTreadReinfBeamSpring":200000,"wheelTreadReinfBeamDamp":65},
+        {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.99},
+
+        {"wheelPeripheryBeamSpring":80000,"wheelPeripheryBeamDamp":50},
+        {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.99},
+
+        {"wheelPeripheryReinfBeamSpring":120000,"wheelPeripheryReinfBeamDamp":40},
+        {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.99},
+
+        //general tire values
+        {"nodeWeight":0.285},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_M"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.0},
+        {"slidingFrictionCoef":1.0},
+        {"treadCoef":0.7},
+
+        //advanced friction values
+        {"noLoadCoef":1.35},
+        {"loadSensitivitySlope":0.00010},
+        {"fullLoadCoef":0.5},
+        {"softnessCoef":0.7},
+
+        //deform values
+        {"wheelSideBeamDeform":24000,"wheelSideBeamStrength":32000},
+        {"wheelTreadBeamDeform":19000,"wheelTreadBeamStrength":25000},
+        {"wheelPeripheryBeamDeform":70000,"wheelPeripheryBeamStrength":70000},
+    ],
+},
+"earth_freight_tire_R_225_75_16_tiltdeck_dually": {
+    "information":{
+        "authors":"BeamNG",
+        "name": {
+            "txt":"ui.vehicleconfig.generic.tireName",
+            "ctx":{
+                "size":"225/75R16",
+                "type":"ui.vehicleconfig.information.type.Heavy Duty Rear Dually Tires",
+            }
+        },
+        "value":480,
+        //dual pressurewheel
+    },
+    "slotType" : "tire_R_16x7_tiltdeck_dually",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["tire_01a_16x8_29", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.47, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+        ["tire_01a_16x8_29", ["wheel_RL","tire_RL"], [], {"pos":{"x": 0.72, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":0.99, "z":0.99}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_R", "range", "psi", "Wheels", 65, 0, 110, "Tire Pressure", "Relative to atmospheric pressure", {"stepDis":1,"subCategory":"Rear"}],
+     ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.37},
+        {"tireWidth":0.455},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*1350","wheelSideBeamDamp":60},
+        {"wheelSideBeamSpringExpansion":691500,"wheelSideBeamDampExpansion":60},
+        {"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.99},
+
+        {"wheelReinfBeamSpring":25000,"wheelReinfBeamDamp":190},
+        {"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.99},
+
+        {"wheelTreadBeamSpring":120000,"wheelTreadBeamDamp":85},
+        {"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.99},
+
+        {"wheelTreadReinfBeamSpring":200000,"wheelTreadReinfBeamDamp":65},
+        {"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.99},
+
+        {"wheelPeripheryBeamSpring":80000,"wheelPeripheryBeamDamp":50},
+        {"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.99},
+
+        {"wheelPeripheryReinfBeamSpring":120000,"wheelPeripheryReinfBeamDamp":40},
+        {"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.99},
+
+        //general tire values
+        {"nodeWeight":0.285},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_R"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.0},
+        {"slidingFrictionCoef":1.0},
+        {"treadCoef":0.7},
+
+        //advanced friction values
+        {"noLoadCoef":1.35},
+        {"loadSensitivitySlope":0.00010},
+        {"fullLoadCoef":0.5},
+        {"softnessCoef":0.7},
+
+        //deform values
+        {"wheelSideBeamDeform":24000,"wheelSideBeamStrength":32000},
+        {"wheelTreadBeamDeform":19000,"wheelTreadBeamStrength":25000},
+        {"wheelPeripheryBeamDeform":70000,"wheelPeripheryBeamStrength":70000},
+    ],
+},
+"earth_freight_tiltdeck_wheeldata_F_heavy": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Front Spindles",
+        "value":0,
+    },
+    "slotType" : "tiltdeck_wheeldata_F_heavy",
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //Front
+        {"breakGroup":""},
+        {"deformGroup":""},
+        {"selfCollision":false},
+        {"collision":true},
+        {"axleBeams":["axle_FR"]},
+        ["FR", "wheel_FR", "tire_FR", "fw1rr", "fw1r", 9999, "1ax2r",  1],
+        {"axleBeams":["axle_FL"]},
+        ["FL", "wheel_FL", "tire_FL", "fw1ll", "fw1l", 9999, "1ax2l",  -1],
+        {"selfCollision":true},
+        {"axleBeams":[]},{"disableMeshBreaking":false,"disableTriangleBreaking":false},
+        {"hubcapBreakGroup":""},
+        {"hubcapGroup":""},
+        {"enableHubcaps":false},
+        {"enableTireLbeams":false},
+        {"enableTreadReinfBeams":false},
+        {"enableTireReinfBeams":false},
+        {"enableTreadReinfBeams":false},
+        {"enableTirePeripheryReinfBeams":false},
+        {"loadSensitivitySlope":""},
+        {"noLoadCoef":""},
+        {"fullLoadCoef":""},
+        {"frictionCoef":""},
+        {"slidingFrictionCoef":""},
+        {"softnessCoef":0.5},
+        {"treadCoef":1.0},
+        //cancel out brake properties
+        {"brakeTorque":0},
+        {"parkingTorque":0},
+        {"enableBrakeThermals":false},
+        {"brakeDiameter":false},
+        {"brakeMass":false},
+        {"brakeType":false},
+        {"rotorMaterial":false},
+        {"brakeVentingCoef":false},
+        ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["shaft", "wheelaxle_FL", "differential_F_1", 1, {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "uiName":"Front Left Axle", "friction":1}],
+        ["shaft", "wheelaxle_FR", "differential_F_1", 2, {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "uiName":"Front Right Axle", "friction":1}],
+    ],
+},
+"earth_freight_tiltdeck_wheeldata_M_heavy": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Middle Spindles",
+        "value":0,
+    },
+    "slotType" : "tiltdeck_wheeldata_M_heavy",
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //Middle
+        {"breakGroup":""},
+        {"deformGroup":""},
+        {"selfCollision":false},
+        {"collision":true},
+        {"axleBeams":["axle_MR"]},
+        ["MR", "wheel_MR", "tire_MR", "mw1rr", "mw1r", 9999, "2ax2r",  1],
+        {"axleBeams":["axle_ML"]},
+        ["ML", "wheel_ML", "tire_ML", "mw1ll", "mw1l", 9999, "2ax2l",  -1],
+        {"selfCollision":true},
+        {"axleBeams":[]},{"disableMeshBreaking":false,"disableTriangleBreaking":false},
+        {"hubcapBreakGroup":""},
+        {"hubcapGroup":""},
+        {"enableHubcaps":false},
+        {"enableTireLbeams":false},
+        {"enableTreadReinfBeams":false},
+        {"enableTireReinfBeams":false},
+        {"enableTreadReinfBeams":false},
+        {"enableTirePeripheryReinfBeams":false},
+        {"loadSensitivitySlope":""},
+        {"noLoadCoef":""},
+        {"fullLoadCoef":""},
+        {"frictionCoef":""},
+        {"slidingFrictionCoef":""},
+        {"softnessCoef":0.5},
+        {"treadCoef":1.0},
+        //cancel out brake properties
+        {"brakeTorque":0},
+        {"parkingTorque":0},
+        {"enableBrakeThermals":false},
+        {"brakeDiameter":false},
+        {"brakeMass":false},
+        {"brakeType":false},
+        {"rotorMaterial":false},
+        {"brakeVentingCoef":false},
+        ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["shaft", "wheelaxle_ML", "differential_M_1", 1, {"connectedWheel":"ML", "breakTriggerBeam":"axle_ML", "uiName":"Middle Left Axle", "friction":1}],
+        ["shaft", "wheelaxle_MR", "differential_M_1", 2, {"connectedWheel":"MR", "breakTriggerBeam":"axle_MR", "uiName":"Middle Right Axle", "friction":1}],
+    ],
+},
+"earth_freight_tiltdeck_wheeldata_R_heavy": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Rear Spindles",
+        "value":0,
+    },
+    "slotType" : "tiltdeck_wheeldata_R_heavy",
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //Rear
+        {"breakGroup":""},
+        {"deformGroup":""},
+        {"selfCollision":false},
+        {"collision":true},
+        {"axleBeams":["axle_RR"]},
+        ["RR", "wheel_RR", "tire_RR", "rw1rr", "rw1r", 9999, "3ax2r",  1],
+        {"axleBeams":["axle_RL"]},
+        ["RL", "wheel_RL", "tire_RL", "rw1ll", "rw1l", 9999, "3ax2l",  -1],
+        {"selfCollision":true},
+        {"axleBeams":[]},{"disableMeshBreaking":false,"disableTriangleBreaking":false},
+        {"hubcapBreakGroup":""},
+        {"hubcapGroup":""},
+        {"enableHubcaps":false},
+        {"enableTireLbeams":false},
+        {"enableTreadReinfBeams":false},
+        {"enableTireReinfBeams":false},
+        {"enableTreadReinfBeams":false},
+        {"enableTirePeripheryReinfBeams":false},
+        {"loadSensitivitySlope":""},
+        {"noLoadCoef":""},
+        {"fullLoadCoef":""},
+        {"frictionCoef":""},
+        {"slidingFrictionCoef":""},
+        {"softnessCoef":0.5},
+        {"treadCoef":1.0},
+        //cancel out brake properties
+        {"brakeTorque":0},
+        {"parkingTorque":0},
+        {"enableBrakeThermals":false},
+        {"brakeDiameter":false},
+        {"brakeMass":false},
+        {"brakeType":false},
+        {"rotorMaterial":false},
+        {"brakeVentingCoef":false},
+],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["shaft", "wheelaxle_RL", "differential_R_1", 1, {"connectedWheel":"RL", "breakTriggerBeam":"axle_RL", "uiName":"Rear Left Axle", "friction":1}],
+        ["shaft", "wheelaxle_RR", "differential_R_1", 2, {"connectedWheel":"RR", "breakTriggerBeam":"axle_RR", "uiName":"Rear Right Axle", "friction":1}],
+    ],
+},
+}

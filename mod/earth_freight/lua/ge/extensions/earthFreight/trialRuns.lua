@@ -18,6 +18,7 @@ local pricing = require('earthFreight/pricing')
 local trials = require('earthFreight/trials')
 local trialTimer = require('earthFreight/trialTimer')
 local trialGhost = require('earthFreight/trialGhost')
+local distanceUnits = require('earthFreight/distanceUnits')
 local M = {}
 -- Ghosts: how many tracks' best paths this PC keeps, and how often to ask the server for the week's fastest again.
 M.GHOSTS_KEPT = 12
@@ -71,7 +72,8 @@ local function board(list)
   for i = 1, math.min(#list, 10) do
     local e = list[i]
     if type(e) == 'table' and seconds(e.time) then
-      out[#out + 1] = { place = #out + 1, name = text(e.name, 32) or 'A trucker', time = e.time, you = e.you == true or nil }
+      out[#out + 1] = { place = #out + 1, name = text(e.name, 32) or 'A trucker', time = e.time, you = e.you == true or nil,
+        lap = seconds(e.lap) }
     end
   end
   return out
@@ -91,6 +93,19 @@ function M.clean(d, now)
   for i = 1, 3 do
     local p = type(d.prizes) == 'table' and tonumber(d.prizes[i])
     out.prizes[i] = p and p >= 0 and p < 1e9 and math.floor(p) or trials.PRIZES[i]
+  end
+  -- Who made each of this week's tracks and its stars: { by, stars, votes, rated (yours), canRate, yours }.
+  out.meta = {}
+  for _, def in ipairs(type(d.defs) == 'table' and d.defs or {}) do
+    local id = type(def) == 'table' and type(def.id) == 'string' and trials.BY_ID[def.id] and def.id
+    if id then
+      local stars, votes, rated = tonumber(def.stars), tonumber(def.votes), tonumber(def.rated)
+      out.meta[id] = { by = text(def.by, 32),
+        stars = stars and stars >= 1 and stars <= 5 and math.floor(stars * 10 + 0.5) / 10 or nil,
+        votes = votes and votes >= 0 and votes < 1e6 and math.floor(votes) or 0,
+        rated = rated and rated >= 1 and rated <= 5 and math.floor(rated) or nil,
+        canRate = def.canRate == true or nil, yours = def.yours == true or nil }
+    end
   end
   for _, id in ipairs(out.tracks) do
     out.boards[id] = board(type(d.boards) == 'table' and d.boards[id])
@@ -164,7 +179,8 @@ function M.attach(c)
   end
 
   -- Road or Rally tyres. Picked on the tab before Race, or in the race car between runs, where the car is set up again
-  -- with them straight away (free, with its tuning and paint). Not during a run.
+  -- with them straight away (free, with its tuning and paint). Not during a run. The pit prep screen stays open: Go to
+  -- the line closes it.
   function c:setRaceTyres(kind)
     if not trials.TYRES[kind] or not self:ownsRaceCar() then return false end
     local t = self.trial
@@ -173,7 +189,6 @@ function M.attach(c)
       t.feedback = 'Stop the run to change tyres.'
       return false
     end
-    if t then t.pick = nil end
     if kind == self:raceTyres() then return true end
     local inCar = t and self.hire and self.hire.trial and self.hire.stage == 'flying'
     if self.hire and self.hire.trial and not inCar then
@@ -360,20 +375,9 @@ function M.attach(c)
     return true
   end
 
-  -- Stop: ends the run, back to the start's approach.
-  function c:trialAbort()
-    local t = self.trial
-    if not t then return false end
-    local ok = t.run:cancel('abort')
-    self:trialNews(t.run:take())
-    -- Back at the start's approach: the pit prep screen opens again before the next Start.
-    if ok and self.trial then self.trial.pick = true end
-    return ok
-  end
-
-  -- Run again, or Restart during a run (which stops it first): back to the start (a free teleport when it is far), for
-  -- another go.
-  function c:trialAgain()
+  -- Back to the start (a free teleport when it is far), stopping a run first. pits: with the pit prep screen open
+  -- there, for Stop run; without, straight to the line on the same tyres, for Restart and Run again.
+  local function toStart(self, pits)
     local t = self.trial
     if not t or not self.hire or not self.hire.trial or self.hire.stage ~= 'flying' then return false end
     if t.run:cancel('abort') then
@@ -382,8 +386,54 @@ function M.attach(c)
       if not t then return false end
     end
     t.run:again()
-    t.stage, t.at, t.result, t.pick = 'going', self.clock, nil, true
+    t.stage, t.at, t.result, t.pick = 'going', self.clock, nil, pits or nil
     return true
+  end
+
+  -- Stop run: ends the run and goes back to the start, where the pit prep screen opens to change the tyres or tune.
+  function c:trialAbort()
+    local t = self.trial
+    if not t then return false end
+    local run = t.run:snapshot()
+    if run.state ~= 'staged' and run.state ~= 'running' then return false end
+    return toStart(self, true)
+  end
+
+  -- Run again, or Restart during a run (which stops it first): straight back to the line on the same tyres, for another
+  -- go. The run card's Pit prep button opens the pit prep screen there.
+  function c:trialAgain() return toStart(self, false) end
+
+  -- The pit prep screen at the start: Go to the line closes it, and Pit prep on the run card opens it again.
+  function c:trialPits(open)
+    local t = self.trial
+    if not t or not self.hire or not self.hire.trial or self.hire.stage ~= 'flying' then return false end
+    if open then
+      if t.stage ~= 'ready' or t.run:snapshot().state ~= 'approach' then return false end
+      t.pick = true
+    else
+      t.pick = nil
+    end
+    return true
+  end
+
+  -- The Start key: Start at the line (closing the pit prep screen too). The Restart key: Restart during a run, or Run
+  -- again after one. Each says why not on screen when it can't.
+  function c:trialStartKey()
+    local t = self.trial
+    if not t or not self.hire or not self.hire.trial then return false end
+    if t.run:snapshot().state ~= 'approach' then return false end
+    local problem = self:trialStartProblem()
+    if problem then
+      if self.toast then self:toast('warning', 'CAN\'T START YET', problem, 4) end
+      return false
+    end
+    return self:trialStart()
+  end
+  function c:trialRestartKey()
+    local t = self.trial
+    if not t or not self.hire or not self.hire.trial or self.hire.stage ~= 'flying' then return false end
+    if t.stage == 'going' or t.stage == 'teleporting' then return false end
+    return self:trialAgain()
   end
 
   -- The track's start, as a place.
@@ -414,7 +464,7 @@ function M.attach(c)
         self.diag:event('trial_teleport', t.track)
       else
         t.stage = 'ready'
-        t.feedback = 'BeamNG.Earth could not teleport you. Drive to the start: ' .. (away and string.format('%.1f km', away / 1000) or 'far') .. ' away.'
+        t.feedback = 'BeamNG.Earth could not teleport you. Drive to the start: ' .. (away and distanceUnits.metres(away) or 'far') .. ' away.'
       end
       return
     end
@@ -670,7 +720,8 @@ function M.attach(c)
     local before, record = mine.best[t.track], mine.records[t.track]
     -- A run with a reset sets no time: it isn't your best or your record here either, as it isn't on the board.
     local clean = (t.resets or 0) == 0
-    local result = { time = time, resets = t.resets or 0, best = clean and (before == nil or time < before),
+    local result = { time = time, bestLap = trials.bestLap(trials.BY_ID[t.track], splits),
+      resets = t.resets or 0, best = clean and (before == nil or time < before),
       record = clean and (record == nil or time < record), delta = record and time - record or nil,
       first = (clean and record == nil) or nil }
     if result.best then mine.best[t.track] = time end
@@ -757,7 +808,7 @@ function M.attach(c)
     return {
       raceCar = trials.RACE_CAR.name,
       trialFirst = dollars(trials.PRIZES[1]), trialSecond = dollars(trials.PRIZES[2]), trialThird = dollars(trials.PRIZES[3]),
-      trackSubmits = trials.SUBMITS_PER_WEEK, trackGates = trials.MAX_CHECKPOINTS,
+      trackSubmits = trials.SUBMITS_PER_WEEK, trackGates = trials.MAX_CHECKPOINTS, trackLaps = trials.MAX_LAPS,
       trialWeekMax = require('earthFreight/trialAdmin').WEEK_MAX,
     }
   end
@@ -798,6 +849,14 @@ function M.attach(c)
           best = mine.best[id], record = mine.records[id], raceAllowed = problem == nil, problem = problem,
           here = (self.trial and self.trial.track == id) or nil }
         row.board = server and server.boards and server.boards[id] or {}
+        -- Laps, the layout and height for the card, and who made it with its stars.
+        row.laps = trials.laps(track) > 1 and trials.laps(track) or nil
+        row.preview = trials.preview(track)
+        local meta = server and server.meta and server.meta[id]
+        if meta then
+          row.by, row.stars, row.votes, row.rated, row.canRate, row.yours = meta.by, meta.stars, meta.votes, meta.rated,
+            meta.canRate, meta.yours
+        end
         row.place = server and server.mine and server.mine[id] or nil
         -- Online, your best this week is your time on the server's board: the one that counts (a run the server
         -- didn't take isn't on it, and a time set in another game is). Placed below the rows sent, this game's.
@@ -816,7 +875,7 @@ function M.attach(c)
       local run = { id = t.track, track = t.test and ('Test run: ' .. (self.builder and self.builder.name or 'your track')) or track.name,
         test = t.test, review = t.review, tyres = trials.TYRES[self:raceTyres()].name, circuit = track.type == 'circuit' or nil, stage = t.stage, state = snap.state,
         time = snap.time, countdown = snap.countdown and math.ceil(snap.countdown) or nil,
-        next = snap.next, total = snap.total, resets = snap.resets > 0 and snap.resets or nil,
+        next = snap.next, total = snap.total, lap = snap.lap, laps = trials.laps(track) > 1 and trials.laps(track) or nil, resets = snap.resets > 0 and snap.resets or nil,
         delta = t.ghost and t.liveGap or (not t.ghost and t.delta) or nil, vsBest = (t.ref ~= nil or t.ghost ~= nil) or nil,
         feedback = t.feedback, result = t.result, startProblem = self:trialStartProblem(), damaged = self:raceCarDamage() > trials.DAMAGE_OK or nil }
       run.startAllowed = snap.state == 'approach' and run.startProblem == nil
@@ -835,6 +894,8 @@ function M.attach(c)
       run.stopAllowed = snap.state == 'staged' or snap.state == 'running'
       -- The race start screen: at the start in the race car, waiting for the tyres to be picked.
       run.pickTyres = (t.pick and t.stage == 'ready' and snap.state == 'approach' and self.hire.stage == 'flying') or nil
+      -- Pit prep on the run card opens it again at the start.
+      run.pitsAllowed = (not t.pick and t.stage == 'ready' and snap.state == 'approach' and self.hire.stage == 'flying') or nil
       local start = startOf(t.track)
       run.startMetres = current and location.distance(current, start) or nil
       if snap.state == 'running' or snap.state == 'staged' then

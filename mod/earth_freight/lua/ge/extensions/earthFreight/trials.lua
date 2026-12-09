@@ -1,6 +1,7 @@
 -- Weekly Time Trials: the rules. Every week (Monday 00:00 Sydney time to the next) three tracks are raced, in one
 -- race car everyone has. Time Trials are online only: the server keeps a board for each track and pays its top three
 -- when the week ends. Pure maths; no game globals. The server plugin has its own copy of the week and the pick: a test checks the two agree.
+local distanceUnits = require('earthFreight/distanceUnits')
 local M = {}
 
 -- Set to a line for the tab to pause Time Trials (no run can start, and the tab says why). nil: they're on.
@@ -147,24 +148,61 @@ local function metres(a, b)
   return 2 * R * math.asin(math.min(1, math.sqrt(h)))
 end
 
--- The straight-line metres of each section in the order it's driven: a sprint's start to its finish, a circuit's
--- one lap back to the start.
-function M.sections(track)
+-- How many laps a track is: a circuit's maker picks 1 to MAX_LAPS; a sprint is one.
+M.MAX_LAPS = 10
+function M.laps(track)
+  local n = track and track.type == 'circuit' and tonumber(track.laps) or 1
+  return (n and n >= 1 and n <= M.MAX_LAPS and n == math.floor(n)) and n or 1
+end
+
+-- The straight-line metres of each section of one lap: a sprint's start to its finish, a circuit's back to the start.
+function M.lapSections(track)
   local cps, out = track.checkpoints, {}
   for i = 2, #cps do out[#out + 1] = metres(cps[i - 1], cps[i]) end
   if track.type == 'circuit' then out[#out + 1] = metres(cps[#cps], cps[1]) end
   return out
 end
 
--- Each section's metres for the speed check: along the road the track's maker drove (track.road) where the track has
--- it, else the straight line.
-function M.checkMetres(track)
-  local out = M.sections(track)
-  local road = type(track.road) == 'table' and #track.road == #out and track.road or nil
-  if road then
-    for i, m in ipairs(out) do out[i] = math.max(m, road[i]) end
+-- Every section in the order it's driven: one lap's, as many times as the track has laps.
+local function repeatLaps(track, lap)
+  local out = {}
+  for _ = 1, M.laps(track) do
+    for _, m in ipairs(lap) do out[#out + 1] = m end
   end
   return out
+end
+function M.sections(track) return repeatLaps(track, M.lapSections(track)) end
+
+-- Each section's metres for the speed check: along the road the track's maker drove (track.road, one lap) where the
+-- track has it, else the straight line.
+function M.checkMetres(track)
+  local lap = M.lapSections(track)
+  local road = type(track.road) == 'table' and #track.road == #lap and track.road or nil
+  if road then
+    for i, m in ipairs(lap) do lap[i] = math.max(m, road[i]) end
+  end
+  return repeatLaps(track, lap)
+end
+
+-- Each lap's time from a run's splits (one per gate passed, the last of each lap at its end): { seconds }, as many as
+-- the laps finished.
+function M.lapTimes(track, splits)
+  local per, out, before = #M.lapSections(track), {}, 0
+  if type(splits) ~= 'table' or per == 0 then return out end
+  for lap = 1, M.laps(track) do
+    local at = splits[lap * per]
+    if type(at) ~= 'number' then break end
+    out[lap] = at - before
+    before = at
+  end
+  return out
+end
+-- The fastest of a run's laps, or nil (a one-lap track has none to pick).
+function M.bestLap(track, splits)
+  if M.laps(track) < 2 then return nil end
+  local best
+  for _, s in ipairs(M.lapTimes(track, splits)) do if not best or s < best then best = s end end
+  return best
 end
 
 -- Whether a run's time and splits (since GO, one per checkpoint after the start, the last being the finish) could
@@ -206,8 +244,9 @@ local function number(v, low, high)
   return type(v) == 'number' and v == v and v >= low and v <= high
 end
 
--- A made track checked: { id, name, type, length, checkpoints = { { lat, lon, alt, heading, width } }, road, made = true },
--- or nil and why. The length is the straight lines between its checkpoints (and back to the start on a circuit). road
+-- A made track checked: { id, name, type, laps, length, checkpoints = { { lat, lon, alt, heading, width } }, road,
+-- made = true }, or nil and why. The length is one lap's: the straight lines between its checkpoints (and back to the
+-- start on a circuit). laps: a circuit's, 1 to MAX_LAPS (1 when not given). road
 -- (optional, from the track builder) is the metres driven along each section when it was made: kept when each is at
 -- least its straight line, and at most ROAD_TIMES that plus 500 m.
 function M.checkTrack(d)
@@ -230,15 +269,20 @@ function M.checkTrack(d)
     out[i] = { lat = c.lat, lon = c.lon, alt = c.alt, heading = c.heading, width = c.width }
   end
   local track = { id = d.id, name = name, type = circuit and 'circuit' or 'sprint', checkpoints = out, made = true }
+  if circuit and d.laps ~= nil then
+    local n = tonumber(d.laps)
+    if not n or n ~= math.floor(n) or n < 1 or n > M.MAX_LAPS then return nil, 'A circuit is 1 to ' .. M.MAX_LAPS .. ' laps.' end
+    if n > 1 then track.laps = n end
+  end
   local length = 0
-  for i, m in ipairs(M.sections(track)) do
+  for i, m in ipairs(M.lapSections(track)) do
     if m < 20 then return nil, 'Checkpoints ' .. i .. ' and ' .. (i % #out + 1) .. ' are too close together.' end
     length = length + m
   end
-  if length < M.MIN_METRES then return nil, 'Too short: a track must be at least ' .. M.MIN_METRES / 1000 .. ' km.' end
-  if length > M.MAX_METRES then return nil, 'Too long: at most ' .. M.MAX_METRES / 1000 .. ' km.' end
+  if length < M.MIN_METRES then return nil, 'Too short: a track must be at least ' .. distanceUnits.metres(M.MIN_METRES, '%d') .. '.' end
+  if length > M.MAX_METRES then return nil, 'Too long: at most ' .. distanceUnits.metres(M.MAX_METRES, '%d') .. '.' end
   track.length = math.floor(length + 0.5)
-  local straight = M.sections(track)
+  local straight = M.lapSections(track)
   if type(d.road) == 'table' and #d.road == #straight then
     local road = {}
     for i, m in ipairs(straight) do
@@ -265,6 +309,59 @@ function M.register(defs)
     end
   end
   return n
+end
+
+-- A track card's picture, drawn by the HUD as SVG: the layout seen from above in a W x H box (north up, the gates joined
+-- by straight lines, a circuit closed back to the start) and its height at each gate along the lap in an EW x EH box.
+-- { w, h, line = 'x,y x,y ...', start = { x, y }, ew, eh, elev = 'x,y ...', low, high, climb } (metres), or nil.
+M.PREVIEW_W, M.PREVIEW_H, M.PREVIEW_EW, M.PREVIEW_EH, M.PREVIEW_PAD = 100, 60, 100, 22, 5
+function M.preview(track)
+  local cps = type(track) == 'table' and track.checkpoints
+  if type(cps) ~= 'table' or #cps < 2 then return nil end
+  local R0, lat0 = 6371008.8, math.rad(cps[1].lat)
+  local xs, ys = {}, {}
+  local minX, maxX, minY, maxY
+  for i, c in ipairs(cps) do
+    local dlon = c.lon - cps[1].lon
+    if dlon > 180 then dlon = dlon - 360 elseif dlon < -180 then dlon = dlon + 360 end
+    xs[i], ys[i] = math.rad(dlon) * R0 * math.cos(lat0), math.rad(c.lat - cps[1].lat) * R0
+    minX, maxX = math.min(minX or xs[i], xs[i]), math.max(maxX or xs[i], xs[i])
+    minY, maxY = math.min(minY or ys[i], ys[i]), math.max(maxY or ys[i], ys[i])
+  end
+  local W, H, P = M.PREVIEW_W, M.PREVIEW_H, M.PREVIEW_PAD
+  local scale = math.min((W - 2 * P) / math.max(maxX - minX, 1), (H - 2 * P) / math.max(maxY - minY, 1))
+  local ox = (W - (maxX - minX) * scale) / 2
+  local oy = (H - (maxY - minY) * scale) / 2
+  local function at(i)
+    return math.floor((ox + (xs[i] - minX) * scale) * 10 + 0.5) / 10, math.floor((H - oy - (ys[i] - minY) * scale) * 10 + 0.5) / 10
+  end
+  local pts = {}
+  for i = 1, #cps do local x, y = at(i); pts[#pts + 1] = x .. ',' .. y end
+  if track.type == 'circuit' then pts[#pts + 1] = pts[1] end
+  local sx, sy = at(1)
+  local out = { w = W, h = H, line = table.concat(pts, ' '), start = { x = sx, y = sy }, ew = M.PREVIEW_EW, eh = M.PREVIEW_EH }
+  -- Height along the lap: each gate's at the distance driven to it.
+  local alts, dist = {}, { 0 }
+  for i, m in ipairs(M.lapSections(track)) do dist[i + 1] = dist[i] + m end
+  for i = 1, #dist do
+    local c = cps[(i - 1) % #cps + 1]
+    alts[i] = tonumber(c.alt) or 0
+  end
+  local low, high, climb = alts[1], alts[1], 0
+  for i, a in ipairs(alts) do
+    low, high = math.min(low, a), math.max(high, a)
+    if i > 1 and a > alts[i - 1] then climb = climb + a - alts[i - 1] end
+  end
+  local total, span = math.max(dist[#dist], 1), math.max(high - low, 10)
+  local ep = {}
+  for i, a in ipairs(alts) do
+    local x = math.floor(dist[i] / total * M.PREVIEW_EW * 10 + 0.5) / 10
+    local y = math.floor((M.PREVIEW_EH - 2 - (a - low) / span * (M.PREVIEW_EH - 4)) * 10 + 0.5) / 10
+    ep[#ep + 1] = x .. ',' .. y
+  end
+  out.elev, out.low, out.high, out.climb = table.concat(ep, ' '), math.floor(low + 0.5), math.floor(high + 0.5),
+    math.floor(climb + 0.5)
+  return out
 end
 
 -- '3:12.408', or '48.020' under a minute.

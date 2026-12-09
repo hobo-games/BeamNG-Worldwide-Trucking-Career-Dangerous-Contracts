@@ -19,40 +19,43 @@
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); }
   a { color: var(--accent); }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
-  /* The Magnate update banner: MadMerick's in-game shot of a tanker at sunset with the update's title, and below it the
-     HUD's own title panel (black panel, gold slanted "A TRUCKING CAREER by MM", the coffee button and a mint button like
-     Dispatch) with the world map of everyone's bases, to show the career is worldwide. */
-  .hero { --shot: calc((min(100vw, 1100px) - 32px) / 2.478); position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; padding-bottom: 18px; background: #10181d url(tanker.jpg) center top / 100% auto no-repeat; }
+  /* The banner: MadMerick's in-game shot of a road train in the outback with the server's name, and below it a
+     panel in the HUD's colours: four gold feature cards, the coffee button and a mint button like Dispatch. */
+  .hero { --shot: calc((min(100vw, 1100px) - 32px) / 2.478); position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; padding-bottom: 18px; background: #10181d url(road-train.jpg) center top / 100% auto no-repeat; }
   .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6, 10, 14, .7) 0%, rgba(6, 10, 14, .25) 45%, rgba(6, 10, 14, 0) 70%) top / 100% var(--shot) no-repeat, linear-gradient(180deg, rgba(6, 10, 14, .35) 0%, rgba(6, 10, 14, 0) 40%, rgba(6, 10, 14, .4) 85%, #10181d 100%) top / 100% var(--shot) no-repeat; }
   .hero > * { position: relative; }
   .magnate { box-sizing: border-box; min-height: calc(var(--shot) - 40px); padding: 22px 24px 20px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .4), 0 0 18px rgba(0, 0, 0, .5); }
   .kicker { font: 700 14px/1.2 var(--head); letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
   .magnate h2 { margin: 4px 0 6px; font: italic 900 clamp(34px, 7vw, 66px)/1 var(--head); letter-spacing: 1px; text-transform: uppercase; }
   .magnate h2 span, .gold { color: var(--gold); }
+  /* The server's name over a picture that fills the whole hero: MadMerick's road train, or a guest server's own banner (MadMerick's tanker shot until it sends one). */
+  .hero.named { background-size: cover; background-position: center; }
+  /* MadMerick's own page: the whole road train shows above the panel, fading into the page below it. */
+  .hero.wide { --shot: calc((min(100vw, 1100px) - 32px) / 1.956); background-size: 100% auto; background-position: center top; }
+  .hero.wide .magnate { min-height: calc(var(--shot) - 24px); }
+  .hero.wide::before { background: linear-gradient(100deg, rgba(6, 10, 14, .7) 0%, rgba(6, 10, 14, .25) 45%, rgba(6, 10, 14, 0) 70%) top / 100% var(--shot) no-repeat, linear-gradient(180deg, rgba(6, 10, 14, .35) 0%, rgba(6, 10, 14, 0) 30%, rgba(6, 10, 14, .3) 85%, #10181d 100%) top / 100% var(--shot) no-repeat; }
+  @media (max-width: 560px) { .hero.wide { --shot: 330px; background-size: auto 330px; background-position: 50% 0; } }
+  .magnate h2 small { font-size: .35em; letter-spacing: 1px; color: var(--gold); }
+  .hero.named::before { background: linear-gradient(100deg, rgba(6, 10, 14, .7) 0%, rgba(6, 10, 14, .25) 45%, rgba(6, 10, 14, 0) 70%), linear-gradient(180deg, rgba(6, 10, 14, .35) 0%, rgba(6, 10, 14, 0) 30%, rgba(6, 10, 14, .6) 100%); }
+  .magnate .logo { float: right; width: 84px; height: 84px; margin: 0 0 8px 16px; border-radius: 16px; border: 2px solid var(--gold); box-shadow: 0 4px 16px rgba(0, 0, 0, .5); object-fit: cover; }
   .magnate p { margin: 0; font-weight: 700; font-size: 16px; max-width: 640px; }
   .card { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 0 18px; padding: 12px 16px 14px; background: var(--hud); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
   .card .main { flex: 1 1 340px; min-width: 0; }
-  .card .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(86, 141, 122, .35); }
-  .card h1 { flex: 1 1 auto; margin: 0; font: italic 900 clamp(23px, 3vw, 27px)/1.1 var(--head); letter-spacing: 1px; color: var(--gold); }
-  .card h1 small { font-size: .42em; letter-spacing: 0; color: var(--coffee); white-space: nowrap; }
+  /* Four short cards on what the career has. */
+  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(86, 141, 122, .35); }
+  .feat { padding: 10px 12px; border: 1px solid rgba(86, 141, 122, .45); border-radius: 6px; background: rgba(255, 255, 255, .03); }
+  .feat b { display: block; font: italic 900 17px/1.2 var(--head); letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+  .feat span { font-size: 13px; line-height: 1.4; color: #c9d6d2; }
   .coffee { flex: none; padding: 3px 10px; font-size: 13px; color: var(--coffee); text-decoration: none; border: 1px solid rgba(201, 173, 95, .55); border-radius: 4px; white-space: nowrap; }
   .coffee:hover { color: var(--gold); border-color: var(--gold); }
   .card .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
   .card .grow { flex-basis: 100%; }
-  .world { flex: 0 1 300px; margin: 0; }
-  .world img { display: block; width: 100%; height: auto; aspect-ratio: 675 / 430; border: 1px solid var(--edge); border-radius: 6px; }
-  .world figcaption { margin-top: 4px; font-size: 13px; color: #c9d6d2; }
-  .ww { margin-top: 10px; font-size: 14px; color: #c9d6d2; }
-  .ww b { display: block; font: italic 900 22px/1.1 var(--head); letter-spacing: 2px; color: var(--accent); }
-  .road { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; font: 700 12px/1 var(--head); letter-spacing: 2px; color: var(--gold); }
-  .road i { flex: 1; border-top: 2px dashed rgba(242, 201, 76, .55); position: relative; }
-  .road i::after { content: ''; position: absolute; right: -2px; top: -6px; border: 5px solid transparent; border-left: 8px solid var(--gold); }
   .card .sub { color: #c9d6d2; font-size: 13px; }
   .go { flex: none; padding: 4px 20px; font: 900 17px/1.3 var(--head); letter-spacing: 1px; color: #0c1318; text-decoration: none; background: var(--accent); border: 2px solid var(--accent); border-radius: 6px; box-shadow: 0 0 10px rgba(167, 229, 201, .45); }
   .go:hover { background: #c4f0dc; border-color: #c4f0dc; }
-  /* On a phone the shot is a taller band, cropped to the tanker. */
+  /* On a phone the shot is a taller band, cropped to the truck. */
   @media (max-width: 560px) { .hero { --shot: 340px; background-position: 47% 0; background-size: auto 340px; }
-    .magnate { padding: 18px 16px 20px; } .kicker { letter-spacing: 3px; } .card { margin: 0 10px; padding: 10px 12px 12px; } .world { flex-basis: 100%; } .hero { padding-bottom: 10px; } }
+    .magnate { padding: 18px 16px 20px; } .kicker { letter-spacing: 3px; } .card { margin: 0 10px; padding: 10px 12px 12px; } .hero { padding-bottom: 10px; } }
   .grow { flex: 1; min-width: 200px; }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
@@ -115,11 +118,32 @@
   .bar { height: 6px; margin-top: 4px; border-radius: 3px; background: var(--line); overflow: hidden; }
   .bar span { display: block; height: 100%; background: var(--gold); }
   .empty { color: var(--faint); font-style: italic; }
+  /* Player Street View: Google Street View of where a player's truck is, from the live relay. */
+  .watch { border: 2px solid var(--edge); }
+  .watch h2 { display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .watch h2 .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plate { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #f2f6f5; color: #0c1318; font-size: 11px; font-weight: bold; letter-spacing: 1px; vertical-align: middle; }
+  .hof-title { margin: 14px 0 4px; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold, #f2c94c); }
+  .live-tag { flex: none; padding: 1px 7px; border-radius: 4px; font-size: 12px; letter-spacing: 1px; color: #fff; background: var(--faint); }
+  .live-tag.on { color: #0c1318; background: var(--accent); }
+  .watch .frame { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #0a1014; }
+  .watch iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .watch .cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; color: var(--muted); background: rgba(10, 16, 20, .88); }
+  .watch .cover[hidden] { display: none; }
+  .watch .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; font-size: 14px; }
+  .watch .speed { font: 800 20px/1 var(--head); font-variant-numeric: tabular-nums; }
+  .btn { padding: 4px 12px; font: 600 13px/1.4 var(--font); color: var(--accent); background: none; border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
+  .btn:hover, .btn[aria-pressed="true"] { color: #0c1318; background: var(--accent); border-color: var(--accent); }
+  .btn.watch-btn { flex: none; align-self: center; }
   ol.steps { margin: 0; padding-left: 20px; }
   ol.steps li { margin-bottom: 6px; }
   footer { color: var(--faint); font-size: 13px; text-align: center; margin-top: 10px; }
   td.base { color: var(--gold); font-weight: 600; }
   table { font-size: 14px; }
+  /* A guest server's own photo behind the whole page, held still while the page scrolls and darkened so the panels
+     stay easy to read. The panels keep their solid colours over it. */
+  body.photo { background: #0c1318; }
+  body.photo::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 12, 16, .55) 0%, rgba(8, 12, 16, .72) 45%, rgba(8, 12, 16, .85) 100%), var(--page-photo) center / cover no-repeat; }
   #map.far .base-tag { display: none; }
   .leaflet-container { font: inherit; background: #1b2226; }
   .turf { filter: drop-shadow(0 0 3px rgba(242, 201, 76, .7)); }
@@ -131,33 +155,28 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
+  <div class="hero named wide">
     <div class="magnate">
-      <div class="kicker">New &middot; Bases of operations</div>
-      <h2>The <span>Magnate</span> Update</h2>
-      <p>Buy a base. Get rich. Watch your turf grow and push your rivals' borders back.</p>
+      <img class="logo" id="guest-logo" alt="" hidden>
+      <div class="kicker" id="hero-kicker">Worldwide Trucking Career server</div>
+      <h2 id="hero-title">A Trucking <span>Career</span> <small>by MM</small></h2>
+      <p id="hero-text">Truck anywhere on the real Earth, from Alaska to Australia. Start in a rust bucket, finish in a rig.</p>
     </div>
     <div class="card">
       <div class="main">
-      <div class="head">
-        <h1>A TRUCKING CAREER <small>by MM</small></h1>
-        <a class="coffee" href="https://ko-fi.com/madmerick" target="_blank" rel="noopener" title="This mod will always be free to play.">Buy MadMerick a coffee</a>
-      </div>
-      <div class="ww"><b>WORLDWIDE</b> Truck anywhere on the real Earth, from Alaska to Australia.</div>
-      <div class="row">
-        <span class="sub">Start in a rust bucket. Finish in a semi.</span>
-        <span class="road">RUST BUCKET <i></i> RIG</span>
+      <div class="feats">
+        <div class="feat"><b>Economy</b><span>Every town has its own jobs. Shortages pay double, and rough roads pay more.</span></div>
+        <div class="feat"><b>Bases</b><span>Buy a base for $250,000 and grow your turf. Jobs that start or end there pay you more.</span></div>
+        <div class="feat"><b>Land race</b><span>The first corp to cover 15% of Earth&rsquo;s land wins the season.</span></div>
+        <div class="feat"><b>Time trials</b><span>New tracks every week. The top three on each win up to $500,000.</span></div>
       </div>
       <div class="row">
-        <div class="grow"><b id="server-name">A WW Trucking Career | MadMerick</b><div class="sub">MadMerick's BeamNG.Earth multiplayer trucking server</div></div>
+        <div class="grow"><div class="sub" id="server-sub">MadMerick's BeamNG.Earth multiplayer trucking server</div></div>
         <span class="pill" id="status" style="margin-right:auto"><span class="dot"></span><span id="status-text">Loading&hellip;</span></span>
+        <a class="coffee" href="https://ko-fi.com/madmerick" target="_blank" rel="noopener" title="This mod will always be free to play.">Buy MadMerick a coffee</a>
         <a class="go" href="#join">How to join</a>
       </div>
       </div>
-      <figure class="world">
-        <img src="world.jpg" alt="The world map in the game, with every player's base glowing on it, from the Americas and Europe to Asia and Australia" width="675" height="430">
-        <figcaption>Every circle is a player's base.</figcaption>
-      </figure>
     </div>
   </div>
 
@@ -173,6 +192,20 @@
 
   <div class="grid">
     <div>
+      <section class="watch" id="watch-card" hidden aria-live="polite">
+        <h2><span class="live-tag" id="watch-tag">STREET VIEW</span><span class="grow" id="watch-name">Player Street View</span><button type="button" class="btn" id="watch-stop">Close</button></h2>
+        <div class="frame">
+          <iframe id="watch-frame" title="Google Street View of where the player's truck is" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="cover" id="watch-cover">Connecting&hellip;</div>
+        </div>
+        <div class="bar-row">
+          <span class="speed" id="watch-speed"></span>
+          <span class="grow small muted" id="watch-where"></span>
+          <button type="button" class="btn" id="watch-map" aria-pressed="false">Map</button>
+          <a class="small" id="watch-google" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+        <div class="note">Updates every 6 seconds while they drive.</div>
+      </section>
       <section class="mayday" id="mayday-card">
         <h2>Mayday Rescue</h2>
         <div id="mayday-body" class="empty">No call out right now.</div>
@@ -184,7 +217,7 @@
       <section>
         <h2>Where everyone is</h2>
         <div id="map" role="img" aria-label="World map of the towns where players are driving, and the Mayday Rescue circle"></div>
-        <div class="small muted" style="margin-top:6px;">Towns only, never exact positions.</div>
+        <div class="small muted" style="margin-top:6px;">Towns only, never exact positions. Press Street View under Driving now to see the road a player is on.</div>
       </section>
       <section>
         <h2>Live feed</h2>
@@ -211,7 +244,7 @@
         <audio id="radio-audio" preload="none"></audio>
       </section>
       <section>
-        <h2>Land race</h2>
+        <h2 id="race-title">Land race</h2>
         <div id="race" class="small muted">No bases yet.</div>
         <ul class="list" id="land"></ul>
         <div id="winners"></div>
@@ -229,7 +262,7 @@
         <ol class="steps">
           <li>Install <b>BeamNG.drive</b> and <a href="https://beammp.com">BeamMP</a>, and sign in to BeamMP. Signed-in players keep their career on any PC.</li>
           <li>Download the <a href="https://github.com/TecnaGamer/BeamNG.Earth/releases/latest">BeamNG.Earth app</a>, the same version as the server (<span id="earth-version">the newest one</span>), and keep it running while you play.</li>
-          <li>In the BeamMP server browser, open the BeamNG.Earth tab and join <b id="join-name">A WW Trucking Career | MadMerick</b>. The trucking mod downloads by itself.</li>
+          <li>In the BeamMP server browser, open the BeamNG.Earth tab and join <b id="join-name">A Trucking Career by MM</b>. The trucking mod downloads by itself.</li>
           <li>First time on the server: when the pop-up asks, press <b>Add the HUD</b>. No pop-up? Press Esc, go to System &gt; HUD Apps &gt; BeamMP (edit layout) &gt; + Add app, pick <b>Worldwide Trucking HUD</b>, then + Add to layout and Save. Added it in single player already? The server uses its own layout, so it needs adding there too. Type <b>!hud</b> in chat to see this again.</li>
         </ol>
         <p class="small muted" style="margin:8px 0 0;">Your money and trucks are kept on the server, separate from single player. Press Save in the HUD to keep your progress. Want the mod for single player? Get it from the <a href="https://github.com/MadMerick01/BeamNG-Worldwide-Trucking-Career-Dangerous-Contracts/releases/latest">latest release</a>.</p>
@@ -237,7 +270,7 @@
     </div>
   </div>
 
-  <footer>Updated <span id="updated">&ndash;</span> &middot; Refreshes every minute &middot; Worldwide Trucking Career by MadMerick</footer>
+  <footer>Updated <span id="updated">&ndash;</span> &middot; Refreshes every minute &middot; <a id="footer-mod" href="https://github.com/MadMerick01/BeamNG-Worldwide-Trucking-Career-Dangerous-Contracts">Worldwide Trucking Career</a> by MadMerick</footer>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -248,12 +281,52 @@
 // GitHub's API first: it has the newest copy as soon as the server sends it. It allows each visitor 60 reads an hour,
 // but asks again with the copy's version (no-cache), and an unchanged answer doesn't count. Past the limit, the raw
 // file, which GitHub can serve up to 5 minutes old.
-var STATS_URLS = [
-  { url: 'https://api.github.com/repos/MadMerick01/trucking-server-stats/contents/status.json?ref=main',
-    headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-cache' },
-  { url: 'https://raw.githubusercontent.com/MadMerick01/trucking-server-stats/main/status.json', bust: true },
-  { url: 'status.json', bust: true }
-]
+function statsUrls(repo, sample) {
+  return [
+    { url: 'https://api.github.com/repos/' + repo + '/contents/status.json?ref=main',
+      headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-cache' },
+    { url: 'https://raw.githubusercontent.com/' + repo + '/main/status.json', bust: true },
+    { url: sample, bust: true }
+  ]
+}
+var STATS_URLS = statsUrls('MadMerick01/trucking-server-stats', 'status.json')
+
+// Guest servers: other owners' servers that run the career, each with a page of its own in a folder named after it
+// (site/hammerlane/, which the Server page workflow fills with a copy of this page). The page keeps MadMerick's coffee
+// button and the link to the mod. Each guest's server sends its stats to its own repo. Try one here with ?server=name.
+var GUESTS = {
+  hammerlane: {
+    name: 'HammerLane Heavy Haulers',
+    owner: 'Cavikid04',
+    stats: 'MadMerick01/hammerlane-stats',
+    logo: 'logo.jpg',
+    banner: 'banner.jpg',     // their wide banner behind the title (MadMerick's tanker shot when there's none)
+    background: 'background.jpg', // their photo behind the whole page, darkened
+    kicker: 'Worldwide Trucking Career server',
+    text: 'Haul heavy across the real Earth with the HammerLane crew. Start in a rust bucket, finish in a rig.'
+  }
+}
+var GUEST = (function () {
+  var asked = (/[?&]server=([a-z0-9-]+)/.exec(location.search) || [])[1]
+  var folder = (/\/([a-z0-9-]+)\/(index\.html)?$/.exec(location.pathname) || [])[1]
+  var id = Object.prototype.hasOwnProperty.call(GUESTS, folder) ? folder : Object.prototype.hasOwnProperty.call(GUESTS, asked) ? asked : null
+  if (!id) return null
+  var g = GUESTS[id], inFolder = id === folder
+  var here = function (file) { return inFolder ? file : id + '/' + file }
+  STATS_URLS = statsUrls(g.stats, inFolder ? '../status.json' : 'status.json')
+  document.title = g.name + ' · Worldwide Trucking Server'
+  var hero = document.querySelector('.hero')
+  hero.classList.remove('wide')
+  hero.style.backgroundImage = 'url(' + (g.banner ? here(g.banner) : inFolder ? '../tanker.jpg' : 'tanker.jpg') + ')'
+  if (g.background) { document.body.classList.add('photo'); document.body.style.setProperty('--page-photo', 'url(' + here(g.background) + ')') }
+  if (g.logo) { var logo = $('guest-logo'); logo.src = here(g.logo); logo.alt = g.name; logo.hidden = false }
+  $('hero-kicker').textContent = g.kicker
+  $('hero-title').textContent = g.name
+  $('hero-text').textContent = g.text
+  $('join-name').textContent = g.name
+  $('server-sub').textContent = g.owner + "'s BeamNG.Earth multiplayer trucking server, running MadMerick's free Worldwide Trucking Career"
+  return g
+})()
 var REFRESH_MS = 60000
 // Stats older than this mean the server is off (it sends them at least every 10 minutes while it runs).
 var STALE_MS = 15 * 60000
@@ -424,7 +497,8 @@ function renderTiles() {
   var season = s.season && num(s.season.number)
   var day = s.season && num(s.season.day)
   $('t-season').textContent = season === null ? '–' : season + (day !== null ? ' · day ' + day : '')
-  if (s.server && plainName(s.server.name)) { $('server-name').textContent = plainName(s.server.name); $('join-name').textContent = plainName(s.server.name) }
+  // The sample's name is MadMerick's server, so a guest page keeps its own until its stats come in.
+  if (s.server && plainName(s.server.name) && !(GUEST && s.sample === true)) { $('join-name').textContent = plainName(s.server.name) }
   if (s.server && s.server.earthVersion) $('earth-version').textContent = text(s.server.earthVersion)
 }
 
@@ -436,13 +510,156 @@ function renderOnline() {
   players.forEach(function (p) {
     var li = el('li')
     var box = el('div', 'grow')
-    box.appendChild(el('div', 'who', p.name))
+    var who = el('div', 'who', p.name)
+    if (num(p.wins) > 0) {
+      var cup = el('span', 'gold', ' \u{1F3C6}' + (p.wins > 1 ? ' \u00d7' + p.wins : ''))
+      cup.title = p.wins > 1 ? 'Won ' + p.wins + ' seasons' : 'Won a season'
+      who.appendChild(cup)
+    }
+    if (/^S\d+ [A-Z0-9]+$/.test(text(p.plate))) who.appendChild(el('span', 'plate', text(p.plate)))
+    box.appendChild(who)
     box.appendChild(el('div', 'small muted', [p.town, p.region].filter(Boolean).join(', ') || 'Somewhere on Earth'))
     if (p.doing) box.appendChild(el('div', 'small', p.doing))
     li.appendChild(box)
+    if (liveUrl() && WATCH_ID.test(text(p.watch))) {
+      var on = watching.id === p.watch && !watching.ended
+      var b = el('button', 'btn watch-btn', on ? 'Showing' : 'Street View')
+      b.type = 'button'
+      b.setAttribute('aria-pressed', on ? 'true' : 'false')
+      b.setAttribute('aria-label', 'Street View of where ' + text(p.name) + ' is driving')
+      b.addEventListener('click', function () { if (on) stopWatching(); else startWatching(p) })
+      li.appendChild(b)
+    }
     list.appendChild(li)
   })
 }
+
+// ----- Player Street View --------------------------------------------------------------------------------------------
+// The server posts the spots of players being watched to its relay on Cloudflare (stats.live.url) every 6 seconds; the
+// page opens a WebSocket there for the one player it watches and points Google's free Street View embed at each spot.
+// No Google key is needed or used.
+var WATCH_ID = /^[0-9a-f]{6,24}$/
+var WATCH_MOVED = 20      // metres the truck must move before the picture changes
+var WATCH_TURNED = 15     // degrees it must turn
+var WATCH_STALE_MS = 30000
+var watching = { id: null, name: '', socket: null, shown: null, last: null, at: 0, map: false, tries: 0, timer: null, ended: false }
+
+function liveUrl() {
+  var u = stats && stats.live && text(stats.live.url)
+  return /^https:\/\/[\w.-]+(\/[\w.~-]*)*$/.test(u || '') ? u.replace(/\/+$/, '') : null
+}
+function watchMetres(a, b) {
+  var r = 6371000, rad = Math.PI / 180
+  var dLat = (b.latitude - a.latitude) * rad, dLon = (b.longitude - a.longitude) * rad
+  var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2)
+  return 2 * r * Math.asin(Math.min(1, Math.sqrt(h)))
+}
+function watchTurned(a, b) {
+  if (num(a) === null || num(b) === null) return 0
+  var d = Math.abs(a - b) % 360
+  return d > 180 ? 360 - d : d
+}
+function watchCover(message) { var c = $('watch-cover'); c.textContent = message || ''; c.hidden = !message }
+function watchTag(on) { $('watch-tag').className = 'live-tag' + (on ? ' on' : '') }
+function watchFrameUrl(p) {
+  var at = p.latitude.toFixed(6) + ',' + p.longitude.toFixed(6)
+  if (watching.map) return 'https://maps.google.com/maps?q=' + at + '&t=k&z=17&output=embed'
+  return 'https://maps.google.com/maps?layer=c&cbll=' + at + '&cbp=12,' + Math.round(num(p.heading) || 0) + ',,0,0&source=embed&output=svembed'
+}
+function watchShow(p, force) {
+  var s = watching.shown
+  if (!force && s && watchMetres(s, p) < WATCH_MOVED && watchTurned(s.heading, p.heading) < WATCH_TURNED) return
+  watching.shown = { latitude: p.latitude, longitude: p.longitude, heading: p.heading }
+  $('watch-frame').src = watchFrameUrl(p)
+  $('watch-google').href = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + p.latitude.toFixed(6) + ',' + p.longitude.toFixed(6) +
+    (num(p.heading) !== null ? '&heading=' + Math.round(p.heading) : '')
+}
+function watchMessage(m) {
+  if (!m || typeof m !== 'object') return
+  if (m.type === 'hello') {
+    if (m.name) { watching.name = text(m.name); $('watch-name').textContent = watching.name }
+    if (!watching.last) watchCover('Waiting for ' + (watching.name || 'them') + '’s truck…')
+  } else if (m.type === 'spot') {
+    watching.tries = 0
+    watching.at = Date.now()
+    if (m.away === true) { watchTag(false); watchCover((watching.name || 'They') + ' is out of their truck right now.'); return }
+    if (!validPoint(m)) return
+    watching.last = m
+    watchTag(true)
+    watchCover('')
+    watchShow(m, false)
+    $('watch-speed').textContent = num(m.kmh) !== null ? Math.round(m.kmh) + ' km/h' : ''
+    $('watch-where').textContent = (watching.town ? 'Near ' + watching.town + ' · ' : '') + m.latitude.toFixed(5) + ', ' + m.longitude.toFixed(5)
+  } else if (m.type === 'gone') {
+    watchEnd((watching.name || 'This player') + ' has left the server.')
+  } else if (m.type === 'full') {
+    watchEnd('Player Street View is busy right now. Try again in a while.')
+  }
+}
+function watchEnd(message) {
+  watching.ended = true
+  watchTag(false)
+  watchCover(message)
+  if (watching.socket) { try { watching.socket.close() } catch (e) {} }
+  watching.socket = null
+  renderOnline()
+}
+function watchConnect() {
+  var url = liveUrl()
+  if (!url || !watching.id) return
+  var socket
+  try { socket = new WebSocket(url.replace(/^https:/, 'wss:') + '/watch?id=' + encodeURIComponent(watching.id)) } catch (e) { return watchEnd('Player Street View could not connect.') }
+  watching.socket = socket
+  socket.onmessage = function (event) {
+    if (socket !== watching.socket) return
+    try { watchMessage(JSON.parse(event.data)) } catch (e) {}
+  }
+  socket.onclose = function () {
+    if (socket !== watching.socket || watching.ended) return
+    watching.socket = null
+    watchTag(false)
+    if (++watching.tries > 5) return watchEnd('Player Street View lost its connection. Press Street View to try again.')
+    watchCover('Reconnecting…')
+    watching.timer = setTimeout(watchConnect, 3000 * watching.tries)
+  }
+}
+function startWatching(p) {
+  stopWatching()
+  watching.id = text(p.watch)
+  watching.name = text(p.name)
+  watching.town = text(p.town)
+  watching.ended = false
+  watching.tries = 0
+  $('watch-name').textContent = watching.name
+  $('watch-speed').textContent = ''
+  $('watch-where').textContent = [p.town, p.region].filter(Boolean).join(', ')
+  $('watch-frame').removeAttribute('src')
+  watchCover('Connecting…')
+  $('watch-card').hidden = false
+  watchConnect()
+  renderOnline()
+  $('watch-card').scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+function stopWatching() {
+  var socket = watching.socket
+  if (watching.timer) clearTimeout(watching.timer)
+  watching = { id: null, name: '', socket: null, shown: null, last: null, at: 0, map: watching.map, tries: 0, timer: null, ended: true }
+  if (socket) { try { socket.close() } catch (e) {} }
+  $('watch-card').hidden = true
+  $('watch-frame').removeAttribute('src')
+  renderOnline()
+}
+// No spot for a while: the server, or the player's game, has gone quiet.
+function watchTick(now) {
+  if (!watching.id || watching.ended || !watching.last || !watching.at) return
+  if (now - watching.at > WATCH_STALE_MS) { watchTag(false); watchCover('No news from ' + (watching.name || 'them') + ' for a while. Waiting…') }
+}
+$('watch-stop').addEventListener('click', stopWatching)
+$('watch-map').addEventListener('click', function () {
+  watching.map = !watching.map
+  this.setAttribute('aria-pressed', watching.map ? 'true' : 'false')
+  if (watching.last) watchShow(watching.last, true)
+})
 
 function renderFeed(now) {
   var list = $('feed')
@@ -456,6 +673,7 @@ function renderFeed(now) {
     if (e.kind === 'mayday') t.style.color = 'var(--mayday)'
     if (e.kind === 'season') t.style.color = 'var(--warn)'
     if (e.kind === 'trial') t.style.color = 'var(--gold)'
+    if (e.kind === 'vip') t.style.color = '#bb6bd9'
     li.appendChild(t)
     list.appendChild(li)
   })
@@ -503,6 +721,8 @@ function renderRace() {
   clear(list); clear(past)
   var win = race && num(race.win), left = race && num(race.left)
   var days = left !== null && left !== undefined ? Math.max(1, Math.ceil(left / 86400)) : null
+  // The goal in the heading, so nobody misses it: "Land race · first to 15% wins".
+  $('race-title').textContent = win > 0 ? 'Land race \u00b7 first to ' + win + '% wins' : 'Land race'
   box.textContent = win === null ? 'No land race on this server yet.'
     : 'The first base to cover ' + win + '% of Earth\'s land (Antarctica left out) with its corp wins the season'
       + (days !== null ? ', or whoever holds the most in ' + days + (days === 1 ? ' day' : ' days') : '') + '. Then everyone starts over.'
@@ -523,18 +743,34 @@ function renderRace() {
     bar.appendChild(fill)
     box2.appendChild(bar)
     li.appendChild(box2)
-    li.appendChild(el('span', 'num gold', b.land.toFixed(1) + '%'))
+    // Each corp's land against the goal: "7.9% of 15%".
+    var share = el('span', 'num gold', b.land.toFixed(1) + '%')
+    if (win > 0) share.appendChild(el('span', 'muted', ' of ' + win + '%'))
+    li.appendChild(share)
     list.appendChild(li)
   })
   var winners = stats && Array.isArray(stats.winners) ? stats.winners : []
+  // The Hall of Fame: each season's winner, with 2nd and 3rd place and the plates they carry on the server.
   if (winners.length) {
-    past.appendChild(el('div', 'small muted', 'Past winners'))
-    var ul = el('ul', 'list')
+    past.appendChild(el('h3', 'hof-title', 'Hall of Fame'))
+    var ul = el('ul', 'list hof')
     winners.forEach(function (w) {
       var li = el('li')
       li.appendChild(el('span', 'when', 'Season ' + count(w.season)))
-      li.appendChild(el('span', 'grow', '\u{1F3C6} ' + text(w.owner) + (Array.isArray(w.members) && w.members.length ? ' with ' + w.members.map(text).join(', ') : '')
-        + (num(w.land) !== null ? ', ' + w.land.toFixed(1) + '% of the land' : '') + (w.why === 'time' ? ' when time ran out' : '')))
+      var box3 = el('div', 'grow')
+      var top = el('div', 'who', '\u{1F3C6} ' + text(w.owner) + (Array.isArray(w.members) && w.members.length ? "'s corp" : ''))
+      top.appendChild(el('span', 'plate', 'S' + count(w.season) + ' CHAMP'))
+      box3.appendChild(top)
+      box3.appendChild(el('div', 'small muted', [Array.isArray(w.members) && w.members.length ? 'with ' + w.members.map(text).join(', ') : '',
+        text(w.town), num(w.land) !== null ? w.land.toFixed(1) + '% of the land' + (w.why === 'time' ? ' when time ran out' : '') : '',
+        w.at ? new Date(w.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''].filter(Boolean).join(' \u00b7 ')))
+      var podium = Array.isArray(w.podium) ? w.podium.slice(0, 2) : []
+      if (podium.length) {
+        box3.appendChild(el('div', 'small', podium.map(function (q, i) {
+          return (i === 0 ? '2nd ' : '3rd ') + text(q.owner) + (Array.isArray(q.members) && q.members.length ? "'s corp" : '') + (num(q.land) !== null ? ' (' + q.land.toFixed(1) + '%)' : '')
+        }).join(' \u00b7 ')))
+      }
+      li.appendChild(box3)
       ul.appendChild(li)
     })
     past.appendChild(ul)
@@ -562,19 +798,31 @@ function turfOf(bases, p) {
   return best
 }
 function turfColour(i) { return TURF_COLOURS[i % TURF_COLOURS.length] }
-// A map layer shading every 6 px square in the colour of whose turf its middle is.
+// A map layer shading every 2 px square in the colour of whose turf its middle is. A square on the edge of its turf (next
+// to another base's turf or nobody's) is drawn solid, so each base's real border, after its neighbours push it back,
+// is a bright line and the turf inside it a light shade.
 function turfLayer(bases) {
   var Shade = L.GridLayer.extend({
     createTile: function (coords) {
-      var tile = document.createElement('canvas'), size = this.getTileSize(), step = 6
+      var tile = document.createElement('canvas'), size = this.getTileSize(), step = 2
       tile.width = size.x; tile.height = size.y
       var g = tile.getContext('2d'), origin = coords.scaleBy(size)
-      g.globalAlpha = 0.18
-      for (var y = 0; y < size.y; y += step) {
-        for (var x = 0; x < size.x; x += step) {
-          var ll = map.unproject(origin.add([x + step / 2, y + step / 2]), coords.z)
-          var i = turfOf(bases, { latitude: ll.lat, longitude: ll.lng })
-          if (i >= 0) { g.fillStyle = turfColour(bases[i].colour); g.fillRect(x, y, step, step) }
+      // Whose turf each square is, with one square more all round so borders on the tile's edge are found too.
+      var w = size.x / step + 2, h = size.y / step + 2, own = new Int16Array(w * h)
+      for (var j = 0; j < h; j++) {
+        for (var k = 0; k < w; k++) {
+          var ll = map.unproject(origin.add([(k - 1) * step + step / 2, (j - 1) * step + step / 2]), coords.z)
+          own[j * w + k] = turfOf(bases, { latitude: ll.lat, longitude: ll.lng })
+        }
+      }
+      for (j = 1; j < h - 1; j++) {
+        for (k = 1; k < w - 1; k++) {
+          var i = own[j * w + k]
+          if (i < 0) continue
+          var edge = own[j * w + k - 1] !== i || own[j * w + k + 1] !== i || own[(j - 1) * w + k] !== i || own[(j + 1) * w + k] !== i
+          g.globalAlpha = edge ? 1 : 0.22
+          g.fillStyle = turfColour(bases[i].colour)
+          g.fillRect((k - 1) * step, (j - 1) * step, step, step)
         }
       }
       return tile
@@ -607,8 +855,8 @@ function renderMap() {
     L.circleMarker([call.latitude, call.longitude], { radius: 7, color: '#eb5757', weight: 3, fillOpacity: 0.6 }).bindPopup(pop).addTo(layer)
     points.push([call.latitude, call.longitude])
   }
-  // Bases of operations: each owner's turf shaded in their colour (a bigger neighbour pushes the border), with the
-  // circle's edge and its 100 km core.
+  // Bases of operations: each owner's turf shaded in their colour with its real border bright (a bigger neighbour
+  // pushes the border), the full circle as a faint dashed line, and its 100 km core.
   var bases = (stats && Array.isArray(stats.bases) ? stats.bases : []).filter(function (b) { return validPoint(b) && Number(b.radiusKm) > 0 })
   // One colour for each owner: a corp's further bases (outposts, the land race) share it.
   var owners = {}
@@ -620,8 +868,8 @@ function renderMap() {
     var pop = el('div'); pop.appendChild(el('b', '', text(b.name) + "'s base")); pop.appendChild(el('div', '', (text(b.town) || 'A town') + ', ' + Math.round(b.radiusKm).toLocaleString('en') + ' km circle' + (b.radiusKm >= 1599.5 ? ' (full size)' : '')))
     if (Array.isArray(b.members) && b.members.length) pop.appendChild(el('div', '', 'Corp: ' + b.members.map(text).join(', ')))
     if (land[b.name] !== undefined) pop.appendChild(el('div', '', 'Holds ' + land[b.name].toFixed(1) + "% of Earth's land"))
-    L.circle([b.latitude, b.longitude], { radius: baseKm(b) * 1000, color: turfColour(b.colour), weight: b.radiusKm >= 1599.5 ? 4 : 2, fill: false, className: 'turf' }).bindPopup(pop).addTo(layer)
-    L.circle([b.latitude, b.longitude], { radius: CORE_KM * 1000, stroke: false, fillColor: turfColour(b.colour), fillOpacity: 0.3 }).bindPopup(pop).addTo(layer)
+    L.circle([b.latitude, b.longitude], { radius: baseKm(b) * 1000, color: turfColour(b.colour), weight: b.radiusKm >= 1599.5 ? 2 : 1, opacity: 0.35, dashArray: '3 5', fill: false, className: 'turf' }).bindPopup(pop).addTo(layer)
+    L.circle([b.latitude, b.longitude], { radius: CORE_KM * 1000, stroke: false, fillColor: turfColour(b.colour), fillOpacity: 0.35 }).bindPopup(pop).addTo(layer)
     // A dark tag with a gold edge over each base: "Sam's base · 41 km", as on the Magnate update banner.
     var tag = el('span', '', text(b.name) + "'s base · "); tag.appendChild(el('span', 'gold', Math.round(b.radiusKm).toLocaleString('en') + ' km'))
     L.circleMarker([b.latitude, b.longitude], { radius: 4, stroke: false, fillColor: '#f2c94c', fillOpacity: 1 })
@@ -635,7 +883,7 @@ function renderMap() {
     if (!validPoint(p)) return
     var key = p.latitude.toFixed(2) + ',' + p.longitude.toFixed(2)
     if (!towns[key]) towns[key] = { latitude: p.latitude, longitude: p.longitude, town: p.town, names: [] }
-    towns[key].names.push(text(p.name))
+    towns[key].names.push(text(p.name) + (num(p.wins) > 0 ? ' \u{1F3C6}' : ''))
   })
   Object.keys(towns).forEach(function (k) {
     var t = towns[k]
@@ -848,6 +1096,7 @@ setInterval(function () {
   renderStatus(now)
   turnRadio(now)
   showTurn(now)
+  watchTick(now)
 }, 1000)
 </script>
 </body>

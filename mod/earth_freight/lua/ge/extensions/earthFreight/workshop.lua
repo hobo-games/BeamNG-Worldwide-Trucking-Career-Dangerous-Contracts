@@ -13,6 +13,7 @@ local places = require('earthFreight/places')
 local usedCars = require('earthFreight/usedCars')
 local mayday = require('earthFreight/mayday')
 local camera = require('earthFreight/camera')
+local trailers = require('earthFreight/trailers')
 local M = {}
 
 -- Driving this far from where the parts were changed, without paying, puts the paid parts back.
@@ -515,7 +516,7 @@ function M.attach(c)
     if not self.profile or self.error or not self.garage or not self.arrived or not self.ownedParts or self.hire then
       return 'Towing is unavailable right now.'
     end
-    if self.pendingParts or self.pendingCar then return 'Pay for your changes or undo them first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Pay for your changes or undo them first.' end
     if self.insurancePending then return 'Your insurance claim is going through.' end
     if not self.onFoot then return 'Get out of your car first.' end
     local away = self:carDistance()
@@ -631,9 +632,10 @@ function M.attach(c)
     -- Getting out spawns the walking mode's unicycle: the car is left as it was.
     if vehicleId ~= nil and self.garage and self.garage.isWalker and self.garage:isWalker(vehicleId) then return end
     -- The player's trailer coming out is not a change to their car.
-    if self.trailerSpawning or (vehicleId ~= nil and self.trailerOut and vehicleId == self.trailerOut.id) then
+    if self.trailerSpawning or (vehicleId ~= nil and self.trailerOut and vehicleId == self.trailerOut.id)
+      or (self.trainVehicle and self:trainVehicle(vehicleId)) then
       -- Not one we spawned: the game's parts menu (or a reload) respawned it. Its parts are checked
-      -- next tick, and changed ones are put back (watchTrailerParts).
+      -- next tick, and a change opens a trailer parts bill (watchTrailerParts).
       if not self.trailerSpawning and self.trailerOut then self.trailerOut.respawned = true end
       return
     end
@@ -701,7 +703,7 @@ function M.attach(c)
       local ok, stock = pcall(self.garage.stockParts, self.garage, snapshot)
       snapshot.stock = ok and stock or nil
     end
-    self.ownedParts, self.pendingParts, self.pendingCar = snapshot, nil, nil
+    self.ownedParts, self.pendingParts, self.pendingCar, self.truckBack = snapshot, nil, nil, nil
     self.diag:event('parts_owned', tostring(snapshot.model) .. ' #' .. tostring(snapshot.id))
   end
 
@@ -736,6 +738,19 @@ function M.attach(c)
     if not self.profile or self.error or not owned then
       self:adoptParts(snapshot)
       return true
+    end
+    -- The truck coming back after a trailer was picked in the vehicle menu: wait for it.
+    local back = self.truckBack
+    if back then
+      if snapshot.id == back.id and snapshot.model == back.model and (self.clock or 0) - back.at < trailers.TRUCK_BACK_SECONDS then
+        return false
+      end
+      self.truckBack = nil
+    end
+    -- A trailer (or a prop) picked in the game's vehicle menu is not a car: see trailers.lua.
+    if not used and (owned.id ~= snapshot.id or owned.model ~= snapshot.model) and self.vehiclePicked then
+      local kind = trailers.pickKind(self.garage.vehicleType and self.garage:vehicleType(snapshot.model), snapshot.model)
+      if kind then return self:vehiclePicked(snapshot, kind) end
     end
     -- A different vehicle, or a different model in place of this one, is a car the player is buying.
     if used or owned.id ~= snapshot.id or owned.model ~= snapshot.model then return self:quoteCar(snapshot) end
@@ -795,30 +810,38 @@ function M.attach(c)
   -- the player closes it, the bill is paid or undone, or the menu closes and the HUD is back. The
   -- HUD app shows the box and says so; if it has not within BILL_FALLBACK_SECONDS, a corner pop-up
   -- shows the bill instead.
-  function c:showPartsBill()
-    local bill = self.pendingParts
+  function c:showPartsBill(trailer)
+    local bill = trailer and self.pendingTrailerParts or self.pendingParts
+    if not bill then return end
     local balance = self.profile and self.profile.progression.balance
     local short = balance and bill.cost - balance
     short = short and short > 0 and short or nil
     self.partsBillSerial = (self.partsBillSerial or 0) + 1
+    local partsCost = bill.partsCost or bill.cost
+    local repair = bill.repair or 0
     local popup = {
-      open = true, serial = self.partsBillSerial,
-      total = bill.cost < 0 and ('You get back ' .. dollars(-bill.cost)) or ('Parts bill so far: ' .. dollars(bill.cost)),
-      detail = (bill.partsCost < 0 and ('Parts refund ' .. dollars(-bill.partsCost)) or ('Parts ' .. dollars(bill.partsCost)))
-        .. ', repair ' .. dollars(bill.repair) .. '.',
+      open = true, serial = self.partsBillSerial, trailer = trailer or nil,
+      total = (trailer and 'Trailer parts bill so far: ' or 'Parts bill so far: ') .. dollars(bill.cost),
+      detail = trailer and ('Trailer parts ' .. dollars(partsCost) .. '.')
+        or ((partsCost < 0 and ('Parts refund ' .. dollars(-partsCost)) or ('Parts ' .. dollars(partsCost)))
+          .. ', repair ' .. dollars(repair) .. '.'),
       money = balance and ('You have ' .. dollars(balance) .. '.') or nil,
       short = short and ('You are ' .. dollars(short) .. ' short.') or nil,
       hint = 'You can also pay or undo on the Garage tab.',
-      lines = {}, cost = bill.cost, payAllowed = self:buyPartsAllowed() and true or false,
+      lines = {}, cost = bill.cost,
+      payAllowed = (trailer and self:buyTrailerPartsAllowed() or (not trailer and self:buyPartsAllowed())) and true or false,
     }
     -- The same lines as the bill on the Garage tab.
     for _, part in ipairs(bill.added) do popup.lines[#popup.lines + 1] = { label = '+ ' .. part.name, amount = dollars(part.price) } end
     for _, part in ipairs(bill.removed) do
       popup.lines[#popup.lines + 1] = { label = '- ' .. part.name .. ' (sold back)', amount = '-' .. dollars(part.refund) }
     end
-    if bill.repair > 0 then popup.lines[#popup.lines + 1] = { label = 'Repair (damage before the change)', amount = dollars(bill.repair) } end
-    if not popup.payAllowed and not short then popup.payWhy = 'Your job would not fit with these parts. Deliver it first, or undo the changes.' end
-    self.partsBill = { serial = popup.serial, at = self.clock, popup = popup }
+    if repair > 0 then popup.lines[#popup.lines + 1] = { label = 'Repair (damage before the change)', amount = dollars(repair) } end
+    if not popup.payAllowed and not short then
+      popup.payWhy = trailer and (self:trailerPartsProblem() or 'You cannot pay for these parts right now.')
+        or 'Your job would not fit with these parts. Deliver it first, or undo the changes.'
+    end
+    self.partsBill = { serial = popup.serial, at = self.clock, popup = popup, trailer = trailer or nil }
     if self.trigger then pcall(self.trigger, 'EarthFreightPartsBill', popup) end
   end
 
@@ -828,6 +851,11 @@ function M.attach(c)
     if not self.partsBill or self.partsBill.serial ~= serial then
       self:toast('warning', 'Parts bill', 'The bill changed. Check the new one and pay again.')
       return false
+    end
+    if self.partsBill.trailer then
+      local ok = self:buyTrailerParts()
+      self:toast(ok and 'success' or 'warning', 'Trailer parts bill', self.trailerFeedback or 'Could not pay. Try again on the Garage tab.')
+      return ok
     end
     local ok = self:buyParts()
     self:toast(ok and 'success' or 'warning', 'Parts bill', self.partsFeedback or 'Could not pay. Try again on the Garage tab.')
@@ -844,13 +872,13 @@ function M.attach(c)
   function c:watchPartsBill()
     local open = self.partsBill
     if not open then return end
-    if not self.pendingParts then
+    if not (open.trailer and self.pendingTrailerParts or (not open.trailer and self.pendingParts)) then
       self.partsBill = nil
       if self.trigger then pcall(self.trigger, 'EarthFreightPartsBill', { open = false }) end
     elseif not open.shown and not open.fellBack and self.clock - open.at >= M.BILL_FALLBACK_SECONDS then
       open.fellBack = true
       local p = open.popup
-      self:toast(p.short and 'warning' or 'info', 'Parts bill',
+      self:toast(p.short and 'warning' or 'info', open.trailer and 'Trailer parts bill' or 'Parts bill',
         p.total .. ' (' .. p.detail:gsub('%.$', ''):lower() .. ').' .. (p.money and (' ' .. p.money) or '')
           .. (p.short and (' ' .. p.short) or '') .. ' ' .. p.hint)
     end
@@ -1038,7 +1066,7 @@ function M.attach(c)
     if self.onFoot then return 'Get back in your car first.' end
     if self:towDebtProblem() then return self:towDebtProblem() end
     if self.load then return 'Deliver or abandon your job before changing cars.' end
-    if self.pendingCar or self.pendingParts then return 'Pay for or undo the bill above first.' end
+    if self.pendingCar or self.pendingParts or self.pendingTrailerParts or self.pendingTrailer then return 'Pay for or undo the bill above first.' end
     if self.secondHand then return 'Bringing the car out...' end
     if not self.odometer:stopped() then return 'Stop the car to look at second-hand cars.' end
   end
@@ -1177,8 +1205,10 @@ function M.attach(c)
     end
     local vehicleId = self.lastSample and self.lastSample.valid and self.lastSample.vehicle and self.lastSample.vehicle.id
     -- The player in their own trailer is not buying a car. When the mod has just respawned it (to fill its Load
-    -- Volume or put its parts back), the game may have put them in it: they go back to their car.
+    -- Volume or undo a trailer parts bill), the game may have put them in it: they go back to their car.
     local out = self.trailerOut
+    -- In a trailer of their road train: not a car either.
+    if vehicleId ~= nil and self.trainVehicle and self:trainVehicle(vehicleId) then return end
     if vehicleId ~= nil and out and vehicleId == out.id then
       if out.returnDriverUntil and self.clock <= out.returnDriverUntil and self.ownedParts and self.garage.enter
         and self.ownedParts.id ~= out.id and self.garage:enter(self.ownedParts.id) then

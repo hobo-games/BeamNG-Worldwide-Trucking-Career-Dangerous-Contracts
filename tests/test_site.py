@@ -33,12 +33,12 @@ class SiteTest(unittest.TestCase):
         for field in ('players', 'feed', 'leaderboard', 'mayday', 'movesAt', 'nextAt', 'winner', 'deliveries', 'earned', 'truckers',
                       'trials', 'endsAt', 'lastWeek', 'paused'):
             self.assertIn(field, self.html)
-        self.assertIn('trucking-server-stats/main/status.json', self.html, 'live stats come from the stats repo')
+        self.assertIn("statsUrls('MadMerick01/trucking-server-stats'", self.html, 'live stats come from the stats repo')
+        self.assertIn("'https://raw.githubusercontent.com/' + repo + '/main/status.json'", self.html)
         self.assertIn("'status.json'", self.html, 'with the sample as the fallback')
 
     def test_server_name_is_shown_without_colour_codes(self):
         script = self.html[self.html.rindex('<script>'):]
-        self.assertIn("$('server-name').textContent = plainName(s.server.name)", script)
         self.assertIn("$('join-name').textContent = plainName(s.server.name)", script)
 
     def test_player_text_is_never_put_in_as_html(self):
@@ -62,6 +62,16 @@ class SiteTest(unittest.TestCase):
         last = [e for e in self.stats.get('feed', []) if e.get('kind') == 'delivery'][0]
         self.assertTrue('latitude' in last and 'longitude' in last and last.get('name'), 'the latest delivery says who and where')
 
+    def test_watch_live_uses_the_relay_and_the_free_embed(self):
+        script = self.html[self.html.rindex('<script>'):]
+        self.assertIn('id="watch-card"', self.html)
+        self.assertIn("stats.live && text(stats.live.url)", script, 'the relay address comes from the server, in the stats')
+        self.assertIn("'/watch?id='", script)
+        self.assertIn("replace(/^https:/, 'wss:')", script, 'the page is https, so the socket is wss')
+        self.assertIn('output=svembed', script, "Google's plain Street View embed, which needs no key")
+        self.assertNotIn('maps.googleapis.com', script, 'no Google key on a public page')
+        self.assertIn('WATCH_ID.test(text(p.watch))', script, 'only players with a watch id get the button')
+
     def test_pages_workflow_publishes_the_site(self):
         workflow = (ROOT / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
         self.assertIn('path: site', workflow)
@@ -70,3 +80,15 @@ class SiteTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_guest_servers_get_their_own_page_with_madmerick_kept(self):
+        script = self.html[self.html.rindex('<script>'):]
+        self.assertIn('hammerlane: {', script)
+        self.assertIn("statsUrls(g.stats", script, "a guest's page reads its own server's stats")
+        self.assertTrue((SITE / 'hammerlane' / 'logo.jpg').exists())
+        self.assertTrue((SITE / 'hammerlane' / 'background.jpg').exists(), "HammerLane's page photo is there")
+        self.assertIn("classList.add('photo')", script, "a guest's photo goes behind the whole page")
+        self.assertIn('ko-fi.com/madmerick', self.html, 'every page keeps the coffee button')
+        self.assertIn('!(GUEST && s.sample === true)', script, "the sample never shows MadMerick's name on a guest page")
+        workflow = (ROOT / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
+        self.assertIn('cp site/index.html "$d/index.html"', workflow, "each guest's folder gets the page")

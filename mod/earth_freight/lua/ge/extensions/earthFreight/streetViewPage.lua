@@ -245,8 +245,9 @@ M.html = [==[<!doctype html>
     return Promise.resolve()
   }
 
+  // In the browser window, a tab not shown is paused (window.wwtPaused), unless Street View is popped out.
   function update () {
-    if (state.paused) return
+    if (state.paused || (window.wwtPaused && !pip)) return
     fetch('/position', { cache: 'no-store' }).then(function (r) { return r.json() }).then(function (p) {
       state.lastOk = Date.now()
       if (!p || !p.ok) {
@@ -264,6 +265,7 @@ M.html = [==[<!doctype html>
   }
 
   function refresh () { if (state.last) show(state.last) }
+  window.wwtResume = update
 
   // Zoom: one step in by default, which matches the game's view better in a small window. Kept
   // in this browser, and used for every picture after.
@@ -299,6 +301,9 @@ M.html = [==[<!doctype html>
   }
   // Pop out: Chrome and Edge can open a small window that stays on top of other windows (the
   // Document Picture-in-Picture API). Street View moves into it and comes back when it closes.
+  // Only a whole tab can open one, so inside the browser window it is that window that opens it.
+  var host = window
+  try { if (window.top !== window && window.top.location.origin === location.origin) host = window.top } catch (e) {}
   var main = document.querySelector('main')
   // Street View back in this tab: moved first, so it is found here again.
   function dock () {
@@ -316,11 +321,11 @@ M.html = [==[<!doctype html>
     dock()
     try { w.close() } catch (e) {}
   }
-  if ('documentPictureInPicture' in window) {
+  if ('documentPictureInPicture' in host) {
     $('popout').hidden = false
     $('popout').onclick = function () {
       if (pip) { bringBack(); return }
-      window.documentPictureInPicture.requestWindow({ width: 520, height: 340 }).then(function (w) {
+      host.documentPictureInPicture.requestWindow({ width: 520, height: 340 }).then(function (w) {
         pip = w
         document.querySelectorAll('style').forEach(function (st) { w.document.head.appendChild(st.cloneNode(true)) })
         w.document.title = 'Street View'
@@ -403,7 +408,7 @@ M.html = [==[<!doctype html>
   update()
   // A fresh header line while waiting.
   setInterval(function () {
-    if (!state.paused && state.lastOk && Date.now() - state.lastOk > EVERY * 3) status('down', 'Can’t reach the game. Is BeamNG running?')
+    if (!state.paused && !(window.wwtPaused && !pip) && state.lastOk && Date.now() - state.lastOk > EVERY * 3) status('down', 'Can’t reach the game. Is BeamNG running?')
   }, 2000)
 })()
 </script>

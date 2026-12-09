@@ -34,10 +34,17 @@ M.FINISH = location.destination(M.START, 0, M.KM * 1000)
 M.FILL_SECONDS = 15
 -- The EMP charges the player has for the whole run, and no more (MadMerick, 27 Nov, in place of the revolver).
 M.EMP_CHARGES = 3
--- At most this many runs delivered in any DAY_SECONDS, by the real clock (MadMerick, 27 Nov).
-M.RUNS_PER_DAY, M.DAY_SECONDS = 2, 86400
+-- At most this many runs delivered in any DAY_SECONDS, by the real clock (MadMerick, 27 Nov). One since 6 Dec
+-- (MadMerick): one paid drop a day, and failed tries don't count.
+M.RUNS_PER_DAY, M.DAY_SECONDS = 1, 86400
 -- The two loads, as goods (goods.lua): solid and fluid.
 M.GOODS = { 'precursors', 'precursors_fluid' }
+
+-- The daily limit as the job card says it, briefly (MadMerick, 6 Dec).
+function M.dailyRule()
+  local n = M.RUNS_PER_DAY == 1 and 'One paid drop' or (M.RUNS_PER_DAY .. ' paid drops')
+  return n .. ' a day; failed tries are unlimited.'
+end
 
 -- Dollars as players read them: $150,000.
 local function money(n)
@@ -59,8 +66,8 @@ M.SECTION = {
   id = 'shed_in_the_desert', name = 'the Shed in the Desert', region = "Rub' al Khali, the Empty Quarter",
   km = M.KM, special = true,
   summary = 'Rival clans are fighting for control of the Empty Quarter, south of the Strait of Hormuz. A sheikh needs '
-    .. 'precursor ordnance chemicals dropped at the Shed in the Desert, ' .. M.KM .. ' km north across the dunes. Expect hostile Raiders. Your EMP has ' .. M.EMP_CHARGES .. ' charges for the whole run. At most '
-    .. M.RUNS_PER_DAY .. ' successful runs a day. You can take up to ' .. money(M.MAX_COST) .. ' of precursors, so a run pays at most '
+    .. 'precursor ordnance chemicals dropped at the Shed in the Desert, ' .. M.KM .. ' km north across the dunes. Expect hostile Raiders. Your EMP has ' .. M.EMP_CHARGES .. ' charges for the whole run. '
+    .. M.dailyRule() .. ' You can take up to ' .. money(M.MAX_COST) .. ' of precursors, so a run pays at most '
     .. money(M.MAX_COST * M.PAY_TIMES) .. '.',
   start = M.START, finish = M.FINISH,
 }

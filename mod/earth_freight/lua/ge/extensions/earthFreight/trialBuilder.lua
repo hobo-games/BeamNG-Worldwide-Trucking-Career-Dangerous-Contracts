@@ -5,6 +5,9 @@
 -- driven between gates (the road), which the server uses to check times. Before a track can be sent, its maker must
 -- finish one clean test run on it, which plays exactly like a real run. Sending puts it on Player tracks.
 -- While Time Trials are paused only the server's admins can build (to make the weekly tracks). Attached by trialRuns.
+-- The Track maker page (trackMakerPage.lua, in the player's web browser) shows the same track on a map: its gates can
+-- be dragged, added between others, turned, widened or deleted there, which changes the track here just like the
+-- buttons on the tab do. So a track changed on the map needs a new test run too.
 local trials = require('earthFreight/trials')
 local trialTimer = require('earthFreight/trialTimer')
 local M = {}
@@ -28,7 +31,8 @@ end
 function M.def(b)
   local cps = {}
   for i, g in ipairs(b.gates) do cps[i] = copyGate(g) end
-  local d = { id = 'test', name = b.name, type = b.type, checkpoints = cps }
+  local d = { id = 'test', name = b.name, type = b.type, checkpoints = cps,
+    laps = b.type == 'circuit' and (b.laps or 1) > 1 and b.laps or nil }
   local straight = #cps >= 2 and trials.sections(d) or {}
   if #straight > 0 then
     d.road = {}
@@ -180,6 +184,97 @@ function M.attach(c)
     return true
   end
 
+  -- The way a gate at (lat, lon) between gates `before` and `after` faces: along the route from one to the other.
+  local function along(before, after, lat, lon, fallback)
+    local x, y = 0, 0
+    if before then
+      local e, n = trialTimer.offset(before, lat, lon)
+      local l = math.sqrt(e * e + n * n)
+      if l > 0.5 then x, y = x + e / l, y + n / l end
+    end
+    if after then
+      local e, n = trialTimer.offset({ lat = lat, lon = lon }, after.lat, after.lon)
+      local l = math.sqrt(e * e + n * n)
+      if l > 0.5 then x, y = x + e / l, y + n / l end
+    end
+    if x * x + y * y < 0.01 then return fallback or 0 end
+    return (math.deg(math.atan2(x, y)) + 360) % 360
+  end
+  local function metres(a, lat, lon)
+    local e, n = trialTimer.offset(a, lat, lon)
+    return math.sqrt(e * e + n * n)
+  end
+  local function onEarth(lat, lon)
+    return type(lat) == 'number' and type(lon) == 'number' and lat == lat and lon == lon
+      and lat >= -85 and lat <= 85 and lon >= -180 and lon <= 180
+  end
+  -- The gates either side of place k: of a new gate there, or (skip) of the gate there now, which is left out.
+  local function neighbours(b, k, skip)
+    local list = {}
+    for j, g in ipairs(b.gates) do if not (skip and j == k) then list[#list + 1] = g end end
+    local before, after = list[k - 1], list[k]
+    if b.type == 'circuit' and #list > 0 then before, after = before or list[#list], after or list[1] end
+    return before, after
+  end
+  local function tooClose(b, lat, lon, before, after)
+    for _, g in ipairs({ before, after }) do
+      if g and metres(g, lat, lon) < 20 then
+        for i, h in ipairs(b.gates) do if h == g then return i end end
+      end
+    end
+    return nil
+  end
+
+  -- The Track maker page moved gate i to (lat, lon) on the map: on the road there if the game has it loaded.
+  function c:builderPlace(i, lat, lon)
+    local b = ready(self)
+    if not b or not b.gates[i] or not onEarth(lat, lon) then return false end
+    local old = b.gates[i]
+    local before, after = neighbours(b, i, true)
+    local near = tooClose(b, lat, lon, before, after)
+    if near then b.feedback = 'Too close to gate ' .. near .. ': keep gates at least 20 m apart.'; return false end
+    local g = self.trialWorld:snapAt(lat, lon, along(before, after, lat, lon, old.heading), old.width, old.alt)
+    if not g then return false end
+    remember(b)
+    b.gates[i] = g
+    forgetRoad(b, i)
+    changed(b, 'Gate ' .. i .. ' moved on the map' .. (g.snapped and ', onto the road.' or '.'))
+    return true
+  end
+
+  -- The Track maker page added a gate on the map at (lat, lon), to be gate k (the ones from k on move down one).
+  function c:builderInsert(k, lat, lon)
+    local b = ready(self)
+    local n = b and #b.gates
+    if not b or type(k) ~= 'number' or k ~= math.floor(k) or k < 1 or k > n + 1 or not onEarth(lat, lon) then return false end
+    if n >= trials.MAX_CHECKPOINTS then b.feedback = 'At most ' .. trials.MAX_CHECKPOINTS .. ' gates.'; return false end
+    local before, after = neighbours(b, k, false)
+    local near = tooClose(b, lat, lon, before, after)
+    if near then b.feedback = 'Too close to gate ' .. near .. ': keep gates at least 20 m apart.'; return false end
+    local g = self.trialWorld:snapAt(lat, lon, along(before, after, lat, lon, 0), nil, (before or after or {}).alt)
+    if not g then return false end
+    remember(b)
+    local road = {}
+    for j = 1, n do road[j < k and j or j + 1] = b.road[j] end
+    table.insert(b.gates, k, g)
+    b.road = road
+    forgetRoad(b, k)
+    b.selected = nil
+    changed(b, (k == 1 and 'New start line' or ('Gate ' .. k)) .. ' added on the map' .. (g.snapped and ', on the road.' or '.'))
+    return true
+  end
+
+  -- Turns gate i by `by` degrees (clockwise), for a gate on the map that faces the wrong way.
+  function c:builderTurn(i, by)
+    local b = ready(self)
+    by = tonumber(by)
+    if not b or not b.gates[i] or not by or by ~= by or math.abs(by) > 180 or by == 0 then return false end
+    remember(b)
+    b.gates[i].heading = math.floor(((b.gates[i].heading + by) % 360) * 10 + 0.5) / 10 % 360
+    changed(b, 'Gate ' .. i .. ' turned.')
+    return true
+  end
+
   -- Moves gate i one place up (-1) or down (1) the order.
   function c:builderReorder(i, by)
     local b = ready(self)
@@ -212,7 +307,17 @@ function M.attach(c)
     b.type = kind
     -- The section back to the start: not driven yet.
     b.road[#b.gates] = nil
-    changed(b, kind == 'circuit' and 'A circuit: one lap, back through the start.' or 'A sprint: start to finish.')
+    changed(b, kind == 'circuit' and 'A circuit: laps back through the start. Pick how many.' or 'A sprint: start to finish.')
+    return true
+  end
+
+  -- A circuit's laps, 1 to MAX_LAPS. The test run is one lap, so changing them needs no new test.
+  function c:builderLaps(n)
+    local b = self.builder
+    n = tonumber(n)
+    if not b or b.type ~= 'circuit' or not n or n ~= math.floor(n) or n < 1 or n > trials.MAX_LAPS then return false end
+    b.laps = n
+    b.feedback = n == 1 and 'One lap.' or (n .. ' laps.')
     return true
   end
 
@@ -249,6 +354,8 @@ function M.attach(c)
     if not b then return false end
     local track, why = self:builderCheck()
     if not track then b.feedback = why; return false end
+    -- A test is one lap, however many the track has: it checks the gates.
+    track.laps = nil
     self:clearTrial()
     b.selected = nil
     b.testing = M.signature(b)
@@ -315,7 +422,7 @@ function M.attach(c)
     local problem = self:builderSendProblem()
     if problem then b.feedback = problem; return false end
     local d = M.def(b)
-    if not (self.mp and self.mp.trackAdd and self.mp:trackAdd({ name = d.name, type = d.type, checkpoints = d.checkpoints, road = d.road })) then
+    if not (self.mp and self.mp.trackAdd and self.mp:trackAdd({ name = d.name, type = d.type, laps = d.laps, checkpoints = d.checkpoints, road = d.road })) then
       b.feedback = 'Not connected to the server.'
       return false
     end
@@ -370,6 +477,55 @@ function M.attach(c)
     self.trialWorld:drawGates(b.gates, b.type, b.selected, tonumber(dtReal) or 0, tonumber(dtSim) or 0)
   end
 
+  -- For the Track maker page (/trackmaker): the track being made, with every gate's place, and the car.
+  function c:trackMakerView()
+    local car = self.trialWorld and self.hire and self.hire.trial and self.trialWorld:car() or nil
+    local out = { ok = true, car = car and { lat = car.lat, lon = car.lon } or nil, minWidth = trials.MIN_WIDTH,
+      maxWidth = trials.MAX_WIDTH, maxGates = trials.MAX_CHECKPOINTS, maxLaps = trials.MAX_LAPS }
+    local b = self.builder
+    if not b then
+      out.open = false
+      out.problem = self:builderProblem() or 'Press Make a sprint or Make a circuit on the Time Trials tab in the game.'
+      return out
+    end
+    local track, why = self:builderCheck()
+    local gates = {}
+    for i, g in ipairs(b.gates) do
+      gates[i] = { lat = g.lat, lon = g.lon, alt = g.alt, heading = g.heading, width = g.width, snapped = g.snapped or false }
+    end
+    out.open, out.name, out.type, out.laps = true, b.name, b.type, b.type == 'circuit' and (b.laps or 1) or nil
+    out.gates, out.selected, out.feedback, out.problem = gates, b.selected, b.feedback, why
+    out.km = track and track.length / 1000 or nil
+    out.inCar = ready(self) ~= nil
+    out.testing = (self.trial and self.trial.test) and true or false
+    out.tested = b.tested == M.signature(b)
+    out.canUndo = #b.undo > 0
+    return out
+  end
+
+  -- A change from the Track maker page (/trackmaker/edit?a=...): { ok, feedback }.
+  function c:trackMakerEdit(q)
+    local b = self.builder
+    if not b then return { ok = false, feedback = 'Open Make a track on the Time Trials tab in the game first.' } end
+    if self.trial and self.trial.test then return { ok = false, feedback = 'Finish or stop the test run first.' } end
+    if not ready(self) then return { ok = false, feedback = 'Get back in the race car to change the track.' } end
+    q = type(q) == 'table' and q or {}
+    local a, i = q.a, tonumber(q.i)
+    local done = false
+    if a == 'move' then done = self:builderPlace(i, tonumber(q.lat), tonumber(q.lon))
+    elseif a == 'add' then done = self:builderInsert(i, tonumber(q.lat), tonumber(q.lon))
+    elseif a == 'delete' then done = self:builderDelete(i)
+    elseif a == 'width' then done = self:builderWidth(i, tonumber(q.w))
+    elseif a == 'turn' then done = self:builderTurn(i, tonumber(q.by))
+    elseif a == 'select' then done = self:builderSelect(i and i > 0 and i or nil)
+    elseif a == 'laps' then done = self:builderLaps(tonumber(q.n))
+    elseif a == 'type' then done = self:builderType(q.kind)
+    elseif a == 'name' then done = self:builderName(q.name)
+    elseif a == 'undo' then done = self:builderUndo()
+    end
+    return { ok = done == true, feedback = b.feedback }
+  end
+
   -- For the Time Trials tab: the track being made, or whether Make a track is on.
   function c:builderView()
     local b = self.builder
@@ -388,11 +544,13 @@ function M.attach(c)
         start = i == 1 or nil, finish = (i == #b.gates and b.type ~= 'circuit' and i > 1) or nil }
     end
     local sendProblem = self:builderSendProblem()
-    return { open = true, name = b.name, type = b.type, gates = gates, count = #b.gates, max = trials.MAX_CHECKPOINTS,
+    return { open = true, name = b.name, type = b.type, laps = b.type == 'circuit' and (b.laps or 1) or nil,
+      maxLaps = trials.MAX_LAPS, gates = gates, count = #b.gates, max = trials.MAX_CHECKPOINTS,
       km = track and track.length / 1000 or nil, problem = why, picked = b.selected, feedback = b.feedback,
       inCar = ready(self) ~= nil or nil, testing = (self.trial and self.trial.test) and true or nil,
       tested = (b.tested == M.signature(b)) or nil, testResult = b.testResult, sendAllowed = sendProblem == nil,
-      sendProblem = sendProblem, sending = b.sending ~= nil or nil, canUndo = #b.undo > 0 or nil }
+      sendProblem = sendProblem, sending = b.sending ~= nil or nil, canUndo = #b.undo > 0 or nil,
+      mapUrl = self.streetView and self.streetView.on and self.streetView:windowUrl('track-maker') or nil }
   end
 end
 

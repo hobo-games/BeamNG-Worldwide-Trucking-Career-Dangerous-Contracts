@@ -138,9 +138,10 @@ do
   session.state = 'server'
   local c = game()
   c.mp = session
-  local def = { id = 'c1', name = 'Admin Hill', type = 'sprint', checkpoints = line(4, 0.005) }
+  local def = { id = 'c1', name = 'Admin Hill', type = 'sprint', checkpoints = line(4, 0.005), by = 'Sam', stars = 4.25,
+    votes = 3, canRate = true, rated = 2 }
   session.trialsRaw = { week = 2970, left = 3600, tracks = { 'c1', 'nowhere' }, defs = { def }, prizes = { 500000, 250000, 100000 },
-    boards = { c1 = { { name = 'Ann', time = 400.25 }, { name = 'Bob', time = 410 } } }, mine = { c1 = 2 },
+    boards = { c1 = { { name = 'Ann', time = 400.25, lap = 99.5 }, { name = 'Bob', time = 410 } } }, mine = { c1 = 2 },
     lastWeek = { { track = 'c0', winners = { { name = 'Ann', time = 99, prize = 500000 } } } }, names = { c0 = 'Old Made Track' } }
   c:trialsReceived()
   T.eq(#c:trialWeek().tracks, 1, 'the server\'s tracks, without unknown ones')
@@ -152,6 +153,16 @@ do
   local row = v.tracks[1]
   T.eq(row.name, 'Admin Hill', 'a made track is on the tab')
   T.eq(row.board[1].name, 'Ann', 'the board'); T.eq(row.place, 2, 'and your place')
+  T.eq(row.board[1].lap, 99.5, 'with a best lap when the server keeps one')
+  -- Who made it and its stars, a picture of it, and stars from you once you've raced it.
+  T.eq(row.by, 'Sam', 'who made it'); T.eq(row.stars, 4.3, 'its stars'); T.eq(row.votes, 3, 'and votes')
+  T.eq(row.canRate, true, 'you can rate it'); T.eq(row.rated, 2, 'and see your stars')
+  T.check(row.preview and row.preview.line:find(',') ~= nil, 'a map of it on the card')
+  T.eq(row.laps, nil, 'a sprint has no laps')
+  sent = {}
+  session.trackRate = function(_, t) sent[#sent + 1] = { 'rate', t }; return true end
+  T.eq(c:rateTrack('c1', 5), true, 'five stars from the week\'s card')
+  T.eq(sent[1][2].stars, 5, 'sent'); T.eq(c:view().trials.tracks[1].rated, 5, 'and shown')
   T.eq(row.raceAllowed, false, 'but it can\'t be raced'); T.eq(row.problem, trials.PAUSED, 'and says why')
   T.eq(v.lastWeek[1].name, 'Old Made Track', 'last week\'s made track keeps its name')
   sent = {}
@@ -194,9 +205,13 @@ do
     { id = 'c5', name = 'Sam Run', type = 'sprint', length = 1667, by = 'Sam', stars = 4.25, votes = 3,
       top = { { name = 'Ann', time = 70.5 }, { name = 'Bob', time = -3 } } },
     { id = 'c1', name = 'Admin Hill', type = 'sprint', length = 1667, by = 'You', yours = true, pick = true },
+    { id = 'c7', name = 'Two Laps', type = 'circuit', laps = 2, length = 1500, by = 'Sam' },
+    { id = 'c8', name = 'Odd Laps', type = 'circuit', laps = 99, length = 1500, by = 'Sam' },
     { id = 'turini', name = 'Not a player track', length = 1000 }, 'junk' } })
   local v = c:view().trials.community
-  T.eq(#v.tracks, 2, 'only player tracks are listed')
+  T.eq(#v.tracks, 4, 'only player tracks are listed')
+  T.eq(v.tracks[3].laps, 2, 'a circuit\'s laps'); T.eq(v.tracks[4].laps, nil, 'not impossible ones')
+  T.eq(v.tracks[1].laps, nil, 'and none on a sprint')
   T.eq(v.tracks[1].by, 'Sam', 'who made it'); T.eq(v.tracks[1].stars, 4.3, 'its stars'); T.eq(v.tracks[1].votes, 3, 'and votes')
   T.eq(#v.tracks[1].top, 1, 'its best times, without impossible ones'); T.eq(v.tracks[1].km, 1.7, 'and its length')
   T.eq(v.tracks[2].pick, true, 'in the weekly pick'); T.eq(v.tracks[2].yours, true, 'and yours')
@@ -366,9 +381,19 @@ do
   c:trialUpdate(1 / 60, 1 / 60)
   local gv = c:view().trials.run.ghost
   T.eq(gv.choice, 'mine', 'your best is the ghost to start with'); T.eq(gv.racing, 'mine', 'and it is raced')
-  T.eq(c:view().trials.run.pickTyres, true, 'Run again opens the pit prep screen')
+  T.eq(c:view().trials.run.pickTyres, nil, 'Run again goes straight to the line, without pit prep')
+  T.eq(c:view().trials.run.pitsAllowed, true, 'the run card can open pit prep')
+  T.eq(c:trialPits(true), true, 'Pit prep')
+  T.eq(c:view().trials.run.pickTyres, true, 'opens it')
+  T.eq(c:setRaceTyres('rally'), true, 'Rally tyres')
+  T.eq(c:view().trials.run.pickTyres, true, 'picking tyres no longer closes pit prep')
+  T.eq(c:setRaceTyres('road'), true, 'back to Road')
+  T.eq(c:trialPits(false), true, 'Go to the line')
+  T.eq(c:view().trials.run.pickTyres, nil, 'closes it')
+  c:trialPits(true)
   T.eq(c:trialStart(), true, 'Start')
   T.eq(c:view().trials.run.pickTyres, nil, 'which Start closes')
+  T.eq(c:trialPits(true), false, 'no pit prep during a run')
   for _ = 1, 400 do if c.trial.run.state ~= 'staged' then break end; c:trialUpdate(1 / 60, 1 / 60) end
   T.check((world.state.ghosts or 0) > 0, 'the ghost waits on the start line during the countdown')
   T.eq(c:trialGhost('off'), false, 'the ghost can\'t be changed during a run')
@@ -446,6 +471,29 @@ do
   T.check(c.trial.result.time < bestBefore, 'faster than your best')
   T.check(not c.trial.result.best, 'but not your best this week: a reset sets no time')
   T.eq(trialRuns.weekly(c.profile, c:trialWeek().index).best.c9, bestBefore, 'so the best kept is the clean one')
+
+  -- Stop run: back to the start, with pit prep open there. Restart: straight to the line. The Start and Restart keys.
+  c:trialAgain()
+  for _ = 1, 6 do c:tick(0.6) end
+  c:trialUpdate(1 / 60, 1 / 60)
+  T.eq(c:trialStartKey(), true, 'the Start key starts at the line')
+  for _ = 1, 400 do if c.trial.run.state ~= 'staged' then break end; c:trialUpdate(1 / 60, 1 / 60) end
+  world.state.car.lat = start.lat + 500 / metresPerDegree
+  T.eq(c:trialAbort(), true, 'Stop run')
+  T.eq(c.trial.stage, 'going', 'goes back to the start')
+  for _ = 1, 6 do c:tick(0.6) end
+  T.eq(c.trial.stage, 'ready', 'and is there')
+  T.eq(c:view().trials.run.pickTyres, true, 'with pit prep open')
+  T.eq(c:trialAbort(), false, 'nothing to stop at the start')
+  c:trialUpdate(1 / 60, 1 / 60)
+  T.eq(c:trialStartKey(), true, 'the Start key closes pit prep and starts')
+  for _ = 1, 400 do if c.trial.run.state ~= 'staged' then break end; c:trialUpdate(1 / 60, 1 / 60) end
+  T.eq(c:trialRestartKey(), true, 'the Restart key during a run')
+  T.eq(c.trial.stage, 'going', 'back to the start')
+  T.eq(c:trialRestartKey(), false, 'not while on the way')
+  for _ = 1, 6 do c:tick(0.6) end
+  c:trialUpdate(1 / 60, 1 / 60)
+  T.eq(c:view().trials.run.pickTyres, nil, 'straight to the line, no pit prep')
 
   -- A teleport during a run ends it.
   c:trialAgain()

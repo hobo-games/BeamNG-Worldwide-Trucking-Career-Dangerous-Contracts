@@ -17,6 +17,230 @@ Changes that are finished but not in a download yet. They move into a numbered b
 - **Freight pickups use Dispatch.** Stop at a town or business pickup to open its jobs board. At a fuel depot, dedicated tanker runs are listed on the same Town page. Finish your current delivery to take another.
 
 - **Use the jobs board at freight pickups.** Stop at a pickup point or walk up to a freight door, then press Open jobs board. Business deliveries inside town limits use that town?s demand and shortage bonuses. Yellow delivery flags have larger, borderless lettering.
+## Build 381 · 8 Dec 2026
+
+- **Every power run is now plant supplies, from the town you're in to any power plant, coal plants included.** Coal runs from mines are gone, so there's no more waiting while the game looks for a coal mine. Load at the town's pickup point, on its jobs board. Your save still works, and a coal run already on board can still be delivered.
+
+## Build 380 · 7 Dec 2026
+
+- **Plant supplies runs now start in the town you're in.** Load them at the town's pickup point, on its jobs board with the town's jobs, then take them to a gas, oil, biomass, nuclear or geothermal plant. You no longer need to find a factory first.
+- The coal mine search no longer gets stuck on "looking for a coal mine". It now uses a quicker kind of search, widening in three steps out to 800 km. If it gets no answer, it tries again a minute later instead of waiting until you restart the game.
+- Your save still works. A plant supplies run already loaded from a factory can still be delivered.
+
+## Build 379 · 7 Dec 2026
+
+- **Fuel runs and power runs are now on the jobs board with the town's jobs.** At any pickup point, the green jobs board lists them below the town's jobs, with GPS and Teleport to the depot, mine or factory where they load. You still load them there. Your save still works.
+
+## Build 378 · 7 Dec 2026
+
+- **The All chip on the Town tab no longer shows NaN, and the Freight chip is back.** Both broke when there were no fuel runs or power runs nearby. Your save still works.
+
+## Build 376 · 7 Dec 2026
+
+- No changes in the game. **The README is rewritten as A Trucking Career by MadMerick**: how to join the online server comes first, the features are grouped by Freight, Contracts, Your rig, Online and Extras, and it now covers power runs, VIP Race Transit, the Shed in the Desert, Mayday Rescue, the Land Race and Hall of Fame, road trains, Earth Radio and the km | mi switch. Stickman GPS moves to Extras and the credits.
+
+## Build 375 · 7 Dec 2026
+
+- **Your own turf no longer pays extra.** Jobs, fuel runs and power runs that start or end around your base, or your corp's base online, now pay the same as anywhere else on Earth, so drive wherever the best job is. The job board no longer shows a base bonus, and the HUD, Base tab and Base map just say whose turf you're in. Your base still keeps a trailer for you, gives cheaper repairs and grows its circle as before. Saves still work.
+
+## Build 374 · 7 Dec 2026
+
+- **Power runs now go to every kind of power plant.** As well as coal from a mine to coal plants, there's now plant supplies (spare parts, salt and lime) from the nearest factory to gas, oil, biomass, nuclear and geothermal plants. The Power runs card lists the mine and the factory, each with its runs, GPS and a free Teleport. Both loads go in cargo boxes. Saves still work, and a coal run in progress carries on.
+- **Fuel runs and power runs are now under Freight**, with parts, bricks and water. The Town tab's chips are **All**, **Freight**, **Dangerous** and **VIP**.
+
+## Build 373 · 7 Dec 2026
+
+- **New: Power runs.** Haul coal from a real coal mine to a real working coal power plant, 30 to 250 km away, the ones with BeamNG.Earth's new cooling towers and steam plumes. Find them on the Town tab under the new **Power** chip. The card shows the nearest coal mine, even one hundreds of kilometres away, with **GPS** and a free **Teleport** to get there. Stop at the mine and the jobs board opens, where you press **Load** on a run. Coal goes in cargo boxes. Then drive to the plant and stop within 500 m of it to deliver. Pay goes up with distance, like fuel runs.
+- Power runs need BeamNG.Earth 1.11 or later, and the internet for the HUD to find the mine. Your saves still work.
+
+## Build 372 · 7 Dec 2026
+
+- **The jobs board is much shorter.** Each job is now one line with where it goes, how far and the pay. Tap a job to open its details, the Load slider, GPS and **Take job**, which now shows the pay on the button. Fuel runs and VIP Race Transit jobs work the same way.
+- **New filter chips at the top of the Town tab:** **All**, **Freight**, **Dangerous**, **Fuel** and **VIP**, each with how many jobs it has. Tap one to see only that kind, or **All** to see everything. Your choice is kept for next time.
+- When a VIP is waiting for you, the **You're at the pickup** card now shows at the top of the Town tab as well as the Route tab. Your save still works.
+
+## Build 371 · 6 Dec 2026
+
+- **Season winners now get prizes, all for show.** When a corp wins the land race it goes in a new **Hall of Fame** on the Land Race tab and the server page, with the corps that came 2nd and 3rd. The winning base's owner gets an **S1 CHAMP** licence plate on every car they drive online, the rest of their corp gets **S1 CORP**, and 2nd and 3rd place get **S1 2ND** and **S1 3RD**. Everyone on the server sees the plates. Winners also get a trophy next to their name on the leaderboard, in Relocate to a player and on the server page, and the server announces them in chat when they join. The next season still starts everyone with the same starter car and money. Your saves keep working.
+
+## Build 370 · 6 Dec 2026
+
+- **Distances can now show in miles.** A new **km | mi** switch sits next to the Short, Medium and Long buttons on the Jobs board, and the start page has a **Distances: Kilometres / Miles** choice too. Pick miles and every distance in the game changes with it: trip lengths on the jobs board, the Nearby list, the GPS countdown to your drop-off, VIP routes, fuel runs, your base's circle, cars' mileage, the help page and the game's own messages. Short distances, like "stop within 30 m", show in feet, and the VIP pace shows in mph. Kilometres stay the default. The choice is kept on your PC for every save. Pay, prices and online play are unchanged, and prices that are charged per km (relocating, VIP pay) still say "a km". Your saves keep working.
+
+## Build 369 · 6 Dec 2026
+
+- **VIP Race Transit no longer starts the clock the moment you teleport to a pickup.** Before, if you had pressed GPS on a VIP job and then Teleport to pickup, the VIP got in as soon as you landed, and the time ran out while the world was still loading. Now the VIP always waits after a teleport: let the world load and look over the route for as long as you like, then press **Pick up passenger** to start. The button comes on once the ground around you has loaded. Driving to the pickup with the GPS still works as before. Your save is unaffected.
+
+## Build 368 · 6 Dec 2026
+
+- No changes in the game. **The HammerLane Heavy Haulers live server page now has its own photo**, a white truck hauling a blue container down an outback road. It sits behind the server's name at the top and, darkened, behind the whole page, with every panel kept easy to read. MadMerick's own server page is unchanged.
+
+## Build 367 · 6 Dec 2026
+
+- **You can now cancel a VIP Race Transit run.** Press **Cancel VIP run** on the timing panel, then **Confirm cancel**. You get nothing for it, and the next VIP job takes that one's place on the Town tab straight away. Online, the board moves on for everyone, and anyone else already driving that VIP can still finish.
+- **VIP Race Transit times are much harder to beat.** The time to beat is now 90 seconds to get going plus the road at 105 km/h, instead of the road at 70 km/h. For example, Indianapolis International Airport to Indianapolis Motor Speedway is now 14:18 (it was 19:12), and Buriram International Circuit to Buri Ram Airport is 25:30 (it was 36:00). The pay for each job is the same. Online, the server's pace now stays between 90 and 150 km/h as it learns from everyone's runs. Your save still works.
+
+## Build 366 · 6 Dec 2026
+
+- **The Jobs page now tells you when you're at a VIP pickup.** Stopped at the airport or racetrack, a purple card at the top names the pickup, who is waiting, the drop-off, the time to beat and the pay, with a **Pick up passenger** button.
+- **The While you were away card now has a solid dark background**, so it's easy to read over the game. Your save still works.
+
+## Build 365 · 6 Dec 2026
+
+- **The VIP pickup card and the VIP timing panel now have a solid dark background**, so they're easy to read over the road and the sky. Your save still works.
+
+## Build 364 · 6 Dec 2026
+
+- **The Shed in the Desert now pays out once a day.** You get one paid drop at the shed every 24 hours, down from two. Failed or abandoned runs don't count, so you can keep trying until you make it. The contract card now says this in one line. Saves still work.
+
+## Build 363 · 5 Dec 2026
+
+- **VIP Race Transit now picks your VIP up when you drive to them.** Press GPS on a job, drive to the pickup and stop within 150 m: the VIP gets in by themselves, the clock starts and the GPS goes straight on to the drop-off. Before, nothing happened unless you found Pick up passenger on the Town tab.
+- When you're stopped at a VIP pickup, a card at the top of the HUD shows who is waiting and where they're going, with a **Pick up passenger** button, on any tab. After a Teleport to pickup you press it there.
+- Every VIP job now says plainly where the pickup and the drop-off are, and the timing panel names the drop-off and has a **GPS** button to set the route again if you lose it.
+- The Indianapolis job now says Indianapolis Motor Speedway instead of just Indianapolis. Your save still works.
+
+## Build 362 · 5 Dec 2026
+
+- **The turf toll is switched off for now.** Online, delivering in another trucker's turf no longer takes 20% of your pay, so you can drive and deliver anywhere on Earth and keep all of it. The HUD, the Base tab, the base map and the help page no longer mention a toll. Your own turf still pays you more, and your save still works.
+
+## Build 361 · 5 Dec 2026
+
+- **New: VIP Race Transit.** A star driver, team boss, chief mechanic or a driver's family needs getting between an airport and a racetrack: to the track before first practice, or to the airport for their flight. There are 94 routes around the world, from Daytona to Monaco, Monza and Bathurst. Find the two jobs on offer on the Town tab. Online, everyone sees the same two, and a new one replaces a finished job 3 minutes later.
+- Press **Teleport to pickup** to go there for free, stop within 150 m and press **Pick up passenger**. The clock starts as they get in, and the GPS is set to the drop-off. The top of the HUD shows the time, the time left, an arrow to the drop-off and a dot showing whether you're on pace. Use any car you own.
+- The time to beat is the road at the VIP pace, the same for every job. It starts at 70 km/h. Online, the server raises it as players finish faster runs, up to 130 km/h. Each km pays $3,400 whatever the pace. Arrive 10% early for 20% more pay. Up to 10% late pays half, and any later pays nothing.
+- While you drive a VIP, the timing panel shows in green how far ahead of the time to beat you are, or in red how far behind, and says when you're on for the bonus.
+- Repairs and the tow are fine during a run, but the clock keeps going. Teleporting, changing cars or taking a helicopter ends it. A run isn't saved, so leaving the game partway loses that VIP. Your save still works and there's nothing to do to get it.
+- On a server, every paid VIP Race Transit run shows on the live page's feed in purple: who drove, from where to where, their time and what they earned.
+
+## Build 360 · 5 Dec 2026
+
+- **The Cargo space section is gone from the Garage tab.** Each job already tells you when your truck or trailer can't take it, so the slots, kg and tank summary there only repeated it. Fit cargo boxes or a tank with Buy parts as before. The Trailer section still shows what your trailer carries, and your saves still work.
+
+## Build 359 · 5 Dec 2026
+
+- No changes in the game. The live server page has a new picture: MadMerick's road train on an outback highway.
+
+## Build 358 · 5 Dec 2026
+
+- No changes in the game. **The live server page now has the server's name, A Trucking Career by MM, as its big title** in place of The Magnate Update, laid out like the HammerLane page. The name no longer shows three times: under the picture are four short cards on the economy, bases, the land race and Time Trials, with the Buy MadMerick a coffee button next to How to join. HammerLane's page gets the same cards.
+
+## Build 357 · 4 Dec 2026
+
+- No changes in the game. **Other servers that run the career can now have a live server page of their own**, starting with Cavikid04's HammerLane Heavy Haulers. It shows their name and picture and their own players, Mayday Rescue and leaderboard, and keeps the link to the mod and the Buy MadMerick a coffee button. MadMerick's own server page is unchanged.
+
+## Build 356 · 4 Dec 2026
+
+- **Fixed: the Tilt deck 30 ft gooseneck and Tilt deck 40 ft gooseneck could show tires with no wheel rims.** It happened when another trailer mod was installed, such as TA Trailer Expansion on the server, because that mod reuses the game's names for these trailers' wheels with a different wheel layout and the game picked between the two at random. Our gooseneck trailers now use their own copy of the game's wheels, so the rims always show. It was only a looks problem: the trailers drove and braked as normal. Trailers you already own get their rims back the next time they spawn, and your saves still work.
+
+## Build 355 · 4 Dec 2026
+
+- **Replace and Spawn new now do the same thing when you buy.** After Buy new truck or trailer, the game's vehicle menu asks whether to Replace or Spawn new. Spawn new used to leave your old truck standing in the world, so you could be paid a trade-in for a truck you still had, or end up with two. Now either button gives you the bill on the Garage tab, where you choose to trade in your old truck, keep it in a slot, or get your old truck back. Trailers already worked with either button and are unchanged. Your saves still work.
+
+## Build 354 · 4 Dec 2026
+
+- **Fixed: a tanker trailer bought from the vehicle menu now takes fuel runs.** A hitched Randolph tanker, such as the 34000L Diesel, showed "Needs a tanker" on every fuel run and 0 slots on the Garage tab. The game keeps that tanker's tank in its Load Volume setting, which the career didn't read. Its tank now counts at its full size, so the long tanker carries 34,000 L, and the Garage tab shows the tank. Your saves and the tankers you already own still work: just hitch up.
+
+## Build 353 · 4 Dec 2026
+
+- **The Buy new car button on the Garage tab is now called Buy new truck or trailer**, since trailers are bought there too. It works the same as before, and your saves still work.
+
+## Build 352 · 3 Dec 2026
+
+- **New: Stickman GPS, a sat nav in your browser.** Open Dispatch, then Stickman GPS, then Open Stickman GPS. It opens as a new tab in the browser window next to Street View and Radio. It shows a live map that follows your truck, plans a truck route to your delivery's pickup or drop-off on its own, and can read out the turns. Open expanded map (or the pop-out button) gives you a full-size map, and Settings lets you choose a destination, your truck's size and weight, and a light or dark map. It needs an internet connection. If the online route planner is down, Stickman GPS shows the route from the game's own GPS instead, without turn-by-turn directions, as long as the game's GPS is set to the same place. It keeps trying the online planner every minute and switches back as soon as it answers. Stickman GPS is made by stickman and included with their permission, and the bottom of its page credits them. Your saves still work.
+
+## Build 351 · 3 Dec 2026
+
+- **The start page now credits the mods** behind the recommended trucks, parts and trailers, with their makers' names, below the GeoNames line. The README credits them too. Your saves still work.
+
+## Build 350 · 3 Dec 2026
+
+- **The Road trains help now says where to get a dolly.** The base game has none, so it points you to a trailer mod such as TA Trailer Expansion. The README has a new Recommended mods list with download links for single player; on the server the mods come when you join. Your saves still work.
+
+## Build 349 · 3 Dec 2026
+
+- **Road trains: pull two trailers with a semi truck.** Hitch your first trailer, then press **Add to rig** on a parked trailer in Your trailers. For an A-double add your dolly first, then the second trailer behind it. For a B-double, a first trailer with its own fifth wheel takes the second trailer straight on it. Back up slowly and each one hitches itself. Your road train shows at the top of the Garage tab, and the small **?** there explains it all.
+- A job is shared between your trailers by how much each one holds, and you can't deliver until every trailer with part of the load is hitched. **Park** on a road train trailer sends it, and anything behind it, to your base or the depot. Storing your first trailer takes the whole road train with it, and after Recover rig or loading a save the road train comes back behind your first trailer once it is hitched and you stand still.
+- Adding and parking are free at your base. Away from it you pay the haulier's fee, and without a base the depot's fee. Road trains need a truck with a fifth wheel.
+- **Trailers now have their own slots**, separate from your car slots: 3 to start, 4 with a base or corp, and a 5th you can buy for $100,000 on Your trailers. A dolly takes no slot. Buying a 4th car slot no longer gives you a trailer slot.
+- Your saves still work. A road train is saved with your game. On a server, the host needs MaxCars set to 12 so everyone has room for a truck, a road train and spares.
+
+## Build 348 · 3 Dec 2026
+
+- **The Land Race goal is easy to spot.** On MadMerick's server the Land Race is now won at 15% of Earth's land instead of half, and the goal is in the heading everywhere: "Land race · first to 15% wins" on the Land Race tab, the Base tab's land race card and the live server page. Each corp's share now reads like "7.9% of 15%", so you can see how close everyone is. When the goal changes, the server says so on the live page's news feed and in chat as you join, for 3 days. Your saves and the current season carry on as they are.
+
+## Build 347 · 3 Dec 2026
+
+- **Fair prices for the Duramax Diesel Engine Addon.** That mod priced its fuel injectors, emissions controls and even its engine wear settings at about $36,000 each, so fitting a Duramax to a D-Series made a parts bill of around $128,000. The same swap now costs about $16,000. Its emissions controls cost $1,200, injectors $1,800 to $3,600, the engine computer $900, tunes up to $1,200, the radiator $650 and bigger turbos $1,800 to $4,200. Choosing engine wear or a speed limiter setting is free, and going back to no engine wear is a $2,500 rebuild.
+- **Duramax trucks now cost about what the game's own D-Series do.** The Old Man Special is $78,000 and the Modern Brodozer $82,000 instead of $18,000, the Work Truck $32,000, and the two Pre-Runners $224,000 and $230,000 like BeamNG's own. The Roamer CopHD, which was free, is $35,000, and the Hopper LXT-8D is $19,800 with its engine swap counted.
+- **A car whose mod gives it a price of $0 is no longer free.** It costs the same as a car with no price at all ($10,000). Saves still work. Nothing to do if you install these mods: the prices apply by themselves.
+
+## Build 346 · 3 Dec 2026
+
+- **Buy trailers from the game's vehicle menu, the same way you buy a car.** Pick any trailer, including ones from mods and dollies. Your truck stays where it was, and once you stop the trailer comes out behind it with a Trailer bill on the Garage tab. Press **Buy** to keep it or **Undo** to send it away. Drive off without paying and it's taken away. The Buy new trailer list on the Garage tab is gone.
+- A trailer costs its price in the vehicle menu, or $5,000 if it has none. A trailer that comes with a load, such as logs or steel coils, has the load taken off and costs less.
+- No job puts more than 8 t on each of a trailer's axles. The trailers you could buy before keep their own limits. Picking a prop, such as a barrier, puts your truck back and tells you it isn't for sale.
+- You still need to store your trailer before buying another, and you can own as many trailers as you have car slots. Your saves and the trailers you already own still work.
+
+## Build 345 · 3 Dec 2026
+
+- **You can now change your trailer's parts, and pay for them like car parts.** Switch into your trailer and use the game's parts menu. Instead of the trailer being put straight back as you bought it, a Trailer parts bill opens on the Garage tab. Each part costs the same as on a car, and parts you take off are sold back for 30% of their price. Press **Pay** to keep them or **Undo changes** to put the old ones back. Either one puts you back in your truck and hitches the trailer again. Drive off without paying and the changes are undone.
+- Extra boxes give a trailer more room, but no job puts more on it than the trailer's own weight limit, so you can't overload it by stacking boxes. Parts you pay for add to what the trailer is worth, so they count towards your wealth and when you sell it.
+- While a trailer parts bill is open you can't take or deliver a job, save or relocate, the same as with a car parts bill. Trailers keep their paid-for parts when you save, store them or bring them out again. Your saves still work.
+
+## Build 344 · 2 Dec 2026
+
+- **Bases now show their real borders on the maps.** On the Base map and on the server page's Where everyone is map, each base's turf is outlined brightly in its colour, right where it really ends after bigger neighbours push it back. The full circle is now just a faint dashed line, so overlapping circles no longer hide who owns what. Saves still work.
+
+## Build 343 · 2 Dec 2026
+
+- **Fixed: circuits of two or more laps showing as "one lap".** Player tracks, the run card and the start screen always said one lap. They now show the laps the maker set, and Player tracks also shows a circuit's length as a lap. Saves still work. The laps in Player tracks need the server's update too.
+- **Edit on map is now in the bar at the top of the screen while you make a track**, next to Send to server, so you don't have to open the Time Trials tab. Once pressed, the bar also shows the map's address with a Copy button, for when your browser doesn't open by itself. Saves still work.
+
+## Build 342 · 2 Dec 2026
+
+- **The Time Trials Start button is now at the top of the screen,** just under the ON THE LINE: PRESS START banner, instead of low down behind your car. Saves still work.
+
+## Build 340 · 2 Dec 2026
+
+- **Two players starting the same Time Trial no longer land inside each other.** When someone is already on the start line, or you both arrive at once, your race car is now set down in a free spot beside or just behind them, still close enough to the line to press Start. Your time is your own as always, and saves still work.
+- **Getting in and out of Time Trial screens is quicker.** Tune the car on the pit prep screen now opens the tuning screen with a panel at the top that reminds you to press Apply, and a **Back to grid** button that takes you straight back to pit prep. Escape does the same in one press, instead of walking back through the game's menus.
+- The pit prep screen now has a **Go to the line** button. Picking Road or Rally just changes your tyres and no longer closes the screen.
+- **Restart** during a run, and **Run again** after one, now take you straight back to the line on the same tyres. A new **Pit prep** button on the run card opens the pit prep screen if you want to change something.
+- **Stop run** now takes you back to the start with pit prep open. Before, it left you wherever you were on the track and asked you to stop on a start line that could be kilometres away.
+- After a run, the big button in the middle of the screen is **Run again**, so you can go again without opening the HUD.
+- You can now set keys for **Start** and **Restart** in Options > Controls > Bindings, under Gameplay. They have no key until you set one. Saves still work.
+
+## Build 339 · 1 Dec 2026
+
+- **The server page's header no longer shows the world map of player bases**, which was only an example picture. The tanker photo above it now has more natural daylight colours instead of the heavy orange tint. Nothing changes in the game, and saves still work.
+
+## Build 338 · 1 Dec 2026
+
+- **Watch live on the server page is now called Player Street View.** The button next to each player under Driving now says Street View, and the card it opens is calmer to look at. It works the same way. Nothing changes in the game, and saves still work.
+
+## Build 337 · 1 Dec 2026
+
+- **You can now watch a player live on the server page.** Press Watch live next to someone in Driving now, and the page shows Google Street View of where their truck is, updated every 6 seconds, with their speed. Every player can be watched. Saves still work.
+
+## Build 336 · 1 Dec 2026
+
+- **Street View, Radio, the Base map and the Track maker now share one browser window**, styled like the big board in the game, with a tab for each down its left side and the town your truck is in at the top. Once it's open, pressing Street View, Open radio, Open base map or Edit on map in the game switches that window's tab instead of opening another browser tab. The switch takes a couple of seconds, and you still click over to your browser yourself. The radio keeps playing while you look at another tab, with a small "playing" marker on its tab, and the maps stay where you left them. The Track maker tab only shows when you're online. The old addresses for each page still work on their own. Saves still work.
+
+## Build 335 · 1 Dec 2026
+
+- **Street View and Radio now have their own pages** down the side of Dispatch, instead of sharing the Extras page. Extras is gone. Go sightseeing is still on the Street View page. Saves still work.
+
+## Build 334 · 1 Dec 2026
+
+- **Make a track now has Edit on map.** It opens the track you're making in your web browser, on a street map or satellite pictures. Drag a gate's pin to move it, click the route to add a gate in between, and pick a gate to widen it, turn it, flip it or delete it. You can change the laps, the name and Undo there too. Every change shows in the game straight away. A changed track still needs a test run in the game before you send it. Saves still work.
+
+## Build 333 · 1 Dec 2026
+
+- **Circuits can now have more than one lap.** When you make a circuit, pick 1 to 10 laps with the new Laps buttons. The top of the screen shows which lap you're on, the finish shows your best lap, and the weekly board shows each driver's best lap next to their total time. Your test run is still one lap.
+- **Each weekly track's card on the Time Trials tab now shows a small map of the track and a strip showing how its height rises and falls**, with its lowest and highest points and how much it climbs.
+- **Player tracks in the weekly pick now show who made them and their stars** on their Time Trials card. Once you've raced one, you can give it stars right there. Saves still work. This needs the server's update too.
+
 ## Build 332 · 30 Nov 2026
 
 - **Time Trials, Land Race and Mayday Rescue now have their own pages down the side of Dispatch**, so you no longer have to open Race and pick them from the buttons along the top. The Mayday Rescue page shows up, with a gold dot, while a call is out. The Travel page is now called Relocate. Saves still work.

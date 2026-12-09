@@ -133,7 +133,7 @@ do
 end
 
 -- The short 17,700 L tanker: a respawn the mod did not ask for (Apply in the game's Vehicle
--- Config, or its parts put back as bought) can leave the Load Volume at another amount. It is
+-- Config, or its parts put back on Undo) can leave the Load Volume at another amount. It is
 -- filled again, rather than the load weighing nothing for the rest of the job.
 do
   local c, _, _, g, cargo = F.controller()
@@ -170,9 +170,11 @@ do
   c:vehicleSpawned(id); c:watchTrailerParts()
   T.eq(#asks, 2, 'and not again once filled')
 
-  -- Its parts changed and put back as bought, which empties the setting: filled again too.
+  -- Its parts changed and then undone on the trailer parts bill, which empties the setting: filled again too.
   g.trailers[id].fitted = { deck = 'something_else' }
   c:vehicleSpawned(id); c:watchTrailerParts()
+  T.check(c.pendingTrailerParts ~= nil, 'the change is billed')
+  T.check(c:revertTrailerParts(), 'and undone')
   T.eq(g.trailerRepairs, 1, 'the parts are put back')
   volume = 0
   c:vehicleSpawned(id); c:watchTrailerParts()

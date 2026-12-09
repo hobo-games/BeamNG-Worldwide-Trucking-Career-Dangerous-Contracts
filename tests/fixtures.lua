@@ -100,6 +100,10 @@ function F.garage()
     names = { pickup_cargo_load_box_m = 'Cargo Load Box M', pickup_cargo_load_box_l = 'Cargo Load Box L' },
     carValues = { pickup = 20000, burnside = 3500, sport = 40000 }, parked = {} }
   function g:carValue(model) return self.carValues[model], model end
+  -- The game's Type for each model (vehicle menu picks), and the axles of the vehicle picked.
+  g.types = { boxutility = 'Trailer', flatbed = 'Trailer', tanker = 'Trailer', dryvan = 'Trailer', barrier = 'Prop' }
+  function g:vehicleType(model) return self.types[model] end
+  function g:axles(id) return self.axleCount end
   function g:enter(id)
     -- Into the trailer and back: the player vehicle becomes that id; the car keeps its parts.
     if self.trailers[id] then
@@ -135,7 +139,7 @@ function F.garage()
     for _, part in pairs(self.fitted) do names[part] = self.names[part] or part end
     return { id = self.vehicleId, model = self.model, config = { model = self.model, parts = F.copy(self.fitted) },
       parts = F.copy(self.fitted), values = F.copy(self.values), names = names,
-      value = self.carValues[self.model], name = self.model }
+      value = self.carValues[self.model], name = self.model, configFile = self.configFile }
   end
   -- Whether JATO rockets are fitted to the car, or to the trailer with id.
   function g:rockets(id)
@@ -174,17 +178,35 @@ function F.garage()
   -- Trailers: spawnTrailer puts one behind the car with an id from 500; storage is its containers.
   g.trailers, g.nextTrailerId, g.removed = {}, 500, {}
   g.storage = { { kind = 'parcel', capacity = 100 } }
-  function g:spawnTrailer(model, config)
+  function g:spawnTrailer(model, config, behindId)
     if self.trailerFails then return nil, 'spawn_failed' end
     local id = self.nextTrailerId
     self.nextTrailerId = id + 1
-    self.trailers[id] = { model = model, config = config, damage = 0,
+    self.trailers[id] = { model = model, config = config, damage = 0, behind = behindId,
       fitted = type(config) == 'table' and F.copy(config.parts) or { deck = 'flatbed_deck' } }
     return id
   end
   function g:exists(id) return self.trailers[id] ~= nil end
+  -- A game tanker's Load Volume setting: tests give a trailer one with trailers[id].loadVolume = { name, max, value }.
+  g.loadVolumeSets = {}
+  function g:loadVolume(id)
+    local t = id and self.trailers[id]
+    return t and t.loadVolume and F.copy(t.loadVolume) or nil
+  end
+  function g:setLoadVolume(id, name, litres)
+    local t = self.trailers[id]
+    if not t or not t.loadVolume then return false, 'vehicle_required' end
+    t.loadVolume.value = litres
+    self.loadVolumeSets[#self.loadVolumeSets + 1] = { id = id, litres = litres }
+    return true
+  end
   function g:removeVehicle(id) self.trailers[id] = nil; self.removed[#self.removed + 1] = id; return true end
-  function g:cargoStorage() return F.copy(self.storage) end
+  function g:cargoStorage(id)
+    -- A dolly has no room for cargo.
+    local t = id and self.trailers[id]
+    if t and tostring(t.model):find('dolly', 1, true) then return {} end
+    return F.copy(self.storage)
+  end
   g.configParts = { ['vehicles/sport/gt.pc'] = { engine = 'sport_engine' }, ['vehicles/pickup/d15.pc'] = { engine = 'pickup_engine_v8' } }
   function g:configs() return self.configList end
   g.wears = {}

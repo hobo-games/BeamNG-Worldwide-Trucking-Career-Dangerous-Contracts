@@ -12,6 +12,7 @@ local beacons = require('earthFreight/beacons')
 local places = require('earthFreight/places')
 local jobs = require('earthFreight/jobs')
 local trialRuns = require('earthFreight/trialRuns')
+local distanceUnits = require('earthFreight/distanceUnits')
 local M = {}
 
 local dollars = pricing.dollars
@@ -53,7 +54,8 @@ function M.attach(c)
   function c:leaveCarProblem(doing)
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back first.' end
     if self.booking then return 'Teleport to your relocation booking, or cancel it, first.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.vipRun then return 'Drop your VIP off first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.insurancePending then return 'Wait for your car to reach the road first.' end
     if self.trailerOut then return 'Store your trailer on the Garage tab first.' end
     local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
@@ -229,11 +231,11 @@ function M.attach(c)
     if forced then return self:swapBack() end
     if h.sightseeing then
       self.sightseeingFeedback = 'BeamNG.Earth could not teleport you. Drive back to your car' .. (away and (', '
-        .. string.format('%.1f', away / 1000) .. ' km ' .. (location.compassPoint(location.bearing(sample, h.spot)) or '')) or '')
+        .. distanceUnits.metres(away) .. ' ' .. (location.compassPoint(location.bearing(sample, h.spot)) or '')) or '')
         .. ', then press Return to your job again.'
       return false
     end
-    self.heliFeedback = 'Fly back to your car' .. (away and (', ' .. string.format('%.1f', away / 1000) .. ' km '
+    self.heliFeedback = 'Fly back to your car' .. (away and (', ' .. distanceUnits.metres(away) .. ' '
       .. (location.compassPoint(location.bearing(sample, h.spot)) or '')) or '') .. ', and land within '
       .. heli.RETURN_METRES .. ' m of it. Then press Back to my car again.'
     return false

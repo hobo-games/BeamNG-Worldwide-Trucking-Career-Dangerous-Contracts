@@ -263,10 +263,10 @@ function M.attach(c)
       view.door, view.inZone, view.radiusMetres = placed, inZone, radius
       if metres then view.distanceMetres = metres end
     else
-      view.radiusMetres = (load.business or town.type == 'business') and business.RADIUS or M.RADIUS
+      view.radiusMetres = load.business and business.radius(load.business) or town.type == 'business' and business.RADIUS or M.RADIUS
       view.inZone = view.distanceMetres <= view.radiusMetres
     end
-    view.near = view.distanceMetres <= ((load.business or town.type == 'business') and business.COUNTDOWN_METRES or M.COUNTDOWN_METRES)
+    view.near = view.distanceMetres <= ((load.business or town.type == 'business') and math.max(business.COUNTDOWN_METRES, 2 * view.radiusMetres) or M.COUNTDOWN_METRES)
     view.distanceMetres = math.floor(view.distanceMetres + 0.5)
     return view
   end
@@ -284,6 +284,7 @@ function M.attach(c)
     self.diag:event('gps', ok and ('pickup:' .. place.id) or tostring(why), ok and 'I' or 'W')
     self.gpsTown, self.gpsContract, self.gpsDepot, self.gpsRun = nil, nil, nil, nil
     self.gpsPickup = ok and place.id or nil
+    self.vipGpsId = nil
     self.gpsFeedback = ok and ('The GPS is set to the ' .. name .. '.') or 'Could not set the GPS.'
     return ok == true
   end

@@ -40,6 +40,7 @@ local trialWorld = require('earthFreight/trialWorld')
 local raiderCar = require('earthFreight/raiderCar')
 local emp = require('earthFreight/emp')
 local roadRobber = require('earthFreight/roadRobber')
+local menuPick = require('earthFreight/menuPick')
 local adminRobber = require('earthFreight/adminRobber')
 local heli = require('earthFreight/heli')
 local pickupLogic = { town = require('earthFreight/pickups'), freight = require('earthFreight/freightDepots') }
@@ -48,6 +49,8 @@ local freightEntrance = require('earthFreight/freightEntrance')
 local freightCatalog = require('earthFreight/freightCatalog')
 local roadLengths = require('earthFreight/roadLengths')
 local M = {}
+-- How often the champion plates are checked on everyone's cars online (showPlates).
+M.PLATES_SECONDS = 3
 -- Money a new game starts with.
 local STARTING_MONEY = 6000 -- the radiator the starter car needs, fuel, and room for a few cargo boxes
 local MAX_BALANCE = 9007199254740991
@@ -164,6 +167,8 @@ end
 
 -- Controller dependencies permit deterministic headless tests. No game globals below this factory.
 function M.new(deps)
+  -- Required here, not at the top: M.new is at LuaJIT's limit of 60 outside locals.
+  local distanceUnits = require('earthFreight/distanceUnits')
   local c = {
     state = 'CONFIG_REQUIRED', clock = 0, sessionVerified = false,
     diag = diagnostics.new(deps.log), adapter = deps.adapter,
@@ -215,6 +220,10 @@ function M.new(deps)
   home.attach(c)
   fleet.attach(c)
   fuelruns.attach(c)
+  -- (Required where used, not as a local: the controller already sees as many locals as Lua allows.)
+  require('earthFreight/powerruns').attach(c)
+  -- VIP Race Transit (vipRuns.lua). Required here: this function is at Lua's limit of upvalues.
+  require('earthFreight/vipRuns').attach(c)
   thief.attach(c)
   emp.attach(c)
   roadRobber.attach(c)
@@ -294,6 +303,9 @@ function M.new(deps)
     self.diag:event('configuration', self.configuration and 'loaded' or self.configError, self.configuration and 'I' or 'W')
     -- A trailer still in the world from before is taken away: the save says where it is.
     if self.trailerOut and self.garage and self.garage.removeVehicle then self.garage:removeVehicle(self.trailerOut.id) end
+    for _, el in ipairs(self.train or {}) do
+      if self.garage and self.garage.removeVehicle then self.garage:removeVehicle(el.out.id) end
+    end
     -- On a BeamMP server the career is the server's, kept apart from the single-player one (multiplayer.lua).
     -- The session lasts until the level ends, so a reload in it (such as New game) keeps talking to the same server.
     local mp = deps.multiplayer
@@ -319,6 +331,14 @@ function M.new(deps)
     self.trailerOut, self.trailerRestored, self.foreignTrailer, self.trailersOpen = nil, nil, nil, false
     self.trailerReturning, self.recoveredAt, self.recoverUntil, self.recoverFeedback = nil, nil, nil, nil
     self.trailerFeedback, self.storeArmed, self.sellArmed, self.spareSellArmed = nil, false, false, nil
+    self.pendingTrailerParts, self.pendingTrailer, self.trailerPick, self.truckBack = nil, nil, nil, nil
+    -- The road train behind the lead trailer comes back behind it once it is out and hitched.
+    self.train, self.trainComing = {}, nil
+    for _, raw in ipairs(self.profile and self.profile.train or {}) do
+      local t = trailers.clean(raw)
+      if t then self.trainComing = self.trainComing or {}; self.trainComing[#self.trainComing + 1] = t end
+    end
+    self.extraTrailerSlot = self.profile and self.profile.extraTrailerSlot or nil
     -- The home owned; like money, a home bought since the last Save is not kept.
     self.property = self.profile and copy(self.profile.property) or nil
     -- Your cars: the parked ones (a car kept at a base or corp yard before Your cars is one of them now).
@@ -459,6 +479,8 @@ function M.new(deps)
       self:answerLocate(self.mp.locate)
     elseif event == 'wwtcFound' then
       self:playerFound(self.mp.found)
+    elseif event == 'wwtcWatch' then
+      self:watchChanged(self.mp.watch)
     elseif event == 'wwtcBaseClaimed' then
       self:baseClaimAnswered(self.mp.baseClaimed)
     elseif event == 'wwtcOutpostDone' then
@@ -485,6 +507,10 @@ function M.new(deps)
       self:trialAdminReceived()
     elseif event == 'wwtcTrialGhost' then
       self:trialGhostReceived(self.mp.trialGhost)
+    elseif event == 'wwtcVip' then
+      self:vipReceived()
+    elseif event == 'wwtcVipResult' then
+      self:vipAnswered(self.mp.vipResult)
     end
     if event == 'wwtcSaveNow' then self:saveForRestart() end
     if event == 'wwtcSaved' and self.mp.saveError then
@@ -687,12 +713,47 @@ function M.new(deps)
     local place, doing = near.place, self:doingText()
     -- Whether an admin could rob this player now (adminRobber.lua): only the server's admins are shown it.
     local robbable = self:adminRobProblem() == nil
-    local key = place.id .. '|' .. doing .. '|' .. tostring(robbable)
+    local watchable = self.mp:watchable()
+    local key = place.id .. '|' .. doing .. '|' .. tostring(robbable) .. '|' .. tostring(watchable)
     if key == self.whereSent and self.clock - (self.whereAt or -math.huge) < M.WHERE_SECONDS then return end
     self.whereSent, self.whereAt = key, self.clock
     self.mp:where({ town = place.name, region = place.region, latitude = place.latitude, longitude = place.longitude,
-      doing = doing, robbable = robbable or nil })
+      doing = doing, robbable = robbable or nil, watchable = watchable or nil })
   end
+
+  -- Watch a player live: while someone watches this player on the server page (and they let people), where the car
+  -- is every LIVE_SECONDS, with its heading and speed; or that they're out of it. Nothing is sent otherwise.
+  M.LIVE_SECONDS = 6
+  function c:reportLive(sample)
+    local watch = self.mp and self.mp.state == 'server' and self.mp.watch
+    if not (watch and watch.on) or not self.mp:watchable() then self.liveLast = nil; return end
+    if self.liveAt and self.clock - self.liveAt < M.LIVE_SECONDS then return end
+    self.liveAt = self.clock
+    if self.state ~= 'READY' or not self.arrived or self.hire or self.onFoot or type(sample) ~= 'table' or not sample.valid
+        or not location.valid(sample) then
+      self.liveLast = nil
+      self.mp:live({ away = true })
+      return
+    end
+    local last, kmh = self.liveLast, nil
+    if last and self.clock > last.at then
+      kmh = math.floor(location.distance(last, sample) / (self.clock - last.at) * 3.6 + 0.5)
+    end
+    self.liveLast = { latitude = sample.latitude, longitude = sample.longitude, at = self.clock }
+    local heading = location.finite(sample.heading) and sample.heading or self.heading
+    self.mp:live({ latitude = sample.latitude, longitude = sample.longitude,
+      heading = location.finite(heading) and math.floor(heading + 0.5) % 360 or nil, kmh = kmh })
+  end
+
+  -- Someone started or stopped watching this player live. Nothing shows in the game (MadMerick: not needed).
+  function c:watchChanged(watch)
+    local on = type(watch) == 'table' and watch.on == true
+    if on and not self.watchedLive then self.diag:event('watched_live', tostring(watch.viewers)) end
+    self.watchedLive = on or nil
+    if not on then self.liveAt, self.liveLast = nil, nil end
+  end
+
+
 
   -- The two ends of a delivery for the server's commission (magnate.lua): the town centres only, never a spot.
   local function townEnds(a, b)
@@ -1059,7 +1120,10 @@ function M.new(deps)
       local insured = (self.insuredUntil and self.clock <= self.insuredUntil)
         or (self.recoverUntil and self.clock <= self.recoverUntil)
       if jump > odometer.SHORT_HOP_METRES and not insured then self:teleported(before, sample)
-      elseif jump > mayday.HOP_METRES and not insured and not self:maydaySettling(before, sample) then self:endMaydayRun('hop') end
+      elseif jump > mayday.HOP_METRES and not insured then
+        if not self:maydaySettling(before, sample) then self:endMaydayRun('hop') end
+        if self.vipRun then self:endVip('hop') end
+      end
       return
     end
     -- Landing at a booking is seen from where the car is, not only from a jump: while Earth loads the
@@ -1100,6 +1164,8 @@ function M.new(deps)
     if self.startSettle then self:startSettle(true, workshop.LANDING_SETTLE_SECONDS) end
     -- And can leave the free camera on: the car's own camera back (camera.lua).
     self:cameraSettle(camera.LONG_CHECKS, true)
+    -- A VIP on board: a teleport ends the run (vipRuns.lua). The teleport to the pickup comes before it starts.
+    if self.vipRun then self:endVip('teleport') end
     -- Back from the desert after giving up a special delivery (abandonJob): where the job was taken, not a teleport.
     local back = self.specialReturn
     if back then
@@ -1212,7 +1278,7 @@ function M.new(deps)
     if b.offer then
       self.offer = { latitude = b.latitude, longitude = b.longitude, name = b.name, fee = b.fee }
       paid = ' ' .. b.name .. ' pays back your ' .. dollars(b.fee) .. ' relocation when you deliver within '
-        .. math.floor(shipping.OFFER_RADIUS_METRES / 1000) .. ' km of it.'
+        .. distanceUnits.km(math.floor(shipping.OFFER_RADIUS_METRES / 1000), '%d') .. ' of it.'
     end
     self:showFlash(lost ~= '' and 'cancelled' or 'delivered', 'RELOCATED TO ' .. b.name:upper(),
       'Welcome to ' .. b.region .. '. Find a load in town.' .. paid .. lost)
@@ -1239,7 +1305,8 @@ function M.new(deps)
     if self.hire then return self:awayText() end
     if self.onFoot then return ON_FOOT end
     if self.load then return 'Deliver or abandon your job first: cargo cannot be relocated.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.vipRun then return 'Drop your VIP off first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.booking then return 'You already have a relocation booked to ' .. self.booking.name .. '.' end
     return nil
   end
@@ -1306,7 +1373,7 @@ function M.new(deps)
     if self.hire then return self:awayText() end
     if self.onFoot then return ON_FOOT end
     if self.load then return 'Cargo cannot be relocated. Go back to deliver it.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill on the Garage tab first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill on the Garage tab first.' end
     local barred = self:maydayBars({ latitude = here.latitude, longitude = here.longitude })
     if barred then return barred end
     if not self:canAfford(fee) then
@@ -1346,7 +1413,7 @@ function M.new(deps)
     if offer and shipping.offerPays(here, offer) then
       self.offer = { latitude = offer.latitude, longitude = offer.longitude, name = offer.name, fee = fee }
       paid = ' ' .. offer.name .. ' pays back your ' .. dollars(fee) .. ' relocation when you deliver within '
-        .. math.floor(shipping.OFFER_RADIUS_METRES / 1000) .. ' km of it.'
+        .. distanceUnits.km(math.floor(shipping.OFFER_RADIUS_METRES / 1000), '%d') .. ' of it.'
     end
     self:showFlash('delivered', 'RELOCATED TO ' .. name:upper(), 'You paid ' .. dollars(fee) .. '. Welcome to ' .. region
       .. '. Find a load in town.' .. paid)
@@ -1417,7 +1484,7 @@ function M.new(deps)
     if not problem and not location.valid(point) then problem = 'Those are not coordinates. Paste latitude, longitude, like -16.19, -67.73.' end
     local here = self.lastSample
     local d = not problem and here and here.valid and location.distance(here, point)
-    if not problem and d and d <= odometer.SHORT_HOP_METRES then problem = 'That spot is less than 2 km away. Drive there.' end
+    if not problem and d and d <= odometer.SHORT_HOP_METRES then problem = 'That spot is less than ' .. distanceUnits.metres(odometer.SHORT_HOP_METRES, '%d') .. ' away. Drive there.' end
     if not problem and not self.adapter.teleport then problem = 'BeamNG.Earth cannot teleport right now. Copy the coordinates and paste them into its map.' end
     if problem then
       self.shippingFeedback = problem
@@ -1496,7 +1563,7 @@ function M.new(deps)
     local name = mayday.edgeName(edge):lower()
     self.maydayFeedback = nil
     self:showFlash('delivered', 'MAYDAY RESCUE: GO!', 'You are on the ' .. name .. ' edge, '
-      .. math.floor(call.radiusKm + 0.5) .. ' km from the scene near ' .. call.spot.name .. '. Get there first for '
+      .. distanceUnits.km(call.radiusKm, '%d') .. ' from the scene near ' .. call.spot.name .. '. Get there first for '
       .. dollars(call.reward) .. '. Teleporting or changing cars ends your run, but you can start again from any edge.')
     self.diag:event('mayday_start', call.round .. ':' .. edge)
   end
@@ -1642,8 +1709,10 @@ function M.new(deps)
       -- What the server says it's for: a Mayday Rescue win, last week's Time Trials prizes, or both.
       if r.why == 'trials' then
         self:toast('info', 'Time Trials prize', dollars(r.amount) .. ' for your places on last week\'s Time Trials.')
+      elseif r.why == 'vip' then
+        self:toast('info', 'VIP Race Transit', dollars(r.amount) .. ' for getting your VIP there.')
       elseif r.why == 'prizes' then
-        self:toast('info', 'Server prizes', dollars(r.amount) .. ' for Mayday Rescue and last week\'s Time Trials.')
+        self:toast('info', 'Server prizes', dollars(r.amount) .. ' for your VIP Race Transit runs, Mayday Rescue or Time Trials wins.')
       else
         self:toast('info', 'Mayday Rescue', dollars(r.amount) .. ' for reaching the scene first.')
       end
@@ -1738,7 +1807,7 @@ function M.new(deps)
     local behind = location.finite(d.heading) and (d.heading + 180) % 360 or 180
     local land = location.destination(spot, behind, M.LAND_BEHIND_METRES) or spot
     if shipping.arrived(self.lastSample, land) then
-      self.shippingFeedback = f.name .. ' is less than ' .. math.floor(shipping.ARRIVE_METRES / 1000) .. ' km away. Drive to them.'
+      self.shippingFeedback = f.name .. ' is less than ' .. distanceUnits.km(math.floor(shipping.ARRIVE_METRES / 1000), '%d') .. ' away. Drive to them.'
       return false
     end
     places.ensure(land)
@@ -1793,7 +1862,7 @@ function M.new(deps)
     local rows = {}
     for _, p in ipairs(list) do
       local fee = p.near and shipping.fee(current, p.near) or nil
-      rows[#rows + 1] = { id = p.id, name = p.name, town = p.town, region = p.region, doing = p.doing, fee = fee,
+      rows[#rows + 1] = { id = p.id, name = p.name, town = p.town, region = p.region, doing = p.doing, fee = fee, wins = p.wins,
         distanceMetres = p.near and location.distance(current, p.near) or nil,
         allowed = problem == nil and not self.finding and (fee == nil or self:canAfford(fee)) }
     end
@@ -1939,9 +2008,10 @@ function M.new(deps)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived then return 'Jobs are unavailable right now.' end
     if self.hire then return self:awayText() end
     if self.onFoot and not allowOnFoot then return ON_FOOT end
+    if self.vipRun then return 'Drop your VIP off first.' end
     if not place then return 'Drive into a town to find a job.' end
     if not allowOnFoot and not self.odometer:stopped() then return 'Stop the car to take or deliver a job.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
     return nil
   end
@@ -2097,8 +2167,10 @@ function M.new(deps)
     local minutes = math.max(1, math.ceil((opensAt - self.now()) / 60))
     local h, m = math.floor(minutes / 60), minutes % 60
     -- MadMerick (27 Nov): said plainly on the card, as a countdown.
-    return 'Time to next precursor drop: ' .. (h > 0 and (h .. ' h ') or '') .. m .. ' min. You can make '
-      .. contracts.special.RUNS_PER_DAY .. ' successful runs every 24 hours, and you have made them.'
+    local runs = contracts.special.RUNS_PER_DAY
+    return 'Time to next precursor drop: ' .. (h > 0 and (h .. ' h ') or '') .. m .. ' min. You get '
+      .. (runs == 1 and 'one paid drop' or (runs .. ' paid drops')) .. ' every 24 hours, and you have made '
+      .. (runs == 1 and 'it' or 'them') .. '.'
   end
 
   -- The Distance filter: 'short', 'medium' or 'long' sends every town job that far; anything else
@@ -2111,7 +2183,7 @@ function M.new(deps)
   -- The road km measured between a town job's two towns, or nil: not measured yet, or not a town job
   -- (an off-road drop has no road, a fuel run goes by a depot, a contract is its own road).
   function c:jobRoadKm(job)
-    if job.drop or job.contract or job.fuelRun then return nil end
+    if job.drop or job.contract or job.fuelRun or job.powerRun then return nil end
     return roadLengths.lookup(self:roadList(), job.from, job.to)
   end
 
@@ -2140,6 +2212,7 @@ function M.new(deps)
     end
     -- Ends inside the player's base circle pay more (magnate.lua).
     local quote = job.fuelRun and fuelruns.quote(job, units, self:baseShareFunction())
+      or job.powerRun and require('earthFreight/powerruns').quote(job, units, self:baseShareFunction())
       or jobs.quote(job, units, self.needs, self.now(), self:baseShareFunction())
     quote.units, quote.slots, quote.kg, quote.trailerUnits = units, slots, kg, inTrailer
     quote.roadKm = road
@@ -2309,6 +2382,7 @@ function M.new(deps)
     end
     self.gpsTown, self.gpsContract, self.gpsFeedback = ok and not load.business and town.id or nil, nil, nil
     self.gpsPickup = nil
+    self.vipGpsId = nil
     if not ok then self.tradeFeedback = 'Set the GPS yourself: copy the drop-off coordinates on the Route tab.' end
     self.diag:event('gps', ok and (load.business and ('business:' .. town.id) or town.id) or tostring(why), ok and 'I' or 'W')
     return ok == true
@@ -2450,7 +2524,7 @@ function M.new(deps)
     local town = places.get(load.to)
     local name = town and town.name or 'the drop-off'
     if km <= estimate or (load.pay or 0) <= 0 then
-      self.tradeFeedback = string.format('The road to %s is %.1f km. Your pay stays %s.', name, km, dollars(load.pay or 0))
+      self.tradeFeedback = string.format('The road to %s is %s. Your pay stays %s.', name, distanceUnits.km(km), dollars(load.pay or 0))
       self:saveNowOrSoon('your job')
       return true
     end
@@ -2458,8 +2532,8 @@ function M.new(deps)
     local before = load.pay
     load.pay = math.max(before, math.floor(before * ratio / 10 + 0.5) * 10)
     if load.toll and load.toll.amount then load.toll.amount = math.floor(load.toll.amount * ratio + 0.5) end
-    self.tradeFeedback = string.format('The road to %s is %.1f km, longer than the %.1f km estimate. Your pay went up from %s to %s.',
-      name, km, estimate, dollars(before), dollars(load.pay))
+    self.tradeFeedback = string.format('The road to %s is %s, longer than the %s estimate. Your pay went up from %s to %s.',
+      name, distanceUnits.km(km), distanceUnits.km(estimate), dollars(before), dollars(load.pay))
     self.diag:event('job_repriced', string.format('%s %.1f>%.1f km %d>%d', load.to, estimate, km, before, load.pay))
     self:saveNowOrSoon('your new pay')
     return true
@@ -2502,7 +2576,9 @@ function M.new(deps)
   -- percent-encoded. Only taken for the town job on board, and only while it has none.
   function c:setBusiness(key, name, kind, latitude, longitude)
     local wanted = self:businessWanted()
-    if not wanted or key ~= wanted.key then return self:setFuelDepot(key, name, kind, latitude, longitude) end
+    if not wanted or key ~= wanted.key then
+      return self:setFuelDepot(key, name, kind, latitude, longitude) or self:setMine(key, name, kind, latitude, longitude)
+    end
     local town = places.get(self.load.to)
     local found = business.clean({ name = business.decode(name), kind = kind, latitude = latitude, longitude = longitude }, town)
     if not found then
@@ -2519,7 +2595,7 @@ function M.new(deps)
   -- The HUD looked and found nothing that fits: the town's usual drop-off stays, and is remembered.
   function c:noBusiness(key)
     local wanted = self:businessWanted()
-    if not wanted or key ~= wanted.key then return self:noFuelDepot(key) end
+    if not wanted or key ~= wanted.key then return self:noFuelDepot(key) or self:noMine(key) end
     self:rememberBusiness(wanted.key, { none = true })
     self.diag:event('business', 'none:' .. wanted.key)
     return true
@@ -2539,7 +2615,7 @@ function M.new(deps)
       if problem then return problem end
     else
       if self.onFoot then return ON_FOOT end
-      local radius = stop.type == 'town' and pickupLogic.town.RADIUS or business.RADIUS
+      local radius = stop.type == 'town' and pickupLogic.town.RADIUS or business.radius(stop)
       local away = location.distance(sample, stop)
       if stop.access then away = math.min(away or math.huge, location.distance(sample, stop.access) or math.huge) end
       if not away or away > radius then
@@ -2547,14 +2623,14 @@ function M.new(deps)
       end
     end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     local trailerProblem = self:trailerDeliveryProblem()
     if trailerProblem then return trailerProblem end
     local needed = jobs.drivenNeeded(load.origin or load.pickup or places.get(load.from),
       load.destination or load.pickup and load.business or places.get(load.to))
     if load.drivenKm * 1000 < needed then
-      return 'Drive it here: you have driven ' .. string.format('%.1f', load.drivenKm) .. ' km of the '
-        .. string.format('%.1f', needed / 1000) .. ' km this job needs.'
+      return 'Drive it here: you have driven ' .. distanceUnits.km(load.drivenKm) .. ' of the '
+        .. distanceUnits.metres(needed) .. ' this job needs.'
     end
     if not self.onFoot and not self.odometer:stopped() then return 'Stop the truck to deliver.' end
     return nil
@@ -2603,7 +2679,9 @@ function M.new(deps)
     if here and here.id ~= place.id then self:measureRoad(here.id, place.id, spot)
     elseif ok then self.roadMeasure = nil end
     self.gpsTown, self.gpsContract, self.gpsDepot, self.gpsRun = ok and place.id or nil, nil, nil, nil
+    self.gpsMine, self.gpsPowerRun = nil, nil
     self.gpsPickup = nil
+    self.vipGpsId = nil
     self.gpsFeedback = ok and ('The GPS is set to ' .. place.name .. '.')
       or ('Could not set the GPS. Paste ' .. coordinates(place) .. ' into the BeamNG.Earth map instead.')
     return ok == true
@@ -2620,7 +2698,9 @@ function M.new(deps)
     local ok, why = self.adapter:setDestination(section.start, section.name .. ' start')
     self.diag:event('gps', ok and ('contract_start:' .. section.id) or tostring(why), ok and 'I' or 'W')
     self.gpsTown, self.gpsContract, self.gpsDepot, self.gpsRun = nil, ok and section.id or nil, nil, nil
+    self.gpsMine, self.gpsPowerRun = nil, nil
     self.gpsPickup = nil
+    self.vipGpsId = nil
     self.gpsFeedback = ok and ('The GPS is set to the start of ' .. section.name .. ', ' .. section.region .. '.')
       or ('Could not set the GPS. Paste ' .. coordinates(section.start) .. ' into the BeamNG.Earth map instead.')
     return ok == true
@@ -2630,7 +2710,7 @@ function M.new(deps)
   function c:gpsToFinish(section)
     if not self.adapter.setDestination then return false end
     local ok, why = self.adapter:setDestination(section.finish, section.name .. ' finish')
-    if ok then self.gpsTown, self.gpsContract, self.gpsFeedback = nil, nil, nil end
+    if ok then self.gpsTown, self.gpsContract, self.gpsFeedback, self.vipGpsId = nil, nil, nil, nil end
     self.diag:event('gps', ok and ('contract:' .. section.id) or tostring(why), ok and 'I' or 'W')
     return ok == true
   end
@@ -2663,8 +2743,8 @@ function M.new(deps)
     if trailerProblem then return trailerProblem end
     local needed = jobs.drivenNeeded(places.get(self.load.from), place)
     if self.load.drivenKm * 1000 < needed then
-      return 'Drive it here: you have driven ' .. string.format('%.1f', self.load.drivenKm) .. ' km of the '
-        .. string.format('%.1f', needed / 1000) .. ' km this job needs.'
+      return 'Drive it here: you have driven ' .. distanceUnits.km(self.load.drivenKm) .. ' of the '
+        .. distanceUnits.metres(needed) .. ' this job needs.'
     end
     return nil
   end
@@ -2691,14 +2771,14 @@ function M.new(deps)
       return 'Drive to the drop spot and stop within ' .. radius .. ' m of it.'
     end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     local trailerProblem = self:trailerDeliveryProblem()
     if trailerProblem then return trailerProblem end
     local needed = jobs.drivenNeeded(section and section.start or load.pickup or places.get(load.from), load.drop)
     if section and section.driveKm then needed = math.max(needed, section.driveKm * 1000) end
     if load.drivenKm * 1000 < needed then
-      return 'Drive it here: you have driven ' .. string.format('%.1f', load.drivenKm) .. ' km of the '
-        .. string.format('%.1f', needed / 1000) .. ' km this job needs.'
+      return 'Drive it here: you have driven ' .. distanceUnits.km(load.drivenKm) .. ' of the '
+        .. distanceUnits.metres(needed) .. ' this job needs.'
     end
     if not self.odometer:stopped() then return 'Stop the car to deliver.' end
     return nil
@@ -2802,7 +2882,7 @@ function M.new(deps)
     if economicTown then jobs.delivered(self.needs, economicTown, good, self.now()) end
     self:finishJob()
     local from = load.origin or places.get(load.from)
-    self:reportDelivery('job', good, load.units, from and from.name or nil, place.name, load.pay, townEnds(from, place), load.toll, load.rockets)
+    self:reportDelivery('job', good, load.units, from and from.name or nil, load.powerRun and load.business and load.business.name or place.name, load.pay, townEnds(from, place), load.toll, load.rockets)
     local refund = ''
     if self.offer and shipping.offerPays(place, self.offer) then
       self:addMoney(self.offer.fee)
@@ -2811,7 +2891,7 @@ function M.new(deps)
       self.offer = nil
     end
     refund = refund .. self:payDebtFrom(load.pay) .. (load.rockets and (' ' .. rockets.PAID_NOTHING) or '')
-    self:showFlash('delivered', (load.fuelRun and 'FUEL RUN DELIVERED: +' or 'DELIVERED: +') .. dollars(load.pay), amount(good, load.units) .. ' to '
+    self:showFlash('delivered', (load.fuelRun and 'FUEL RUN DELIVERED: +' or load.powerRun and 'POWER RUN DELIVERED: +' or 'DELIVERED: +') .. dollars(load.pay), amount(good, load.units) .. ' to '
       .. (load.business and (load.business.name .. ', ') or '') .. place.name
       .. '. ' .. self:named('Nice driving') .. '.' .. tollLine(load) .. refund)
     self.tradeFeedback = nil
@@ -2916,7 +2996,7 @@ function M.new(deps)
     local away = location.distance(sample, b.pickup)
     if not away or away > beacons.RADIUS then return 'Drive to the beacon and stop within ' .. beacons.RADIUS .. ' m of it.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back to where you left from.' end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if not self.odometer:stopped() then return 'Stop the car to pick it up.' end
     return nil
   end
@@ -2938,7 +3018,7 @@ function M.new(deps)
     self.beacon, self.beaconArmed, self.abandonArmed = nil, false, false
     self:applyWeight()
     self.tradeFeedback = 'Picked up: ' .. beacons.line(b.line):lower():gsub('%.$', '') .. '. Take it '
-      .. string.format('%.1f', away / 1000) .. ' km to the ' .. location.compassPoint(location.bearing(b.pickup, b.drop))
+      .. distanceUnits.metres(away) .. ' to the ' .. location.compassPoint(location.bearing(b.pickup, b.drop))
       .. ', off road: follow the arrow and stop within ' .. beacons.RADIUS .. ' m of the drop. It pays ' .. dollars(beacons.PAY)
       .. '. A crash loses it, and an insurance claim costs at least ' .. dollars(beacons.INSURANCE_FEE) .. '.'
     self.diag:event('beacon_picked_up', string.format('%.5f,%.5f', b.drop.latitude, b.drop.longitude))
@@ -3120,7 +3200,7 @@ function M.new(deps)
     if self.onFoot then return ON_FOOT end
     if not self.odometer:stopped() then return self.pump and 'Stop at the pump to refuel.' or 'Stop the car to refuel.' end
     if self.pump then return nil end
-    if self.pendingParts or self.pendingCar then return 'Settle your garage bill first.' end
+    if self.pendingParts or self.pendingCar or self.pendingTrailerParts or self.pendingTrailer then return 'Settle your garage bill first.' end
     if self.stranded then return 'You teleported without booking a relocation. Go back to where you left from, or book a relocation on the Relocate tab.' end
     return nil
   end
@@ -3209,6 +3289,15 @@ function M.new(deps)
     }
   end
 
+  -- Online, the season winners' champion plates (S1 CHAMP and so on, from the server) on their cars, every
+  -- PLATES_SECONDS: ours and everyone else's, as BeamMP spawns and respawns them. Only for show.
+  function c:showPlates()
+    if not (self.mp and self.mp.state == 'server' and self.mpGame and self.mpGame.applyPlates) then return end
+    if self.platesAt and self.clock < self.platesAt then return end
+    self.platesAt = self.clock + M.PLATES_SECONDS
+    local plates, any = multiplayer.plates(self.mp)
+    if any then self.mpGame.applyPlates(plates) end
+  end
   function c:tick(dtReal)
     local dt = location.finite(dtReal) and math.max(0, dtReal) or 0
     self.clock = self.clock + dt
@@ -3240,6 +3329,7 @@ function M.new(deps)
     end
     -- A server that never answers keeps the multiplayer career on this PC instead.
     if self.mp then
+      self:showPlates()
       local waiting = not self.mp:ready()
       self.mp:tick(self.clock)
       if waiting and self.mp:ready() and self.loadStatus == 'mp_waiting' then self:reload() end
@@ -3254,6 +3344,7 @@ function M.new(deps)
     self:hintHud(sample, dt)
     self:reportHud()
     self:watchMayday()
+    self:watchVip(dt)
     self:watchThief(dt)
     self:watchRobber(dt)
     self:watchRaiders(dt)
@@ -3265,6 +3356,7 @@ function M.new(deps)
     self:watchCorp()
     self:watchTurf()
     self:reportWhere(sample)
+    self:reportLive(sample)
     self:provideVehicle()
     self:watchHire()
     self:watchTrial()
@@ -3274,9 +3366,13 @@ function M.new(deps)
     self:watchPartsBill()
     self:watchCamera()
     self:watchTrailer()
+    self:watchTrain()
+    self:watchTrailerBill()
+    self:watchTrailerPick()
     self:afterRespawn()
     self:watchFuel()
     self:watchStations()
+    self:watchPlants()
     self:watchPickups()
     if self.freight and (sample.valid or self.mp or self.hire or not self.arrived) then
       local current = not self.mp and self.state == 'READY' and self.arrived and not self.hire
@@ -3295,7 +3391,11 @@ function M.new(deps)
     self:watchTimedSave()
     self:watchAutoSave()
     if self.streetView then
-      self.streetView:poll(self.clock, function() return self:streetViewPosition() end, function() return self:baseMapData() end)
+      self.streetView:poll(self.clock, function() return self:streetViewPosition() end, function() return self:baseMapData() end,
+        self.trackMakerPage, function()
+          local p = self:streetViewPosition() or {}
+          return { tracks = self:trialsOnline() == true, place = p.ok and p.place or nil, country = p.ok and p.country or nil }
+        end, self.navigationPage)
     end
     -- A refuel the car never answered is given up, uncharged.
     if self.refuelPending and self.clock - self.refuelPending.at > fuel.STALE_SECONDS then
@@ -3410,7 +3510,7 @@ function M.new(deps)
       local near = places.nearest(current, 1)[1]
       if near and near.metres <= WHERE_NEAR_METRES then
         local km = near.metres / 1000
-        title = string.format(km < 10 and '%.1f km %s of %s' or '%.0f km %s of %s', km,
+        title = string.format('%s %s of %s', distanceUnits.km(km, km < 10 and '%.1f' or '%d'),
           location.compassPoint(location.bearing(near.place, current)) or 'away', near.place.name)
       else
         title = 'Far from any town'
@@ -3439,8 +3539,21 @@ function M.new(deps)
       ok = true, latitude = sample.latitude, longitude = sample.longitude,
       heading = location.finite(sample.heading) and math.floor(sample.heading * 10 + 0.5) / 10 or nil,
       cameraHeading = location.finite(sample.cameraHeading) and math.floor(sample.cameraHeading * 10 + 0.5) / 10 or nil,
+      speed = location.finite(sample.speed) and sample.speed or nil,
       place = where.title, street = where.street, region = earth.region, country = earth.country,
     }
+  end
+
+  -- The browser window (hubPage.lua) at one of its tabs: when it is already open, its tab is switched; otherwise
+  -- it is opened in the player's browser. 'switched', 'opened', or 'copy' when no browser came up.
+  function c:showInWindow(tab)
+    if self.streetView:windowOpen(self.clock) then
+      self.streetView:show(tab)
+      return 'switched'
+    end
+    local okOpen, opened = false, false
+    if self.openUrl then okOpen, opened = pcall(self.openUrl, self.streetView:windowUrl(tab)) end
+    return (okOpen and opened ~= false) and 'opened' or 'copy'
   end
 
   -- Street View: starts the web server if it is not running yet and opens its page in the
@@ -3456,12 +3569,10 @@ function M.new(deps)
       return false
     end
     self:rememberStreetView(true)
-    local url = self.streetView:url()
-    local okOpen, opened = false, false
-    if self.openUrl then okOpen, opened = pcall(self.openUrl, url) end
     -- The HUD shows the address with a Copy button, in case the browser does not come up.
-    self.streetViewFeedback = (okOpen and opened ~= false)
-      and 'Street View is opening in your web browser. If it does not, copy the address below into your browser.'
+    local how = self:showInWindow('street-view')
+    self.streetViewFeedback = how == 'switched' and 'Street View is showing in your browser window.'
+      or how == 'opened' and 'Street View is opening in your web browser. If it does not, copy the address below into your browser.'
       or 'To see Street View, copy the address below into your web browser.'
     self.diag:event('street_view', 'started')
     return true
@@ -3479,11 +3590,9 @@ function M.new(deps)
       return false
     end
     self:rememberStreetView(true)
-    local url = self.streetView:url() .. 'bases'
-    local okOpen, opened = false, false
-    if self.openUrl then okOpen, opened = pcall(self.openUrl, url) end
-    self.baseMapFeedback = (okOpen and opened ~= false)
-      and 'The base map is opening in your web browser. If it does not, copy the address below into your browser.'
+    local how = self:showInWindow('base-map')
+    self.baseMapFeedback = how == 'switched' and 'The base map is showing in your browser window.'
+      or how == 'opened' and 'The base map is opening in your web browser. If it does not, copy the address below into your browser.'
       or 'To see the base map, copy the address below into your web browser.'
     self.diag:event('base_map', 'started')
     return true
@@ -3502,11 +3611,9 @@ function M.new(deps)
       return false
     end
     self:rememberStreetView(true)
-    local url = self.streetView:url() .. 'radio'
-    local okOpen, opened = false, false
-    if self.openUrl then okOpen, opened = pcall(self.openUrl, url) end
-    self.radioFeedback = (okOpen and opened ~= false)
-      and 'The radio is opening in your web browser. If it does not, copy the address below into your browser.'
+    local how = self:showInWindow('radio')
+    self.radioFeedback = how == 'switched' and 'The radio is showing in your browser window.'
+      or how == 'opened' and 'The radio is opening in your web browser. If it does not, copy the address below into your browser.'
       or 'To listen, copy the address below into your web browser.'
     self.diag:event('radio', 'started')
     return true
@@ -3515,13 +3622,98 @@ function M.new(deps)
   function c:radioView()
     if not self.streetView then return nil end
     local live = self.streetView.radio and self.streetView:radio(self.clock) or nil
-    return { on = self.streetView.on, url = self.streetView:url() .. 'radio', feedback = self.streetView.on and self.radioFeedback or nil,
+    return { on = self.streetView.on, url = self.streetView:windowUrl('radio'), feedback = self.streetView.on and self.radioFeedback or nil,
       open = live ~= nil, playing = live and live.playing or nil }
+  end
+
+  -- The Track maker: the same little web server, at its /track-maker page, opened in the browser. The track being
+  -- made in Time Trials on a map, to drag, add and change gates there.
+  c.trackMakerPage = {
+    view = function() return c:trackMakerView() end,
+    edit = function(q) return c:trackMakerEdit(q) end,
+  }
+  function c:openTrackMaker()
+    if not self.streetView then return false end
+    local ok, why = self.streetView:start()
+    local b = self.builder
+    if not ok then
+      if b then
+        b.feedback = why == 'port_busy'
+          and 'The map could not start: something else on your computer is using port ' .. self.streetView.port .. '.'
+          or 'The map could not start in this version of BeamNG.'
+      end
+      self.diag:event('track_maker', tostring(why), 'W')
+      return false
+    end
+    self:rememberStreetView(true)
+    local how = self:showInWindow('track-maker')
+    if b then
+      b.feedback = how == 'switched' and 'The map is showing in your browser window.'
+        or how == 'opened' and 'The map is opening in your web browser. If it does not, copy the address below into your browser.'
+        or 'To edit on the map, copy the address below into your web browser.'
+    end
+    self.diag:event('track_maker', 'started')
+    return true
   end
 
   function c:baseMapView()
     if not self.streetView then return nil end
-    return { on = self.streetView.on, url = self.streetView:url() .. 'bases', feedback = self.streetView.on and self.baseMapFeedback or nil }
+    return { on = self.streetView.on, url = self.streetView:windowUrl('base-map'), feedback = self.streetView.on and self.baseMapFeedback or nil }
+  end
+
+  function c:navigationJob()
+    local load = self.load
+    if self.navigationLoad ~= load then
+      self.navigationLoad = load
+      self.navigationJobNumber = (self.navigationJobNumber or 0) + 1
+    end
+    if not load then return { ok = true } end
+    local from, to = places.get(load.from), places.get(load.to)
+    local section = load.contract and contracts.get(load.contract)
+    local depot = load.fuelRun and from and self:fuelDepot(from)
+    depot = depot or (load.powerRun and self:powerRunPickup())
+    local pickup = section and section.start or load.pickup or depot or (from and self:pickupSpot(from))
+    local dropoff = section and section.finish or load.drop or load.business or (to and self:pickupSpot(to))
+    local function pin(point, name)
+      if not location.valid(point) then return nil end
+      return { latitude = point.latitude, longitude = point.longitude, name = name }
+    end
+    return { ok = true, job = {
+      id = self.navigationJobNumber,
+      pickup = pin(pickup, section and (section.name .. ' start') or (depot and depot.name) or (from and from.name)),
+      dropoff = pin(dropoff, section and (section.name .. ' finish') or (load.drop and 'Off-road drop')
+        or (load.business and load.business.name) or (to and to.name)),
+      activeLeg = section and not load.started and 'pickup' or 'dropoff',
+    } }
+  end
+
+  c.navigationPage = {
+    job = function() return c:navigationJob() end,
+    earthRoute = function()
+      if c.adapter.navigationRoute then return c.adapter:navigationRoute() end
+      return { ok = false, reason = 'unavailable' }
+    end,
+  }
+
+  function c:openNavigation()
+    if not self.streetView then return false end
+    local ok, why = self.streetView:start()
+    if not ok then
+      self.navigationFeedback = why == 'port_busy' and 'The WW Trucking browser port is in use.'
+        or 'The browser window is unavailable in this version of BeamNG.'
+      return false
+    end
+    self:rememberStreetView(true)
+    local how = self:showInWindow('stickman_gps')
+    self.navigationFeedback = how == 'switched' and 'Stickman GPS is showing in your browser window.'
+      or how == 'opened' and 'Stickman GPS is opening in your web browser.'
+      or 'To open Stickman GPS, copy the address below into your web browser.'
+    return true
+  end
+
+  function c:navigationView()
+    if not self.streetView then return nil end
+    return { on = self.streetView.on, url = self.streetView:windowUrl('stickman_gps'), feedback = self.navigationFeedback }
   end
 
   function c:stopStreetView()
@@ -3542,7 +3734,7 @@ function M.new(deps)
 
   function c:streetViewView()
     if not self.streetView then return nil end
-    return { on = self.streetView.on, url = self.streetView:url(), feedback = self.streetViewFeedback }
+    return { on = self.streetView.on, url = self.streetView:windowUrl('street-view'), feedback = self.streetViewFeedback }
   end
 
   function c:tradeView(current)
@@ -3663,7 +3855,7 @@ function M.new(deps)
       local spot = self:jobDropSpot()
       loadView = {
         good = good.name, goodId = good.id, units = self.load.units or self.load.slots, slots = self.load.slots,
-        kg = self.load.kg, pay = self.load.pay, drivenKm = self.load.drivenKm, fuelRun = self:fuelRunLoadView(),
+        kg = self.load.kg, pay = self.load.pay, drivenKm = self.load.drivenKm, fuelRun = self:fuelRunLoadView(), powerRun = self.load.powerRun or nil,
         -- A fluid load's slots are its litres.
         litres = good.kind == 'fluid' and self.load.slots or nil,
         from = from.name, to = to.name, destination = location.copy(spot),
@@ -3708,6 +3900,7 @@ function M.new(deps)
       bestJob = not self.load and place and self:bestJob(place, town and town.jobs) or nil,
       shortages = anchor and self:shortagesNear(anchor, now) or {},
       fuelRuns = fuelRuns,
+      powerRuns = self:powerRunsView(current),
       abandonAllowed = self.load ~= nil, abandonArmed = self.abandonArmed, abandonFee = jobs.ABANDON_FEE,
       -- The special delivery is given up instead: its load and cost are lost, with no fee.
       giveUp = self.load and self.load.cost and self.load.contract and { started = self.load.started == true, cost = self.load.cost } or nil,
@@ -3829,9 +4022,10 @@ function M.new(deps)
       land = self:landView(),
       -- The Land Race tab's race and season leaderboard, on a server only.
       standings = self:standingsView(),
-      shortages = trade.shortages, fuelRuns = trade.fuelRuns,
+      shortages = trade.shortages, fuelRuns = trade.fuelRuns, powerRuns = trade.powerRuns,
       streetView = self:streetViewView(),
       baseMap = self:baseMapView(),
+      navigation = self:navigationView(),
       radio = self:radioView(),
       sightseeing = self:sightseeingView(current),
       trials = self:trialsView(current),
@@ -3859,13 +4053,18 @@ function M.new(deps)
       insuranceDebt = self:insuranceOwed() > 0 and { owed = self:insuranceOwed(), payAllowed = self:payInsuranceAllowed(),
         sharePercent = math.floor(workshop.DEBT_SHARE * 100 + 0.5) } or nil,
       onFoot = self.onFoot == true,
-      -- Why Buy parts, Buy new car and Buy second hand are off, or nil when they are on.
+      -- Why Buy parts, Buy new truck or trailer and Buy second hand are off, or nil when they are on.
       garageLocked = self.onFoot and 'Get back in your car to change parts or cars.' or self:towDebtProblem(),
       partsChange = self.pendingParts and {
         added = self.pendingParts.added, removed = self.pendingParts.removed,
         partsCost = self.pendingParts.partsCost, repair = self.pendingParts.repair, cost = self.pendingParts.cost,
       } or nil,
       buyPartsAllowed = self:buyPartsAllowed(),
+      -- The trailer's parts bill, on the Trailer card (trailers.lua).
+      trailerPartsChange = self.pendingTrailerParts and {
+        added = self.pendingTrailerParts.added, removed = self.pendingTrailerParts.removed, cost = self.pendingTrailerParts.cost,
+        payAllowed = self:buyTrailerPartsAllowed(), problem = self:trailerPartsProblem(),
+      } or nil,
       revertPartsAllowed = self.pendingParts ~= nil,
       partsFeedback = self.partsFeedback,
       carChange = self.pendingCar and {
@@ -3888,6 +4087,7 @@ function M.new(deps)
       heli = self:heliView(current), beacon = self:beaconView(current),
       shipping = self:shippingView(current),
       mayday = self:maydayView(current),
+      vip = self:vipView(current),
       thief = self:thiefView() or self:robberView() or self:robberyResultView(),
       robbery = self:robberyView(),
       robMe = self:robMeView(),
@@ -3924,9 +4124,21 @@ function M.new(deps)
       robberMinKm = math.floor(roadRobber.MIN_JOB_METRES / 1000 + 0.5),
       thiefMinutes = math.floor(thief.HOUR_SECONDS / 60 + 0.5), thiefAwayKm = math.floor(thief.MIN_AWAY_METRES / 1000 + 0.5),
       empRange = emp.RANGE, empSeconds = emp.CHARGE_SECONDS,
+      -- VIP Race Transit (vip.lua).
+      vipKmh = require('earthFreight/vip').AVERAGE_KMH, vipStart = require('earthFreight/vip').START_SECONDS .. ' seconds',
+      vipCircle = require('earthFreight/vip').ARRIVE_METRES,
+      vipPerKm = dollars(require('earthFreight/vip').PAY_PER_KM), vipMaxKmh = require('earthFreight/vip').MAX_KMH,
+      vipEarly = percent(1 - require('earthFreight/vip').EARLY_SHARE), vipBonus = percent(require('earthFreight/vip').BONUS_SHARE),
+      vipLate = percent(require('earthFreight/vip').LATE_SHARE - 1),
+      vipNextMinutes = math.floor(require('earthFreight/vip').REPLACE_SECONDS / 60 + 0.5),
       basePrice = dollars(home.PRICE), baseRepairOff = percent(home.REPAIR_SHARE),
       startSlots = fleet.START_SLOTS, baseSlots = fleet.BASE_SLOTS, boughtSlots = fleet.BOUGHT_SLOTS,
       slotPrice = dollars(fleet.SLOT_PRICE), driveFee = dollars(fleet.SWAP_FEE), sellShare = percent(pricing.CAR_TRADE_IN_SHARE),
+      noPriceCar = dollars(pricing.DEFAULT_CAR_PRICE), noPricePart = dollars(pricing.DEFAULT_PART_PRICE),
+      partTradeIn = percent(pricing.PART_TRADE_IN_SHARE),
+      axleKg = math.floor(trailers.AXLE_KG / 1000 + 0.5) .. ' t',
+      trailerStartSlots = trailers.START_SLOTS, trailerBaseSlots = trailers.BASE_SLOTS, trailerBoughtSlots = trailers.BOUGHT_SLOTS,
+      trailerSlotPrice = dollars(trailers.SLOT_PRICE),
       towRange = workshop.TOW_RANGE, insuranceMin = dollars(workshop.INSURANCE_FEE), debtShare = percent(workshop.DEBT_SHARE),
       recoverSeconds = trailers.RECOVER_COOLDOWN_SECONDS,
       abandonFee = dollars(jobs.ABANDON_FEE), longHaulMinKm = jobs.LONG_HAUL[1], longHaulMaxKm = jobs.LONG_HAUL[2],
@@ -3934,7 +4146,9 @@ function M.new(deps)
       beaconPay = dollars(beacons.PAY), beaconInsurance = dollars(beacons.INSURANCE_FEE),
       contractFee = dollars(contracts.FEE), relocateBase = dollars(shipping.BASE_FEE),
       relocatePerKm = string.format('$%.2f', shipping.FEE_PER_KM), offerKm = math.floor(shipping.OFFER_RADIUS_METRES / 1000),
-      fuelRunMinKm = fuelruns.MIN_KM, fuelRunMaxKm = fuelruns.MAX_KM, townFuelTimes = fuel.TOWN_PRICE_TIMES,
+      fuelRunMinKm = fuelruns.MIN_KM, fuelRunMaxKm = fuelruns.MAX_KM,
+      powerRunMinKm = require('earthFreight/powerruns').MIN_KM, powerRunMaxKm = require('earthFreight/powerruns').MAX_KM, mineReachKm = require('earthFreight/powerruns').MINE_REACH_KM,
+      plantMetres = business.RADII.power_plant, mineMetres = business.RADII.coal_mine, townFuelTimes = fuel.TOWN_PRICE_TIMES,
       toll = percent(magnate.TOLL),
       pickupMetres = pickupLogic.town.RADIUS, freightVehicleMetres = pickupLogic.freight.VEHICLE_RADIUS, freightMinMetres = jobs.FREIGHT_MIN_METRES,
       -- The Shed in the Desert (special.lua, desertRun.lua).
@@ -4056,7 +4270,8 @@ function M.new(deps)
       robbersOff = self.robbersOffSaved or nil,
       thiefClock = self:savedThiefClock(), raiderCaught = copy(self.raiderCaught), desertDone = copy(self.desertDone),
       specialRuns = self.specialRuns and #self.specialRuns > 0 and copy(self.specialRuns) or nil,
-      trailer = self:savedTrailer(), spareTrailers = self:savedSpareTrailers(),
+      trailer = self:savedTrailer(), spareTrailers = self:savedSpareTrailers(), train = self:savedTrain(),
+      extraTrailerSlot = self.extraTrailerSlot or nil,
       property = copy(self.property), corp = not self.property and copy(self.corp) or nil,
       storedCars = self.storedCars and #self.storedCars > 0 and copy(self.storedCars) or nil,
       beacon = self.beacon and { pickup = location.copy(self.beacon.pickup), drop = location.copy(self.beacon.drop),
@@ -4118,7 +4333,7 @@ function M.new(deps)
     local sample = self.lastSample
     return (self.state == 'READY' and self.profile and not self.error and self.arrived
       and not self.stranded and not self.booking and not self.hire and not self.onFoot
-      and not self.pendingParts and not self.pendingCar and not self.insurancePending
+      and not self.pendingParts and not self.pendingCar and not self.pendingTrailerParts and not self.pendingTrailer and not self.trailerPick and not self.insurancePending
       and not self.refuelPending and not self.respawned and not self.partsCheckDue
       and not self:trailerSaveProblem() and not self:awayFromJob()
       -- Not while BeamNG.Earth is still taking the car to a dangerous contract's start and loading its terrain.
@@ -4394,7 +4609,7 @@ end
 gameMultiplayer = function()
   local g = multiplayer.game()
   return {
-    inSession = g.inSession, send = g.send, serverCarId = g.serverCarId, gameCarId = g.gameCarId,
+    inSession = g.inSession, send = g.send, serverCarId = g.serverCarId, gameCarId = g.gameCarId, applyPlates = g.applyPlates,
     listen = function(handler) return g.listen(function(event, data) safely(function() handler(event, data) end) end) end,
     encode = function(t) return jsonEncode(t) end, decode = function(text) return jsonDecode(text) end,
   }
@@ -4437,15 +4652,65 @@ function M.repairVehicle() return safely(function() return ensure():repairVehicl
 function M.buyParts() return safely(function() return ensure():buyParts() end) end
 -- The HUD's Buy parts button is about to open the parts menu.
 function M.partsMenuOpening() return safely(function() return ensure():partsMenuOpening(false) end) end
+-- Pit prep's Tune the car is about to open the game's tuning screen: the panel over it (Back to grid) shows, and
+-- leaving the tuning screen goes straight back to driving.
+local tuningRaceCar = false
+function M.tuneRaceCarOpening()
+  tuningRaceCar = true
+  return M.partsMenuOpening()
+end
+-- The vehicle menu's Spawn new runs Replace while the player is in their own truck (menuPick.lua).
+local pickGate = menuPick.new({
+  inOwnTruck = function()
+    local owned = active and active.profile and not active.error and active.ownedParts
+    local player = owned and getPlayerVehicle and getPlayerVehicle(0)
+    return player and player.getID and player:getID() == owned.id or false
+  end,
+  notACar = function(model)
+    local g = active and active.garage
+    return trailers.pickKind(g and g.vehicleType and g:vehicleType(model), model) ~= nil
+  end,
+})
+-- The HUD's Buy new truck or trailer button is about to open the vehicle menu.
+function M.carMenuOpening() pcall(pickGate.open, pickGate) end
 -- The game's UI moved from one screen to another: entering the parts menu (Buy parts or Ctrl+W) is
--- it opening, and leaving it is the menu closing.
+-- it opening, and leaving it is the menu closing. The vehicle menu opening and closing turns the catch on and off.
 function M.onUiChangedState(to, from)
+  pcall(pickGate.uiState, pickGate, to)
   local inTo = type(to) == 'string' and to:find('vehicleconfig', 1, true) ~= nil
   local inFrom = type(from) == 'string' and from:find('vehicleconfig', 1, true) ~= nil
   if inTo and not inFrom then return safely(function() if active then active:partsMenuOpening(true) end end) end
-  if inFrom and not inTo then return safely(function() if active then active:partsMenuClosed(true) end end) end
+  if inFrom and not inTo then
+    -- Out of the race car's tuning: the panel over it goes, and Escape lands back in the car with pit prep open,
+    -- not on the game's pause menu.
+    if tuningRaceCar then
+      tuningRaceCar = false
+      if guihooks then
+        pcall(guihooks.trigger, 'EarthFreightTunePanel', { open = false })
+        if type(to) == 'string' and to ~= 'play' and to:sub(1, 4) == 'menu' then
+          pcall(guihooks.trigger, 'ChangeState', { state = 'play' })
+        end
+      end
+    end
+    return safely(function() if active then active:partsMenuClosed(true) end end)
+  end
 end
 function M.revertParts() return safely(function() return ensure():revertParts(false) end) end
+function M.buyTrailerParts() return safely(function() return ensure():buyTrailerParts() end) end
+function M.revertTrailerParts() return safely(function() return ensure():revertTrailerParts(false) end) end
+function M.buyPickedTrailer() return safely(function() return ensure():buyPickedTrailer() end) end
+function M.buyTrailerSlot() return safely(function() return ensure():buyTrailerSlot() end) end
+-- index is the parked trailer's place on Your trailers, from 1.
+function M.addToRig(index)
+  if type(index) ~= 'number' or index ~= math.floor(index) or index < 1 or index > 99 then return false end
+  return safely(function() return ensure():addToRig(index) end)
+end
+-- index is the trailer's place in the road train behind the lead, from 1.
+function M.parkFromRig(index)
+  if type(index) ~= 'number' or index ~= math.floor(index) or index < 1 or index > 9 then return false end
+  return safely(function() return ensure():parkFromRig(index) end)
+end
+function M.undoPickedTrailer() return safely(function() return ensure():undoPickedTrailer(false) end) end
 function M.buyCar(keep) return safely(function() return ensure():buyCar(keep == true) end) end
 function M.revertCar() return safely(function() return ensure():revertCar(false) end) end
 function M.openUsedCars(open) return safely(function() return ensure():openUsedCars(open == true) end) end
@@ -4453,12 +4718,6 @@ function M.openUsedCars(open) return safely(function() return ensure():openUsedC
 function M.buyUsedCar(slot)
   if type(slot) ~= 'number' or slot ~= math.floor(slot) or slot < 1 or slot > 9 then return false end
   return safely(function() return ensure():buyUsedCar(slot) end)
-end
-function M.openTrailers(open) return safely(function() return ensure():openTrailers(open == true) end) end
--- index is the trailer's place in the Buy new trailer list, from 1.
-function M.buyTrailer(index)
-  if type(index) ~= 'number' or index ~= math.floor(index) or index < 1 or index > 999 then return false end
-  return safely(function() return ensure():buyTrailer(index) end)
 end
 -- place is where the trailer goes: 'base' or 'depot'.
 function M.storeTrailer(place)
@@ -4537,13 +4796,32 @@ function M.freightBoardOpened(key)
   end)
 end
 function M.setJobDistance(distance) return safely(function() return ensure():setJobDistance(distance) end) end
+-- The HUD's km | mi switch: whether the game's messages give distances in kilometres or miles (distanceUnits.lua).
+function M.setUnits(units) return require('earthFreight/distanceUnits').set(units) end
 function M.takeFuelRun(job, share)
   local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
   return safely(function() return ensure():takeFuelRun(id(job), s) end)
 end
+-- Power runs (powerruns.lua).
+function M.takePowerRun(job, share)
+  local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
+  return safely(function() return ensure():takePowerRun(id(job), s) end)
+end
+-- source is a power run source's id (powerruns.SOURCES); the coal mine when not given.
+local function sourceId(value) return type(value) == 'string' and value:match('^[a-z]+$') and #value <= 20 and value or nil end
+function M.teleportToMine(source) return safely(function() return ensure():teleportToMine(sourceId(source)) end) end
+function M.gpsToMine(source) return safely(function() return ensure():gpsToMine(sourceId(source)) end) end
+function M.gpsToPowerRun(job) return safely(function() return ensure():gpsToPowerRun(id(job)) end) end
 function M.gpsToDepot() return safely(function() return ensure():gpsToDepot() end) end
 function M.gpsToRun(job) return safely(function() return ensure():gpsToRun(id(job)) end) end
 function M.teleportToDepot() return safely(function() return ensure():teleportToDepot() end) end
+-- VIP Race Transit (vipRuns.lua): a job's id is a whole number.
+local function jobNumber(value) return type(value) == 'number' and value == math.floor(value) and value >= 0 and value < 1e9 and value or nil end
+function M.vipGps(job) return safely(function() return ensure():vipGps(jobNumber(job)) end) end
+function M.vipTeleport(job) return safely(function() return ensure():vipTeleport(jobNumber(job)) end) end
+function M.vipPickUp(job) return safely(function() return ensure():vipPickUp(jobNumber(job)) end) end
+function M.vipGpsDropOff() return safely(function() return ensure():vipGpsDropOff() end) end
+function M.vipCancel() return safely(function() return ensure():vipCancel() end) end
 function M.deliverJob() return safely(function() return ensure():deliver() end) end
 function M.gpsToDelivery() return safely(function() return ensure():gpsToJob(true) end) end
 -- The HUD's answer about a real business for the job's town (see business.lua). The key, kind and
@@ -4597,6 +4875,11 @@ function M.trialGhost(choice)
 end
 function M.trialAbort() return safely(function() return ensure():trialAbort() end) end
 function M.trialAgain() return safely(function() return ensure():trialAgain() end) end
+-- The pit prep screen: true opens it again at the start (Pit prep on the run card), false closes it (Go to the line).
+function M.trialPits(open) return safely(function() return ensure():trialPits(open == true) end) end
+-- The Start and Restart keys (their bindings in core/input/actions/earthFreight.json).
+function M.trialStartKey() return safely(function() return ensure():trialStartKey() end) end
+function M.trialRestartKey() return safely(function() return ensure():trialRestartKey() end) end
 function M.trialRepair() return safely(function() return ensure():trialRepair() end) end
 function M.trialBack() return safely(function() return ensure():trialBack() end) end
 -- Make a track (trialBuilder.lua).
@@ -4628,6 +4911,10 @@ end
 function M.builderType(kind)
   if kind ~= 'sprint' and kind ~= 'circuit' then return false end
   return safely(function() return ensure():builderType(kind) end)
+end
+function M.builderLaps(n)
+  if type(n) ~= 'number' then return false end
+  return safely(function() return ensure():builderLaps(n) end)
 end
 function M.builderName(text)
   if type(text) ~= 'string' or #text > 120 then return false end
@@ -4771,11 +5058,14 @@ end
 function M.openStreetView() return safely(function() return ensure():openStreetView() end) end
 function M.stopStreetView() return safely(function() return ensure():stopStreetView() end) end
 function M.openBaseMap() return safely(function() return ensure():openBaseMap() end) end
+function M.openNavigation() return safely(function() return ensure():openNavigation() end) end
 function M.openRadio() return safely(function() return ensure():openRadio() end) end
+function M.openTrackMaker() return safely(function() return ensure():openTrackMaker() end) end
 function M.onExtensionUnloaded()
   if active and active.freight then active.freight:clear() end
   -- The web server lets go of its port, so the next load can open it again.
   if active and active.streetView then pcall(function() active.streetView:stop() end) end
+  pcall(pickGate.remove, pickGate)
   active = nil
 end -- no implicit save on shutdown
 

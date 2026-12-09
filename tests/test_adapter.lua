@@ -294,4 +294,19 @@ do
   T.eq(g:setRocks(false), false, 'a changed call is contained')
 end
 
+do
+  local route = { version = 7, points = {{30, 81}, {29, 80}}, dist = 100000, dur = 9000, steps = {{}} }
+  local earth = Adapter.new({ api = function() return {
+    gps = function() return { lat = 29, lon = 80, routeVersion = 7 } end,
+    has = function(name) return name == 'routeGeometry' end,
+    gpsRoute = function() return route end,
+  } end })
+  local snapshot = earth:navigationRoute()
+  T.eq(snapshot.version, 7, 'current native route version')
+  T.eq(snapshot.points[2].longitude, 80, 'read-only route geometry')
+  T.eq(snapshot.maneuverCount, 1, 'manoeuvre availability')
+  route.version = 8
+  T.eq(earth:navigationRoute().ok, false, 'discard superseded native route')
+end
+
 T.done('Earth adapter (mocked engine)')

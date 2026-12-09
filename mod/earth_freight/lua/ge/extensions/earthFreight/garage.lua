@@ -2,6 +2,7 @@
 -- (career's repair modules are not loaded in Earth Freeroam). Every call is guarded: a missing
 -- or changed game function makes the quote or repair fail without touching the balance.
 local rockets = require('earthFreight/rockets')
+local modPrices = require('earthFreight/modPrices')
 local M = {}
 
 local function defaults()
@@ -158,7 +159,41 @@ function M.new(environment)
     if type(info) ~= 'table' then return nil end
     local value = tonumber(info.value)
     if value and (value ~= value or value < 0 or value == math.huge) then value = nil end
-    return value, type(info.name) == 'string' and info.name or nil
+    -- A few add-on mods' prices are fixed (modPrices.lua).
+    return modPrices.part(partName, value), type(info.name) == 'string' and info.name or nil
+  end
+
+  -- What kind of vehicle a model is, by the game's own info: 'Car', 'Truck', 'Trailer', 'Prop' and
+  -- so on; nil when the game does not say.
+  function g:vehicleType(model)
+    if type(model) ~= 'string' or model == '' then return nil end
+    local info = modelInfo(model)
+    return info and type(info.Type) == 'string' and info.Type or nil
+  end
+
+  -- How many axles the vehicle with this id has: its wheels grouped by how far along the vehicle
+  -- they sit (twin wheels and the two sides of an axle share a place). Nil when unreadable.
+  function g:axles(id)
+    local data = vehicleData(id)
+    local vdata = data and type(data.vdata) == 'table' and data.vdata or nil
+    if not vdata or type(vdata.wheels) ~= 'table' or type(vdata.nodes) ~= 'table' then return nil end
+    local places = {}
+    for _, wheel in pairs(vdata.wheels) do
+      -- A node's position may be a table or the game's vec3.
+      local function along(node)
+        local ok, y = pcall(function() return vdata.nodes[node].pos.y end)
+        return ok and tonumber(y) or nil
+      end
+      local ya = type(wheel) == 'table' and along(wheel.node1) or nil
+      local yb = type(wheel) == 'table' and along(wheel.node2) or nil
+      if ya and yb and ya == ya and yb == yb then
+        local y = (ya + yb) / 2
+        local found = false
+        for _, at in ipairs(places) do if math.abs(at - y) < 0.4 then found = true; break end end
+        if not found then places[#places + 1] = y end
+      end
+    end
+    return #places > 0 and #places or nil
   end
 
   -- Returns the game's price (the Value in the config's info file) and a display name for a car
@@ -172,9 +207,8 @@ function M.new(environment)
       local ok, result = pcall(vehicles.getConfig, model, key)
       info = ok and type(result) == 'table' and result or nil
     end
-    local value = info and tonumber(info.Value)
-    if value and (value ~= value or value < 0 or value == math.huge) then value = nil end
-    return value, carName(model, key, info)
+    -- A few add-on mods' prices are fixed, and a Value of $0 is no price (modPrices.lua).
+    return modPrices.car(model, key, info and tonumber(info.Value)), carName(model, key, info)
   end
 
   -- The picture of a car config, given its .pc path, for the start page's Your truck card: the
@@ -254,7 +288,7 @@ function M.new(environment)
       if type(model) == 'string' and model ~= '' and type(key) == 'string' and key ~= '' and key ~= M.PHOTO_KEY then
         out[#out + 1] = { model = model, key = key, config = 'vehicles/' .. model .. '/' .. key .. '.pc', name = carName(model, key, info),
           -- A config may not carry its model's Type (Car, Truck, Trailer, Prop...), so the model's is asked too.
-          value = tonumber(info.Value), type = type(info.Type) == 'string' and info.Type
+          value = modPrices.car(model, key, tonumber(info.Value)), type = type(info.Type) == 'string' and info.Type
             or (modelInfo(model) and type(modelInfo(model).Type) == 'string' and modelInfo(model).Type) or nil,
           source = type(info.Source) == 'string' and info.Source or nil,
           preview = type(info.preview) == 'string' and info.preview or nil }
@@ -695,13 +729,13 @@ function M.new(environment)
       local types = slotTypes(part)
       local label = category(types[1])
       if label then
-        local currentValue = tonumber(type(part.information) == 'table' and part.information.value) or 0
+        local currentValue = modPrices.part(chosen, tonumber(type(part.information) == 'table' and part.information.value)) or 0
         local best
         for _, name in ipairs(partsForSlot(jbeam, data.ioCtx, types[1], cache)) do
           if name ~= chosen then
             local candidate = getPart(name)
             local info = candidate and candidate.information
-            local value = type(info) == 'table' and tonumber(info.value) or nil
+            local value = modPrices.part(name, type(info) == 'table' and tonumber(info.value) or nil)
             local fits = false
             for _, t in ipairs(slotTypes(candidate)) do if t == types[1] then fits = true end end
             if fits and value and value == value and value > currentValue and value ~= math.huge
@@ -772,8 +806,14 @@ function M.new(environment)
   -- Spawns a trailer config (a .pc path) behind the player vehicle, facing the same way, and asks
   -- both to couple once it is close. The player stays in their car. Returns the trailer's id once
   -- the game spawned it.
-  function g:spawnTrailer(model, config)
-    local car = current()
+  -- With behindId, behind that vehicle instead (the last trailer of a road train), coupling to it.
+  function g:spawnTrailer(model, config, behindId)
+    local player = current()
+    local car = player
+    if behindId ~= nil then
+      local found, other = pcall(env.objectById, behindId)
+      car = found and other or nil
+    end
     if not car then return nil, 'vehicle_required' end
     local vehicles = env.vehicles()
     if type(vehicles) ~= 'table' or type(vehicles.spawnNewVehicle) ~= 'function' then return nil, 'spawn_unavailable' end
@@ -803,15 +843,20 @@ function M.new(environment)
     if result == nil then return nil, 'spawn_failed' end
     -- If the game put the player in the trailer anyway, back to the car.
     local _, nowId = current()
-    if nowId == result then pcall(env.enter, car) end
-    g:hitch(result)
+    if nowId == result and player then pcall(env.enter, player) end
+    g:hitch(result, behindId)
     return result
   end
 
   -- Asks the trailer and the player vehicle to couple as soon as their hitches touch, as the game's
   -- couple key does. Returns true once asked.
-  function g:hitch(trailerId)
+  -- With otherId, the trailer and that vehicle (the one ahead of it in a road train) instead.
+  function g:hitch(trailerId, otherId)
     local car = current()
+    if otherId ~= nil then
+      local found, other = pcall(env.objectById, otherId)
+      car = found and other or nil
+    end
     local found, trailer = pcall(env.objectById, trailerId)
     if not car or not found or not trailer then return false end
     local command = 'if beamstate and beamstate.activateAutoCoupling then beamstate.activateAutoCoupling() end'

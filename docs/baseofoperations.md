@@ -323,7 +323,7 @@ each base's `id`, `members` (names) and the viewer's own `corp`, `asked`, `yard`
 
 Decided with MadMerick, 12 Nov 2026. Big corps were getting too big: today a fresh circle already covers the whole USA.
 Circles now start smaller, grow slower and stop at the size of the USA, so the only way to hold more land is to open
-new bases in new countries. The first to hold half of Earth's land wins the season.
+new bases in new countries. The first to hold 15% of Earth's land wins the season (half at first, lowered on 3 Dec 2026).
 
 ### Circle size
 
@@ -372,7 +372,8 @@ from about 4,750 km to about 1,380 km. Cash, trucks, bases and corps stay as the
 
 ### Winning a season
 
-- The first corp (or solo owner) to hold **50%** of Earth's land wins.
+- The first corp (or solo owner) to hold **15%** of Earth's land wins. It was 50% until 3 Dec 2026, when the
+  leader of season 1 held 7.9% after 25 days, so 50% was out of reach.
 - If nobody gets there within **12 weeks** of the race starting, whoever holds the most land wins. For a season
   already going, the 12 weeks start when the server gets this update.
 - Then the next season starts by itself. Everyone online is sent off with a message saying who won, and everyone
@@ -433,5 +434,5 @@ from about 4,750 km to about 1,380 km. Cash, trucks, bases and corps stay as the
 | B22 | Circle size (Magnate 4) | **Decided:** 800 km at $250k, area with the square root of wealth, full size 1,600 km at $4M |
 | B23 | More bases | **Decided:** once the newest circle is full, anyone in the corp opens the next one free, outside the corp's circles; each grows from $3.75M more |
 | B24 | Being pushed | **Decided:** full size goes by the circle, so a push costs land on the meter but never blocks the next base |
-| B25 | Winning a season | **Decided:** 50% of Earth's land (Antarctica left out), or the most after 12 weeks; then everyone starts over and the winner keeps a badge |
+| B25 | Winning a season | **Decided:** 15% of Earth's land (Antarctica left out; 50% until 3 Dec 2026), or the most after 12 weeks; then everyone starts over and the winner keeps a badge |
 | B26 | The season already going | **Decided:** carries on, its circles resized once to the new sizes |
