@@ -1,8 +1,8 @@
-﻿# Physical depot specification
+# Physical depot specification
 
 ## Base and construction
 
-The single-player depot extends the original paid base. Store its layout, heading, foundation and bay data on that property and keep the base spot, territory town, wealth, price and ownership rules authoritative. The confirmed construction spot establishes a new private base once. Geographic relocation from earlier POCs is superseded. A future layout change at the same anchor may preserve territory, subject to safe construction and atomic reassignment of owned equipment. Retain the original online base and outpost paths.
+The single-player depot extends the original paid base. Store its layout, heading, foundation and bay data on that property and keep the base spot, territory town, wealth, price and ownership rules authoritative. The confirmed construction spot establishes a permanent geographical anchor. The terrain and depot layout use that spot, while the territory circle remains centred on the original town. General player relocation leaves those coordinates intact. A future layout change at the same anchor may preserve territory, subject to safe construction and atomic reassignment of owned equipment. Retain the original online base and outpost paths.
 
 Choose among Classic Compound, Industrial Depot, Fleet Operations Centre, Freight Logistics Terminal and Truck Stop. Preserve the POC 6 compact footprints, four access ramps, foundations, warehouse drive-throughs, parking, heavy-vehicle clearance, assembly area for an A-double and non-collidable markings and signage. Preserve materials and textures.
 
@@ -34,7 +34,7 @@ Recover Rig should recover the physically and commercially required equipment wh
 
 ## Isolation and deferred work
 
-Use a fresh isolated single-player career where needed. Cross-POC save migration is outside scope. Preserve same-build reload, original mod compatibility, production mods and saves, package history, private namespace and $6 million test starting balance.
+Use the production mod identity, upstream $6,000 starting balance and production save directory. Test the production build with a disposable BeamNG user profile. Same-build save and reload remain part of the MVP. Cross-prototype save migration is outside scope. The separate private POC 9 build retains its isolated identity and testing balance.
 
 Deferred work includes multiplayer synchronisation, corporation fleets, offline representation, borrowing, locked gates and invitations, anti-griefing enclosures, larger corp depots, NPC deliveries, forklift gameplay, private inventory and economy, automatic road connections, demolition, creative Blender redesign, new freight mechanics and increased acceptance radius.
 
