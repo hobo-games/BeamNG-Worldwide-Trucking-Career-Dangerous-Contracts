@@ -4,6 +4,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 ## Coming next
 
+- **Build a physical depot in single player.** Choose one of five layouts, confirm a clear site, and take freight from the marked depot pickup. Park and disconnect an empty trailer, then drive clear to store it. Hitch owned trailers and supported road trains through physical coupling. The Garage still offers manual storage, retrieval and delivery.
+
 - **Find your active delivery from Dispatch.** The Town page names the destination and can put the delivery back on GPS. Freight flags use a fresh texture and separate fabric and pole materials.
 
 - **Freight doors and roadside pickup points.** The walk-up prompt opens the shared board when an insurance offer is visible. Businesses can share one entrance, and the delivery prompt prioritises the active destination there. Town pickup flags move to a clear roadside location when Earth can resolve one.

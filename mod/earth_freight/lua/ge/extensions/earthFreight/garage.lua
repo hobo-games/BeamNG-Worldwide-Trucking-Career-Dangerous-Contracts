@@ -788,6 +788,55 @@ function M.new(environment)
   -- Trailers. The player's trailer is a vehicle of its own, spawned behind their car. Every call is
   -- guarded: a missing or changed game function makes it fail without touching the money.
 
+  function g:depotVehicleGeometry(id)
+    local ok, geometry = pcall(function()
+      local obj = env.objectById(id)
+      local p, dir, box = obj:getPosition(), obj:getDirectionVector(), obj:getSpawnWorldOOBB()
+      local half, centre = box:getHalfExtents(), box:getCenter()
+      return { x = p.x, y = p.y, z = p.z, cx = centre.x, cy = centre.y, cz = centre.z,
+        halfWidth = half.x, halfLength = half.y, halfHeight = half.z, speed = obj:getVelocity():length(),
+        heading = math.deg(math.atan2(dir.x, dir.y)) % 360 }
+    end)
+    if ok then return geometry end
+  end
+
+  function g:spawnDepotAsset(model, config, x, y, z, heading, enterable)
+    local vehicles = env.vehicles()
+    if not vehicles or not vehicles.spawnNewVehicle then return nil, 'BeamNG vehicle spawning is unavailable.' end
+    local ok, vehicle = pcall(function()
+      local r = math.rad(heading)
+      return vehicles.spawnNewVehicle(model, { config = copy(config), autoEnterVehicle = false, centeredPosition = true,
+        pos = env.point(x, y, z + 0.08), rot = env.upright(env.point(math.sin(r), math.cos(r), 0)) })
+    end)
+    if not ok or not vehicle then return nil, 'BeamNG refused the parking spawn or configuration.' end
+    local id = vehicle:getID()
+    pcall(function()
+      vehicle.playerUsable = false
+    end)
+    return id
+  end
+
+  function g:holdDepotTruck(id, held)
+    local ok, done = pcall(function()
+      local vehicle = env.objectById(id)
+      if not vehicle then return false end
+      vehicle:queueLuaCommand(held and 'controller.setFreeze(1)' or 'controller.setFreeze(0)')
+      return true
+    end)
+    return ok and done
+  end
+
+  function g:enableDepotAsset(id, usable, enterable)
+    local ok, activated = pcall(function()
+      local vehicle = env.objectById(id)
+      if not vehicle then return false end
+      vehicle.playerUsable = usable or enterable == true
+      vehicle:queueLuaCommand(usable and 'controller.setFreeze(0)' or 'controller.setFreeze(1)')
+      return true
+    end)
+    return ok and activated == true
+  end
+
   -- The length of a vehicle, in metres, from its bounding box; nil when unreadable.
   local function length(vehicle)
     local ok, l = pcall(function()
@@ -851,6 +900,38 @@ function M.new(environment)
   -- Asks the trailer and the player vehicle to couple as soon as their hitches touch, as the game's
   -- couple key does. Returns true once asked.
   -- With otherId, the trailer and that vehicle (the one ahead of it in a road train) instead.
+  -- Match the engine's native coupled-node placement for the first settled restore attempt.
+  function g:alignDepotCouplers(parentId, childId)
+    local ok, result = pcall(function()
+      local vehicles, spawn = env.vehicles(), env.spawn()
+      local parent, child = env.objectById(parentId), env.objectById(childId)
+      if not (vehicles and vehicles.getCouplerOffset and spawn and spawn.calculateRelativeVehiclePlacement
+          and MatrixF and parent and child) then return 'native coupler offsets unavailable' end
+      for _, link in ipairs(vehicles.attachedCouplers or {}) do
+        if link[1] == childId or link[2] == childId then return 'trailer already attached' end
+      end
+      local parentOffset, childOffset
+      for _, host in pairs(vehicles.getCouplerOffset(parentId) or {}) do
+        for _, plug in pairs(vehicles.getCouplerOffset(childId) or {}) do
+          if host.couplerTag and host.couplerTag == plug.tag then
+            if parentOffset then return 'more than one matching coupler pair' end
+            parentOffset, childOffset = host, plug
+          end
+        end
+      end
+      if not parentOffset then return 'no matching engine coupler offsets' end
+      local matrix = spawn.calculateRelativeVehiclePlacement(parent:getRefNodeMatrix(),
+        env.point(parentOffset.x, parentOffset.y, parentOffset.z),
+        env.point(childOffset.x, childOffset.y, childOffset.z), MatrixF(true))
+      local target, old = matrix:getColumn(3), child:getPosition()
+      if (target - old):length() > 8 or math.abs(target.z - old.z) > 1.2 then return 'coupler target outside the safe placement tolerance' end
+      child:setTransform(matrix)
+      child:resetBrokenFlexMesh()
+      return 'native coupler offsets applied'
+    end)
+    return ok and result or 'native coupler alignment API refused the request'
+  end
+
   function g:hitch(trailerId, otherId)
     local car = current()
     if otherId ~= nil then

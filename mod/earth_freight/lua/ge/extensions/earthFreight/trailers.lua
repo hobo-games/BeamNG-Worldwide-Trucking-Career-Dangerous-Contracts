@@ -20,6 +20,8 @@ local jobs = require('earthFreight/jobs')
 local goods = require('earthFreight/goods')
 local location = require('earthFreight/location')
 local M = {}
+local depotFleet = require('earthFreight/depotFleet')
+local depotLayout = require('earthFreight/depotLayout')
 
 -- Persistence needs this module first, so it is looked up when a trailer's parts are bought.
 local function persistence() return require('earthFreight/persistence') end
@@ -36,6 +38,7 @@ M.SLOT_PRICE = 100000
 -- A road train: the lead trailer behind the truck, then at most this many vehicles behind it (a
 -- dolly and a second trailer, or for a B-double a second trailer on the lead's own fifth wheel).
 M.TRAIN_BEHIND = 2
+M.PARKED_RECORD_LIMIT = 8
 -- How often, in seconds, the controller checks the trailer is still in the world and reads its damage.
 M.CHECK_SECONDS = 1
 -- Recover rig (Route tab): how long after one press before the next works.
@@ -510,19 +513,21 @@ function M.attach(c)
   end
 
   -- Why Bring out or a trailer purchase cannot happen now, or nil.
-  function c:trailerProblem()
+  function c:trailerProblem(parking)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived or not self.garage then
       return 'Trailers are unavailable right now.'
     end
     if self.hire then return self:awayText() end
-    if self.onFoot then return 'Get back in your car first.' end
+    if self.onFoot and not (parking and self.ownedParts and self.footCarId == self.ownedParts.id) then return 'Get back in your car first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back first.' end
     if self.booking then return 'Teleport to your relocation booking, or cancel it, first.' end
     if self.pendingCar or self.pendingParts or self.pendingTrailerParts or self.pendingTrailer then return 'Pay for or undo the bill above first.' end
     local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
-    if not self.ownedParts or not vehicle or vehicle.id ~= self.ownedParts.id then return 'Get in your own car first.' end
+    if not self.ownedParts or not vehicle or (vehicle.id ~= self.ownedParts.id and not (parking and self.onFoot)) then
+      return 'Get in your own car first.'
+    end
     if self.trailerOut and not self.trailerOut.spawned then return 'Bringing the trailer out...' end
-    if not self.odometer:stopped() then return 'Stop the car first.' end
+    if not parking and not self.odometer:stopped() then return 'Stop the car first.' end
     return nil
   end
 
@@ -531,25 +536,47 @@ function M.attach(c)
     self.trailerFeedback, self.sellArmed, self.storeArmed, self.spareSellArmed = nil, false, false, nil
   end
 
-  -- Puts the owned trailer behind the car. Returns true once the game spawned it.
-  function c:spawnTrailer()
-    local t = self.trailer
-    if not t or not self.garage.spawnTrailer then return false end
-    self.trailerSpawning = true
-    local id, why, detail = self.garage:spawnTrailer(t.model, t.config)
-    self.trailerSpawning = nil
-    if not id then
-      self.diag:event('trailer_spawn_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'E')
-      return false
+  local function takeDepotTrailer(self, record)
+    local id, why = self:depotRepresentation(record, true)
+    if not id then return nil, why end
+    local row = self:depotAssetByObject(id)
+    if row and next(row.coupled) then return nil, 'This trailer is already physically connected. Check the depot action on the dash.' end
+    if not self.garage:enableDepotAsset(id, true) then return nil, 'Could not activate the parked trailer.' end
+    if self:dropDepotAsset(record, true) then
+      self:guideDepotBay(record.parking.bay, record.parking.id)
+      return id
     end
-    self.trailerOut = { id = id, at = self.clock, spawned = true, hitched = false, damage = 0 }
-    -- It drops onto its legs, then the player backs up and it couples: settling until it hitches.
-    self.trailerOut.awaitingHitch = true
-    self:settleTrailer(self.trailerOut, M.HITCH_GRACE_SECONDS)
-    self:readTrailerSpace()
+    self.garage:enableDepotAsset(id, false)
+  end
+
+  local function activateLead(self, t, id, attached)
+    self.trailerOut = { id = id, at = self.clock, spawned = true, hitched = attached == true, damage = 0,
+      awaitingHitch = not attached or nil }
+    self:settleTrailer(self.trailerOut, attached and M.SETTLE_SECONDS or M.HITCH_GRACE_SECONDS)
     t.stored, t.at = false, nil
+    self:readTrailerSpace()
     self.appliedWeight = nil
     self.diag:event('trailer_out', t.model .. ' #' .. tostring(id))
+  end
+
+  -- Puts the owned trailer behind the car. Returns true once the game spawned it.
+  function c:spawnTrailer(delivery)
+    local t = self.trailer
+    if not t or not self.garage.spawnTrailer then return false end
+    local inside = not delivery and t.stored and t.parking and self:insideFleetDepot()
+    local id, why, detail
+    if inside then
+      id, why = takeDepotTrailer(self, t)
+    elseif self:dropDepotAsset(t, false, nil, delivery) then
+      self.trailerSpawning = true
+      id, why, detail = self.garage:spawnTrailer(t.model, t.config)
+      self.trailerSpawning = nil
+    end
+    if not id then
+      self.diag:event('trailer_spawn_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'E')
+      return false, why
+    end
+    activateLead(self, t, id, false)
     return true
   end
 
@@ -1034,7 +1061,7 @@ function M.attach(c)
       maxKg = offer.maxKg, stored = false }
     if not self:spawnTrailer() then
       self.trailer = kept
-      self.trailerFeedback = 'Could not bring that trailer out. Try again in a moment. You have not been charged.'
+      self.trailerFeedback = reason or 'Could not bring that trailer out. Try again in a moment. You have not been charged.'
       return false
     end
     self.spareTrailers = self.spareTrailers or {}
@@ -1097,19 +1124,10 @@ function M.attach(c)
     self.appliedWeight = nil
   end
 
-  -- Puts one trailer (record t) out behind the end of the rig. Returns true once the game spawned it.
-  local function spawnBehind(self, t)
-    local behind = rigEnd(self)
-    if not behind or not self.garage.spawnTrailer then return false end
-    self.trailerSpawning = true
-    local id, why, detail = self.garage:spawnTrailer(t.model, t.config, behind)
-    self.trailerSpawning = nil
-    if not id then
-      self.diag:event('train_spawn_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'E')
-      return false
-    end
-    local out = { id = id, at = self.clock, spawned = true, hitched = false, damage = 0, awaitingHitch = true }
-    self:settleTrailer(out, M.HITCH_GRACE_SECONDS)
+  local function activateTrain(self, t, id, attached)
+    local out = { id = id, at = self.clock, spawned = true, hitched = attached == true, damage = 0,
+      awaitingHitch = not attached or nil }
+    self:settleTrailer(out, attached and M.SETTLE_SECONDS or M.HITCH_GRACE_SECONDS)
     local snapshot = self.garage.parts and self.garage:parts(id) or nil
     out.space = M.spaceWith(self.garage.cargoStorage and self.garage:cargoStorage(id) or {}, snapshot,
       t.maxKg or M.limitOf(t.model, t.config), self.garage.loadVolume and self.garage:loadVolume(id) or nil)
@@ -1119,7 +1137,27 @@ function M.attach(c)
     table.insert(self.train, { t = t, out = out })
     self.appliedWeight = nil
     self.diag:event('train_out', tostring(t.model) .. ' #' .. tostring(id))
-    return true
+  end
+
+  -- Puts one trailer (record t) out behind the end of the rig. Returns true once the game spawned it.
+  local function spawnBehind(self, t, delivery)
+    local behind = rigEnd(self)
+    if not behind or not self.garage.spawnTrailer then return false end
+    local bay = not delivery and t.stored and t.parking and self:insideFleetDepot() and t.parking.bay
+    local id, why, detail
+    if bay then
+      id, why = takeDepotTrailer(self, t)
+    elseif self:dropDepotAsset(t, false, nil, delivery) then
+      self.trailerSpawning = true
+      id, why, detail = self.garage:spawnTrailer(t.model, t.config, behind)
+      self.trailerSpawning = nil
+    end
+    if not id then
+      self.diag:event('train_spawn_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'E')
+      return false, nil, why
+    end
+    activateTrain(self, t, id, false)
+    return true, bay
   end
 
   -- Whether the lead trailer has a fifth wheel of its own (a B-double's lead trailer).
@@ -1133,15 +1171,47 @@ function M.attach(c)
     return out.fifthWheel == true
   end
 
-  -- Why parked trailer index cannot be added to the rig now, or nil.
-  function c:rigAddProblem(index)
+  local function ownedAttachment(self, parent)
+    local row
+    for id in pairs(parent and (self.depotConnections or {})[parent] or {}) do
+      local candidate = self:depotAssetByObject(id)
+      if candidate and candidate.record.model and candidate.record.stored then
+        if row then return nil, 'More than one owned trailer is attached at this position.' end
+        row = candidate
+      end
+    end
+    return row
+  end
+
+  local function depotTrainTail(self)
+    if self.mp or not self.property or not self.property.depot then return end
+    local graph = self.depotConnections or {}
+    local truck, out = self.ownedParts and self.ownedParts.id, self.trailerOut
+    if not out or not out.hitched or not (graph[truck] and graph[truck][out.id]) then return end
+    local parent = out.id
+    for _, unit in ipairs(self.train or {}) do
+      if not unit.out.hitched or not (graph[parent] and graph[parent][unit.out.id]) then return end
+      parent = unit.out.id
+    end
+    return parent
+  end
+
+  local function connectedSpare(self, index)
+    local row = ownedAttachment(self, depotTrainTail(self))
+    if row and row.record == (self.spareTrailers or {})[index] then return row end
+  end
+
+  -- Use the same commercial limits for a spawn and for a trailer already coupled to the rig.
+  local function rigAddProblem(self, index, delivery, connected)
     local spare = (self.spareTrailers or {})[index]
     if not spare then return 'That trailer is not parked.' end
     local out = self.trailerOut
     if not out or not out.hitched then return 'Hitch a trailer to your truck first.' end
     if self.trainComing and #self.trainComing > 0 then return 'Wait for your road train to come back.' end
-    local problem = self:trailerProblem()
+    local problem = self:trailerProblem(connected ~= nil)
     if problem then return problem end
+    if self.pendingFreightTake then return 'Wait for freight acceptance to finish.' end
+    if self.insideDepotRigHold or self.trailerReturning then return 'Wait for your road train to come back.' end
     if (self.load and self.load.trailerUnits or 0) > 0 then return 'Deliver your job first: the load is already split between your trailers.' end
     if not M.hitches(self.ownedParts).fifthwheel then return 'Road trains need a semi truck with a fifth wheel.' end
     local train = self.train or {}
@@ -1154,31 +1224,67 @@ function M.attach(c)
     elseif not M.isDolly(train[#train].t.model) then
       return 'Your road train already has two trailers.'
     end
-    local fee = self:trailerMoveFee(spare.at or 'depot')
+    if connected then return nil end
+    local fee = not delivery and spare.parking and self:insideFleetDepot() and 0 or self:trailerMoveFee(spare.at or 'depot')
     if fee > 0 and not self:canAfford(fee) then
       return 'Not enough money. You need ' .. dollars(fee - self.profile.progression.balance) .. ' more.'
     end
     return nil
   end
 
+  function c:rigAddProblem(index, delivery)
+    return rigAddProblem(self, index, delivery, connectedSpare(self, index))
+  end
+
+  local function releaseConnectedTrailer(self, row)
+    if not self.garage:enableDepotAsset(row.id, true) then return false end
+    local released, object = self:dropDepotAsset(row.record, true, row.id)
+    if released and object == row.id then return true end
+    self.garage:enableDepotAsset(row.id, false)
+    return false
+  end
+
+  local function finishDepotRegistration(self, row, kind)
+    self.depotBayGuide, self.depotLastCouplingRejection = nil, nil
+    self.depotLastCoupling = { id = row.id, result = kind }
+    self.trailerFeedback = row.record.name .. ' connected and registered for freight.'
+    self:applyWeight()
+    self:autoSaveSoon('registering the connected trailer')
+    return true
+  end
+
+  local function registerDepotSpare(self, row, index)
+    if not releaseConnectedTrailer(self, row) then return false end
+    table.remove(self.spareTrailers, index)
+    activateTrain(self, row.record, row.id, true)
+    return finishDepotRegistration(self, row, 'commercial_train')
+  end
+
   -- Add to rig on Your trailers: parked trailer (or dolly) index comes out behind the end of the
   -- rig, free at the base, for the haulier's or depot's fee elsewhere.
-  function c:addToRig(index)
-    local problem = self:rigAddProblem(index)
+  function c:addToRig(index, delivery)
+    local connected = connectedSpare(self, index)
+    local problem = rigAddProblem(self, index, delivery, connected)
     if problem then
       self.trailerFeedback = problem
       return false
     end
+    if connected then
+      if registerDepotSpare(self, connected, index) then return true end
+      self.trailerFeedback = 'Could not register the connected trailer. Try again in a moment.'
+      return false
+    end
     local spare = table.remove(self.spareTrailers, index)
-    local fee = self:trailerMoveFee(spare.at or 'depot')
-    if not spawnBehind(self, spare) then
+    local fee = not delivery and spare.parking and self:insideFleetDepot() and 0 or self:trailerMoveFee(spare.at or 'depot')
+    local spawned, bay, reason = spawnBehind(self, spare, delivery)
+    if not spawned then
       spare.stored = true
       table.insert(self.spareTrailers, index, spare)
-      self.trailerFeedback = 'Could not bring that trailer out. Try again in a moment. You have not been charged.'
+      self.trailerFeedback = reason or 'Could not bring that trailer out. Try again in a moment. You have not been charged.'
       return false
     end
     if fee > 0 then self:spend(fee, 'trailer_storage') end
-    self.trailerFeedback = 'Your ' .. spare.name .. ' is behind your ' .. (#self.train > 1 and self.train[#self.train - 1].t.name or self.trailer.name)
+    self.trailerFeedback = bay and ('Your ' .. spare.name .. ' is in bay ' .. bay .. '. Drive to it and hitch it.') or 'Your ' .. spare.name .. ' is behind your ' .. (#self.train > 1 and self.train[#self.train - 1].t.name or self.trailer.name)
       .. (fee > 0 and (', for ' .. dollars(fee)) or '') .. ': back up slowly and it hitches itself.'
     self:autoSaveSoon('building your road train')
     return true
@@ -1213,6 +1319,7 @@ function M.attach(c)
     end
     local name = self.train[index].t.name
     takeTrainOff(self, place, index)
+    self:homeRigEquipmentChanged('stored train equipment')
     self.trailerFeedback = 'Your ' .. name .. ' is ' .. (place == 'base' and 'at your base' or 'at the depot')
       .. (fee > 0 and (', for ' .. dollars(fee)) or '') .. '.'
     self:autoSaveSoon('parking your trailer')
@@ -1240,8 +1347,16 @@ function M.attach(c)
       if self.odometer and self.odometer.stopped and not self.odometer:stopped() then return end
       local last = self.train and #self.train > 0 and self.train[#self.train].out
       if last and not last.hitched then return end
+      local restore = self.insideDepotRigHold
+      if restore and ((restore.failures or 0) >= 4 or self.clock < (restore.retryAt or 0)) then return end
       local t = table.remove(coming, 1)
       if not spawnBehind(self, t) then
+        if restore then
+          table.insert(coming, 1, t)
+          restore.retryAt, restore.failures = self.clock + 3, (restore.failures or 0) + 1
+          restore.coupling = 'waiting for a safe trailer spawn'
+          return
+        end
         t.stored, t.at = true, self:trailerSpotFree() and 'base' or 'depot'
         self.spareTrailers = self.spareTrailers or {}
         table.insert(self.spareTrailers, t)
@@ -1254,6 +1369,7 @@ function M.attach(c)
           .. (t.at == 'base' and 'at your base' or 'at the depot') .. '.')
         return
       end
+      if restore then restore.failures = 0 end
       if #coming == 0 then
         self.trainComing = nil
         if self.load then self:applyWeight(true) end
@@ -1285,6 +1401,7 @@ function M.attach(c)
       if (a == id and b == ahead) or (b == id and a == ahead) then
         if el.out.hitched ~= attached then
           el.out.hitched = attached
+          el.out.detachedAt = not attached and self.clock or nil
           self.appliedWeight = nil
           if attached then
             el.out.awaitingHitch, el.out.settleUntil = nil, nil
@@ -1326,6 +1443,7 @@ function M.attach(c)
   local function stow(self, why, place)
     local out, t = self.trailerOut, self.trailer
     if not t or not out then return end
+    t.parkingSize = self:parkingSize(out.id) or t.parkingSize
     t.damage = self:trailerDamage()
     if t.damage <= 0 then t.damage = nil end
     if self.garage.removeVehicle then self.garage:removeVehicle(out.id) end
@@ -1350,6 +1468,65 @@ function M.attach(c)
   -- How much of the job is in the trailer: 0 when none.
   local function inTrailer(self)
     return self.load and self.load.trailerUnits or 0
+  end
+
+  function c:homeRigCancelProblem()
+    if not self.insideDepotRigHold then return 'No rig restoration is pending.' end
+    if inTrailer(self) > 0 then return 'The trailer carries freight. Finish coupling to deliver it, or abandon the job first.' end
+    if not self.odometer:stopped() or self.onFoot then return 'Stop in your career truck to store the unloaded rig.' end
+    if self.trailerReturning or self.pendingTrailerParts then return 'Wait for the equipment transition to finish.' end
+    local lead = self.trailerOut
+    local leadLinks = lead and self.depotConnections and self.depotConnections[lead.id]
+    if lead and lead.hitched or leadLinks and next(leadLinks) or #self:connectedDepotRig().physical > 0 then
+      return 'Disconnect attached equipment before storing the unloaded rig.'
+    end
+    for _, unit in ipairs(self.train or {}) do
+      local links = self.depotConnections and self.depotConnections[unit.out.id]
+      if unit.out.hitched or links and next(links) then return 'Disconnect the remaining train equipment first.' end
+    end
+    if #(self.spareTrailers or {}) + #(self.train or {}) + #(self.trainComing or {}) > M.PARKED_RECORD_LIMIT then
+      return 'No spare trailer records are available. Free a slot before storing this rig.'
+    end
+  end
+
+  function c:cancelHomeRig()
+    local problem = self:homeRigCancelProblem()
+    if problem then self.teleportFeedback = problem; return false end
+    local function store(record, out)
+      local size = out and self:parkingSize(out.id)
+      if out and (not self.garage.exists or self.garage:exists(out.id)) and not self.garage:removeVehicle(out.id) then return false end
+      local damage = (record.damage or 0) + (out and out.damage or 0)
+      record.damage, record.parkingSize = damage > 0 and damage or nil, size or record.parkingSize
+      record.stored, record.at = true, 'base'
+      return true
+    end
+    self.spareTrailers = self.spareTrailers or {}
+    local train = self.train or {}
+    for i = #train, 1, -1 do
+      local unit = train[i]
+      if not store(unit.t, unit.out) then
+        self:homeRigEquipmentChanged('partially stored')
+        self.teleportFeedback = 'A trailer could not be moved. Try storing the remaining equipment again.'
+        return false
+      end
+      table.remove(train, i)
+      self.spareTrailers[#self.spareTrailers + 1] = unit.t
+    end
+    for _, record in ipairs(self.trainComing or {}) do
+      store(record)
+      self.spareTrailers[#self.spareTrailers + 1] = record
+    end
+    self.trainComing = nil
+    if self.trailer and not self.trailer.stored and not store(self.trailer, self.trailerOut) then
+      self:homeRigEquipmentChanged('partially stored')
+      self.teleportFeedback = 'The lead trailer could not be moved. Try storing it again.'
+      return false
+    end
+    self.trailerOut, self.trailerRestored, self.appliedWeight = nil, true, nil
+    self:homeRigEquipmentChanged('cancelled and stored empty rig')
+    self:allocateDepotBays()
+    self:saveNowOrSoon('storing unfinished depot rig')
+    return true
   end
 
   -- Takes the trailer out of the world without storing it: the damage it has stays owed, and it
@@ -1389,6 +1566,11 @@ function M.attach(c)
 
   -- Why Recover rig cannot be used now, or nil.
   function c:recoverProblem()
+    if self.insideDepotRigHold and not self.insideDepotRigHold.unfrozen then
+      return 'Wait for automatic coupling or store the unloaded rig before recovery.'
+    end
+    local extended = self:depotExtraRigProblem()
+    if extended then return extended end
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived or not self.garage or not self.garage.toRoad then
       return 'Recover rig is unavailable right now.'
     end
@@ -1427,8 +1609,14 @@ function M.attach(c)
     -- Its drop onto the road is not damage (workshop.lua).
     if self.startSettle then self:startSettle(true, M.RECOVER_GRACE_SECONDS) end
     local out = self.trailerOut
-    local trailer = out and (out.hitched or inTrailer(self) > 0)
+    local trailer = out and (out.hitched or inTrailer(self) > 0 or self.insideDepotRigHold)
     if trailer then unhook(self, out) end
+    local restore = self.insideDepotRigHold
+    if restore then
+      if self.trailer and not self.trailer.stored and not self.trailerOut then self.trailerReturning = true end
+      restore.coupling = 'returned to native road recovery'
+      self:finishHomeRig(restore, 'road_recovery', 'Recovering your equipment at the road.')
+    end
     self.recoverFeedback = 'Your truck is back on the road.' .. (trailer
       and ' Stay stopped for a moment and your trailer comes back behind you.' or '')
     self.diag:event('recovered', trailer and 'with trailer' or 'truck')
@@ -1437,10 +1625,12 @@ function M.attach(c)
 
   -- Why the trailer out cannot go to place ('base' or 'depot') now, or nil.
   function c:trailerStoreProblem(place)
+    local extended = self:depotExtraRigProblem()
+    if extended then return extended end
     if not self.trailer or not self.trailerOut or not self.profile or self.error then return 'Your trailer is not out.' end
     if self.hire then return self:awayText() end
     if place == 'base' and not self:homeSpot() then return 'You need a base of operations (or a corp\'s yard) for that.' end
-    if place == 'base' and not self:trailerSpotFree() then return 'Your base already has a trailer in its spot.' end
+    if place == 'base' and not self:trailerSpotFree() and not (self.property and self.property.depot and not self.mp) then return 'Your base already has a trailer in its spot.' end
     if place ~= 'base' and place ~= 'depot' then return 'Store it at your base or the depot.' end
     local fee = self:trailerMoveFee(place)
     if fee > 0 and not self:canAfford(fee) then
@@ -1453,6 +1643,7 @@ function M.attach(c)
   -- With part of the job in the trailer it asks once first, then the whole job is lost and the
   -- abandon fee charged.
   function c:storeTrailer(place)
+    if place == 'physical' then return self:storePhysicalTrailer(false) end
     local problem = self:trailerStoreProblem(place)
     if problem then
       self.trailerFeedback = problem
@@ -1475,6 +1666,8 @@ function M.attach(c)
       lost = ' Your load is lost' .. (abandon > 0 and (' and that cost ' .. dollars(abandon)) or '') .. '.'
     end
     stow(self, 'stored', place)
+    self:homeRigEquipmentChanged('stored lead and pending train')
+    if place == 'base' and self.property and self.property.depot and not self.mp then self:allocateDepotBays() end
     self.trailerFeedback = 'Your ' .. self.trailer.name .. ' is ' .. placeName(place)
       .. (fee > 0 and (', for ' .. dollars(fee)) or '') .. '.' .. lost
     self:autoSaveSoon('storing your trailer')
@@ -1489,13 +1682,14 @@ function M.attach(c)
 
   -- Hitch from base (free there), Have it delivered (the haulier's fee away from the base) or Bring
   -- out from the depot: puts the stored trailer behind the car. Paid once it is out.
-  function c:bringOutTrailer()
+  function c:bringOutTrailer(delivery)
     local t = self.trailer
     if not t or not t.stored then return false end
     local problem = self:trailerProblem()
     local place = t.at or 'depot'
     -- After a robber chase the trailer comes back free; if it couldn't, bringing it out here is free too (thief.lua).
-    local fee = self.trailerComesFree and 0 or self:trailerMoveFee(place)
+    local bay = not delivery and t.parking and self:insideFleetDepot() and t.parking.bay
+    local fee = (bay or self.trailerComesFree) and 0 or self:trailerMoveFee(place)
     if not problem and fee > 0 and not self:canAfford(fee) then
       problem = 'Not enough money. You need ' .. dollars(fee - self.profile.progression.balance) .. ' more.'
     end
@@ -1503,15 +1697,17 @@ function M.attach(c)
       self.trailerFeedback = problem
       return false
     end
-    if not self:spawnTrailer() then
-      self.trailerFeedback = 'Could not bring your trailer out. Try again in a moment. You have not been charged.'
+    local ready, spawnProblem = self:spawnTrailer(delivery)
+    if not ready then
+      self.trailerFeedback = spawnProblem or 'Could not bring your trailer out. Try again in a moment. You have not been charged.'
       return false
     end
     if fee > 0 then self:spend(fee, 'trailer_storage') end
     self.trailerComesFree = nil
     -- A job's cargo in it goes on with it.
     self:applyWeight()
-    self.trailerFeedback = 'Your ' .. t.name .. ' is behind your car' .. (fee > 0 and (', for ' .. dollars(fee)) or '')
+    self.trailerFeedback = bay and ('Your ' .. t.name .. ' is in bay ' .. bay .. '. Drive to it and hitch it.')
+      or 'Your ' .. t.name .. ' is behind your car' .. (fee > 0 and (', for ' .. dollars(fee)) or '')
       .. ': back up to it slowly and it hitches itself.'
     self:autoSaveSoon('bringing your trailer out')
     return true
@@ -1537,7 +1733,7 @@ function M.attach(c)
 
   -- Hitch on Your trailers: uses parked trailer index and brings it out (free at the base, the
   -- haulier's or depot's fee elsewhere), while none is out.
-  function c:hitchSpareTrailer(index)
+  function c:hitchSpareTrailer(index, delivery)
     if self.trailerOut or not spareAt(self, index) then return false end
     local problem = self:trailerProblem()
     if problem then
@@ -1545,12 +1741,16 @@ function M.attach(c)
       return false
     end
     if not self:switchTrailer(index) then return false end
-    return self:bringOutTrailer()
+    if self:bringOutTrailer(delivery) then return true end
+    self.trailer, self.spareTrailers[index] = self.spareTrailers[index], self.trailer
+    return false
   end
 
   -- Why Swap cannot be pressed for parked trailer index now, or nil: at the base, the trailer out
   -- parks and that one comes out, both for free.
   function c:trailerSwapProblem(index)
+    local extended = self:depotExtraRigProblem()
+    if extended then return extended end
     local spare = spareAt(self, index)
     if not spare or spare.at ~= 'base' then return 'That trailer is not at your base.' end
     if not self.trailerOut then return 'Your trailer is not out.' end
@@ -1601,6 +1801,7 @@ function M.attach(c)
       self.trailerFeedback = 'Press Confirm sale to sell your ' .. t.name .. ' for ' .. dollars(price) .. '.'
       return false
     end
+    if not self:dropDepotAsset(t) then return false end
     self:addMoney(price)
     self:cashSound()
     self.trailer, self.sellArmed = table.remove(self.spareTrailers or {}, 1), false
@@ -1625,6 +1826,7 @@ function M.attach(c)
       self.trailerFeedback = 'Press Confirm sale to sell your ' .. t.name .. ' for ' .. dollars(price) .. '.'
       return false
     end
+    if not self:dropDepotAsset(t) then return false end
     self:addMoney(price)
     self:cashSound()
     table.remove(self.spareTrailers, index)
@@ -1662,8 +1864,236 @@ function M.attach(c)
     return true
   end
 
+  function c:connectedDepotRig(describe)
+    local truck = self.ownedParts and self.ownedParts.id
+    local graph = self.depotConnections or {}
+    local seen, queue, parts, extra, commercial, missing = {}, {}, {}, {}, {}, {}
+    if truck then seen[truck], queue[1] = true, truck end
+    for _, id in ipairs(queue) do
+      for other in pairs(graph[id] or {}) do
+        if not seen[other] then seen[other] = true; queue[#queue + 1] = other; parts[#parts + 1] = other end
+      end
+    end
+    local chain = {}
+    if self.trailerOut then chain[1] = self.trailerOut end
+    for _, el in ipairs(self.train or {}) do chain[#chain + 1] = el.out end
+    local prior = truck
+    for _, out in ipairs(chain) do
+      if out.hitched and prior then
+        commercial[out.id] = true
+        if graph[prior] and not graph[prior][out.id] then missing[#missing + 1] = out.id end
+      else
+        missing[#missing + 1] = out.id
+      end
+      prior = out.id
+    end
+    local pending = {}
+    for _, id in ipairs(parts) do
+      if not commercial[id] then
+        local row = self:depotAssetByObject(id)
+        local rejected = self.depotLastCouplingRejection
+        local owned = row and row.record.model and row.record.stored
+        if owned and not (rejected and rejected.id == id) then pending[#pending + 1] = id
+        else extra[#extra + 1] = id end
+      end
+    end
+    table.sort(parts); table.sort(extra); table.sort(pending)
+    local rig = { truck = truck, physical = parts, commercial = commercial, extra = extra, pending = pending, missing = missing,
+      last = self.depotLastCoupling, graph = graph }
+    if describe then
+      rig.capacityByObject = {}
+      for _, out in ipairs(chain) do
+        if commercial[out.id] then rig.capacityByObject[out.id] = out.space or {} end
+      end
+      rig.truckAsset = self.depotActiveCarId
+      rig.complete = #missing == 0
+      rig.lastRejected = self.depotLastCouplingRejection
+    end
+    return rig
+  end
+
+  function c:forgetDepotCouplers(id)
+    local graph = self.depotConnections
+    if not graph or not graph[id] then return end
+    for port in pairs(graph[id]) do if graph[port] then graph[port][id] = nil end end
+    graph[id] = nil
+  end
+
+  function c:depotExtraRigProblem()
+    if self.mp or not self.property or not self.property.depot then return end
+    local rig = self:connectedDepotRig()
+    if #rig.extra > 0 then
+      return 'Disconnect non-commercial equipment before using this action. It can be towed but carries no career freight.'
+    end
+    if #rig.pending > 0 then return 'Wait for the connected owned equipment to register for freight.' end
+  end
+
+  local function reconcileNextAttachment(self)
+    local truck = self.ownedParts.id
+    local lead, ambiguity = ownedAttachment(self, truck)
+    local out, train = self.trailerOut, self.train or {}
+    local row = lead
+    if not row and not ambiguity then row, ambiguity = ownedAttachment(self, depotTrainTail(self)) end
+    if not row then
+      if ambiguity then self.depotLastCouplingRejection = { reason = ambiguity } end
+      return false
+    end
+    local record, index = row.record
+    for i, t in ipairs(self.spareTrailers or {}) do if t == record then index = i; break end end
+    local function reject(why)
+      self.depotLastCoupling = { id = row.id, reason = why }
+      self.depotLastCouplingRejection = self.depotLastCoupling
+      return false
+    end
+    if not lead then
+      if not index then return reject('This trailer is not available in Your trailers.') end
+      local problem = rigAddProblem(self, index, false, row)
+      if problem then return reject(problem) end
+      if registerDepotSpare(self, row, index) then return true end
+      return reject('The parked trailer could not be activated.')
+    end
+    if not index and self.trailer ~= record then return reject('This trailer is not available in Your trailers.') end
+    if inTrailer(self) > 0 then return reject('Deliver the loaded trailer before changing commercial equipment.') end
+    local hitch = M.hitchOf(record.model, record.config)
+    if M.isDolly(record.model) or hitch and not M.hitches(self.ownedParts)[hitch] then
+      return reject('This is not a compatible lead trailer.')
+    end
+    if out then
+      if out.hitched or #train > 0 or self.trainComing then return reject('Disconnect the previous commercial rig before swapping.') end
+      local connected = (self.depotConnections or {})[out.id]
+      if connected and next(connected) then return reject('Disconnect the previous trailer before swapping.') end
+      if not self:storeTrailer('physical') then return reject(self.trailerFeedback or 'Park the old trailer in a bay first.') end
+    end
+    if not releaseConnectedTrailer(self, row) then return reject('The parked trailer could not be activated.') end
+    if index then
+      if self.trailer then self.spareTrailers[index] = self.trailer else table.remove(self.spareTrailers, index) end
+    end
+    self.trailer = record
+    activateLead(self, record, row.id, true)
+    self.foreignTrailer = nil
+    return finishDepotRegistration(self, row, 'commercial_lead')
+  end
+
+  function c:reconcileDepotCoupling()
+    if not self.arrived or not self:insideFleetDepot() or not self.depot.verified or self.onFoot
+        or not self.ownedParts or self:trailerProblem(true) or self.trailerReturning or self.insideDepotRigHold
+        or self.pendingFreightTake then return end
+    local changed
+    for _ = 1, M.TRAIN_BEHIND + 1 do
+      if not reconcileNextAttachment(self) then break end
+      changed = true
+    end
+    return changed
+  end
+
+  local function physicalStoreProblem(self, out, automatic)
+    if not out or out.hitched then return 'Disconnect the trailer before parking.' end
+    local links = self.depotConnections and self.depotConnections[out.id]
+    if links and next(links) then return 'Disconnect the equipment around this trailer first.' end
+    if inTrailer(self) > 0 then return 'This trailer is required for your active delivery.' end
+    if self.pendingFreightTake or self.trainComing or self.trailerReturning or automatic and self.insideDepotRigHold then
+      return 'Wait for the freight or equipment transition to finish.'
+    end
+    return self:trailerProblem(automatic)
+  end
+
+  local function parkPhysicalTrailer(self, record, out, parking)
+    local prior = record.parking
+    record.parking = parking
+    if not self:adoptDepotAsset(record, out.id) then
+      record.parking = prior
+      return false
+    end
+    local damage = (record.damage or 0) + (out.damage or 0)
+    record.damage, record.stored, record.at = damage > 0 and damage or nil, true, 'base'
+    record.assetId, record.parkingSize = parking.id, self:parkingSize(out.id) or record.parkingSize
+    return true
+  end
+
+  function c:storePhysicalTrailer(automatic, tailOnly)
+    local train = self.train or {}
+    local tail = train[#train]
+    if tailOnly and not tail then return false end
+    local out = tail and tail.out or self.trailerOut
+    local record = tail and tail.t or self.trailer
+    if not record then return false end
+    local problem = physicalStoreProblem(self, out, automatic)
+    if tail and #(self.spareTrailers or {}) >= M.PARKED_RECORD_LIMIT then problem = 'No spare trailer records are available.' end
+    local parking
+    if not problem then parking, problem = self:findDepotParking(out.id, 'trailer', record.assetId, automatic) end
+    if problem then
+      if not automatic then self.trailerFeedback = problem end
+      return false
+    end
+    if not parkPhysicalTrailer(self, record, out, parking) then
+      self.trailerFeedback = 'Could not secure the trailer in that bay.'
+      return false
+    end
+    if tail then
+      table.remove(train)
+      self.spareTrailers = self.spareTrailers or {}
+      table.insert(self.spareTrailers, record)
+    else
+      self.trailerOut = nil
+    end
+    self.storeArmed, self.appliedWeight, self.trailerFeedback = false, nil, nil
+    self.depotParkingCandidate, self.depotBayGuide = nil, nil
+    self:homeRigEquipmentChanged('parked equipment in ' .. parking.bay)
+    self:applyWeight(true)
+    self:showFlash('trailer_stored', 'Trailer stored', record.name .. '\nParking bay ' .. parking.bay)
+    self:saveNowOrSoon('parking your trailer')
+    return true
+  end
+
+  function c:watchDepotTrailerParking()
+    local train = self.train or {}
+    local tail = train[#train]
+    local out = tail and tail.out or self.trailerOut
+    local record = tail and tail.t or self.trailer
+    local bay, unit
+    if not self.mp and self.property and self.property.depot and out and record and not out.hitched
+        and out.detachedAt and self.clock - out.detachedAt >= 2
+        and (not self.garage.exists or self.garage:exists(out.id)) then
+      local eligible, _, _, geometry = self:depotParkingEligibility(out.id, record.assetId, true)
+      bay, unit = eligible, geometry
+    end
+    if not bay then self.depotParkingCandidate, self.depotParkingRestriction = nil, nil; return end
+    local candidate = self.depotParkingCandidate
+    if not candidate or candidate.id ~= out.id or candidate.bay ~= bay.id then
+      candidate = { id = out.id, bay = bay.id, since = self.clock }
+      self.depotParkingCandidate = candidate
+    end
+    if self.clock - candidate.since < 4 then return end
+    local truck = self.ownedParts and self.garage:depotVehicleGeometry(self.ownedParts.id)
+    if not truck then self.depotParkingRestriction = 'Waiting for the active truck position.'; return end
+    local gap = math.sqrt((truck.cx - unit.cx)^2 + (truck.cy - unit.cy)^2)
+    local clearance = math.max(10, truck.halfLength + unit.halfLength + 3)
+    candidate.truckDistance, candidate.requiredDistance = gap, clearance
+    if gap < clearance then return end
+    local problem = physicalStoreProblem(self, out, true)
+    if problem then
+      self.depotParkingRestriction = problem
+      if inTrailer(self) > 0 and not out.storageWarned then
+        out.storageWarned = true
+        self:showFlash('cancelled', 'Trailer cannot be stored', problem)
+      end
+      return
+    end
+    if self:storePhysicalTrailer(true) then self.depotParkingRestriction = nil end
+  end
+
   -- Called by the game's coupler hooks: a and b are the two vehicles' ids.
   function c:couplerChanged(a, b, attached)
+    if a and b and a ~= b and not self.mp then
+      self.depotConnections = self.depotConnections or {}
+      local graph = self.depotConnections
+      graph[a], graph[b] = graph[a] or {}, graph[b] or {}
+      graph[a][b], graph[b][a] = attached and true or nil, attached and true or nil
+      if not next(graph[a]) then graph[a] = nil end
+      if not next(graph[b]) then graph[b] = nil end
+    end
+    self:depotFleetCoupled(a, b, attached)
+    if attached and self.trailerOut and (a == self.trailerOut.id or b == self.trailerOut.id) then self.depotBayGuide = nil end
     if a ~= b and trainCoupler(self, a, b, attached) then return end
     local carId = self.ownedParts and self.ownedParts.id
     if carId == nil or a == b or (a ~= carId and b ~= carId) then return end
@@ -1672,6 +2102,7 @@ function M.attach(c)
     if out and other == out.id then
       if out.hitched ~= attached then
         out.hitched = attached
+        out.detachedAt, out.storageWarned = not attached and self.clock or nil, nil
         self.appliedWeight = nil
         -- The hitch jolts it as it couples: it settles from here, keeping the damage it has.
         if attached then
@@ -1688,6 +2119,30 @@ function M.attach(c)
 
   -- Called every tick: brings a saved trailer back out once the car is back, checks the trailer
   -- is still in the world and reads its damage.
+  function c:watchDepotTrailerCleanup()
+    local out, record = self.trailerOut, self.trailer
+    if self.mp or not out or not record or out.hitched or self.insideDepotRigHold or self.trailerReturning or self.trainComing
+        or (self.train and #self.train > 0) or (self.load and self.load.trailerUnits or 0) > 0 or self.pendingTrailerParts
+        or not self.depot or not self.depot.distance or self.depot.distance < 380 or not self.depot.frame
+        or not self.garage.depotVehicleGeometry or not self.property or not self.property.depot then return end
+    local graph = self.depotConnections and self.depotConnections[out.id]
+    local active = self.lastSample and self.lastSample.vehicle
+    if graph and next(graph) or active and active.id == out.id or not out.detachedAt
+        or self.clock - out.detachedAt < 10 or self.pendingFreightTake then return end
+    local position = self.garage:depotVehicleGeometry(out.id)
+    if not position or position.speed > 0.12 then return end
+    local x, y = depotLayout.localPoint(self.depot.frame, position.cx, position.cy)
+    local data = self.property.depot
+    if not depotLayout.contains(depotLayout.rectangles(data.bays, depotLayout.savedDesign(data)), x, y, 0) then return end
+    local size, damage = self:parkingSize(out.id), self:trailerDamage()
+    if not self.garage:removeVehicle(out.id) then return end
+    self.trailerOut, self.appliedWeight = nil, nil
+    record.stored, record.at, record.damage, record.parkingSize = true, 'base', damage > 0 and damage or nil, size or record.parkingSize
+    self.depotLastCleanup = { id = out.id, asset = record.assetId, bay = record.parking and record.parking.bay }
+    self:allocateDepotBays()
+    self:autoSaveSoon('returning the inactive depot trailer')
+  end
+
   function c:watchTrailer()
     local t = self.trailer
     if not t or not self.garage then return end
@@ -1706,8 +2161,16 @@ function M.attach(c)
       -- down as the terrain loads): the trailer comes out behind it once it stands where it stays.
       if self.settleUntil and (self.clock or 0) < self.settleUntil then return end
       -- A trailer saved out comes back behind the car, once; if it cannot, it is stored.
+      local restore = self.insideDepotRigHold
+      if restore and ((restore.failures or 0) >= 4 or self.clock < (restore.retryAt or 0)) then return end
       self.trailerRestored = true
-      if self:spawnTrailer() then self:applyWeight()
+      if self:spawnTrailer() then
+        if restore then restore.failures = 0 end
+        self:applyWeight()
+      elseif restore then
+        self.trailerRestored = false
+        restore.retryAt, restore.failures = self.clock + 3, (restore.failures or 0) + 1
+        restore.coupling = 'waiting for a safe trailer spawn'
       else t.stored, t.at = true, fallbackPlace(self) end
       return
     end
@@ -1828,6 +2291,10 @@ function M.attach(c)
 
   -- Why the job cannot be delivered for the trailer, or nil.
   function c:trailerDeliveryProblem()
+    if (self.load and self.load.trailerUnits or 0) > 0 and self.property and self.property.depot
+        and #self:connectedDepotRig().missing > 0 then
+      return 'Reconnect the registered trailer chain carrying this load before delivering.'
+    end
     if inTrailer(self) > 0 and not (self.trailerOut and self.trailerOut.hitched) then
       return 'Hitch your trailer first: part of the load is in it.'
     end
@@ -1845,6 +2312,8 @@ function M.attach(c)
 
   -- Why Save cannot keep the trailer as it is, or nil.
   function c:trailerSaveProblem()
+    local extended = self:depotExtraRigProblem()
+    if extended then return extended, 'unregistered_rig' end
     if self.pendingTrailer then return 'Buy or undo the trailer on the Garage tab before saving.' end
     if self.pendingTrailerParts then return 'Pay for or undo your trailer parts on the Garage tab before saving.' end
     if self.trailerOut and not self.trailerOut.hitched then
@@ -1861,7 +2330,7 @@ function M.attach(c)
     local list = {}
     local function keep(t, damage)
       list[#list + 1] = { model = t.model, config = t.config, name = t.name, paid = t.paid, maxKg = t.maxKg,
-        damage = damage and damage > 0 and math.min(9007199254740991, damage) or nil, stored = false }
+        damage = damage and damage > 0 and math.min(9007199254740991, damage) or nil, stored = false, assetId = t.assetId, parking = t.parking, parkingSize = t.parkingSize }
     end
     for _, el in ipairs(self.train or {}) do keep(el.t, (el.t.damage or 0) + (el.out.damage or 0)) end
     for _, t in ipairs(self.trainComing or {}) do keep(t, t.damage) end
@@ -1875,7 +2344,7 @@ function M.attach(c)
     local damage = self:trailerDamage()
     return { model = t.model, config = t.config, name = t.name, paid = t.paid, maxKg = t.maxKg,
       damage = damage > 0 and math.min(9007199254740991, damage) or nil, stored = t.stored == true,
-      at = t.stored and t.at or nil }
+      at = t.stored and t.at or nil, assetId = t.assetId, parkingSize = t.parkingSize, parking = t.parking }
   end
 
   -- The parked trailers as Save keeps them, or nil when there are none.
@@ -1883,7 +2352,7 @@ function M.attach(c)
     local list = {}
     for _, t in ipairs(self.spareTrailers or {}) do
       list[#list + 1] = { model = t.model, config = t.config, name = t.name, paid = t.paid, maxKg = t.maxKg, damage = t.damage,
-        stored = true, at = t.at or 'depot' }
+        stored = true, at = t.at or 'depot', assetId = t.assetId, parkingSize = t.parkingSize, parking = t.parking }
     end
     return #list > 0 and list or nil
   end
@@ -1893,7 +2362,22 @@ function M.attach(c)
     local t, out = self.trailer, self.trailerOut
     local problem = self:trailerProblem()
     local balance = self.profile and self.profile.progression.balance or 0
+    local rig = not self.mp and self.property and self.property.depot and self:connectedDepotRig()
+    local extended
+    if rig then
+      if #rig.extra > 0 then
+        local rejected = self.depotLastCouplingRejection
+        if rejected then
+          for _, id in ipairs(rig.extra) do if id == rejected.id then extended = rejected.reason; break end end
+        end
+        extended = extended or 'Extra connected equipment can be towed but adds no commercial cargo or pay.'
+      elseif #rig.pending > 0 then
+        extended = self.depotLastCouplingRejection and self.depotLastCouplingRejection.reason
+          or 'Connected owned equipment is awaiting freight registration.'
+      end
+    end
     local view = { feedback = self.trailerFeedback, problem = problem, open = self.trailersOpen == true,
+      extended = extended,
       foreign = self.foreignTrailer ~= nil and not (out and out.id == self.foreignTrailer),
       base = self:homeSpot() ~= nil, atBase = self:homeSpot() ~= nil and self:atHome() or false,
       spotFree = self:trailerSpotFree(), depotFee = M.DEPOT_FEE, allowed = self:trailersAllowed() }
@@ -1908,13 +2392,22 @@ function M.attach(c)
         loaded = inTrailer(self) > 0, returning = self.trailerReturning == true and not out,
       }
       local free = not self.hire
+      view.bay = t.parking and t.parking.bay
+      view.bayStatus = self:depotAssetIssue(t)
+      view.bayAdvice = out and self:depotBayFeedback(out.id)
+      view.physicalDepot = self:insideFleetDepot()
       if out then
+        local train = self.train or {}
+        local last = train[#train]
+        view.physicalPark = view.physicalDepot and physicalStoreProblem(self, last and last.out or out, false) == nil
         view.parkAllowed = free and view.atBase and view.spotFree
         view.sendAllowed = free and view.base and not view.atBase and view.spotFree and self:trailerStoreProblem('base') == nil
         view.depotAllowed = free and self:trailerStoreProblem('depot') == nil
       else
-        view.bringOutFee = self.trailerComesFree and 0 or self:trailerMoveFee(view.owned.at)
+        view.bringOutFee = (view.physicalDepot and view.bay or self.trailerComesFree) and 0 or self:trailerMoveFee(view.owned.at)
         view.bringOutAllowed = problem == nil and view.bringOutFee <= balance
+        view.deliveryFee = self.trailerComesFree and 0 or self:trailerMoveFee(view.owned.at)
+        view.deliveryAllowed = view.physicalDepot and view.bay and problem == nil and view.deliveryFee <= balance
       end
       view.storeArmed = self.storeArmed or nil
       view.sellAllowed = t.stored == true
@@ -1926,22 +2419,27 @@ function M.attach(c)
       for i, spare in ipairs(self.spareTrailers or {}) do
         local at = spare.at or 'depot'
         local row = { index = i, name = spare.name, paid = spare.paid, at = at, sale = spareSale(spare),
-          sellArmed = self.spareSellArmed == i }
+          sellArmed = self.spareSellArmed == i, bay = spare.parking and spare.parking.bay, bayStatus = self:depotAssetIssue(spare) }
         if out then
           row.swapShown = at == 'base' and view.atBase
           row.swapAllowed = row.swapShown and self:trailerSwapProblem(i) == nil
           row.swapArmed = self.storeArmed == 'swap' .. i
         else
-          row.hitchFee = self:trailerMoveFee(at)
+          row.hitchFee = view.physicalDepot and row.bay and 0 or self:trailerMoveFee(at)
           row.hitchAllowed = problem == nil and row.hitchFee <= balance
+          row.deliveryFee = self.trailerComesFree and 0 or self:trailerMoveFee(at)
+          row.deliveryAllowed = view.physicalDepot and row.bay and problem == nil and row.deliveryFee <= balance
         end
         -- Add to rig: behind the lead trailer while it is out and hitched.
         row.dolly = M.isDolly(spare.model) or nil
         if out and out.hitched then
           row.rigShown = true
-          row.rigFee = self:trailerMoveFee(at)
-          row.rigProblem = self:rigAddProblem(i)
+          local connected = connectedSpare(self, i)
+          row.rigFee = (connected or view.physicalDepot and row.bay) and 0 or self:trailerMoveFee(at)
+          row.rigProblem = rigAddProblem(self, i, false, connected)
           row.rigAllowed = row.rigProblem == nil
+          row.rigDeliveryFee = self:trailerMoveFee(at)
+          row.rigDeliveryAllowed = not connected and view.physicalDepot and row.bay and self:rigAddProblem(i, true) == nil
         end
         view.spares[i] = row
       end
@@ -2019,7 +2517,8 @@ function M.clean(t)
   -- which still names the .pc it was sold as; what was paid includes its parts.
   local config = t.config
   return { model = t.model, config = config, name = t.name, paid = t.paid, maxKg = t.maxKg, damage = t.damage,
-    stored = stored, at = stored and t.at or nil }
+    stored = stored, at = stored and t.at or nil, assetId = depotFleet.identity(t.assetId),
+    parking = depotFleet.clean(t.parking), parkingSize = depotFleet.cleanSize(t.parkingSize) }
 end
 
 return M

@@ -276,6 +276,8 @@ function M.new(deps)
 
   function c:reload()
     if self.freight then self.freight:clear() end
+    self:clearDepotFleet()
+    if self.depot then self.depot:clear() end
     self.freightGpsPending = nil
     self.freightBoards, self.freightOrigin, self.pendingFreightTake, self.freightRoadFailures = {}, nil, nil, {}
     self.freightOriginSelected = nil
@@ -323,6 +325,9 @@ function M.new(deps)
     -- The trailers owned: one saved out comes back behind the car once it is back (watchTrailer). The
     -- others are parked (Your trailers); an older save kept one as spareTrailer.
     self.trailer = self.profile and trailers.clean(self.profile.trailer) or nil
+    self.depotActiveCarId = self.profile and self.profile.vehicle and self.profile.vehicle.assetId
+    self.depotActiveCarBay = self.profile and self.profile.vehicle and self.profile.vehicle.parking
+    self.depotParkingSerial, self.depotVehicleSwitch = 0, nil
     self.spareTrailers = {}
     for _, raw in ipairs(self.profile and self.profile.spareTrailers or { self.profile and self.profile.spareTrailer }) do
       local t = trailers.clean(raw)
@@ -334,6 +339,7 @@ function M.new(deps)
     self.pendingTrailerParts, self.pendingTrailer, self.trailerPick, self.truckBack = nil, nil, nil, nil
     -- The road train behind the lead trailer comes back behind it once it is out and hitched.
     self.train, self.trainComing = {}, nil
+    self.depotConnections, self.depotLastCoupling, self.depotLastCouplingRejection = nil, nil, nil
     for _, raw in ipairs(self.profile and self.profile.train or {}) do
       local t = trailers.clean(raw)
       if t then self.trainComing = self.trainComing or {}; self.trainComing[#self.trainComing + 1] = t end
@@ -414,6 +420,8 @@ function M.new(deps)
     self.creationBase = location.copy(self.profile and self.profile.base or self.unsavedBase
       or (self.configuration and self.configuration.base))
     self.startupTarget = location.copy(self.profile and not self.profile.atStart and self.profile.resume or self.creationBase)
+    self.manualSaveStatus, self.selectorVehicle, self.vehicleEvent = nil, nil, nil
+    self:prepareDepotResume()
     if self.startupTarget then
       self.diag:event('target', self.mode .. ':' .. string.format('%.8f,%.8f', self.startupTarget.latitude, self.startupTarget.longitude))
     end
@@ -439,7 +447,7 @@ function M.new(deps)
       self.teleportFeedback = 'Teleporting is not available. Copy the coordinates into the BeamNG.Earth map instead.'
       return false
     end
-    local name = self.mode == 'start' and ('Worldwide Trucking: ' .. (self:startTown() or 'start')) or 'Worldwide Trucking: last save'
+    local name = self.mode == 'start' and ('Worldwide Trucking: ' .. (self:startTown() or 'start')) or (self.depotResume and not self.arrived and 'Worldwide Trucking: depot approach' or 'Worldwide Trucking: last save')
     local ok, why, detail = self.adapter:teleport(self.startupTarget, name)
     self.diag:event('teleport_to_resume', ok and 'requested' or (tostring(why) .. ':' .. tostring(detail or '')), ok and 'I' or 'W')
     if not ok then
@@ -448,7 +456,8 @@ function M.new(deps)
       return false
     end
     self.teleportAskedAt = self.clock
-    self.teleportFeedback = 'Teleporting. The terrain takes a few seconds to load.'
+    self.teleportFeedback = self.depotResume and 'Going to the depot approach. Your truck returns once the slab is ready.'
+      or 'Teleporting. The terrain takes a few seconds to load.'
     return true
   end
 
@@ -856,6 +865,7 @@ function M.new(deps)
 
   function c:endMission()
     if self.freight then self.freight:clear() end
+    if self.depot then self.depot:clear() end
     self.whereSent, self.whereAt = nil, nil
     self.hudSeen, self.hudMissingFor, self.hudSent = nil, nil, nil
     self.mayday, self.maydayRun, self.maydayClaim, self.maydayFeedback = nil, nil, nil, nil
@@ -974,6 +984,7 @@ function M.new(deps)
   -- Puts the load's weight on the car, when it changed or the car respawned. A fluid load pours
   -- into the tank, so it sloshes.
   function c:applyWeight(force)
+    if self.insideDepotRigHold then return end
     -- The load waits in the car while the player flies a helicopter or is on foot.
     if not self.cargo or self.hire or self.onFoot then return end
     -- The job's truck parked for a robber chase keeps its load: none of it goes on the chase car (thief.lua).
@@ -1951,7 +1962,8 @@ function M.new(deps)
   function c:checkArrival(sample)
     if not self.arrived and self.startupTarget then
       local away = location.distance(sample, self.startupTarget)
-      if away and away <= self.configuration.resumeRadiusMetres then
+      local repositioning = self.depotResume and self.depotResume.mode == 'placing_home'
+      if away and (repositioning or away <= self.configuration.resumeRadiusMetres) and self:depotArrivalReady(sample) then
         self.arrived = true
         self.odometer:reset()
         -- Usually by Earth's teleport, which can leave the free camera on.
@@ -1961,7 +1973,10 @@ function M.new(deps)
           self:showFlash('delivered', self:named('Welcome to ' .. (town or 'your start')):upper(),
             'Your starter car needs a radiator: press Buy parts on the Garage tab, fit one, then pay there.')
         else
-          self:showFlash('delivered', self:named('Welcome back'):upper(), 'You are where you last saved.'
+          self:showFlash('delivered', self:named('Welcome back'):upper(),
+            (self.depotResume and self.depotResume.mode == 'exterior'
+              and ((self.depotResume.reason or '') .. ' Your truck resumed at a clear depot entrance.')
+              or self.insideDepotRigHold and 'Restoring your saved rig in the depot assembly lane.' or 'You are where you last saved.')
             .. (self.refunded and (' Buying cargo has been replaced by job boards, so the cargo you bought was taken off and its '
               .. dollars(self.refunded) .. ' refunded. Find a job on the Town tab.') or ''))
         end
@@ -2005,6 +2020,7 @@ function M.new(deps)
 
   -- Why taking or delivering a job at this place is not possible now, or nil when it is.
   function c:tradeProblem(place, allowOnFoot)
+    if self.insideDepotRigHold then return 'Finish restoring the depot rig before handling freight.' end
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived then return 'Jobs are unavailable right now.' end
     if self.hire then return self:awayText() end
     if self.onFoot and not allowOnFoot then return ON_FOOT end
@@ -3313,10 +3329,11 @@ function M.new(deps)
     if self.onFoot and not wasOnFoot then
       local s = self.lastSample
       self.footCar = s and s.valid and location.valid(s) and location.copy(s) or nil
+      self.footCarId = s and s.vehicle and s.vehicle.id or nil
     elseif wasOnFoot and not self.onFoot then
       -- Back in the car after the walker teleported: the car never moved, so the step from the walker to it is no teleport.
       if self.footJumped then self.odometer:reset(); self.lastDriven = nil end
-      self.footCar, self.footBackAt, self.footFeedback, self.footJumped = nil, nil, nil, nil
+      self.footCar, self.footCarId, self.footBackAt, self.footFeedback, self.footJumped = nil, nil, nil, nil, nil
     end
     if self.onFoot then self.loadWeightAt = nil end
     if self.loadWeightAt and self.clock >= self.loadWeightAt then
@@ -3354,6 +3371,7 @@ function M.new(deps)
     self:watchCommission()
     self:watchReward()
     self:watchCorp()
+    self:watchDepot(sample)
     self:watchTurf()
     self:reportWhere(sample)
     self:reportLive(sample)
@@ -3367,6 +3385,8 @@ function M.new(deps)
     self:watchCamera()
     self:watchTrailer()
     self:watchTrain()
+    self:watchHomeRig()
+    self:reconcileDepotCoupling()
     self:watchTrailerBill()
     self:watchTrailerPick()
     self:afterRespawn()
@@ -3377,6 +3397,7 @@ function M.new(deps)
     if self.freight and (sample.valid or self.mp or self.hire or not self.arrived) then
       local current = not self.mp and self.state == 'READY' and self.arrived and not self.hire
         and sample.valid and sample or nil
+      self.freight:setOwnedDepot(not self.mp and self.property and self.property.depot and self.property or nil, self.playerName)
       self.freight:update(current, current and self:freightTownHere(self:here()), self.clock, self.load,
         self.freightOriginSelected and self.freightOrigin)
       local _, access = self:jobDropSpot(true)
@@ -3954,7 +3975,8 @@ function M.new(deps)
     elseif self.state == 'ERROR' then
       status = errorMessages[self.error] or errorMessages.internal_error
     elseif self.state == 'READY' and not self.arrived then
-      status = goMessages[(self.mode == 'start' and not resume) and 'choose' or self.mode]
+      status = self.depotResume and 'Resume at the depot approach. Your saved truck waits until the foundation has collision.'
+        or goMessages[(self.mode == 'start' and not resume) and 'choose' or self.mode]
     elseif self.state == 'READY' then
       status = nil
     elseif not status then status = messages.position_invalid end
@@ -3962,7 +3984,7 @@ function M.new(deps)
     local label = labels[self.state]
     local startTown = self:startTown()
     if self.state == 'READY' and not self.arrived then
-      if self.mode == 'resume' then label = 'GO TO YOUR LAST SAVE'
+      if self.mode == 'resume' then label = self.depotResume and 'GO TO YOUR DEPOT APPROACH' or 'GO TO YOUR LAST SAVE'
       elseif resume then label = 'GO TO ' .. (startTown or 'YOUR START'):upper()
       else label = 'CHOOSE WHERE YOU START' end
     end
@@ -4041,6 +4063,9 @@ function M.new(deps)
       desert = self:desertView(),
       raiderCaught = self:raiderCaughtView(), desertDone = self:desertDoneView(),
       tradeFeedback = self.tradeFeedback,
+      depotRigWaiting = self.insideDepotRigHold and self.teleportFeedback,
+      depotRigCancel = self.insideDepotRigHold and { reason = self:homeRigCancelProblem() } or nil,
+      depotRigRetry = self.insideDepotRigHold and ((self.insideDepotRigHold.failures or 0) >= 4 or self.insideDepotRigHold.unfrozen) or false,
       fuelFeedback = self.fuelFeedback,
       flash = flashShown and { kind = self.flash.kind, title = self.flash.title, text = self.flash.text } or nil,
       repairQuoteAllowed = active and self.garage ~= nil and not self.hire and not self.onFoot and not (self.desertLoad and self:desertLoad()),
@@ -4083,7 +4108,8 @@ function M.new(deps)
       keepCarAllowed = self:keepCarAllowed(),
       revertCarAllowed = self.pendingCar ~= nil,
       carFeedback = self.carFeedback,
-      saveAllowed = self.state == 'READY' and self.arrived and not self.stranded and not self.booking and not self.hire and not self.onFoot,
+      saveAllowed = self:saveProblem() == nil,
+      saveProblem = self:saveProblem(), manualSaveStatus = self.manualSaveStatus,
       heli = self:heliView(current), beacon = self:beaconView(current),
       shipping = self:shippingView(current),
       mayday = self:maydayView(current),
@@ -4199,61 +4225,55 @@ function M.new(deps)
     return saved
   end
 
-  function c:manualSave()
-    if self.state ~= 'READY' or not self.profile or self.error then
-      self.feedback = 'Save is unavailable right now. Check the status above.'
-      self.diag:event('manual_save_rejected', tostring(self.state), 'W')
-      return false
-    end
-    -- Until the player reaches the resume point they are not in their own car, so a Save would
-    -- replace the saved car and location with the stand-in vehicle and wherever it is.
-    if self.stranded or self.booking then
-      self.feedback = self.stranded and 'Pay for the relocation in the pop-up, or go back to where you teleported from, before saving.'
-        or 'Teleport to your relocation booking, or cancel it, before saving.'
-      self.diag:event('manual_save_rejected', self.stranded and 'stranded' or 'booking', 'W')
-      return false
-    end
-    if self:awayFromJob() then
-      self.feedback = 'Press Back to your job before saving: your job is waiting where you left it.'
-      self.diag:event('manual_save_rejected', 'thief_chase', 'W')
-      return false
-    end
+  function c:saveProblem()
+    if self.insideDepotRigHold then return 'Wait for the saved rig to finish coupling.', 'depot_rig_restoring' end
+    if self.state ~= 'READY' or not self.profile or self.error then return 'Check the career status before saving.', 'career_unavailable' end
+    if self.stranded then return 'Pay for the relocation or return to where you left before saving.', 'stranded' end
+    if self.booking then return 'Teleport to your relocation booking or cancel it before saving.', 'booking' end
+    if self:awayFromJob() then return 'Press Back to your job before saving.', 'thief_chase' end
     if self.hire then
-      self.feedback = self.hire.trial and 'Press Back to my car on the Time Trials tab before saving: Save keeps your car, not the race car.'
-        or self.hire.sightseeing and 'Press Return to your job before saving: Save keeps your car, not the sightseeing car.'
-        or 'Press Back to my car on the Heli tab before saving: Save keeps your car, not the helicopter.'
-      self.diag:event('manual_save_rejected', 'heli', 'W')
-      return false
+      return self.hire.sightseeing and 'Press Return to your job before saving.'
+        or self.hire.trial and 'Press Back to my car on the Time Trials tab before saving.'
+        or 'Press Back to my car on the Heli tab before saving.', 'temporary_vehicle'
     end
-    if self.onFoot then
-      self.feedback = 'Get back in your car before saving.'
-      self.diag:event('manual_save_rejected', 'on_foot', 'W')
-      return false
-    end
-    if not self.arrived then
-      self.feedback = 'Go to the coordinates above before saving.'
-      self.diag:event('manual_save_rejected', 'not_arrived', 'W')
-      return false
-    end
-    local trailerProblem = self:trailerSaveProblem()
-    if trailerProblem then
-      self.feedback = trailerProblem
-      self.diag:event('manual_save_rejected', 'trailer_unhitched', 'W')
-      return false
+    if self.onFoot then return 'Get back in your car before saving.', 'on_foot' end
+    if not self.arrived then return 'Reach the resume point and wait for your vehicle before saving.', 'not_arrived' end
+    if self.depotVehicleSwitch and not self:carArrived() then return 'Wait for your selected vehicle to finish loading.', 'switching_vehicle' end
+    if self.pendingCar then return 'Buy this vehicle or return to your owned vehicle before saving.', 'vehicle_purchase' end
+    local trailerProblem, trailerCode = self:trailerSaveProblem()
+    if trailerProblem then return trailerProblem, trailerCode or 'trailer_unhitched' end
+  end
+
+  function c:saveResult(manual, state, message, detail)
+    self.feedback = message
+    if manual then self.manualSaveStatus = { state = state, message = message, detail = detail, at = self.clock } end
+    return state == 'saved'
+  end
+
+  function c:manualSave(source)
+    local manual = not source
+    if manual then self.manualSaveStatus = { state = 'saving', message = 'Saving career?', at = self.clock } end
+    local reason, code = self:saveProblem()
+    if reason then
+      self.diag:event(manual and 'manual_save_rejected' or 'auto_save_rejected', code, 'W')
+      return self:saveResult(manual, 'blocked', reason, code)
     end
     -- Read the vehicle position at click time so the saved location is current.
     local fresh = self.adapter:sample()
     if not fresh.valid or not location.valid(fresh) then
       self.lastSample = fresh
       self:interrupt(fresh.reason or 'position_invalid')
-      self.feedback = 'Save paused. Waiting for a valid vehicle position.'
-      self.diag:event('manual_save_rejected', fresh.reason or 'position_invalid', 'W')
-      return false
+      self.diag:event(manual and 'manual_save_rejected' or 'auto_save_rejected', fresh.reason or 'position_invalid', 'W')
+      return self:saveResult(manual, 'blocked', 'Save paused. Waiting for a valid vehicle position.', fresh.reason or 'position_invalid')
+    end
+    local paid, vehicle = self.ownedParts, fresh.vehicle
+    if paid and vehicle and vehicle.id and vehicle.id ~= paid.id and (self.selectorVehicle or self.depotVehicleSwitch) then
+      return self:saveResult(manual, 'blocked', 'Wait for the Garage to recognise your owned vehicle.', 'vehicle_identity')
     end
     local fuelLitres = self.fuel and self.ownedParts and self.fuel.vehicleId == self.ownedParts.id and self.fuel.litres or nil
     local progression = self.profile.progression
     local saved, why = self:record({
-      base = self.profile.base, resume = location.copy(fresh),
+      base = self.profile.base, resume = self:careerSavePose(fresh),
       progression = { balance = progression.balance, totalDistanceKm = progression.totalDistanceKm, lastPunctureKm = progression.lastPunctureKm,
         jobsDone = progression.jobsDone, contractsDone = copy(progression.contractsDone),
         towOwed = progression.towOwed, insuranceOwed = progression.insuranceOwed },
@@ -4264,7 +4284,7 @@ function M.new(deps)
         value = self:savedVehicleUsed() and self.ownedParts.value or nil, km = self:savedVehicleUsed() and self.ownedParts.km or nil,
         -- What the car is worth now with its parts (the Your truck card's value), for a server's
         -- leaderboard and the card before the car is back. Worked out again once it is.
-        worth = self:carWorth() },
+        worth = self:carWorth(), assetId = self.depotActiveCarId, parking = copy(self.depotActiveCarBay) },
       load = copy(self.load), offer = copy(self.offer), playerName = self.playerName, needs = self:savedNeeds(),
       commissionId = self.profile.commissionId, rewardId = self.profile.rewardId, extraCarSlot = self.extraCarSlot or nil,
       robbersOff = self.robbersOffSaved or nil,
@@ -4284,22 +4304,22 @@ function M.new(deps)
     })
     if not saved then
       -- Nothing is lost: the last save is untouched and the session carries on, so Save can be tried again.
-      self.feedback = 'Could not save just now. Your last save is still safe. Press Save to try again.'
-      self.diag:clear('manual_save_failed'); self.diag:event('manual_save_failed', why, 'E')
-      return false
+      self.diag:clear('save_failed'); self.diag:event(manual and 'manual_save_failed' or 'auto_save_failed', why, 'E')
+      return self:saveResult(manual, 'failed', 'Could not save just now. Press Save to try again.', why)
     end
     self.lastSample = fresh
     self.mode = 'resume'
-    self.feedback = self:named('Saved') .. '.'
-    self.diag:clear('manual_save_succeeded'); self.diag:event('manual_save_succeeded', 'generation ' .. saved.generation)
-    return true
+    if manual then self.autoSave = nil end
+    self.diag:clear('save_succeeded')
+    self.diag:event(manual and 'manual_save_succeeded' or 'save_succeeded', 'generation ' .. saved.generation)
+    return self:saveResult(manual, 'saved', self:named('Saved') .. '.', saved.generation)
   end
 
   -- The server restarts for an update in about a minute: save now, as Save would, so nothing is lost. A save that
   -- can't happen right now says why, so the player can sort it and press Save themselves.
   function c:saveForRestart()
     self.diag:event('server_restart', 'saving', 'I')
-    if self:manualSave() then
+    if self:manualSave('automatic') then
       self.feedback = 'Saved for the server update. The server restarts in about a minute.'
     else
       self.feedback = 'The server restarts for an update in about a minute. ' .. tostring(self.feedback or '')
@@ -4348,7 +4368,7 @@ function M.new(deps)
     if not self.profile then return false end
     if self:autoSaveSettled() then
       self.autoSave = nil
-      if self:manualSave() then
+      if self:manualSave('automatic') then
         self.feedback = 'Saved automatically after ' .. what .. '.'
         self.diag:event('auto_save', what .. ' (at once)')
         return true
@@ -4369,7 +4389,7 @@ function M.new(deps)
     if self.clock - due.since < AUTOSAVE_SECONDS then return end
     self.autoSave = nil
     -- A save that fails says so, as Save does; the last save is untouched.
-    if self:manualSave() then
+    if self:manualSave('automatic') then
       self.feedback = due.timed and 'Saved automatically.' or ('Saved automatically after ' .. due.what .. '.')
       self.diag:event('auto_save', due.timed and 'timed' or due.what)
     elseif due.timed then
@@ -4646,7 +4666,13 @@ function M.onPreRender(dtReal)
   end
   return safely(function() ensure():tick(dtReal) end)
 end
-function M.save() return safely(function() return ensure():manualSave() end) end
+function M.save() return safely(function()
+  local c = ensure()
+  if c.trigger then pcall(c.trigger, 'EarthFreightManualSave', { state = 'saving', message = 'Saving career?' }) end
+  local saved = c:manualSave()
+  if c.trigger then pcall(c.trigger, 'EarthFreightManualSave', c.manualSaveStatus) end
+  return saved
+end) end
 function M.requestRepairQuote() return safely(function() return ensure():requestRepairQuote() end) end
 function M.repairVehicle() return safely(function() return ensure():repairVehicle() end) end
 function M.buyParts() return safely(function() return ensure():buyParts() end) end
@@ -4701,9 +4727,9 @@ function M.revertTrailerParts() return safely(function() return ensure():revertT
 function M.buyPickedTrailer() return safely(function() return ensure():buyPickedTrailer() end) end
 function M.buyTrailerSlot() return safely(function() return ensure():buyTrailerSlot() end) end
 -- index is the parked trailer's place on Your trailers, from 1.
-function M.addToRig(index)
+function M.addToRig(index, delivery)
   if type(index) ~= 'number' or index ~= math.floor(index) or index < 1 or index > 99 then return false end
-  return safely(function() return ensure():addToRig(index) end)
+  return safely(function() return ensure():addToRig(index, delivery == true) end)
 end
 -- index is the trailer's place in the road train behind the lead, from 1.
 function M.parkFromRig(index)
@@ -4724,8 +4750,14 @@ function M.storeTrailer(place)
   if place ~= 'base' and place ~= 'depot' then return false end
   return safely(function() return ensure():storeTrailer(place) end)
 end
+function M.guideDepotSwitch() return safely(function() return ensure():guideDepotSwitch() end) end
+function M.parkDepotTrailer() return safely(function() return ensure():storeTrailer('physical') end) end
+function M.parkDepotVehicle(index)
+  if type(index) ~= "number" or index < 1 or index > 4 or index ~= math.floor(index) then return false end
+  return safely(function() return ensure():swapCars(index, true) end)
+end
 function M.cancelStoreTrailer() return safely(function() return ensure():cancelStoreTrailer() end) end
-function M.bringOutTrailer() return safely(function() return ensure():bringOutTrailer() end) end
+function M.bringOutTrailer(delivery) return safely(function() return ensure():bringOutTrailer(delivery == true) end) end
 -- index is the parked trailer's place on Your trailers, from 1.
 local function spareIndex(index)
   return type(index) == 'number' and index == math.floor(index) and index >= 1 and index <= 9
@@ -4738,9 +4770,9 @@ function M.swapTrailers(index)
   if not spareIndex(index) then return false end
   return safely(function() return ensure():swapTrailers(index) end)
 end
-function M.hitchSpareTrailer(index)
+function M.hitchSpareTrailer(index, delivery)
   if not spareIndex(index) then return false end
-  return safely(function() return ensure():hitchSpareTrailer(index) end)
+  return safely(function() return ensure():hitchSpareTrailer(index, delivery == true) end)
 end
 function M.sellSpareTrailer(index)
   if not spareIndex(index) then return false end
@@ -4748,6 +4780,10 @@ function M.sellSpareTrailer(index)
 end
 function M.sellTrailer() return safely(function() return ensure():sellTrailer() end) end
 function M.claimHome() return safely(function() return ensure():claimHome() end) end
+function M.depotCommand(action)
+  if type(action) ~= 'string' or #action > 24 then return false end
+  return safely(function() return ensure():depotCommand(action) end)
+end
 -- Your cars (fleet.lua): index is the parked car's place in the list, from 1.
 local function parkedIndex(index)
   return type(index) == 'number' and index == math.floor(index) and index >= 1 and index <= fleet.SLOTS
@@ -4773,6 +4809,7 @@ function M.openBase() return safely(function() return ensure():openBase() end) e
 function M.dismissAway() return safely(function() return ensure():dismissAway() end) end
 function M.repairTrailer() return safely(function() return ensure():repairTrailer() end) end
 -- The game calls these when two vehicles couple or uncouple, such as a car and its trailer.
+function M.onVehicleDestroyed(id) if active then active:forgetDepotCouplers(id) end end
 function M.onCouplerAttached(a, b) return safely(function() if active then active:couplerChanged(a, b, true) end end) end
 function M.onCouplerDetached(a, b) return safely(function() if active then active:couplerChanged(a, b, false) end end) end
 function M.newGame() return safely(function() return ensure():newGame() end) end
@@ -4783,6 +4820,8 @@ function M.teleportToContract() return safely(function() return ensure():telepor
 function M.teleportToBooking() return safely(function() return ensure():teleportToBooking() end) end
 -- count is how many slots to buy; anything but a whole number from 1 to 999 buys as many as fit and are affordable.
 -- share is the slider's percentage of a full load: 10 to 100 in steps of 10; anything else takes it all.
+function M.cancelHomeRig() return safely(function() return ensure():cancelHomeRig() end) end
+function M.retryHomeRig() return safely(function() return ensure():retryHomeRig() end) end
 function M.takeJob(job, share)
   local s = type(share) == 'number' and share >= jobs.SHARE_STEP and share <= 100 and share % jobs.SHARE_STEP == 0 and share or 100
   return safely(function() return ensure():takeJob(id(job, 112), s) end)
@@ -5017,6 +5056,14 @@ end
 function M.tanksRead(vehicleId, litres)
   return safely(function() if active then active:tanksRead(vehicleId, litres) end end)
 end
+function M.onVehicleSelectorSpawnNewRequested() if active then active:selectorVehicleAction('spawn_new') end end
+function M.onVehicleSelectorSpawnNew(model, config)
+  if active then active:selectorSpawnCompleted(model, config) end
+end
+function M.onVehicleSelectorReplaceCurrentRequested() if active then active:selectorVehicleAction('replace') end end
+function M.onVehicleSwitched(oldId, newId, player)
+  return safely(function() if active then active:vehicleSwitched(oldId, newId, player) end end)
+end
 function M.onVehicleSpawned(vehicleId) return safely(function() if active then active:vehicleSpawned(vehicleId) end end) end
 function M.onVehicleResetted(vehicleId)
   return safely(function()
@@ -5041,6 +5088,7 @@ function M.partsBillShown(serial) return safely(function() if active then active
 function M.addHud(yes) return safely(function() return ensure():addHud(yes == true) end) end
 function M.uiMounted(on) return safely(function() ensure():mount(on == true) end) end
 function M.getState() return safely(function() return ensure():view() end) end
+function M.depotDiagnostics() return safely(function() return ensure():depotDiagnostics() end) end
 function M.onClientStartMission() return M.reload() end
 function M.onClientEndMission()
   return safely(function() if active then active:endMission() end end)
@@ -5063,6 +5111,7 @@ function M.openRadio() return safely(function() return ensure():openRadio() end)
 function M.openTrackMaker() return safely(function() return ensure():openTrackMaker() end) end
 function M.onExtensionUnloaded()
   if active and active.freight then active.freight:clear() end
+  if active and active.depot then active:clearDepotFleet(); active.depot:clear() end
   -- The web server lets go of its port, so the next load can open it again.
   if active and active.streetView then pcall(function() active.streetView:stop() end) end
   pcall(pickGate.remove, pickGate)

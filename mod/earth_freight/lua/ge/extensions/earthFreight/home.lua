@@ -9,7 +9,11 @@ local pricing = require('earthFreight/pricing')
 local places = require('earthFreight/places')
 local magnate = require('earthFreight/magnate')
 local distanceUnits = require('earthFreight/distanceUnits')
+local depotPlacement = require('earthFreight/depotPlacement')
+local depotLayout = require('earthFreight/depotLayout')
+local fleet = require('earthFreight/fleet')
 local M = {}
+local depotFleet = require('earthFreight/depotFleet')
 
 M.PRICE = 250000
 M.HOME_METRES = 200
@@ -27,6 +31,8 @@ local MAX_INTEGER = 9007199254740991
 local dollars = pricing.dollars
 
 function M.attach(c)
+  depotFleet.attach(c)
+  if c.adapter.depotFrame then c.depot = depotPlacement.new(c.adapter) end
   -- The controller keeps:
   --   self.property: the home owned, as saved, or nil
 
@@ -269,21 +275,34 @@ function M.attach(c)
       return { id = 'home', name = 'Corp yard', region = (y.owner or 'Your corp') .. '\'s base' .. (y.town and (', ' .. y.town) or ''),
         latitude = y.latitude, longitude = y.longitude }
     end
+    -- Relocate uses Earth terrain. Arrive just beyond the driveway rather than under the slab or roof.
+    local arrival = p
+    if p.depot then
+      local ramps = depotLayout.ramps(p.depot.bays, depotLayout.savedDesign(p.depot))
+      local ramp = ramps[2] or ramps[1]
+      local x, y = depotLayout.world(depotLayout.rampFrame(ramp), 0, ramp.length + 18)
+      arrival = location.destination(p, p.depot.heading + math.deg(math.atan2(x, y)), math.sqrt(x*x + y*y))
+    end
     return { id = 'home', name = 'Base', region = p.name or string.format('%.5f, %.5f', p.latitude, p.longitude),
-      latitude = p.latitude, longitude = p.longitude }
+      latitude = arrival.latitude, longitude = arrival.longitude }
   end
 
   -- Why the player cannot buy a base now, or nil.
-  local function busy(self)
+  local function busy(self, walking)
     if not self.profile or self.error or self.state ~= 'READY' or not self.arrived or not self.garage then
       return 'Your base is unavailable right now.'
     end
     if self.hire then return self:awayText() end
-    if self.onFoot then return 'Get back in your car first.' end
+    if self.onFoot and not walking then return 'Get back in your car first.' end
     if self.stranded then return 'You teleported without paying for a relocation. Pay in the pop-up, or go back first.' end
     if self.booking then return 'Teleport to your relocation booking, or cancel it, first.' end
     if self.pendingCar or self.pendingParts or self.pendingTrailerParts or self.pendingTrailer then return 'Pay for or undo the bill on the Garage tab first.' end
     if self.secondHand then return 'Bringing the car out...' end
+    if self.onFoot then
+      local distance = self.footCar and location.distance(self.lastSample, self.footCar)
+      if not self.ownedParts or self.ownedParts.id ~= self.footCarId or not distance or distance > 260 then return 'Stay near your parked career vehicle.' end
+      return nil
+    end
     local vehicle = self.lastSample and self.lastSample.valid and self.lastSample.vehicle
     if not self.ownedParts or not vehicle or vehicle.id ~= self.ownedParts.id then return 'Get in your own car first.' end
     if not self.odometer:stopped() then return 'Stop the car first.' end
@@ -291,10 +310,10 @@ function M.attach(c)
   end
 
   -- Why Buy this spot cannot be pressed now, or nil.
-  function c:claimProblem()
+  function c:claimProblem(walking)
     if self.property then return 'You already own a base.' end
     if self.corp then return 'You are in ' .. (self.corp.owner or 'a') .. '\'s corp. Leave it first: a corp member can\'t own a base.' end
-    local problem = busy(self)
+    local problem = busy(self, walking)
     if problem then return problem end
     if not self:canAfford(M.PRICE) then
       return 'Not enough money. You need ' .. dollars(M.PRICE - self.profile.progression.balance) .. ' more.'
@@ -314,6 +333,7 @@ function M.attach(c)
   -- Buys the spot where the car is parked as the player's base. On a server, the server is asked first
   -- (one base a town, MIN_APART_KM apart), and the base is bought when it says yes (baseClaimAnswered).
   function c:claimHome()
+    if self.depot and not self.mp then return self:depotCommand('start') end
     local problem = self:claimProblem()
     local here = self.lastSample
     if not problem and not (here and here.valid and location.valid(here)) then problem = 'Waiting for a valid position.' end
@@ -358,14 +378,14 @@ function M.attach(c)
   end
 
   -- Pays for the base and makes this spot and town the player's base.
-  function c:buyBase(spot, town)
+  function c:buyBase(spot, town, depot)
     if not self:spend(M.PRICE, 'home') then
       self.homeFeedback = 'Not enough money.'
       return false
     end
     local near = town and town.name
     self.property = { latitude = spot.latitude, longitude = spot.longitude, paid = M.PRICE,
-      name = type(near) == 'string' and near ~= '' and #near <= 256 and not near:find('%c') and near or nil, town = town }
+      name = type(near) == 'string' and near ~= '' and #near <= 256 and not near:find('%c') and near or nil, town = town, depot = depot }
     local circle = self:baseCircle()
     self.homeFeedback = 'This spot is your base of operations. You paid ' .. dollars(M.PRICE) .. '.'
     self.diag:event('home_bought', string.format('%.5f,%.5f', spot.latitude, spot.longitude))
@@ -374,6 +394,332 @@ function M.attach(c)
       or 'Jobs that start or end near your base pay you more.')
     self:autoSaveSoon('your base')
     return true
+  end
+
+  function c:depotProblem()
+    if not self.depot or self.mp then return 'Physical depots are available in single player.' end
+    local problem = self:claimProblem(true)
+    if problem then return problem end
+    local here = self.lastSample
+    if not (here and here.valid and location.valid(here)) then return 'Waiting for a valid position.' end
+    return nil
+  end
+
+  function c:depotCommand(action)
+    local depot = self.depot
+    if not depot or self.mp then return false end
+    if action == 'cancel' then
+      depot:cancel()
+      self.homeFeedback = 'Depot placement cancelled.'
+      return true
+    end
+    local selected = action:match('^start:(%w+)$')
+    if action ~= 'start' and not selected and action ~= 'confirm' then
+      local sample = self.lastSample
+      return sample and sample.valid and depot:adjust(action, sample) or false
+    end
+    local problem = self:depotProblem()
+    if problem then
+      self.homeFeedback = problem
+      if action == 'confirm' and (depot.staged or depot.preview and depot.preview.clearing) then depot:cancel() end
+      return false
+    end
+    if action == 'start' or selected then
+      local design = depotLayout.design(selected or depotLayout.DEFAULT, depotLayout.VERSION)
+      if not design then return false end
+      depot:cancel()
+      depot:aim(self.lastSample, fleet.BOUGHT_SLOTS * M.CORP_MAX, design)
+      self.homeFeedback = nil
+      return true
+    end
+    local preview = depot.preview
+    if not preview or not preview.fixed then return false end
+    local town = townAt(preview.point)
+    if not town then self.homeFeedback = 'Waiting for the towns nearby to load.'; return false end
+    if not depot.staged then
+      local _, _, failure = depot:build(self.clock, self.lastSample)
+      if type(failure) == 'string' then self.diag:event('depot_build_failed', failure, 'W') end
+    end
+    if not depot:constructionReady(self.clock) then return false end
+    local stage = depot.staged
+    local spot, data, mesh, frame = stage.point, stage.data, stage.mesh, stage.frame
+    if not self:buyBase(spot, town, data) then
+      depot:cancel()
+      return false
+    end
+    self:clearDepotFleet()
+    depot:use(self.property, mesh, frame)
+    self.diag:event('depot_placed', string.format('%.6f, %.6f | heading %d | %d bays', spot.latitude, spot.longitude,
+      math.floor(data.heading + 0.5), data.bays))
+    self:saveNowOrSoon('placing your depot')
+    if self.onFoot then self.homeFeedback = 'Depot placed. Return to your vehicle and stop to save it.' end
+    return true
+  end
+
+  function c:careerSavePose(sample)
+    local pose = location.copy(sample)
+    pose.heading = sample.heading
+    local property = self.property
+    if self.mp or not property or not property.depot or depotLayout.distanceToFootprint(property, sample) ~= 0 then return pose end
+    pose.depotHome = depotLayout.homeIdentity(property)
+    if not self.garage or not self.garage.depotVehicleGeometry then return pose end
+    local vehicle = sample.vehicle
+    if not vehicle or not vehicle.id then return pose end
+    local ids = { vehicle.id }
+    if self.trailerOut and self.trailerOut.hitched then ids[#ids + 1] = self.trailerOut.id end
+    for _, element in ipairs(self.train or {}) do
+      if element.out.hitched then ids[#ids + 1] = element.out.id end
+    end
+    local length, width = 0, 0
+    for _, id in ipairs(ids) do
+      local geometry = self.garage:depotVehicleGeometry(id)
+      if not geometry then return pose end
+      length, width = length + 2 * geometry.halfLength + 1.2, math.max(width, 2 * geometry.halfWidth)
+    end
+    pose.rigLength, pose.rigWidth = length, width
+    return pose
+  end
+
+  function c:prepareDepotResume()
+    self.depotResume, self.lastDepotResume, self.insideDepotRigHold = nil, nil, nil
+    if self.mp or not self.depot or self.mode ~= 'resume' or not self.property or not self.property.depot then return end
+    local distance = depotLayout.distanceToFootprint(self.property, self.startupTarget)
+    if not distance or distance > 0 then return end
+    local choices = depotLayout.resumeApproaches(self.property, self.startupTarget)
+    local profile = self.profile or {}
+    local saved = profile.resume or self.startupTarget
+    local coupled = (profile.trailer and profile.trailer.stored == false) or (profile.train and #profile.train > 0)
+    local identity = depotLayout.homeIdentity(self.property)
+    local reason
+    if saved.depotHome and saved.depotHome ~= identity then reason = 'The saved depot identity does not match this site.'
+    elseif not self.adapter.depotHomePad or not self.adapter.depotRestoreVehicle then reason = 'The engine cannot verify an internal assembly spawn.'
+    elseif coupled and not saved.rigLength then reason = 'This saved rig has no measured envelope for a safe assembly spawn.' end
+    local pads = not reason and depotLayout.homePads(self.property, saved.rigLength, saved.rigWidth) or {}
+    if #pads == 0 and not reason then reason = 'No assembly position fits the saved rig.' end
+    self.depotResume = { saved = saved, choices = choices, pads = pads, mode = reason and 'exterior' or 'staging',
+      identity = identity, reason = reason, expectedTrain = #(profile.train or {}), expectedLead = coupled and true or nil }
+    self.lastDepotResume = self.depotResume
+    self.startupTarget = choices[1].point
+  end
+
+  function c:depotArrivalReady(sample)
+    local resume = self.depotResume
+    if not resume then return true end
+    if resume.mode == 'placing_home' then
+      if location.distance(resume.pad.pose, sample) < 1 and (not self.adapter.depotRestoredPose
+          or self.adapter:depotRestoredPose(resume.pad.pose, resume.expectedZ)) then
+        resume.mode, self.startupTarget = 'restoring_rig', resume.pad.pose
+        self.insideDepotRigHold = resume
+        resume.rigDeadline = self.clock + 35
+        return true
+      end
+      if self.clock < resume.deadline then return false end
+      resume.mode, resume.reason = 'exterior', 'The vehicle did not reach the validated assembly position.'
+      self:teleportToResume()
+      return false
+    end
+    local distance = depotLayout.distanceToFootprint(self.property, sample)
+    if not distance or distance < 42 or not self.depot.verified then
+      self.teleportFeedback = 'Waiting for the depot collision before restoring your rig.'
+      return false
+    end
+    local a = self.adapter
+    local safe = not a.depotSafeApproach and true or a:depotSafeApproach(sample)
+    if safe and resume.mode == 'staging' then
+      resume.padDeadline = resume.padDeadline or self.clock + 5
+      for _, pad in ipairs(resume.pads) do
+        local z, reason = a:depotHomePad(self.depot.frame, pad)
+        if z then
+          local pose = location.copy(pad.point)
+          pose.heading = (self.property.depot.heading + pad.heading) % 360
+          local moved, why = a:depotRestoreVehicle(pose, z)
+          if moved then
+            pad.pose, resume.pad, resume.expectedZ = pose, pad, z
+            resume.mode, resume.deadline, resume.reason = 'placing_home', self.clock + 3, nil
+            self.teleportFeedback = 'Moving to the depot assembly lane.'
+            return false
+          end
+          reason = why
+        end
+        resume.reason = reason
+      end
+      if self.clock < resume.padDeadline then
+        self.teleportFeedback = resume.reason or 'Checking the depot assembly lane.'
+        return false
+      end
+      resume.mode, resume.reason = 'exterior', resume.reason or 'No safe assembly position was found.'
+    end
+    if safe then
+      if resume.reason then self.teleportFeedback = resume.reason .. ' Resuming at a clear depot entrance.' end
+      return true
+    end
+    if safe == nil then
+      self.teleportFeedback = 'Waiting for collision at the depot approach.'
+      return false
+    end
+    self.teleportFeedback = 'This approach is obstructed. Checking the other entrances.'
+    if not resume.retryAt or self.clock >= resume.retryAt then
+      resume.retryAt = self.clock + 3
+      for _, option in ipairs(resume.choices) do
+        if location.distance(self.startupTarget, option.point) > 2 and a:depotSafeApproach(option.point) then
+          self.startupTarget = option.point
+          self:teleportToResume()
+          break
+        end
+      end
+    end
+    return false
+  end
+
+  function c:finishHomeRig(restore, mode, message)
+    if restore.held and self.garage.holdDepotTruck then self.garage:holdDepotTruck(restore.held, false) end
+    self.insideDepotRigHold, restore.mode = nil, mode
+    self.teleportFeedback = message
+    self:applyWeight(true)
+  end
+
+  function c:homeRigEquipmentChanged(reason)
+    local restore = self.insideDepotRigHold
+    if not restore then return end
+    restore.reconciliation = reason
+    restore.expectedLead = self.trailer and not self.trailer.stored or nil
+    restore.expectedTrain = #(self.train or {}) + #(self.trainComing or {})
+    restore.failures, restore.coupleAttempt = 0, nil
+    if not restore.expectedLead and restore.expectedTrain == 0 then
+      restore.coupling = 'stored by player'
+      self:finishHomeRig(restore, 'home_reconciled', 'Restore ended. The trailer equipment is in storage.')
+    end
+  end
+
+  function c:watchHomeRig()
+    local restore = self.insideDepotRigHold
+    if not restore then return end
+    local id = self.ownedParts and self.ownedParts.id
+    if self.clock >= restore.rigDeadline and not restore.unfrozen then
+      if restore.held then self.garage:holdDepotTruck(restore.held, false) end
+      restore.unfrozen = true
+      restore.coupling = 'waiting for manual coupling'
+      self.teleportFeedback = 'Automatic coupling stopped. Finish coupling manually, recover to the road or store the empty rig.'
+    end
+    if not (self.vehicleProvided and id and not self.partsCheckDue and not self.ourRespawn and not self.arrivingModel) then return end
+    local saved = self.profile and self.profile.vehicle
+    if saved and saved.config and saved.config.model ~= self.ownedParts.model then
+      self.teleportFeedback = 'The saved truck did not finish loading. Restart from the last verified save.'
+      restore.coupling = 'owned truck unavailable'
+      return
+    end
+    if not restore.unfrozen and restore.held ~= id and self.garage.holdDepotTruck then
+      self.garage:holdDepotTruck(id, true)
+      restore.held = id
+    end
+    local lead = not restore.expectedLead or self.trailerOut and self.trailerOut.hitched
+    local train = self.train or {}
+    local coupled = #train == restore.expectedTrain
+    for _, unit in ipairs(train) do coupled = coupled and unit.out.hitched end
+    if lead and coupled and not self.trainComing then
+      restore.coupling = 'verified'
+      self:finishHomeRig(restore, 'home_ready', 'Your rig is ready in the depot assembly lane.')
+      return
+    end
+    local prior, waiting = id, self.trailerOut
+    if waiting and waiting.hitched then
+      prior, waiting = waiting.id, nil
+      for _, unit in ipairs(train) do
+        if not unit.out.hitched then waiting = unit.out; break end
+        prior = unit.out.id
+      end
+    end
+    restore.pending = waiting and { parent = prior, trailer = waiting.id } or nil
+    if waiting and not restore.unfrozen and self.clock < restore.rigDeadline and self.garage.hitch then
+      local attempt = restore.coupleAttempt
+      if not attempt or attempt.id ~= waiting.id then
+        attempt = { id = waiting.id, count = 0, at = (waiting.at or self.clock) + 2 }
+        restore.coupleAttempt = attempt
+      end
+      if attempt.count < 3 and self.clock >= attempt.at and self.odometer:stopped() then
+        attempt.count, attempt.at = attempt.count + 1, self.clock + 3
+        if attempt.count == 1 and self.garage.alignDepotCouplers and self:insideFleetDepot()
+            and restore.pad and (location.distance(restore.pad.pose, self.lastSample) or math.huge) < 6 then
+          attempt.alignment = self.garage:alignDepotCouplers(prior, waiting.id)
+        end
+        self.garage:hitch(waiting.id, prior)
+      end
+    end
+  end
+
+  function c:retryHomeRig()
+    local restore = self.insideDepotRigHold
+    if not restore or ((restore.failures or 0) < 4 and not restore.unfrozen) then return false end
+    restore.failures, restore.retryAt, restore.rigDeadline = 0, nil, self.clock + 35
+    restore.coupleAttempt = nil
+    if restore.unfrozen then restore.held, restore.unfrozen = nil, nil end
+    return true
+  end
+
+  function c:watchDepot(sample)
+    local depot = self.depot
+    if not depot or not (depot.preview or depot.mesh or self.property and self.property.depot) then return end
+    if self.mp or not self.profile or self.error then
+      depot:clear()
+      return
+    end
+    if not self.arrived or self.stranded or self.booking or self.hire then depot:cancel() end
+    depot.keepForFleet = not self:canMoveDepotFleet()
+    self:watchDepotTrailerCleanup()
+    depot:update(self.clock, sample, self.property)
+    self:watchDepotFleet(self.clock)
+    self:watchDepotTrailerParking()
+    if depot.preview and (depot.staged or depot.preview.clearing and depot.preview.state == 'valid') then
+      self:depotCommand('confirm')
+    end
+    local resume = self.depotResume
+    -- A manual Earth map drop on the original saved slab can leave the stand-in inside the unbuilt lot.
+    if resume and resume.mode ~= 'placing_home' and not self.arrived and not resume.autoRequested and self.state == 'READY' and sample.valid
+        and (depotLayout.distanceToFootprint(self.property, sample) or math.huge) < 15
+        and location.distance(resume.saved, sample) <= self.configuration.resumeRadiusMetres then
+      resume.autoRequested = true
+      self:teleportToResume()
+    end
+  end
+
+  function c:depotDiagnostics()
+    if not self.depot then return { owned = false, state = 'unavailable' } end
+    local state = self.depot:diagnostics(self.property)
+    local resume = self.lastDepotResume
+    local data = self.property and self.property.depot
+    if data then
+      local active = depotLayout.savedDesign(data)
+      local original = depotLayout.design(data.layout)
+      local revised = depotLayout.design(data.layout, depotLayout.VERSION)
+      local w, l = depotLayout.dimensions(data.bays, active)
+      state.layoutVersion = data.version
+      state.footprint = { width = w * 2, length = l * 2,
+        original = original and { width = original.width, length = original.length },
+        revised = revised and { width = revised.width, length = revised.length },
+        localRectangles = depotLayout.rectangles(data.bays, active) }
+    end
+    if resume then state.resume = { saved = resume.saved, savedInside = true, staged = self.startupTarget,
+      mode = resume.mode, reason = resume.reason, identity = resume.identity, assembly = resume.pad,
+      candidates = #resume.pads, expectedLead = resume.expectedLead, expectedTrain = resume.expectedTrain,
+      collisionReady = state.foundationCollisionReady, coupling = resume.coupling, feedback = self.teleportFeedback,
+      cargo = self.load and { id = self.load.id, trailerUnits = self.load.trailerUnits },
+      validation = resume.pad and 'assembly pad checked' or resume.reason,
+      pending = resume.pending, retries = resume.coupleAttempt, spawnFailures = resume.failures,
+      cancellation = self.insideDepotRigHold and (self:homeRigCancelProblem() or 'available') or nil,
+      reconciliation = resume.reconciliation } end
+    local property = self.property
+    state.base = property and { spot = location.copy(property), territoryTown = property.town }
+    state.depotSpot = data and location.copy(property) or nil
+    state.manualSave = self.manualSaveStatus
+    state.vehicleEvent = self.vehicleEvent
+    state.fleet = self:depotFleetStatus(true)
+    state.rig = self:connectedDepotRig(true)
+    state.parkingCandidate, state.parkingRestriction = self.depotParkingCandidate, self.depotParkingRestriction
+    state.contract = self.load and { id = self.load.id, trailerUnits = self.load.trailerUnits } or nil
+    state.recovery = { feedback = self.recoverFeedback, returning = self.trailerReturning,
+      last = self.recoveredAt, pendingFreight = self.pendingFreightTake and self.pendingFreightTake.id }
+    state.lastCleanup, state.lastSwitch = self.depotLastCleanup, self.depotLastSwitch
+    return state
   end
 
   -- ----- Corps (Magnate 3) -----------------------------------------------------------------------------------------
@@ -688,6 +1034,24 @@ function M.attach(c)
     if self.state ~= 'READY' or not self.arrived or not self.profile or self.error then return nil end
     local view = { price = M.PRICE, radiusMetres = M.HOME_METRES, repairShare = math.floor(M.REPAIR_SHARE * 100 + 0.5),
       feedback = self.homeFeedback }
+    if self.depot and not self.mp and not self.corp then
+      local p, problem = self.depot.preview, self:depotProblem()
+      local design = self.property and self.property.depot and depotLayout.savedDesign(self.property.depot)
+      view.physical = { canStart = problem == nil, problem = problem, layouts = depotLayout.options(),
+        defaultLayout = design and design.id or depotLayout.DEFAULT, bays = fleet.BOUGHT_SLOTS * M.CORP_MAX,
+        placed = self.property and self.property.depot and self.property.depot.bays or nil }
+      if view.physical.placed then
+        local fleetState = self:depotFleetStatus()
+        view.physical.occupied = fleetState.occupied
+      end
+      if p then
+        view.physical.preview = { state = p.state, status = p.status, bays = p.bays, heading = p.heading,
+          fixed = p.fixed, distance = p.distance, layout = p.design and p.design.id, name = p.design and p.design.name,
+          width = p.design and p.design.width, length = p.design and p.design.length,
+          clearing = p.clearing ~= nil or self.depot.staged ~= nil,
+          canConfirm = p.fixed and not p.clearing and not self.depot.staged and (p.state == 'valid' or p.state == 'clearance') and problem == nil }
+      end
+    end
     -- On a server, everyone else's bases, nearest first.
     local others = {}
     local joinProblem = self:joinProblem()

@@ -180,6 +180,7 @@ end
 -- Keep results for recently seen IDs even when a catalog tile is evicted.
 local economicTowns, economicOrder, economicSlot = {}, {}, 1
 function M.economicTown(place)
+  if place and place.type == 'business' and require('earthFreight/depotFreight').isStop(place) then return nil end
   if not place or place.type ~= 'business' then return place end
   local entry = economicTowns[place.id]
   if entry and entry.latitude == place.latitude and entry.longitude == place.longitude then

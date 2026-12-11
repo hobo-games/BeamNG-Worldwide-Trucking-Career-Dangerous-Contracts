@@ -52,6 +52,8 @@ local function ring(outline, convert)
   return v, area * 0.5
 end
 
+M.outlineRing = ring
+
 local function polygon(p, v)
   local inside, nearest = false, math.huge
   for i, a in ipairs(v) do

@@ -2271,3 +2271,74 @@ test('Power runs: nothing is looked up on the web for them, and a timed-out web 
   assert.equal(asked.length, 1, 'a business search that timed out stops')
   assert.ok(!a.commands.some(c => c.includes('noBusiness')), 'and is not taken as no business')
 })
+
+test('physical Base uses the bottom-centre placement panel and restores Dispatch', () => {
+  const a = app()
+  const layouts = [{ id: 'classic', name: 'Classic Compound' }, { id: 'truckstop', name: 'Truck Stop' }]
+  const state = preview => ({ state: 'READY', home: { physical: { layouts, defaultLayout: 'classic', canStart: true, preview } } })
+  a.state(state())
+  a.scope.openDesk('base')
+  a.scope.depotCommand('start')
+  assert.equal(a.commands.at(-1), fixed("depotCommand('start:classic')"))
+  a.state(state({ layout: 'classic', fixed: false }))
+  assert.equal(a.scope.desk.open, false)
+  a.scope.openDesk('garage')
+  assert.equal(a.scope.desk.open, false)
+  a.scope.selectDepotLayout('truckstop')
+  assert.equal(a.commands.at(-1), fixed("depotCommand('layout:truckstop')"))
+  a.scope.depotCommand('fix')
+  assert.equal(a.commands.at(-1), fixed("depotCommand('fix')"))
+  a.state(state({ layout: 'truckstop', fixed: true, canConfirm: false }))
+  const calls = a.commands.length
+  a.scope.depotCommand('confirm')
+  assert.equal(a.commands.length, calls)
+  a.state(state({ layout: 'truckstop', fixed: true, canConfirm: true }))
+  a.scope.depotCommand('confirm')
+  assert.equal(a.commands.at(-1), fixed("depotCommand('confirm')"))
+  a.state(state())
+  assert.equal(a.scope.desk.open, true)
+  assert.equal(a.scope.tab, 'base')
+  assert.match(html, /placement \{ position:fixed; left:50%; bottom:16px; transform:translateX\(-50%\)/)
+  const panel = html.slice(html.indexOf('aria-label="Depot placement"'), html.indexOf('</section>'))
+  assert.match(panel, /ng-click="depotCommand\('confirm'\)" ng-disabled="!data.home.physical.preview.canConfirm"/)
+  assert.match(panel, /Unlock Position/)
+})
+
+test('Garage keeps parked vehicle details, guidance and wrapping actions in separate rows', () => {
+  const row = html.match(/ng-repeat="car in data.fleet.parked[\s\S]+?(?=ng-repeat="n in fleetEmpty)/)[0]
+  assert.match(row, /fleet-heading[\s\S]*fleet-name[\s\S]*\{\{car.name\}\}[\s\S]*fleet-guide[\s\S]*fleet-actions/)
+  assert.match(html, /fleet-actions \{ display:flex; flex-wrap:wrap/)
+  assert.match(html, /ng-click="guideDepotSwitch\(\)"/)
+  assert.ok(!html.includes('ng-click="depotParkingAction()"'))
+  const a = app()
+  const car = { index: 1, driveAllowed: true }
+  a.state({ state: 'READY', fleet: { guideBay: 'E-03', parkReady: false }, trailer: { deliveryAllowed: true } })
+  a.scope.guideDepotSwitch()
+  assert.equal(a.commands.at(-1), fixed('guideDepotSwitch()'))
+  a.scope.parkDepotVehicle(car)
+  assert.equal(a.commands.at(-1), fixed('guideDepotSwitch()'))
+  a.scope.bringOutTrailer(true)
+  assert.equal(a.commands.at(-1), fixed('bringOutTrailer(true)'))
+})
+
+test('business pickup guidance shows the real radius and yields to the arrived board', () => {
+  const a = app()
+  const compass = { name: 'Depot freight pickup', distanceMetres: 51, radiusMetres: 50, inZone: false }
+  const town = { name: 'Depot freight pickup', business: true, jobs: [], pickup: { inZone: false } }
+  a.state({ state: 'READY', freightCompass: compass, town })
+  assert.equal(a.scope.short(a.scope.pickupStrip(a.scope.data).radiusMetres), '50 m')
+  assert.match(html, /Stop within \{\{short\(pickupStrip\(data\).radiusMetres\)\}\}/)
+  a.state({ state: 'READY', freightCompass: compass, town: { ...town, pickup: { inZone: true } } })
+  assert.equal(a.scope.pickupStrip(a.scope.data), null)
+  assert.equal(a.scope.boardButton(a.scope.data), true)
+})
+
+test('completed trailer storage uses the delivery toast centred on screen', () => {
+  const a = app()
+  const flash = { kind: 'trailer_stored', title: 'Trailer stored', text: 'FPU Long Fuel Tanker\nParking bay E-08' }
+  const state = { state: 'READY', flash }
+  a.state(state)
+  assert.equal(a.scope.notice(state).text, flash.text)
+  assert.match(html, /toast\.\S*trailer-stored \{ top:50%; transform:translate\(-50%, -50%\)/)
+  assert.match(html, /data.flash.kind === 'trailer_stored'/)
+})

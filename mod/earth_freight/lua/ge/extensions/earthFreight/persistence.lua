@@ -1,6 +1,8 @@
 -- Two alternating JSON save slots; the newest readable one is loaded. Loading never writes files.
 -- Copied from Enduro: the slots, validation and vehicle config copy are the same, and the schema
 -- holds Earth Freight's money, vehicle and current load.
+local depotLayout = require('earthFreight/depotLayout')
+local depotFleet = require('earthFreight/depotFleet')
 local location = require('earthFreight/location')
 local trailers = require('earthFreight/trailers')
 local business = require('earthFreight/business')
@@ -95,6 +97,10 @@ local function pose(r)
     if not location.finite(r.heading) or r.heading < 0 or r.heading >= 360 then return nil, 'invalid_heading' end
     out.heading = r.heading
   end
+  if type(r.depotHome) == 'string' and #r.depotHome <= 90 and r.depotHome:match('^[-%d%./%w]+$') then out.depotHome = r.depotHome end
+  if location.finite(r.rigLength) and r.rigLength > 0 and r.rigLength <= 130 then out.rigLength = r.rigLength end
+  if location.finite(r.rigWidth) and r.rigWidth > 0 and r.rigWidth <= 20 then out.rigWidth = r.rigWidth end
+  if location.finite(r.depotOffset) and r.depotOffset >= -0.15 and r.depotOffset <= 4 then out.depotOffset = r.depotOffset end
   return out
 end
 
@@ -236,7 +242,7 @@ local function property(p)
         or not location.finite(t.boost) or t.boost < 1 or t.boost > 10 then return nil end
     town = { latitude = t.latitude, longitude = t.longitude, name = t.name, boost = t.boost }
   end
-  return { latitude = p.latitude, longitude = p.longitude, paid = p.paid, name = p.name, town = town, peak = p.peak }
+  return { latitude = p.latitude, longitude = p.longitude, paid = p.paid, name = p.name, town = town, peak = p.peak, depot = depotLayout.clean(p.depot) }
 end
 
 -- The corp the player is a member of, on a server (Magnate 3): its owner's name, town and the yard,
@@ -256,14 +262,14 @@ function M.storedCar(car)
       or not amount(car.value) or not amount(car.km) or not amount(car.worth) then return nil end
   -- worth: what it was worth with its parts when it was parked, for its card in Your cars.
   return { config = config, name = car.name, damage = car.damage, fuelLitres = car.fuelLitres, value = car.value, km = car.km,
-    worth = car.worth }
+    worth = car.worth, assetId = depotFleet.identity(car.assetId), parking = depotFleet.clean(car.parking), parkingSize = depotFleet.cleanSize(car.parkingSize) }
 end
 
 -- The most cars a save keeps parked besides the one being driven. How many a player may fill is up to
 -- fleet.lua (fewer without a base); a save with more than that still loads, so nobody loses a car.
 M.PARKED_SLOTS = 4
 -- The most trailers a save keeps parked: every trailer slot but the one in use, and dollies.
-M.PARKED_TRAILERS = 8
+M.PARKED_TRAILERS = trailers.PARKED_RECORD_LIMIT
 local function storedCars(list)
   if type(list) ~= 'table' or #list > M.PARKED_SLOTS then return nil end
   local out = {}
@@ -414,6 +420,9 @@ function M.validate(s)
   -- The trailers owned: the one in use (out, hitched, or stored at the base or the depot) and, with a
   -- base, a second one stored.
   local function trailerOf(raw)
+    local size = type(raw) == 'table' and depotFleet.cleanSize(raw.parkingSize)
+    local assetId = type(raw) == 'table' and depotFleet.identity(raw.assetId)
+    local parking = type(raw) == 'table' and depotFleet.clean(raw.parking)
     -- A trailer with parts fitted keeps its whole config, checked like the car's.
     if type(raw) == 'table' and type(raw.config) == 'table' then
       local config = plainConfig(raw.config)
@@ -421,7 +430,9 @@ function M.validate(s)
       raw = { model = raw.model, config = config, name = raw.name, paid = raw.paid, maxKg = raw.maxKg, damage = raw.damage,
         stored = raw.stored, at = raw.at }
     end
-    return trailers.clean(raw)
+    local trailer = trailers.clean(raw)
+    if trailer then trailer.assetId, trailer.parking, trailer.parkingSize = assetId, parking, size end
+    return trailer
   end
   local trailer, spareTrailers = nil, nil
   if s.trailer ~= nil then
@@ -482,7 +493,7 @@ function M.validate(s)
     base = location.copy(s.base), resume = resume, progression = p,
     vehicle = { model = s.vehicle.model, configuration = s.vehicle.configuration, config = vehicleConfig, name = s.vehicle.name,
       damage = s.vehicle.damage, fuelLitres = s.vehicle.fuelLitres, value = s.vehicle.value, km = s.vehicle.km,
-      worth = s.vehicle.worth },
+      worth = s.vehicle.worth, assetId = depotFleet.identity(s.vehicle.assetId), parking = depotFleet.clean(s.vehicle.parking) },
     atStart = s.atStart, load = cargo, offer = offer, playerName = s.playerName, needs = recent, beacon = found,
     trailer = trailer, spareTrailers = spareTrailers, train = train, extraTrailerSlot = s.extraTrailerSlot, property = home, storedCars = stored, commissionId = s.commissionId, rewardId = s.rewardId,
     corp = member, extraCarSlot = s.extraCarSlot, noRobbers = s.noRobbers, robbersOff = s.robbersOff, thiefClock = thiefClock,

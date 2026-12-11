@@ -628,7 +628,34 @@ function M.attach(c)
   -- vehicle, so the HUD compares the fitted parts with the ones paid for after each spawn. The
   -- difference is billed on Pay, or the paid parts are put back on Undo. The respawn also mends
   -- all damage, so the bill includes the repair the car needed just before its first change.
+  function c:selectorVehicleAction(action, model)
+    if self.state ~= 'READY' or not self.arrived or not self.ownedParts then return end
+    self.selectorVehicle = { action = action, model = model, at = self.clock, fromId = self.ownedParts.id }
+    self.vehicleEvent = { source = action, model = model, fromId = self.ownedParts.id }
+  end
+
+  function c:selectorSpawnCompleted(model, config)
+    local event = self.selectorVehicle
+    if not event or event.action ~= 'spawn_new' then return end
+    event.model, event.config, event.completed = model, config, true
+    self.partsCheckDue = true
+  end
+
+  function c:vehicleSwitched(oldId, id, player)
+    if player and player ~= 0 or not id or id == oldId then return end
+    local fromWalker = self.onFoot or (oldId and self.garage and self.garage.isWalker and self.garage:isWalker(oldId))
+    if self:enteredDepotTruck(id, fromWalker) then return end
+    self.partsCheckDue = true
+    local event = self.selectorVehicle
+    if event and self.clock - event.at < 15 then event.switchedTo = id end
+  end
+
   function c:vehicleSpawned(vehicleId)
+    if self:depotParkedVehicle(vehicleId) then return end
+    local event = self.selectorVehicle
+    if event and self.clock - event.at < 15 and vehicleId then
+      event.spawned = vehicleId
+    end
     -- Getting out spawns the walking mode's unicycle: the car is left as it was.
     if vehicleId ~= nil and self.garage and self.garage.isWalker and self.garage:isWalker(vehicleId) then return end
     -- The player's trailer coming out is not a change to their car.
@@ -753,7 +780,23 @@ function M.attach(c)
       if kind then return self:vehiclePicked(snapshot, kind) end
     end
     -- A different vehicle, or a different model in place of this one, is a car the player is buying.
-    if used or owned.id ~= snapshot.id or owned.model ~= snapshot.model then return self:quoteCar(snapshot) end
+    local event = self.selectorVehicle
+    local spawnedFromMenu = event and event.action == 'spawn_new' and self.clock - event.at < 8
+      and event.spawned == snapshot.id and (not event.model or event.model == snapshot.model)
+    -- BeamNG may reuse the same object ID for Spawn New. The request alone is also
+    -- emitted for failed spawns, so wait for both selector completion and a vehicle callback.
+    if spawnedFromMenu and not event.completed and snapshot.id == owned.id then return false end
+    local sameIdPurchase = spawnedFromMenu and event.completed and snapshot.id == owned.id
+    local pending = self.pendingCar
+    local continuingPurchase = pending and pending.selectorSameId and pending.id == snapshot.id and pending.model == snapshot.model
+    if used or sameIdPurchase or continuingPurchase or owned.id ~= snapshot.id or owned.model ~= snapshot.model then
+      self.vehicleEvent = { source = event and event.action or continuingPurchase and 'spawn_new' or 'vehicle_change',
+        classification = 'purchase', id = snapshot.id, model = snapshot.model, fromId = owned.id }
+      self.selectorVehicle = nil
+      local quoted = self:quoteCar(snapshot)
+      if quoted then self.pendingCar.selectorSameId = sameIdPurchase or continuingPurchase or nil end
+      return quoted
+    end
     -- The same car, saying our photo config since its photo was taken, is still the car it was.
     if snapshot.photo then
       snapshot.configFile, snapshot.name, snapshot.photo = owned.configFile, owned.name, nil
@@ -785,6 +828,9 @@ function M.attach(c)
       self.pendingParts = nil
       return true
     end
+    self.vehicleEvent = { source = event and event.action or 'configuration_change', classification = 'parts',
+      id = snapshot.id, model = snapshot.model, fromId = owned.id }
+    self.selectorVehicle = nil
     local previous = self.pendingParts
     local damage = previous and previous.damage
       or (self.lastDamage and self.lastDamage.id == snapshot.id and self.lastDamage.damage) or (self.owedDamage + self.punctureDamage)
@@ -953,7 +999,7 @@ function M.attach(c)
       partConfigFilename = owned.configFile or source.partConfigFilename, vars = source.vars, paints = source.paints,
       licenseName = source.licenseName })
     local name = self:savedVehicleName()
-    return persistence.storedCar({ config = config, name = name,
+    return persistence.storedCar({ config = config, name = name, assetId = self.depotActiveCarId, parking = self.depotActiveCarBay,
       damage = pending.oldDamage and pending.oldDamage > 0 and math.min(9007199254740991, pending.oldDamage) or nil,
       fuelLitres = pending.oldFuel, value = owned.used and owned.value or nil, km = owned.used and owned.km or nil,
       worth = pricing.carWorth(owned) })
@@ -1005,6 +1051,7 @@ function M.attach(c)
       self.carFeedback = 'Not enough money. You need ' .. dollars(cost - self.profile.progression.balance) .. ' more.'
       return false
     end
+    self.depotActiveCarId, self.depotActiveCarBay = nil, nil
     if kept then
       self.storedCars = self.storedCars or {}
       self.storedCars[#self.storedCars + 1] = kept

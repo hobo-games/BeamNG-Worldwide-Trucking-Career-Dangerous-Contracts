@@ -118,7 +118,7 @@ To change a trailer's parts, switch into it and use the game's parts menu. A tra
 Extra boxes add room, but no job puts more on a trailer than its own weight limit. Parts you pay for add to what the trailer is worth when you sell it.
 
 # trains | Road trains
-A semi truck with a fifth wheel can pull two trailers. Hitch your first trailer, then press Add to rig on Your trailers.
+A semi truck with a fifth wheel can pull two trailers. At a physical depot, connect your owned equipment in order. Use Add to rig on Your trailers if you need the manual control.
 For an A-double, add your dolly first, then the second trailer behind it. For a B-double, the first trailer has its own fifth wheel, so the second hitches straight to it.
 The base game has no dolly. Get one from a trailer mod such as TA Trailer Expansion: on MadMerick's server it comes with the mod when you join, and playing alone you install it in your mods folder. The README lists the mods we recommend.
 Back up slowly and each one hitches itself. A job fills each trailer the same share of its room, then your truck. You can't deliver until every trailer with part of the load is hitched.
@@ -170,10 +170,20 @@ No repairs or insurance once you set off. Give up loses the load and takes you b
 You get {desertRuns} paid drop at the shed every 24 hours. Failed or abandoned runs don't count, so try as often as you like until you make it. After a paid drop the contracts stay on the jobs board, but Take job is off and the card counts down the time to your next precursor drop.
 
 # base | Bases, corps and turf
-Buy a base where you are parked for {basePrice}. Around its town grows a circle: your turf.
+A base costs {basePrice}. Around its town grows a circle: your turf.
+In single player, park and press Place base. Look towards a large open site. The preview follows you while parked or on foot near your vehicle.
+Use Nearer or Farther to change distance. Select Lock Position & Continue to inspect and fine-tune the depot. Confirm Placement & Purchase checks the site again before taking payment. Cancel closes the preview.
+Choose a layout in the Base tab. Each compound includes terrain-fitted ramps and a security fence with open driveways. The ramps end on the existing terrain. Eligible Earth vegetation is cleared inside the site.
+Lock the displayed position from the compact panel at the bottom of the screen. Adjust it in one-metre or one-degree steps and confirm. Your base stays where you establish it.
+After confirming on foot, return to your vehicle and stop so the game can save the depot.
 Your circle grows as you get richer, and never shrinks.
 Jobs pay the same in your turf as anywhere else: no part of Earth pays better because your base is there, so drive wherever the best job is.
 Your base keeps a trailer for you, and repairs there are {baseRepairOff} off.
+Stop within {pickupMetres} m of your marked depot freight pickup and use Dispatch to take and load an ordinary job.
+At a physical depot, stop and disconnect an empty trailer fully inside an available bay. Drive the truck clear and watch for the storage confirmation. Use Garage if you need to store it manually.
+Use Retrieve from the bay to collect a stored trailer, or Deliver to truck to bring it to you using the existing Garage rules.
+Park in a marked bay and walk to another owned vehicle to switch, or use Park here & switch in Garage. Finish active freight and store attached equipment before switching.
+If a saved rig cannot couple at the depot, complete the connections manually, use Recover Rig, or store an unloaded rig.
 The turf toll is switched off for now: deliver anywhere on Earth, in anyone's turf, and keep all of your pay.
 Online, others can ask to join your base as your corp. Members can keep a trailer at your base.
 On the base map and the server page's map, each base's real turf is outlined brightly in its colour. Where a bigger neighbour pushes it back, the rest of its circle is only a faint dashed line.

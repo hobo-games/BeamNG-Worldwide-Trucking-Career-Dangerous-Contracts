@@ -327,9 +327,9 @@ function M.new(environment)
     return ok and request ~= nil and request ~= false
   end
 
-  function a:freightFootprints(point, done)
+  function a:freightFootprints(point, done, radius)
     if not has('buildings') then return false end
-    local ok, request = call('buildings', point.latitude, point.longitude, { radius = 150, limit = 100 }, done)
+    local ok, request = call('buildings', point.latitude, point.longitude, { radius = radius or 150, limit = 100 }, done)
     return ok and request ~= nil and request ~= false
   end
 
@@ -374,6 +374,173 @@ function M.new(environment)
     if not (b and b.cx and b.cy) then return nil end
     local x0, y0, x1, y1 = lattice.groundBox(b.cx, b.cy)
     return math.min(x - x0, y - y0, x1 - x, y1 - y) - 90
+  end
+
+  -- A physical base uses the same Earth frame as freight doors. Use ellipsoid height when saving
+  -- the slab so a terrain tile rebuild or a world rebase does not move it vertically.
+  function a:depotFrame(point, height)
+    local x, y, pose = self:entranceFrame(point)
+    if not x or not pose then return end
+    if height ~= nil then
+      local ok, px, py, pz = call('toGame', point.latitude, point.longitude, height)
+      if ok and location.finite(pz) then return px, py, pz end
+      return
+    end
+    return x, y, pose.z
+  end
+
+  function a:depotHeading(point, heading)
+    local ahead = location.destination(point, heading, 25)
+    local x, y = self:entrancePoint(point.latitude, point.longitude)
+    local ax, ay = self:entrancePoint(ahead.latitude, ahead.longitude)
+    if not (location.finite(x) and location.finite(y) and location.finite(ax) and location.finite(ay)) then return heading end
+    return math.deg(math.atan2(ax - x, ay - y))
+  end
+
+  function a:depotAnchor(x, y, z)
+    local ok, lat, lon, height = call('toGeo', x, y, z)
+    if ok and location.finite(height) then return position(lat, lon), height end
+  end
+
+  function a:depotSite()
+    return require('earthFreight/depotSite').new(function()
+      local core = env.core and env.core()
+      return env.module and env.module('trees'), core and core._state and core._state()
+    end)
+  end
+
+  function a:depotTerrainReady(x, y, margin)
+    local core = env.core and env.core()
+    local lattice = env.module and env.module('lattice')
+    local patch = env.module and env.module('terrainpatch')
+    local state = core and core._state and core._state()
+    local b = state and state.block
+    if not (b and b.cx and b.cy and lattice and lattice.groundBox) then return nil end
+    local x0, y0, x1, y1 = lattice.groundBox(b.cx, b.cy)
+    if math.min(x - x0, y - y0, x1 - x, y1 - y) >= margin + 5 then return true end
+    if not (patch and patch.ENABLED and patch.groundReady) then return false end
+    for _, dx in ipairs({ -margin, 0, margin }) do
+      for _, dy in ipairs({ -margin, 0, margin }) do
+        if not patch.groundReady(x + dx, y + dy) then return false end
+      end
+    end
+    return true
+  end
+
+  function a:depotSupport(x, y, z)
+    if not (castRayStatic and vec3) then return false end
+    local ground = self:depotGround(x, y)
+    if not ground or ground > z - 0.14 then return false end
+    local hit = castRayStatic(vec3(x, y, z + 0.6), vec3(0, 0, -1), 0.85)
+    return location.finite(hit) and math.abs(hit - 0.6) <= 0.075
+  end
+
+  function a:depotVehiclePose()
+    local car = env.vehicle()
+    if not car then return end
+    local ok, p = pcall(car.getPosition, car)
+    if not ok or not p then return end
+    local geo, height = self:depotAnchor(p.x, p.y, p.z)
+    return geo, height, p
+  end
+
+  function a:depotRestoreVehicle(point, z)
+    local x, y = self:depotFrame(point)
+    local car = env.vehicle()
+    if not x or not car or not quatFromDir or not vec3 then return false, 'vehicle placement API unavailable' end
+    local angle = math.rad(self:depotHeading(point, point.heading))
+    -- Direct BeamNGVehicle placement uses the opposite reference-node direction from spawn options.
+    local q = quatFromDir(vec3(-math.sin(angle), -math.cos(angle), 0), vec3(0, 0, 1))
+    local ok, why = pcall(car.setPositionRotation, car, x, y, z, q.x, q.y, q.z, q.w)
+    return ok and why ~= false, 'the vehicle could not be moved to the saved pose'
+  end
+
+  function a:depotRestoredPose(point, expectedZ)
+    local geo, _, world = self:depotVehiclePose()
+    local car = env.vehicle()
+    if not geo or not world or not car or math.abs(world.z - expectedZ) > 0.45 then return false end
+    local ok, direction = pcall(car.getDirectionVector, car)
+    if not ok or not direction then return false end
+    local heading = math.deg(math.atan2(direction.x, direction.y))
+    local error = (heading - self:depotHeading(point, point.heading) + 180) % 360 - 180
+    return math.abs(error) < 5 and location.distance(geo, point) < 1
+  end
+
+  function a:depotPoseClear(x, y, deck, vehicleZ)
+    if not castRayStatic or not vec3 then return false end
+    local hit = castRayStatic(vec3(x, y, deck + math.max(0.9, vehicleZ - deck + 0.3)), vec3(0, 0, -1), 6)
+    return location.finite(hit) and math.abs(hit - math.max(0.9, vehicleZ - deck + 0.3)) < 0.12
+  end
+
+  function a:depotHomePad(frame, pad)
+    local angle = pad.heading + math.deg(math.atan2(frame.s, frame.c))
+    local x, y, z = require('earthFreight/depotLayout').world(frame, pad.x, pad.y)
+    local layout = require('earthFreight/depotLayout')
+    local rig = layout.frame(x, y, z, angle)
+    local function clear(across, behind)
+      local px, py = layout.world(rig, across, behind)
+      return self:depotPoseClear(px, py, z, z + 4.2)
+    end
+    for yOffset = -pad.length, 5, 5 do
+      for _, dx in ipairs({ -pad.width / 2 - 0.5, 0, pad.width / 2 + 0.5 }) do
+        if not clear(dx, yOffset) then return nil, 'The assembly lane has unverified or obstructed collision.' end
+      end
+    end
+    for _, v in ipairs(self:depotVehicles()) do
+      local vx, vy = layout.localPoint(rig, v.x, v.y)
+      if math.abs(vx) < pad.width / 2 + 5 and vy > -pad.length - 5 and vy < 10 then
+        return nil, 'A vehicle is in the assembly lane.'
+      end
+    end
+    return z + 0.8
+  end
+
+  function a:depotSafeApproach(point)
+    local x, y = self:depotFrame(point)
+    if not x or not self:depotTerrainReady(x, y, 10) then return nil end
+    local low, high = math.huge, -math.huge
+    for _, dx in ipairs({ -8, 0, 8 }) do
+      for _, dy in ipairs({ -8, 0, 8 }) do
+        local ground, top = self:depotSurface(x + dx, y + dy)
+        if not ground or not top then return nil end
+        if math.abs(top - ground) > 0.25 then return false end
+        low, high = math.min(low, ground), math.max(high, ground)
+      end
+    end
+    return high - low <= 0.95
+  end
+
+  function a:depotGround(x, y)
+    if not (core_terrain and core_terrain.getTerrainHeight and vec3) then return end
+    local z = core_terrain.getTerrainHeight(vec3(x, y, 0))
+    if location.finite(z) then return z end
+  end
+
+  function a:depotSurface(x, y)
+    local ground = self:depotGround(x, y)
+    if not ground or not castRayStatic then return end
+    local top, length = ground + 100, 103
+    local hit = castRayStatic(vec3(x, y, top), vec3(0, 0, -1), length)
+    if location.finite(hit) and hit >= 0 and hit < length then return ground, top - hit end
+  end
+
+  function a:depotRoads()
+    local graph = map and map.getMap and map.getMap()
+    return graph and graph.nodes
+  end
+
+  function a:depotVehicles()
+    local result = {}
+    if be and be.getObjectCount and be.getObject then
+      for i = 0, be:getObjectCount() - 1 do
+        local vehicle = be:getObject(i)
+        if vehicle then
+          local p = vehicle:getPosition()
+          result[#result + 1] = { x = p.x, y = p.y, z = p.z, id = vehicle:getID() }
+        end
+      end
+    end
+    return result
   end
 
   function a:watchEntranceFrame(reset)
