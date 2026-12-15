@@ -373,6 +373,71 @@ do
   scene.distant=distant
 end
 
+-- A server can keep retrying collision forever. A loaded hillside can also
+-- fail the wide approach survey even after Earth has landed the vehicle.
+do
+  for _, failure in ipairs({'slab', 'slope', 'terrain'}) do
+    local adapter = F.adapter()
+    adapter.depotFrame = a.depotFrame
+    function adapter:depotSafeApproach()
+      if failure ~= 'terrain' then return failure == 'slab' end
+    end
+    local reload = F.controller({adapter = adapter})
+    reload.mode, reload.state, reload.depotSite = 'resume', 'READY', F.copy(oldBase)
+    reload.depotSite.depot.height = failure == 'slab' and 15.2 or 24
+    reload.startupTarget = F.copy(oldBase)
+    reload.profile = { resume = F.copy(oldBase), vehicle = {config = {model = 'pickup', parts = {}}} }
+    reload:prepareDepotResume()
+    reload.depot.verified = failure ~= 'slab'
+    local point = adapter:sample()
+    point.latitude, point.longitude = reload.startupTarget.latitude, reload.startupTarget.longitude
+    point.speed = 0
+    reload:checkArrival(point)
+    T.check(not reload.arrived and reload:saveProblem(), 'never save the stand-in during ' .. failure)
+    reload.clock = reload.clock + 15
+    reload:checkArrival(reload.profile.resume)
+    T.check(not reload.arrived, 'timeout cannot release a truck in the footprint')
+    point.speed = 4
+    reload:checkArrival(point)
+    T.check(not reload.arrived, 'do not replace a moving vehicle after timeout')
+    point.speed = 0
+    reload:checkArrival(point)
+    reload:provideVehicle()
+    T.check(reload.arrived and #reload.garage.spawns == 1, 'bounded exterior spawn after ' .. failure)
+    T.check(reload:saveProblem(), 'save blocked until the saved vehicle is recognised')
+    T.eq(#adapter.teleports, 0, 'no teleport loop')
+    reload:vehicleSpawned(1)
+    reload:watchParts()
+    reload:watchHomeRig()
+    T.check(not reload.insideDepotRigHold and reload:carArrived(), 'owned vehicle recognised')
+  end
+
+  local adapter = F.adapter()
+  adapter.depotFrame = a.depotFrame
+  local retry = F.controller({adapter = adapter})
+  retry.mode, retry.state, retry.depotSite = 'resume', 'READY', oldBase
+  retry.profile = {resume = F.copy(oldBase), vehicle = {config = {model = 'pickup', parts = {}}}}
+  retry.startupTarget = F.copy(oldBase)
+  local approaches = layout.resumeApproaches
+  layout.resumeApproaches = function() return {{point = {}}, {point = oldBase}} end
+  retry:prepareDepotResume()
+  layout.resumeApproaches = approaches
+  T.check(layout.distanceToFootprint(oldBase, retry.startupTarget) >= 42, 'invalid choices use an exterior target')
+  retry.depot.verified = true
+  retry.garage.accepts = false
+  retry:checkArrival(retry.startupTarget)
+  retry:provideVehicle()
+  retry.ownedParts = { id = 1, model = 'pickup' }
+  retry:watchHomeRig()
+  T.check(retry.insideDepotRigHold and retry:saveProblem(), 'failed spawn cannot save a matching stand-in')
+  for _, site in ipairs({false, oldBase}) do
+    retry.depotSite = site
+    retry.startupTarget = location.destination(oldBase, 0, 500)
+    retry:prepareDepotResume()
+    T.check(not retry.depotResume, 'normal resume for outside or no depot')
+  end
+end
+
 local exact = F.controller({ adapter = a })
 exact.mode, exact.property, exact.depotSite = 'resume', yard, oldBase
 exact.startupTarget = F.copy(oldBase)

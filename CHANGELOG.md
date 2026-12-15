@@ -6,6 +6,8 @@ Every change to BeamNG Worldwide Trucking Career: Dangerous Contracts (formerly 
 
 Changes that are finished but not in a download yet. They move into a numbered build as soon as it's published.
 
+- **Resume a career saved in a depot.** Stop at the approach. If the yard cannot load in time, your saved vehicle returns outside. Your existing save still works.
+
 ## Build 387 · 15 Dec 2026
 
 - **Fixed: Place depot no longer drops you back in your truck straight away online.** Placing a depot used to get you out of the truck, and online the game could take that walker away again, which closed the overhead view in a moment. Now you stay in your truck while the camera looks down from above. If the view ever does close, the message at the bottom of the Base tab says why. Your saves still work.

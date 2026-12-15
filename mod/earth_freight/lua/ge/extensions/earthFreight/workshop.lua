@@ -1418,6 +1418,8 @@ function M.attach(c)
     if not ok then
       self.arrivingModel, self.arrivingUsed, self.ourRespawn = nil, nil, nil
       self.arrivingName, self.arrivingConfigFile = nil, nil
+      -- The stand-in can be the same model. It must never satisfy the depot save guard.
+      if self.insideDepotRigHold then self.insideDepotRigHold.spawnFailed = true end
       self.diag:event(label .. '_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'E')
       return
     end

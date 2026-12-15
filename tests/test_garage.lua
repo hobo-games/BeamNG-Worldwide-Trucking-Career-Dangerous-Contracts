@@ -16,6 +16,30 @@ local function env(overrides)
   return e
 end
 
+-- Each spawned unit is still independent when its height is checked.
+do
+  local frame = require('earthFreight/depotLayout').frame(100,200,27,0)
+  local pad = {x=0,y=0,width=8,length=60,heading=0}
+  local links, units = {}, {}
+  local function point(x,y,z) return {x=x,y=y,z=z} end
+  local garage = G.new(env({point=point,objectById=function(id) return units[id] end,
+    vehicles=function() return {attachedCouplers=links} end}))
+  for id, y in ipairs({0,-14,-24,-37}) do
+    local pos, rotation = point(100,200+y,20+id/4), {}
+    local matrix = {rotation=rotation,setPosition=function(_,p) pos=p end}
+    units[id] = {getPosition=function() return pos end,getRefNodeMatrix=function() return matrix end,
+      getSpawnWorldOOBB=function() return {getPoint=function() return point(0,0,pos.z-id/4) end} end,
+      setTransform=function(_,m) T.check(m.rotation==rotation,'orientation unchanged') end}
+    T.check(garage:raiseDepotUnit(id,frame,pad),'lift below-deck tractor, trailer or dolly')
+    T.near(pos.z,27.05+id/4,0.001,'common lift preserves relative heights')
+    T.check(pos.x==100 and pos.y==200+y,'longitudinal spacing unchanged')
+    T.check(not garage:raiseDepotUnit(id,frame,pad),'no repeated lift')
+  end
+  links[1]={1,2}
+  frame.z=30
+  T.check(not garage:raiseDepotUnit(1,frame,pad),'never tear a connected unit away')
+end
+
 local g = G.new(env())
 local info = g:inspect()
 T.eq(info.id, 7, 'reads the player vehicle id'); T.eq(info.damage, 1234, 'reads damage from map.objects')

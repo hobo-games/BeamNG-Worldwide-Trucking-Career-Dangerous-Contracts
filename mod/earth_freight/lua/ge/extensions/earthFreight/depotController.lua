@@ -338,6 +338,10 @@ function M.attach(c)
     for _, id in ipairs(ids) do
       local geometry = self.garage:depotVehicleGeometry(id)
       if not geometry then return pose end
+      if id == vehicle.id and self.depot.verified and self.depot.frame and location.finite(geometry.z) then
+        local offset = geometry.z - self.depot.frame.z
+        if offset > 0 and offset <= 4 then pose.depotOffset = offset end
+      end
       length, width = length + 2 * geometry.halfLength + 1.2, math.max(width, 2 * geometry.halfWidth)
     end
     pose.rigLength, pose.rigWidth = length, width
@@ -350,6 +354,17 @@ function M.attach(c)
     local distance = depotLayout.distanceToFootprint(self.depotSite, self.startupTarget)
     if not distance or distance > 0 then return end
     local choices = depotLayout.resumeApproaches(self.depotSite, self.startupTarget)
+    -- Only offer targets outside the saved yard, even before its mesh exists.
+    for i = #choices, 1, -1 do
+      if (depotLayout.distanceToFootprint(self.depotSite, choices[i].point) or 0) < 42 then
+        table.remove(choices, i)
+      end
+    end
+    if not choices[1] then
+      local data = self.depotSite.depot
+      local w, h = depotLayout.dimensions(data.bays, depotLayout.savedDesign(data))
+      choices[1] = { point = depotLayout.geographicPoint(self.depotSite, w + 60, h + 60) }
+    end
     local profile = self.profile or {}
     local saved = profile.resume or self.startupTarget
     local coupled = (profile.trailer and profile.trailer.stored == false) or (profile.train and #profile.train > 0)
@@ -359,18 +374,35 @@ function M.attach(c)
     elseif not self.adapter.depotHomePad or not self.adapter.depotRestoreVehicle then reason = 'The engine cannot verify an internal assembly spawn.'
     elseif coupled and not saved.rigLength then reason = 'This saved rig has no measured envelope for a safe assembly spawn.' end
     local pads = not reason and depotLayout.homePads(self.depotSite, saved.rigLength, saved.rigWidth) or {}
+    if not reason and not coupled and self.depotSite.depot.layout == 'micro' then
+      pads = depotLayout.microResumePads(self.depotSite, saved)
+    end
     if #pads == 0 and not reason then reason = 'No assembly position fits the saved rig.' end
     self.depotResume = { saved = saved, choices = choices, pads = pads, mode = reason and 'exterior' or 'staging',
       identity = identity, reason = reason, expectedTrain = #(profile.train or {}), expectedLead = coupled and true or nil }
     self.lastDepotResume = self.depotResume
     self.startupTarget = choices[1].point
+    self.diag:event('depot_resume', 'inside: ' .. (reason or 'staging for assembly'))
+  end
+
+  -- A driveway probe can fail while the entire assembly lane is sound.
+  -- Only use the current mesh, with the lane's own full-length collision checks.
+  local function resumeFrame(c)
+    local d = c.depot
+    if not d.frame or not (d.mesh or d.verified) then return end
+    local x, y, z = c.adapter:depotFrame(c.depotSite, c.depotSite.depot.height)
+    if location.finite(x) and location.finite(y) and location.finite(z)
+        and math.abs(x-d.frame.x) + math.abs(y-d.frame.y) + math.abs(z-d.frame.z) < 0.06 then
+      return d.frame
+    end
   end
 
   function c:depotArrivalReady(sample)
     local resume = self.depotResume
     if not resume then return true end
     if resume.mode == 'placing_home' then
-      if location.distance(resume.pad.pose, sample) < 1 and (not self.adapter.depotRestoredPose
+      if resumeFrame(self) == resume.frame and (location.distance(resume.pad.pose, sample) or math.huge) < 1
+          and (not self.adapter.depotRestoredPose
           or self.adapter:depotRestoredPose(resume.pad.pose, resume.expectedZ)) then
         resume.mode, self.startupTarget = 'restoring_rig', resume.pad.pose
         self.insideDepotRigHold = resume
@@ -378,29 +410,43 @@ function M.attach(c)
         return true
       end
       if self.clock < resume.deadline then return false end
+      resume.pad, resume.frame = nil, nil
       resume.mode, resume.reason = 'exterior', 'The vehicle did not reach the validated assembly position.'
+      self.diag:event('depot_resume_fallback', resume.reason, 'W')
       self:teleportToResume()
       return false
     end
+    -- Start the budget at the approach, never while travelling or waiting for the server.
+    resume.waitUntil = resume.waitUntil or self.clock + 12
     local distance = depotLayout.distanceToFootprint(self.depotSite, sample)
-    if not distance or distance < 42 or not self.depot.verified then
-      self.teleportFeedback = 'Waiting for the depot collision before restoring your rig.'
+    if not distance or distance < 42 or self.onFoot then
+      self.teleportFeedback = 'Stop in your vehicle clear of the yard or teleport to the approach again.'
       return false
     end
     local a = self.adapter
-    local safe = not a.depotSafeApproach and true or a:depotSafeApproach(sample)
-    if safe and resume.mode == 'staging' then
+    local expired = self.clock >= resume.waitUntil
+    local frame = not expired and resume.mode == 'staging' and resumeFrame(self)
+    if not frame and not self.depot.verified and not expired then
+      self.teleportFeedback = 'Checking depot collision before restoring your rig.'
+      return false
+    end
+    -- The assembly lane has its own collision checks. A slope beside the
+    -- stand-in says nothing about the verified deck we are moving it onto.
+    if frame then
+      if resume.nextProbe and self.clock < resume.nextProbe then return false end
+      resume.nextProbe = self.clock + 0.5
       resume.padDeadline = resume.padDeadline or self.clock + 5
       for _, pad in ipairs(resume.pads) do
-        local z, reason = a:depotHomePad(self.depot.frame, pad)
-        if z then
+        local z, reason = a:depotHomePad(frame, pad)
+        if location.finite(z) and location.valid(pad.point) then
           local pose = location.copy(pad.point)
           pose.heading = (self.depotSite.depot.heading + pad.heading) % 360
           local moved, why = a:depotRestoreVehicle(pose, z)
           if moved then
-            pad.pose, resume.pad, resume.expectedZ = pose, pad, z
+            pad.pose, resume.pad, resume.expectedZ, resume.frame = pose, pad, z, frame
+            self.diag:event('depot_resume_pad', pad.solo and 'saved Micro position' or 'assembly lane')
             resume.mode, resume.deadline, resume.reason = 'placing_home', self.clock + 3, nil
-            self.teleportFeedback = 'Moving to the depot assembly lane.'
+            self.teleportFeedback = 'Moving to the checked depot position.'
             return false
           end
           reason = why
@@ -413,30 +459,73 @@ function M.attach(c)
       end
       resume.mode, resume.reason = 'exterior', resume.reason or 'No safe assembly position was found.'
     end
-    if safe then
-      if resume.reason then self.teleportFeedback = resume.reason .. ' Resuming at a clear depot entrance.' end
-      return true
-    end
-    if safe == nil then
-      self.teleportFeedback = 'Waiting for collision at the depot approach.'
+    if not expired and a.depotSafeApproach and not a:depotSafeApproach(sample) then
+      self.teleportFeedback = 'Checking the depot approach. Stop on clear ground outside the yard.'
       return false
     end
-    self.teleportFeedback = 'This approach is obstructed. Checking the other entrances.'
-    if not resume.retryAt or self.clock >= resume.retryAt then
-      resume.retryAt = self.clock + 3
-      for _, option in ipairs(resume.choices) do
-        if location.distance(self.startupTarget, option.point) > 2 and a:depotSafeApproach(option.point) then
-          self.startupTarget = option.point
-          self:teleportToResume()
-          break
+    if expired and not resume.timedOut then
+      resume.timedOut = true
+      resume.reason = not self.depot.verified and 'Depot collision was not ready.'
+        or 'The depot approach could not be surveyed.'
+      self.diag:event('depot_resume_timeout', resume.reason, 'W')
+      -- Try at most one surveyed alternate. If Earth refuses it, keep the
+      -- current target so a valid landing here can still complete arrival.
+      if a.depotSafeApproach and a:depotSafeApproach(sample) == false then
+        local original = self.startupTarget
+        for _, choice in ipairs(resume.choices) do
+          local separation = location.distance(sample, choice.point)
+          if separation > 2 and separation <= self.configuration.resumeRadiusMetres and a:depotSafeApproach(choice.point) then
+            self.startupTarget = choice.point
+            if self:teleportToResume() then
+              resume.alternateUntil = self.clock + 5
+              return false
+            end
+            self.startupTarget = original
+            break
+          end
         end
       end
     end
-    return false
+    if resume.alternateUntil and self.clock < resume.alternateUntil
+        and location.distance(sample, self.startupTarget) > 2 then return false end
+    -- A 16 m square survey can fail forever on a hill. Fall back to the
+    -- actual Earth landing, never to an untested coordinate or the saved slab.
+    if expired and (not sample.vehicle or not sample.vehicle.id
+        or (sample.speed or 0) > 0.5 or (a.depotVehicleSettled and not a:depotVehicleSettled())) then
+      self.teleportFeedback = 'Stop on clear ground outside the yard to restore your rig.'
+      return false
+    end
+    resume.mode = 'exterior'
+    self.diag:event('depot_resume_exterior', resume.reason or 'verified approach')
+    -- Keep the existing save and coupling interlock through vehicle replacement.
+    if self.profile.vehicle and self.profile.vehicle.config then
+      self.insideDepotRigHold = resume
+      resume.rigDeadline = self.clock + 35
+    end
+    return true
+  end
+
+  -- Replacement and safeTeleport both run BeamNG's ground placement.
+  -- Check each newly spawned unit before the next unit hitches to it.
+  function c:checkDepotSpawnHeight(id, trailer)
+    local r = self.insideDepotRigHold
+    if not r or r.mode ~= 'restoring_rig' or not r.pad or not self.garage.raiseDepotUnit
+        or r.unfrozen or r.spawnFailed or resumeFrame(self) ~= r.frame then return end
+    if not trailer then
+      if r.checkedTruck or not self.vehicleProvided or self.partsCheckDue or self.ourRespawn
+          or self.arrivingModel or not self.ownedParts or self.trailerOut then return end
+      local vehicle = self.profile.vehicle
+      if not vehicle or not vehicle.config or vehicle.config.model ~= self.ownedParts.model then return end
+      id, r.checkedTruck = self.ownedParts.id, true
+    end
+    local offset = not trailer and r.saved.depotOffset or nil
+    local lifted, why = self.garage:raiseDepotUnit(id, r.frame, r.pad, offset)
+    if lifted or why then self.diag:event('depot_resume_height', why or 'raised to slab', lifted and 'I' or 'W') end
   end
 
   function c:finishHomeRig(restore, mode, message)
     if restore.held and self.garage.holdDepotTruck then self.garage:holdDepotTruck(restore.held, false) end
+    self.diag:event('depot_resume_complete', (restore.mode or 'rig') .. ': ' .. mode)
     self.insideDepotRigHold, restore.mode = nil, mode
     self.teleportFeedback = message
     self:applyWeight(true)
@@ -465,6 +554,10 @@ function M.attach(c)
       restore.coupling = 'waiting for manual coupling'
       self.teleportFeedback = 'Automatic coupling stopped. Finish coupling manually, recover to the road or store the empty rig.'
     end
+    if restore.spawnFailed then
+      self.teleportFeedback = 'The saved vehicle could not spawn. Restart from the last verified save.'
+      return
+    end
     if not (self.vehicleProvided and id and not self.partsCheckDue and not self.ourRespawn and not self.arrivingModel) then return end
     local saved = self.profile and self.profile.vehicle
     if saved and saved.config and saved.config.model ~= self.ownedParts.model then
@@ -482,7 +575,8 @@ function M.attach(c)
     for _, unit in ipairs(train) do coupled = coupled and unit.out.hitched end
     if lead and coupled and not self.trainComing then
       restore.coupling = 'verified'
-      self:finishHomeRig(restore, 'home_ready', 'Your rig is ready in the depot assembly lane.')
+      self:finishHomeRig(restore, 'home_ready', restore.mode == 'exterior'
+        and 'Your rig is ready outside the depot.' or 'Your rig is ready in the depot.')
       return
     end
     local prior, waiting = id, self.trailerOut

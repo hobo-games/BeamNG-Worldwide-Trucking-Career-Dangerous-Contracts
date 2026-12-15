@@ -816,6 +816,39 @@ function M.new(environment)
     return id
   end
 
+  -- Never move a linked unit separately. Only correct a newly placed unit
+  -- below its checked pad, preserving the engine's horizontal pose and rotation.
+  function g:raiseDepotUnit(id, frame, pad, offset)
+    local ok, lifted, why = pcall(function()
+      local v = env.objectById(id)
+      if not v then return false, 'vehicle unavailable' end
+      for _, pair in ipairs(env.vehicles().attachedCouplers or {}) do
+        if pair[1] == id or pair[2] == id then return false end
+      end
+      local p, box = v:getPosition(), v:getSpawnWorldOOBB()
+      local floor = math.huge
+      for _, i in ipairs({0, 3, 4, 7}) do
+        floor = math.min(floor, box:getPoint(i).z)
+      end
+      local lift = frame.z - floor
+      if not (lift > 0.15 and lift <= 12) then return false end
+      local layout = require('earthFreight/depotLayout')
+      local localPad = layout.frame(pad.x, pad.y, 0, pad.heading)
+      local x, y = layout.localPoint(localPad, layout.localPoint(frame, p.x, p.y))
+      if math.abs(x) > pad.width/2 or y < -pad.length or y > (pad.front or 5) then
+        return false, 'vehicle outside checked lane'
+      end
+      local reference = p.z - floor
+      if offset and math.abs(offset - reference) < 0.25 then reference = math.max(reference, offset) end
+      local matrix = v:getRefNodeMatrix()
+      matrix:setPosition(env.point(p.x, p.y, frame.z + reference + 0.05))
+      v:setTransform(matrix)
+      return true
+    end)
+    if not ok then return false, tostring(lifted) end
+    return lifted, why
+  end
+
   function g:holdDepotTruck(id, held)
     local ok, done = pcall(function()
       local vehicle = env.objectById(id)
@@ -856,7 +889,7 @@ function M.new(environment)
   -- both to couple once it is close. The player stays in their car. Returns the trailer's id once
   -- the game spawned it.
   -- With behindId, behind that vehicle instead (the last trailer of a road train), coupling to it.
-  function g:spawnTrailer(model, config, behindId)
+  function g:spawnTrailer(model, config, behindId, beforeHitch)
     local player = current()
     local car = player
     if behindId ~= nil then
@@ -893,6 +926,7 @@ function M.new(environment)
     -- If the game put the player in the trailer anyway, back to the car.
     local _, nowId = current()
     if nowId == result and player then pcall(env.enter, player) end
+    if beforeHitch then beforeHitch(result) end
     g:hitch(result, behindId)
     return result
   end

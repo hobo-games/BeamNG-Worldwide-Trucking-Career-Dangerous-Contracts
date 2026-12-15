@@ -408,6 +408,20 @@ function M.homeIdentity(property)
     property.depot.identityLayout or property.depot.layout or 'legacy', property.depot.identityVersion or property.depot.version or 2)
 end
 
+-- Micro has no assembly lane. Its centre aisle is clear between the workshop
+-- fittings. Only reuse a measured solo position wholly inside that corridor.
+function M.microResumePads(property, saved)
+  if not (saved.heading and saved.rigLength and saved.rigWidth) then return {} end
+  local x, y = M.geographicLocal(property, saved)
+  local heading = (saved.heading - property.depot.heading) % 360
+  local f = M.frame(x, y, 0, heading)
+  local half, side = saved.rigLength / 2 + 0.7, saved.rigWidth / 2 + 0.5
+  if math.abs(x) + math.abs(f.c)*side + math.abs(f.s)*half > 4.5
+      or math.abs(y) + math.abs(f.s)*side + math.abs(f.c)*half > 20 then return {} end
+  return {{point = location.copy(saved), x = x, y = y, heading = heading,
+    length = half, front = half, width = saved.rigWidth, solo = true}}
+end
+
 function M.homePads(property, length, width)
   local d = M.savedDesign(property and property.depot)
   if not d or not d.assembly then return {} end

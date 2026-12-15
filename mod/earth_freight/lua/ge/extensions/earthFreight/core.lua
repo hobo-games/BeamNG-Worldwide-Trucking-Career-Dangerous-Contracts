@@ -463,7 +463,7 @@ function M.new(deps)
       return false
     end
     self.teleportAskedAt = self.clock
-    self.teleportFeedback = self.depotResume and 'Going to the depot approach. Your truck returns once the slab is ready.'
+    self.teleportFeedback = self.depotResume and 'Going to the depot approach. Stop outside the yard while the game checks the assembly lane.'
       or 'Teleporting. The terrain takes a few seconds to load.'
     return true
   end
@@ -2016,7 +2016,7 @@ function M.new(deps)
           self:showFlash('delivered', self:named('Welcome back'):upper(),
             (self.depotResume and self.depotResume.mode == 'exterior'
               and ((self.depotResume.reason or '') .. ' Your truck resumed at a clear depot entrance.')
-              or self.insideDepotRigHold and 'Restoring your saved rig in the depot assembly lane.' or 'You are where you last saved.')
+              or self.insideDepotRigHold and 'Restoring your vehicle in the depot.' or 'You are where you last saved.')
             .. (self.refunded and (' Buying cargo has been replaced by job boards, so the cargo you bought was taken off and its '
               .. dollars(self.refunded) .. ' refunded. Find a job on the Town tab.') or ''))
         end
@@ -3476,6 +3476,7 @@ function M.new(deps)
     self:watchRockets()
     self:watchPartsBill()
     self:watchCamera()
+    self:checkDepotSpawnHeight()
     self:watchTrailer()
     self:watchTrain()
     self:watchHomeRig()
@@ -4149,7 +4150,7 @@ function M.new(deps)
     elseif self.state == 'ERROR' then
       status = errorMessages[self.error] or errorMessages.internal_error
     elseif self.state == 'READY' and not self.arrived then
-      status = self.depotResume and 'Resume at the depot approach. Your saved truck waits until the foundation has collision.'
+      status = self.depotResume and 'Resume at the depot approach. Stop clear of the yard. Your truck can return outside if the yard is not ready.'
         or goMessages[(self.mode == 'start' and not resume) and 'choose' or self.mode]
     elseif self.state == 'READY' then
       status = nil

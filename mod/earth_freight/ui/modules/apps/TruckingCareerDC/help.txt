@@ -187,6 +187,7 @@ Stop within {pickupMetres} m of your marked depot freight pickup and use Dispatc
 At a physical depot, stop and disconnect an empty trailer fully inside an available bay. Drive the truck clear and watch for the storage confirmation. Use Garage if you need to store it manually.
 Use Retrieve from the bay to collect a stored trailer, or Deliver to truck to bring it to you using the existing Garage rules.
 Park in a marked bay and walk to another owned vehicle to switch, or use Park here & switch in Garage. Finish active freight and store attached equipment before switching.
+If you saved inside a depot, teleport to the approach and stop outside the yard. If the assembly lane is unavailable, your vehicle can return there after a 12-second check.
 If a saved rig cannot couple at the depot, complete the connections manually, use Recover Rig, or store an unloaded rig.
 The turf toll is switched off for now: deliver anywhere on Earth, in anyone's turf, and keep all of your pay.
 Online, others can ask to join your base as your corp. Members can keep a trailer at your base.

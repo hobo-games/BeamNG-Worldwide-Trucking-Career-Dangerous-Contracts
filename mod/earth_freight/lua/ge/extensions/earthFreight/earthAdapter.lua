@@ -390,7 +390,7 @@ function M.new(environment)
     if not x or not pose then return end
     if height ~= nil then
       local ok, px, py, pz = call('toGame', point.latitude, point.longitude, height)
-      if ok and location.finite(pz) then return px, py, pz end
+      if ok and location.finite(px) and location.finite(py) and location.finite(pz) then return px, py, pz end
       return
     end
     return x, y, pose.z
@@ -505,7 +505,10 @@ function M.new(environment)
       local px, py = layout.world(rig, across, behind)
       return self:depotPoseClear(px, py, z, z + 4.2)
     end
-    for yOffset = -pad.length, 5, 5 do
+    local front = pad.front or 5
+    local steps = math.ceil((pad.length + front) / 5)
+    for i = 0, steps do
+      local yOffset = -pad.length + (pad.length + front) * i / steps
       for _, dx in ipairs({ -pad.width / 2 - 0.5, 0, pad.width / 2 + 0.5 }) do
         if not clear(dx, yOffset) then return nil, 'The assembly lane has unverified or obstructed collision.' end
       end
@@ -534,6 +537,15 @@ function M.new(environment)
       end
     end
     return true
+  end
+
+  -- Check the live stand-in independently of the depot terrain patch.
+  function a:depotVehicleSettled()
+    local car = env.vehicle()
+    if not car then return false end
+    local ok, v = pcall(car.getVelocity, car)
+    return ok and v and location.finite(v.x) and location.finite(v.y) and location.finite(v.z)
+      and v.x*v.x + v.y*v.y + v.z*v.z <= 0.25
   end
 
   function a:depotSafeApproach(point)

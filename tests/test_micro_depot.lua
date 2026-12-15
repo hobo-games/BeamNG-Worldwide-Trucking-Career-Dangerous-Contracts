@@ -129,6 +129,36 @@ roads={}
 local p=open('micro')
 T.check(command('confirm') and cash==29700000 and payments==1,p.status)
 T.eq(c.depotSite.depot.layout,'micro','purchased')
+do
+  local site = c.depotSite
+  local saved = layout.geographicPoint(site, 1.6, -7.2)
+  saved.heading, saved.rigLength, saved.rigWidth = (site.depot.heading-1.4)%360, 5.03, 2.3
+  local test = {clock=0, mode='resume', state='READY', adapter=adapter, diag=c.diag,
+    profile={resume=saved}, startupTarget=geo.copy(saved), depotSite=site}
+  require('earthFreight/depotController').attach(test)
+  test.depot.frame, test.depot.mesh = layout.frame(0,0,24,site.depot.heading), {}
+  local originalHeight = site.depot.height
+  site.depot.height = 24
+  local requested
+  function adapter:depotHomePad(f, pad) return f.z+0.8 end
+  function adapter:depotRestoreVehicle(pose,z) requested={pose=pose,z=z}; return true end
+  function adapter:depotSafeApproach() return false end
+  test:prepareDepotResume()
+  T.eq(test.depotResume.mode,'staging','measured solo Micro save can use the central aisle')
+  T.check(not test:depotArrivalReady(test.startupTarget),'move only after local collision checks')
+  T.near(requested.z,24.8,0.001,'driveway verification independent of elevated pad')
+  T.near(geo.distance(saved,requested.pose),0,0.001,'original solo position')
+  T.near(requested.pose.heading,saved.heading,0.001,'original solo heading')
+  T.check(test:depotArrivalReady(requested.pose),'confirmed pose permits normal restoration')
+  test.profile.trailer={stored=false}
+  test.startupTarget=geo.copy(saved)
+  test:prepareDepotResume()
+  T.eq(test.depotResume.mode,'exterior','no Micro assembly lane for an attached rig')
+  saved.rigLength=nil
+  T.eq(#layout.microResumePads(site,saved),0,'unmeasured legacy solo stays outside')
+  site.depot.height = originalHeight
+  adapter.depotHomePad,adapter.depotRestoreVehicle,adapter.depotSafeApproach=nil,nil,nil
+end
 adapter.depotSupport=function() return true end
 T.check(command('relocate') and runtime.preview.design.id=='micro','relocation retains the chosen layout')
 command('cancel')

@@ -565,6 +565,12 @@ function M.attach(c)
   end
 
   -- Puts the owned trailer behind the car. Returns true once the game spawned it.
+  local function depotSpawnCheck(c)
+    if c.insideDepotRigHold then
+      return function(id) c:checkDepotSpawnHeight(id, true) end
+    end
+  end
+
   function c:spawnTrailer(delivery)
     local t = self.trailer
     if not t or not self.garage.spawnTrailer then return false end
@@ -574,7 +580,7 @@ function M.attach(c)
       id, why = takeDepotTrailer(self, t)
     elseif self:dropDepotAsset(t, false, nil, delivery) then
       self.trailerSpawning = true
-      id, why, detail = self.garage:spawnTrailer(t.model, t.config)
+      id, why, detail = self.garage:spawnTrailer(t.model, t.config, nil, depotSpawnCheck(self))
       self.trailerSpawning = nil
     end
     if not id then
@@ -1156,7 +1162,7 @@ function M.attach(c)
       id, why = takeDepotTrailer(self, t)
     elseif self:dropDepotAsset(t, false, nil, delivery) then
       self.trailerSpawning = true
-      id, why, detail = self.garage:spawnTrailer(t.model, t.config, behind)
+      id, why, detail = self.garage:spawnTrailer(t.model, t.config, behind, depotSpawnCheck(self))
       self.trailerSpawning = nil
     end
     if not id then
