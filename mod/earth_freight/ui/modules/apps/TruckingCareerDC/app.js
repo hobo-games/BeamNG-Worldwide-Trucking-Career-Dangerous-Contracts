@@ -358,7 +358,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
         core('uiMounted(' + (on ? 'true' : 'false') + ')')
       }
       // Each part of the game is a tab: one view on one of the desk's pages.
-      scope.tabs = [{ id: 'route', label: 'Route' }, { id: 'town', label: 'Town' }, { id: 'garage', label: 'Garage' },
+      scope.tabs = [{ id: 'insurance', label: 'Insurance' }, { id: 'route', label: 'Route' }, { id: 'town', label: 'Town' }, { id: 'garage', label: 'Garage' },
         { id: 'relocate', label: 'Relocate' }, { id: 'heli', label: 'Heli' }, { id: 'plane', label: 'Hire EF-3 Jahash' }, { id: 'rocket', label: 'Hire EF-4 Rocket' }, { id: 'home', label: 'Base' }, { id: 'tour', label: 'World Tour' },
         { id: 'streetview', label: 'Street View' }, { id: 'radio', label: 'Radio' }, { id: 'stickman_gps', label: 'Stickman GPS' }, { id: 'mayday', label: 'Mayday Rescue' },
         { id: 'race', label: 'Land Race' }, { id: 'trials', label: 'Time Trials' }]
@@ -366,7 +366,8 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
       // The four main pages come first and big; the extras (minor) sit under them in a smaller More list.
       // Jobs shows its two tabs on one page: your job on top, then the town's board, then the towns nearby.
       scope.pages = [{ id: 'jobs', label: 'Jobs', tabs: ['town', 'route'] }, { id: 'garage', label: 'Garage', tabs: ['garage'] },
-        { id: 'travel', label: 'Relocate', tabs: ['relocate', 'heli', 'plane', 'rocket'] }, { id: 'base', label: 'Base', tabs: ['home'] },
+        { id: 'insurance', label: 'Insurance', tabs: ['insurance'] },
+        { id: 'travel', label: 'Relocate', tabs: ['relocate', 'heli', 'plane'] }, { id: 'base', label: 'Base', tabs: ['home'] },
         { id: 'tour', label: 'World Tour', tabs: ['tour'] },
         // Mayday Rescue's page only shows while the server has a call out.
         { id: 'mayday', label: 'Mayday Rescue', tabs: ['mayday'] },
@@ -378,7 +379,58 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
       // Mayday Rescue is a server event: its tab only shows while the server has a call out.
       // The Heli tab hires the Waler, so its button says so (or Rhino Fly for the Hover Rhino).
       scope.tabLabel = function (t, d) { return t && t.id === 'heli' && d && d.heli ? (d.heli.packhorse ? 'Hire EF-2 Waler' : d.heli.truck ? 'Rhino Fly' : t.label) : (t && t.label) }
-      scope.tabShown = function (id) { return id !== 'mayday' || !!(scope.data && scope.data.mayday) }
+      scope.letter = { page: 'policy', pages: [['policy','Policy'],['claims','Claims history'],['account','Account history']] }
+      // The first registered unit is the driven vehicle, never a parked fleet slot.
+      scope.repairStatus = function (p) {
+        if (!p) return ''
+        var a = p.current || {}
+        if (p.pending || a.waiting) return 'amber'
+        return a.retry || a.cost > 0 ? 'red' : ''
+      }
+      var repair = scope.repair = { open: false }
+      function syncRepair (p) {
+        var unit = p && p.units && p.units[0]
+        var current = p && p.current
+        var q = p && p.quote
+        if (!p || (repair.vehicle && (!unit || unit.key !== repair.vehicle.key || unit.id !== repair.vehicle.id || unit.model !== repair.vehicle.model))) {
+          repair.open = false
+          repair.sent = null
+        }
+        repair.vehicle = unit
+        repair.quote = unit && q && q.units && q.units[0] === unit.key && current && q.signature === current.signature && q.id === current.id &&
+          !current.waiting && q.cost === current.cost && q.licence === current.licence && q.original === current.original && q.charge === current.charge && q.assisted === current.assisted && q.job === current.job && q.score === current.score && q.retry === current.retry ? q : null
+        if (!q || q.id !== repair.sent) repair.sent = null
+      }
+      scope.openRepair = function () {
+        var p = scope.data.policy
+        if (!p || placingDepot(scope.data)) return
+        syncRepair(p)
+        if (repair.open || p.repairing) return
+        scope.closeDesk()
+        repair.open = true
+        if (!p.quote && !p.pending && p.confirmed && p.current && p.current.units) scope.policyAction('quote')
+      }
+      scope.closeRepair = function () {
+        repair.open = false
+        if (!repair.sent && scope.data.policy) scope.policyAction('cancel')
+      }
+      scope.canRepair = function (action) {
+        var p = scope.data.policy, q = repair.quote
+        if (!repair.open || !q || (!q.retry && !(q.cost > 0)) || repair.sent || !p || p.pending || p.problem || !p.confirmed) return false
+        return action === 'claim' || (action === 'full' && !q.retry && q.cost > 0 && p.cash >= q.cost && q.assisted)
+      }
+      scope.policyAction = function (action) {
+        if (action === 'claim' || action === 'full') {
+          if (!scope.canRepair(action)) return
+          repair.sent = repair.quote.id
+          repair.open = false
+        }
+        if (action === 'assess') return scope.openRepair()
+        if (!/^(assess|quote|full|claim|cancel|rescue|dismiss)$/.test(action)) return
+        scope.coverChoice = null
+        core("policyAction('" + action + "')")
+      }
+      scope.tabShown = function (id) { return id === 'insurance' ? !!(scope.data && scope.data.policy) : id !== 'mayday' || !!(scope.data && scope.data.mayday) }
       scope.tab = kept.tab
       var seeMayday = function (call) {
         if (!call || typeof call.round !== 'number' || kept.maydaySeen === call.round) return
@@ -527,7 +579,9 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
         syncFreightPanel()
         if (scope.tab === 'mayday' && scope.data) seeMayday(scope.data.mayday)
       }
-      scope.closeDesk = function () { scope.tourOffer.confirm = false; kept.desk.open = false; syncFreightPanel() }
+      scope.closeDesk = function () {
+        repair.open = false
+        scope.tourOffer.confirm = false; kept.desk.open = false; syncFreightPanel() }
       // Stuck? on the dash opens a card under it with Recover rig and the tow. On foot, the card stays up by itself,
       // so Tow car here is always to hand.
       if (!kept.stuck) kept.stuck = { open: false }
@@ -1513,7 +1567,13 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
         if (!d) return null
         if (d.insurance) return note('Serious crash.', 'Claim insurance on the Garage page.', '#eb5757', 'garage', true)
         if (d.partsChange || d.carChange) return note('A bill is waiting.', 'Pay or undo it on the Garage page.', '#f2c94c', 'garage')
-        if (d.repairOwed > 0) return note('Repair owed:', dollars(d.repairOwed) + ' on the Garage page.', '#f2c94c', 'garage')
+        if (d.policy) {
+          var p = d.policy
+          if (p.restored) return note('Outstanding repairs must be settled before driving.', 'Select Repair to continue.', '#eb5757', 'repair', true)
+          if (p.restriction && !p.illegal) return note(p.restriction, 'Review in Insurance.', '#eb5757', 'insurance', true)
+          if (p.owed > 0) return note('Insurance debt', dollars(p.owed) + ' · Insurance', '#f2c94c', 'insurance')
+        }
+        if (!d.policy && d.repairOwed > 0) return note('Repair owed:', dollars(d.repairOwed) + ' on the Garage page.', '#f2c94c', 'garage')
         if (trailerStuck(d) === 'unhitched') return note('Trailer not hitched.', 'Back up to it to hitch it before you deliver.', '#f2c94c', 'garage', true)
         if (trailerStuck(d) === 'returning') return note('Trailer coming back.', 'Stop on the road and it comes out behind you.', '#f2c94c', 'garage')
         if (lowFuel(d)) return note('Low fuel.', 'Fill up at a petrol station, or press Refuel on the Garage page.', '#eb5757', 'garage', true)
@@ -1755,6 +1815,26 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
       scope.refuel = function () { if (scope.data.refuel && scope.data.refuel.allowed) core('refuel()') }
       // Light the Fuel box at a pump when Refuel can fill the tank, so first-time players see where to refuel (MadMerick, 27 Dec).
       scope.refuelLit = function (d) { var r = d && d.refuel; return !!(r && r.allowed && !r.full && r.atPump) }
+      scope.showReview = function () { scope.closeDesk(); scope.reviewOpen = true }
+      scope.dismissReview = function () {
+        scope.reviewOpen = false
+        if (scope.data.policy && scope.data.policy.notice) scope.policyAction('dismiss')
+      }
+      function selectVehicle () {
+        scope.dismissReview()
+        scope.openDesk('garage')
+        setTimeout(function () {
+          var bays = typeof document !== 'undefined' && document.querySelector && document.querySelector('.ef-garage .ef-prows')
+          if (bays && bays.scrollIntoView) bays.scrollIntoView({block:'center'})
+        }, 0)
+      }
+      scope.changeVehicle = function () {
+        var d = scope.data
+        if (!d.policy || !d.policy.illegal || scope.awaitingAbandon) return
+        if (!d.abandonAllowed) return selectVehicle()
+        scope.awaitingAbandon = !!d.abandonArmed
+        scope.abandonJob()
+      }
       scope.abandonJob = function () { if (scope.data.abandonAllowed) core('abandonJob()') }
       scope.recoverRig = function () { if (scope.data.recover && !scope.data.recover.problem) core('recoverRig()') }
       // The special delivery: the EMP at the nearest Raider, one of the run's charges.
@@ -2026,7 +2106,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
       scope.trialStart = function () { var r = trialRun(); if (r && r.startAllowed) core('trialStart()') }
       scope.trialAbort = function () { var r = trialRun(); if (r && r.stopAllowed) core('trialAbort()') }
       scope.trialAgain = function () { var r = trialRun(); if (r && r.againAllowed) core('trialAgain()') }
-      scope.trialRepair = function () { var r = trialRun(); if (r && r.repairAllowed) core('trialRepair()') }
+      scope.trialRepair = function () { var r = trialRun(); if (r && r.repairAllowed) { if (scope.data.policy) scope.openRepair(); else core('trialRepair()') } }
       scope.trialBack = function () { if (scope.data.trials && scope.data.trials.inCar) core('trialBack()') }
       // A run's time: 1:12.408, or 48.020 under a minute.
       scope.lapTime = function (seconds) {
@@ -2396,6 +2476,7 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
       }
       scope.openPartsMenu = function () {
         if (scope.data.garageLocked) return
+        if (scope.data.policy) return core('openRepairCheckedParts()')
         // Lua notes the camera first, so it can put the player back on it when the menu closes.
         core('partsMenuOpening()')
         call("if core_vehicles and core_vehicles.openPartsSelectorUI then core_vehicles.openPartsSelectorUI() " +
@@ -2728,6 +2809,24 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
           syncDistance(data)
           kept.last = data
           scope.data = data
+          var previousQuote = repair.quote
+          syncRepair(data.policy)
+          // The native shortcut and trial handler can also deliver a quote.
+          if (repair.quote && !previousQuote && !repair.open && !repair.sent) scope.openRepair()
+          var prompt = data.policy && data.policy.partsPrompt
+          if (prompt && prompt !== kept.partsPrompt) scope.openRepair()
+          kept.partsPrompt = prompt
+          var review = data.policy && data.policy.notice
+          if (!review) { kept.reviewId = null; if (!data.policy || !data.policy.illegal) scope.reviewOpen = false }
+          else if (data.arrived && !placingDepot(data) && kept.reviewId !== (review.id || 'legacy')) {
+            kept.reviewId = review.id || 'legacy'
+            scope.closeDesk()
+            scope.reviewOpen = true
+          }
+          if (scope.awaitingAbandon && data.policy && !data.abandonAllowed && !data.load && !data.policy.job) {
+            scope.awaitingAbandon = false
+            selectVehicle()
+          }
           // Remember prior setup even if the player later turns off the dash controls.
           if (data.radio && data.radio.cab && !scope.hud.radioInviteHidden) scope.dismissRadioInvite()
           // The curtain going up starts the title music; lifting fades it out, unless the start page carries on with it.

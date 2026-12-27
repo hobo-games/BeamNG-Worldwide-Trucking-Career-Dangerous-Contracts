@@ -75,9 +75,11 @@ ok, why = G.new(env({ vehicles = function() return { replaceVehicle = function()
 T.check(not ok, 'respawn error contained'); T.eq(why, 'repair_failed', 'respawn error reported')
 -- Insurance: the recovery menu's teleport to the last road, guarded.
 do
-  local sent
-  local roads = G.new(env({ spawn = function() return { teleportToLastRoad = function(veh) sent = veh:getID() end } end }))
+  local sent,options
+  local roads = G.new(env({ spawn = function() return { teleportToLastRoad = function(veh,opts) sent,options = veh:getID(),opts end } end }))
   T.check(roads:toRoad(), 'sent back to the road'); T.eq(sent, 7, 'the player vehicle')
+  T.eq(options,nil,'default road recovery unchanged')
+  T.check(roads:toRoad(true) and options.resetVehicle==false,'insured stuck action preserves damage')
   T.eq(select(2, G.new(env()):toRoad()), 'road_unavailable', 'no spawn module, no move')
   T.eq(select(2, G.new(env({ spawn = function() return { teleportToLastRoad = function() error('x') end } end })):toRoad()), 'road_failed', 'errors contained')
 end
@@ -92,7 +94,7 @@ do
   local e = env({ vehicle = function() return walker end, objectById = function(id) return ({ [99] = walker, [7] = car })[id] end,
     objects = function() return { [7] = { damage = 500 }, [99] = { damage = 0 } } end,
     point = function(x, y, z) return { x = x, y = y, z = z } end, upright = function(dir) return { dir = dir } end,
-    spawn = function() return { safeTeleport = function(veh, pos, rot) teleported = { id = veh:getID(), pos = pos, rot = rot } end } end,
+    spawn = function() return { safeTeleport = function(veh, pos, rot, _, _, _, _, reset) teleported = { reset=reset, id = veh:getID(), pos = pos, rot = rot } end } end,
     walk = function() return { isWalking = function() return walking end, setWalkingMode = function(on) walking = on end,
       getInVehicle = function(veh) entered = veh:getID() end } end })
   local w = G.new(e)
@@ -101,6 +103,8 @@ do
   T.eq(w:inspect(7).damage, 500, 'the parked car is read by its id')
   T.near(w:carDistance(7), 50, 1e-9, 'how far the car is')
   T.check(w:towHere(7), 'towed'); T.eq(teleported.id, 7, 'the car')
+  T.eq(teleported.reset,true,'upstream tow behaviour')
+  T.check(w:towHere(7,true) and teleported.reset==false,'insured tow keeps damage')
   T.eq(teleported.pos.x, 10, 'in front of the player'); T.eq(teleported.pos.y, 4, '4 m ahead'); T.eq(teleported.rot.dir.y, 1, 'facing their way')
   T.eq(entered, 7, 'and the player is put back in it')
   walking = false; T.check(w:getOut(), 'getting out'); T.check(walking, 'asks walking mode')

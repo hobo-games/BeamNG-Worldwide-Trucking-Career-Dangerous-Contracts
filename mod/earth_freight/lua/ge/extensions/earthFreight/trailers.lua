@@ -514,6 +514,7 @@ function M.attach(c)
 
   function c:trailerRepairCost()
     local t = self.trailer
+    if t and self.policyActive and self:policyActive() then return self:policyCost('tow:'..tostring(t.assetId),self:trailerDamage(),t.paid) end
     return t and pricing.repairCost(self:trailerDamage(), t.paid) or 0
   end
 
@@ -1627,17 +1628,25 @@ function M.attach(c)
   -- and fuel. A hitched trailer, or one with part of the job in it, comes off first and comes back
   -- behind the truck with its load once it stands still on the road.
   function c:recoverRig()
+    if self.policyActive and self:policyActive() then
+      local r = self.survey
+      if r.pending or r.quote or not r.still or self.clock-r.still < require('earthFreight/policyConfig').dwell then
+        self.recoverFeedback = 'Stop the whole rig first. Check Insurance for emergency rescue.'
+        return false
+      end
+    end
     local problem = self:recoverProblem()
     if problem then
       self.recoverFeedback = problem
       return false
     end
-    local ok, why, detail = self.garage:toRoad()
+    local ok, why, detail = self.garage:toRoad(self.policyActive and self:policyActive())
     if not ok then
       self.recoverFeedback = 'Could not find a road to put your truck on. Try again in a moment.'
       self.diag:event('recover_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'W')
       return false
     end
+    if self.policyMove then self:policyMove('Recover rig') end
     self.recoveredAt = self.clock or 0
     self.recoverUntil = self.recoveredAt + M.RECOVER_GRACE_SECONDS
     -- Its drop onto the road is not damage (workshop.lua).
@@ -1840,6 +1849,7 @@ function M.attach(c)
     if not self:dropDepotAsset(t) then return false end
     self:addMoney(price)
     self:cashSound()
+    if self.retireBill then self:retireBill('tow:',t.assetId) end
     self.trailer, self.sellArmed = table.remove(self.spareTrailers or {}, 1), false
     self.trailerFeedback = 'Sold your ' .. t.name .. ' for ' .. dollars(price) .. '.'
     self:autoSaveSoon('selling your trailer')
@@ -1848,7 +1858,8 @@ function M.attach(c)
   end
 
   -- What a parked trailer sells for: SELL_SHARE of what was paid, less the repair it needs.
-  local function spareSale(t)
+  local function spareSale(self,t)
+    if self.policyActive and self:policyActive() then return M.salePrice(t.paid,self:policyCost('tow:'..tostring(t.assetId),t.damage,t.paid)) end
     return M.salePrice(t.paid, pricing.repairCost(t.damage or 0, t.paid))
   end
 
@@ -1856,7 +1867,7 @@ function M.attach(c)
   function c:sellSpareTrailer(index)
     local t = spareAt(self, index)
     if not t or not self.profile or self.error then return false end
-    local price = spareSale(t)
+    local price = spareSale(self,t)
     if self.spareSellArmed ~= index then
       self.spareSellArmed, self.sellArmed = index, false
       self.trailerFeedback = 'Press Confirm sale to sell your ' .. t.name .. ' for ' .. dollars(price) .. '.'
@@ -1865,6 +1876,7 @@ function M.attach(c)
     if not self:dropDepotAsset(t) then return false end
     self:addMoney(price)
     self:cashSound()
+    if self.retireBill then self:retireBill('tow:',t.assetId) end
     table.remove(self.spareTrailers, index)
     self.spareSellArmed = nil
     self.trailerFeedback = 'Sold your ' .. t.name .. ' for ' .. dollars(price) .. '.'
@@ -1877,12 +1889,14 @@ function M.attach(c)
   function c:trailerRepairPrice()
     local t = self.trailer
     if not t then return 0 end
+    if self.policyActive and self:policyActive() then return self:trailerRepairCost() end
     return self.repairPrice and self:repairPrice(t.damage or 0, t.paid) or pricing.repairCost(t.damage or 0, t.paid)
   end
 
   -- Repair trailer: pays for the damage it had when stored or saved. Damage it picks up while out
   -- shows on it, and is added once it is stored.
   function c:repairTrailer()
+    if self.policyActive and self:policyActive() then return self:policyAction('quote') end
     local t = self.trailer
     if not t or not self.profile or self.error then return false end
     local cost = self:trailerRepairPrice()
@@ -2355,11 +2369,17 @@ function M.attach(c)
     if extended then return extended, 'unregistered_rig' end
     if self.pendingTrailer then return 'Buy or undo the trailer on the Garage tab before saving.' end
     if self.pendingTrailerParts then return 'Pay for or undo your trailer parts on the Garage tab before saving.' end
-    if self.trailerOut and not self.trailerOut.hitched then
+    -- Only a synchronous insurance checkpoint can include loose owned equipment.
+    -- Purchases, parts bills, foreign equipment and ordinary saves keep their guards.
+    local repair=self.survey and self.survey.committing
+    local function loose(out,t)
+      return out and not out.hitched and not (repair and t and t.assetId and out.id)
+    end
+    if loose(self.trailerOut,self.trailer) then
       return 'Hitch your trailer, or store it on the Garage tab, before saving.'
     end
     for _, el in ipairs(self.train or {}) do
-      if not el.out.hitched then return 'Hitch your ' .. el.t.name .. ', or park it on the Garage tab, before saving.' end
+      if loose(el.out,el.t) then return 'Hitch your ' .. el.t.name .. ', or park it on the Garage tab, before saving.' end
     end
     return nil
   end
@@ -2394,6 +2414,28 @@ function M.attach(c)
         stored = true, at = t.at or 'depot', assetId = t.assetId, parkingSize = t.parkingSize, parking = t.parking }
     end
     return #list > 0 and list or nil
+  end
+
+  -- Detached empty equipment is parked in the checkpoint only. Keep the live
+  -- rig unchanged. Loaded or registered combinations retain their cargo layout.
+  function c:saveRig()
+    local lead,spares,train=self:savedTrailer(),self:savedSpareTrailers(),self:savedTrain()
+    local units=self.survey and self.survey.committing
+    if units and lead and inTrailer(self)==0 then
+      local function park(t) t.stored,t.at=true,'depot' end
+      if #units==1 and self.trailerOut and not self.trailerOut.hitched then park(lead) end
+      local first=self.train and self.train[#units]
+      if train and first and (lead.stored or not first.out.hitched) then
+        spares=spares or {}
+        for i=#units,#train do
+          park(train[i])
+          spares[#spares+1]=train[i]
+          train[i]=nil
+        end
+        if #train==0 then train=nil end
+      end
+    end
+    return lead,spares,train
   end
 
   -- The Trailer card on the Garage tab.
@@ -2457,7 +2499,7 @@ function M.attach(c)
       view.spares = {}
       for i, spare in ipairs(self.spareTrailers or {}) do
         local at = spare.at or 'depot'
-        local row = { index = i, name = spare.name, paid = spare.paid, at = at, sale = spareSale(spare),
+        local row = { index = i, name = spare.name, paid = spare.paid, at = at, sale = spareSale(self,spare),
           sellArmed = self.spareSellArmed == i, bay = spare.parking and spare.parking.bay, bayStatus = self:depotAssetIssue(spare) }
         if out then
           row.swapShown = at == 'base' and view.atBase

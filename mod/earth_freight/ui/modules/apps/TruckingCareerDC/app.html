@@ -291,6 +291,19 @@
     /* A bill is a workshop invoice pinned in the bay: paper, dark ink. */
     .ef-bay-bills { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px }
     .ef-invoice { position: relative; padding: 12px 14px; border-radius: 4px; background: #f3efe3; color: #1b1f24; box-shadow: 0 6px 18px rgba(0,0,0,.5); transform: rotate(-.6deg) }
+    .ef-context, .ef-repair-progress { position:fixed; left:50%; top:16%; transform:translateX(-50%); z-index:2147483645; width:455px; max-width:92vw; max-height:78vh; overflow:auto; box-sizing:border-box; padding:14px 18px; background:rgba(10,15,21,.97); color:#f2f6f5; border:3px solid #f2c94c; border-radius:12px; box-shadow:0 0 30px rgba(0,0,0,.8); pointer-events:auto; font:15px/1.5 sans-serif }
+    .ef-context h2 { color:#f2c94c; margin:4px 0 }
+    .ef-context button { padding:8px; border:0; border-radius:6px; background:#284656; color:white; cursor:pointer }
+    .ef-context button:disabled { opacity:.48; cursor:default }
+    .ef-repair-progress { top:7%; width:auto; pointer-events:none; padding:8px 16px; border-width:1px }
+    .ef-repair-progress span { display:inline-block; margin-right:10px; vertical-align:middle; width:14px; height:14px; border:2px solid #546271; border-top-color:#f2c94c; border-radius:50%; animation:ef-repair-spin .7s linear infinite }
+    @keyframes ef-repair-spin { to { transform:rotate(360deg) } }
+    .ef-policy { margin:12px 3px; line-height:1.45; font-size:14px; transform:rotate(-.2deg) }
+    .ef-policy h3 { border-top:2px dashed #b8ae93; padding-top:8px; margin:10px 0 4px }
+    .ef-policy p { margin:5px 0 }
+    .ef-policy .ef-entry { padding:9px; border-bottom:1px dashed #b8ae93 }
+    .ef-policy .ef-entry:nth-child(even) { background:#e9e3d3 }
+    .ef-policy button { color:#fff; background:#284656; padding:6px 9px; border-radius:4px }
     .ef-invoice::before { content: ""; position: absolute; top: -5px; left: 50%; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: #eb5757; box-shadow: 0 2px 3px rgba(0,0,0,.5) }
     .ef-invoice > div:first-child { color: #9a6b00 !important; letter-spacing: 1px; text-transform: uppercase; font-size: 12px }
     .ef-invoice [style*="color:#c9d6d2"], .ef-invoice [style*="color:#7d8b88"] { color: #5f5949 !important }
@@ -388,12 +401,13 @@
     <div ng-if="data.licence" class="ef-lic" role="button" tabindex="0" ng-click="openDesk('garage')" data-ef-cab="open" title="Your licence: open the Licence card on the Garage page">
       <span class="ef-lic-badge" aria-label="Licence {{data.licence.name}}">{{data.licence.id}}</span>
       <div ng-if="data.licence.next && !data.licence.ready" class="ef-lic-bar"><span ng-style="{width: (data.licence.share * 100) + '%'}"></span></div>
-      <span ng-if="data.licence.next && !data.licence.ready" style="flex:none;font-size:11px;color:#c9d6d2;">{{distKm(data.licence.km)}} / {{distKm(data.licence.next.km)}} to {{data.licence.next.name}}</span>
+      <span ng-if="data.licence.next && !data.licence.ready" style="flex:none;font-size:11px;color:#c9d6d2;">{{distKm(data.licence.km,data.policy ? 2 : 0)}} / {{distKm(data.licence.next.km)}} to {{data.licence.next.name}}</span>
       <span ng-if="data.licence.ready" class="ef-line" style="flex:1;min-width:0;font-size:12px;font-weight:bold;color:#f2c94c;">{{data.licence.next.name}} licence ready</span>
       <button type="button" ng-if="data.licence.ready && dashAction(data).kind !== 'licence'" ng-click="$event.stopPropagation(); buyLicence()" ng-disabled="!data.licence.canBuy" ng-attr-title="{{data.licence.canBuy ? 'Pay for your new licence' : 'You need more money first'}}" class="ef-dbtn" ng-style="data.licence.canBuy ? {background:'#f2c94c',color:'#0a0f15',borderColor:'#f2c94c',fontWeight:'bold'} : {}">Get it &middot; ${{data.licence.next.price | number:0}}</button>
       <span ng-if="!data.licence.next" class="ef-line" style="flex:1;min-width:0;font-size:12px;color:#f2c94c;"><b>{{data.licence.name}}</b> &middot; every class held</span>
     </div>
     <div ng-if="data.licence.next && !data.licence.ready && data.licence.rig && !data.licence.rig.counts" class="ef-line" style="margin-left:42px;font-size:11px;color:#c9d6d2;" ng-attr-title="{{data.licence.lift}}">Drive a {{data.licence.name}} rig for your km to count<span ng-if="data.licence.lift">: see Licence on the Garage page</span></div>
+    <div ng-if="data.policy" class="ef-line" style="margin-left:42px;font-size:12px;font-weight:bold" ng-style="{color:data.policy.critical?'#ff5252':data.policy.red?'#ff8787':data.policy.amber?'#ffd275':'#a7e5c9'}"><span style="float:right">{{data.policy.score}}/{{data.policy.maximum}}</span>Licence Points</div>
     <div ng-if="data.licence.next && !data.licence.ready && (!data.licence.rig || data.licence.rig.counts) && data.licence.terrain" class="ef-line" style="margin-left:42px;font-size:11px;color:#f2c94c;">Rough roads: km count &times;{{data.licence.terrain | number:1}}</div>
     <div ng-if="data.depotRigWaiting" class="ef-dline" role="status">
       {{data.depotRigWaiting}}
@@ -415,6 +429,7 @@
         <div ng-if="!data.load.bulk" title="Paid on delivery" style="flex:none;font-size:21px;font-weight:900;color:#6fcf97;">${{data.load.pay | number:0}}</div>
       </div>
       <div ng-if="data.load.rockets" style="font-size:12px;font-weight:bold;color:#eb5757;">JATO rockets were fitted on this job, so it pays nothing.</div>
+      <div ng-if="data.policy.job" class="ef-line" ng-click="openDesk('insurance')" style="font-weight:bold;color:#ffd275;">Net {{data.policy.net | currency:'$':0}} · {{data.policy.job.count}} claims · −{{data.policy.job.cut | currency:'$':0}}</div>
       <div ng-if="data.crashes && !data.load.bulk" class="ef-line" style="font-size:12px;font-weight:bold;color:#eb5757;" title="Each crash takes {{data.crashes.percent}}% of the pay, at most {{data.crashes.maxPercent}}%">{{data.crashes.count}} {{data.crashes.count == 1 ? 'crash' : 'crashes'}}: insurance takes ${{data.crashes.cut | number:0}} off the pay.</div>
       <div ng-if="data.load.business && !data.load.business.near && !data.load.powerRun" class="ef-line" style="font-size:12px;color:#c9d6d2;">{{data.load.business.kind}} in {{data.load.to}} &middot; stop within {{short(data.load.business.radiusMetres)}} of the spot out front</div>
       <div ng-if="data.load.business && !data.load.business.near && data.load.powerRun" class="ef-line" style="font-size:12px;color:#c9d6d2;">{{data.load.business.kind}} near {{data.load.to}} &middot; stop within {{short(data.load.business.radiusMetres)}} of the plant</div>
@@ -437,9 +452,17 @@
     </div>
     <div class="ef-dacts">
       <button type="button" ng-if="dashAction(data)" ng-click="runDashAction()" ng-disabled="!dashAction(data).allowed" class="ef-dgo" ng-class="{'ef-dgo-green': dashAction(data).color === 'green', 'ef-dgo-red': dashAction(data).color === 'red'}">{{dashAction(data).label}}</button>
+      <button type="button" ng-if="data.policy" class="ef-dbtn" ng-click="openRepair()" style="padding:4px 7px;font-weight:bold"
+        ng-attr-title="{{repairStatus(data.policy)==='amber' ? 'Assessment pending' : repairStatus(data.policy) ? 'Repair action required' : 'Damage and repair'}}">Repair
+        <span ng-if="repairStatus(data.policy)" aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle" ng-style="{background:repairStatus(data.policy)==='amber'?'#ffbf47':'#ff5252'}"></span></button>
+
+
       <button type="button" ng-click="openDesk()" data-ef-cab="open" title="Open Dispatch: jobs, garage, relocate, your base and more" class="ef-dbtn ef-desk-btn" ng-class="{'ef-desk-wide': !dashAction(data)}">Dispatch<span ng-if="hudAlert(data) && !atDestination(data)" ng-style="{color: hudAlert(data) === 'waiting' ? '#8a6d00' : '#b3261e'}" aria-label="needs attention"> &#9679;</span></button>
       <button type="button" ng-click="toggleDashMenu()" data-ef-cab="tap" aria-expanded="{{!!dashMenu.open}}" aria-label="More: Save, Stuck?, Help" title="Save, Stuck?, Help" class="ef-dbtn ef-dmore" ng-class="{'ef-help-new': !helpState.seen, 'ef-dmore-on': dashMenu.open}">&middot;&middot;&middot;<span ng-if="unsaved(data) && !dashMenu.open" style="color:#f2c94c;" aria-label="not saved"> &#9679;</span></button>
     </div>
+
+
+    <button ng-if="data.policy.illegal && !reviewOpen" class="ef-dbtn" style="color:#ffd275" ng-click="showReview()">Licence insufficient · Change vehicle</button>
     <div ng-if="dashMenu.open" class="ef-dmenu">
       <button type="button" ng-if="data.state === 'READY'" ng-click="save()" ng-disabled="!data.saveAllowed" ng-attr-title="{{data.saveProblem || 'Save career'}}"><b ng-style="unsaved(data) && data.saveAllowed ? {color:'#f2c94c'} : {}">Save</b> <small>{{data.manualSaveStatus.message || (unsaved(data) ? 'not saved yet' : 'the game also saves itself')}}</small></button>
       <button type="button" ng-if="stuckButton(data)" ng-click="toggleStuck()" data-ef-cab="tap" aria-pressed="{{stuckCard(data)}}" title="Fell through the ground or stuck? Recover rig, or tow your car to you"><b>Stuck?</b> <small>Recover rig, tow</small></button>
@@ -489,7 +512,7 @@
         </div>
       </div>
     </div>
-    <div ng-if="dashNews(data)" class="ef-dline ef-line" tabindex="0" ng-click="openDesk(dashAlert(data).tab)" data-ef-cab="open" ng-attr-role="{{dashAlert(data).alert ? 'alert' : 'status'}}" ng-style="{color: dashAlert(data).color}" style="font-size:13px;"><b>{{dashAlert(data).title}}</b> {{dashAlert(data).text}}</div>
+    <div ng-if="dashNews(data)" class="ef-dline ef-line" tabindex="0" ng-click="dashAlert(data).tab === 'repair' ? openRepair() : openDesk(dashAlert(data).tab)" data-ef-cab="open" ng-attr-role="{{dashAlert(data).alert ? 'alert' : 'status'}}" ng-style="{color: dashAlert(data).color}" style="font-size:13px;"><b>{{dashAlert(data).title}}</b> {{dashAlert(data).text}}</div>
   </div>
   <div ng-if="!intro.open" class="ef-corner">
     <div ng-if="stuckCard(data)" style="margin:0 0 8px;padding:8px 10px;border:2px solid #f2c94c;border-radius:6px;font-size:13px;">
@@ -793,7 +816,7 @@
               <button type="button" ng-if="data.trials.run.state === 'approach'" ng-click="trialStart()" ng-disabled="!data.trials.run.startAllowed" ng-style="{opacity: data.trials.run.startAllowed ? 1 : 0.5}" style="padding:6px 14px;background:#6fcf97;color:#0a0f15;font-weight:bold;border:1px solid #6fcf97;border-radius:4px;">Start</button>
               <button type="button" ng-if="data.trials.run.stopAllowed" ng-click="trialAbort()" title="Back to the start, with pit prep open" style="padding:6px 12px;">Stop run</button>
               <button type="button" ng-click="trialAgain()" ng-disabled="!data.trials.run.againAllowed" ng-style="{opacity: data.trials.run.againAllowed ? 1 : 0.5}" title="Back to the start for a new run" style="padding:6px 12px;">{{data.trials.run.stopAllowed ? 'Restart' : (data.trials.run.state === 'approach' ? 'Back to the start' : 'Run again')}}</button>
-              <button type="button" ng-if="data.trials.run.repairAllowed && (data.trials.run.damaged || data.trials.run.startProblem)" ng-click="trialRepair()" style="padding:6px 12px;">Repair for free</button>
+              <button type="button" ng-if="data.trials.run.repairAllowed && (data.trials.run.damaged || data.trials.run.startProblem)" ng-click="trialRepair()" style="padding:6px 12px;">{{data.policy ? 'Review repair' : 'Repair for free'}}</button>
               <button type="button" ng-if="data.trials.run.pitsAllowed" ng-click="trialPits(true)" title="Tyres, ghost and tuning" style="padding:6px 12px;">Pit prep</button>
               <button type="button" ng-if="!data.trials.run.stopAllowed" ng-click="trialBack()" style="padding:6px 12px;">Back to my car</button>
             </div>
@@ -1043,7 +1066,7 @@
             <div style="margin-top:8px;font-size:20px;font-weight:bold;overflow-wrap:anywhere;">{{data.car.name}}</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px;">
               <div ng-if="data.car.value != null"><div style="color:#c9d6d2;">Worth</div><div style="font-weight:bold;font-size:17px;">${{data.car.value | number:0}}</div></div>
-              <div><div style="color:#c9d6d2;">Condition</div><div style="font-weight:bold;font-size:17px;" ng-style="{color: data.car.repair > 0 ? '#eb5757' : '#6fcf97'}">{{data.car.repair > 0 ? 'Repair $' + (data.car.repair | number:0) : 'No damage'}}</div></div>
+              <div><div style="color:#c9d6d2;">Condition</div><div style="font-weight:bold;font-size:17px;" ng-style="{color: data.car.repair > 0 ? '#eb5757' : '#6fcf97'}">{{data.policy.current.waiting ? 'Check damage' : data.car.repair > 0 ? 'Repair $' + (data.car.repair | number:0) : 'No damage'}}</div></div>
               <div ng-if="data.fuel"><div style="color:#c9d6d2;">Fuel in the tank <span ng-if="data.fuel.consumption">&middot; {{consumption(data.fuel.consumption)}}</span></div><div style="font-weight:bold;font-size:17px;">{{volume(data.fuel.litres)}} of {{volume(data.fuel.capacity)}}</div></div>
               <div ng-if="data.space"><div style="color:#c9d6d2;">Cargo space</div><div style="font-weight:bold;font-size:17px;">{{data.space.slots}} slots, {{mass(data.space.kg)}}</div><div ng-if="data.space.boot" style="font-size:12px;color:#c9d6d2;">boot only</div><div ng-if="data.space.litres > 0" style="font-size:12px;color:#c9d6d2;">tank {{volume(data.space.litres)}}</div></div>
               <div ng-if="data.trailer.owned" style="grid-column:1 / -1;"><div style="color:#c9d6d2;">Trailer</div><div style="font-weight:bold;font-size:17px;overflow-wrap:anywhere;">{{data.trailer.owned.name}}</div><div style="font-size:12px;color:#c9d6d2;">{{data.trailer.owned.stored ? (data.trailer.owned.at === 'base' ? 'at your base' : 'at the depot') : (data.trailer.owned.returning ? 'coming back' : (data.trailer.owned.hitched ? 'hitched' : 'out, not hitched'))}}</div></div>
@@ -1095,6 +1118,60 @@
         <div style="margin-top:4px;font-size:12px;color:#7d8b88;">Place data &copy; GeoNames (geonames.org), CC BY 4.0. Elevation: Mapzen terrain tiles (SRTM and others).</div>
       </div>
     </div>
+  </div>
+  <div ng-if="repair.open && data.policy && !reviewOpen" class="ef-context" role="dialog" aria-label="Damage and repair">
+    <div>
+      <button type="button" style="float:right" ng-click="closeRepair()">Close</button>
+      <h2 style="margin-top:0">Damage &amp; Repair</h2>
+      <b>{{repair.quote.vehicle || data.car.name || repair.vehicle.model || 'Waiting for vehicle'}}</b>
+      <div role="status" style="margin:12px 0">
+        <div>{{data.policy.problem || data.policy.message || data.policy.current.reason}}</div>
+        <div ng-if="data.policy.current.historical">Earlier damage had no reliable estimate. Only confirmed costs are included.</div>
+        <button ng-if="!repair.quote && !data.policy.pending && data.policy.current.units && data.policy.confirmed" ng-disabled="data.policy.problem" ng-click="policyAction('quote')">Check again</button>
+      </div>
+      <div ng-if="repair.quote.retry">Already approved. Retry verification without another payment or point deduction.</div>
+      <div ng-if="!repair.quote.retry">
+        <div ng-if="repair.quote.discount > 0">
+          <div>Original repair cost <b style="float:right">{{repair.quote.original | currency}}</b></div>
+          <div>Base repair discount ({{data.policy.baseDiscount}}%) <b style="float:right">−{{repair.quote.discount | currency}}</b></div>
+        </div>
+        <div>{{repair.quote.discount ? 'Adjusted repair cost' : 'Total repair assessment'}} <b style="float:right">{{repair.quote ? (repair.quote.cost | currency) : '—'}}</b></div>
+        <div>Insurance contribution <b style="float:right">{{repair.quote ? (repair.quote.insurer | currency) : '—'}}</b></div>
+        <div><span ng-if="repair.quote.waived">Waived {{repair.quote.waived | currency}}<br></span>
+          {{repair.quote.job && repair.quote.assisted ? 'Due at contract end' : 'Pay now'}} <b style="float:right">{{repair.quote ? (repair.quote.charge | currency) : '—'}}</b></div>
+        <div>Licence points deducted from {{data.policy.score}} <b style="float:right">{{repair.quote ? repair.quote.points : '—'}}</b></div>
+        <div>Resulting licence balance <b style="float:right">{{repair.quote ? data.policy.after : '—'}} / {{data.policy.maximum}}</b></div>
+        <p ng-if="repair.quote.job">Contract #{{repair.quote.job}} · Unused limit {{repair.quote.remainingLimit | currency}}</p>
+        <strong ng-if="repair.quote && data.policy.review && data.policy.heldClass==='L'">Learner Licence Review · Claiming will exhaust your points. You keep your Learner licence and regain {{data.policy.restoration}} Licence Points.</strong>
+        <strong ng-if="repair.quote && data.policy.review && data.policy.heldClass!=='L'">Licence review · New class {{data.policy.nextClass}}. {{data.policy.willBlock ? 'Switch to an eligible rig after repair.' : ''}}</strong>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button type="button" style="flex:1;padding:12px;background:#f5c542;color:#151d25" ng-disabled="!canRepair('claim')" ng-click="policyAction('claim')">
+          <b>{{repair.quote.retry ? 'Retry approved repair' : repair.quote.assisted ? 'Claim &amp; Repair' : 'Pay &amp; Repair'}}</b>
+          <div ng-if="repair.quote && !repair.quote.retry">{{repair.quote.charge | currency}} · −{{repair.quote.points}} pts · {{data.policy.after}} left</div>
+        </button>
+        <button ng-if="repair.quote.assisted && data.policy.cash >= repair.quote.cost" type="button" style="flex:1;padding:12px;background:#193b50;color:white" ng-disabled="!canRepair('full')" ng-click="policyAction('full')">
+          <b>Pay in Full</b><div ng-if="repair.quote && !repair.quote.retry">{{repair.quote.cost | currency}} · 0 pts deducted · {{data.policy.score}} left</div>
+        </button>
+      </div>
+    </div>
+   </div>
+  <div ng-if="data.policy.pending" class="ef-repair-progress" role="status">
+    <span></span>{{data.policy.repairing ? 'Processing vehicle repairs…' : 'Checking repair estimate…'}}
+  </div>
+  <div ng-if="reviewOpen && data.policy" class="ef-context" role="alertdialog" aria-label="Licence review">
+    <b style="color:#ffbf47">{{data.policy.notice.previous==='L' ? 'Learner Licence Review' : 'LICENCE REVIEW'}}</b>
+    <div ng-if="data.policy.notice.previous==='L'">
+      <p>You have exhausted your Licence Points. Your Learner licence has been retained.</p>
+      <p>{{data.policy.notice.points}} Licence Points restored.</p>
+    </div>
+    <h2 ng-if="data.policy.notice && data.policy.notice.previous!=='L'">{{data.policy.notice.previous}} → {{data.policy.notice.current}} · {{data.policy.notice.points}} points</h2>
+    <p ng-if="data.policy.illegal">Your licence no longer covers this vehicle. It requires class {{data.policy.class}}.</p>
+    <p ng-if="data.abandonAllowed && data.policy.illegal">Contracts cannot transfer between vehicles. Abandon the contract before changing vehicles.</p>
+    <p ng-if="data.abandonAllowed && data.policy.illegal && !data.giveUp">Abandonment fee up to {{data.abandonFee | currency}} · Outstanding contract repairs {{data.policy.jobDue | currency}}. Pay {{data.policy.abandonCost | currency}} now. Waived {{data.policy.abandonWaiver | currency}}. This job cannot transfer. <span ng-if="data.policy.refund">Relocation refund {{data.policy.refund | currency}}.</span></p>
+    <p ng-if="data.giveUp">{{data.giveUp.started ? 'You lose the cargo and its purchase price' : 'Your cargo purchase will be refunded'}} · {{data.giveUp.cost | currency}}</p>
+    <button ng-if="data.policy.illegal" ng-click="changeVehicle()" ng-disabled="awaitingAbandon">{{data.abandonAllowed ? (data.abandonArmed ? 'Confirm abandonment &amp; change vehicle' : 'Abandon Contract &amp; Change Vehicle') : 'Change vehicle'}}</button>
+    <button ng-click="dismissReview()">Acknowledge</button>
   </div>
   <div class="ef-relocate" ng-if="data.relocateHere" style="position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:2147483645;pointer-events:auto;color:#f2f6f5;font:15px/1.45 sans-serif;">
     <div role="dialog" aria-label="Pay for this relocation" style="width:430px;max-width:92vw;box-sizing:border-box;padding:14px 18px;background:rgba(10,15,21,.97);border:3px solid #f2c94c;border-radius:12px;box-shadow:0 0 30px rgba(0,0,0,.8);">
@@ -1289,7 +1366,8 @@
           </div>
           <div ng-if="!data.load.bulk" title="Paid on delivery" style="flex:none;font-size:26px;font-weight:900;color:#6fcf97;">${{data.load.pay | number:0}}</div>
         </div>
-        <div ng-if="data.crashes && !data.load.bulk" class="ef-line" style="margin:0 0 6px;font-size:13px;font-weight:bold;color:#eb5757;" title="Each crash takes {{data.crashes.percent}}% of the pay, at most {{data.crashes.maxPercent}}%">{{data.crashes.count}} {{data.crashes.count == 1 ? 'crash' : 'crashes'}}: insurance takes ${{data.crashes.cut | number:0}} off the pay.</div>
+        <div ng-if="data.policy.job" class="ef-line" ng-click="openDesk('insurance')" style="font-weight:bold;color:#ffd275;">Net {{data.policy.net | currency:'$':0}} · {{data.policy.job.count}} claims · −{{data.policy.job.cut | currency:'$':0}}</div>
+      <div ng-if="data.crashes && !data.load.bulk" class="ef-line" style="margin:0 0 6px;font-size:13px;font-weight:bold;color:#eb5757;" title="Each crash takes {{data.crashes.percent}}% of the pay, at most {{data.crashes.maxPercent}}%">{{data.crashes.count}} {{data.crashes.count == 1 ? 'crash' : 'crashes'}}: insurance takes ${{data.crashes.cut | number:0}} off the pay.</div>
         <div ng-repeat="s in data.shortages" role="alert" style="margin:0 0 6px;padding:4px 8px;border:1px solid #f2c94c;border-radius:6px;color:#f2c94c;font-size:13px;" title="Towns nearby have the job"><b>Shortage:</b> {{s.town}} pays &times;{{s.pays}} for {{s.good | lowercase}} &middot; {{clock(s.secondsLeft)}}<span ng-if="s.distanceMetres > 0"> &middot; &asymp; {{dist(s.distanceMetres)}}</span></div>
         <div ng-if="data.bestJob" style="margin:0 0 6px;font-size:13px;color:#6fcf97;">Best job in {{data.bestJob.from}}: {{data.bestJob.good | lowercase}} to {{data.bestJob.to}}, &asymp; {{dist(data.bestJob.distanceMetres)}}, ${{data.bestJob.pay | number:0}}</div>
       </div>
@@ -1673,7 +1751,65 @@
           <div ng-if="data.admin.feedback || data.admin.problem" role="status" style="margin-top:4px;color:#c9d6d2;">{{data.admin.feedback || data.admin.problem}}</div>
         </div>
       </div>
+      <div ng-if="tab === 'insurance' && data.policy" class="ef-garage">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="ef-dbtn" ng-repeat="item in letter.pages track by item[0]" aria-pressed="{{letter.page===item[0]}}" ng-click="letter.page=item[0]">{{item[1]}}</button>
+        </div>
+        <div class="ef-invoice ef-policy" ng-if="data.policy.outstanding.length">
+          <b>Outstanding repairs</b>
+          <div ng-repeat="a in data.policy.outstanding">{{a.model}} · {{a.asset}} · {{a.historical ? 'Earlier damage · estimate unavailable' : a.approved ? 'Approved · verify repair' : a.cost == null ? 'Repair estimate unavailable' : (a.cost | currency)}} <span ng-if="a.job"> · Contract #{{a.job}}</span></div>
+          <small>Stop in the affected vehicle to request an assessment. An estimate needs the vehicle’s parts and damage details. No charge until approval.</small>
+        </div>
+
+        <div class="ef-invoice ef-policy" ng-if="letter.page==='policy'">
+          <div>Worldwide Trucking · Motor insurance</div>
+          <h2>Automatic cover</h2>
+          <p>Driver licence <b>{{data.policy.heldClass}}</b> · Insured rig <b>{{data.policy.class || 'Awaiting vehicle'}}</b></p>
+          <p>Licence Points <b>{{data.policy.score}} / {{data.policy.maximum}}</b></p>
+          <h3>Free-roam contribution</h3>
+          <p>Pay the lower of repair cost and your {{data.policy.startExcess | currency}} excess for each claim. Includes Mayday and time trials.</p>
+          <h3>Freight and pickups</h3>
+          <p>Combined contributions stop at {{data.policy.jobPercent}}% of original gross, including abandoned jobs.</p>
+          <p ng-if="data.policy.job">Contract #{{data.policy.job.id}} · {{data.policy.job.cut | currency}} of {{data.policy.jobLimit | currency}}</p>
+          <p>Insurance costs {{data.policy.claimPoints}} point(s), including zero-dollar claims. Recover {{data.policy.reward}} per {{distKm(data.policy.cleanTarget)}} clean and {{data.policy.daily}} per day.</p>
+
+          <p>Clean progress {{distKm(data.policy.clean,2)}} / {{distKm(data.policy.cleanTarget)}}</p>
+        </div>
+        <div class="ef-invoice ef-policy" ng-if="letter.page==='claims'">
+          <div>Worldwide Trucking · Claims statement</div>
+          <div class="ef-entry" ng-repeat="v in data.policy.history | orderBy:'-id' track by v.id">
+            <b>#{{v.id}} · {{v.vehicle || v.key || 'Vehicle unrecorded'}} · {{v.status==='self-funded' ? 'Self-funded' : v.job ? 'Commercial' : 'Free roam'}}</b>
+            <div>{{v.at ? (v.at*1000 | date:'medium') : 'Time unrecorded'}} {{v.location}} · {{v.plan}} · {{v.status}}</div>
+            <div>Repair {{v.cost | currency}} · Insurer {{v.insurer | currency}} · {{v.job && !v.settled ? 'Deferred' : 'Driver'}} {{v.charge | currency}}</div>
+            <div ng-if="v.job">Contract #{{v.job}} · {{v.settled != null ? 'Final contribution '+(v.settled | currency) : v.status==='allocated' ? 'Pending settlement' : 'See account statement'}}</div>
+            <div>Points deducted {{v.points}} · Remaining {{v.remaining == null ? 'Unrecorded' : v.remaining}}</div>
+          </div>
+          <h3>Totals · Recorded assessments</h3>
+          <p>Full {{data.policy.totals.full | currency}} · Insurer {{data.policy.totals.covered | currency}} · Driver {{data.policy.totals.paid | currency}} · Points {{data.policy.totals.points}}</p>
+          <small>Allocated contributions settle on delivery or abandonment.</small>
+        </div>
+        <div class="ef-invoice ef-policy" ng-if="letter.page==='account'">
+          <div>Worldwide Trucking · Insurance account</div>
+          <h3>Payments and waivers</h3>
+          <div ng-repeat="e in data.policy.account | orderBy:'-at'" class="ef-entry">
+            <b>{{e.at*1000 | date:'medium'}} · {{e.reason}} · {{e.plan}}</b>
+            <div ng-if="e.job">
+              Contract #{{e.job}} · {{e.count}} claims · Gross {{e.gross | currency}} · Contribution {{e.cut | currency}} · Waived {{e.waived || 0 | currency}}
+              <div ng-if="e.cancel">Abandoned · same contribution limit</div>
+
+              <div ng-if="!e.cancel">Withheld from delivery {{e.withheld | currency}}</div>
+            </div>
+            <div><span ng-if="e.premium">Legacy premium {{e.premium | currency}} · </span>Cash paid {{e.paid | currency}} · Outstanding {{e.owed | currency}}</div>
+          </div>
+          <p ng-if="!data.policy.account.length">No recorded settlements.</p>
+          <p ng-if="data.policy.accrued || data.policy.owed">Legacy accrual {{data.policy.accrued | currency}} · Outstanding {{data.policy.owed | currency}}. See Claims history for individual repairs.</p>
+        </div>
+        <button class="ef-dbtn" ng-click="openRepair()">Damage &amp; Repair</button>
+        <button ng-if="data.policy.emergency && data.policy.units.length===1" ng-click="policyAction('rescue')">Request emergency relocation</button>
+        <div role="status">{{data.policy.message || data.policy.problem}}</div>
+      </div>
       <div ng-if="tab === 'garage'" class="ef-garage">
+
         <div ng-if="data.insurance" role="alert" style="margin:0 0 8px;padding:10px;border:2px solid #eb5757;border-radius:6px;">
           <div style="font-weight:bold;color:#eb5757;">Serious crash</div>
           <div>Claim insurance for ${{data.insurance.fee | number:0}}: your car is fixed and put back on the nearest road<span ng-if="data.insurance.loseJob">, but your job and its cargo are lost</span>.</div>
@@ -1789,7 +1925,7 @@
             <div class="ef-bay-name">{{data.car.name || (data.fleet.driving && data.fleet.driving.name) || 'Get in your car'}}</div>
             <div class="ef-bay-sub"><span ng-if="data.car.value != null">Worth ${{data.car.value | number:0}}</span><span ng-if="data.space"> &middot; {{data.space.slots}} cargo slots, {{mass(data.space.kg)}}</span></div>
             <div class="ef-gauges">
-              <div ng-if="data.car" class="ef-gauge" role="button" tabindex="0" ng-click="gTool('repair')" data-ef-cab="tap" title="Condition and repairs" ng-class="{'ef-gauge-red': data.repairOwed > 0 || data.car.repair > 0, 'ef-gauge-on': gToolOpen('repair')}">
+              <div ng-if="data.car" class="ef-gauge" role="button" tabindex="0" ng-click="data.policy ? openRepair() : gTool('repair')" data-ef-cab="tap" title="Condition and repairs" ng-class="{'ef-gauge-red': data.repairOwed > 0 || data.car.repair > 0, 'ef-gauge-on': gToolOpen('repair')}">
                 <div class="ef-gauge-l">Condition and repairs</div>
                 <div class="ef-gauge-v" ng-style="{color: carHurt(data) ? '#eb5757' : '#6fcf97'}">{{data.car.repair > 0 ? 'Repair $' + (data.car.repair | number:0) : 'No damage'}}</div>
                 <div class="ef-gauge-bar"><i ng-style="{width: (carCondition(data) * 100) + '%', background: carHurt(data) ? '#eb5757' : '#6fcf97'}"></i></div>
@@ -1815,7 +1951,7 @@
             <button type="button" class="ef-tool" ng-if="data.recover" ng-click="gTool('recover')" data-ef-cab="tap" ng-class="{'ef-tool-on': gToolOpen('recover')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M12 16V4M7 9l5-5 5 5"/></svg><b>Recover rig</b><span>fell through?</span></button>
           </div>
         </div>
-        <div ng-if="((!data.carChange && !data.partsChange) || data.repairOwed > 0 || (data.partsChange && data.balance < data.partsChange.cost) || (data.carChange && data.balance < data.carChange.cost)) && gToolOpen('repair', data.repairOwed > 0)" class="ef-drawer">
+        <div ng-if="!data.policy && ((!data.carChange && !data.partsChange) || data.repairOwed > 0 || (data.partsChange && data.balance < data.partsChange.cost) || (data.carChange && data.balance < data.carChange.cost)) && gToolOpen('repair', data.repairOwed > 0)" class="ef-drawer">
           <div class="ef-drawer-h"><span>Repair</span><button type="button" class="ef-drawer-x" ng-click="gTool('repair')" data-ef-cab="tap" aria-label="Close">&times;</button></div>
             <div ng-if="data.repairOwed > 0">Repair still owed: ${{data.repairOwed | number:0}}</div>
             <div ng-if="data.crashCover" style="font-size:13px;color:#6fcf97;">Crash damage is insured: stop and reset, or press Repair, and it's fixed for free. Each crash costs {{data.crashCover.percent}}% of the job's pay at delivery (at most {{data.crashCover.maxPercent}}%), or ${{data.crashCover.noJobFee | number:0}} with no job on. Other damage, like small knocks or a broken clutch, is a normal repair you pay for, and resetting with it on the truck charges that repair.</div>
@@ -2098,7 +2234,7 @@
               <div ng-if="data.trailer.owned.stored && data.trailer.owned.at === 'base'" style="color:#c9d6d2;">Parked at your base. <span ng-if="data.trailer.atBase">Hitch it from here for free.</span><span ng-if="!data.trailer.atBase">A haulier can bring it to you for ${{data.trailer.bringOutFee | number:0}}, or hitch it for free at your base.</span></div>
               <div ng-if="data.trailer.owned.stored && data.trailer.owned.at !== 'base'" style="color:#c9d6d2;">At the depot. Bring it out anywhere for ${{data.trailer.depotFee | number:0}}.</div>
               <div ng-if="data.trailer.owned.out && !data.trailer.base" style="font-size:12px;color:#7d8b88;">Store it at the depot for ${{data.trailer.depotFee | number:0}}. A base of operations keeps your trailers for free.</div>
-              <div ng-if="data.trailer.owned.repair">Repair needed: ${{data.trailer.owned.repair | number:0}}<span ng-if="data.trailer.owned.out && !(data.trailer.owned.owed > 0)">, once it is stored</span>.</div>
+              <div ng-if="!data.policy && data.trailer.owned.repair">Repair needed: ${{data.trailer.owned.repair | number:0}}<span ng-if="data.trailer.owned.out && !(data.trailer.owned.owed > 0)">, once it is stored</span>.</div>
               <div ng-if="data.trailer.storeArmed" style="margin-top:4px;color:#eb5757;font-weight:bold;">{{data.trailer.storeArmed.indexOf('swap') === 0 ? 'Swapping' : 'Storing'}} your trailer now loses your whole load and costs the abandon fee.</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
                 <div ng-if="data.trailer.owned.stored && data.trailer.bayStatus" class="ef-fleet-guide">{{data.trailer.bayStatus}}</div>
@@ -2110,7 +2246,7 @@
                 <button type="button" ng-if="data.trailer.storeArmed" ng-click="cancelStoreTrailer()" data-ef-cab="close" style="padding:5px 12px;">Keep it out</button>
                 <button type="button" ng-if="data.trailer.owned.stored" ng-click="bringOutTrailer()" ng-disabled="!data.trailer.bringOutAllowed" style="padding:5px 12px;background:#f5c542;color:#0a0f15;font-weight:bold;border:1px solid #f5c542;border-radius:4px;"><span ng-if="data.trailer.owned.at === 'base' && data.trailer.atBase">{{data.trailer.bay && data.trailer.physicalDepot ? 'Retrieve from ' + data.trailer.bay : 'Collect trailer'}}</span><span ng-if="data.trailer.owned.at === 'base' && !data.trailer.atBase">Have it delivered &middot; ${{data.trailer.bringOutFee | number:0}}</span><span ng-if="data.trailer.owned.at !== 'base'">Bring out &middot; ${{data.trailer.bringOutFee | number:0}}</span></button>
                 <button type="button" ng-if="data.trailer.deliveryAllowed" ng-click="bringOutTrailer(true)" style="padding:5px 12px;">Deliver to truck<span ng-if="data.trailer.deliveryFee > 0"> &middot; ${{data.trailer.deliveryFee | number:0}}</span></button>
-                <button type="button" ng-if="data.trailer.owned.owed > 0" ng-click="repairTrailer()" ng-disabled="!data.trailer.repairAllowed" style="padding:5px 12px;">Repair trailer &middot; ${{data.trailer.owned.owed | number:0}}</button>
+                <button type="button" ng-if="!data.policy && data.trailer.owned.owed > 0" ng-click="repairTrailer()" ng-disabled="!data.trailer.repairAllowed" style="padding:5px 12px;">Repair trailer &middot; ${{data.trailer.owned.owed | number:0}}</button>
                 <button type="button" ng-if="data.trailer.owned.stored" ng-click="sellTrailer()" ng-disabled="!data.trailer.sellAllowed" ng-style="data.trailer.sellArmed ? {background:'#f2c94c',color:'#0a0f15',fontWeight:'bold',borderColor:'#f2c94c'} : {}" style="padding:5px 12px;">{{data.trailer.sellArmed ? 'Confirm sale' : 'Sell'}} &middot; ${{data.trailer.owned.sale | number:0}}</button>
               </div>
               <div ng-if="data.trailer.owned.stored" style="margin-top:4px;font-size:12px;color:#7d8b88;">Sell pays 75% of what you paid, less any repair it needs.<span ng-if="data.trailer.base"> Repairs cost half at your base.</span></div>

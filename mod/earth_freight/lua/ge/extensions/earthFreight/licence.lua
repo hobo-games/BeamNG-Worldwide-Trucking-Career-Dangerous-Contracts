@@ -539,7 +539,9 @@ function M.attach(c)
       self.licenceFeedback = 'You need ' .. dollars(ready.price) .. ' for the ' .. ready.name .. ' licence.'
       return false
     end
-    M.buy(state)
+    local earned=M.buy(state)
+    local policy=self.policyState and self:policyState()
+    if earned and policy then require('earthFreight/policyLedger').promoted(policy) end
     self.licenceFeedback = nil
     local nextClass = M.nextOf(ready.id)
     self.licenceCongrats = { id = ready.id, name = ready.name, price = ready.price, unlocks = unlocks(ready.id),

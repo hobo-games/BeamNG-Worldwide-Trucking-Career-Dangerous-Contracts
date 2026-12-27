@@ -421,6 +421,9 @@ function M.attach(c)
     local part = drop and drop.parts and drop.parts[n]
     local problem = self:lootFitProblem(part)
     if problem then self.lootFeedback = problem; return false end
+    if self.partsNeedRepair and self:partsNeedRepair(function()
+      if self.lootDrop==drop and drop.parts[n]==part then self:lootFit(n) end
+    end) then return false end
     self:beforeRespawn()
     local before = self.ownedParts and self.ownedParts.config
     local ok, why = self.garage:fitPart(part.path, part.part)

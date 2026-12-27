@@ -401,7 +401,7 @@ test('the HUD keeps money, Save, the message and the load outside the tabs', () 
 })
 test('the Tips tab is gone and shipping has its own Relocate tab', () => {
   const a = app()
-  assert.deepEqual([...a.scope.tabs.map(t => t.id)], ['route', 'town', 'garage', 'relocate', 'heli', 'plane', 'rocket', 'home', 'tour', 'streetview', 'radio', 'stickman_gps', 'mayday', 'race', 'trials'])
+  assert.deepEqual([...a.scope.tabs.map(t => t.id)], ['insurance', 'route', 'town', 'garage', 'relocate', 'heli', 'plane', 'rocket', 'home', 'tour', 'streetview', 'radio', 'stickman_gps', 'mayday', 'race', 'trials'])
   assert.ok(!html.includes(`tab === 'tips'`), 'no Tips tab')
   const garage = html.slice(html.indexOf(`ng-if="tab === 'garage'"`), html.indexOf(`ng-if="tab === 'relocate'"`))
   const shipping = html.slice(html.indexOf(`ng-if="tab === 'relocate'"`))
@@ -1256,10 +1256,10 @@ test('Street View has its own tab with sightseeing, and the header only shows a 
 test('the desk has its pages down its side, each with its tabs along the top, and Time Trials, Land Race, Mayday Rescue, Street View and Radio have their own', () => {
   const a = app()
   const pg = id => a.scope.pages.find(p => p.id === id)
-  assert.deepEqual(JSON.parse(JSON.stringify(a.scope.pages.map(p => [p.label, p.tabs]))), [['Jobs', ['town', 'route']], ['Garage', ['garage']],
-    ['Relocate', ['relocate', 'heli', 'plane', 'rocket']], ['Base', ['home']], ['World Tour', ['tour']], ['Mayday Rescue', ['mayday']], ['Time Trials', ['trials']], ['Land Race', ['race']],
+  assert.deepEqual(JSON.parse(JSON.stringify(a.scope.pages.map(p => [p.label, p.tabs]))), [['Jobs', ['town', 'route']], ['Garage', ['garage']], ['Insurance', ['insurance']],
+    ['Relocate', ['relocate', 'heli', 'plane']], ['Base', ['home']], ['World Tour', ['tour']], ['Mayday Rescue', ['mayday']], ['Time Trials', ['trials']], ['Land Race', ['race']],
     ['Street View', ['streetview']], ['Radio', ['radio']], ['Stickman GPS', ['stickman_gps']]])
-  assert.deepEqual([...a.scope.mainPages.map(p => p.label)], ['Jobs', 'Garage', 'Relocate', 'Base', 'World Tour', 'Mayday Rescue'], 'the main pages, big')
+  assert.deepEqual([...a.scope.mainPages.map(p => p.label)], ['Jobs', 'Garage', 'Insurance', 'Relocate', 'Base', 'World Tour', 'Mayday Rescue'], 'the main pages, big')
   assert.deepEqual([...a.scope.minorPages.map(p => p.label)], ['Time Trials', 'Land Race', 'Street View', 'Radio', 'Stickman GPS'], 'the extras, in the smaller More list')
   assert.equal(a.scope.tabs.at(-2).label, 'Land Race')
   assert.equal(a.scope.tabs.at(-1).label, 'Time Trials')
@@ -3152,4 +3152,120 @@ test('the Condition and Fuel boxes open repairs and refuelling, and the Fuel box
   assert.equal(a.scope.refuelLit(a.scope.data), false, 'not with a full tank')
   a.state({ state: 'READY', refuel: { allowed: true, full: false, atPump: false, cost: 90 } })
   assert.equal(a.scope.refuelLit(a.scope.data), false, 'not away from a pump')
+})
+
+test('insurance links and licence acknowledgement survive polling', () => {
+  const a = app()
+  const update = policy => a.state({state:'READY', arrived:true, policy})
+  update({current:{cost:226826}})
+  assert.ok(!a.scope.dashAlert())
+  update({invoice:true})
+  assert.ok(!a.scope.dashAlert())
+  update({owed:120})
+  assert.match(a.scope.dashAlert().title, /debt/)
+  const review = {notice:{id:8,previous:'MR',current:'LR'}}
+  update(review)
+  assert.ok(a.scope.reviewOpen && !a.scope.desk.open)
+  a.scope.dismissReview()
+  update(review)
+  assert.ok(!a.scope.reviewOpen && !a.scope.desk.open)
+  const job={...review,illegal:true,job:{id:9}}
+  a.state({state:'READY',arrived:true,policy:job,load:{},abandonAllowed:true})
+  a.scope.showReview()
+  a.scope.changeVehicle()
+  assert.equal(a.commands.at(-1),fixed('abandonJob()'))
+  a.state({state:'READY',arrived:true,policy:job,load:{},abandonAllowed:true,abandonArmed:true})
+  a.scope.changeVehicle()
+  assert.ok(!a.scope.desk.open)
+  update({...review,illegal:true})
+  assert.equal(a.scope.tab,'garage')
+  assert.ok(a.scope.desk.open)
+})
+
+test('HUD Repair has one entry and distinguishes action, pending and clear', () => {
+  const dash = html.slice(html.indexOf('class="ef-dash"'), html.indexOf('class="ef-corner"'))
+  assert.equal((dash.match(/>Repair\s/g) || []).length, 1)
+  assert.match(dash, /ng-click="openRepair\(\)"/)
+  assert.doesNotMatch(dash, /Review repair|invoice due|Checking repair/i)
+  const {repairStatus} = app().scope
+  assert.equal(repairStatus({current:{reason:'Clean'}}), '')
+  assert.equal(repairStatus({current:{waiting:true,units:['truck:a']}}), 'amber')
+  assert.equal(repairStatus({invoice:true}), '')
+  assert.equal(repairStatus({pending:true}), 'amber')
+  assert.equal(repairStatus({invoice:true,current:{waiting:true,id:1}}), 'amber')
+  assert.equal(repairStatus({current:{cost:0,id:1}}), '')
+  assert.equal(repairStatus({current:{retry:true}}), 'red')
+  assert.equal(repairStatus({current:{historical:true}}), '')
+  assert.equal(repairStatus({current:{historical:true,units:['truck:a'],waiting:true}}), 'amber')
+})
+
+test('HUD Repair opens over the world for the driven vehicle and only submits one existing payment action', () => {
+  assert.match(html, /repair.open && data.policy/)
+  assert.match(html, /Processing vehicle repairs/)
+  assert.match(html, /Damage &amp; Repair/)
+  assert.match(html, /Due at contract end/)
+  assert.doesNotMatch(html, /Native valuation pending|Pending native valuation/i)
+  assert.ok(html.includes('repair.quote.points}} pts · {{data.policy.after}} left'))
+  assert.ok(html.includes('0 pts deducted · {{data.policy.score}} left'))
+  const garage = html.slice(html.indexOf('class="ef-garage"'))
+  assert.equal(garage.split("data.policy ? openRepair() : gTool('repair')").length-1,1)
+  assert.ok(html.includes('ng-click="openRepair()">Damage &amp; Repair'))
+  assert.ok(!garage.includes("setTab('insurance') : gTool('repair')"))
+  for (const action of ['claim','full']) {
+    assert.ok(html.includes(`ng-disabled="!canRepair('${action}')" ng-click="policyAction('${action}')"`))
+    const a = app(), s = a.scope
+    const show = (key,extra={}) => a.state({state:'READY',arrived:true,policy:{confirmed:true,cash:8000,
+      units:[{key,id:1,model:'pickup'}],current:{units:[key],waiting:true},...extra}})
+    show('truck:a')
+    s.openRepair()
+    s.openRepair()
+    assert.ok(!s.desk.open && s.repair.open)
+    assert.equal(s.repair.vehicle.key,'truck:a')
+    assert.equal(a.commands.filter(v=>v===fixed("policyAction('quote')")).length,1)
+    show('truck:a',{pending:true})
+    assert.ok(!s.canRepair('claim') && !s.canRepair('full'))
+    show('truck:a',{invoice:true,current:{units:['truck:a'],waiting:true,id:4}})
+    assert.ok(!s.canRepair('claim') && !s.canRepair('full'))
+    const old = {units:['truck:a'],signature:'truck:a@1',id:5,cost:900,charge:900}
+    show('truck:b',{current:old,quote:old})
+    assert.ok(!s.repair.open && !s.repair.quote)
+    show('truck:b')
+    s.openRepair()
+    assert.equal(s.repair.vehicle.key,'truck:b')
+    const q = {units:['truck:b'],signature:'truck:b@1',id:6,cost:6720,charge:130,insurer:6590,points:1,assisted:true,remainingLimit:130,job:49}
+    show('truck:b',{current:q,quote:q})
+    assert.equal(s.repair.quote.id,6)
+    assert.ok(s.canRepair(action))
+    const count = a.commands.length
+    s.policyAction(action)
+    s.policyAction(action)
+    s.openRepair()
+    s.policyAction(action==='full'?'claim':'full')
+    assert.deepEqual(a.commands.slice(count),[fixed(`policyAction('${action}')`)])
+  }
+})
+
+test('Parts counter waits for the same repair popup before opening the native selector', () => {
+  const a = app()
+  const policy = {confirmed:true,units:[{id:2,key:'truck:x'}],current:{units:['truck:x'],waiting:true}}
+  a.state({state:'READY',arrived:true,policy})
+  a.scope.openDesk('garage')
+  a.scope.openPartsMenu()
+  assert.equal(a.commands.at(-1),fixed('openRepairCheckedParts()'))
+  a.state({state:'READY',arrived:true,policy:{...policy,partsPrompt:1}})
+  assert.ok(a.scope.repair.open && !a.scope.desk.open)
+  assert.equal(a.commands.at(-1),fixed("policyAction('quote')"))
+  assert.equal(a.scope.repairStatus({current:{reason:'No outstanding damage.'}}),'')
+})
+
+test('restored vehicle opens Repair and the Learner review shows retained points', () => {
+  const a = app()
+  const alert = a.scope.dashAlert({policy:{restored:true}})
+  assert.equal(alert.tab,'repair')
+  assert.match(alert.text,/Select Repair/)
+  assert.match(html,/dashAlert\(data\).tab === 'repair' \? openRepair\(\)/)
+  assert.match(html,/Learner Licence Review/)
+  assert.match(html,/data.policy.notice.points}} Licence Points restored/)
+  assert.match(html,/ng-if="repair.quote.discount > 0"/)
+  assert.match(html,/Base repair discount/)
 })

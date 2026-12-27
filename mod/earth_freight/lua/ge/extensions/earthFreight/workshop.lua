@@ -121,6 +121,12 @@ local function billKey(bill)
   return table.concat(names, '|') .. '=' .. bill.cost
 end
 
+-- PR 359 ignores fluctuations of one damage point or less.
+function M.resetDrop(before,raw)
+  local drop=before and before-raw or 0
+  return drop>M.RESET_DAMAGE_DROP and drop or 0
+end
+
 function M.attach(c)
   function c:inspectDamage()
     local vehicle, why = self:vehicleDamage()
@@ -220,7 +226,7 @@ function M.attach(c)
       -- A second-hand car is worth what was paid for it; the worth saved with it counts its parts.
       value = saved.worth or saved.value or value
       known = { from = saved, model = model, configFile = configFile, name = saved.name or name or model, value = value,
-        repair = saved.damage and pricing.repairCost(saved.damage, value) or 0,
+        repair = self.policyActive and self:policyActive() and self:policyCost() or saved.damage and pricing.repairCost(saved.damage, value) or 0,
         space = cargo.capacity({ parts = M.configParts(config) }) }
       self.savedCar = known
     end
@@ -298,6 +304,7 @@ function M.attach(c)
   end
 
   function c:requestRepairQuote()
+    if self.policyActive and self:policyActive() then return self:policyAction('quote') end
     local vehicle, cost = self:priceRepair()
     if not vehicle then
       self.quote, self.repairFeedback = nil, repairProblem(cost)
@@ -323,6 +330,7 @@ function M.attach(c)
   -- Charges the quoted price and repairs. A changed vehicle or new damage needs a fresh quote first,
   -- and the player is only charged once the game has accepted the repair.
   function c:repairVehicle()
+    if self.policyActive and self:policyActive() then return self:policyAction('quote') end
     if inDesert(self) then
       self.quote, self.repairFeedback = nil, M.DESERT_NO_REPAIRS
       return false
@@ -394,7 +402,7 @@ function M.attach(c)
   function c:insuranceFee()
     local minimum = self.load and self.load.beacon and beacons.INSURANCE_FEE or M.INSURANCE_FEE
     local d = self.lastDamage
-    local repair = d and self:repairPrice(d.damage, self:carValueOf(d.id)) or 0
+    local repair = self.policyActive and self:policyActive() and self:policyCost() or d and self:repairPrice(d.damage, self:carValueOf(d.id)) or 0
     return M.claimFee(repair, self:insuranceWealth(), minimum)
   end
 
@@ -529,7 +537,7 @@ function M.attach(c)
       wealth = self:insuranceWealth(), topWealth = M.TOP_WEALTH,
       topPercent = math.floor(M.TOP_SHARE * 100 + 0.5), sharePercent = math.floor(M.TOP_SHARE * 100 * math.min(1, self:insuranceWealth() / M.TOP_WEALTH) + 0.5),
       short = math.max(0, self:insuranceFee() - (self.profile and self.profile.progression.balance or 0)),
-      repair = d and self:repairPrice(d.damage, self:carValueOf(d.id)) or nil }
+      repair = self.policyActive and self:policyActive() and self:policyCost() or d and self:repairPrice(d.damage, self:carValueOf(d.id)) or nil }
   end
 
   -- Tow, on the Garage tab's Repair card: the player gets out, walks to a clear spot within
@@ -586,6 +594,7 @@ function M.attach(c)
 
   -- The first press asks to confirm. The fee is paid now, or owed when the player is short.
   function c:towHere()
+    if self.policyActive and self:policyActive() and (self.survey.pending or self.survey.quote) then return false end
     local problem = self:towProblem()
     if problem then
       self.towArmed, self.repairFeedback = false, problem
@@ -600,12 +609,13 @@ function M.attach(c)
     end
     self.towArmed = false
     local away = self:carDistance()
-    local ok, why, detail = self.garage:towHere(self.ownedParts.id)
+    local ok, why, detail = self.garage:towHere(self.ownedParts.id,self.policyActive and self:policyActive())
     if not ok then
       self.repairFeedback = 'The tow did not go through. You have not been charged.'
       self.diag:event('tow_failed', tostring(why) .. (detail and (': ' .. detail) or ''), 'W')
       return false
     end
+    if self.policyMove then self:policyMove('Tow') end
     local paid = fee == 0 or (not short and self:spend(fee, 'tow'))
     if not paid then self.profile.progression.towOwed = self:towOwed() + fee end
     self.towedAt, self.repairFeedback = self.clock, nil
@@ -690,6 +700,15 @@ function M.attach(c)
 
   function c:vehicleSpawned(vehicleId)
     if self:depotParkedVehicle(vehicleId) then return end
+    if self.policyActive and self:policyActive() and vehicleId then
+      -- The parts menu can respawn a different configuration with the same ID.
+      local r=self.survey
+      for key,live in pairs(r.live or {}) do
+        if live.id==vehicleId then
+          r.live[key],r.samples[vehicleId],r.quote,r.resumeParts=nil,nil,nil,nil
+        end
+      end
+    end
     local event = self.selectorVehicle
     if event and self.clock - event.at < 15 and vehicleId then
       event.spawned = vehicleId
@@ -724,6 +743,13 @@ function M.attach(c)
     local owned = self.ownedParts
     if not owned or vehicleId ~= owned.id then return end
     if self.fuel and self.fuel.vehicleId == owned.id then self.fuel.restore = true end
+    if self.policyActive and self:policyActive() then
+      local r=self.survey
+      local key=require('earthFreight/rigSurvey').key(self)
+      local live=r.live and r.live[key]
+      if live and self:policyState().damage[key] then live.reset=true end
+      require('earthFreight/repairAssessment').event(self,key..' reset '..(r.pending and 'authorised' or 'external'))
+    end
     self.appliedWeight, self.respawned = nil, true
     self:startSettle()
     -- Earth's teleport puts the car down with a reset, and can leave the free camera on (camera.lua).
@@ -736,6 +762,7 @@ function M.attach(c)
   -- (Earth's teleport places the car with a reset); its damage can be unreadable while Earth loads
   -- the terrain, so the last reading is kept until it can be read again.
   function c:watchResets()
+    if self.policyActive and self:policyActive() then return end
     -- Before the car of this game is given (the starter, or the car of the last save), the player
     -- is in a car that is about to be replaced, such as the old game's car after New game: a reset
     -- on the way to the start, as Earth's teleport does, owes nothing.
@@ -751,7 +778,7 @@ function M.attach(c)
     end
     local before = self.rawDamage
     self.rawDamage = raw
-    if not before or before.id ~= raw.id or before.damage - raw.damage <= M.RESET_DAMAGE_DROP then return end
+    if not before or before.id ~= raw.id or M.resetDrop(before.damage,raw.damage)==0 then return end
     -- Under crash cover a reset fixes a crash's damage for free; the rest is a repair, charged or owed (crashCover.lua).
     if self:repairCovered() then
       local uninsured = self:uninsuredDamage(before.damage - raw.damage, raw.id)
@@ -912,7 +939,8 @@ function M.attach(c)
     local damage = previous and previous.damage
       or (self.lastDamage and self.lastDamage.id == snapshot.id and self:uninsuredDamage(self.lastDamage.damage, snapshot.id))
       or self.owedDamage
-    local repair = self:repairPrice(damage, self:carValueOf(snapshot.id))
+    -- The physical parts swap restores the car. The service invoice owns its repair.
+    local repair = self.policyActive and self:policyActive() and 0 or self:repairPrice(damage, self:carValueOf(snapshot.id))
     local position = previous and previous.position
       or (self.lastSample and self.lastSample.valid and location.copy(self.lastSample)) or nil
     self.pendingParts = {
@@ -1041,7 +1069,7 @@ function M.attach(c)
   -- Both go by what the car is worth with its parts.
   function c:tradeIn(oldDamage)
     local worth = pricing.carWorth(self.ownedParts)
-    local repair = pricing.repairCost(oldDamage, worth)
+    local repair = self.policyActive and self:policyActive() and self:policyCost() or pricing.repairCost(oldDamage, worth)
     return math.max(0, math.floor((worth or pricing.DEFAULT_CAR_PRICE) * pricing.CAR_TRADE_IN_SHARE + 0.5) - repair), repair
   end
 
@@ -1245,6 +1273,7 @@ function M.attach(c)
       self.carFeedback = 'Not enough money. You need ' .. dollars(cost - self.profile.progression.balance) .. ' more.'
       return false
     end
+    if not kept and self.policyActive and self:policyActive() then self:retireBill('truck:',self.depotActiveCarId) end
     self.depotActiveCarId, self.depotActiveCarBay = nil, nil
     if kept then
       self.storedCars = self.storedCars or {}
@@ -1476,7 +1505,12 @@ function M.attach(c)
     self:watchCrashes(self.rawDamage)
     self:watchPhoto()
     local inspected = self:inspectDamage()
-    if inspected then self.lastDamage = inspected end
+    if inspected then
+      self.lastDamage = inspected
+      if self.policyActive and self:policyActive() then
+        self.survey.workshop={at=self.clock,id=inspected.id,damage=inspected.damage-self.owedDamage}
+      end
+    end
     local pending = self.pendingCar or self.pendingParts
     if pending and self.lastSample and self.lastSample.valid then
       if not pending.position then pending.position = location.copy(self.lastSample)
@@ -1673,6 +1707,11 @@ function M.attach(c)
   -- The damage Save keeps with the car: what it has now plus what is still owed, or, with a parts
   -- bill open, what it had before the change mended it. A restored car owes its repair.
   function c:savedVehicleDamage()
+    if self.policyActive and self:policyActive() then
+      local a=self:policyState().damage[require('earthFreight/rigSurvey').key(self)]
+      if a then return a.raw end
+      if self.survey.committing then return nil end
+    end
     local damage = self.owedDamage
     if self.pendingCar then damage = self.pendingCar.oldDamage
     elseif self.pendingParts then damage = self.pendingParts.damage

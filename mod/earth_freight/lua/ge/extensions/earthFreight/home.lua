@@ -26,6 +26,10 @@ M.CORP_WAIT_HOURS = 24
 local MAX_INTEGER = 9007199254740991
 local dollars = pricing.dollars
 
+function M.repairTotal(cost,atHome)
+  return atHome and math.floor(cost*M.REPAIR_SHARE+.5) or cost
+end
+
 function M.attach(c)
   -- The controller keeps:
   --   self.property: the home owned, as saved, or nil
@@ -259,8 +263,7 @@ function M.attach(c)
   -- What a repair of this much damage costs: REPAIR_SHARE of the usual price at home.
   function c:repairPrice(damage, value)
     local cost = pricing.repairCost(damage, value)
-    if cost > 0 and self:atHome() then cost = math.floor(cost * M.REPAIR_SHARE + 0.5) end
-    return cost
+    return M.repairTotal(cost,cost>0 and self:atHome())
   end
 
   -- The base as a Relocate destination.

@@ -1,0 +1,1 @@
+- **Single-player insurance keeps your repair bill as you drive.** Open Repair from the HUD, Garage or Insurance. Full payment preserves Licence Points. Assisted repairs cost one point by default. A restored vehicle keeps its bill until settlement.

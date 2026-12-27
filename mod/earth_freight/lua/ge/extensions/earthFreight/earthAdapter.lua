@@ -86,6 +86,30 @@ function M.new(environment)
     if not x or type(x[name]) ~= 'function' then return false end
     return pcall(x[name], ...)
   end
+  -- Resolve the local API on every probe. Earth can load after this adapter.
+  function a:placement()
+    local ok, st = pcall(function()
+      local core = env.core and env.core()
+      return core and core._state and core._state()
+    end)
+    if ok and st and st.pending and st.pending.purpose == 'teleport' then return 'pending' end
+    local earth = api()
+    if earth and type(earth.ready) == 'function' then
+      local available, ready = pcall(earth.ready)
+      if not available or not ready then return 'loading' end
+    end
+    return 'ready'
+  end
+  function a:colliders(id)
+    local earth = api()
+    if not earth or type(earth.collisionReady) ~= 'function' then return true end
+    local ok, value = pcall(function()
+      local p = getObjectByID(id):getPosition()
+      return earth.collisionReady(p.x, p.y, 10)
+    end)
+    return ok and value == true
+  end
+
   local sources = {
     -- BeamNG.Earth's modding API: the player's position now, in its stable form.
     { name = 'api', read = function()

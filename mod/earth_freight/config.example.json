@@ -1,5 +1,25 @@
 {
-  "base": { "latitude": -33.75, "longitude": 150.7 },
+  "base": {
+    "latitude": -33.75,
+    "longitude": 150.7
+  },
   "resumeRadiusMetres": 50,
-  "autoGps": true
+  "autoGps": true,
+  "licenceMaxPoints": 20,
+  "licenceClaimDeduction": 1,
+  "licenceCleanRecoveryPoints": 1,
+  "licenceCleanRecoveryKm": 100,
+  "licenceDailyRecoveryPoints": 1,
+  "licenceStartingPoints": 20,
+  "licenceRestorationPercent": 50,
+  "licencePromotionPercent": 20,
+  "excessL": 500,
+  "excessC": 1000,
+  "excessLC": 2000,
+  "excessLR": 4000,
+  "excessMR": 7500,
+  "excessHR": 15000,
+  "excessHC": 30000,
+  "excessMC": 50000,
+  "excessRT": 50000
 }

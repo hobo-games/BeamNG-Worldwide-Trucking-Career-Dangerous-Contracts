@@ -1,4 +1,6 @@
 local T = dofile((arg[0]:match('^(.*)[/\\]') or '.') .. '/testlib.lua')
+-- This suite exercises the original unguarded recovery action.
+require('earthFreight/policyConfig').enabled=false
 local F = require('fixtures')
 local TR = require('earthFreight/trailers')
 local jobs = require('earthFreight/jobs')

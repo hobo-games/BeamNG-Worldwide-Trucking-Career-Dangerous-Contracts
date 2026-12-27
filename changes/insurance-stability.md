@@ -1,0 +1,2 @@
+- **Your licence now sets your insurance excess.** Driveable damaged vehicles can take freight and use its cover. Base discounts apply before insurance and appear on the repair quote.
+- **Repair payments are easier to retry.** A loose owned trailer no longer blocks truck settlement. Failed verification explains what to check, and a Learner review tells you how many points you regained.

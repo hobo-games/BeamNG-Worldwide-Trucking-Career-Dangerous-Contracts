@@ -221,6 +221,7 @@ function M.new(deps)
   }
   workshop.attach(c)
   crashCover.attach(c)
+  require('earthFreight/policyStartup').attach(c)
   camera.attach(c, deps.io)
   flights.attach(c)
   trailers.attach(c)
@@ -286,6 +287,7 @@ function M.new(deps)
   end
 
   function c:reload()
+    self:policyRelease()
     self:resetCameraMemory()
     if self.freight then self.freight:clear() end
     self:clearDepotFleet()
@@ -315,6 +317,7 @@ function M.new(deps)
     self.rockets, self.rocketsOnCar, self.rocketsCheckedAt = nil, nil, nil
     self.autoSave, self.gpsTown, self.gpsContract, self.gpsFeedback = nil, nil, nil, nil; self.gpsJob = nil
     self.configuration, self.configError = config.load(deps.io)
+    self:configurePolicy()
     self.diag:event('configuration', self.configuration and 'loaded' or self.configError, self.configuration and 'I' or 'W')
     -- A trailer still in the world from before is taken away: the save says where it is.
     if self.trailerOut and self.garage and self.garage.removeVehicle then self.garage:removeVehicle(self.trailerOut.id) end
@@ -367,7 +370,7 @@ function M.new(deps)
     -- Your cars: the parked ones (a car kept at a base or corp yard before Your cars is one of them now).
     self.storedCars = self.profile and copy(self.profile.storedCars) or {}
     -- A save from before crash cover kept the old, unpaid repair bills with its cars: written off once (crashCover.lua).
-    if self.profile and crashCover.ON and self.profile.progression.damageRules ~= crashCover.DAMAGE_RULES then
+    if self.profile and not self:policyActive() and crashCover.ON and self.profile.progression.damageRules ~= crashCover.DAMAGE_RULES then
       if type(self.profile.vehicle) == 'table' then self.profile.vehicle.damage = nil end
       for _, car in ipairs(self.storedCars) do car.damage = nil end
     end
@@ -946,6 +949,8 @@ function M.new(deps)
   end
 
   function c:endMission()
+    if self.saveRepairOnExit then pcall(self.saveRepairOnExit,self) end
+    self:policyRelease()
     if self.freight then self.freight:clear() end
     if self.depot then self.depot:clear() end
     self.whereSent, self.whereAt = nil, nil
@@ -1279,7 +1284,8 @@ function M.new(deps)
     local progression = self.profile.progression
     if progression.worldTour then self:tourDrive(before, sample, metres) end
     progression.totalDistanceKm = progression.totalDistanceKm + metres / 1000
-    if self.licenceDrive then self:licenceDrive(metres / 1000, sample) end
+    self:policyDrive(metres / 1000)
+    if self.licenceDrive and not self:policyIllegal() then self:licenceDrive(metres / 1000, sample) end
     -- Away chasing a thief, the job waits where it was left (thief.lua).
     if self.load and not self:awayFromJob() then self.load.drivenKm = self.load.drivenKm + metres / 1000 end
   end
@@ -2490,6 +2496,7 @@ function M.new(deps)
   -- Takes a job from the board here: the car is filled with its good, or the share of a full load
   -- picked on the slider (a percentage, 100 when not given), and its pay is locked in.
   function c:takeJob(jobId, share, measured, acceptedOffer)
+    if self.survey.pending then return false end
     if self.bulkLoad then return false end
     if self.pendingFreightTake and not measured then return false end
     share = share or 100
@@ -2567,6 +2574,10 @@ function M.new(deps)
       end
     end
     quote.units, quote.slots, quote.kg, quote.pay = units, units * good.slots, units * good.kg, pay
+    if self:policyActive() and not job.contract and not job.special and self:rigNeedsRepair(true) then
+      self.tradeFeedback='Repair your rig before accepting freight.'
+      return false
+    end
     self.load = { good = good.id, units = quote.units, slots = quote.slots, kg = quote.kg, pay = quote.pay,
       from = place.id, to = destination.id, drivenKm = 0, drop = location.copy(job.drop), toll = quote.toll }
     -- A town job is paid by its measured road; one not measured yet is measured once the GPS plans it.
@@ -2592,6 +2603,7 @@ function M.new(deps)
     if inTrailer > 0 then self.load.trailerUnits = inTrailer end
     self.abandonArmed = false
     if job.contract then return self:takeContract(job, good, quote) end
+    self:policyStart()
     self:cabCue('manifest')
     self:applyWeight()
     if job.drop then
@@ -3057,6 +3069,7 @@ function M.new(deps)
 
   -- Delivers an off-road drop at its spot, paid in full. No town's need changes.
   function c:deliverDrop()
+    if self.survey.pending then return false end
     local problem = self:dropProblem()
     if problem then
       self.tradeFeedback = problem
@@ -3126,6 +3139,11 @@ function M.new(deps)
 
   -- Delivers the job at its drop-off: paid in full, and the town needs that good a little less.
   function c:deliver()
+    if self.survey.pending then return false end
+    if self.load and self:policyIllegal() then
+      self.tradeFeedback = 'This rig exceeds your licence. The job remains active. Switch rigs or requalify to deliver.'
+      return false
+    end
     if self.bulkLoad then return require('earthFreight/corporationFuel').action(self,'unload',self.stock.revision) end
     if self:awayFromJob() then
       self.tradeFeedback = 'You left this job to chase a thief. Go back to it first.'
@@ -3180,6 +3198,10 @@ function M.new(deps)
 
   -- Clears the job and its weight; the boards reshuffle.
   function c:finishJob()
+    if self:policyActive() and self:policyState().job then
+      self:policyClose(true)
+      self:autoSaveSoon('cancelled freight')
+    end
     if self.bulkLoad then
       require('earthFreight/corporationFuel').finish(self)
       self.abandonArmed=false
@@ -3216,12 +3238,22 @@ function M.new(deps)
 
   -- Abandons the job anywhere, for the abandon fee. Asks once first.
   function c:abandonJob()
+    if self.survey.pending then return false end
     local load=self:activeCargo()
     if not load or not self.profile or self.error then return false end
     if load.cost and load.contract then return self:giveUpSpecial() end
     if not self.abandonArmed then
       self.abandonArmed = true
       local refund = load.contract and not load.started and (load.fee or 0) > 0
+      local policy=self:policyState()
+      if policy and policy.job then
+        local due=policy.job.cut-(policy.job.prepaid or 0)
+        local total=jobs.ABANDON_FEE+due
+        local paid=math.min(total,self.profile.progression.balance)
+        self.tradeFeedback='Confirm abandonment. Fee '..dollars(jobs.ABANDON_FEE)..', repairs '..dollars(due)
+          ..'. Pay '..dollars(paid)..' now. Waived '..dollars(total-paid)..'.'
+        return false
+      end
       self.tradeFeedback = 'Press Confirm abandon to give up this job. It costs ' .. dollars(jobs.ABANDON_FEE)
         .. (refund and (', and your ' .. dollars(self.load.fee) .. ' relocation is paid back.') or '.')
       return false
@@ -3704,6 +3736,9 @@ function M.new(deps)
     end
     self:watchRoad()
     self:watchInsurance()
+    if self:policyActive() or self.survey.blocked or self.survey.lock then
+      self:policyTick()
+    end
     self:watchTow()
     self:watchTimedSave()
     self:watchAutoSave()
@@ -4513,7 +4548,7 @@ function M.new(deps)
     return {
       measurements=units, state = self.state, stateLabel = label, mode = self.mode,
       loadIn = self.loadIn and { text = self.loadIn.text } or nil,
-      sessionStatus = status, arrived = self.arrived,
+      sessionStatus = self.policyFault or status, arrived = self.arrived,
       -- The base is not shown; it stays in the state for tools and tests.
       base = base,
       resume = resume,
@@ -4597,10 +4632,11 @@ function M.new(deps)
       repairQuoteAllowed = active and self.garage ~= nil and not self.hire and not self.onFoot and not (self.desertLoad and self:desertLoad()),
       repairQuote = quote and quote.cost or nil,
       -- Crash cover (crashCover.lua): what it costs, and the crashes on the job on board.
+      policy = self:policyView(),
       crashCover = self:crashCoverView(),
-      crashes = self.load and (self.load.crashes or 0) > 0 and self:crashCut() > 0 and { count = self.load.crashes, cut = self:crashCut(),
+      crashes = not self:policyActive() and self.load and (self.load.crashes or 0) > 0 and self:crashCut() > 0 and { count = self.load.crashes, cut = self:crashCut(),
         percent = math.floor(crashCover.JOB_SHARE * 100 + 0.5), maxPercent = math.floor(crashCover.MAX_JOB_SHARE * 100 + 0.5) } or nil,
-      repairOwed = self.owedDamage > 0 and pricing.repairCost(self.owedDamage, self:carValueOf(self.ownedParts and self.ownedParts.id)) or nil,
+      repairOwed = not self:policyActive() and self.owedDamage > 0 and pricing.repairCost(self.owedDamage, self:carValueOf(self.ownedParts and self.ownedParts.id)) or nil,
       repairAllowed = quote ~= nil and not self.pendingParts and not self.pendingCar and not self.onFoot,
       repairFeedback = self.repairFeedback,
       insurance = self:insuranceView(),
@@ -4789,6 +4825,7 @@ function M.new(deps)
 
   -- Writes a save of this profile and makes it the loaded one. Returns it, or nil and why.
   function c:record(candidate)
+    if self.policyFault then return nil, 'insurance_unavailable' end
     candidate.schemaVersion, candidate.profileId = persistence.SCHEMA, 'default'
     local saved, why = self.store:save(candidate)
     if not saved then return nil, why end
@@ -4801,6 +4838,8 @@ function M.new(deps)
   end
 
   function c:saveProblem()
+    if self.survey.pending then return 'Wait for verified repair settlement.', 'repair_pending' end
+    if self.policyFault then return self.policyFault, 'insurance_unavailable' end
     if self.refuelPending and self.refuelPending.stock then return "Wait for your tank to settle." end
     if self.insideDepotRigHold then return 'Wait for the saved rig to finish coupling.', 'depot_rig_restoring' end
     if self.state ~= 'READY' or not self.profile or self.error then return 'Check the career status before saving.', 'career_unavailable' end
@@ -4842,16 +4881,19 @@ function M.new(deps)
       self.diag:event(manual and 'manual_save_rejected' or 'auto_save_rejected', fresh.reason or 'position_invalid', 'W')
       return self:saveResult(manual, 'blocked', 'Save paused. Waiting for a valid vehicle position.', fresh.reason or 'position_invalid')
     end
+    if self:policyActive() then self:policyObserve() end
     local paid, vehicle = self.ownedParts, fresh.vehicle
     if paid and vehicle and vehicle.id and vehicle.id ~= paid.id and (self.selectorVehicle or self.depotVehicleSwitch) then
       return self:saveResult(manual, 'blocked', 'Wait for the Garage to recognise your owned vehicle.', 'vehicle_identity')
     end
     local fuelLitres = self.fuel and self.ownedParts and self.fuel.vehicleId == self.ownedParts.id and self.fuel.litres or nil
     local progression = self.profile.progression
+    local trailer,spares,train=self:saveRig()
     local saved, why = self:record({
       base = self.profile.base, resume = self:careerSavePose(fresh),
       progression = { balance = progression.balance, totalDistanceKm = progression.totalDistanceKm,
         jobsDone = progression.jobsDone, rolledAt = progression.rolledAt, contractsDone = copy(progression.contractsDone),
+        policy = copy(progression.policy),
         towOwed = progression.towOwed, insuranceOwed = progression.insuranceOwed, damageRules = crashCover.ON and crashCover.DAMAGE_RULES or progression.damageRules, licence = copy(progression.licence),
         worldTour = copy(progression.worldTour),
         licenceRules = progression.licenceRules, pilot = progression.pilot or nil },
@@ -4868,7 +4910,7 @@ function M.new(deps)
       robbersOff = self.robbersOffSaved or nil,
       thiefClock = self:savedThiefClock(), raiderCaught = copy(self.raiderCaught), desertDone = copy(self.desertDone),
       specialRuns = self.specialRuns and #self.specialRuns > 0 and copy(self.specialRuns) or nil,
-      trailer = self:savedTrailer(), spareTrailers = self:savedSpareTrailers(), train = self:savedTrain(),
+      trailer = trailer, spareTrailers = spares, train = train,
       extraTrailerSlot = self.extraTrailerSlot or nil,
       property = copy(self.property), infrastructure = copy(self.infrastructure), corp = not self.property and copy(self.corp) or nil,
       storedCars = self.storedCars and #self.storedCars > 0 and copy(self.storedCars) or nil,
@@ -4885,6 +4927,7 @@ function M.new(deps)
       self.diag:clear('save_failed'); self.diag:event(manual and 'manual_save_failed' or 'auto_save_failed', why, 'E')
       return self:saveResult(manual, 'failed', 'Could not save just now. Press Save to try again.', why)
     end
+    self.survey.dirty=nil
     self.lastSample = fresh
     self.mode = 'resume'
     if manual then self.autoSave = nil end
@@ -4914,7 +4957,7 @@ function M.new(deps)
   function c:unsavedProgress()
     local p = self.profile and self.profile.progression
     if not p then return false end
-    return p.totalDistanceKm ~= self.savedDistanceKm or p.balance ~= self.savedBalance or self.playerName ~= self.savedName
+    return self.survey.dirty==true or p.totalDistanceKm ~= self.savedDistanceKm or p.balance ~= self.savedBalance or self.playerName ~= self.savedName
   end
 
   -- Every TIMED_SAVE_SECONDS since the last save, asks for one, which watchAutoSave makes at the next stop. A save
@@ -5340,10 +5383,21 @@ function M.buyLicence() return cabAction('licence', function() return ensure():b
 function M.closeLicenceCongrats() return safely(function() return ensure():closeLicenceCongrats() end) end
 -- The HUD's Buy parts button is about to open the parts menu.
 function M.partsMenuOpening() return safely(function() return ensure():partsMenuOpening(false) end) end
+function M.openRepairCheckedParts()
+  return safely(function()
+    local c=ensure()
+    if c.partsNeedRepair and c:partsNeedRepair(M.openRepairCheckedParts) then return false end
+    c:partsMenuOpening(false)
+    if core_vehicles and core_vehicles.openPartsSelectorUI then core_vehicles.openPartsSelectorUI()
+    elseif guihooks then guihooks.trigger('ChangeState',{state='menu.vehicleconfig.parts'}) end
+    return true
+  end)
+end
 -- The HUD's Fit cargo boxes: the player goes into the hitched trailer and the game's parts menu opens for it.
 function M.trailerPartsMenu()
   return safely(function()
     local c = ensure()
+    if c.partsNeedRepair and c:partsNeedRepair(M.trailerPartsMenu) then return false end
     if not c:enterTrailerForParts() then return false end
     c:partsMenuOpening(false)
     local vehicles, hooks = rawget(_G, 'core_vehicles'), rawget(_G, 'guihooks')
@@ -5389,6 +5443,14 @@ end
 function M.onUiChangedState(to, from)
   pcall(pickGate.uiState, pickGate, to)
   local kindTo, kindFrom = camera.menuRoute(to), camera.menuRoute(from)
+  if active and active.guardParts and kindFrom=='parts' and kindTo~='parts' then active:guardParts(false) end
+  if kindTo=='parts' and active and active.partsNeedRepair then
+    if active:partsNeedRepair(M.openRepairCheckedParts) then
+      if guihooks then guihooks.trigger('ChangeState',{state='play'}) end
+      return
+    end
+    active:guardParts(true)
+  end
   if kindTo then
     if kindTo ~= kindFrom then return safely(function() if active then active:partsMenuOpening(true, kindTo) end end) end
     return
@@ -5527,7 +5589,14 @@ function M.repairTrailer() return cabAction('workshop', function() return ensure
 -- The game calls these when two vehicles couple or uncouple, such as a car and its trailer.
 function M.onVehicleDestroyed(id) if active then active:forgetDepotCouplers(id) end end
 function M.onCouplerAttached(a, b) return safely(function() if active then active:couplerChanged(a, b, true) end end) end
-function M.onCouplerDetached(a, b) return safely(function() if active then active:couplerChanged(a, b, false) end end) end
+function M.onCouplerDetached(a, b, nodeA, nodeB, breakForce)
+  return safely(function()
+    if active then
+      if active:policyActive() then active:policyDetached(a, b, breakForce) end
+      active:couplerChanged(a, b, false)
+    end
+  end)
+end
 function M.newGame() return safely(function() return ensure():newGame() end) end
 function M.cancelNewGame() return safely(function() return ensure():cancelNewGame() end) end
 function M.restoreBackup(id) return safely(function() return ensure():restoreBackup(id) end) end
@@ -5716,12 +5785,19 @@ function M.onUpdate(dtReal, dtSim)
     elseif active and active.builder then active:builderUpdate(dtReal, dtSim) end
   end)
 end
-function M.onBeamNGEarthRebased(info) return safely(function() if active then active:trialRebased(info) end end) end
+function M.onBeamNGEarthRebased(info)
+  return safely(function()
+    if not active then return end
+    active:trialRebased(info)
+    if active:policyActive() then active:policyMove('Earth rebase') end
+  end)
+end
 function M.onBeamNGEarthTeleported()
   return safely(function()
     if not active then return end
     if active.freight then active.freight:invalidate() end
     active.browsing, active.nearbySnapshot = nil, nil
+    if active:policyActive() then active:policyMove('Earth teleport',true) end
     active:trialTeleported()
   end)
 end
@@ -5813,6 +5889,9 @@ function M.onVehicleResetted(vehicleId)
   return safely(function()
     if active then
       -- Before vehicleReset, whose settle time would hide it: a reset while moving is a crash (crashCover.lua).
+      local tx = active.survey.pending
+      if tx and (vehicleId==tx.vehicleId or active.ownedParts and vehicleId==active.ownedParts.id
+          and require('earthFreight/rigSurvey').key(active)==tx.q.units[1]) then tx.reset=true end
       active:crashCoverReset(vehicleId)
       active:vehicleReset(vehicleId)
       active:trialVehicleReset(vehicleId)
@@ -5837,6 +5916,14 @@ function M.partsBillShown(serial) return safely(function() if active then active
 function M.addHud(yes) return safely(function() return ensure():addHud(yes == true) end) end
 function M.uiMounted(on) return safely(function() ensure():mount(on == true) end) end
 function M.getState() return safely(function() return ensure():view() end) end
+function M.policyAction(action)
+  return safely(function() return ensure():policyAction(action) end)
+end
+function M.policyReading(serial, id, status)
+  if active and active:policyActive() then
+    require('earthFreight/rigSurvey').read(active.survey, serial, id, status)
+  end
+end
 function M.depotDiagnostics() return safely(function() return ensure():depotDiagnostics() end) end
 -- A level starting: the career loads again, and on BeamNG.Earth's level the loading curtain covers it (startLoadIn).
 function M.onClientStartMission(levelPath)
@@ -5880,12 +5967,14 @@ function M.mapRoute()
 end
 function M.openTrackMaker() return safely(function() return ensure():openTrackMaker() end) end
 function M.onExtensionUnloaded()
+  if active and active.saveRepairOnExit then pcall(active.saveRepairOnExit,active) end
+  if active then active:policyRelease() end
   if active and active.freight then active.freight:clear() end
   if active and active.depot then active:clearDepotFleet(); active.depot:clear() end
   -- The web server lets go of its port, so the next load can open it again.
   if active and active.streetView then pcall(function() active.streetView:stop() end) end
   pcall(pickGate.remove, pickGate)
   active = nil
-end -- no implicit save on shutdown
+end
 
 return M

@@ -1,0 +1,7 @@
+# Verification and release checks
+
+The 20 targeted Lua suites and 167 HUD tests passed on source and on the extracted standard ZIP (2,054 entries, CRC and historical pricing checked). They cover startup including fault injection, quotes, full and assisted payments, old saves, reloads, retries, garage, storage, licence, freight, trailer recovery and settlement. The broader source run passed 187 JS tests. Four initial Lua failures passed separately after selecting legacy rules for crash cover, core and fuel runs and running the upstream vehicle exporter with a slash-separated script path on Windows. Legacy trailer fall tests also select the original recovery mode. Run python tests/run.py with LuaJIT or Lupa and Node available.
+
+Use the standard ZIP alone on a disposable profile with the normal mod dependencies. First load an older save, damage a truck and reload without opening Repair. Compare raw balances, a base quote and held-class changes. Exercise both payments, last-point review, job acceptance, cumulative cap, delivery and cancellation. Verify a restored vehicle stays held until payment. Check storage and resale. Repeat with a trailer, parts change and loose equipment. Force a failed repair, confirm no cash or point loss and retry. Check the multiplayer fallback separately.
+
+These are offline checks. Physics, traffic, component faults, Earth streaming, interaction with other mods and live save migrations need gameplay verification.

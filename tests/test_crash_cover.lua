@@ -2,6 +2,8 @@
 -- crash costs 2% of the truck's worth now (owed when short). Repairs are free, a reset once stopped fixes the truck
 -- for free, and a reset while moving counts as a crash. Dangerous contracts keep their own rules.
 local T = dofile((arg[0]:match('^(.*)[/\\]') or '.') .. '/testlib.lua')
+-- Exercise the legacy crash and garage rules retained for sessions without automatic cover.
+require('earthFreight/policyConfig').enabled=false
 local F = require('fixtures')
 local places = require('earthFreight/places')
 local location = require('earthFreight/location')

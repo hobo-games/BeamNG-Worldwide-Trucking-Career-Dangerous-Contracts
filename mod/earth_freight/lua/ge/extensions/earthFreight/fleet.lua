@@ -110,7 +110,7 @@ function M.attach(c)
       -- What it was worth with its parts when it was parked, else its price.
       value = car.worth or car.value or value
       known = { name = car.name or name or model, value = value, preview = preview, km = car.km, fuelLitres = car.fuelLitres,
-        repair = car.damage and value and pricing.repairCost(car.damage, value) or 0 }
+        repair = self.policyActive and self:policyActive() and self:policyCost("truck:"..tostring(car.assetId),car.damage,value) or car.damage and value and pricing.repairCost(car.damage, value) or 0 }
       self.carCards[car] = known
     end
     return known
@@ -235,6 +235,7 @@ function M.attach(c)
     outgoing.assetId = outgoing.parking and outgoing.parking.id or outgoing.assetId
     self.depotActiveCarId, self.depotActiveCarBay = stored.assetId or stored.parking and stored.parking.id, stored.parking
     self.storedCars[index] = outgoing
+    if self.survey then self.survey.live=nil end
     -- The parked car owes the repair it was parked with; nothing the other car needed carries over.
     self.owedDamage = stored.damage or 0
     self.lastDamage, self.rawDamage, self.quote, self.repairFeedback = nil, nil, nil, nil
@@ -360,6 +361,7 @@ function M.attach(c)
     end
     local pay = M.sale(card.value, card.repair)
     if not self:dropDepotAsset(cars[index]) then return false end
+    if self.retireBill then self:retireBill('truck:',cars[index].assetId) end
     table.remove(self.storedCars, index)
     if pay > 0 then self:addMoney(pay); self:cashSound() end
     self.fleetFeedback = 'Sold your ' .. tostring(card.name) .. ' for ' .. dollars(pay) .. '.'

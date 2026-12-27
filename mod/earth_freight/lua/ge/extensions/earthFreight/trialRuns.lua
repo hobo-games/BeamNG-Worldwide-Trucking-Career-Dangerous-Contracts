@@ -344,6 +344,7 @@ function M.attach(c)
     local run = t.run
     if run.state == 'staged' or run.state == 'running' then return false end
     local file = self:raceCarFile()
+    if self.policyActive and self:policyActive() then return self:policyAction('assess') end
     local pc = self.garage.readConfig and self.garage:readConfig(file) or file
     local ok = self.garage:repair(pc)
     t.feedback = ok and 'Repaired, for free.' or 'Could not repair the race car. Try again.'

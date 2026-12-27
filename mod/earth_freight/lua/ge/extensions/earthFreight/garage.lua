@@ -705,12 +705,12 @@ function M.new(environment)
 
   -- Puts the player vehicle back on the road it was last on, as the game's recovery menu does.
   -- Returns true once the game was asked; the move happens a moment later.
-  function g:toRoad()
+  function g:toRoad(keepDamage)
     local vehicle = current()
     if not vehicle then return false, 'vehicle_required' end
     local ok, spawn = pcall(env.spawn)
     if not ok or type(spawn) ~= 'table' or type(spawn.teleportToLastRoad) ~= 'function' then return false, 'road_unavailable' end
-    local moved, why = pcall(spawn.teleportToLastRoad, vehicle)
+    local moved, why = pcall(spawn.teleportToLastRoad, vehicle, keepDamage and {resetVehicle=false} or nil)
     if not moved then return false, 'road_failed', tostring(why) end
     return true
   end
@@ -750,7 +750,7 @@ function M.new(environment)
   -- in front of them, by the game's safe teleport, which keeps it clear of walls and other cars,
   -- and the player is put back in it. Returns true once the car was moved.
   M.TOW_AHEAD = 4
-  function g:towHere(carId)
+  function g:towHere(carId, keepDamage)
     local walker = current()
     if not walker then return false, 'vehicle_required' end
     local found, car = pcall(env.objectById, carId)
@@ -764,7 +764,7 @@ function M.new(environment)
       if length < 1e-3 then dx, dy, length = 0, 1, 1 end
       dx, dy = dx / length, dy / length
       spawn.safeTeleport(car, env.point(at.x + dx * M.TOW_AHEAD, at.y + dy * M.TOW_AHEAD, at.z),
-        env.upright(env.point(dx, dy, 0)))
+        env.upright(env.point(dx, dy, 0)),nil,nil,nil,nil,not keepDamage)
     end)
     if not placed then return false, 'tow_failed', tostring(why) end
     -- Back in the car: walking mode's own way in first, as it also puts the unicycle away.

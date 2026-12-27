@@ -1,4 +1,6 @@
 local T = dofile((arg[0]:match('^(.*)[/\\]') or '.') .. '/testlib.lua')
+-- Exercise the legacy crash and garage rules retained for sessions without automatic cover.
+require('earthFreight/policyConfig').enabled=false
 local F = require('fixtures')
 local P = require('earthFreight/persistence')
 local places = require('earthFreight/places')

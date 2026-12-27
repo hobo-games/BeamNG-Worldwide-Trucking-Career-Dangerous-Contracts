@@ -52,6 +52,7 @@ local function percent(share) return math.floor(share * 100 + 0.5) end
 function M.attach(c)
   -- Whether crash cover applies now: always, except on a dangerous contract.
   function c:repairCovered()
+    if self.policyActive and self:policyActive() then return true end
     local load = self.load
     return M.ON and not (load and load.contract)
   end
@@ -73,6 +74,7 @@ function M.attach(c)
 
   -- The repair price of the player's own truck (id when known): its uninsured damage at the garage's price.
   function c:carRepairPrice(damage, value, id)
+    if self.policyActive and self:policyActive() then return self:policyCost() end
     if id == nil and self.ownedParts then id = self.ownedParts.id end
     return self:repairPrice(self:uninsuredDamage(damage, id), value)
   end
@@ -88,6 +90,7 @@ function M.attach(c)
 
   -- What the crashes so far take off the job on board.
   function c:crashCut(load)
+    if self.policyActive and self:policyActive() then return 0 end
     load = load or self.load
     if not load or load.contract then return 0 end
     return M.jobCut(load.pay, load.crashes or 0)
@@ -95,6 +98,7 @@ function M.attach(c)
 
   -- Counts one crash: off the job's pay, or paid now with no job on. why is 'damage' or 'moving_reset'.
   function c:countCrash(why, detail)
+    if self.policyActive and self:policyActive() then return end
     if not self.profile then return end
     local title = why == 'moving_reset' and 'RESET WHILE MOVING' or 'CRASH'
     local first = why == 'moving_reset' and 'Resetting while moving counts as a crash. ' or ''
@@ -136,6 +140,7 @@ function M.attach(c)
 
   -- The game reset the player's truck (Insert or the recovery menu). Moving, that is a crash; stopped, it is free.
   function c:crashCoverReset(vehicleId)
+    if self.policyActive and self:policyActive() then return end
     local owned = self.ownedParts
     if not owned or vehicleId ~= owned.id or not self.vehicleProvided or not self.arrived then return end
     if self.hire or self.onFoot or not self:repairCovered() or self:ownMove() then return end
@@ -150,6 +155,7 @@ function M.attach(c)
   -- The game reset the truck, mending damage that was not insured (watchResets). After the player's own reset once
   -- stopped, that repair is charged now (owed as insurance debt when short); after anything else, it stays owed.
   function c:chargeReset(uninsured, vehicleId)
+    if self.policyActive and self:policyActive() then return end
     local reset = self.lastReset
     local mine = reset and reset.id == vehicleId and not reset.moving and (self.clock or 0) - reset.at <= M.OWN_MOVE_SECONDS
     self.lastReset = nil
@@ -178,6 +184,7 @@ function M.attach(c)
   -- by CRASH_DAMAGE or more within the last CRASH_SECONDS. The readings of that window are kept; after a crash, or a
   -- lower reading (a reset, a repair, a new car), it starts again from the reading now.
   function c:watchCrashes(raw)
+    if self.policyActive and self:policyActive() then return end
     local owned = self.ownedParts
     if not raw or not owned or raw.id ~= owned.id or self.hire or self.onFoot or self.ourRespawn
         or self.insurancePending or self.pendingParts or self.pendingCar or not self:repairCovered() then
@@ -211,6 +218,7 @@ function M.attach(c)
 
   -- For the Garage tab: what crash cover costs, or nil when it doesn't apply.
   function c:crashCoverView()
+    if self.policyActive and self:policyActive() then return nil end
     if not self:repairCovered() then return nil end
     local owned = self.ownedParts
     return { percent = percent(M.JOB_SHARE), maxPercent = percent(M.MAX_JOB_SHARE), noJobFee = M.noJobFee(self:carWorth()),
@@ -219,6 +227,10 @@ function M.attach(c)
 
   -- A delivery's pay after its crashes, and a line for the delivery message ('' when none).
   function c:payAfterCrashes(load)
+    if self.policyActive and self:policyActive() then
+      local cut = self:policyClose(false)
+      return math.max(0,load.pay-cut), cut>0 and (' Insurance deducted '..dollars(cut)..'.') or ''
+    end
     local cut = self:crashCut(load)
     if cut <= 0 then return load.pay, '' end
     local n = load.crashes or 0
