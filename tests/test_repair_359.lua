@@ -55,14 +55,15 @@ end
 for i=1,2 do
   local cash=c.profile.progression.balance
   local points=c:policyState().score
-  g.damage=30000
+  g.damage=i==1 and 30000 or 55
   local due=P.repairCost(g.damage,c:carValueOf(1))
   if i==1 then assert(c:manualSave()) else c:autoSaveSoon('fixture') tick(20) end
   for n=1,2 do
     T.eq(c.store.current.progression.policy.damage[key].cost,due,'saved before quote')
+    c.store.current.progression.policy.restored=true -- ignored legacy marker
     reload()
     T.eq(c:policyView().current.cost,due,'restored')
-    assert(held and c:policyAction('quote'))
+    assert(not held and c:policyAction('quote'))
     T.eq(c.survey.quote.cost,due,'synchronous')
     assert(c:policyAction('cancel'))
     T.eq(c.profile.progression.balance,cash,'no charge')
@@ -97,7 +98,7 @@ T.eq(c.owedDamage,49,'dropped damage retained')
 assert(not held)
 g.damage=0
 tick(2)
-assert(held)
+assert(not held)
 -- A real legacy invoice remains authoritative despite an unrelated unpriced record.
 local old=c:policyState()
 old.seq=49

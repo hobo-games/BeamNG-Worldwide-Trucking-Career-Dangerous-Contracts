@@ -193,7 +193,7 @@ Storing your first trailer takes the whole road train with it. After Recover rig
 Finish your job before you add or park a trailer: the load is split between them when you take it.
 
 # repair | Repairs, towing, insurance and fuel
-In single player, your rig has automatic cover. Press Repair on the HUD, in Garage or in Insurance to see the current bill. Saving keeps it even if you never open Repair. You can drive a damaged vehicle if it still works. If a reload or reset restores it, settle the bill before driving it again.
+In single player, your rig has automatic cover. Press Repair on the HUD, in Garage or in Insurance to see the current bill. Saving keeps it even if you never open Repair. You can drive a damaged vehicle if it still works. After a reload or reset you can drive and hitch up with the bill still due. A red dot on Repair marks the unpaid bill.
 Pay in Full keeps your points. A claim uses your held licence class excess and costs a licence point. In free roam you pay up to your available cash. Freight contributions come out at the end of the job and together cannot exceed half the original gross. Abandoning adds the usual fee. Any shortfall is waived.
 Repair before changing parts. You can take freight with a damaged, driveable rig. Existing damage qualifies for the job’s cover. At your base the discount applies before the excess. Selling as-is deducts the outstanding repair from the sale price. Tow and Recover rig keep your damage and job.
 The following crash rules apply to the original career without the Insurance tab.

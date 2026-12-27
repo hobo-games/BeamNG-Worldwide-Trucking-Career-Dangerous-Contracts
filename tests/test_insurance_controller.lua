@@ -144,7 +144,7 @@ tick(7)
 T.check(not c:policyView().current.units and #c:policyView().outstanding==1,'switch leaves original bill')
 c.depotActiveCarId=car
 tick(7)
-T.check(held and c:policyAction('quote'),'restored vehicle held')
+T.check(not held and c:policyAction('quote'),'restored vehicle free')
 tick(2)
 T.eq(c.survey.quote.id,nextId,'same restored invoice')
 T.eq(c.survey.quote.cost,price(2200),'clean body does not reprice invoice')

@@ -91,7 +91,7 @@ T.check(not g.held,'purchase alone cannot freeze damaged truck')
 T.eq(c:policyView().current.charge,math.min(raw,1000),'disconnected same excess')
 g.damage=0
 survey(4)
-T.check(g.held and c:policyView().restored,'real restoration held')
+T.check(not g.held and not c:policyView().restriction,'restored bill does not hold truck')
 T.check(not c:takeJob(job()),'restoration still blocks freight')
 T.check(not c:manualSave(),'ordinary save requires hitch')
 links[1]={trailerId=999}
@@ -137,4 +137,82 @@ T.eq(c.profile.progression.balance,1699500,'one payment')
 T.eq(c.profile.progression.licence.class,'L','Learner retained')
 T.eq(c:policyState().score,C.afterLoss,'configured review points')
 T.check(not c:policyAction('claim') and not next(c:policyState().damage),'no duplicate')
+-- Reload the saved train with a loose lead and two queued units.
+for _,action in ipairs({'claim','full'}) do
+  start()
+  trailer(true)
+  assert(c:takeJob(job()))
+  c.load.trailerUnits=action=='claim' and 1 or nil
+  c.trainComing={}
+  for i=1,2 do
+    local t=F.copy(c.trailer)
+    t.assetId='queued-'..i
+    c.trainComing[i]=t
+  end
+  g.damage=30000
+  survey(4)
+  assert(c:manualSave())
+  local saved=c.store.current
+  local id=saved.progression.policy.job.id
+  local cash=saved.progression.balance
+  local due=saved.progression.policy.damage[R.key(c)].cost
+  g.damage=0
+  c:reload()
+  F.advance(c,4)
+  links={}
+  c.trailerOut={id=2,hitched=false,damage=0}
+  survey(5)
+  c:watchTrain()
+  T.eq(#c.trainComing,2,'manual hitch pauses train')
+  T.check(not g.held and not c:manualSave(),'free to drive, ordinary save still gated')
+  T.eq(c:policyState().job.id,id,'contract retained')
+  T.eq(c:policyView().current.cost,due,'one assessment')
+  T.eq(c.profile.progression.balance,cash,'no automatic charge')
+  T.eq(c:policyView().problem,nil,'idle queue allows repair')
+  for _,flag in ipairs({'pendingCar','pendingTrailer','pendingParts','pendingTrailerParts','booking','stranded','insideDepotRigHold','trailerReturning'}) do
+    c[flag]={}
+    survey(1)
+    T.check(c:policyView().problem,flag)
+    c[flag]=nil
+  end
+  c.trailerOut.hitched=true
+  links[1]={trailerId=2}
+  survey(5)
+  T.check(c:policyView().problem,'active assembly blocked')
+  c.trailerOut.hitched=false
+  links={}
+  survey(5)
+  assert(c:policyAction('quote'))
+  local quote=c.survey.quote
+  assert(c:policyAction(action),c.survey.message)
+  assert(not c:policyAction(action))
+  survey(8)
+  local posted=c.store.current
+  T.eq(#posted.progression.policy.history,1,'one settlement')
+  T.eq(posted.load.trailerUnits or 0,action=='claim' and 1 or 0,'freight retained')
+  T.eq(posted.progression.policy.job.id,id,'same contract')
+  T.eq(posted.train[2].assetId,'queued-2','train retained')
+  T.check(not posted.trailer.stored and not c.trailer.stored,'lead retained')
+  T.eq(posted.progression.balance,cash-(action=='full' and quote.cost or 0),'cash posted only for full payment')
+  T.eq(posted.progression.policy.job.cut,action=='claim' and quote.charge or 0,'claim allocated only once')
+end
+start()
+survey(4)
+assert(c:manualSave())
+c:reload()
+F.advance(c,4)
+survey(4)
+T.check(not g.held and not next(c:policyState().damage),'clean reload')
+g.damage=500
+survey(3)
+local old=c:policyCost()
+g.damage=0
+survey(3)
+T.check(not g.held and old>0 and c:policyCost()==old,'bill survives reset')
+g.damage=600
+survey(3)
+T.check(c:policyCost()>old,'new damage still assessed')
+function c:rigClass() return 9 end
+survey(2)
+T.check(g.held and c:policyView().restriction=='Licence insufficient','licence hold retained')
 T.done('Insurance stability')

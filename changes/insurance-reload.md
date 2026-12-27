@@ -1,0 +1,1 @@
+- **Drive and hitch up after reloading.** Existing saves keep your repair bill and the red Repair indicator. You can repair the stopped truck while the rest of your road train waits for the first hitch.

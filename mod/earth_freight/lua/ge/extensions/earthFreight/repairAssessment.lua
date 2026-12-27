@@ -83,10 +83,12 @@ local function observe(c,s,u)
     live.peak,live.delta=raw,raw-live.previous
   end
   if a and raw<pricing.REPAIR_MIN_DAMAGE and (not before or live.reset or raw==0 and before>0) then
-    -- A settle offset can hide damage. Only hold a physically restored unit.
+    -- A settle offset can hide damage. Confirm restoration against the physical reading.
     local physical=c.garage:inspect(u.id)
     live.restored=physical and physical.id==u.id and physical.damage<pricing.REPAIR_MIN_DAMAGE
   end
+  -- Driving can resume with the old bill. Assess subsequent impacts normally.
+  if live.restored and before and raw>before then live.restored=nil end
   live.reset=nil
   if live.restored or a and live.total<=a.raw then return end
   if live.total<pricing.REPAIR_MIN_DAMAGE then return end

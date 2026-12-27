@@ -1569,7 +1569,6 @@ angular.module('beamng.apps').directive('earthFreightHud', ['$rootScope', '$comp
         if (d.partsChange || d.carChange) return note('A bill is waiting.', 'Pay or undo it on the Garage page.', '#f2c94c', 'garage')
         if (d.policy) {
           var p = d.policy
-          if (p.restored) return note('Outstanding repairs must be settled before driving.', 'Select Repair to continue.', '#eb5757', 'repair', true)
           if (p.restriction && !p.illegal) return note(p.restriction, 'Review in Insurance.', '#eb5757', 'insurance', true)
           if (p.owed > 0) return note('Insurance debt', dollars(p.owed) + ' · Insurance', '#f2c94c', 'insurance')
         }

@@ -2421,7 +2421,8 @@ function M.attach(c)
   function c:saveRig()
     local lead,spares,train=self:savedTrailer(),self:savedSpareTrailers(),self:savedTrain()
     local units=self.survey and self.survey.committing
-    if units and lead and inTrailer(self)==0 then
+    -- A queued train needs its lead on reload, even when empty.
+    if units and lead and inTrailer(self)==0 and not (self.trainComing and #self.trainComing>0) then
       local function park(t) t.stored,t.at=true,'depot' end
       if #units==1 and self.trailerOut and not self.trailerOut.hitched then park(lead) end
       local first=self.train and self.train[#units]

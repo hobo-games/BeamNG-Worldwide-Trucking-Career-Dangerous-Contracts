@@ -44,8 +44,13 @@ local function check(c,units)
   if c.survey.carHeld then return 'Earth is holding the vehicle.' end
   if c.foreignTrailer then return 'Register the attached trailer before repair.' end
   if not driving(c) then return 'Return to your own vehicle.' end
+  -- watchTrain cannot start until the lead is hitched. Only the truck
+  -- participates in a repair while the entire tail is still queued.
+  local out=c.trailerOut
+  local waiting=#units==1 and out and out.id and not out.hitched and c.trailer and c.trailer.assetId
+    and not c.trailer.stored and not (c.train and #c.train>0)
   if c.stranded or c.booking or c.pendingParts or c.pendingCar or c.pendingTrailer or c.pendingTrailerParts
-    or c.insideDepotRigHold or c.trailerReturning or (c.trainComing and #c.trainComing>0) then
+    or c.insideDepotRigHold or c.trailerReturning or (c.trainComing and #c.trainComing>0 and not waiting) then
     return 'Finish the move, assembly or Garage bill first.'
   end
   local v=getPlayerVehicle(0)
@@ -203,7 +208,7 @@ function M.attach(c)
   function c:policyLock(id)
     local r=self.survey
     if not self.garage or not self.garage.holdDepotTruck then return end
-    local reason=id and (r.restored and 'Outstanding repairs must be settled before driving.' or 'Licence insufficient') or nil
+    local reason=id and 'Licence insufficient' or nil
     if r.reason~=reason then A.event(self,reason or 'Insurance hold released') r.reason=reason end
     if id==r.lock then
       if id and self.clock>=(r.checkHold or 0) then
@@ -301,13 +306,8 @@ function M.attach(c)
     local units=R.units(self)
     if not r.pending then self:policyObserve(units) end
     if self.policyFault then return end
-    r.restored=false
-    for _,unit in ipairs(units) do
-      local live=r.live and r.live[unit.key]
-      if live and live.restored and s.damage[unit.key] then r.restored=true end
-    end
     if r.lock and r.lock~=units[1].id then self:policyLock(nil) end
-    self:policyLock((r.restored or self:policyIllegal()) and not self.insideDepotRigHold and units[1].id or nil)
+    self:policyLock(self:policyIllegal() and not self.insideDepotRigHold and units[1].id or nil)
     local now=self.clock
     local sig=R.signature(units)
     if sig~=r.signature then
@@ -497,7 +497,7 @@ function M.attach(c)
       maximum=C.maximum,claimPoints=C.deduction,deduction=math.min(C.deduction,s.score),daily=C.daily,reward=C.reward,promotion=C.promotion,
       after=current and current.points==0 and s.score or s.billing and (s.score>0 and s.score<=C.deduction and s.enforcement and C.afterLoss or math.max(0,s.score-C.deduction)) or s.score,
       notice=s.notice,history=s.history,account=s.account,totals=totals,
-      events=r.events,restored=r.restored,restriction=r.reason or r.carHeld and 'Earth terrain hold' or self.insideDepotRigHold and 'Depot assembly',
+      events=r.events,restriction=r.reason or r.carHeld and 'Earth terrain hold' or self.insideDepotRigHold and 'Depot assembly',
       nextClass=licence.CLASSES[nextLevel].id,willBlock=class and class>nextLevel,
       qualify=back and {km=math.max(0,back.km-(driver.km or 0)),price=back.price},outstanding=outstanding,
       startExcess=C.excess[level],restoration=C.afterLoss,baseDiscount=math.floor(100*(1-require('earthFreight/home').REPAIR_SHARE)+.5),jobPercent=C.jobCap*100,jobLimit=j and math.floor(j.gross*C.jobCap),

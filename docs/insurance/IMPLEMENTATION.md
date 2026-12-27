@@ -12,3 +12,9 @@ Build 510 (42d43d0a) was the feature base. This candidate ports the insurance ch
 ## Migration
 
 Use a backed-up single-player profile. An absent policy is created on demand. Version 1 numeric bills become legacy records. Existing priced invoices survive, with a correction for recognizable earlier half-price records. Point totals scale from the saved maximum (legacy default 100). Invalid slots can fall back to an earlier valid generation. No private namespace import occurs. Restore the matching pre-upgrade save when rolling back. Older builds may discard new fields.
+
+## Reload and repair availability
+
+The two restrictions had separate causes. In policy.lua, policyTick previously asked policyLock to freeze a physically restored rig with a retained invoice. Only insufficient licence class now triggers that lock. policyView and the HUD dashAlert no longer issue a mandatory repair warning. The red Repair indicator still reflects the bill. The survey is transient and reload recreates it. In repairAssessment.lua, observe resumes normal assessment when new damage rises after restoration.
+
+On reload, watchTrain waits for the lead trailer to hitch before bringing back queued equipment. The policy check previously treated the waiting queue as active assembly. It now allows truck-only repairs when the owned lead is loose and the whole tail is still queued. Active assembly, relocation, Garage bills, vehicle readings and transaction verification retain their checks. In trailers.lua, saveRig keeps the lead available for queued equipment in repair checkpoints, even when empty. Normal save restrictions, pricing and settlement rules are unchanged.

@@ -3233,7 +3233,9 @@ test('HUD Repair opens over the world for the driven vehicle and only submits on
     s.openRepair()
     assert.equal(s.repair.vehicle.key,'truck:b')
     const q = {units:['truck:b'],signature:'truck:b@1',id:6,cost:6720,charge:130,insurer:6590,points:1,assisted:true,remainingLimit:130,job:49}
-    show('truck:b',{current:q,quote:q})
+    show('truck:b',{current:q,quote:q,problem:'Assembly'})
+    assert.ok(!s.canRepair('claim') && !s.canRepair('full'))
+    show('truck:b',{current:q,quote:q,restored:true})
     assert.equal(s.repair.quote.id,6)
     assert.ok(s.canRepair(action))
     const count = a.commands.length
@@ -3258,11 +3260,11 @@ test('Parts counter waits for the same repair popup before opening the native se
   assert.equal(a.scope.repairStatus({current:{reason:'No outstanding damage.'}}),'')
 })
 
-test('restored vehicle opens Repair and the Learner review shows retained points', () => {
+test('restored vehicle keeps a passive repair indicator and the Learner review shows retained points', () => {
   const a = app()
-  const alert = a.scope.dashAlert({policy:{restored:true}})
-  assert.equal(alert.tab,'repair')
-  assert.match(alert.text,/Select Repair/)
+  const policy = {restored:true,current:{cost:1389}}
+  assert.equal(a.scope.dashAlert({policy}),null)
+  assert.equal(a.scope.repairStatus(policy),'red')
   assert.match(html,/dashAlert\(data\).tab === 'repair' \? openRepair\(\)/)
   assert.match(html,/Learner Licence Review/)
   assert.match(html,/data.policy.notice.points}} Licence Points restored/)
